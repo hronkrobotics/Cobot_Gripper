@@ -1,0 +1,8 @@
+{
+  "name": "gripper_app",
+  "version": "0.1.0",
+  "description": "Everything of the firmware that needs no hardware: registers, Modbus, text commands, stored settings, button, brake resistor.",
+  "dependencies": {"grip_control": "*", "ak45_can": "*"},
+  "frameworks": "*",
+  "platforms": "*"
+}

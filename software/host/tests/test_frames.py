@@ -1,0 +1,127 @@
+"""Byte-exact frames of the common 2F grippers (from the maker's manual, CRCs checked again), and the rules of the registers."""
+import pytest
+
+from cobot_gripper import Status, modbus
+from cobot_gripper import gripper_registers as reg
+from cobot_gripper.sim import SimGripper, split_frames
+
+
+def b(text):
+    return bytes.fromhex(text)
+
+
+def error(reply):
+    """Number of an error reply, None for a good one."""
+    assert modbus.crc16(reply) == 0
+    return reply[2] if reply[1] & 0x80 else None
+
+
+def test_crc():
+    assert modbus.crc16(b'123456789') == 0x4B37
+
+
+@pytest.mark.parametrize('made, expected', [
+    (modbus.write_frame(9, 0x03E8, [0, 0, 0]), '09 10 03 E8 00 03 06 00 00 00 00 00 00 73 30'),
+    (modbus.write_frame(9, 0x03E8, [0x0100, 0, 0]), '09 10 03 E8 00 03 06 01 00 00 00 00 00 72 E1'),
+    (modbus.write_frame(9, 0x03E8, [0x0900, 0x00FF, 0xFFFF]), '09 10 03 E8 00 03 06 09 00 00 FF FF FF 42 29'),
+    (modbus.write_frame(9, 0x03E8, [0x0900, 0x0000, 0xFFFF]), '09 10 03 E8 00 03 06 09 00 00 00 FF FF 72 19'),
+    (modbus.write_frame(9, 0x03E9, [0x60E6, 0x3CC8]), '09 10 03 E9 00 02 04 60 E6 3C C8 EC 7C'),
+    (modbus.read_frame(9, 0x07D0, 1, 4), '09 04 07 D0 00 01 30 0F'),
+    (modbus.read_frame(9, 0x07D0, 3), '09 03 07 D0 00 03 04 0E'),
+    (modbus.read_write_frame(9, 0x07D0, 2, 0x03E9, [0x00E6, 0x3CC8]), '09 17 07 D0 00 02 03 E9 00 02 04 00 E6 3C C8 2D 0C'),
+    (modbus.read_write_frame(9, 0x07D0, 3, 0x03E8, [0x0900, 0x00FF, 0xFFFF]), '09 17 07 D0 00 03 03 E8 00 03 06 09 00 00 FF FF FF E6 3E'),
+])
+def test_requests(made, expected):
+    assert made == b(expected)
+
+
+@pytest.mark.parametrize('reply, values', [
+    ('09 04 06 39 00 00 FF 0E 0A B6 6D', dict(moving=True, holding=False, current=.1)),
+    ('09 04 06 B9 00 00 FF BD 00 5C 9A', dict(holding=True, contact=2, moving=False)),
+    ('09 04 06 F9 00 00 00 0D 00 17 AA', dict(holding=False, contact=3, arrived=True)),
+])
+def test_replies_of_the_manual(reply, values):
+    data = b(reply)
+    assert modbus.crc16(data) == 0
+    s = Status.decode([int.from_bytes(data[i:i + 2], 'big') for i in (3, 5, 7)] + [0])
+    assert {k: getattr(s, k) for k in values} == values
+
+
+@pytest.mark.parametrize('kind', ['rail', 'link'])
+def test_a_program_for_a_2f_gripper_works(clock, kind):
+    """Clear, activate, close, open, with the bytes of the manual."""
+    def later(request):
+        for _ in range(60):
+            clock[0] += .1
+            reply = sim.handle(b(request))
+        return reply
+    sim = SimGripper(kind)
+    ok = b('09 10 03 E8 00 03 01 30')
+    assert sim.handle(b('09 10 03 E8 00 03 06 00 00 00 00 00 00 73 30')) == ok
+    assert sim.handle(b('09 10 03 E8 00 03 06 01 00 00 00 00 00 72 E1')) == ok
+    assert sim.handle(b('09 04 07 D0 00 01 30 0F')) == b('09 04 02 11 00 54 A1')       # activating
+    assert later('09 04 07 D0 00 01 30 0F') == b('09 04 02 31 00 4D 61')                # ready
+    assert sim.handle(b('09 10 03 E8 00 03 06 09 00 00 00 FF FF 72 19')) == ok          # open
+    reply = later('09 03 07 D0 00 03 04 0E')
+    assert reply[:8] == b('09 03 06 F9 00 00 00 03')
+    sim.part = 60
+    assert sim.handle(b('09 17 07 D0 00 03 03 E8 00 03 06 09 00 00 FF FF FF E6 3E'))[:7] == b('09 17 06 39 00 00 FF')     # moving in the same message
+    reply = later('09 03 07 D0 00 03 04 0E')
+    assert reply[3] == 0xB9 and reg.mm_from_count(reply[7]) == pytest.approx(60 - .1 * min(100, sim.drive.possible_force(50)), abs=.5)     # the force bends the fingers
+
+
+# ---- rules of software/registers/README.md
+@pytest.fixture
+def ask(clock):
+    sim = SimGripper()
+
+    def send(*request):
+        return sim.handle(modbus.frame(9, request[0], modbus.words(request[1:3]) + bytes([2 * len(request[3:])] * bool(request[3:]))
+                                       + modbus.words(request[3:])))
+    send.sim = sim
+    return send
+
+
+def test_error_replies(ask, clock):
+    def write(first, *values):
+        return error(ask(16, first, len(values), *values))
+    assert error(ask(3, 1500, 1)) == error(ask(3, 2000, 17)) == error(ask(3, 1007, 2)) == 2         # no such register
+    assert write(2000, 1) == write(2100, 1) == 2 and error(ask(6, 2003, 5)) == 2                                       # only for reading
+    assert write(1100, 500, 60, 300) == write(1100, 500, 9, 300, 0) == write(1200, 4663, 3) == write(1200, 1, 1) == 3
+    assert write(1100, *reg.move(50)) == 6                                                           # not activated
+    assert write(1000, 0, 0, 0) is None and write(1000, 256, 0, 0) is None
+    assert write(4000, 5) == 6 and write(1200, 4663, 1) == 6                                         # only while it is off
+    clock[0] += 1
+    assert write(1100, *reg.move(50)) is None
+    assert error(ask(6, 1001, 230)) is None                                                          # one register, function 06
+
+
+def test_silent_for_others(ask):
+    good = modbus.read_frame(9, 2000, 1)
+    assert ask.sim.handle(good)
+    for bad in (good[:-1] + b'\0', modbus.read_frame(8, 2000, 1), modbus.read_frame(0, 2000, 1), modbus.frame(9, 1, modbus.words([0, 1]))):
+        assert ask.sim.handle(bad) == b''
+
+
+def test_nothing_of_a_refused_function_23_happens(clock):
+    sim = SimGripper()
+    assert error(sim.handle(modbus.read_write_frame(9, 1500, 1, 1000, [0x0100]))) == 2
+    assert sim.command == [0, 0, 0]
+
+
+def test_every_status_word_fits_its_place(clock):
+    for kind in ('rail', 'link'):
+        sim = SimGripper(kind, homed=False)
+        send = [modbus.write_frame(9, reg.HOME, reg.home(kind == 'link' and 2 or 1))] + [modbus.read_frame(9, reg.STATUS, 16)] * 900
+        for request in send:
+            clock[0] += .02
+            reply = sim.handle(request)
+        d = reg.decode(reg.STATUS, [int.from_bytes(reply[i:i + 2], 'big') for i in range(3, 35, 2)])
+        assert d['gSTA'] == 3 and d['OPENING'] == pytest.approx(140 if kind == 'link' else min(100, sim.drive.free_opening()), abs=.1) and d['SUPPLY'] == 24 and d['GRIPPER_TYPE'] == sim.kind
+        assert d['TIP_SHIFT'] == pytest.approx(reg.tip_shift(sim.kind, d['OPENING']), abs=.05)
+
+
+def test_split_frames():
+    one, two = modbus.read_frame(9, 0x07D0, 3), modbus.write_frame(9, 0x03E8, [1, 2, 3])
+    assert split_frames(one + two + one[:3]) == ([one, two], one[:3])
+    assert split_frames(modbus.CLEAR + b'noise' + one) == ([one], b'')

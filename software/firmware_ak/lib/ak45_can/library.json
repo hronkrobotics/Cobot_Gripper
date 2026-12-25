@@ -1,0 +1,7 @@
+{
+  "name": "ak45_can",
+  "version": "0.1.0",
+  "description": "CAN frames of the CubeMars AK V3 motor driver: MIT and servo commands, feedback, faults, watchdog. No hardware needed.",
+  "frameworks": "*",
+  "platforms": "*"
+}

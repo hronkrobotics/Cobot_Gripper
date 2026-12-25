@@ -1,0 +1,216 @@
+{
+  "about": "The only source of the register map. Edit this file, then run gen.py. Never edit the files it writes.",
+  "map_version": 2,
+
+  "serial": {"slave_id": 9, "baud": 115200, "data_bits": 8, "parity": "N", "stop_bits": 1},
+  "functions": {"3": "read", "4": "read, the same registers as 03", "6": "write one register", "16": "write several registers", "23": "write, then read"},
+  "exceptions": {
+    "2": ["BAD_REGISTER", "there is no such register, or it cannot be written"],
+    "3": ["BAD_VALUE", "a value is out of range, or a block was not written as a whole. Nothing was changed"],
+    "6": ["NOT_NOW", "not possible in this state, for example a move before the activation. Nothing was changed"]
+  },
+  "not_known": 65535,
+
+  "gripper": {
+    "stroke_mm": 140,
+    "count_open": 3, "count_closed": 230,
+    "speed_mm_s": [10, 125],
+    "force_n": [5, 100],
+    "tip_step_mm": 10,
+    "tip_shift_link": [0, 9, 15, 17, 16, 12, 5, -5, -20, -37, -59, -86, -117, -154, -197]
+  },
+
+  "enums": {
+    "Activation": {
+      "bits": "gSTA",
+      "values": {
+        "0": ["OFF", "off, or stopped by a fault"],
+        "1": ["BUSY", "activating or homing"],
+        "3": ["READY", "ready, takes commands"]
+      }
+    },
+    "Contact": {
+      "bits": "gOBJ, only while rGTO is 1",
+      "values": {
+        "0": ["MOVING", "moving"],
+        "1": ["OPENING", "stopped by something while opening"],
+        "2": ["CLOSING", "stopped by something while closing: a part is held"],
+        "3": ["ARRIVED", "at the target, no part found or the part is lost"]
+      }
+    },
+    "Fault": {
+      "bits": "gFLT",
+      "values": {
+        "0": ["NONE", "no fault"],
+        "5": ["WAIT", "activation or homing must finish first"],
+        "7": ["NOT_ACTIVE", "not activated"],
+        "8": ["HOT", "too hot. If gSTA is 3: opening works, closing has to wait"],
+        "9": ["NO_HOST", "no message for too long, stopped. A grip stays a grip"],
+        "10": ["LOW_VOLTAGE", "24 V too low"],
+        "11": ["RELEASING", "automatic release running"],
+        "12": ["INTERNAL", "motor, its data cable, or the board"],
+        "13": ["ACTIVATION", "activation or homing refused or failed"],
+        "14": ["OVERLOAD", "the motor reports too much current or a stall"],
+        "15": ["RELEASED", "automatic release done"]
+      }
+    },
+    "Detail": {
+      "bits": "register 2006",
+      "values": {
+        "0": ["NONE", "nothing to add"],
+        "1": ["MOTOR_SILENT", "no messages from the motor, check its plug and the 24 V"],
+        "2": ["MOTOR_RESTARTED", "the motor started again, its supply was gone for a moment"],
+        "3": ["MOTOR_FAULT", "the motor reports a fault that is not in this list"],
+        "4": ["ANGLE", "the motor angle does not fit the gripper: home it again"],
+        "5": ["NOT_HOMED", "home it first"],
+        "6": ["NO_OPEN_STOP", "open stop not found, does the motor turn the fingers?"],
+        "7": ["PADS_NOT_FOUND", "the pads do not meet where they should, is something between them?"],
+        "8": ["TOO_LONG", "homing took too long, do the fingers move freely?"],
+        "9": ["SUPPLY", "check the 24 V and the fuse"],
+        "10": ["BOARD_HOT", "motor driver too hot, let it cool down"],
+        "11": ["TABLE", "wrong numbers in the firmware, report it"],
+        "12": ["SLOW_FEEDBACK", "the motor reports too seldom, set 500 Hz periodic feedback in its PC tool"],
+        "13": ["POSITION_RANGE", "the motor does not go where it is told, is the motor type right?"],
+        "14": ["WRONG_TYPE", "the travel or the springs do not fit this gripper type: home it as the other type"],
+        "15": ["BRAKE_ON", "THE BRAKE ON THE BOARD IS BROKEN AND GETS VERY HOT: switch the 24 V off now, then change the board"],
+        "21": ["MOTOR_WINDING_HOT", "motor: winding too hot"],
+        "22": ["MOTOR_OVER_CURRENT", "motor: too much current"],
+        "23": ["MOTOR_OVER_VOLTAGE", "motor: voltage too high, check the brake resistor"],
+        "24": ["MOTOR_UNDER_VOLTAGE", "motor: voltage too low"],
+        "25": ["MOTOR_ENCODER", "motor: position sensor fault"],
+        "26": ["MOTOR_BOARD_HOT", "motor: driver too hot"],
+        "27": ["MOTOR_STALL", "motor: blocked"]
+      }
+    },
+    "StopReason": {
+      "bits": "register 2005",
+      "values": {
+        "0": ["NONE", "moving, or nothing has moved yet"],
+        "1": ["TARGET", "reached the target"],
+        "2": ["PART", "touched a part while closing and holds it"],
+        "3": ["BLOCKED_OPENING", "hit something while opening"],
+        "4": ["CLOSED_EMPTY", "the pads met, no part"],
+        "5": ["STOPPED", "stop command: rGTO went to 0"],
+        "6": ["PART_LOST", "the part is gone and closing again is off (rFR 0)"],
+        "7": ["ROBOT_SILENT", "no message for too long"],
+        "8": ["FAULT", "a fault, see gFLT and the detail"],
+        "9": ["TOO_HOT", "closing refused, too hot"]
+      }
+    },
+    "State": {
+      "bits": "register 2009",
+      "values": {
+        "0": ["OFF", "off"],
+        "1": ["STARTING", "activating"],
+        "2": ["READY", "ready"],
+        "3": ["HOMING", "homing"],
+        "4": ["RELEASING", "automatic release running"],
+        "5": ["RELEASED", "automatic release done"],
+        "6": ["FAULT", "stopped by a fault"]
+      }
+    },
+    "GripperType": {
+      "bits": "registers 1201 and 2014",
+      "values": {
+        "0": ["NOT_SET", "not known, home it"],
+        "1": ["RAIL", "jaws on rails"],
+        "2": ["LINK", "arms"]
+      }
+    }
+  },
+
+  "blocks": [
+    {
+      "id": "COMMAND", "start": 1000, "count": 8, "access": "read and write",
+      "text": "Commands, the same as on the common 2F grippers. Registers that you do not write keep their value. 1003 to 1007 are spare: ignored, and read as 0.",
+      "registers": [
+        {"at": 1000, "name": "ACTION", "bits": [
+          {"name": "rACT", "bit": 8, "width": 1, "text": "1 = activate, 0 = off and clear faults"},
+          {"name": "rGTO", "bit": 11, "width": 1, "text": "1 = go to the target, 0 = stop"},
+          {"name": "rATR", "bit": 12, "width": 1, "text": "1 = automatic release: slowly to the end, stays there, then needs a new activation"},
+          {"name": "rARD", "bit": 13, "width": 1, "text": "direction of the release, 1 = open, 0 = close"}]},
+        {"at": 1001, "name": "POSITION", "bits": [
+          {"name": "rPR", "bit": 0, "width": 8, "text": "target, 0 = open to 255 = closed. 3 and less is fully open, 230 and more is closed"}]},
+        {"at": 1002, "name": "SPEED_FORCE", "bits": [
+          {"name": "rSP", "bit": 8, "width": 8, "text": "speed of each finger, 0 = 10 mm/s to 255 = 125 mm/s"},
+          {"name": "rFR", "bit": 0, "width": 8, "text": "force on each finger, 0 = 5 N and do not close again if the part is lost, to 255 = 100 N"}]}
+      ]
+    },
+    {
+      "id": "MOVE", "start": 1100, "count": 4, "access": "read and write", "whole": true,
+      "text": "Go to, in mm and N. Write all four in one message: that starts the move, like rGTO = 1. Works only when the gripper is ready. Reading gives the goal in force now, also after a command in 1000 to 1002.",
+      "registers": [
+        {"at": 1100, "name": "MOVE_OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1400, "text": "opening between the pads. 0 = close until something stops the fingers"},
+        {"at": 1101, "name": "MOVE_SPEED", "unit": "mm/s", "scale": 1, "min": 10, "max": 125, "text": "speed of each finger, the opening changes twice as fast"},
+        {"at": 1102, "name": "MOVE_FORCE", "unit": "N", "scale": 0.1, "min": 50, "max": 1000, "text": "force on each finger"},
+        {"at": 1103, "name": "MOVE_PART_WIDTH", "unit": "mm", "scale": 0.1, "min": 0, "max": 1400, "text": "expected width of the part, for this move only: the fingers go fast and slow down just before it. 0 = not known"}
+      ]
+    },
+    {
+      "id": "HOME", "start": 1200, "count": 2, "access": "write, reads as 0", "whole": true,
+      "text": "Homing. Write both in one message, only while rACT is 0. The fingers move at once.",
+      "registers": [
+        {"at": 1200, "name": "HOME_KEY", "min": 4663, "max": 4663, "text": "always 4663 (HOME on a phone keypad)"},
+        {"at": 1201, "name": "HOME_TYPE", "min": 1, "max": 2, "enum": "GripperType", "text": "which gripper this is: 1 = rail, 2 = link"}
+      ]
+    },
+    {
+      "id": "STATUS", "start": 2000, "count": 16, "access": "read only",
+      "text": "Status. The first three are the same as on the common 2F grippers. A Dobot V3 controller reads at most 4 registers at once over TCP, so they are sorted by use: 2000 to 2003 is enough for most programs.",
+      "registers": [
+        {"at": 2000, "name": "GRIPPER_STATUS", "bits": [
+          {"name": "gACT", "bit": 8, "width": 1, "text": "echo of rACT. Homing sets it too"},
+          {"name": "gGTO", "bit": 11, "width": 1, "text": "1 = a go to command is active"},
+          {"name": "gSTA", "bit": 12, "width": 2, "enum": "Activation", "text": "0 off or fault, 1 activating or homing, 3 ready"},
+          {"name": "gOBJ", "bit": 14, "width": 2, "enum": "Contact", "text": "0 moving, 1 stopped while opening, 2 holds a part, 3 at the target"}]},
+        {"at": 2001, "name": "FAULT_ECHO", "bits": [
+          {"name": "gFLT", "bit": 8, "width": 4, "enum": "Fault", "text": "fault, see the table"},
+          {"name": "gPR", "bit": 0, "width": 8, "text": "echo of the target, rPR"}]},
+        {"at": 2002, "name": "POSITION_CURRENT", "bits": [
+          {"name": "gPO", "bit": 8, "width": 8, "text": "position now, 3 = open to 230 = closed, 0 = not known"},
+          {"name": "gCU", "bit": 0, "width": 8, "text": "motor current without sign, 10 mA steps, ends at 2.55 A"}]},
+        {"at": 2003, "name": "OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1500, "not_known": true, "text": "opening between the pads. 65535 = not known, activate first"},
+        {"at": 2004, "name": "FORCE", "unit": "N", "scale": 0.1, "min": 0, "max": 2000, "text": "force on each finger, calculated from the motor current. 0 without a grip"},
+        {"at": 2005, "name": "STOP_REASON", "min": 0, "max": 9, "enum": "StopReason", "text": "why the fingers stopped last"},
+        {"at": 2006, "name": "DETAIL", "min": 0, "max": 27, "enum": "Detail", "text": "why there is a fault"},
+        {"at": 2007, "name": "FLAGS", "bits": [
+          {"name": "HOMING_NEEDED", "bit": 0, "width": 1, "text": "home it before anything else works"},
+          {"name": "HOLDING", "bit": 1, "width": 1, "text": "holds a part. Unlike gOBJ also right after an activation"},
+          {"name": "PART_LOST", "bit": 2, "width": 1, "text": "the part slipped away since the last command"},
+          {"name": "LIMITED", "bit": 3, "width": 1, "text": "less force than asked: this opening, the supply or the temperature allow no more"},
+          {"name": "PARKED", "bit": 4, "width": 1, "text": "stands fully open without power, only the link gripper can do that. It stays open when the power goes"},
+          {"name": "HEAT_WARNING", "bit": 5, "width": 1, "text": "the motor is nearly as warm as it may get: a strong grip slowly gets weaker, see register 2100"},
+          {"name": "LONG_HOLD", "bit": 7, "width": 1, "text": "holds for more than 30 minutes with more force than the printed parts or the motor take for hours: hold softer, 60 N is always right. Only a warning"},
+          {"name": "SWITCH_OFF_24V", "bit": 6, "width": 1, "text": "switch the 24 V off at once, the brake on the board is broken and gets very hot. Comes with detail 15"}]},
+        {"at": 2008, "name": "TIP_SHIFT", "unit": "mm", "scale": 0.1, "signed": true, "min": -400, "max": 400, "text": "how much farther from the robot flange the fingertips are than when closed, below 0 = nearer. Always 0 on the rail gripper. Counts only when the opening is known"},
+        {"at": 2009, "name": "STATE", "min": 0, "max": 6, "enum": "State", "text": "state, finer than gSTA"},
+        {"at": 2010, "name": "SPEED", "unit": "mm/s", "scale": 1, "signed": true, "min": -300, "max": 300, "text": "speed of each finger, below 0 = closing"},
+        {"at": 2011, "name": "SUPPLY", "unit": "V", "scale": 0.1, "min": 0, "max": 600, "text": "supply voltage at the board"},
+        {"at": 2012, "name": "MOTOR_CURRENT", "unit": "A", "scale": 0.01, "signed": true, "min": -6000, "max": 6000, "text": "motor current, below 0 = pushes to close. Not the current from the robot"},
+        {"at": 2013, "name": "DRIVER_TEMPERATURE", "unit": "C", "scale": 1, "signed": true, "min": -40, "max": 200, "text": "motor driver, not the winding"},
+        {"at": 2014, "name": "GRIPPER_TYPE", "min": 0, "max": 2, "enum": "GripperType", "text": "stored by the last good homing"},
+        {"at": 2015, "name": "VERSION", "min": 200, "max": 299, "text": "firmware version x 100. The hundreds are the version of this register map"}
+      ]
+    },
+    {
+      "id": "RESERVE", "start": 2100, "count": 4, "access": "read only",
+      "text": "What the gripper can do now, for programs that wait or grip for a long time.",
+      "registers": [
+        {"at": 2100, "name": "HEAT_USED", "unit": "%", "scale": 1, "min": 0, "max": 200, "text": "how much of the heat that the motor may take is in it, calculated. Above 90 a strong grip gets weaker, by about 1 N in 0.1 s at most"},
+        {"at": 2101, "name": "WAIT_OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1400, "not_known": true, "text": "up to this opening the fingers may stand for ever. Farther open the motor gets warm, but the link gripper may also stay fully open, where it parks. 65535 = not known, home it first"},
+        {"at": 2102, "name": "POSSIBLE_FORCE", "unit": "N", "scale": 0.1, "min": 0, "max": 2000, "not_known": true, "text": "most force on each finger that this opening and the heat allow now. 65535 = not known, activate first"},
+        {"at": 2103, "name": "BRAKE_CURRENT", "unit": "A", "scale": 0.01, "min": 0, "max": 1000, "text": "current through the brake on the board. Not 0 only for moments: while the springs close the fingers"}
+      ]
+    },
+    {
+      "id": "SETTINGS", "start": 4000, "count": 4, "access": "read and write",
+      "text": "Settings. Can be written only while rACT is 0. Stored at once, also over power off.",
+      "registers": [
+        {"at": 4000, "name": "SET_SLAVE_ID", "min": 1, "max": 247, "default": 9, "text": "Modbus id on RS485, works after the next power on. On USB the id is always 9"},
+        {"at": 4001, "name": "SET_SILENCE", "unit": "ms", "scale": 1, "min": 0, "max": 60000, "default": 1250, "text": "without a message for this long the gripper stops. 0 = never"},
+        {"at": 4002, "name": "SET_PEAK_CURRENT", "unit": "A", "scale": 0.1, "min": 5, "max": 20, "default": 10, "text": "most current from the robot, for a moment. CR3: leave it at 1.0 A, its limit is not published"},
+        {"at": 4003, "name": "SET_FORCE_SCALE", "unit": "%", "scale": 1, "min": 50, "max": 200, "default": 100, "text": "100 x force on your gauge / force shown in 2004"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    # port and models come from the launch file: ros2 launch cobot_gripper_driver gripper.launch.py port:=/dev/ttyUSB0
+    slave_id: 9
+    rate: 20.0            # status reads per second. The gripper stops after 1.25 s of silence
+    # these three count for the next goal, change them at any time with ros2 param set
+    speed: 60.0           # mm/s of each finger, 10 to 125
+    force: 30.0           # N on each finger, 5 to 100, used when a goal has max_effort 0. 60 N or less can stay for ever
+    part_width: 0.0       # mm, how wide the part is. Saves time. 0 = not known
+    goal_is_joint: false  # true for MoveIt: a goal is the value of the leading joint. false: opening in m

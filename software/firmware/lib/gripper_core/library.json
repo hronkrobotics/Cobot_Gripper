@@ -1,0 +1,8 @@
+{
+  "name": "gripper_core",
+  "version": "1.0.0",
+  "description": "Hardware-free core of the two-finger gripper: linkage, motion planner, grip controller, encoder, Modbus slave",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": { "flags": "-Wall -Wextra -Wdouble-promotion -Wshadow" }
+}

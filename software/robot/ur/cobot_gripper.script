@@ -1,0 +1,353 @@
+# OLGA Rail or OLGA Link on a Universal Robots e-Series arm, over the RS485 pins of the tool connector.
+#
+# Needs the free "RS485" URCap from Universal Robots, which forwards the tool RS485 to TCP port 54321.
+# In PolyScope: BeforeStart > Script > File > this file, then gripper_connect() and gripper_activate().
+# Home the gripper on a PC before, once after the assembly: cobot-gripper home rail (or link)
+#
+#   gripper_connect()                        24 V on, 115200 baud, open the link
+#   gripper_activate()                       once after power on. Does not open, a held part stays held
+#   gripper_move(mm, speed, force, width)    opening 0 to 140 mm, 10 to 125 mm/s and 5 to 100 N for each finger
+#   gripper_open(mm)                         all values in brackets can be left out
+#   gripper_close(width, force, speed)       width = how wide the part is, 0 = not known. Saves time
+#   gripper_is_holding()                     True while a part is held
+#   gripper_is_limited()                     True while it grips weaker than asked: opening, heat or supply allow no more
+#   gripper_is_held_too_long()               True after half an hour with more force than plastic and motor take for hours. Hold with 60 N
+#   gripper_heat()                           heat of the motor in %. From 85 a warning, above 90 a strong grip slowly gets weaker
+#   gripper_possible_force()                 N on each finger that this opening and the heat allow now
+#   gripper_park()                           empty hand to where it may wait for ever. True = it also stays open without power
+#   gripper_mm()                             opening now
+#   gripper_tip_move(from, to)               mm along the tool Z that the arm must move to keep the tips at one height
+#   gripper_stop()                           stand still, a grip stays a grip
+#
+# Every move waits until the fingers stop.
+# Before you switch the arm off or press the emergency stop on purpose: gripper_park(). Without power the springs close open fingers,
+# only a parked OLGA Link stays open.
+# If the brake on the gripper board breaks, a resistor there gets very hot. Then this script switches the tool 24 V off and stops.
+
+global gripper_host = "127.0.0.1"     # this robot. Use the address of a PC for a CB3 arm, see the README
+global gripper_port = 54321
+
+# numbers, written by make_geometry.py in software/host, do not edit
+global gripper_id = 9
+global gripper_command_register = 1000
+global gripper_move_register = 1100
+global gripper_status_register = 2000
+global gripper_detail_register = 2006
+global gripper_flags_register = 2007
+global gripper_type_register = 2014
+global gripper_reserve_register = 2100
+global gripper_wait_mm = 90.0     # mm, Rail may wait for ever up to here. Link waits parked at 140
+global gripper_tips = [0.0, 0.9, 1.5, 1.7, 1.6, 1.2, 0.5, -0.5, -2.0, -3.7, -5.9, -8.6, -11.7, -15.4, -19.7]     # Link, mm, every 10 mm of opening. Below 0 = nearer to the robot
+# end of numbers
+
+def gripper_crc(data, first, count):
+  # Modbus CRC16. URScript has no bit operators, so the CRC is a list of 16 bits, lowest first
+  local c = [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]
+  local bits = integer_to_binary_list(0)
+  local carry = False
+  local i = 0
+  local k = 0
+  while i < count:
+    bits = integer_to_binary_list(data[first + i])
+    k = 0
+    while k < 8:
+      carry = (c[0] xor bits[k])
+      c = [(c[1] xor carry), c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9], c[10], c[11], c[12], c[13], (c[14] xor carry), c[15], carry]
+      k = k + 1
+    end
+    sync()
+    i = i + 1
+  end
+  return binary_list_to_integer(c)
+end
+
+def gripper_exchange(data, count, reply_count):
+  # sends one message, returns the reply as [n, byte 1, byte 2, ...]
+  # n is 0 if it was missing or damaged, and 5 if the gripper refused, byte 3 is then the reason
+  local crc = gripper_crc(data, 0, count)
+  local i = 0
+  while i < count:
+    socket_send_byte(data[i], "gripper")
+    i = i + 1
+  end
+  socket_send_byte(crc % 256, "gripper")
+  socket_send_byte(floor(crc / 256), "gripper")
+  local r = socket_read_byte_list(5, "gripper", 0.3)
+  if r[0] != 5 or r[1] != gripper_id:
+    r[0] = 0
+    return r
+  end
+  if r[2] >= 128:                     # a refusal is only 5 bytes long
+    if gripper_crc(r, 1, 5) != 0:
+      r[0] = 0
+    end
+    return r
+  end
+  local t = socket_read_byte_list(reply_count - 5, "gripper", 0.3)
+  local whole = [reply_count, r[1], r[2], r[3], r[4], r[5], 0, 0, 0, 0, 0, 0, 0, 0]
+  if t[0] != reply_count - 5:
+    whole[0] = 0
+    return whole
+  end
+  i = 1
+  while i <= t[0]:
+    whole[5 + i] = t[i]
+    i = i + 1
+  end
+  if gripper_crc(whole, 1, reply_count) != 0:
+    whole[0] = 0
+  end
+  return whole
+end
+
+def gripper_fail(text):
+  popup(text, "Gripper", False, True, True)
+  halt
+end
+
+def gripper_ask(data, count, reply_count):
+  # like gripper_exchange, but tries three times
+  local r = gripper_exchange(data, count, reply_count)
+  local tries = 1
+  local i = 0
+  while r[0] == 0:
+    if tries == 3:
+      gripper_fail("No reply. Check 24 V, the A and B wires and the tool I/O settings.")
+    end
+    # the rest of a damaged reply must not count as the next one: read until nothing comes any more
+    i = 0
+    while i < 300:
+      r = socket_read_byte_list(1, "gripper", 0.02)
+      i = i + 1
+      if r[0] != 1:
+        i = 300
+      end
+    end
+    socket_close("gripper")
+    socket_open(gripper_host, gripper_port, "gripper")
+    r = gripper_exchange(data, count, reply_count)
+    tries = tries + 1
+  end
+  return r
+end
+
+def gripper_read(register, count):
+  # the reply holds the values from byte 4 on, high byte first
+  local r = gripper_ask([gripper_id, 3, floor(register / 256), register % 256, 0, count], 6, 5 + 2 * count)
+  if r[2] != 3:
+    gripper_fail("The gripper refused to answer, error " + to_str(r[3]))
+  end
+  return r
+end
+
+def gripper_command(action):
+  # three registers: 0 = off, 1 = active. Position, speed and force stay 0
+  gripper_ask([gripper_id, 16, floor(gripper_command_register / 256), gripper_command_register % 256, 0, 3, 6, action, 0, 0, 0, 0, 0], 13, 8)
+end
+
+def gripper_status():
+  # returned as [state, going, contact, fault, opening in mm]. State: 0 off, 1 activating, 3 ready
+  # contact, only while going: 0 moving, 1 hit something while opening, 2 holds a part, 3 at the target
+  local r = gripper_read(gripper_status_register, 4)
+  return [floor(r[4] / 16) % 4, floor(r[4] / 8) % 2, floor(r[4] / 64), r[6] % 16, (r[10] * 256 + r[11]) / 10.0]
+end
+
+def gripper_brake_fault():
+  set_tool_voltage(0)
+  gripper_fail("BRAKE BROKEN. The tool 24 V were switched off, leave them off. Support the part, only the springs hold it. Repair the board.")
+end
+
+def gripper_help(fault):
+  # why the gripper takes no commands. Register 2006 knows more than the fault number
+  if fault == 0 or fault == 7:
+    gripper_fail("Not activated. Call gripper_activate() first.")
+  end
+  local r = gripper_read(gripper_detail_register, 1)
+  if r[5] == 15:
+    gripper_brake_fault()
+  end
+  if r[5] == 5:
+    gripper_fail("The gripper is not homed. Home it on a PC: cobot-gripper home rail (or link)")
+  end
+  if r[5] == 1:
+    gripper_fail("No messages from the motor. Check its plug and the 24 V, then call gripper_activate().")
+  end
+  gripper_fail("Fault " + to_str(fault) + ", detail " + to_str(r[5]) + ", see the README. Remove the cause, then call gripper_activate().")
+end
+
+def gripper_wait(seconds):
+  # polls until the fingers stop. The gripper stops by itself after 1.25 s without messages
+  local s = gripper_status()
+  local waited = 0
+  while s[0] == 1 or (s[0] == 3 and s[1] == 1 and s[2] == 0):
+    if waited > seconds:
+      gripper_fail("The fingers did not finish in time.")
+    end
+    sleep(0.02)
+    waited = waited + 0.05
+    s = gripper_status()
+  end
+  if s[0] != 3:
+    gripper_help(s[3])
+  end
+  return s
+end
+
+def gripper_connect():
+  set_tool_voltage(24)
+  set_tool_communication(True, 115200, 0, 1, 1.5, 3.5)
+  sleep(1.5)
+  if not socket_open(gripper_host, gripper_port, "gripper"):
+    gripper_fail("Cannot open port 54321. Is the RS485 URCap installed?")
+  end
+end
+
+def gripper_activate():
+  local s = gripper_status()
+  if s[0] != 3:
+    gripper_command(0)
+    gripper_command(1)
+    gripper_wait(30)
+  end
+end
+
+def gripper_move(mm, speed=60, force=30, width=0):
+  if mm < 0 or mm > 140 or speed < 10 or speed > 125 or force < 5 or force > 100 or width < 0 or width > 140:
+    gripper_fail("Allowed are 0 to 140 mm, 10 to 125 mm/s and 5 to 100 N.")
+  end
+  local s = gripper_status()
+  if s[0] != 3:
+    gripper_help(s[3])
+  end
+  local m = floor(mm * 10 + 0.5)
+  local v = floor(speed + 0.5)
+  local f = floor(force * 10 + 0.5)
+  local w = floor(width * 10 + 0.5)
+  local r = gripper_ask([gripper_id, 16, floor(gripper_move_register / 256), gripper_move_register % 256, 0, 4, 8, floor(m / 256), m % 256, 0, v, floor(f / 256), f % 256, floor(w / 256), w % 256], 15, 8)
+  if r[2] != 16:
+    gripper_fail("The gripper refused the move, error " + to_str(r[3]) + ". Error 6 while closing: too hot, wait.")
+  end
+  s = gripper_wait(30)
+  if s[2] == 2:
+    sleep(0.5)                        # so far only touched: the force needs up to half a second
+    s = gripper_wait(30)
+  end
+  if s[1] == 0:
+    gripper_fail("Stopped before the target, fault " + to_str(s[3]) + ". See the list in the README.")
+  end
+  if s[2] == 1:
+    gripper_fail("Hit something while opening.")
+  end
+end
+
+def gripper_open(mm=140):
+  gripper_move(mm, 100, 30, 0)
+end
+
+def gripper_close(width=0, force=30, speed=60):
+  gripper_move(0, speed, force, width)
+end
+
+def gripper_flag(value):
+  # one bit of register 2007: 2 holding, 8 limited, 16 parked, 32 heat warning, 64 switch the 24 V off, 128 held too long with too much force
+  local r = gripper_read(gripper_flags_register, 1)
+  if floor(r[5] / 64) % 2 == 1:
+    gripper_brake_fault()
+  end
+  return floor(r[5] / value) % 2 == 1
+end
+
+def gripper_is_holding():
+  return gripper_flag(2)
+end
+
+def gripper_is_limited():
+  return gripper_flag(8)
+end
+
+def gripper_is_held_too_long():
+  return gripper_flag(128)
+end
+
+def gripper_heat():
+  local r = gripper_read(gripper_reserve_register, 1)
+  return r[4] * 256 + r[5]
+end
+
+def gripper_possible_force():
+  local r = gripper_read(gripper_reserve_register + 2, 1)
+  if r[4] == 255:
+    gripper_fail("Not activated. Call gripper_activate() first.")
+  end
+  return (r[4] * 256 + r[5]) / 10.0
+end
+
+def gripper_park():
+  if gripper_flag(2):
+    gripper_fail("A part is held. Put it down first, parking opens the fingers.")
+  end
+  local i = 0
+  if gripper_is_link():
+    gripper_move(140, 100, 30, 0)
+    while i < 40:
+      if gripper_flag(16):
+        return True
+      end
+      sleep(0.05)
+      i = i + 1
+    end
+    gripper_fail("Fully open, but it does not stay parked. Without power the fingers close. Look for dirt or wear at the cam.")
+  end
+  # OLGA Rail cannot park, without power its fingers close
+  local s = gripper_status()
+  if s[4] > gripper_wait_mm:
+    gripper_move(gripper_wait_mm, 100, 30, 0)
+  end
+  return False
+end
+
+def gripper_mm():
+  local s = gripper_status()
+  if s[4] > 200:
+    gripper_fail("The opening is not known. Call gripper_activate() first.")
+  end
+  return s[4]
+end
+
+def gripper_is_link():
+  local r = gripper_read(gripper_type_register, 1)
+  return r[5] == 2
+end
+
+def gripper_tip(mm):
+  # link gripper: how much farther from the robot the tips are than when closed
+  local x = mm / 10.0
+  if x < 0:
+    x = 0
+  end
+  local i = floor(x)
+  if i > 13:
+    i = 13
+    if x > 14:
+      x = 14
+    end
+  end
+  return gripper_tips[i] + (gripper_tips[i + 1] - gripper_tips[i]) * (x - i)
+end
+
+def gripper_tip_move(from_mm, to_mm):
+  # above 0 = toward the part, below 0 = back. Always 0 for the rail gripper
+  if gripper_is_link():
+    return gripper_tip(from_mm) - gripper_tip(to_mm)
+  end
+  return 0
+end
+
+def gripper_stop():
+  local s = gripper_status()
+  if s[0] == 3:
+    gripper_command(1)                # go = 0: stand still
+  elif s[0] == 1:
+    gripper_command(0)                # a 1 would go on with the activation
+  end
+end

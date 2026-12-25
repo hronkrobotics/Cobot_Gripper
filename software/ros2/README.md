@@ -1,0 +1,95 @@
+# ROS 2 Humble
+
+For OLGA Rail and OLGA Link. Designed, not built, and **not run in ROS yet**. What was checked is at the end.
+
+| Package | Where | What it does |
+|---|---|---|
+| `cobot_gripper_driver` | here | node for the real or the simulated gripper: action, joint states, diagnostics, services |
+| `cobot_gripper_robots` | [../../simulation/robots](../../simulation/robots/README.md) | the robot models, made from the CAD: `rail/`, `link/` |
+
+## Quick start (no gripper needed)
+
+    mkdir -p ~/ws/src && cd ~/ws/src
+    git clone <this repository> cobot_gripper
+    pip install ./cobot_gripper/software/host
+    cd .. && rosdep install --from-paths src/cobot_gripper/software/ros2 src/cobot_gripper/simulation/robots --ignore-src -y
+    colcon build --base-paths src/cobot_gripper/software/ros2 src/cobot_gripper/simulation/robots
+    source install/setup.bash
+
+    ros2 launch cobot_gripper_driver gripper.launch.py port:=sim:link view:=link
+
+In a second terminal:
+
+    ros2 service call /cobot_gripper/activate std_srvs/srv/Trigger
+    ros2 action send_goal /cobot_gripper/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.05, max_effort: 15.0}}"
+
+For the rail gripper: `port:=sim view:=rail`.
+
+**The model folders `rail/` and `link/` come from the CAD.** If one is missing: `python mechanical/cadkit/export_robot.py rail` (or `link`). Without it the action works, only `joint_states` stays empty. If you do not want the whole repository in the workspace, copy the one folder: `cp -r simulation/robots ~/ws/src/cobot_gripper_robots`.
+
+## First grip with a real gripper
+
+1. Home it on the PC, once after the assembly: `cobot-gripper -p /dev/ttyACM0 home rail` (or `home link`). The node never does this, because somebody must look at the pads.
+2. `ros2 launch cobot_gripper_driver gripper.launch.py port:=/dev/ttyACM0 view:=rail`
+3. Call activate and send a goal, as above.
+
+| Connection | `port:=` |
+|---|---|
+| USB cable to the gripper, its 5 V wire cut (see [../host](../host/README.md)) | `/dev/ttyACM0` (default) |
+| USB to RS485 adapter | `/dev/ttyUSB0` |
+| UR e-Series tool port, URCap forwarder | `socket://ROBOT_IP:54321` |
+| the same through the UR driver with `use_tool_communication:=true` | `/tmp/ttyUR` |
+| simulated | `sim`, `sim:link`, or `socket://127.0.0.1:5020` with `cobot-gripper sim link --part 60` |
+
+The wrist port of a Dobot V3 controller is not a serial device for the PC. Use the USB cable or a USB to RS485 adapter there.
+If the port is not allowed: `sudo usermod -aG dialout $USER`, then log in again.
+
+## The driver
+
+| Name | Type | Notes |
+|---|---|---|
+| `/cobot_gripper/activate` | service, `std_srvs/Trigger` | once after power on. Does not open the fingers, a held part stays held |
+| `/cobot_gripper/stop` | service, `std_srvs/Trigger` | the fingers stand still, a grip stays a grip, a running goal is aborted |
+| `/cobot_gripper/park` | service, `std_srvs/Trigger` | the empty hand goes to where it may wait for ever. **Call it before a long break, before you switch the robot off, and before you press the stop button on purpose.** OLGA Link then stays open without power. OLGA Rail cannot do that, the answer says so. Refused while a part is held |
+| `/cobot_gripper/gripper_cmd` | action, `control_msgs/GripperCommand` | `position` = opening in **meters**, `max_effort` = N on each finger, 5 to 100, 0 = use the parameter `force` |
+| `/joint_states` | `sensor_msgs/JointState` | the leading joint, and those that do not follow it by a fixed ratio. `robot_state_publisher` adds the others |
+| `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | once per second: state, fault and its reason, supply voltage, temperature, type, and as yes or no `holding`, `part_lost`, `limited`, `parked`, `heat_warning`, `switch_off_24v`. Also `heat` in %, `wait_opening` and `possible_force`. **Watch `holding` and `part_lost` while the arm carries a part:** the result of the goal is older |
+
+The action has no field for speed or for the width of the part. They are parameters and count for the next goal:
+
+    ros2 param set /cobot_gripper speed 100.0
+    ros2 param set /cobot_gripper part_width 60.0
+
+A goal succeeds when the fingers reach the opening (`reached_goal`) or hold a part (`stalled`). It is aborted by a newer goal, the stop service, a fault, something in the way while opening, or a lost connection. `effort` in the result is the force on each finger, calculated from the motor current. Nothing measures it. It is less than you asked for if the part is too wide for that force or the motor is warm, `limited` is then `yes`.
+
+**Level ERROR with the text "SWITCH THE 24 V OF THE GRIPPER OFF NOW":** the brake on the gripper board is broken and gets very hot. The node cannot switch the 24 V. Let your robot program do it when it sees `switch_off_24v` = `yes`, for example with the `set_io` service of the UR driver.
+
+All parameters with their units are in `cobot_gripper_driver/config/gripper.yaml`.
+
+## On a robot arm
+
+The root link of the model is `flange`, all joints are 0 when the gripper is closed, `tcp` is between the fingertips when closed. The tips of OLGA Link move about 20 mm toward the robot while it opens fully, and forward again while it closes. The model does that by itself. For your own sums: `cobot_gripper.geometry.tip_height()`. Mass and center of mass for the robot: `cobot-gripper load link`.
+
+**Many arms already have a link called `flange`, the one of the UR packages for example.** To only look at both together, start a second `robot_state_publisher` with the parameter `frame_prefix: gripper/` and tie them:
+
+    ros2 run tf2_ros static_transform_publisher --frame-id tool0 --child-frame-id gripper/flange
+
+For MoveIt you need one model: copy the URDF, rename its `flange` to `gripper_flange`, include it in the xacro of your robot and add a fixed joint from `tool0` to it.
+
+MoveIt sends the value of the leading joint, not the opening. Set `goal_is_joint: true` in the config file and use the leading joint, marked with `"lead": true` in `rail.json` or `link.json`:
+
+    moveit_simple_controller_manager:
+      controller_names: [cobot_gripper]
+      cobot_gripper:
+        type: GripperCommand
+        action_ns: gripper_cmd
+        default: true
+        joints: [jawR_joint]     # rail gripper. For the link gripper look into link.json
+
+Let the setup assistant switch off collision checks between the gripper's own links.
+
+## What was checked
+
+* The node with stand-ins for `rclpy` and the messages, against the simulated gripper, both types: `python -m pytest cobot_gripper_driver`.
+* If the models are there, the same command also checks that the joint names and limits in the tables fit the URDF, and that all meshes exist.
+* Launch files, XML and YAML were only parsed. Building with colcon, RViz and MoveIt are **not tested**.
