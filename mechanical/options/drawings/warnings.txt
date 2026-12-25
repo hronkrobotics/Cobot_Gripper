@@ -1,0 +1,1 @@
+UR Adapter: hole 1 x Ø26.8 at (0, 0): its circle is not closed, it cuts the outline or another pocket. Meant?
