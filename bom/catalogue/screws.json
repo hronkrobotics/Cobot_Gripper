@@ -123,7 +123,7 @@
   ],
   "drawing": "https://www.mcmaster.com/91294A034/",
   "standard": "https://www.fasteners.eu/standards/ISO/10642/",
-  "notes": "CAD ERROR in the Rail Motor Plate: the 3 screws in the motor ring get only 0.1 mm of thread, because the maker CAD has a 3 mm clearance hole before the thread. These 3 become m2.5x8_csk with the head 0.35 proud, as in Link, and the Front Shell needs a small pocket over the head at (-10.0, 21.5). The 3 screws of the hub stay M2.5 x 6 (3.9 mm of thread), so this line stays, with 3 pieces.",
+  "notes": "Not used by the finished hands, both take M2.5 x 8 at the motor. Kept for the record.",
   "counts_today": {
    "link": 0,
    "rail": 6,
@@ -917,7 +917,7 @@
   ],
   "drawing": "https://www.mcmaster.com/91294A192/",
   "standard": "https://www.fasteners.eu/standards/ISO/10642/",
-  "notes": "With the camera bracket these four become m4x16_csk. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD. M4 x 10 does the same without a camera. CAD ERROR in Link: the slot in the ears of the Front Shell is 2.15 wide instead of 4.3, so the two front screws do not pass.",
+  "notes": "Not used by the finished hands, the side screws are M4 x 10 (S11), or M4 x 16 (S13) with the camera bracket. Kept for the record.",
   "counts_today": {
    "link": 4,
    "rail": 4,

@@ -500,7 +500,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "Order 1 for each gripper that stays built; 1 has the lowest total. A second piece adds only about half",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. The 6 H7 dowel hole and the 31.5 recess (+0.1) need care: order the hole 5.8 and ream it at home",
@@ -567,7 +567,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "1 has the lowest total; 3 cost about a quarter more in the Komacut example",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. For 12 h6 (0 to -0.011) order 12.0 to 11.98 on the drawing and check; retaining compound fills up to its rated gap",
@@ -634,7 +634,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "2, one part number for both sides. This is the need of one gripper and the lowest total",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. Tight: cross groove 6.05 +0.05, plate 5.0 +/-0.05, height 22.2 +/-0.05",
@@ -701,7 +701,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "1 has the lowest total",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. Grooves 13.10 +/-0.05 before the finish; hard anodize 0.05 takes about 0.05 from the groove width (half of the layer grows on each wall)",
@@ -768,7 +768,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "2 equal pieces, one part number. The builder turns one over and cuts the three M4 countersinks at home, so left and right come from the same part",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. Pin holes 8 and 5 need +0.01 to +0.03 after anodizing: order them small and ream at home, or mark 0.02",
@@ -835,7 +835,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "1 has the lowest total",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLC sheet metal: cut 0.1, general 0.2 mm (plus or minus); smallest hole 1 mm and at least half the thickness; alloy 5052 only, no 6061",
@@ -902,7 +902,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "1 has the lowest total",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLC sheet metal: cut 0.1, general 0.2 mm (plus or minus); smallest hole 1 mm and at least half the thickness; alloy 5052 only, no 6061",
@@ -969,7 +969,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "1 has the lowest total, or print it",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLC sheet metal: cut 0.1, general 0.2 mm (plus or minus); smallest hole 1 mm and at least half the thickness; alloy 5052 only, no 6061. The two slits are 1.5 wide, equal to the thickness, which is allowed",
@@ -1036,7 +1036,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "0 for the CR3. 1 for a UR20 or UR30",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. 50 recess +0.1 and 6 H7 need care, ream the hole at home",
@@ -1103,7 +1103,7 @@
     "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
    }
   ],
-  "drawing": "project CAD drawing (STEP + 2D PDF), to be made",
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
   "best_quantity": "4 pieces for one gripper, 8 for both, one drawing. Order them together with the Motor Plate",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLC sheet metal: cut 0.1, general 0.2 mm (plus or minus); smallest hole 1 mm and at least half the thickness; alloy 5052 only, no 6061",
