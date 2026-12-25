@@ -1,0 +1,11 @@
+mujoco==4.2.0
+numpy
+scipy
+shapely
+pandas
+matplotlib
+pillow
+imageio-ffmpeg
+trimesh
+manifold3d
+build123d

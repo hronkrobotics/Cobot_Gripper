@@ -1,0 +1,94 @@
+part,case,what,value,unit,limit,result,info
+hard,50 N at the tip,"deflection at the load, bolted on the seat",0.4054,mm,,,solved True
+hard,50 N at the tip,largest tension,5.9826,MPa,10.0,pass,"at x 3.2, z 41.1"
+hard,50 N at the tip,largest compression,8.7209,MPa,10.0,pass,"at x 18.8, z 10.0"
+hard,50 N at the tip,"deflection, beam theory, foot held",0.293,mm,,,
+hard,50 N at the tip,"largest stress, beam theory",6.421,MPa,10.0,pass,
+hard,50 N in the middle,"deflection at the load, bolted on the seat",0.0685,mm,,,solved True
+hard,50 N in the middle,largest tension,2.3845,MPa,10.0,pass,"at x 20.5, z 0.5"
+hard,50 N in the middle,largest compression,6.5776,MPa,10.0,pass,"at x 18.8, z 10.0"
+hard,"50 N at the tip, from behind","deflection at the load, bolted on the seat",0.422,mm,,,solved True
+hard,"50 N at the tip, from behind",largest tension,5.8504,MPa,10.0,pass,"at x 9.3, z 42.1"
+hard,"50 N at the tip, from behind",largest compression,5.9331,MPa,10.0,pass,"at x 3.2, z 41.1"
+foot,tip,force reached,40.5649,N,,,"4369 nodes, 6 s"
+foot,tip,"travel at 20 N, real foot held by the shell",1.7282,mm,,,
+foot,tip,"travel at 20 N, walls clamped at z = 13 (beam model)",1.536,mm,,,
+foot,tip,"travel at 40 N, real foot held by the shell",3.5981,mm,,,
+foot,tip,"travel at 40 N, walls clamped at z = 13 (beam model)",3.0401,mm,,,
+foot,tip,peak strain below z = 13,2.9804,%,15.0,pass,
+foot,tip,peak strain above z = 13,6.062,%,15.0,pass,
+foot,tip,pull of the toe on the lip,85.2687,N,,,
+foot,tip,front of the foot lifts by,0.2036,mm,1.0,pass,
+foot,tip,rear of the foot lifts by,-0.0811,mm,1.0,pass,
+foot,mid,force reached,42.5318,N,,,"4369 nodes, 6 s"
+foot,mid,"travel at 20 N, real foot held by the shell",6.6587,mm,,,
+foot,mid,"travel at 20 N, walls clamped at z = 13 (beam model)",6.5985,mm,,,
+foot,mid,"travel at 40 N, real foot held by the shell",10.4715,mm,,,
+foot,mid,"travel at 40 N, walls clamped at z = 13 (beam model)",10.0687,mm,,,
+foot,mid,peak strain below z = 13,3.5599,%,15.0,pass,
+foot,mid,peak strain above z = 13,9.0684,%,15.0,pass,
+foot,mid,pull of the toe on the lip,78.293,N,,,
+foot,mid,front of the foot lifts by,0.1932,mm,1.0,pass,
+foot,mid,rear of the foot lifts by,-0.0324,mm,1.0,pass,
+foot,pull20,force reached,20.7683,N,,,"4369 nodes, 6 s"
+foot,pull20,"travel at 20 N, real foot held by the shell",1.8774,mm,,,
+foot,pull20,"travel at 20 N, walls clamped at z = 13 (beam model)",1.6758,mm,,,
+foot,pull20,largest pull toward the fingertip,27.3337,N,,,"after 5.5 mm, grip force then 39 N, free after 19.0 mm"
+foot,pull20,the same with walls clamped at z = 13 (beam model),29.5217,N,,,
+foot,pull20,peak strain below z = 13,4.8245,%,15.0,pass,
+foot,pull20,peak strain above z = 13,5.4446,%,15.0,pass,
+foot,pull20,pull of the toe on the lip,115.6485,N,,,
+foot,pull20,front of the foot lifts by,0.3761,mm,1.0,pass,
+foot,pull20,rear of the foot lifts by,-0.0945,mm,1.0,pass,
+foot,pull40,force reached,42.0488,N,,,"4369 nodes, 5 s"
+foot,pull40,"travel at 20 N, real foot held by the shell",1.8782,mm,,,
+foot,pull40,"travel at 20 N, walls clamped at z = 13 (beam model)",1.6758,mm,,,
+foot,pull40,"travel at 40 N, real foot held by the shell",3.7183,mm,,,
+foot,pull40,"travel at 40 N, walls clamped at z = 13 (beam model)",3.1667,mm,,,
+foot,pull40,largest pull toward the fingertip,39.5111,N,,,"after 5.5 mm, grip force then 55 N, free after 20.5 mm"
+foot,pull40,the same with walls clamped at z = 13 (beam model),41.0035,N,,,
+foot,pull40,peak strain below z = 13,7.15,%,15.0,pass,
+foot,pull40,peak strain above z = 13,8.4898,%,15.0,pass,
+foot,pull40,pull of the toe on the lip,159.4827,N,,,
+foot,pull40,front of the foot lifts by,0.6138,mm,1.0,pass,
+foot,pull40,rear of the foot lifts by,-0.1162,mm,1.0,pass,
+foot,pull20_b40,force reached,20.276,N,,,"4369 nodes, 7 s"
+foot,pull20_b40,"travel at 20 N, real foot held by the shell",4.8652,mm,,,
+foot,pull20_b40,"travel at 20 N, walls clamped at z = 13 (beam model)",4.5936,mm,,,
+foot,pull20_b40,largest pull toward the fingertip,40.3677,N,,,"after 13.0 mm, grip force then 60 N, free after 36.0 mm"
+foot,pull20_b40,the same with walls clamped at z = 13 (beam model),44.0593,N,,,
+foot,pull20_b40,peak strain below z = 13,7.6797,%,15.0,pass,
+foot,pull20_b40,peak strain above z = 13,9.1764,%,15.0,pass,
+foot,pull20_b40,pull of the toe on the lip,170.2292,N,,,
+foot,pull20_b40,front of the foot lifts by,0.6734,mm,1.0,pass,
+foot,pull20_b40,rear of the foot lifts by,-0.1213,mm,1.0,pass,
+foot,pull20_b80,force reached,20.2543,N,,,"4369 nodes, 11 s"
+foot,pull20_b80,"travel at 20 N, real foot held by the shell",3.1111,mm,,,
+foot,pull20_b80,"travel at 20 N, walls clamped at z = 13 (beam model)",2.7869,mm,,,
+foot,pull20_b80,largest pull toward the fingertip,14.9121,N,,,"after 33.0 mm, grip force then 31 N, free after 55.0 mm"
+foot,pull20_b80,the same with walls clamped at z = 13 (beam model),15.2322,N,,,
+foot,pull20_b80,peak strain below z = 13,3.357,%,15.0,pass,
+foot,pull20_b80,peak strain above z = 13,4.1965,%,15.0,pass,
+foot,pull20_b80,pull of the toe on the lip,91.395,N,,,
+foot,pull20_b80,front of the foot lifts by,0.2372,mm,1.0,pass,
+foot,pull20_b80,rear of the foot lifts by,-0.0798,mm,1.0,pass,
+shell,bolted only,"largest tension, no grip force, bolt 550 N",0.7063,MPa,10.0,pass,"at x 8.1, z 4.1, solved True"
+shell,bolted only,"largest compression, no grip force, bolt 550 N",5.5527,MPa,10.0,pass,"at x 9.2, z 3.3, solved True"
+shell,tip,"largest tension, 41 N on the finger, bolt 550 N",7.546,MPa,10.0,pass,"at x 27.0, z 9.9, solved True"
+shell,tip,"largest compression, 41 N on the finger, bolt 550 N",4.2614,MPa,10.0,pass,"at x 35.8, z 11.1, solved True"
+shell,tip,top of the shell moves back by,0.2975,mm,,,
+shell,mid,"largest tension, 43 N on the finger, bolt 550 N",6.3234,MPa,10.0,pass,"at x 8.7, z 3.9, solved True"
+shell,mid,"largest compression, 43 N on the finger, bolt 550 N",3.2281,MPa,10.0,pass,"at x 11.9, z 5.9, solved True"
+shell,mid,top of the shell moves back by,0.1093,mm,,,
+shell,pull20,"largest tension, 21 N on the finger, bolt 550 N",9.0348,MPa,16.0,pass,"at x 8.7, z 3.9, solved True"
+shell,pull20,"largest compression, 21 N on the finger, bolt 550 N",3.7331,MPa,16.0,pass,"at x 35.8, z 11.1, solved True"
+shell,pull20,top of the shell moves back by,0.2577,mm,,,
+shell,pull40,"largest tension, 42 N on the finger, bolt 550 N",12.4802,MPa,16.0,pass,"at x 8.8, z 3.9, solved True"
+shell,pull40,"largest compression, 42 N on the finger, bolt 550 N",4.9535,MPa,16.0,pass,"at x 35.8, z 11.1, solved True"
+shell,pull40,top of the shell moves back by,0.3717,mm,,,
+shell,pull20_b40,"largest tension, 20 N on the finger, bolt 550 N",13.2297,MPa,16.0,pass,"at x 8.8, z 3.9, solved True"
+shell,pull20_b40,"largest compression, 20 N on the finger, bolt 550 N",5.2262,MPa,16.0,pass,"at x 35.8, z 11.1, solved True"
+shell,pull20_b40,top of the shell moves back by,0.3968,mm,,,
+shell,pull20_b80,"largest tension, 20 N on the finger, bolt 550 N",7.0523,MPa,16.0,pass,"at x 8.7, z 3.9, solved True"
+shell,pull20_b80,"largest compression, 20 N on the finger, bolt 550 N",3.1706,MPa,16.0,pass,"at x 12.4, z 6.0, solved True"
+shell,pull20_b80,top of the shell moves back by,0.1998,mm,,,

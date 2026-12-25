@@ -1,0 +1,7 @@
+case,travel20_beam,slide_beam,travel20_solid,grip_solid,slide_solid,below50_beam,below50_solid,stopped_early,sec
+"tip: 20 mm bar, centre 12 mm below the tip",1.9997,13.7248,1.9997,19.9638,13.3855,25.4181,24.9368,False,7.8511
+"deep: 20 mm bar, centre 20 mm below the tip",2.4038,11.046,2.4038,19.9729,11.9115,,,,2.493
+"deep: 20 mm bar, centre 28 mm below the tip",2.1858,7.9726,2.1435,19.999,8.3252,,,,3.5046
+"tip: 40 mm bar, centre 22 mm below the tip",2.3799,10.9612,2.3876,19.9996,10.9987,32.3373,35.5759,False,6.216
+"deep: 40 mm bar, centre 30 mm below the tip",2.0933,7.4,2.036,19.9895,8.0461,,,,4.2531
+"tip: 80 mm bar, centre 42 mm below the tip",0.224,1.9928,0.2872,19.9684,2.9415,31.7013,32.394,False,13.2977

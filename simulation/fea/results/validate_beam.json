@@ -1,0 +1,399 @@
+{
+ "title": "Cantilever 100 x 10 x 10 mm, 10 N",
+ "note": "Calculated, not measured. Linear statics: small movement, no plastic flow, no contact.",
+ "units": "mm, N, MPa, g, mJ",
+ "bodies": {
+  "bar": {
+   "material": {
+    "name": "test material E 3500",
+    "E": 3500.0,
+    "nu": 0.35,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 16,
+    "source": "given in the script"
+   },
+   "mass_g": 27.0,
+   "volume_mm3": 10000.0,
+   "cad_volume_mm3": 10000.0
+  }
+ },
+ "supports": [
+  {
+   "name": "clamped end",
+   "kind": "fix",
+   "area_mm2": 100.0,
+   "where": "Plane(x=0)"
+  }
+ ],
+ "loads": [
+  {
+   "name": "tip force",
+   "case": "load",
+   "kind": "force",
+   "F_N": [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    100.0,
+    5.0,
+    5.0
+   ],
+   "where": "Plane(x=100)"
+  }
+ ],
+ "near_mm": 2.5,
+ "meshes": [
+  {
+   "elements": 3586,
+   "unknowns": 19503,
+   "size_mm": 2.5,
+   "seconds": 0.768,
+   "straightened": 0
+  },
+  {
+   "elements": 10027,
+   "unknowns": 50121,
+   "size_mm": 2.5,
+   "seconds": 1.65,
+   "straightened": 0
+  }
+ ],
+ "contact": {},
+ "filled_holes": {},
+ "bonded_over_a_gap": {},
+ "cases": {
+  "load": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 5.672,
+      "at": [
+       4.03,
+       7.88,
+       10.0
+      ],
+      "body": "bar"
+     },
+     {
+      "value": 5.672,
+      "at": [
+       4.83,
+       6.08,
+       0.0
+      ],
+      "body": "bar"
+     },
+     {
+      "value": 5.342,
+      "at": [
+       10.69,
+       0.0,
+       10.0
+      ],
+      "body": "bar"
+     },
+     {
+      "value": 5.186,
+      "at": [
+       13.49,
+       0.0,
+       0.0
+      ],
+      "body": "bar"
+     }
+    ],
+    "support": [
+     {
+      "value": 7.984,
+      "at": [
+       0.0,
+       10.0,
+       0.0
+      ],
+      "body": "bar"
+     },
+     {
+      "value": 7.863,
+      "at": [
+       0.0,
+       0.0,
+       10.0
+      ],
+      "body": "bar"
+     },
+     {
+      "value": 6.131,
+      "at": [
+       0.51,
+       0.0,
+       0.0
+      ],
+      "body": "bar"
+     },
+     {
+      "value": 6.054,
+      "at": [
+       0.53,
+       10.0,
+       10.0
+      ],
+      "body": "bar"
+     }
+    ],
+    "corner": []
+   },
+   "used": {
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.3545,
+       "MPa": 5.672,
+       "allowed_MPa": 16,
+       "at": [
+        4.03,
+        7.88,
+        10.0
+       ],
+       "body": "bar",
+       "rim": false
+      },
+      {
+       "share": 0.3545,
+       "MPa": 5.672,
+       "allowed_MPa": 16,
+       "at": [
+        4.83,
+        6.08,
+        0.0
+       ],
+       "body": "bar",
+       "rim": false
+      },
+      {
+       "share": 0.3339,
+       "MPa": 5.342,
+       "allowed_MPa": 16,
+       "at": [
+        10.69,
+        0.0,
+        10.0
+       ],
+       "body": "bar",
+       "rim": false
+      }
+     ],
+     "support": [
+      {
+       "share": 0.499,
+       "MPa": 7.984,
+       "allowed_MPa": 16,
+       "at": [
+        0.0,
+        10.0,
+        0.0
+       ],
+       "body": "bar",
+       "rim": false
+      },
+      {
+       "share": 0.4915,
+       "MPa": 7.863,
+       "allowed_MPa": 16,
+       "at": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "body": "bar",
+       "rim": false
+      },
+      {
+       "share": 0.3832,
+       "MPa": 6.131,
+       "allowed_MPa": 16,
+       "at": [
+        0.51,
+        0.0,
+        0.0
+       ],
+       "body": "bar",
+       "rim": false
+      }
+     ],
+     "corner": []
+    }
+   },
+   "probes": {
+    "top 30": {
+     "at": [
+      30.0,
+      5.0,
+      10.0
+     ],
+     "body": "bar",
+     "u_mm": [
+      0.04322,
+      2.027e-06,
+      -0.1394
+     ],
+     "u_total_mm": 0.146,
+     "von_mises_MPa": 4.199,
+     "stress_MPa": {
+      "xx": 4.199,
+      "yy": 2.731e-06,
+      "zz": 0.0002163,
+      "xy": 0.0005222,
+      "yz": -6.477e-07,
+      "zx": -0.002946
+     }
+    },
+    "top 60": {
+     "at": [
+      60.0,
+      5.0,
+      10.0
+     ],
+     "body": "bar",
+     "u_mm": [
+      0.07151,
+      4.57e-06,
+      -0.4931
+     ],
+     "u_total_mm": 0.4983,
+     "von_mises_MPa": 2.399,
+     "stress_MPa": {
+      "xx": 2.4,
+      "yy": 0.0003027,
+      "zz": 0.0003723,
+      "xy": 6.221e-05,
+      "yz": 5.617e-05,
+      "zx": -0.003181
+     }
+    }
+   },
+   "largest_free_MPa": {
+    "bar": 5.672
+   },
+   "largest_displacement_mm": {
+    "value": 1.144,
+    "at": [
+     100.0,
+     5.11,
+     0.0
+    ]
+   },
+   "strain_energy_mJ": 5.704,
+   "stiffness": {
+    "tip force": {
+     "force_N": 10.0,
+     "moves_mm": 1.141,
+     "N_per_mm": 8.766
+    }
+   },
+   "reactions": {
+    "supports": {
+     "clamped end": {
+      "F_N": [
+       0.0,
+       0.0,
+       10.0
+      ],
+      "M_Nmm": [
+       0.0,
+       -1000.0,
+       0.0
+      ],
+      "about": [
+       0.0,
+       5.0,
+       5.0
+      ]
+     }
+    },
+    "load_sum_N": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "support_sum_N": [
+     0.0,
+     -0.0,
+     10.0
+    ],
+    "rest_N": 4.5e-10,
+    "rest_moment_Nmm": 1.3e-08
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 5.825,
+     "finer": 5.672,
+     "change_percent": -2.63
+    },
+    "von Mises max, support": {
+     "first": 6.024,
+     "finer": 7.984,
+     "change_percent": 24.55
+    },
+    "used strength, von Mises": {
+     "first": 0.3641,
+     "finer": 0.3545,
+     "change_percent": -2.64
+    },
+    "largest displacement": {
+     "first": 1.142,
+     "finer": 1.144,
+     "change_percent": 0.17
+    },
+    "strain energy": {
+     "first": 5.696,
+     "finer": 5.704,
+     "change_percent": 0.14
+    },
+    "top 30: movement": {
+     "first": 0.1455,
+     "finer": 0.146,
+     "change_percent": 0.34
+    },
+    "top 30: stress": {
+     "first": 4.2,
+     "finer": 4.199,
+     "change_percent": -0.02
+    },
+    "top 60: movement": {
+     "first": 0.4974,
+     "finer": 0.4983,
+     "change_percent": 0.18
+    },
+    "top 60: stress": {
+     "first": 2.4,
+     "finer": 2.399,
+     "change_percent": -0.04
+    }
+   },
+   "verdict": {
+    "judged_by": "von Mises",
+    "found_MPa": 5.672,
+    "allowed_MPa": 16,
+    "margin": 2.82,
+    "at": [
+     4.03,
+     7.88,
+     10.0
+    ],
+    "body": "bar",
+    "ok": true,
+    "mesh_change_percent": -2.64,
+    "mesh_ok": true
+   }
+  }
+ },
+ "warnings": []
+}

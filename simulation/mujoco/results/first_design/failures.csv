@@ -1,0 +1,34 @@
+seed,pick,part,what,cause
+293,4,pin,pick failed,closed on nothing
+287,,cube,part not moved,no free grip
+287,,print,part not moved,no free grip
+287,,bar,part not moved,no free grip
+287,,pin,part not moved,no free grip
+287,,roller,part not moved,no free grip
+287,,rod,part not moved,no free grip
+287,,ring,part not moved,no free grip
+287,,bottle,part not moved,no free grip
+287,,carton,part not moved,no free grip
+288,,cube,part not moved,no free grip
+288,,roller,part not moved,no free grip
+294,,cube,part not moved,no free grip
+294,,block,part not moved,no free grip
+294,,bar,part not moved,no free grip
+294,,pin,part not moved,no free grip
+294,,rod,part not moved,no free grip
+294,,tube,part not moved,no free grip
+294,,bottle,part not moved,no free grip
+301,,cube,part not moved,no free grip
+301,,block,part not moved,no free grip
+301,,pin,part not moved,no free grip
+301,,bottle,part not moved,no free grip
+307,,rod,part not moved,not in the target bin at the end
+312,,bar,part not moved,no free grip
+319,,block,part not moved,no free grip
+319,,print,part not moved,no free grip
+319,,bar,part not moved,no free grip
+319,,pin,part not moved,no free grip
+319,,roller,part not moved,no free grip
+319,,rod,part not moved,no free grip
+319,,bottle,part not moved,no free grip
+319,,carton,part not moved,no free grip

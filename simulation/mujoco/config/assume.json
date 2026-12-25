@@ -1,0 +1,15 @@
+{
+  "_about": "Numbers of the two OLGA grippers that no drawing gives. ASSUMED or taken from the calculations of the studies, nothing is measured. from_cad.py uses them only where motion.json, params.py or calc.py say nothing.",
+  "link": {
+    "efficiency": 0.93, "drag_Nm": 0.1,
+    "play_mm": 0.5, "_play": "free play of one fingertip when the springs do not press, mm. Study L4: 0.46 to 0.77. The springs take it up as long as nobody pulls harder than they do",
+    "stiffness_N_mm": [[0, 143], [140, 96]], "_stiffness": "one fingertip against the cam. Study L4: 0.35 mm at 50 N closed, 0.52 open",
+    "spring": [[0, 25.7], [140, 48]], "torque_limit": [[0, 1.5], [140, 1.5]], "overtravel_mm": 2.5
+  },
+  "rail": {
+    "efficiency": 0.95, "drag_Nm": 0.136, "_drag": "0.1 N m back-drive torque of the motor plus 1.5 N of rail drag on each jaw at 12 mm",
+    "play_mm": 0.17, "_play": "study R2, springs not pressing: 0.17 at most",
+    "stiffness_N_mm": [[0, 238], [140, 238]], "_stiffness": "study R2: 0.21 mm at 50 N, without the finger",
+    "spring": [[0, 25.5], [70, 37], [140, 49]], "torque_limit": [[0, 1.5], [140, 1.5]], "overtravel_mm": 1.0
+  }
+}

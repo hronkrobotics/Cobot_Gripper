@@ -1,0 +1,86 @@
+{
+ "gripper": "link",
+ "before_fingers": "fingers",
+ "fingers": "fingers_v1",
+ "bin": "shallow",
+ "status": "study version, not the final design",
+ "runs": 40,
+ "seeds": "360 to 399",
+ "before": {
+  "parts_moved": {
+   "good": 371,
+   "of": 480,
+   "pct": 77.3,
+   "ci95": [
+    73.3,
+    80.8
+   ]
+  },
+  "parts_moved_ci95_runs_resampled": [
+   71.0,
+   83.1
+  ],
+  "bins_emptied": {
+   "good": 5,
+   "of": 40,
+   "pct": 12.5,
+   "ci95": [
+    5.5,
+    26.1
+   ]
+  },
+  "grips": {
+   "good": 372,
+   "of": 374,
+   "pct": 99.5,
+   "ci95": [
+    98.1,
+    99.9
+   ]
+  },
+  "pushes": 290,
+  "arm_stops": 0
+ },
+ "after": {
+  "parts_moved": {
+   "good": 406,
+   "of": 480,
+   "pct": 84.6,
+   "ci95": [
+    81.1,
+    87.5
+   ]
+  },
+  "parts_moved_ci95_runs_resampled": [
+   78.8,
+   89.8
+  ],
+  "bins_emptied": {
+   "good": 15,
+   "of": 40,
+   "pct": 37.5,
+   "ci95": [
+    24.2,
+    53.0
+   ]
+  },
+  "grips": {
+   "good": 406,
+   "of": 408,
+   "pct": 99.5,
+   "ci95": [
+    98.2,
+    99.9
+   ]
+  },
+  "pushes": 285,
+  "arm_stops": 0
+ },
+ "parts_per_run": 0.88,
+ "ci95": [
+  0.3,
+  1.4
+ ],
+ "empty_only_after": 12,
+ "empty_only_before": 2
+}

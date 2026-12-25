@@ -1,0 +1,26 @@
+check,model,reference,unit,error,error_kind,limit,result,info
+"chosen finger, 20 mm bar at 20.0 N: wrap angle",13.721551,13.492286,deg,0.229265,absolute,3.0,pass,"3885 solid nodes, 15 s"
+"chosen finger, 20 mm bar at 20.0 N: contact length",2.388758,2.513183,mm,0.124425,absolute,2.0,pass,
+"chosen finger, 20 mm bar at 20.0 N: pull-out force",29.521654,32.049944,N,0.078886,relative,0.1,pass,
+"chosen finger, 40 mm bar at 20.0 N: wrap angle",45.399614,47.921995,deg,2.522381,absolute,3.0,pass,"3885 solid nodes, 37 s"
+"chosen finger, 40 mm bar at 20.0 N: contact length",11.511904,10.981409,mm,0.530495,absolute,2.0,pass,
+"chosen finger, 40 mm bar at 20.0 N: pull-out force",44.059261,50.027523,N,0.1193,relative,0.1,FAIL,
+"chosen finger, 80 mm bar at 20.0 N: wrap angle",6.914605,6.712336,deg,0.202269,absolute,3.0,pass,"3885 solid nodes, 32 s"
+"chosen finger, 80 mm bar at 20.0 N: contact length",4.825786,4.989978,mm,0.164192,absolute,2.0,pass,
+"chosen finger, 80 mm bar at 20.0 N: pull-out force",15.23221,16.123671,N,0.055289,relative,0.1,pass,
+"current finger, 20 mm bar at 20.0 N: wrap angle",12.869542,9.752459,deg,3.117083,absolute,3.0,FAIL,"4873 solid nodes, 18 s"
+"current finger, 20 mm bar at 20.0 N: contact length",2.241286,2.154421,mm,0.086865,absolute,2.0,pass,
+"current finger, 20 mm bar at 20.0 N: pull-out force",17.085172,14.556249,N,0.173735,relative,0.1,FAIL,
+"current finger, 40 mm bar at 20.0 N: wrap angle",3.376173,6.352078,deg,2.975905,absolute,3.0,pass,"4873 solid nodes, 24 s"
+"current finger, 40 mm bar at 20.0 N: contact length",1.198678,2.751138,mm,1.55246,absolute,2.0,pass,
+"current finger, 40 mm bar at 20.0 N: pull-out force",24.850526,22.652542,N,0.09703,relative,0.1,pass,
+"current finger, 80 mm bar at 20.0 N: wrap angle",5.167962,5.046836,deg,0.121126,absolute,3.0,pass,"4873 solid nodes, 40 s"
+"current finger, 80 mm bar at 20.0 N: contact length",3.606708,4.076302,mm,0.469594,absolute,2.0,pass,
+"current finger, 80 mm bar at 20.0 N: pull-out force",38.488236,37.787879,N,0.018534,relative,0.1,pass,
+"flat block, grip force kept at 20 N: pull",6.0,6.0,N,0.0,relative,0.02,pass,
+"20 mm bar, grip force kept, path walked again: grip force furthest from 20 N",20.0,20.0,N,0.0,relative,0.01,pass,
+"20 mm bar, grip force kept, path walked again: largest pull",15.556496,15.556496,N,0.0,relative,0.01,pass,
+"40 mm bar, grip force kept, path walked again: grip force furthest from 20 N",20.0,20.0,N,0.0,relative,0.01,pass,
+"40 mm bar, grip force kept, path walked again: largest pull",15.191006,15.191006,N,0.0,relative,0.01,pass,
+"80 mm bar, grip force kept, path walked again: grip force furthest from 20 N",20.0,20.0,N,0.0,relative,0.01,pass,
+"80 mm bar, grip force kept, path walked again: largest pull",13.219101,13.219101,N,0.0,relative,0.01,pass,

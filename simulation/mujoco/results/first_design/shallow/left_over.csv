@@ -1,0 +1,11 @@
+seed,part,in_the_way,another_part_on_top
+362,block,the bin wall,False
+362,bar,the bin wall,False
+362,rod,other parts,True
+378,bar,the bin wall,False
+379,print,the bin wall,False
+379,bottle,the bin wall,False
+379,carton,"a wall on one side, a part on the other. One of them gone would be enough",False
+383,print,the bin wall,False
+391,cube,"a wall on one side, a part on the other. One of them gone would be enough",False
+391,roller,"a wall on one side, a part on the other. One of them gone would be enough",False

@@ -1,0 +1,23 @@
+{
+  "_about": "Parts to pick. Sizes in mm. box: x y z, cyl and tube: diameter, (inner diameter), length. mu = pad friction, design values from published pin on disc tests (cardboard 0.20, hard plastic 0.30, steel and aluminium 0.40), not measured on this gripper. thrust_N = screw thrust used for the grip by the first design, pad_N = force of each finger asked from the OLGA grippers.",
+  "materials": {
+    "metal":     {"mu": 0.40, "thrust_N": 253, "pad_N": 50},
+    "plastic":   {"mu": 0.30, "thrust_N": 200, "pad_N": 40},
+    "cardboard": {"mu": 0.20, "thrust_N": 110, "pad_N": 30}
+  },
+  "spread": {"_about": "each run changes every part by up to this much", "size": 0.03, "mass": 0.10, "mu": 0.15},
+  "parts": [
+    {"name": "cube",       "shape": "box",    "size": [30, 30, 30], "mass_g": 73,  "material": "metal",     "color": "p_alu"},
+    {"name": "block",      "shape": "box",    "size": [50, 25, 20], "mass_g": 68,  "material": "metal",     "color": "p_blue"},
+    {"name": "print",      "shape": "box",    "size": [80, 30, 20], "mass_g": 40,  "material": "plastic",   "color": "p_orange"},
+    {"name": "bar",        "shape": "box",    "size": [15, 15, 55], "mass_g": 33,  "material": "metal",     "color": "p_alu"},
+    {"name": "pin",        "shape": "cyl",    "size": [28, 50],     "mass_g": 242, "material": "metal",     "color": "p_steel"},
+    {"name": "slug",       "shape": "cyl",    "size": [45, 56],     "mass_g": 700, "material": "metal",     "color": "p_steel"},
+    {"name": "roller",     "shape": "cyl",    "size": [25, 40],     "mass_g": 28,  "material": "plastic",   "color": "p_white"},
+    {"name": "rod",        "shape": "cyl",    "size": [18, 62],     "mass_g": 43,  "material": "metal",     "color": "p_red"},
+    {"name": "tube",       "shape": "tube",   "size": [32, 25, 62], "mass_g": 27,  "material": "plastic",   "color": "p_grey"},
+    {"name": "ring",       "shape": "tube",   "size": [42, 34, 26], "mass_g": 98,  "material": "metal",     "color": "p_brass"},
+    {"name": "bottle",     "shape": "bottle", "size": [38, 84],     "mass_g": 90,  "material": "plastic",   "color": "p_teal"},
+    {"name": "carton",     "shape": "box",    "size": [55, 42, 25], "mass_g": 20,  "material": "cardboard", "color": "p_card"}
+  ]
+}

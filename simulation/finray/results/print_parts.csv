@@ -1,0 +1,6 @@
+part,minutes,grams,settings
+soft finger,115.2,14.73,"PEBA 90A, 30 mm/s, 3 mm3/s, solid, 0.4 mm nozzle, 0.2 mm layers"
+hard shell,65.0,18.85,"PET-CF, 60 mm/s, 8 mm3/s, solid, 0.4 mm nozzle, 0.2 mm layers"
+hard finger,70.3,21.89,"PET-CF, 60 mm/s, 8 mm3/s, solid, 0.4 mm nozzle, 0.2 mm layers"
+pad,46.2,7.89,"TPU 95A, 30 mm/s, 3 mm3/s, solid, 0.4 mm nozzle, 0.2 mm layers"
+current soft finger,526.4,74.99,"PEBA 90A, same settings, solid, 0.4 mm nozzle, 0.2 mm layers"

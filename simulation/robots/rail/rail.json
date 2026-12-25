@@ -1,0 +1,204 @@
+{
+ "name": "rail",
+ "title": "Rail gripper",
+ "credit": "Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.",
+ "status": "calculated, nothing measured",
+ "openings_mm": [
+  0.0,
+  140.0
+ ],
+ "mass_kg": 1.87999,
+ "mass_table_kg": 1.87999,
+ "motor": {
+  "name": "AK45-10 V3.0 KV75",
+  "hold": 2.43,
+  "rated": 2.5,
+  "peak": 7.0,
+  "inertia": 0.0015733,
+  "friction": 0.1,
+  "noload_rpm": 150.0,
+  "kt_out": 1.2732395447351628,
+  "brake_ohm": 6.199999999999999,
+  "brake_volt": 1.4,
+  "efficiency": 0.95,
+  "kp": 150.0,
+  "joint": "pinion_joint",
+  "actuator": "motor"
+ },
+ "bodies": {
+  "body": "grip_base",
+  "jawR": "jawR",
+  "jawL": "jawL",
+  "finR": "finR",
+  "finL": "finL",
+  "pinion": "pinion",
+  "sprR": "sprR",
+  "sprL": "sprL"
+ },
+ "group_mass_kg": {
+  "body": 1.16862,
+  "jawR": 0.19029,
+  "jawL": 0.2983,
+  "finR": 0.04257,
+  "finL": 0.04257,
+  "pinion": 0.08699,
+  "sprR": 0.02532,
+  "sprL": 0.02532
+ },
+ "joints": {
+  "jawR_joint": {
+   "kind": "slide",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    0.07
+   ],
+   "lead": true,
+   "mimic": false
+  },
+  "jawL_joint": {
+   "kind": "slide",
+   "parent": "grip_base",
+   "limits": [
+    -0.07,
+    0.0
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "pinion_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    5.833333382906846
+   ],
+   "lead": false,
+   "mimic": true
+  }
+ },
+ "link_offset_mm": {
+  "grip_base": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "jawR": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "jawL": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "finR": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "finL": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pinion": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "sprR": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sprL": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ties": {
+  "ratio": [
+   "jawR_joint = 0.2094395 x pinion_joint (mm or degrees)",
+   "jawL_joint = -0.2094395 x pinion_joint (mm or degrees)"
+  ],
+  "loop_points": [],
+  "curves": []
+ },
+ "drag_N": 1.5,
+ "slides": [
+  "jawR_joint",
+  "jawL_joint"
+ ],
+ "springs": [
+  {
+   "joint": "jawR_joint",
+   "stiffness": 328.57142857142844,
+   "ref": -0.07533148319457297,
+   "worst_error_percent": 0.52
+  },
+  {
+   "joint": "jawL_joint",
+   "stiffness": 328.5714285714288,
+   "ref": 0.07533148319457285,
+   "worst_error_percent": 0.52
+  }
+ ],
+ "tcp_mm": 167.5,
+ "pad_centre_mm": 136.7,
+ "stretched": [
+  "sprR",
+  "sprL"
+ ],
+ "fingers": [
+  "finR",
+  "finL"
+ ],
+ "standin_fingers": false,
+ "camera_from_table": false,
+ "camera": [
+  [
+   -1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   -0.891007,
+   -0.45399,
+   54.1
+  ],
+  [
+   0.0,
+   -0.45399,
+   0.891007,
+   61.2
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "contact_shapes": {
+  "grip_base": 22,
+  "jawR": 7,
+  "jawL": 9,
+  "finR": 2,
+  "finL": 2,
+  "pinion": 2,
+  "sprR": 0,
+  "sprL": 0
+ },
+ "biggest_mesh_kB": 285.3,
+ "notes": [
+  "group sprR is a stretched spring: the models show it at its first length, it sits still on body",
+  "group sprL is a stretched spring: the models show it at its first length, it sits still on body",
+  "spring force is the default of the design rules (25 N closed, 48 N open on every finger), not a spring from the table",
+  "no camera in the table: the camera frame is the one of the drawn mount in common/camera.py"
+ ]
+}

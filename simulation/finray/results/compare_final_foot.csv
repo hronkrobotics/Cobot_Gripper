@@ -1,0 +1,4 @@
+case,travel20_clamped,travel20_real_foot,force_end,strain_in_foot
+bar 20 near the tip,1.8668,1.9619,21.8571,0.0088
+bar 20 in the middle,2.3309,2.3664,22.5508,0.0086
+bar 40 near the tip,2.3799,2.4361,22.3556,0.0069

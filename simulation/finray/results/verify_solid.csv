@@ -1,0 +1,21 @@
+check,model,reference,unit,error,error_kind,limit,result,info
+"chosen finger, tip: travel at 20 N, beam against solid",1.53605,1.55847,mm,0.014386,relative,0.1,pass,"3885 solid nodes, 4 s"
+"chosen finger, tip: tip moves back at 20 N",1.281361,1.256064,mm,0.025297,absolute,0.5,pass,
+"chosen finger, tip: travel at 40 N, beam against solid",3.040051,3.132077,mm,0.029382,relative,0.1,pass,"3885 solid nodes, 4 s"
+"chosen finger, tip: tip moves back at 40 N",2.592729,2.597393,mm,0.004665,absolute,0.5,pass,
+"chosen finger, mid: travel at 20 N, beam against solid",6.598541,6.424679,mm,0.027062,relative,0.1,pass,"3885 solid nodes, 5 s"
+"chosen finger, mid: tip moves back at 20 N",-0.868573,-0.840373,mm,0.028201,absolute,0.5,pass,
+"chosen finger, mid: travel at 40 N, beam against solid",10.067089,10.16102,mm,0.009244,relative,0.1,pass,"3885 solid nodes, 5 s"
+"chosen finger, mid: tip moves back at 40 N",-2.372396,-2.491111,mm,0.118714,absolute,0.5,pass,
+"chosen finger, b40: travel at 20 N, beam against solid",4.593609,4.724702,mm,0.027746,relative,0.1,pass,"3885 solid nodes, 5 s"
+"chosen finger, b40: tip moves back at 20 N",0.072546,0.04277,mm,0.029776,absolute,0.5,pass,
+"chosen finger, b40: travel at 40 N, beam against solid",5.896634,6.067237,mm,0.028119,relative,0.1,pass,"3885 solid nodes, 5 s"
+"chosen finger, b40: tip moves back at 40 N",0.686439,0.684272,mm,0.002167,absolute,0.5,pass,
+"current finger, tip: travel at 20 N, beam against solid",1.825867,1.862231,mm,0.019527,relative,0.1,pass,"3202 solid nodes, 2 s"
+"current finger, tip: tip moves back at 20 N",1.700877,1.651722,mm,0.049156,absolute,0.5,pass,
+"current finger, tip: travel at 40 N, beam against solid",3.691112,3.653604,mm,0.010266,relative,0.1,pass,"3202 solid nodes, 2 s"
+"current finger, tip: tip moves back at 40 N",3.463114,3.352767,mm,0.110347,absolute,0.5,pass,
+"current finger, mid: travel at 20 N, beam against solid",4.723832,5.022303,mm,0.059429,relative,0.1,pass,"3202 solid nodes, 3 s"
+"current finger, mid: tip moves back at 20 N",-0.789367,-1.219967,mm,0.4306,absolute,0.5,pass,
+"current finger, mid: travel at 40 N, beam against solid",8.040948,8.345955,mm,0.036545,relative,0.1,pass,"3202 solid nodes, 3 s"
+"current finger, mid: tip moves back at 40 N",-2.056672,-2.852599,mm,0.795926,absolute,0.5,FAIL,

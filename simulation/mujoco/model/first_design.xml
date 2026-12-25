@@ -1,0 +1,163 @@
+<mujoco model="gripper">
+  <compiler angle="radian" meshdir="../assets" autolimits="true"/>
+  <option timestep=".001" integrator="implicitfast" cone="elliptic" impratio="50" iterations="60" ccd_iterations="100" tolerance="1e-9" gravity="0 0 -9.81"/>
+  <size memory="96M"/>
+  <visual><global offwidth="1600" offheight="1200"/><quality shadowsize="4096"/></visual>
+  <default>
+    <default class="pin"><joint type="hinge" damping=".002" armature="2e-5" frictionloss=".002" solreffriction=".002 1" solimpfriction=".99 .999 .001"/></default>
+    <default class="gvis"><geom contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="gcol"><geom contype="4" conaffinity="3" group="3" mass="0" friction=".3 .003 .0001" condim="3" rgba=".9 .3 .3 .4"/></default>
+    <default class="gpad"><geom contype="4" conaffinity="1" group="3" mass="0" friction=".3 .003 .0001" rgba=".2 .6 .9 .5"/></default>
+    <default class="gline"><geom contype="0" conaffinity="0" group="3" mass="0" rgba=".2 .9 .6 .5"/></default>
+    <default class="grip"><pair condim="4" solref=".004 1" solimp=".99 .999 .001"/></default></default>
+  <asset><mesh name="g_rack_r" file="gripper/rack_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_case_r" file="gripper/case_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_palm_r" file="gripper/palm_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_driver_r" file="gripper/driver_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_driver_l" file="gripper/driver_l.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_follower_r" file="gripper/follower_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_follower_l" file="gripper/follower_l.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_knuckle_r" file="gripper/knuckle_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_knuckle_l" file="gripper/knuckle_l.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_finger_r" file="gripper/finger_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_finger_l" file="gripper/finger_l.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_pad_r" file="gripper/pad_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_pad_l" file="gripper/pad_l.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_c_blade_r" file="gripper/c_blade_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_c_blade_l" file="gripper/c_blade_l.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_c_tip_r" file="gripper/c_tip_r.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="g_c_tip_l" file="gripper/c_tip_l.stl" scale=".001 .001 .001" inertia="shell"/>
+    <material name="g_print" rgba=".115 .12 .13 1" roughness=".62" metallic="0" specular=".25" shininess=".2"/>
+    <material name="g_box" rgba=".17 .18 .195 1" roughness=".55" metallic="0" specular=".25" shininess=".2"/>
+    <material name="g_link" rgba=".80 .81 .82 1" roughness=".5" metallic="0" specular=".3" shininess=".3"/>
+    <material name="g_accent" rgba=".90 .36 .10 1" roughness=".45" metallic="0" specular=".3" shininess=".3"/>
+    <material name="g_pad" rgba=".15 .45 .75 1" roughness=".7" metallic="0" specular=".2" shininess=".1"/>
+    <material name="g_steel" rgba=".72 .73 .75 1" roughness=".32" metallic=".9" specular=".7" shininess=".6"/>
+    <material name="g_alu" rgba=".78 .79 .81 1" roughness=".42" metallic=".85" specular=".6" shininess=".5"/>
+    <material name="g_black" rgba=".045 .045 .05 1" roughness=".5" metallic="0" specular=".3" shininess=".3"/>
+    <material name="g_glass" rgba=".02 .03 .06 1" roughness=".08" metallic="0" specular=".9" shininess=".9"/>
+    <material name="g_pcb" rgba=".03 .22 .13 1" roughness=".5" metallic="0" specular=".3" shininess=".3"/></asset>
+  <worldbody><light pos=".3 -.6 .8" dir="-.3 .6 -.8" type="directional"/>
+    <body name="mount" pos="0 0 0" euler="3.14159265358979 0 0">
+    <body name="grip_base">
+      <inertial pos="0 0.001 0.072" mass="0.745" diaginertia="0.001864611 0.002039438 0.0005236108"/>
+      <site name="flange" size=".003" group="4"/>
+      <site name="tcp" pos="0 0 0.2609" size=".003" group="4"/>
+      <geom class="gvis" type="box" pos="0 0 0.024" size="0.0211 0.0211 0.004" material="g_steel"/>
+<geom class="gvis" type="box" pos="0 0 0.04" size="0.0206 0.0206 0.012" material="g_black"/>
+<geom class="gvis" type="box" pos="0 0 0.056" size="0.0211 0.0211 0.004" material="g_steel"/>
+<geom class="gvis" type="box" pos="0 0 0.063" size="0.0365 0.0225 0.003" material="g_alu"/>
+<geom class="gvis" type="cylinder" fromto="0 0 0.0705 0 0 0.0955" size="0.009" material="g_alu"/>
+<geom class="gvis" type="cylinder" fromto="0 0 0.095 0 0 0.15" size="0.004" material="g_steel"/>
+<geom class="gvis" type="cylinder" fromto="0 0 0.1379962 0 0 0.1431962" size="0.013" material="g_accent"/>
+<geom class="gvis" type="cylinder" fromto="0.042 -0.029 0.0959 0.042 0.029 0.0959" size="0.0042" material="g_steel"/>
+<geom class="gvis" type="cylinder" fromto="0.06448436 -0.029 0.09105713 0.06448436 0.029 0.09105713" size="0.0042" material="g_steel"/>
+<geom class="gvis" type="cylinder" fromto="-0.042 -0.029 0.0959 -0.042 0.029 0.0959" size="0.0042" material="g_steel"/>
+<geom class="gvis" type="cylinder" fromto="-0.06448436 -0.029 0.09105713 -0.06448436 0.029 0.09105713" size="0.0042" material="g_steel"/>
+<geom class="gvis" type="cylinder" fromto="0 0 0 0 0 0.01" size="0.0374" material="g_print"/>
+<geom class="gvis" type="mesh" mesh="g_case_r" material="g_print"/>
+<geom class="gvis" type="mesh" mesh="g_palm_r" material="g_print"/>
+<geom class="gvis" type="box" pos="0 -0.0406 0.0385" size="0.0375 0.0141 0.0275" material="g_box"/>
+<geom class="gvis" type="box" pos="0 -0.0549 0.0385" size="0.031 0.0002 0.0205" material="g_print"/>
+<geom class="gvis" type="cylinder" fromto="-0.0375 -0.04 0.022 -0.052 -0.04 0.022" size="0.0055" material="g_black"/>
+<geom class="gvis" type="box" pos="-0.03775 -0.041 0.047" size="0.00035 0.005 0.003" material="g_accent"/>
+      <geom name="body_low" class="gcol" type="box" pos="0 0 0.0335" size="0.0375 0.0265 0.0325" />
+      <geom name="body_ears" class="gcol" type="box" pos="0 0 0.0935" size="0.077 0.029 0.0155" />
+      <geom name="body_col" class="gcol" type="box" pos="0 0 0.141" size="0.0205 0.0265 0.032" />
+      <body name="ebox"><inertial pos="0 -0.04 0.038" mass="0.11" diaginertia="3.491583e-05 7.929167e-05 5.874917e-05"/>
+        <geom name="body_box" class="gcol" type="box" pos="0 -0.0406 0.0385" size="0.0375 0.0141 0.0275" /></body>
+      <body name="camera"><inertial pos="0 0.082 0.042" mass="0.055" diaginertia="1.936458e-05 9.482917e-06 2.311833e-05"/>
+        <geom class="gvis" type="box" pos="0 0.104131 0.03089316" quat="0.9774159 0.2113248 0 0" size=".019 .019 .0012" material="g_pcb"/>
+<geom class="gvis" type="cylinder" pos="0 0.1008262 0.03817863" quat="0.9774159 0.2113248 0 0" size=".0075 .0085" material="g_black"/>
+<geom class="gvis" type="cylinder" pos="0 0.09793448 0.04455342" quat="0.9774159 0.2113248 0 0" size=".0062 .002" material="g_glass"/>
+<geom class="gvis" type="box" pos="0 0.1057835 0.02725043" quat="0.9774159 0.2113248 0 0" size=".021 .021 .002" material="g_print"/>
+<geom class="gvis" type="box" pos="0 0.02925 0.026" size="0.009 0.00275 0.014" material="g_print"/>
+<geom class="gvis" type="box" pos="0 0.0615 0.0265" euler="-0.13 0 0" size=".008 .0325 .0028" material="g_print"/>
+        <geom name="body_cam" class="gcol" type="box" pos="0 0.1020655 0.03544658" quat="0.9774159 0.2113248 0 0" size=".021 .021 .013"/>
+        <geom name="body_camarm" class="gcol" type="box" pos="0 0.05925 0.027" size="0.009 0.03275 0.005" />
+        <camera name="wrist" pos="0 0.09669516 0.04728547" quat="-0.2113248 0.9774159 0 0" fovy="55"/></body>
+      <body name="rack" pos="0 0 0.00593229">
+        <joint name="rack" type="slide" axis="0 0 1" ref="0.00593229" range="-0.0004 0.02329625" armature="64.15243"
+          frictionloss="10" solreffriction=".002 1" solimpfriction=".9999 .9999 .001"/>
+        <inertial pos="0 0 0.09025" mass="0.056" diaginertia="1.302933e-05 1.592267e-05 9.202667e-06"/>
+        <geom class="gvis" type="mesh" mesh="g_rack_r" material="g_accent"/>
+      </body>
+      <body name="driver_r" pos="0.042 0 0.0959">
+        <joint name="driver_r" class="pin" axis="0 1 0"/>
+        <inertial pos="-0.002 0 0.036" mass="0.065" diaginertia="6.338042e-05 6.234042e-05 6.283333e-06"/>
+        <geom class="gvis" type="mesh" mesh="g_driver_r" material="g_link"/>
+        <geom name="link_r" class="gcol" type="capsule" fromto="0 0 0 0 0 0.084" size=".0105"/>
+        <body name="knuckle_r" pos="0 0 0.084">
+          <joint name="knuckle_r" class="pin" axis="0 1 0"/>
+          <inertial pos="0.008 0 0.005" mass="0.062" diaginertia="1.25085e-05 1.862067e-05 2.182917e-05"/>
+          <geom class="gvis" type="mesh" mesh="g_knuckle_r" material="g_print"/>
+<geom class="gvis" type="cylinder" fromto="0 -0.023 0 0 0.023 0" size="0.0042" material="g_steel"/>
+<geom class="gvis" type="cylinder" fromto="0.02248436 -0.023 -0.004842873 0.02248436 0.023 -0.004842873" size="0.0042" material="g_steel"/>
+          <geom name="knuckle_r" class="gcol" type="box" pos="0.004542182 0 0.002578564" size="0.02694218 0.0195 0.01642144" />
+          <site name="loop_k_r" pos="0.02248436 0 -0.004842873" size=".002" group="4"/>
+          <body name="finger_r" pos="-0.023 0 0.019">
+            <joint name="flex_r" type="slide" axis="1 0 0" stiffness="90000" damping="90" armature="0.25" range="-.004 .004"/>
+            <inertial pos="0.01 0 0.021" mass="0.035" diaginertia="1.333792e-05 1.237833e-05 3.292917e-06"/>
+            <geom class="gvis" type="mesh" mesh="g_finger_r" material="g_print"/>
+<geom class="gvis" type="mesh" mesh="g_pad_r" material="g_pad"/>
+            <geom name="foot_r" class="gcol" type="box" pos="0.0195 0 0.00425" size="0.0165 0.0135 0.00425" />
+            <geom name="blade_r" class="gcol" type="mesh" mesh="g_c_blade_r"/><geom name="tip_r" class="gcol" type="mesh" mesh="g_c_tip_r"/>
+            <geom name="pad_r" class="gpad" type="box" pos="0.0035 0 0.03105" size="0.0035 0.01325 0.03065" />
+            <geom name="line_r_0" class="gline" type="capsule" fromto="0.0015 -0.01175 0.0019 0.0015 -0.01175 0.0602" size="0.0015"/><geom name="line_r_1" class="gline" type="capsule" fromto="0.0015 -0.005875 0.0019 0.0015 -0.005875 0.0602" size="0.0015"/><geom name="line_r_2" class="gline" type="capsule" fromto="0.0015 0 0.0019 0.0015 0 0.0602" size="0.0015"/><geom name="line_r_3" class="gline" type="capsule" fromto="0.0015 0.005875 0.0019 0.0015 0.005875 0.0602" size="0.0015"/><geom name="line_r_4" class="gline" type="capsule" fromto="0.0015 0.01175 0.0019 0.0015 0.01175 0.0602" size="0.0015"/>
+            <site name="pad_r" pos="0 0 0.0312" size=".002" group="4"/>
+          </body>
+        </body>
+      </body>
+      <body name="follower_r" pos="0.06448436 0 0.09105713">
+        <joint name="follower_r" class="pin" axis="0 1 0"/>
+        <inertial pos="0 0 0.042" mass="0.055" diaginertia="5.362958e-05 5.236458e-05 4.931667e-06"/>
+        <geom class="gvis" type="mesh" mesh="g_follower_r" material="g_link"/>
+        <geom name="flink_r" class="gcol" type="capsule" fromto="0 0 0 0 0 0.084" size=".0105"/>
+        <site name="loop_f_r" pos="0 0 0.084" size=".002" group="4"/>
+      </body>
+      <body name="driver_l" pos="-0.042 0 0.0959">
+        <joint name="driver_l" class="pin" axis="0 -1 0"/>
+        <inertial pos="0.002 0 0.036" mass="0.065" diaginertia="6.338042e-05 6.234042e-05 6.283333e-06"/>
+        <geom class="gvis" type="mesh" mesh="g_driver_l" material="g_link"/>
+        <geom name="link_l" class="gcol" type="capsule" fromto="0 0 0 0 0 0.084" size=".0105"/>
+        <body name="knuckle_l" pos="0 0 0.084">
+          <joint name="knuckle_l" class="pin" axis="0 -1 0"/>
+          <inertial pos="-0.008 0 0.005" mass="0.062" diaginertia="1.25085e-05 1.862067e-05 2.182917e-05"/>
+          <geom class="gvis" type="mesh" mesh="g_knuckle_l" material="g_print"/>
+<geom class="gvis" type="cylinder" fromto="0 -0.023 0 0 0.023 0" size="0.0042" material="g_steel"/>
+<geom class="gvis" type="cylinder" fromto="-0.02248436 -0.023 -0.004842873 -0.02248436 0.023 -0.004842873" size="0.0042" material="g_steel"/>
+          <geom name="knuckle_l" class="gcol" type="box" pos="-0.004542182 0 0.002578564" size="0.02694218 0.0195 0.01642144" />
+          <site name="loop_k_l" pos="-0.02248436 0 -0.004842873" size=".002" group="4"/>
+          <body name="finger_l" pos="0.023 0 0.019">
+            <joint name="flex_l" type="slide" axis="-1 0 0" stiffness="90000" damping="90" armature="0.25" range="-.004 .004"/>
+            <inertial pos="-0.01 0 0.021" mass="0.035" diaginertia="1.333792e-05 1.237833e-05 3.292917e-06"/>
+            <geom class="gvis" type="mesh" mesh="g_finger_l" material="g_print"/>
+<geom class="gvis" type="mesh" mesh="g_pad_l" material="g_pad"/>
+            <geom name="foot_l" class="gcol" type="box" pos="-0.0195 0 0.00425" size="0.0165 0.0135 0.00425" />
+            <geom name="blade_l" class="gcol" type="mesh" mesh="g_c_blade_l"/><geom name="tip_l" class="gcol" type="mesh" mesh="g_c_tip_l"/>
+            <geom name="pad_l" class="gpad" type="box" pos="-0.0035 0 0.03105" size="0.0035 0.01325 0.03065" />
+            <geom name="line_l_0" class="gline" type="capsule" fromto="-0.0015 -0.01175 0.0019 -0.0015 -0.01175 0.0602" size="0.0015"/><geom name="line_l_1" class="gline" type="capsule" fromto="-0.0015 -0.005875 0.0019 -0.0015 -0.005875 0.0602" size="0.0015"/><geom name="line_l_2" class="gline" type="capsule" fromto="-0.0015 0 0.0019 -0.0015 0 0.0602" size="0.0015"/><geom name="line_l_3" class="gline" type="capsule" fromto="-0.0015 0.005875 0.0019 -0.0015 0.005875 0.0602" size="0.0015"/><geom name="line_l_4" class="gline" type="capsule" fromto="-0.0015 0.01175 0.0019 -0.0015 0.01175 0.0602" size="0.0015"/>
+            <site name="pad_l" pos="0 0 0.0312" size=".002" group="4"/>
+          </body>
+        </body>
+      </body>
+      <body name="follower_l" pos="-0.06448436 0 0.09105713">
+        <joint name="follower_l" class="pin" axis="0 -1 0"/>
+        <inertial pos="0 0 0.042" mass="0.055" diaginertia="5.362958e-05 5.236458e-05 4.931667e-06"/>
+        <geom class="gvis" type="mesh" mesh="g_follower_l" material="g_link"/>
+        <geom name="flink_l" class="gcol" type="capsule" fromto="0 0 0 0 0 0.084" size=".0105"/>
+        <site name="loop_f_l" pos="0 0 0.084" size=".002" group="4"/>
+      </body>
+    </body></body>
+    
+  </worldbody>
+  <contact></contact>
+  <equality><joint name="gear_r" joint1="driver_r" joint2="rack" polycoef="0 38.46154 0 0 0" solref=".003 1" solimp=".99 .999 .001"/>
+<joint name="gear_l" joint1="driver_l" joint2="rack" polycoef="0 38.46154 0 0 0" solref=".003 1" solimp=".99 .999 .001"/>
+<connect name="loop_r" site1="loop_k_r" site2="loop_f_r" solref=".004 1" solimp=".99 .999 .001"/>
+<connect name="loop_l" site1="loop_k_l" site2="loop_f_l" solref=".004 1" solimp=".99 .999 .001"/>
+<joint name="screw_lock" joint1="rack" active="false" solref=".003 1" solimp=".999 .9999 .001"/>
+</equality>
+  <actuator><position name="screw" joint="rack" kp="1.2e+07" kv="49942.43" ctrlrange="-0.001 0.02389625" forcerange="-1060.743 1060.743"/></actuator>
+  <sensor><force name="flange_f" site="flange"/><torque name="flange_t" site="flange"/></sensor>
+</mujoco>

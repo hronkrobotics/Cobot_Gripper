@@ -1,0 +1,141 @@
+study,seed,parts,own_grip,attempts,good,pushes,stop,left_parts
+more_pushes,280,12,12,12,12,1,bin empty,
+more_pushes,281,12,12,12,12,1,bin empty,
+more_pushes,282,12,12,12,12,2,bin empty,
+more_pushes,283,12,12,12,12,0,bin empty,
+more_pushes,284,12,12,12,12,5,bin empty,
+more_pushes,285,12,12,12,12,11,bin empty,
+more_pushes,286,12,12,12,12,3,bin empty,
+more_pushes,287,12,4,4,4,30,no free grip,cube print bar pin rod ring bottle carton
+more_pushes,288,12,10,10,10,30,no free grip,cube roller
+more_pushes,289,12,12,12,12,4,bin empty,
+more_pushes,290,12,12,12,12,0,bin empty,
+more_pushes,291,12,12,12,12,3,bin empty,
+more_pushes,292,12,12,12,12,3,bin empty,
+more_pushes,293,12,12,13,12,4,bin empty,
+more_pushes,294,12,11,11,11,30,no free grip,bar
+more_pushes,295,12,12,12,12,5,bin empty,
+more_pushes,296,12,12,12,12,6,bin empty,
+more_pushes,297,12,12,12,12,2,bin empty,
+more_pushes,298,12,12,12,12,4,bin empty,
+more_pushes,299,12,12,12,12,10,bin empty,
+thin,280,12,12,12,12,5,bin empty,
+thin,281,12,12,12,12,0,bin empty,
+thin,282,12,12,12,12,4,bin empty,
+thin,283,12,12,13,12,7,bin empty,
+thin,284,12,12,12,12,6,bin empty,
+thin,285,12,12,12,12,1,bin empty,
+thin,286,12,12,12,12,4,bin empty,
+thin,287,12,12,12,12,9,bin empty,
+thin,288,12,12,12,12,8,bin empty,
+thin,289,12,12,12,12,3,bin empty,
+thin,290,12,12,12,12,0,bin empty,
+thin,291,12,12,12,12,2,bin empty,
+thin,292,12,12,12,12,3,bin empty,
+thin,293,12,11,12,11,5,no free grip,rod
+thin,294,12,12,12,12,9,bin empty,
+thin,295,12,12,12,12,2,bin empty,
+thin,296,12,12,12,12,3,bin empty,
+thin,297,12,12,12,12,2,bin empty,
+thin,298,12,12,12,12,3,bin empty,
+thin,299,12,11,14,11,10,bin empty,
+thick,280,12,11,11,11,7,no free grip,ring
+thick,281,12,10,10,10,3,no free grip,cube rod
+thick,282,12,11,11,11,6,no free grip,ring
+thick,283,12,9,9,9,10,no free grip,cube bar pin
+thick,284,12,11,11,11,10,no free grip,bar
+thick,285,12,11,11,11,7,no free grip,cube
+thick,286,12,12,12,12,3,bin empty,
+thick,287,12,5,5,5,12,no free grip,cube print bar pin rod ring carton
+thick,288,12,7,7,7,12,no free grip,cube bar roller ring bottle
+thick,289,12,12,12,12,4,bin empty,
+thick,290,12,12,12,12,4,bin empty,
+thick,291,12,12,12,12,8,bin empty,
+thick,292,12,12,12,12,6,bin empty,
+thick,293,12,11,12,11,12,no free grip,block
+thick,294,12,9,9,9,12,no free grip,cube bar bottle
+thick,295,12,8,8,8,12,no free grip,slug tube ring bottle
+thick,296,12,6,6,6,12,no free grip,cube block print pin tube bottle
+thick,297,12,10,10,10,10,no free grip,print bar
+thick,298,12,11,11,11,9,no free grip,cube
+thick,299,12,11,11,11,12,no free grip,bar
+lean20,280,12,12,12,12,0,bin empty,
+lean20,281,12,12,12,12,3,bin empty,
+lean20,282,12,12,12,12,5,bin empty,
+lean20,283,12,12,12,12,5,bin empty,
+lean20,284,12,12,12,12,3,bin empty,
+lean20,285,12,12,12,12,2,bin empty,
+lean20,286,12,12,12,12,3,bin empty,
+lean20,287,12,11,11,11,5,no free grip,ring
+lean20,288,12,12,12,12,3,bin empty,
+lean20,289,12,12,12,12,2,bin empty,
+lean20,290,12,12,12,12,1,bin empty,
+lean20,291,12,12,13,12,2,bin empty,
+lean20,292,12,12,12,12,3,bin empty,
+lean20,293,12,12,12,12,9,bin empty,
+lean20,294,12,12,12,12,5,bin empty,
+lean20,295,12,11,12,11,12,no free grip,bottle
+lean20,296,12,12,13,12,4,bin empty,
+lean20,297,12,6,6,6,12,no free grip,cube block print tube ring bottle
+lean20,298,12,12,12,12,2,bin empty,
+lean20,299,12,12,12,12,5,bin empty,
+straight,280,12,7,7,7,12,no free grip,cube slug rod ring bottle
+straight,281,12,12,12,12,0,bin empty,
+straight,282,12,12,13,12,4,bin empty,
+straight,283,12,9,9,9,12,no free grip,cube print ring
+straight,284,12,10,10,10,7,no free grip,roller rod
+straight,285,12,10,10,10,8,no free grip,cube carton
+straight,286,12,11,11,11,12,no free grip,roller
+straight,287,12,8,8,8,12,no free grip,bar pin roller carton
+straight,288,12,10,10,10,6,no free grip,cube print
+straight,289,12,6,6,6,12,no free grip,cube bar pin tube ring bottle
+straight,290,12,12,12,12,1,bin empty,
+straight,291,12,10,10,10,7,no free grip,cube block
+straight,292,12,9,9,9,8,no free grip,pin roller bottle
+straight,293,12,9,9,9,12,no free grip,block rod carton
+straight,294,12,11,11,11,6,no free grip,pin
+straight,295,12,12,12,12,2,bin empty,
+straight,296,12,8,8,8,12,no free grip,print slug roller bottle
+straight,297,12,11,11,11,7,no free grip,print
+straight,298,12,10,10,10,12,no free grip,block tube
+straight,299,12,12,12,12,6,bin empty,
+error2,280,12,11,13,11,4,no free grip,ring
+error2,281,12,12,12,12,4,bin empty,
+error2,282,12,7,8,7,0,"arm stopped, hit something",cube block print rod ring
+error2,283,12,12,12,12,0,bin empty,
+error2,284,12,12,12,12,6,bin empty,
+error2,285,12,12,12,12,4,bin empty,
+error2,286,12,12,12,12,1,bin empty,
+error2,287,12,5,8,5,12,no free grip,cube print pin roller rod ring carton
+error2,288,12,10,10,10,10,no free grip,cube roller
+error2,289,12,11,11,11,6,no free grip,ring
+error2,290,12,12,12,12,0,bin empty,
+error2,291,12,12,12,12,1,bin empty,
+error2,292,12,3,4,3,0,"arm stopped, hit something",cube block bar slug roller rod tube ring carton
+error2,293,12,12,12,12,4,bin empty,
+error2,294,12,7,7,7,12,no free grip,cube bar pin rod bottle
+error2,295,12,8,11,8,12,no free grip,block slug tube bottle
+error2,296,12,9,10,9,12,no free grip,cube print bar
+error2,297,12,5,6,5,0,"arm stopped, hit something",cube block bar slug roller carton
+error2,298,12,12,13,12,3,bin empty,
+error2,299,12,5,8,5,11,"arm stopped, hit something",print bar pin tube ring bottle carton
+error4,280,12,5,6,5,2,"arm stopped, hit something",cube block roller rod ring bottle carton
+error4,281,12,11,12,11,10,no free grip,bar
+error4,282,12,8,9,8,0,"arm stopped, hit something",cube pin rod ring
+error4,283,12,0,1,0,0,"arm stopped, hit something",cube block print bar pin slug roller rod tube ring bottle carton
+error4,284,12,10,14,10,12,no free grip,bar carton
+error4,285,12,11,13,11,12,no free grip,bar
+error4,286,12,1,2,1,0,"arm stopped, hit something",cube block print bar slug roller rod tube ring bottle carton
+error4,287,12,5,11,5,12,no free grip,cube print pin roller rod ring carton
+error4,288,12,2,2,2,12,no free grip,cube block print bar slug roller rod tube ring carton
+error4,289,12,5,6,5,0,"arm stopped, hit something",cube print bar pin roller rod ring
+error4,290,12,11,12,11,11,no free grip,bar
+error4,291,12,11,16,11,8,parts given up,bar
+error4,292,12,3,4,3,0,"arm stopped, hit something",cube block bar slug roller rod tube ring carton
+error4,293,12,12,14,12,4,bin empty,
+error4,294,12,8,10,8,12,no free grip,cube bar pin bottle
+error4,295,12,5,10,5,1,"arm stopped, hit something",cube block bar rod tube ring bottle
+error4,296,12,2,3,2,0,"arm stopped, hit something",cube block print bar pin slug roller rod tube ring
+error4,297,12,12,15,12,5,bin empty,
+error4,298,12,3,12,3,12,no free grip,cube block bar roller rod tube ring bottle carton
+error4,299,12,11,14,11,12,no free grip,bar

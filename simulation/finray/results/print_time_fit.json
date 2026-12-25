@@ -1,0 +1,10 @@
+{
+ "factors": [
+  -18.216435491242503,
+  7.151552906732212,
+  0.5529072909369663
+ ],
+ "meaning": "minutes = a + b * plastic in cm3 + c * printed outline in metres",
+ "mean_error": 0.022178796742628806,
+ "worst_error": 0.06060727908428665
+}

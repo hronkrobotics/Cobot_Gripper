@@ -1,0 +1,78 @@
+seed,part,in_the_way,another_part_on_top
+360,print,the bin wall,False
+360,roller,the bin wall,False
+361,print,the bin wall,False
+361,slug,"nothing at the part itself: no way in, no free place, or given up",False
+361,roller,the bin wall,False
+362,cube,the bin wall,False
+362,bar,the bin wall,False
+363,bar,the bin wall,False
+364,ring,the bin wall,False
+364,bottle,the bin wall,False
+365,bottle,the bin wall,False
+366,print,the bin wall,False
+367,bar,"a wall on one side, a part on the other. One of them gone would be enough",False
+367,tube,the bin wall,False
+367,bottle,the bin wall,False
+368,rod,the bin wall,False
+370,print,the bin wall,False
+370,bar,the bin wall,False
+370,rod,the bin wall,False
+371,bar,the bin wall,False
+372,bar,the bin wall,False
+372,rod,the bin wall,False
+373,block,the bin wall,False
+373,print,the bin wall,False
+373,carton,the bin wall,False
+374,cube,"a wall on one side, a part on the other. One of them gone would be enough",False
+374,block,the bin wall,False
+374,print,"a wall on one side, a part on the other. One of them gone would be enough",False
+374,rod,the bin wall,False
+374,tube,"a wall on one side, a part on the other. One of them gone would be enough",False
+374,bottle,the bin wall,False
+375,rod,the bin wall,False
+376,bar,the bin wall,False
+377,bar,the bin wall,False
+379,cube,the bin wall,False
+379,bottle,the bin wall,False
+380,pin,the bin wall,False
+381,print,the bin wall,False
+382,pin,the bin wall,False
+382,roller,the bin wall,False
+382,rod,the bin wall,False
+382,tube,the bin wall,False
+382,carton,"a wall on one side, a part on the other. One of them gone would be enough",False
+383,cube,"a wall on one side, a part on the other. One of them gone would be enough",False
+383,block,"a wall on one side, a part on the other. One of them gone would be enough",False
+383,roller,"a wall on one side, a part on the other. One of them gone would be enough",False
+383,bottle,the bin wall,False
+384,print,the bin wall,False
+384,bar,"a wall on one side, a part on the other. One of them gone would be enough",False
+385,block,the bin wall,False
+386,cube,the bin wall,False
+386,roller,the bin wall,False
+387,print,the bin wall,False
+388,block,the bin wall,False
+388,pin,"a wall on one side, a part on the other. One of them gone would be enough",False
+391,cube,"a wall on one side, a part on the other. One of them gone would be enough",False
+391,block,other parts,False
+391,roller,"a wall and other parts, both must go",False
+391,rod,the bin wall,False
+393,block,the bin wall,False
+393,bar,the bin wall,False
+393,roller,the bin wall,False
+394,block,the bin wall,False
+394,rod,the bin wall,False
+394,bottle,the bin wall,False
+395,cube,the bin wall,False
+395,bar,"a wall on one side, a part on the other. One of them gone would be enough",False
+395,rod,the bin wall,False
+396,block,other parts,False
+396,roller,"a wall and other parts, both must go",False
+396,tube,the bin wall,False
+396,bottle,the bin wall,False
+398,block,the bin wall,True
+398,bar,the bin wall,False
+399,print,the bin wall,False
+399,roller,the bin wall,False
+399,tube,"a wall on one side, a part on the other. One of them gone would be enough",False

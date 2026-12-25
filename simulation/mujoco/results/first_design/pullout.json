@@ -1,0 +1,58 @@
+{
+ "tests": 63,
+ "difference_pct": {
+  "out": [
+   -4.5,
+   -0.3
+  ],
+  "side": [
+   0.8,
+   3.2
+  ],
+  "lever": [
+   -56.2,
+   -51.1
+  ]
+ },
+ "difference_with_force_at_sliding_pct": {
+  "out": [
+   -2.3,
+   -0.2
+  ],
+  "side": [
+   -0.2,
+   -0.0
+  ],
+  "lever": [
+   -56.3,
+   -52.2
+  ]
+ },
+ "share_left_with_lever_pct": [
+  44,
+  49
+ ],
+ "used_in_the_runs": {
+  "metal": {
+   "mu": 0.4,
+   "screw_thrust_N": 253,
+   "pad_force_N": 35.2,
+   "pull_out_N": 28.2,
+   "largest_part_kg_at_safety_2": 1.15
+  },
+  "plastic": {
+   "mu": 0.3,
+   "screw_thrust_N": 200,
+   "pad_force_N": 27.9,
+   "pull_out_N": 16.7,
+   "largest_part_kg_at_safety_2": 0.68
+  },
+  "cardboard": {
+   "mu": 0.2,
+   "screw_thrust_N": 110,
+   "pad_force_N": 15.3,
+   "pull_out_N": 6.1,
+   "largest_part_kg_at_safety_2": 0.25
+  }
+ }
+}

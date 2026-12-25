@@ -1,0 +1,9 @@
+{
+ "name": "link_fingers_v1",
+ "title": "OLGA Link L4",
+ "status": "study version, not the final design",
+ "folder": "mechanical/design/one_shape/L4",
+ "fingers": "fingers_v1",
+ "cad": "6bd099c1485c",
+ "shapes": "da87500fe5e6"
+}

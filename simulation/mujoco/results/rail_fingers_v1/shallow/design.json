@@ -1,0 +1,9 @@
+{
+ "name": "rail_fingers_v1",
+ "title": "OLGA Rail R2",
+ "status": "study version, not the final design",
+ "folder": "mechanical/design/one_shape/R2",
+ "fingers": "fingers_v1",
+ "cad": "60e48cb64e34",
+ "shapes": "79830056cf3d"
+}

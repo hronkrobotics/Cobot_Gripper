@@ -1,0 +1,5 @@
+# quick tests: run_all.py --quick
+results_quick/
+assets/*_quick/
+config/*_quick.json
+model/*_quick.xml

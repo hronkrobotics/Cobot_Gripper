@@ -1,0 +1,41 @@
+seed,parts,moved,own_grip,left,outside,attempts,good,pushes,replans,climbs,time_s,top_joint_speed_deg_s,top_joint_acc_deg_s2,top_stop_acc_deg_s2,stop,left_parts,came_along,wall_s,steps
+360,12,1,1,11,0,1,1,1,0,0,11.08,88.8,297,250,no free grip,cube block print bar pin roller rod tube ring bottle carton,,15.2,16981
+361,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,9.2,6375
+362,12,0,0,12,0,0,0,2,0,0,17.3,88.8,298,245,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,31.5,23201
+363,12,1,1,11,0,1,1,1,0,0,13.91,88.7,298,250,no free grip,cube block print bar pin slug roller rod tube ring bottle,,23.9,19809
+364,12,2,2,10,0,2,2,0,0,0,15.99,88.7,295,0,no free grip,block print pin slug roller rod tube ring bottle carton,,13.0,21892
+365,12,0,0,12,0,0,0,1,0,0,4.5,88.7,296,253,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,17.5,10396
+366,12,1,1,11,0,1,1,1,0,0,9.7,88.7,300,246,no free grip,cube block print bar pin slug roller rod ring bottle carton,,18.3,15600
+367,12,0,0,12,0,0,0,1,0,0,4.26,88.7,298,247,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,17.2,10156
+368,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,9.6,6375
+369,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,8.4,6375
+370,12,0,0,12,0,0,0,1,0,1,6.72,88.7,297,251,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,13.8,12620
+371,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,7.6,6375
+372,12,1,1,11,0,1,1,1,0,1,16.75,88.7,298,249,no free grip,cube block print bar slug roller rod tube ring bottle carton,,15.0,22646
+373,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,7.9,6375
+374,12,0,0,12,0,0,0,0,0,0,0.58,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,5.6,6475
+375,12,1,1,11,0,1,1,0,0,1,10.96,88.7,298,0,no free grip,cube block print bar pin slug roller rod tube ring carton,,9.2,16860
+376,12,0,0,12,0,0,0,0,0,0,0.68,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.5,6575
+377,12,1,1,11,0,1,1,0,0,0,8.63,88.7,297,0,no free grip,cube block print bar pin slug roller rod tube ring carton,,8.0,14534
+378,12,1,1,11,0,1,1,0,0,0,7.4,88.7,296,0,no free grip,cube block print bar pin slug roller rod tube ring bottle,,9.0,13302
+379,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.4,6375
+380,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,8.5,6375
+381,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,7.8,6375
+382,12,0,0,12,0,0,0,1,0,0,5.11,88.7,298,251,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,14.9,11012
+383,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,8.2,6375
+384,12,0,0,12,0,0,0,0,0,0,2.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,7.7,8375
+385,12,0,0,12,0,0,0,0,0,0,0.63,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,7.5,6525
+386,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.9,6375
+387,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,7.4,6375
+388,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.8,6375
+389,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.9,6375
+390,12,0,0,12,0,0,0,2,0,1,14.46,88.8,298,252,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,16.2,20358
+391,12,1,1,11,0,1,1,0,0,0,9.0,88.7,297,0,no free grip,cube block print bar pin roller rod tube ring bottle carton,,7.1,14902
+392,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.7,6375
+393,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.1,6375
+394,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,5.9,6375
+395,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,5.7,6375
+396,12,2,2,10,0,2,2,0,0,0,13.94,88.7,298,0,no free grip,cube block print bar pin roller rod tube ring bottle,,8.5,19839
+397,12,0,0,12,0,0,0,2,0,0,8.35,88.6,298,281,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,14.3,14249
+398,12,0,0,12,0,0,0,0,0,0,0.48,3.7,204,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,6.3,6375
+399,12,0,0,12,0,0,0,1,0,0,5.44,88.5,298,0,no free grip,cube block print bar pin slug roller rod tube ring bottle carton,,9.5,11337

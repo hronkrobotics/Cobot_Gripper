@@ -1,0 +1,3 @@
+check,model,reference,unit,error,error_kind,limit,result,info
+push at z 52: 3D stiffness / plane stress stiffness,1.150657,1.2,,0.041119,relative,0.03,FAIL,"plane strain gives 1.261, 33264 unknowns"
+push at z 63: 3D stiffness / plane stress stiffness,1.136126,1.2,,0.053228,relative,0.03,FAIL,"plane strain gives 1.261, 33264 unknowns"

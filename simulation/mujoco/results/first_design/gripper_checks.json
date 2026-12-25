@@ -1,0 +1,52 @@
+{
+ "stroke": {
+  "stroke_mm": [
+   0.0,
+   139.987
+  ],
+  "opening_error_mm": 0.0643080220402652,
+  "loop_gap_mm": 0.0002100550697528176,
+  "pad_tilt_deg": 0.00032076870376985893,
+  "height_error_mm": 0.019666274204496403,
+  "time_s": 2.375,
+  "peak_torque_Nm": 0.009863784473854675
+ },
+ "pad_force": {
+  "pad_force_error_pct": [
+   0.62,
+   3.67
+  ],
+  "pad_force_error_N": 0.84,
+  "left_right_difference_N": 1.3500311979441904e-13,
+  "pad_force_at_342N": [
+   49.2,
+   57.3
+  ],
+  "object_flag_ok": true
+ },
+ "hold_motor_off": {
+  "seconds": 20.0,
+  "motor_torque_Nm": 0.0,
+  "force_start_N": 35.942120426189675,
+  "force_end_N": 35.92393345962601,
+  "force_shaking_N": [
+   35.497871705680666,
+   35.52239377448856
+  ],
+  "rack_creep_um": 0.003968994999846431,
+  "part_moved_mm": 0.04341852710414398,
+  "part_moved_most_mm": 0.06276054141921282
+ },
+ "self_lock": {
+  "theory_min_friction": 0.0878,
+  "model_holds_from": 0.09,
+  "model_slips_at": 0.085
+ },
+ "pass": {
+  "opening": true,
+  "loop": true,
+  "force": true,
+  "hold": true,
+  "lock": true
+ }
+}

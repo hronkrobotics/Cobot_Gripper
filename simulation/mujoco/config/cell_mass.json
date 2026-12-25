@@ -1,0 +1,9 @@
+{
+ "_about": "The cell without the arm, in the frame of the worktop. 89 kg with the arm is the figure in the cell README. Centre of mass calculated from the cell CAD with densities of the materials, ballast slabs in, the controller gets what is left to 89 kg. Not weighed.",
+ "mass_kg": 72.5,
+ "com_mm": [
+  666,
+  336,
+  392
+ ]
+}

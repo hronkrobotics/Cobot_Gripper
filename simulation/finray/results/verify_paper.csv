@@ -1,0 +1,5 @@
+check,model,reference,unit,error,error_kind,limit,result,info
+"published ANSYS 3D, walls 2, ribs 0.8, gap 16: force at 25 mm",11.177106,11.1,N,0.006947,relative,0.1,pass,8 s
+"published ANSYS 3D, walls 4, ribs 1.6, gap 11.32: force at 25 mm",98.166396,94.1,N,0.043214,relative,0.1,pass,4 s
+"published ANSYS 3D, walls 3.31, ribs 1.6, gap 10: force at 25 mm",73.863717,61.3,N,0.204955,relative,0.1,FAIL,4 s
+"published ANSYS 3D, walls 1.5, ribs 1.6, gap 10: force at 25 mm",22.678989,16.0,N,0.417437,relative,0.1,FAIL,2 s

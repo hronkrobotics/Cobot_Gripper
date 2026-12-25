@@ -1,0 +1,16 @@
+{
+ "simulation/mujoco/config/scene.json": "433174ad6ac4",
+ "simulation/mujoco/config/parts.json": "3dbafe2b32ec",
+ "simulation/mujoco/config/rail.json": "bdc948866c9f",
+ "simulation/mujoco/arm_model.py": "99319ea1fdd5",
+ "simulation/mujoco/common.py": "3f4fe14cd181",
+ "simulation/mujoco/grasping.py": "edece733d6c9",
+ "simulation/mujoco/hands.py": "73ff77ae9422",
+ "simulation/mujoco/motion.py": "011275843673",
+ "simulation/mujoco/pick_place.py": "2a650910fb81",
+ "simulation/mujoco/scene_model.py": "89a85c1947cf",
+ "simulation/mujoco/ak45.py": "c61c5394567c",
+ "simulation/mujoco/olga_model.py": "7497040a17ea",
+ "contact shapes": "68a507f9dacc",
+ "CAD": "cbbb691d24e6"
+}

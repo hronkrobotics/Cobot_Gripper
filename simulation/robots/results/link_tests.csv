@@ -1,0 +1,40 @@
+test (simulated),value,unit,limit,result
+"MuJoCo frames, joints on their curves, 21 openings",3.3938e-07,mm,0.02,ok
+"  same, angle",2.7948e-06,deg,0.02,ok
+"MuJoCo frames, driven by the motor alone, tips down, springs on",0.73953,mm,0.2,FAIL
+"  same, angle",0.71362,deg,0.2,FAIL
+"URDF frames, 21 openings",3.6466e-07,mm,0.02,ok
+"  same, angle",2.7948e-06,deg,0.02,ok
+URDF joints besides the leading one: with mimic / published by the driver,5 / 5,,,
+mass of the MuJoCo model,1270.9,g,1270.9 in the table,ok
+mass of the URDF,1270.9,g,1270.9 in the table,ok
+meshes missing for the ROS paths,0,,0,ok
+biggest mesh file,278.18,kB,300,ok
+"at rest, open 70 mm, step 1 ms: finger moves",9.5923e-10,um,1,ok
+"holds a block with 60 N, step 1 ms: finger moves",0.00029823,um,2,ok
+  force changes by,1.3143e-06,N,0.5,ok
+"at rest, open 70 mm, step 2 ms: finger moves",7.1552e-09,um,1,ok
+"holds a block with 60 N, step 2 ms: finger moves",0.00083561,um,2,ok
+  force changes by,5.9329e-07,N,0.5,ok
+"run time, holding a block, 1 ms step: times faster than real",35.369,x,over 1,ok
+"pad force on a 50 mm block, 15 N commanded",13.972,N,15.0 +/- 10 % or 2 N,ok
+"pad force on a 50 mm block, 30 N commanded",29.053,N,30.0 +/- 10 % or 2 N,ok
+"pad force on a 50 mm block, 60 N commanded",59.251,N,60.0 +/- 10 % or 2 N,ok
+"pad force on a 50 mm block, 90 N commanded",89.472,N,90.0 +/- 10 % or 2 N,ok
+"largest difference to the command, blocks 10 to 130 mm",9.383,N,5,FAIL
+largest difference right to left,9.3869e-07,N,5,ok
+part seen in the jaws (flag 2),16 of 16,,all,ok
+"  dry friction could shift the real force by, at 50 mm",2.9899,N,+ or -,
+"strongest grip of the model at 50 mm, motor torque 2.43 N m",107.05,N,,
+  same with 7 % lost between motor and pads,101.97,N,,
+"1 kg block, 60 N on every pad, shaken with 1 g for 6 s: moved",0.23872,mm,1,ok
+"1 kg block, 45 N on every pad, shaken with 1 g for 6 s: moved",0.26305,mm,,
+"1 kg block, 30 N on every pad, shaken with 1 g for 6 s: moved",0.28849,mm,,
+  grip that simple friction asks for at 1 g up and down (0.35),28.029,N,,
+"1 kg block hangs still at 12 N, simple friction asks for 14.0 N: slides in 1 s",2058.9,mm,over 2,ok
+power cut with 1 kg at 60 N: force left after 2 s,34.089,N,"34.4 from the spring, friction left out",ok
+  the block moved,0.07909,mm,1,ok
+"power cut when open and empty, brake resistor on: closed after",0.883,s,4,ok
+  top speed of one finger,119.91,mm/s,,
+"power cut when open and empty, nothing brakes: closed after",0.124,s,4,ok
+  top speed of one finger,1232.5,mm/s,,

@@ -1,0 +1,48 @@
+check,value,unit,low,high,result
+soft: one closed solid (1 = yes),1.0,,1.0,,pass
+soft: volume,14.734,cm3,,,
+soft: mass when printed solid,14.881,g,,,
+soft: smallest x,-0.0,mm,-0.001,,pass
+soft: largest x,26.9,mm,,36.001,pass
+soft: size along y,27.0,mm,,27.001,pass
+shell: one closed solid (1 = yes),1.0,,1.0,,pass
+shell: volume,15.136,cm3,,,
+shell: mass when printed solid,19.828,g,,,
+shell: smallest x,2.6,mm,-0.001,,pass
+shell: largest x,36.0,mm,,36.001,pass
+shell: size along y,27.0,mm,,27.001,pass
+hard: one closed solid (1 = yes),1.0,,1.0,,pass
+hard: volume,17.53,cm3,,,
+hard: mass when printed solid,22.964,g,,,
+hard: smallest x,3.0,mm,-0.001,,pass
+hard: largest x,36.0,mm,,36.001,pass
+hard: size along y,27.0,mm,,27.001,pass
+pad: one closed solid (1 = yes),1.0,,1.0,,pass
+pad: volume,6.436,cm3,,,
+pad: mass when printed solid,7.852,g,,,
+pad: smallest x,0.0,mm,-0.001,,pass
+pad: largest x,4.85,mm,,36.001,pass
+pad: size along y,27.0,mm,,27.001,pass
+toe squeezed by the lip when the screw is tight (wanted),13.436,mm3,1.0,30.0,pass
+overlap of soft finger and shell,0.005,mm3,,0.5,pass
+overlap of soft finger and screw and washer,0.0,mm3,,0.5,pass
+overlap of shell and screw and washer,0.0,mm3,,0.5,pass
+"overlap of soft finger and bent hex key, straight ahead",0.0,mm3,,0.5,pass
+overlap of shell and knuckle with its key slot,0.0,mm3,,0.5,pass
+overlap of hard finger and screw and washer,0.0,mm3,,0.5,pass
+overlap of hard finger and knuckle with its key slot,0.0,mm3,,0.5,pass
+overlap of hard finger and pad,0.0,mm3,,0.5,pass
+overlap of hard finger and a straight key from above,0.0,mm3,,0.5,pass
+soft: overlap of the left and right part at position 0,0.0,mm3,,0.5,pass
+soft: gap between left and right part at position 0,0.0,mm,,0.001,pass
+hard: overlap of the left and right part at position 0,0.0,mm3,,0.5,pass
+pad: overlap of the left and right part at position 0,0.0,mm3,,0.5,pass
+pad: gap between left and right part at position 0,0.0,mm,,0.001,pass
+soft finger and knuckle: overlap,0.0,mm3,,0.5,pass
+"pad on its way up the slot, 10 mm to go: overlap",0.0,mm3,,0.5,pass
+"pad on its way up the slot, 30 mm to go: overlap",0.0,mm3,,0.5,pass
+"pad on its way up the slot, 50 mm to go: overlap",0.0,mm3,,0.5,pass
+soft finger slides on sideways: free of the shell next to it,0.0,mm3,,0.5,pass
+"soft finger half way on, 6.75 mm to the side: overlap",0.003,mm3,,0.5,pass
+"soft finger half way on, 13.5 mm to the side: overlap",0.002,mm3,,0.5,pass
+"soft finger half way on, 20.25 mm to the side: overlap",0.001,mm3,,0.5,pass

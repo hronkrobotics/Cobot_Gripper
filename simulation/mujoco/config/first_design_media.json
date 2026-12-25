@@ -1,0 +1,19 @@
+{
+ "_about": "parts for the close-ups in the pictures and in the film: the first one of each list that was picked in the run. The run itself is chosen by make_media.py: the bin gets empty and the time is close to the middle value",
+ "grip_part": [
+  "carton",
+  "cube",
+  "print",
+  "block"
+ ],
+ "carry_part": [
+  "ring",
+  "bottle",
+  "tube"
+ ],
+ "wrist_part": [
+  "slug",
+  "pin",
+  "roller"
+ ]
+}

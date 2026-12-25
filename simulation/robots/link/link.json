@@ -1,0 +1,353 @@
+{
+ "name": "link",
+ "title": "link",
+ "credit": "Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.",
+ "status": "calculated, nothing measured",
+ "openings_mm": [
+  0.0,
+  140.0
+ ],
+ "mass_kg": 1.27088,
+ "mass_table_kg": 1.27088,
+ "motor": {
+  "name": "AK45-10 V3.0 KV75",
+  "hold": 2.43,
+  "rated": 2.5,
+  "peak": 7.0,
+  "inertia": 0.0015733,
+  "friction": 0.1,
+  "noload_rpm": 150.0,
+  "kt_out": 1.2732395447351628,
+  "brake_ohm": 6.199999999999999,
+  "brake_volt": 1.4,
+  "efficiency": 0.93,
+  "kp": 150.0,
+  "joint": "cam_joint",
+  "actuator": "motor"
+ },
+ "bodies": {
+  "body": "grip_base",
+  "cam": "cam",
+  "finR": "finR",
+  "finL": "finL",
+  "inR": "inR",
+  "outR": "outR",
+  "sprAR": "sprAR",
+  "sprBR": "sprBR",
+  "sprR": "sprR",
+  "inL": "inL",
+  "outL": "outL",
+  "sprAL": "sprAL",
+  "sprBL": "sprBL",
+  "sprL": "sprL"
+ },
+ "group_mass_kg": {
+  "body": 0.65964,
+  "cam": 0.07108,
+  "finR": 0.071,
+  "finL": 0.071,
+  "inR": 0.08854,
+  "outR": 0.06599,
+  "sprAR": 0.00436,
+  "sprBR": 0.0065,
+  "sprR": 0.0337,
+  "inL": 0.08854,
+  "outL": 0.06599,
+  "sprAL": 0.00436,
+  "sprBL": 0.0065,
+  "sprL": 0.0337
+ },
+ "joints": {
+  "cam_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    4.581535722287993
+   ],
+   "lead": false,
+   "mimic": false
+  },
+  "inR_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    0.9698917383610315
+   ],
+   "lead": true,
+   "mimic": false
+  },
+  "outR_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    0.9698917383610315
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "inL_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    -0.9698917383610315,
+    0.0
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "outL_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    -0.9698917383610315,
+    0.0
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "finR_joint": {
+   "kind": "turn",
+   "parent": "inR",
+   "limits": [
+    -0.9698917383610315,
+    0.0
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "finL_joint": {
+   "kind": "turn",
+   "parent": "inL",
+   "limits": [
+    0.0,
+    0.9698917383610315
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "sprAR_joint": {
+   "kind": "turn",
+   "parent": "inR",
+   "limits": [
+    -0.026190947294585574,
+    0.03958331133964219
+   ],
+   "lead": false,
+   "mimic": false
+  },
+  "sprBR_joint": {
+   "kind": "turn",
+   "parent": "outR",
+   "limits": [
+    -0.026190947294585574,
+    0.03958331133964219
+   ],
+   "lead": false,
+   "mimic": false
+  },
+  "sprAL_joint": {
+   "kind": "turn",
+   "parent": "inL",
+   "limits": [
+    -0.03958331133964219,
+    0.026190947294585574
+   ],
+   "lead": false,
+   "mimic": false
+  },
+  "sprBL_joint": {
+   "kind": "turn",
+   "parent": "outL",
+   "limits": [
+    -0.03958331133964219,
+    0.026190947294585574
+   ],
+   "lead": false,
+   "mimic": false
+  }
+ },
+ "link_offset_mm": {
+  "grip_base": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cam": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "finR": [
+   -10.4,
+   0.0,
+   10.8
+  ],
+  "finL": [
+   10.4,
+   0.0,
+   10.8
+  ],
+  "inR": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "outR": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "sprAR": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sprBR": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "sprR": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inL": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "outL": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sprAL": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "sprBL": [
+   -0.0,
+   0.0,
+   -0.0
+  ],
+  "sprL": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ties": {
+  "ratio": [
+   "outR_joint = 1 x inR_joint (mm or degrees)",
+   "finR_joint = -1 x inR_joint (mm or degrees)",
+   "outL_joint = 1 x inL_joint (mm or degrees)",
+   "finL_joint = -1 x inL_joint (mm or degrees)",
+   "inL_joint = -1 x inR_joint (mm or degrees)"
+  ],
+  "loop_points": [],
+  "curves": [
+   {
+    "joint": "inR_joint",
+    "error": 2.06179
+   },
+   {
+    "joint": "sprAR_joint",
+    "error": 0.69705
+   },
+   {
+    "joint": "sprBR_joint",
+    "error": 0.69705
+   },
+   {
+    "joint": "sprAL_joint",
+    "error": 0.69705
+   },
+   {
+    "joint": "sprBL_joint",
+    "error": 0.69705
+   }
+  ]
+ },
+ "drag_N": 1.5,
+ "slides": [],
+ "springs": [
+  {
+   "joint": "inR_joint",
+   "stiffness": 0.7712855978400613,
+   "ref": -3.0441230865751527,
+   "worst_error_percent": 11.89
+  },
+  {
+   "joint": "inL_joint",
+   "stiffness": 0.7712855978400622,
+   "ref": 3.044123086575148,
+   "worst_error_percent": 11.89
+  }
+ ],
+ "tcp_mm": 230.77784737392636,
+ "pad_centre_mm": 199.97784737392635,
+ "stretched": [
+  "sprR",
+  "sprL"
+ ],
+ "fingers": [
+  "finR",
+  "finL"
+ ],
+ "standin_fingers": false,
+ "camera_from_table": true,
+ "camera": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.913545,
+   -0.406737,
+   66.044417
+  ],
+  [
+   0.0,
+   0.406737,
+   0.913545,
+   63.083265
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "contact_shapes": {
+  "grip_base": 22,
+  "cam": 2,
+  "finR": 3,
+  "finL": 3,
+  "inR": 7,
+  "outR": 8,
+  "sprAR": 2,
+  "sprBR": 2,
+  "sprR": 0,
+  "inL": 7,
+  "outL": 8,
+  "sprAL": 2,
+  "sprBL": 2,
+  "sprL": 0
+ },
+ "biggest_mesh_kB": 278.2,
+ "notes": [
+  "group sprR is a stretched spring: the models show it at its first length, it sits still on sprBR",
+  "group sprL is a stretched spring: the models show it at its first length, it sits still on sprBL",
+  "closing spring on inR turn: the straight line in the model is up to 12 % off the wanted force",
+  "closing spring on inL turn: the straight line in the model is up to 12 % off the wanted force"
+ ]
+}

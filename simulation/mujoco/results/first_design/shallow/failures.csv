@@ -1,0 +1,15 @@
+seed,pick,part,what,cause
+365,8,roller,pick failed,wrong width
+373,1,tube,pick failed,wrong width
+387,3,slug,pick failed,slipped out
+362,,block,part not moved,no free grip
+362,,bar,part not moved,no free grip
+362,,rod,part not moved,no free grip
+378,,bar,part not moved,no free grip
+379,,print,part not moved,no free grip
+379,,bottle,part not moved,no free grip
+379,,carton,part not moved,no free grip
+383,,print,part not moved,no free grip
+391,,cube,part not moved,no free grip
+391,,roller,part not moved,no free grip
+398,,bar,double pick,came along with another part

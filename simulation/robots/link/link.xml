@@ -1,0 +1,347 @@
+<mujoco model="link">
+  <!-- Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
+       link. Metres, kilograms, rad. Origin at the middle of the robot flange, +Z to the fingertips, X opens. All joints are 0 at opening 0 mm.
+       The actuator holds an angle; its forcerange is the torque limit and so the grip force, see gripper_sim.py and the README one folder up. -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep=".001" integrator="implicitfast" cone="elliptic" impratio="50" iterations="50" tolerance="1e-9"/>
+  <visual><global offwidth="1600" offheight="1200"/></visual>
+  <default>
+    <default class="pin"><joint type="hinge" armature="2e-6" damping=".0002" frictionloss=".001"/></default>
+    <default class="slide"><joint type="slide" armature=".1" damping=".5" frictionloss="1.5"/></default>
+    <default class="tie"><equality solref=".002 1" solimp=".9999 .9999 .001"/></default>
+    <default class="gvis"><geom contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="gcol"><geom contype="4" conaffinity="3" group="3" mass="0" friction=".3 .003 .0001" rgba=".9 .3 .3 .35"/></default>
+    <default class="gpad"><geom contype="4" conaffinity="3" group="3" mass="0" priority="1" condim="4" friction="0.35 0.001855 .0001" solref=".008 1" solimp=".9 .97 .001" rgba=".2 .6 .9 .5"/></default>
+    <default class="mark"><site size=".003" group="4"/></default>
+  </default>
+  <asset>
+    <mesh name="v_grip_base_0" file="v_grip_base_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_1" file="v_grip_base_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_2" file="v_grip_base_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_3" file="v_grip_base_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_4" file="v_grip_base_4.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_5" file="v_grip_base_5.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_6" file="v_grip_base_6.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_7" file="v_grip_base_7.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_8" file="v_grip_base_8.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_9" file="v_grip_base_9.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_10" file="v_grip_base_10.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_11" file="v_grip_base_11.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_12" file="v_grip_base_12.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_cam_0" file="v_cam_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_cam_1" file="v_cam_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_cam_2" file="v_cam_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finR_0" file="v_finR_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finR_1" file="v_finR_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finR_2" file="v_finR_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finR_3" file="v_finR_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finR_4" file="v_finR_4.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finL_0" file="v_finL_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finL_1" file="v_finL_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finL_2" file="v_finL_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finL_3" file="v_finL_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_finL_4" file="v_finL_4.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inR_0" file="v_inR_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inR_1" file="v_inR_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inR_2" file="v_inR_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inR_3" file="v_inR_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inR_4" file="v_inR_4.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inR_5" file="v_inR_5.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outR_0" file="v_outR_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outR_1" file="v_outR_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outR_2" file="v_outR_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outR_3" file="v_outR_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_sprAR_0" file="v_sprAR_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_sprBR_0" file="v_sprBR_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_sprR_0" file="v_sprR_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inL_0" file="v_inL_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inL_1" file="v_inL_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inL_2" file="v_inL_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inL_3" file="v_inL_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inL_4" file="v_inL_4.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_inL_5" file="v_inL_5.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outL_0" file="v_outL_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outL_1" file="v_outL_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outL_2" file="v_outL_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_outL_3" file="v_outL_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_sprAL_0" file="v_sprAL_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_sprBL_0" file="v_sprBL_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_sprL_0" file="v_sprL_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="c_grip_base_0" file="c_grip_base_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_1" file="c_grip_base_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_2" file="c_grip_base_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_3" file="c_grip_base_3.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_4" file="c_grip_base_4.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_5" file="c_grip_base_5.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_6" file="c_grip_base_6.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_7" file="c_grip_base_7.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_8" file="c_grip_base_8.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_9" file="c_grip_base_9.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_10" file="c_grip_base_10.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_11" file="c_grip_base_11.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_12" file="c_grip_base_12.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_13" file="c_grip_base_13.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_14" file="c_grip_base_14.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_15" file="c_grip_base_15.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_16" file="c_grip_base_16.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_17" file="c_grip_base_17.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_18" file="c_grip_base_18.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_19" file="c_grip_base_19.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_20" file="c_grip_base_20.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_21" file="c_grip_base_21.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_cam_0" file="c_cam_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_cam_1" file="c_cam_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_finR_0" file="c_finR_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_finR_1" file="c_finR_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_finR_2" file="c_finR_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_finL_0" file="c_finL_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_finL_1" file="c_finL_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_finL_2" file="c_finL_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inR_0" file="c_inR_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inR_1" file="c_inR_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inR_2" file="c_inR_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inR_3" file="c_inR_3.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inR_4" file="c_inR_4.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inR_5" file="c_inR_5.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inR_6" file="c_inR_6.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_0" file="c_outR_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_1" file="c_outR_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_2" file="c_outR_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_3" file="c_outR_3.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_4" file="c_outR_4.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_5" file="c_outR_5.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_6" file="c_outR_6.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outR_7" file="c_outR_7.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprAR_0" file="c_sprAR_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprAR_1" file="c_sprAR_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprBR_0" file="c_sprBR_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprBR_1" file="c_sprBR_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inL_0" file="c_inL_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inL_1" file="c_inL_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inL_2" file="c_inL_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inL_3" file="c_inL_3.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inL_4" file="c_inL_4.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inL_5" file="c_inL_5.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_inL_6" file="c_inL_6.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_0" file="c_outL_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_1" file="c_outL_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_2" file="c_outL_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_3" file="c_outL_3.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_4" file="c_outL_4.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_5" file="c_outL_5.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_6" file="c_outL_6.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_outL_7" file="c_outL_7.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprAL_0" file="c_sprAL_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprAL_1" file="c_sprAL_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprBL_0" file="c_sprBL_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_sprBL_1" file="c_sprBL_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+  </asset>
+  <worldbody>
+    <body name="grip_base" pos="0 0 0" quat="1 0 0 0">
+      <inertial pos="-0.000330255665 -0.00505927636 0.0484070008" mass="0.659639109" fullinertia="0.000831380603 0.000952960427 0.000732916421 -1.11757649e-05 1.71471238e-06 2.77623274e-05"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_0" rgba="0.05 0.35 0.2 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_1" rgba="0.1 0.1 0.11 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_2" rgba="0.12 0.12 0.13 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_3" rgba="0.13 0.14 0.16 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_4" rgba="0.16 0.17 0.19 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_5" rgba="0.23 0.24 0.26 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_6" rgba="0.6 0.61 0.63 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_7" rgba="0.62 0.64 0.67 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_8" rgba="0.75 0.25 0.1 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_9" rgba="0.78 0.8 0.82 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_10" rgba="0.8 0.65 0.3 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_11" rgba="0.93 0.93 0.93 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_12" rgba="0.94 0.5 0.16 1"/>
+      <geom name="body_grip_base_0" class="gcol" type="mesh" mesh="c_grip_base_0"/>
+      <geom name="body_grip_base_1" class="gcol" type="mesh" mesh="c_grip_base_1"/>
+      <geom name="body_grip_base_2" class="gcol" type="mesh" mesh="c_grip_base_2"/>
+      <geom name="body_grip_base_3" class="gcol" type="mesh" mesh="c_grip_base_3"/>
+      <geom name="body_grip_base_4" class="gcol" type="mesh" mesh="c_grip_base_4"/>
+      <geom name="body_grip_base_5" class="gcol" type="mesh" mesh="c_grip_base_5"/>
+      <geom name="body_grip_base_6" class="gcol" type="mesh" mesh="c_grip_base_6"/>
+      <geom name="body_grip_base_7" class="gcol" type="mesh" mesh="c_grip_base_7"/>
+      <geom name="body_grip_base_8" class="gcol" type="mesh" mesh="c_grip_base_8"/>
+      <geom name="body_grip_base_9" class="gcol" type="mesh" mesh="c_grip_base_9"/>
+      <geom name="body_grip_base_10" class="gcol" type="mesh" mesh="c_grip_base_10"/>
+      <geom name="body_grip_base_11" class="gcol" type="mesh" mesh="c_grip_base_11"/>
+      <geom name="body_grip_base_12" class="gcol" type="mesh" mesh="c_grip_base_12"/>
+      <geom name="body_grip_base_13" class="gcol" type="mesh" mesh="c_grip_base_13"/>
+      <geom name="body_grip_base_14" class="gcol" type="mesh" mesh="c_grip_base_14"/>
+      <geom name="body_grip_base_15" class="gcol" type="mesh" mesh="c_grip_base_15"/>
+      <geom name="body_grip_base_16" class="gcol" type="mesh" mesh="c_grip_base_16"/>
+      <geom name="body_grip_base_17" class="gcol" type="mesh" mesh="c_grip_base_17"/>
+      <geom name="body_grip_base_18" class="gcol" type="mesh" mesh="c_grip_base_18"/>
+      <geom name="body_grip_base_19" class="gcol" type="mesh" mesh="c_grip_base_19"/>
+      <geom name="body_grip_base_20" class="gcol" type="mesh" mesh="c_grip_base_20"/>
+      <geom name="body_grip_base_21" class="gcol" type="mesh" mesh="c_grip_base_21"/>
+      <site name="flange" pos="0 0 0" quat="1 0 0 0" class="mark"/>
+      <site name="tcp" pos="0 0 0.230777847" quat="1 0 0 0" class="mark"/>
+      <site name="pad_centre" pos="0 0 0.199977847" quat="1 0 0 0" class="mark"/>
+      <site name="camera" pos="0 0.0660444169 0.0630832646" quat="0.978147601 0.207911691 0 0" class="mark"/>
+      <camera name="wrist" pos="0 0.0660444169 0.0630832646" quat="0.207911691 -0.978147601 0 0" fovy="68"/>
+      <body name="cam" pos="0 0 0.0588" quat="1 0 0 0">
+        <inertial pos="8.07220443e-05 0.017652982 -0.000467735782" mass="0.0710790815" fullinertia="3.46091885e-05 6.80156538e-05 3.42880717e-05 3.61222602e-08 -2.22095737e-06 -1.81518539e-09"/>
+        <joint name="cam_joint" class="pin" pos="0 0 0" axis="0 1 0" armature="0.0015733" frictionloss="0.1" damping=".0005" range="-0.218119464 4.79965519" solreflimit=".006 1"/>
+        <geom class="gvis" type="mesh" mesh="v_cam_0" rgba="0.05 0.05 0.05 1"/>
+        <geom class="gvis" type="mesh" mesh="v_cam_1" rgba="0.1 0.1 0.12 1"/>
+        <geom class="gvis" type="mesh" mesh="v_cam_2" rgba="0.12 0.12 0.13 1"/>
+        <geom name="body_cam_0" class="gcol" type="mesh" mesh="c_cam_0"/>
+        <geom name="body_cam_1" class="gcol" type="mesh" mesh="c_cam_1"/>
+      </body>
+      <body name="inR" pos="0.0267 0 0.0817" quat="0.994464962 0 -0.105068739 0">
+        <inertial pos="-0.00091623405 0.00460375381 0.030245351" mass="0.0885425928" fullinertia="0.000116022899 8.2306007e-05 3.75272175e-05 -1.05003489e-06 1.26011921e-06 4.37219331e-06"/>
+        <joint name="inR_joint" class="pin" pos="0 0 0" axis="0 1 0" stiffness="0.771285598" springref="-3.04412309"/>
+        <geom class="gvis" type="mesh" mesh="v_inR_0" rgba="0.1 0.1 0.11 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inR_1" rgba="0.1 0.1 0.12 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inR_2" rgba="0.12 0.12 0.13 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inR_3" rgba="0.16 0.17 0.19 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inR_4" rgba="0.6 0.61 0.63 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inR_5" rgba="0.62 0.64 0.67 1"/>
+        <geom name="link_inR_0_r" class="gcol" type="mesh" mesh="c_inR_0"/>
+        <geom name="link_inR_1_r" class="gcol" type="mesh" mesh="c_inR_1"/>
+        <geom name="link_inR_2_r" class="gcol" type="mesh" mesh="c_inR_2"/>
+        <geom name="link_inR_3_r" class="gcol" type="mesh" mesh="c_inR_3"/>
+        <geom name="link_inR_4_r" class="gcol" type="mesh" mesh="c_inR_4"/>
+        <geom name="link_inR_5_r" class="gcol" type="mesh" mesh="c_inR_5"/>
+        <geom name="link_inR_6_r" class="gcol" type="mesh" mesh="c_inR_6"/>
+        <body name="finR" pos="-0.00791345657 0 0.0907348814" quat="0.994464962 0 0.105068739 0">
+          <inertial pos="0.0150710946 -1.22278063e-06 0.00859878646" mass="0.0709963115" fullinertia="3.40872678e-05 3.59835577e-05 1.13736345e-05 -7.34465164e-09 7.18890848e-06 -1.39652857e-09"/>
+          <joint name="finR_joint" class="pin" pos="0.0104 0 -0.0108" axis="0 1 0"/>
+          <geom class="gvis" type="mesh" mesh="v_finR_0" rgba="0.16 0.17 0.19 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finR_1" rgba="0.6 0.61 0.63 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finR_2" rgba="0.62 0.64 0.67 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finR_3" rgba="0.8 0.65 0.3 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finR_4" rgba="0.94 0.5 0.16 1"/>
+          <geom name="knuckle_finR_0_r" class="gcol" type="mesh" mesh="c_finR_0"/>
+          <geom name="knuckle_finR_1_r" class="gcol" type="mesh" mesh="c_finR_1"/>
+          <geom name="knuckle_finR_2_r" class="gcol" type="mesh" mesh="c_finR_2"/>
+          <geom name="pad_r" class="gpad" type="box" size="0.0015 0.0135 0.0308" pos="0.0015 0 0.0312" quat="1 0 0 0"/>
+          <site name="pad_r" pos="0 0 0.0312" quat="1 0 0 0" class="mark"/>
+        </body>
+        <body name="sprAR" pos="0.0101 0 0.0618" quat="0 -0.999958402 0 -0.0091211259">
+          <inertial pos="-6.06347128e-07 0 0.0165515186" mass="0.0043572027" fullinertia="8.50308686e-07 8.52692268e-07 2.07940547e-07 0 3.28393666e-12 0"/>
+          <joint name="sprAR_joint" class="pin" pos="0 0 0" axis="0 -1 0"/>
+          <geom class="gvis" type="mesh" mesh="v_sprAR_0" rgba="0.16 0.17 0.19 1"/>
+          <geom name="link_sprAR_0_r" class="gcol" type="mesh" mesh="c_sprAR_0"/>
+          <geom name="link_sprAR_1_r" class="gcol" type="mesh" mesh="c_sprAR_1"/>
+        </body>
+      </body>
+      <body name="outR" pos="0.0467 0 0.0785" quat="0.994464962 0 -0.105068739 0">
+        <inertial pos="0.00125126793 -0.000447798865 0.0268062841" mass="0.0659855948" fullinertia="8.69674621e-05 6.17403343e-05 2.85260903e-05 -1.4352561e-07 -1.27431286e-06 -7.7108555e-07"/>
+        <joint name="outR_joint" class="pin" pos="0 0 0" axis="0 1 0"/>
+        <geom class="gvis" type="mesh" mesh="v_outR_0" rgba="0.1 0.1 0.11 1"/>
+        <geom class="gvis" type="mesh" mesh="v_outR_1" rgba="0.16 0.17 0.19 1"/>
+        <geom class="gvis" type="mesh" mesh="v_outR_2" rgba="0.6 0.61 0.63 1"/>
+        <geom class="gvis" type="mesh" mesh="v_outR_3" rgba="0.62 0.64 0.67 1"/>
+        <geom name="link_outR_0_r" class="gcol" type="mesh" mesh="c_outR_0"/>
+        <geom name="link_outR_1_r" class="gcol" type="mesh" mesh="c_outR_1"/>
+        <geom name="link_outR_2_r" class="gcol" type="mesh" mesh="c_outR_2"/>
+        <geom name="link_outR_3_r" class="gcol" type="mesh" mesh="c_outR_3"/>
+        <geom name="link_outR_4_r" class="gcol" type="mesh" mesh="c_outR_4"/>
+        <geom name="link_outR_5_r" class="gcol" type="mesh" mesh="c_outR_5"/>
+        <geom name="link_outR_6_r" class="gcol" type="mesh" mesh="c_outR_6"/>
+        <geom name="link_outR_7_r" class="gcol" type="mesh" mesh="c_outR_7"/>
+        <body name="sprBR" pos="-0.0076 0 0.0039" quat="0.999958402 0 -0.0091211259 0">
+          <inertial pos="-1.08343764e-07 -2.00961108e-07 0.0198090334" mass="0.00649867265" fullinertia="1.42919005e-06 1.42285626e-06 4.92002734e-07 -9.38328215e-09 -2.90033046e-11 -4.31987366e-11"/>
+          <joint name="sprBR_joint" class="pin" pos="0 0 0" axis="0 1 0"/>
+          <geom class="gvis" type="mesh" mesh="v_sprBR_0" rgba="0.16 0.17 0.19 1"/>
+          <geom name="link_sprBR_0_r" class="gcol" type="mesh" mesh="c_sprBR_0"/>
+          <geom name="link_sprBR_1_r" class="gcol" type="mesh" mesh="c_sprBR_1"/>
+          <body name="sprR" pos="0 0 0.0022" quat="1 0 0 0">
+            <inertial pos="3.92328736e-05 3.57957768e-05 0.0304110171" mass="0.0337" fullinertia="1.79934579e-05 1.79951978e-05 3.17810037e-06 -1.1865413e-08 -1.31156662e-07 1.40861928e-07"/>
+            <geom class="gvis" type="mesh" mesh="v_sprR_0" rgba="0.17 0.17 0.18 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="inL" pos="-0.0267 0 0.0817" quat="0.994464962 0 0.105068739 0">
+        <inertial pos="0.000916262157 0.00460375378 0.030245351" mass="0.0885425931" fullinertia="0.000116022899 8.23060039e-05 3.75272144e-05 1.0500203e-06 -1.26005574e-06 4.37219331e-06"/>
+        <joint name="inL_joint" class="pin" pos="0 0 0" axis="0 1 0" stiffness="0.771285598" springref="3.04412309"/>
+        <geom class="gvis" type="mesh" mesh="v_inL_0" rgba="0.1 0.1 0.11 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inL_1" rgba="0.1 0.1 0.12 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inL_2" rgba="0.12 0.12 0.13 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inL_3" rgba="0.16 0.17 0.19 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inL_4" rgba="0.6 0.61 0.63 1"/>
+        <geom class="gvis" type="mesh" mesh="v_inL_5" rgba="0.62 0.64 0.67 1"/>
+        <geom name="link_inL_0_l" class="gcol" type="mesh" mesh="c_inL_0"/>
+        <geom name="link_inL_1_l" class="gcol" type="mesh" mesh="c_inL_1"/>
+        <geom name="link_inL_2_l" class="gcol" type="mesh" mesh="c_inL_2"/>
+        <geom name="link_inL_3_l" class="gcol" type="mesh" mesh="c_inL_3"/>
+        <geom name="link_inL_4_l" class="gcol" type="mesh" mesh="c_inL_4"/>
+        <geom name="link_inL_5_l" class="gcol" type="mesh" mesh="c_inL_5"/>
+        <geom name="link_inL_6_l" class="gcol" type="mesh" mesh="c_inL_6"/>
+        <body name="finL" pos="0.00791345657 0 0.0907348814" quat="0.994464962 0 -0.105068739 0">
+          <inertial pos="-0.0150710946 1.22278063e-06 0.00859878646" mass="0.0709963115" fullinertia="3.40872678e-05 3.59835577e-05 1.13736345e-05 -7.34465164e-09 -7.18890848e-06 1.39652857e-09"/>
+          <joint name="finL_joint" class="pin" pos="-0.0104 0 -0.0108" axis="0 1 0"/>
+          <geom class="gvis" type="mesh" mesh="v_finL_0" rgba="0.16 0.17 0.19 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finL_1" rgba="0.6 0.61 0.63 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finL_2" rgba="0.62 0.64 0.67 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finL_3" rgba="0.8 0.65 0.3 1"/>
+          <geom class="gvis" type="mesh" mesh="v_finL_4" rgba="0.94 0.5 0.16 1"/>
+          <geom name="knuckle_finL_0_l" class="gcol" type="mesh" mesh="c_finL_0"/>
+          <geom name="knuckle_finL_1_l" class="gcol" type="mesh" mesh="c_finL_1"/>
+          <geom name="knuckle_finL_2_l" class="gcol" type="mesh" mesh="c_finL_2"/>
+          <geom name="pad_l" class="gpad" type="box" size="0.0015 0.0135 0.0308" pos="-0.0015 0 0.0312" quat="1 0 0 0"/>
+          <site name="pad_l" pos="0 0 0.0312" quat="1 0 0 0" class="mark"/>
+        </body>
+        <body name="sprAL" pos="-0.0101 0 0.0618" quat="0 -0.999958402 0 0.0091211259">
+          <inertial pos="-6.06347128e-07 0 0.0165515186" mass="0.0043572027" fullinertia="8.50308686e-07 8.52692268e-07 2.07940547e-07 0 3.28393666e-12 0"/>
+          <joint name="sprAL_joint" class="pin" pos="0 0 0" axis="0 -1 0"/>
+          <geom class="gvis" type="mesh" mesh="v_sprAL_0" rgba="0.16 0.17 0.19 1"/>
+          <geom name="link_sprAL_0_l" class="gcol" type="mesh" mesh="c_sprAL_0"/>
+          <geom name="link_sprAL_1_l" class="gcol" type="mesh" mesh="c_sprAL_1"/>
+        </body>
+      </body>
+      <body name="outL" pos="-0.0467 0 0.0785" quat="0.994464962 0 0.105068739 0">
+        <inertial pos="-0.00125124316 -0.000447798864 0.0268062841" mass="0.0659855948" fullinertia="8.69674621e-05 6.17403384e-05 2.85260944e-05 1.43524878e-07 1.27437638e-06 -7.71085548e-07"/>
+        <joint name="outL_joint" class="pin" pos="0 0 0" axis="0 1 0"/>
+        <geom class="gvis" type="mesh" mesh="v_outL_0" rgba="0.1 0.1 0.11 1"/>
+        <geom class="gvis" type="mesh" mesh="v_outL_1" rgba="0.16 0.17 0.19 1"/>
+        <geom class="gvis" type="mesh" mesh="v_outL_2" rgba="0.6 0.61 0.63 1"/>
+        <geom class="gvis" type="mesh" mesh="v_outL_3" rgba="0.62 0.64 0.67 1"/>
+        <geom name="link_outL_0_l" class="gcol" type="mesh" mesh="c_outL_0"/>
+        <geom name="link_outL_1_l" class="gcol" type="mesh" mesh="c_outL_1"/>
+        <geom name="link_outL_2_l" class="gcol" type="mesh" mesh="c_outL_2"/>
+        <geom name="link_outL_3_l" class="gcol" type="mesh" mesh="c_outL_3"/>
+        <geom name="link_outL_4_l" class="gcol" type="mesh" mesh="c_outL_4"/>
+        <geom name="link_outL_5_l" class="gcol" type="mesh" mesh="c_outL_5"/>
+        <geom name="link_outL_6_l" class="gcol" type="mesh" mesh="c_outL_6"/>
+        <geom name="link_outL_7_l" class="gcol" type="mesh" mesh="c_outL_7"/>
+        <body name="sprBL" pos="0.0076 0 0.0039" quat="0.999958402 0 0.0091211259 0">
+          <inertial pos="-1.08343764e-07 -2.00961108e-07 0.0198090334" mass="0.00649867265" fullinertia="1.42919005e-06 1.42285626e-06 4.92002734e-07 -9.38328215e-09 -2.90033046e-11 -4.31987366e-11"/>
+          <joint name="sprBL_joint" class="pin" pos="0 0 0" axis="0 1 0"/>
+          <geom class="gvis" type="mesh" mesh="v_sprBL_0" rgba="0.16 0.17 0.19 1"/>
+          <geom name="link_sprBL_0_l" class="gcol" type="mesh" mesh="c_sprBL_0"/>
+          <geom name="link_sprBL_1_l" class="gcol" type="mesh" mesh="c_sprBL_1"/>
+          <body name="sprL" pos="0 0 0.0022" quat="1 0 0 0">
+            <inertial pos="3.92328736e-05 3.57957768e-05 0.0304110171" mass="0.0337" fullinertia="1.79934579e-05 1.79951978e-05 3.17810037e-06 -1.1865413e-08 -1.31156662e-07 1.40861928e-07"/>
+            <geom class="gvis" type="mesh" mesh="v_sprL_0" rgba="0.17 0.17 0.18 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <pair name="pads" geom1="pad_r" geom2="pad_l" condim="3" friction="0.35 0.35 .005 .0001 .0001" solref=".008 1" solimp=".9 .97 .001"/>
+  </contact>
+  <equality>
+    <joint name="outR_follows_inR" joint1="outR_joint" joint2="inR_joint" polycoef="0 1 0 0 0" class="tie"/>
+    <joint name="finR_follows_inR" joint1="finR_joint" joint2="inR_joint" polycoef="0 -1 0 0 0" class="tie"/>
+    <joint name="outL_follows_inL" joint1="outL_joint" joint2="inL_joint" polycoef="0 1 0 0 0" class="tie"/>
+    <joint name="finL_follows_inL" joint1="finL_joint" joint2="inL_joint" polycoef="0 -1 0 0 0" class="tie"/>
+    <joint name="inL_follows_inR" joint1="inL_joint" joint2="inR_joint" polycoef="0 -1 0 0 0" class="tie"/>
+    <joint name="inR_curve" joint1="inR_joint" joint2="cam_joint" polycoef="0 0.212556822 -0.034665311 0.0205598163 -0.00276334014" class="tie"/>
+    <joint name="sprAR_curve" joint1="sprAR_joint" joint2="cam_joint" polycoef="0 -0.0155228603 -0.00724292419 0.0050892391 -0.000486892689" class="tie"/>
+    <joint name="sprBR_curve" joint1="sprBR_joint" joint2="cam_joint" polycoef="0 -0.0155228603 -0.00724292419 0.0050892391 -0.000486892689" class="tie"/>
+    <joint name="sprAL_curve" joint1="sprAL_joint" joint2="cam_joint" polycoef="0 0.0155228603 0.00724292419 -0.0050892391 0.000486892689" class="tie"/>
+    <joint name="sprBL_curve" joint1="sprBL_joint" joint2="cam_joint" polycoef="0 0.0155228603 0.00724292419 -0.0050892391 0.000486892689" class="tie"/>
+  </equality>
+  <actuator>
+    <position name="motor" joint="cam_joint" kp="150" kv="0.874427699" ctrlrange="-0.218119464 4.79965519" forcerange="-2.43 2.43"/>
+  </actuator>
+  <sensor>
+    <jointpos name="motor_angle" joint="cam_joint"/>
+    <actuatorfrc name="motor_torque" actuator="motor"/>
+    <force name="flange_f" site="flange"/>
+    <torque name="flange_t" site="flange"/>
+  </sensor>
+</mujoco>

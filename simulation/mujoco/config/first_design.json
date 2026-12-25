@@ -1,0 +1,35 @@
+{
+  "_about": "Edit this file when final CAD or scale values are known, then run: python run_all.py",
+  "masses": {
+    "_about": "mass_g per single part (one link, one finger). com_mm is in the part's own frame: base = gripper frame (flange centre, +Z to the tips); links = base pin, +Z along the link; knuckle = driver tip pin; finger = pad plane at the seat, +X outward, +Z to the tip.",
+    "_status": "calculated from params.py volumes and data sheet masses, nothing weighed yet",
+    "base":     {"mass_g": 745, "com_mm": [0, 1, 72]},
+    "ebox":     {"mass_g": 110, "com_mm": [0, -40, 38]},
+    "camera":   {"mass_g": 55,  "com_mm": [0, 82, 42]},
+    "rack":     {"mass_g": 56,  "com_mm": [0, 0, 0]},
+    "driver":   {"mass_g": 65,  "com_mm": [-2, 0, 36]},
+    "follower": {"mass_g": 55,  "com_mm": [0, 0, 42]},
+    "knuckle":  {"mass_g": 62,  "com_mm": [8, 0, 5]},
+    "finger":   {"mass_g": 35,  "com_mm": [10, 0, 21]}
+  },
+  "drive": {
+    "screw_friction": 0.18,
+    "gear_and_joint_efficiency": 0.9,
+    "thrust_limit_N": 342,
+    "rotor_inertia_kgm2": 6.5e-6,
+    "_rotor": "typical 40 mm NEMA 17 rotor plus coupler, collar and screw, calculated",
+    "fast_mm_s": 10.0,
+    "squeeze_mm_s": 3.0,
+    "_speeds": "rack speed. 10 mm/s is 300 rpm of the screw"
+  },
+  "flex": {
+    "pad_stiffness_N_mm": 90,
+    "_about": "side stiffness of one finger with its links, beam estimate for printed PET-CF, swap for the FEA value"
+  },
+  "finger": {
+    "_about": "hard finger. from_finger_study = true reads simulation/finray/finger_geometry.json, the numbers here are a copy for when that file is missing. back_face = distance behind the pad plane, height above the seat",
+    "from_finger_study": true,
+    "back_face_mm": [[36.0, 0], [36.0, 8.5], [19.0, 8.5], [9.5, 42.0], [7.5, 62.0]],
+    "pad_thickness_mm": 3.0, "pad_from_mm": 0.4
+  }
+}

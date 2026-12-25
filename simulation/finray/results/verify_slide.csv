@@ -1,0 +1,12 @@
+check,model,reference,unit,error,error_kind,limit,result,info
+"chosen finger, 20 mm bar, centre 12 mm below the tip: pull at 1 mm",15.376952,15.814503,N,0.437552,absolute,2.0,pass,8 s
+"chosen finger, 20 mm bar, centre 20 mm below the tip: pull at 1 mm",10.88165,10.543457,N,0.338193,absolute,2.0,pass,10 s
+"chosen finger, 20 mm bar, centre 28 mm below the tip: pull at 1 mm",-2.252946,-1.982251,N,0.270695,absolute,2.0,pass,9 s
+"chosen finger, 20 mm bar, centre 40 mm below the tip: pull at 1 mm",1.627658,2.356664,N,0.729006,absolute,2.0,pass,5 s
+"chosen finger, 40 mm bar, centre 22 mm below the tip: pull at 1 mm",9.708698,10.513371,N,0.804673,absolute,2.0,pass,17 s
+"chosen finger, 40 mm bar, centre 26 mm below the tip: pull at 1 mm",-0.048587,-0.518702,N,0.470114,absolute,2.0,pass,8 s
+"chosen finger, 40 mm bar, centre 40 mm below the tip: pull at 1 mm",1.744767,1.955942,N,0.211175,absolute,2.0,pass,7 s
+"chosen finger, 80 mm bar, centre 42 mm below the tip: pull at 1 mm",1.905904,1.975218,N,0.069314,absolute,2.0,pass,9 s
+"current finger, 20 mm bar, centre 28 mm below the tip: pull at 1 mm",9.522502,10.739682,N,1.217181,absolute,2.0,pass,6 s
+"current finger, 40 mm bar, centre 40 mm below the tip: pull at 1 mm",10.082724,10.637236,N,0.554512,absolute,2.0,pass,6 s
+"current finger, 80 mm bar, centre 42 mm below the tip: pull at 1 mm",10.002472,10.571079,N,0.568606,absolute,2.0,pass,7 s

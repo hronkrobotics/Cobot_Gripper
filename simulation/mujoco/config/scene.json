@@ -1,0 +1,22 @@
+{
+  "_about": "Lengths in mm in the cell frame: floor z = 0, x to the right, y to the back, origin at the front left corner of the worktop.",
+  "robot": {"axis_xy": [130, 130], "mount_z": 760, "yaw_deg": -90, "scale_link_mass_to_16.5kg": true},
+  "bin": {"outer": [210, 160], "height": 55, "draft_deg": 12, "wall": 2.4, "floor": 3.0, "corner_cut": 25, "mu": 0.35,
+          "screw_holes": [[62, 40], [-62, 40], [-62, -40], [62, -40]],
+          "_about": "outer = size at the rim. The walls lean out by draft_deg, about like the back of the finger, so a finger still fits behind a part at the wall. The corners are cut so parts do not jam in them. Prints without supports, stacks when empty"},
+  "deep_bin": {"outer": [210, 160], "height": 120, "draft_deg": 5.565, "wall": 2.4, "floor": 3.0, "corner_cut": 25, "mu": 0.35,
+          "screw_holes": [[62, 40], [-62, 40], [-62, -40], [62, -40]],
+          "_about": "the same floor and the same rim as the shallow bin, only 120 mm high. Used as the source bin, the target bin stays shallow"},
+  "tray": {"outer": [210, 160], "height": 12, "draft_deg": 30, "wall": 2.4, "floor": 3.0, "corner_cut": 25, "mu": 0.35,
+          "screw_holes": [], "tip_gap_mm": 0.8, "min_face_mm": 1.2, "pad_end_mm": 0.5, "finger_gap_mm": [0.7, 0.5], "line_radius_mm": 0.3,
+          "_about": "table test: small parts of tray.json lying free. tip_gap_mm = height of the fingertips over the floor, min_face_mm = smallest height of the part between the pads"},
+  "source_bin": {"center": [420, 200]},
+  "target_bin": {"center": [420, 366]},
+  "task_board": {"x": [280, 580], "y": [120, 520], "top_z": 762, "moved_x": -100,
+                 "_about": "The bolt-on board sits one bed rail (100 mm) further left than in the cell CAD, so both bins are well inside the arm's reach. Same screws, same T-nuts."},
+  "limits": {
+    "_about": "Joint speed is capped at 50 % of the 180 deg/s in the robot manual, a rule of the cell. The acceleration limit and the tool speeds are chosen here, the maker gives no figure.",
+    "speed_fraction": 0.5, "joint_acc_deg_s2": 300, "tool_speed_mm_s": 600, "tool_acc_mm_s2": 2500, "slow_mm_s": 45, "smoothing_s": 0.06,
+    "finger_gap_mm": [1.5, 0.6], "_gap": "smallest gap the planner leaves between the gripper and other parts, first choice and second choice"
+  }
+}

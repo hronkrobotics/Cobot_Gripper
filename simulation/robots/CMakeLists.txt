@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.8)
+project(cobot_gripper_robots)
+find_package(ament_cmake REQUIRED)
+# every gripper folder that export_robot.py has written
+file(GLOB GRIPPERS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS */meshes)
+foreach(M ${GRIPPERS})
+  get_filename_component(G ${M} DIRECTORY)
+  install(DIRECTORY ${G} DESTINATION share/${PROJECT_NAME})
+endforeach()
+ament_package()

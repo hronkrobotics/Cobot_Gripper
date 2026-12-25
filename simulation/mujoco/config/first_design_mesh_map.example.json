@@ -1,0 +1,13 @@
+{
+  "_about": "Copy this file to mesh_map.json to show the real CAD parts instead of the plain shapes. Paths start at the repo folder. Pictures only, contacts and masses do not change. As soon as one STL is listed for a body, all plain shapes of that body are gone, so list every part of it: finger and pad, housing, electronics box and camera. Bodies: grip_base, rack, driver_r, driver_l, follower_r, follower_l, knuckle_r, knuckle_l, finger_r, finger_l.",
+  "units": "mm",
+  "opening_mm": 0,
+  "hide_default": false,
+  "parts": [
+    {"stl": "mechanical/stl/finger.stl", "body": "finger_r", "frame": "body", "pos_mm": [0, 0, 0], "euler_deg": [0, 0, 0], "material": "g_print"},
+    {"stl": "mechanical/stl/finger.stl", "body": "finger_l", "frame": "body", "pos_mm": [0, 0, 0], "euler_deg": [0, 0, 180], "material": "g_print"},
+    {"stl": "mechanical/stl/pad.stl", "body": "finger_r", "frame": "body", "pos_mm": [0, 0, 0], "euler_deg": [0, 0, 0], "rgba": [0.05, 0.30, 0.62, 1]},
+    {"stl": "mechanical/stl/pad.stl", "body": "finger_l", "frame": "body", "pos_mm": [0, 0, 0], "euler_deg": [0, 0, 180], "rgba": [0.05, 0.30, 0.62, 1]},
+    {"stl": "mechanical/stl/housing.stl", "body": "grip_base", "frame": "gripper", "rgba": [0.12, 0.12, 0.13, 1]}
+  ]
+}
