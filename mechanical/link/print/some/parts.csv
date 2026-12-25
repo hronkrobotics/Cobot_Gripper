@@ -1,0 +1,2 @@
+part,pieces,material,nozzle_mm,up,direction_from,size_x_mm,size_y_mm,size_z_mm,first_layer_mm2,warp_risk,steep_mm2,longest_bridge_mm,height_to_width,walls,fill,brim_mm,supports,result,remarks,minutes_each,grams_each,grams_solid_cad
+Back Shell,1,PET-CF,0.4,+y,table,119.0,106.8,54.4,4178,some,724,7.9,0.5,,1.0,5,False,LOOK,"wall 1.33 mm thin (65 mm long, height 53.0 to 54.4) and 7 more places, limit 1.6",,,93.3

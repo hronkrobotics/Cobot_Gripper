@@ -1,0 +1,1 @@
+Cam Disc: shape: 4 sloped, rounded or curved face(s) have no numbers on the drawing, the first near (-8.25, -32.47), 2.3 below the front face. The STEP file has them. Add a note if their size matters

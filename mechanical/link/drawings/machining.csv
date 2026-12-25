@@ -1,0 +1,6 @@
+﻿part,name of the files,step,drawing,dxf,material,finish,size mm,quantity per gripper,threads,thread kinds,tight sizes,"price class (JLCCNC, from their web pages)",open thread questions
+Cam Disc,cam_disc,cam_disc.step,cam_disc.pdf,cam_disc.dxf,Aluminum 7075-T6,"Hard anodized black, layer 0.05 (0.025 per side grows outward)",89.4 x 89.4 x 11.4,1,0,,1,standard order,0
+Motor Plate,motor_plate,motor_plate.step,motor_plate.pdf,motor_plate.dxf,"Aluminum 5052-H32 or 6061-T6, 3.0 sheet","As cut, edges broken",90.4 x 70.6 x 3,1,1,1xM3,0,"monthly offer size, flat",0
+Lever Plate,lever_plate,lever_plate.step,lever_plate.pdf,lever_plate.dxf,Aluminum 7075-T6,"Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing",91.24 x 18.72 x 4,2,1,1xM2.5,2,standard order,0
+Robot Plate,robot_plate,robot_plate.step,robot_plate.pdf,robot_plate.dxf,Aluminum 6061-T6,"As machined, no coating",70.4 x 58 x 8,1,4,4xM4,2,"standard order, work on both faces",0
+Foot Strip,foot_strip,foot_strip.step,foot_strip.pdf,foot_strip.dxf,"Aluminum 5052-H32 or 6061-T6, 3.0 sheet","Anodized black, or as cut",23.8 x 9.4 x 3,4,0,,0,"monthly offer size, flat, may be refused as too simple",0
