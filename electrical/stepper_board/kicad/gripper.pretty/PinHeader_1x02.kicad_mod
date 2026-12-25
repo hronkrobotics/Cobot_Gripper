@@ -1,0 +1,136 @@
+(footprint "PinHeader_1x02"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Pin header 1 x 2, 2.54 mm, with shunt")
+	(property "Reference" "REF**"
+		(at 0 -2.75 0)
+		(layer "F.SilkS")
+		(uuid "9649d5ff-31d6-5cb8-b550-f66f71ec9cb4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PinHeader_1x02"
+		(at 0 2.75 0)
+		(layer "F.Fab")
+		(uuid "8e7e9f67-a8b8-59e1-af68-8b98a435397a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "672db7b6-07a1-59d2-a2af-c93ca619695a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2c59f40f-166c-5d60-9c0b-378a2f96d76e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Pin header 1 x 2, 2.54 mm, with shunt"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "aa2bed0f-ae5a-546d-bf0c-230f29084741")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.33 1.33)
+		(end 3.87 1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "643a6a20-25a4-5685-b5a8-183416092ed1")
+	)
+	(fp_line
+		(start 3.87 1.33)
+		(end 3.87 -1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "811c0b34-978c-556e-98df-7b62d08680d6")
+	)
+	(fp_line
+		(start 3.87 -1.33)
+		(end -1.33 -1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0f0001de-11d7-5f64-bed3-79fb35aeb99c")
+	)
+	(fp_line
+		(start -1.33 -1.33)
+		(end -1.33 1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "012cd718-0c39-54d4-aa2c-e2573bc769ea")
+	)
+	(fp_rect
+		(start -1.25 1.25)
+		(end 3.79 -1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "644cafd0-9a29-5a11-b179-390b76b6fd43")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "84409025-6dd0-5e67-b7a8-e61d4234b15c")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8ecdc0e0-0afd-5309-9dfd-3d4d1175fb87")
+	)
+)

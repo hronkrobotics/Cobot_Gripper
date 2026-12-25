@@ -1,0 +1,152 @@
+(footprint "Pads_1x04"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "4 solder pads in a row, 2.54 mm, for wires")
+	(property "Reference" "REF**"
+		(at 0 -2.4 0)
+		(layer "F.SilkS")
+		(uuid "b6dbee80-61c5-52b1-ad4a-df3580057437")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Pads_1x04"
+		(at 0 2.4 0)
+		(layer "F.Fab")
+		(uuid "b655772f-1979-572c-974e-6aa2d9ff2949")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "17ab6b57-6410-509a-93d4-8757e3c24d0d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "194a4411-2959-57d3-9cf5-19acbcc6d9cd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "4 solder pads in a row, 2.54 mm, for wires"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "710503f3-843d-5636-9160-bcab41d1d6a9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.33 1.33)
+		(end 8.95 1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "554111e6-650c-52cf-bca6-539faee87625")
+	)
+	(fp_line
+		(start 8.95 1.33)
+		(end 8.95 -1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9b6032ad-5954-549e-ae4b-1dff5bc41d8d")
+	)
+	(fp_line
+		(start 8.95 -1.33)
+		(end -1.33 -1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "01cb75ef-7659-5e35-b37f-b72903ec17c7")
+	)
+	(fp_line
+		(start -1.33 -1.33)
+		(end -1.33 1.33)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "52b043cb-b219-5636-8925-de8713f1a767")
+	)
+	(fp_rect
+		(start -0.9 0.9)
+		(end 8.52 -0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "75ce7369-86fb-5123-952d-33f3d202fc41")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1fbaf54b-1334-5f37-92ed-76f7e0532871")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2adf9e58-87db-5cc8-8f73-3b155e8261ba")
+	)
+	(pad "3" thru_hole circle
+		(at 5.08 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9308cc9f-368f-50b3-b0d6-c7bf0b04163f")
+	)
+	(pad "4" thru_hole circle
+		(at 7.62 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "45d85b85-7a84-5b87-9ba4-2b32005a4e8f")
+	)
+)

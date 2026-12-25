@@ -1,0 +1,177 @@
+(footprint "D_DO-41_P12.70mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Diode DO-41, 12.70 mm pitch, band = cathode = pin 1")
+	(property "Reference" "REF**"
+		(at 0 -2.85 0)
+		(layer "F.SilkS")
+		(uuid "af195bf4-d6de-5a57-a2e4-7c8d87dc108a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "D_DO-41_P12.70mm"
+		(at 0 2.85 0)
+		(layer "F.Fab")
+		(uuid "61f6e204-c3ea-5775-8819-11742df4202f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ede39434-b8bd-502f-bbaa-6e6ac3355d42")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "936abba8-38ca-52f7-a832-7dcf3909061a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Diode DO-41, 12.70 mm pitch, band = cathode = pin 1"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "adc8a612-533c-5124-89aa-98f90cc39a32")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 3.75 1.35)
+		(end 8.95 1.35)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "924e536c-f670-5f4c-888a-e9a61630fb51")
+	)
+	(fp_line
+		(start 8.95 1.35)
+		(end 8.95 -1.35)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1b59da84-9180-5517-bb4e-5cc34f7ee17b")
+	)
+	(fp_line
+		(start 8.95 -1.35)
+		(end 3.75 -1.35)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f7cbfbed-fe9c-5240-be22-0b418d26d112")
+	)
+	(fp_line
+		(start 3.75 -1.35)
+		(end 3.75 1.35)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a275a1af-8b7b-516d-a69c-3a2d7f3af1fc")
+	)
+	(fp_line
+		(start 1.25 0)
+		(end 3.75 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "333dd3f8-df98-5683-8708-6093bf71ba48")
+	)
+	(fp_line
+		(start 8.95 0)
+		(end 11.45 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c3806f4a-81ea-59cd-afea-a2fbcf909f5f")
+	)
+	(fp_poly
+		(pts (xy 4.4 1.35) (xy 5.1 1.35) (xy 5.1 -1.35) (xy 4.4 -1.35))
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+		(uuid "5764b388-4f4a-5a2a-aa88-398958cedeb5")
+	)
+	(fp_rect
+		(start 3.75 1.35)
+		(end 8.95 -1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "ccbac9fc-9bf9-53ca-b422-8ad58223900d")
+	)
+	(fp_rect
+		(start -0.45 0.45)
+		(end 13.15 -0.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "01a042ce-0ba6-5182-87d5-ef5949e92ed9")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ac6c488a-c416-5102-9851-f3755b78c8b1")
+	)
+	(pad "2" thru_hole circle
+		(at 12.7 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "533b1b57-9604-5b8c-a841-0dd07d66c05c")
+	)
+)

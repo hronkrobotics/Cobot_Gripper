@@ -1,0 +1,127 @@
+(footprint "C_Radial_P2.54mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Ceramic capacitor, radial, legs at 2.54 mm")
+	(property "Reference" "REF**"
+		(at 0 -2.77 0)
+		(layer "F.SilkS")
+		(uuid "9631a6d2-dfe7-52a2-ae09-97ac6ff0cf29")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "C_Radial_P2.54mm"
+		(at 0 2.77 0)
+		(layer "F.Fab")
+		(uuid "147a93d2-fd0d-5af1-bfab-4ce43bce4af5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a002d881-b1a0-589e-a8e4-d25d3678e71f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c5ab7825-dc78-5501-9089-aa729c8c0f57")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Ceramic capacitor, radial, legs at 2.54 mm"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "640b515d-5088-55ae-8aa0-c9fa52c09fed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -0.73 1.27)
+		(end 3.27 1.27)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3184c384-58e2-5bdd-beb5-1efb5156088c")
+	)
+	(fp_line
+		(start -0.73 -1.27)
+		(end 3.27 -1.27)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "38736cfb-2590-57bf-a452-7786a90e4175")
+	)
+	(fp_rect
+		(start -0.73 1.27)
+		(end 3.27 -1.27)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "69edf2ac-25b8-5abe-a9b5-5311a04b26f3")
+	)
+	(fp_rect
+		(start -0.45 0.45)
+		(end 2.99 -0.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "58da1fa5-a99a-5d4e-adec-f2701a1b3088")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ae903338-baef-51dd-b13a-3734ccbdc36a")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2bf42a77-25a5-5a9d-bf74-fde1b510933f")
+	)
+)

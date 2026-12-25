@@ -1,0 +1,163 @@
+(footprint "SW_Push_6mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Push button 6 x 6 mm")
+	(property "Reference" "REF**"
+		(at 0 -7.14 0)
+		(layer "F.SilkS")
+		(uuid "0b46ca3f-ff4e-56b8-9730-b84fe45efc08")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_Push_6mm"
+		(at 0 2.06 0)
+		(layer "F.Fab")
+		(uuid "ec15bc03-d4ad-52a5-a485-0de505a9b876")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "da092bee-98cd-51d7-b574-f5f418de8935")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a7df8c9f-231f-5472-afff-b8ddbbce4360")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Push button 6 x 6 mm"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b6a7ccbe-9de8-5625-a2be-4afee304318e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 1.81 -5.64)
+		(end 5.81 -5.64)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ed2992c3-ed07-5ab7-a5ba-302ce1083ef4")
+	)
+	(fp_line
+		(start 1.81 0.56)
+		(end 5.81 0.56)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f8801aff-42ee-5888-b950-6fd985c0a821")
+	)
+	(fp_line
+		(start 0.71 -1.34)
+		(end 0.71 -3.74)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "552c54ea-fdc9-5cd1-a779-3d264609a90d")
+	)
+	(fp_line
+		(start 6.91 -1.34)
+		(end 6.91 -3.74)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "33fc1ced-671d-57ee-92ea-c7b7379cda27")
+	)
+	(fp_circle
+		(center 3.81 -2.54)
+		(end 5.56 -2.54)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.SilkS")
+		(uuid "a81231e3-8deb-5f40-9748-464dffaf27d6")
+	)
+	(fp_rect
+		(start 0.71 0.56)
+		(end 6.91 -5.64)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "db08f371-52e1-55cb-8f72-a2002edf299f")
+	)
+	(pad "1" thru_hole rect
+		(at 0 -5.08)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1e3d46ed-309f-5a4d-9d2f-4a7ffc1f0bbd")
+	)
+	(pad "2" thru_hole circle
+		(at 7.62 -5.08)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5c832ab2-331a-5d43-abfb-5cd9720db2f7")
+	)
+	(pad "3" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "75538b9a-22a5-57df-a45c-9607ed3d8bd1")
+	)
+	(pad "4" thru_hole circle
+		(at 7.62 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c303bdef-a109-5dd5-a0ec-1c08e067e641")
+	)
+)

@@ -1,0 +1,167 @@
+(footprint "R_Small_P10.16mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Resistor 1/8 W, axial, 3.6 x 1.9 mm body, 10.16 mm pitch")
+	(property "Reference" "REF**"
+		(at 0 -2.45 0)
+		(layer "F.SilkS")
+		(uuid "5cb0fe8d-bfea-5f29-941b-8393edb1b4d3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_Small_P10.16mm"
+		(at 0 2.45 0)
+		(layer "F.Fab")
+		(uuid "c140af80-7526-5a5c-b2f3-d8a2ec595298")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "286a9403-c031-56a9-a37e-94d0c7efc617")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d6c6d896-8de2-559c-9f2d-230d9971f914")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Resistor 1/8 W, axial, 3.6 x 1.9 mm body, 10.16 mm pitch"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "65c93c64-d189-5cd6-9b23-4734b5d14c91")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 3.28 0.95)
+		(end 6.88 0.95)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8b3fbe3a-2124-5ea4-9bf3-9bcf22817a3f")
+	)
+	(fp_line
+		(start 6.88 0.95)
+		(end 6.88 -0.95)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c970882e-02c7-55f4-89e0-2dffd456b28e")
+	)
+	(fp_line
+		(start 6.88 -0.95)
+		(end 3.28 -0.95)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a73245a2-2ec8-5883-bf38-499adce4c3ca")
+	)
+	(fp_line
+		(start 3.28 -0.95)
+		(end 3.28 0.95)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ee5430f9-b0e5-59a3-8391-6912ed6683a7")
+	)
+	(fp_line
+		(start 1.25 0)
+		(end 3.28 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "915bfe1e-f576-5d83-8666-488656950489")
+	)
+	(fp_line
+		(start 6.88 0)
+		(end 8.91 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1fed3e0b-7193-5161-b607-f8d472d32b75")
+	)
+	(fp_rect
+		(start 3.28 0.95)
+		(end 6.88 -0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "09021284-33f8-56d0-9689-960cd974cdca")
+	)
+	(fp_rect
+		(start -0.45 0.45)
+		(end 10.61 -0.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "f34d9f72-197c-5d27-a505-41ce381850bf")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4d6e4fb9-57ca-57f6-84a1-e82c4c2da7fa")
+	)
+	(pad "2" thru_hole circle
+		(at 10.16 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "01b43f68-ff02-5057-94e9-19ba7a3f833b")
+	)
+)

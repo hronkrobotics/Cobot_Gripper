@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "olga")(type "KiCad")(uri "${KIPRJMOD}/olga.kicad_sym")(options "")(descr "OLGA board symbols"))
+)

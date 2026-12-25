@@ -1,0 +1,147 @@
+(footprint "C_Radial_P5.08mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Ceramic capacitor, radial, legs at 5.08 mm")
+	(property "Reference" "REF**"
+		(at 0 -2.77 0)
+		(layer "F.SilkS")
+		(uuid "0bd92acd-ec1a-5220-93e6-22045b72b4dc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "C_Radial_P5.08mm"
+		(at 0 2.77 0)
+		(layer "F.Fab")
+		(uuid "69dbdce7-37df-5a01-9edc-67037586057c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "743f5e34-19d8-546d-8211-7f071218db5f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7fcfc99c-c7da-526e-8723-c25b3396eb5a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Ceramic capacitor, radial, legs at 5.08 mm"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b2cd6c4e-e2c5-5bc4-a8e6-c4a5effdbb2d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 0.54 1.27)
+		(end 4.54 1.27)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a081ad01-e180-5112-9dfc-50a713fd1f88")
+	)
+	(fp_line
+		(start 4.54 1.27)
+		(end 4.54 -1.27)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7b247eec-8fad-5edf-b6fc-36606a96e49c")
+	)
+	(fp_line
+		(start 4.54 -1.27)
+		(end 0.54 -1.27)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5a29d149-4576-5dd2-8423-9c9f21f6aa37")
+	)
+	(fp_line
+		(start 0.54 -1.27)
+		(end 0.54 1.27)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4307ab77-eb01-5a23-a17f-45edd36713be")
+	)
+	(fp_rect
+		(start 0.54 1.27)
+		(end 4.54 -1.27)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "b0921805-c494-5f2d-97ff-e677eec58636")
+	)
+	(fp_rect
+		(start -0.45 0.45)
+		(end 5.53 -0.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "8d95c823-2dd3-533b-a23d-2726b2b2a964")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "86470123-3f49-57ba-bb7e-6ca7a25dc248")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fdc46183-3792-58af-8454-6bba865a8dd0")
+	)
+)

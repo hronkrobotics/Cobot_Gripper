@@ -1,0 +1,136 @@
+step,side,from hole,to hole,net,wire type,length mm,part pin at from,part pin at to,holes passed on the way (solder the pins in brackets too)
+1,component side (W1),C4,C16,24V_F,insulated solid wire 22 AWG,30.5,W1,W1,
+2,component side (W2),L1,L9,GND,insulated solid wire 22 AWG,20.3,W2,W2,
+3,component side (W3),D5,D9,CANH,insulated solid wire 22 AWG,10.2,W3,W3,
+4,component side (W4),I5,I9,CANL,insulated solid wire 22 AWG,10.2,W4,W4,
+5,component side (W5),F6,F8,A,insulated solid wire 22 AWG,5.1,W5,W5,
+6,component side (W6),L10,O10,5V_REG,insulated solid wire 22 AWG,7.6,W6,W6,
+7,component side (W7),Q1,Q5,CAN_TX,insulated solid wire 22 AWG,10.2,W7,W7,
+8,component side (W8),Q11,V11,3V3,insulated solid wire 22 AWG,12.7,W8,W8,
+9,solder side,A5,A1,24V_IN,bare tinned wire 22 AWG under solder,10.2,J1.1,,A4 A3 A2
+10,solder side,A1,C1,24V_IN,bare tinned wire 22 AWG under solder,5.1,,F1.1,B1
+11,solder side,C3,C4,24V_F,bare tinned wire 22 AWG under solder,2.5,F1.2,W1.1,
+12,solder side,C16,C17,24V_F,bare tinned wire 22 AWG under solder,2.5,W1.2,,
+13,solder side,C17,K17,24V_F,bare tinned wire 22 AWG under solder,20.3,,,D17 E17 F17(D1.2) G17 H17 I17 J17
+14,solder side,K17,K18,24V_F,bare tinned wire 22 AWG under solder,2.5,,,
+15,solder side,K18,T18,24V_F,bare tinned wire 22 AWG under solder,22.9,,R1.1,L18 M18 N18 O18 P18 Q18 R18 S18
+16,solder side,G16,G17,24V_F,bare tinned wire 22 AWG under solder,2.5,R9.1,,
+17,solder side,A14,A17,24V,bare tinned wire 22 AWG under solder,7.6,J2.5,D1.1,A15(J2.6) A16
+18,solder side,A15,D15,24V,bare tinned wire 22 AWG under solder,7.6,J2.6,D2.1,B15 C15
+19,solder side,D15,D13,24V,bare tinned wire 22 AWG under solder,5.1,D2.1,,D14
+20,solder side,D13,O13,24V,bare tinned wire 22 AWG under solder,27.9,,,E13 F13 G13 H13 I13(C1.1) J13 K13 L13 M13 N13
+21,solder side,O13,O15,24V,bare tinned wire 22 AWG under solder,5.1,,Q1.3,O14
+22,solder side,F12,F13,24V,bare tinned wire 22 AWG under solder,2.5,U3.1,,
+23,solder side,G13,G14,24V,bare tinned wire 22 AWG under solder,2.5,,Z1.1,
+24,solder side,A6,B6,GND,bare tinned wire 22 AWG under solder,2.5,J1.2,,
+25,solder side,B6,B2,GND,bare tinned wire 22 AWG under solder,10.2,,,B5 B4 B3
+26,solder side,B2,D2,GND,bare tinned wire 22 AWG under solder,5.1,,,C2
+27,solder side,D2,D1,GND,bare tinned wire 22 AWG under solder,2.5,,,
+28,solder side,D1,O1,GND,bare tinned wire 22 AWG under solder,27.9,,,E1 F1 G1 H1 I1 J1 K1 L1(W2.1) M1(U2.8) N1
+29,solder side,O1,O2,GND,bare tinned wire 22 AWG under solder,2.5,,,
+30,solder side,O2,R2,GND,bare tinned wire 22 AWG under solder,7.6,,,P2(U2.2) Q2
+31,solder side,R2,R1,GND,bare tinned wire 22 AWG under solder,2.5,,,
+32,solder side,R1,X1,GND,bare tinned wire 22 AWG under solder,15.2,,,S1 T1 U1 V1 W1
+33,solder side,X1,X6,GND,bare tinned wire 22 AWG under solder,12.7,,,X2 X3 X4 X5
+34,solder side,X6,W6,GND,bare tinned wire 22 AWG under solder,2.5,,C3.2,
+35,solder side,W6,W8,GND,bare tinned wire 22 AWG under solder,5.1,C3.2,R3.2,W7(U1.13)
+36,solder side,N1,N5,GND,bare tinned wire 22 AWG under solder,10.2,,C2.2,N2 N3 N4
+37,solder side,R2,R3,GND,bare tinned wire 22 AWG under solder,2.5,,,
+38,solder side,R3,T3,GND,bare tinned wire 22 AWG under solder,5.1,,SW1.3,S3
+39,solder side,A13,A12,GND,bare tinned wire 22 AWG under solder,2.5,J2.4,J2.3,
+40,solder side,A12,C12,GND,bare tinned wire 22 AWG under solder,5.1,J2.3,,B12
+41,solder side,C12,C11,GND,bare tinned wire 22 AWG under solder,2.5,,,
+42,solder side,C11,I11,GND,bare tinned wire 22 AWG under solder,15.2,,C1.2,D11(D2.2) E11 F11(U3.2) G11 H11
+43,solder side,I11,I12,GND,bare tinned wire 22 AWG under solder,2.5,C1.2,,
+44,solder side,I12,P12,GND,bare tinned wire 22 AWG under solder,17.8,,R11.2,J12 K12 L12 M12 N12 O12
+45,solder side,P12,P15,GND,bare tinned wire 22 AWG under solder,7.6,R11.2,,P13 P14
+46,solder side,P15,Q15,GND,bare tinned wire 22 AWG under solder,2.5,,,
+47,solder side,Q15,Q16,GND,bare tinned wire 22 AWG under solder,2.5,,,
+48,solder side,Q16,U16,GND,bare tinned wire 22 AWG under solder,10.2,,,R16 S16(R2.2) T16
+49,solder side,U16,U15,GND,bare tinned wire 22 AWG under solder,2.5,,J3.4,
+50,solder side,L9,M9,GND,bare tinned wire 22 AWG under solder,2.5,W2.2,U4.5,
+51,solder side,M9,M12,GND,bare tinned wire 22 AWG under solder,7.6,U4.5,,M10 M11
+52,solder side,O16,P16,BRK,bare tinned wire 22 AWG under solder,2.5,Q1.2,,
+53,solder side,P16,P17,BRK,bare tinned wire 22 AWG under solder,2.5,,R11.1,
+54,solder side,P17,S17,BRK,bare tinned wire 22 AWG under solder,7.6,R11.1,R10.1,Q17 R17
+55,solder side,E14,E16,BRK_GATE,bare wire 26 AWG or solder bridge,5.1,Z1.2,R9.2,E15
+56,solder side,E15,N15,BRK_GATE,bare wire 26 AWG or solder bridge,22.9,,,F15 G15 H15 I15 J15 K15 L15 M15
+57,solder side,N15,N17,BRK_GATE,bare wire 26 AWG or solder bridge,5.1,,,N16
+58,solder side,N17,O17,BRK_GATE,bare wire 26 AWG or solder bridge,2.5,,Q1.1,
+59,solder side,X13,X17,BRK_SENSE,bare wire 26 AWG or solder bridge,10.2,U1.1,R10.2,X14 X15 X16
+60,solder side,F10,J10,5V_REG,bare wire 26 AWG or solder bridge,10.2,U3.3,,G10 H10 I10
+61,solder side,J10,J11,5V_REG,bare wire 26 AWG or solder bridge,2.5,,,
+62,solder side,J11,L11,5V_REG,bare wire 26 AWG or solder bridge,5.1,,,K11
+63,solder side,L11,L10,5V_REG,bare wire 26 AWG or solder bridge,2.5,,W6.1,
+64,solder side,S10,O10,5V_REG,bare wire 26 AWG or solder bridge,10.2,D3.2,W6.2,R10 Q10 P10
+65,solder side,O10,O3,5V_REG,bare wire 26 AWG or solder bridge,17.8,W6.2,,O9 O8 O7 O6 O5(C2.1) O4
+66,solder side,O3,P3,5V_REG,bare wire 26 AWG or solder bridge,2.5,,U2.3,
+67,solder side,W10,W9,5V,bare wire 26 AWG or solder bridge,2.5,D3.1,,
+68,solder side,W9,X9,5V,bare wire 26 AWG or solder bridge,2.5,,,
+69,solder side,X9,X7,5V,bare wire 26 AWG or solder bridge,5.1,,U1.14,X8
+70,solder side,M4,M6,3V3,bare wire 26 AWG or solder bridge,5.1,U2.5,U4.8,M5
+71,solder side,M6,N6,3V3,bare wire 26 AWG or solder bridge,2.5,U4.8,,
+72,solder side,N6,N11,3V3,bare wire 26 AWG or solder bridge,12.7,,,N7 N8 N9 N10
+73,solder side,N11,Q11,3V3,bare wire 26 AWG or solder bridge,7.6,,W8.1,O11 P11
+74,solder side,Q11,Q14,3V3,bare wire 26 AWG or solder bridge,7.6,W8.1,R4.1,Q12 Q13
+75,solder side,Q14,R14,3V3,bare wire 26 AWG or solder bridge,2.5,R4.1,,
+76,solder side,R14,R15,3V3,bare wire 26 AWG or solder bridge,2.5,,J3.1,
+77,solder side,U2,V2,3V3,bare wire 26 AWG or solder bridge,2.5,LED1.2,,
+78,solder side,V2,V11,3V3,bare wire 26 AWG or solder bridge,22.9,,W8.2,V3 V4 V5 V6(C3.1) V7(U1.12) V8 V9 V10
+79,solder side,V11,W11,3V3,bare wire 26 AWG or solder bridge,2.5,W8.2,,
+80,solder side,W11,W12,3V3,bare wire 26 AWG or solder bridge,2.5,,R5.1,
+81,solder side,A10,A9,CANH,bare wire 26 AWG or solder bridge,2.5,J2.1,,
+82,solder side,A9,D9,CANH,bare wire 26 AWG or solder bridge,7.6,,W3.2,B9 C9
+83,solder side,D5,D3,CANH,"insulated wire, solder only its ends and the pins, 24 V in the next hole",5.1,W3.1,,D4
+84,solder side,D3,E3,CANH,"insulated wire, solder only its ends and the pins, 24 V in the next hole",2.5,,,
+85,solder side,E3,E2,CANH,bare wire 26 AWG or solder bridge,2.5,,,
+86,solder side,E2,M2,CANH,bare wire 26 AWG or solder bridge,20.3,,U2.7,F2 G2 H2 I2 J2 K2(R8.1) L2
+87,solder side,A11,B11,CANL,bare wire 26 AWG or solder bridge,2.5,J2.2,,
+88,solder side,B11,B10,CANL,bare wire 26 AWG or solder bridge,2.5,,,
+89,solder side,B10,E10,CANL,bare wire 26 AWG or solder bridge,7.6,,,C10 D10
+90,solder side,E10,E9,CANL,bare wire 26 AWG or solder bridge,2.5,,,
+91,solder side,E9,I9,CANL,bare wire 26 AWG or solder bridge,10.2,,W4.2,F9 G9 H9
+92,solder side,I5,J5,CANL,bare wire 26 AWG or solder bridge,2.5,W4.1,JP3.2,
+93,solder side,J5,J3,CANL,bare wire 26 AWG or solder bridge,5.1,JP3.2,,J4
+94,solder side,J3,M3,CANL,bare wire 26 AWG or solder bridge,7.6,,U2.6,K3 L3
+95,solder side,J6,K6,CTERM,bare wire 26 AWG or solder bridge,2.5,JP3.1,R8.2,
+96,solder side,S7,S6,CAN_TX,bare wire 26 AWG or solder bridge,2.5,U1.9,,
+97,solder side,S6,R6,CAN_TX,bare wire 26 AWG or solder bridge,2.5,,,
+98,solder side,R6,R5,CAN_TX,bare wire 26 AWG or solder bridge,2.5,,,
+99,solder side,R5,Q5,CAN_TX,bare wire 26 AWG or solder bridge,2.5,,W7.2,
+100,solder side,Q1,P1,CAN_TX,bare wire 26 AWG or solder bridge,2.5,W7.1,U2.1,
+101,solder side,P4,U4,CAN_RX,bare wire 26 AWG or solder bridge,12.7,U2.4,,Q4 R4 S4 T4
+102,solder side,U4,U7,CAN_RX,bare wire 26 AWG or solder bridge,7.6,,U1.11,U5 U6
+103,solder side,T13,T15,SDA,bare wire 26 AWG or solder bridge,5.1,U1.5,J3.3,T14(R4.2)
+104,solder side,S12,S15,SCL,bare wire 26 AWG or solder bridge,7.6,R5.2,J3.2,S13(U1.6) S14
+105,solder side,W13,W18,VSENSE,bare wire 26 AWG or solder bridge,12.7,U1.2,R1.2,W14 W15 W16(R2.1) W17
+106,solder side,R13,R11,TX,bare wire 26 AWG or solder bridge,5.1,U1.7,,R12
+107,solder side,R11,T11,TX,bare wire 26 AWG or solder bridge,5.1,,,S11
+108,solder side,T11,T9,TX,bare wire 26 AWG or solder bridge,5.1,,,T10
+109,solder side,T9,P9,TX,bare wire 26 AWG or solder bridge,10.2,,U4.4,S9 R9 Q9
+110,solder side,P6,Q6,RX,bare wire 26 AWG or solder bridge,2.5,U4.1,,
+111,solder side,Q6,Q7,RX,bare wire 26 AWG or solder bridge,2.5,,,
+112,solder side,Q7,R7,RX,bare wire 26 AWG or solder bridge,2.5,,U1.8,
+113,solder side,P7,P8,DE,bare wire 26 AWG or solder bridge,2.5,U4.2,U4.3,
+114,solder side,P8,U8,DE,bare wire 26 AWG or solder bridge,12.7,U4.3,,Q8 R8(R3.1) S8 T8
+115,solder side,U8,U12,DE,bare wire 26 AWG or solder bridge,10.2,,,U9 U10 U11
+116,solder side,U12,V12,DE,bare wire 26 AWG or solder bridge,2.5,,,
+117,solder side,V12,V13,DE,bare wire 26 AWG or solder bridge,2.5,,U1.3,
+118,solder side,G6,F6,A,bare wire 26 AWG or solder bridge,2.5,JP1.1,W5.1,
+119,solder side,F8,M8,A,bare wire 26 AWG or solder bridge,17.8,W5.2,U4.6,G8 H8 I8 J8(JP2.2) K8 L8
+120,solder side,H7,M7,B,bare wire 26 AWG or solder bridge,12.7,JP1.4,U4.7,I7 J7 K7(R7.1) L7
+121,solder side,A7,C7,A_BUS,bare wire 26 AWG or solder bridge,5.1,J1.3,,B7
+122,solder side,C7,C6,A_BUS,bare wire 26 AWG or solder bridge,2.5,,,
+123,solder side,C6,E6,A_BUS,bare wire 26 AWG or solder bridge,5.1,,,D6
+124,solder side,E6,E5,A_BUS,bare wire 26 AWG or solder bridge,2.5,,,
+125,solder side,E5,H5,A_BUS,bare wire 26 AWG or solder bridge,7.6,,,F5 G5
+126,solder side,H5,H6,A_BUS,bare wire 26 AWG or solder bridge,2.5,,JP1.2,
+127,solder side,A8,D8,B_BUS,bare wire 26 AWG or solder bridge,7.6,J1.4,,B8 C8
+128,solder side,D8,D7,B_BUS,bare wire 26 AWG or solder bridge,2.5,,,
+129,solder side,D7,G7,B_BUS,bare wire 26 AWG or solder bridge,7.6,,JP1.3,E7 F7
+130,solder side,J9,K9,TERM,bare wire 26 AWG or solder bridge,2.5,JP2.1,,
+131,solder side,K9,K10,TERM,bare wire 26 AWG or solder bridge,2.5,,R7.2,
+132,solder side,S5,T5,BTN_LED,bare wire 26 AWG or solder bridge,2.5,R6.2,SW1.1,
+133,solder side,T5,T7,BTN_LED,bare wire 26 AWG or solder bridge,5.1,SW1.1,U1.10,T6
+134,solder side,S2,T2,LED_R,bare wire 26 AWG or solder bridge,2.5,R6.1,LED1.1,
+135,solder side,U13,U14,D3_FREE,bare wire 26 AWG or solder bridge,2.5,U1.4,TP1.1,

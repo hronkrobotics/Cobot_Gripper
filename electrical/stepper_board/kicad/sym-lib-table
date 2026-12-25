@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "gripper")(type "KiCad")(uri "${KIPRJMOD}/gripper.kicad_sym")(options "")(descr "Gripper controller symbols"))
+)

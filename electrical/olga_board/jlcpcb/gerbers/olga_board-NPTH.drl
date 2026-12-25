@@ -1,0 +1,16 @@
+M48
+; DRILL file, metric, absolute, decimal
+; #@! TF.FileFunction,NonPlated,1,2,NPTH
+FMAT,2
+METRIC
+; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
+T1C2.200
+%
+G90
+G05
+T1
+X2.000Y1.800
+X68.000Y1.800
+X2.000Y48.200
+X68.000Y48.200
+M30
