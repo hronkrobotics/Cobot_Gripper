@@ -1,0 +1,7 @@
+[
+  {"name": "why_first_design", "from": "mechanical/design/one_shape/first_design_inside.png", "alt": "The first design with its cover off: stepper motor at the bottom, a screw, and arms with short toothed pieces"},
+  {"name": "why_block_outside", "from": "mechanical/design/one_shape/rejected_layout.png", "alt": "Three views of the old idea: motor and electronics box stand out behind the hand"},
+  {"name": "why_rail_inside", "g": "rail", "view": "back", "args": "open=70 hide=Front?Shell zoom=0.8", "alt": "OLGA Rail with the front shell off: rail, motor and board inside the body"},
+  {"name": "why_link_inside", "g": "link", "view": "back", "args": "open=70 hide=Front?Shell,Rim?Guard,Lever?Cover* zoom=0.8", "alt": "OLGA Link with the front shell off: the cam disc with two spiral grooves moves both arms"},
+  {"name": "why_inside", "pair": ["why_rail_inside", "why_link_inside"], "alt": "Both hands with the front shell off: motor, drive, springs and board sit inside"}
+]

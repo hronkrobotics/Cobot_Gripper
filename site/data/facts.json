@@ -1,0 +1,587 @@
+{
+  "about": "Every number and short text of the page. Numbers with \"from\" are filled by tools/text_numbers.py, the cost rows and \"drop\" of the force chart by site/tools/stamp.py from bom/olga.json and tools/numbers.json. Typed by hand, with source: grip_max (software/registers/registers.json, force_n), close (tests/expected.json, stroke_close and stroke_open), the 134 mm (mechanical/link/motion.json, grip), the 20 mm of the fingertips (mechanical/link/DESIGN.md). Texts may use {link.name}, {title}, {mass.link} and so on.",
+  "draft": true,
+  "numbers": {
+    "opening": {
+      "label": "Opening",
+      "unit": "mm",
+      "from": "opening_mm",
+      "link": 140.0,
+      "rail": 140.0,
+      "text": "Between the pads, fully open",
+      "digits": 0
+    },
+    "grip": {
+      "label": "Grip force without a time limit",
+      "unit": "N",
+      "from": "grip_always_low_N",
+      "link": 65.0,
+      "rail": 62.0,
+      "text": "Per finger, at the weakest opening. Wider than 134 mm only the springs of {link.short} grip",
+      "digits": 0
+    },
+    "grip_max": {
+      "label": "Short grip, one to five minutes",
+      "unit": "N",
+      "link": 99.0,
+      "rail": 97.0,
+      "text": "Per finger, at the strongest opening. After that the firmware slowly lowers it, so that the motor stays cool enough",
+      "from": "grip_short_high_N",
+      "digits": 0
+    },
+    "hold": {
+      "label": "Grip left without power",
+      "unit": "N",
+      "from": "springs_closed_N",
+      "link": 29.0,
+      "rail": 22.0,
+      "text": "Per finger, hand closed. Springs do this, and they pull harder when the hand is further open",
+      "digits": 0
+    },
+    "hold_half": {
+      "label": "Half open, 70 mm",
+      "unit": "N",
+      "from": "springs_half_N",
+      "link": 38.0,
+      "rail": 38.0,
+      "digits": 0
+    },
+    "hold_open": {
+      "label": "Fully open, 140 mm",
+      "unit": "N",
+      "from": "springs_open_N",
+      "link": 49.0,
+      "rail": 55.0,
+      "digits": 0
+    },
+    "play": {
+      "label": "Play at one fingertip",
+      "unit": "mm",
+      "from": "play_mm",
+      "link": 0.05,
+      "rail": 0.02,
+      "digits": 2,
+      "text": "In the grip direction, while the springs pull. Play is the free movement you feel by hand"
+    },
+    "give": {
+      "label": "Fingertip gives at 50 N",
+      "unit": "mm",
+      "from": "give_grip_50N_mm",
+      "link": 0.62,
+      "rail": 0.21,
+      "digits": 2,
+      "text": "In the grip direction. Less is stiffer"
+    },
+    "close": {
+      "label": "Time to close all the way",
+      "unit": "s",
+      "from": "close_time_s",
+      "link": 1.1,
+      "rail": 1.4,
+      "digits": 1,
+      "text": "From 140 mm to 0, simulated with the real firmware. Opening is faster, 0.6 to 0.7 s"
+    },
+    "mass": {
+      "label": "Mass",
+      "unit": "kg",
+      "from": "mass_kg",
+      "link": 1.27,
+      "rail": 1.4,
+      "digits": 2,
+      "text": "With motor, board, fingers, robot plate and cable"
+    },
+    "width": {
+      "label": "Width, hand closed",
+      "unit": "mm",
+      "from": "width_closed_mm",
+      "link": 119.0,
+      "rail": 160.0,
+      "text": "Fully open: {link.short} {width_open.link}, {rail.short} {width_open.rail}",
+      "digits": 0
+    },
+    "width_open": {
+      "label": "Width, hand open",
+      "unit": "mm",
+      "from": "width_open_mm",
+      "link": 219.0,
+      "rail": 212.0,
+      "digits": 0
+    },
+    "reach": {
+      "label": "Robot flange to fingertip",
+      "unit": "mm",
+      "from": "tip_closed_mm",
+      "link": 230.8,
+      "rail": 168.5,
+      "digits": 1,
+      "text": "Hand closed, with the 62 mm finger. An 80 mm finger is an option"
+    },
+    "turn": {
+      "label": "Motor turn, closed to open",
+      "unit": "degrees",
+      "from": "motor_turn_deg",
+      "link": 262.0,
+      "rail": 334.0,
+      "digits": 0
+    },
+    "wait": {
+      "label": "Widest opening it may wait at without parking",
+      "unit": "mm",
+      "from": "wait_opening_mm",
+      "link": 60.0,
+      "rail": 90.0,
+      "digits": 0
+    },
+    "cost_all": {
+      "label": "Buy everything",
+      "unit": "C$",
+      "from": "cost_all_cad",
+      "link": 1057.0,
+      "rail": 1210.0,
+      "digits": 0
+    },
+    "cost_have": {
+      "label": "You have motor, XIAO and filament",
+      "unit": "C$",
+      "from": "cost_owner_cad",
+      "link": 696.0,
+      "rail": 849.0,
+      "digits": 0
+    },
+    "cost_cheap": {
+      "label": "Buy everything, the cheapest way",
+      "unit": "C$",
+      "from": "cost_cheap_cad",
+      "link": 947.0,
+      "rail": 1030.0,
+      "digits": 0
+    },
+    "cost_low": {
+      "label": "Buy everything, lowest guess for the metal",
+      "unit": "C$",
+      "from": "cost_all_low_cad",
+      "link": 904.0,
+      "rail": 1041.0,
+      "digits": 0
+    },
+    "cost_high": {
+      "label": "Buy everything, highest guess for the metal",
+      "unit": "C$",
+      "from": "cost_all_high_cad",
+      "link": 1392.0,
+      "rail": 1562.0,
+      "digits": 0
+    }
+  },
+  "hero": [
+    "opening",
+    "grip",
+    "reach",
+    "mass"
+  ],
+  "table": [
+    "opening",
+    "grip",
+    "grip_max",
+    "hold",
+    "play",
+    "give",
+    "close",
+    "mass",
+    "width",
+    "reach"
+  ],
+  "good": {
+    "link": {
+      "title": "Slim, better in bins",
+      "line": "Two swinging arms per finger. Slim at the fingertips, better in bins.",
+      "points": [
+        "Reaches into bins and boxes, because only slim fingers and arms stand beside the part",
+        "Can park: fully open, the hand stays open by itself and the motor rests",
+        "Light and narrow: {mass.link}, and {width.link} wide when closed"
+      ],
+      "limits": [
+        "The fingertips move on an arc. From closed to open they move back about 20 mm, and the robot program must follow",
+        "Parts wider than 134 mm are held by the springs only",
+        "Softer in the grip direction: a fingertip gives {give.link} at 50 N"
+      ]
+    },
+    "rail": {
+      "title": "Straight, better on tables",
+      "line": "Two jaws on steel rails. Straight, exact movement, better on tables.",
+      "points": [
+        "The fingertips stay at the same height at every opening, so a taught height stays right",
+        "Stiffer in the grip direction: a fingertip gives {give.rail} at 50 N",
+        "Short: {reach.rail} from the robot flange to the fingertip"
+      ],
+      "limits": [
+        "The body is {width.rail} wide close behind the fingers, so it needs more room in a bin",
+        "It cannot park. The motor must hold it open, and it should wait at {wait.rail} or less",
+        "Without power it always closes"
+      ]
+    }
+  },
+  "mechanisms": {
+    "link": {
+      "title": "One cam disc, two parallel arms per finger",
+      "text": "The motor turns a flat metal disc with two spiral grooves. This is the cam. A small ball bearing on each inner arm runs in one groove, so the turning disc swings both sides by the same amount. The outer arm runs parallel to the inner arm and keeps the finger upright. The motor turns {turn.link} from closed to open. The last few degrees of the grooves are round: there the hand is parked."
+    },
+    "rail": {
+      "title": "One gear between two racks",
+      "text": "The motor turns a small steel gear. One rack, a straight bar with teeth, lies in front of the gear and one behind it. So the two racks move in opposite directions. Each rack carries one jaw, and each jaw slides on its own steel rail. Both fingers move by the same amount in a straight line. The motor turns {turn.rail} from closed to open."
+    },
+    "springs": "In both hands springs pull the fingers closed all the time. A gripped part stays held when the power is gone, and an open hand closes. Only {link.name} can stay open without power, and only when it is parked."
+  },
+  "shared": [
+    {
+      "title": "Motor",
+      "text": "CubeMars AK45-10 V3.0 KV75, 24 V, with gearbox and driver inside. It fits both hands, so one motor is enough to try both."
+    },
+    {
+      "title": "Controller board",
+      "text": "A Seeed XIAO ESP32-S3 on a board of {board.size}. It sits flat in the foot, just above the robot plate."
+    },
+    {
+      "title": "Robot plate",
+      "text": "An 8 mm aluminum plate for the common robot flange ISO 9409-1-50-4-M6. It stays on the robot. Four screws from the side hold the hand on it."
+    },
+    {
+      "title": "Fingers",
+      "text": "Hard fingers of 62 and 80 mm with a soft pad, and a soft finger that bends round the part. One screw each."
+    },
+    {
+      "title": "Cable, USB flap, camera bracket",
+      "text": "One cable goes to the tool plug of the robot. The USB socket sits behind a soft flap. The camera bracket is an option."
+    },
+    {
+      "title": "Firmware",
+      "text": "One program for both hands. You tell it once which hand it is in, and it checks this while it learns the two end positions."
+    }
+  ],
+  "board": {
+    "size": "70 x 50 mm",
+    "bus": "RS485 at 115200 baud, Modbus RTU, id 9",
+    "supply": "24 V from the robot tool plug. The firmware takes 1 A at most, and you can set it lower",
+    "brake": "Works without power and without software. It slows the closing hand when the robot switches the 24 V off",
+    "usb": "USB-C, for new firmware and for the first tries from a PC"
+  },
+  "pictures": {
+    "link_inside": {
+      "from": "docs/img/web_link_inside.jpg",
+      "src": "site/img/link_inside.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "OLGA Link from the front without its front shell, half open: a black disc with two spiral grooves in the middle, on each side two parallel arms that carry an upright finger",
+      "caption": "{link.name} without its front shell: the cam disc with two grooves, and the arms."
+    },
+    "rail_inside": {
+      "from": "docs/img/web_rail_inside.jpg",
+      "src": "site/img/rail_inside.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "OLGA Rail cut open and seen from above: a light steel gear in the middle, a black toothed rack in front of it and one behind it",
+      "caption": "{rail.name} cut open, seen from the fingertips: the gear between its two racks."
+    },
+    "board_pcb": {
+      "from": "electrical/olga_board/docs/board_top.png",
+      "src": "site/img/board_pcb.webp",
+      "alt": "Drawing of the circuit board, component side",
+      "caption": "As a PCB: one copper layer, only parts with legs."
+    },
+    "board_perf": {
+      "from": "electrical/olga_board/docs/perfboard_top.png",
+      "src": "site/img/board_perf.webp",
+      "alt": "Drawing of the same layout on perfboard with colored wires",
+      "caption": "As perfboard: every part in the same hole, wires instead of tracks."
+    }
+  },
+  "software": [
+    {
+      "title": "Start with the software",
+      "text": "What talks to what, how to install it, and the first grip in safe steps",
+      "link": "software/README.md"
+    },
+    {
+      "title": "Firmware",
+      "text": "Runs on the board. Moves the fingers, feels the part through the motor current, holds the force and reacts to faults",
+      "link": "software/firmware_ak"
+    },
+    {
+      "title": "Registers",
+      "text": "The list of all commands and status values. Any robot that speaks Modbus RTU can use it",
+      "link": "software/registers"
+    },
+    {
+      "title": "PC program",
+      "text": "Moves the hand from a PC. It has a simulated hand, so you can try it before you build",
+      "link": "software/host"
+    },
+    {
+      "title": "Robot programs",
+      "text": "Examples for the Dobot CR3 and for Universal Robots e-Series arms",
+      "link": "software/robot"
+    },
+    {
+      "title": "ROS 2",
+      "text": "Driver node and robot models for ROS 2 Humble",
+      "link": "software/ros2"
+    }
+  ],
+  "charts": [
+    {
+      "id": "force",
+      "type": "lines",
+      "title": "Grip force without a time limit",
+      "text": "Per finger, motor and springs together. Wider than 134 mm only the springs of {link.name} grip, so its line drops there.",
+      "unit": "N",
+      "xlabel": "Opening in mm",
+      "x": [
+        0,
+        40,
+        70,
+        100,
+        140
+      ],
+      "from": "grip_always_curve_N",
+      "link": [
+        68.0,
+        69.0,
+        70.0,
+        70.0,
+        49.0
+      ],
+      "rail": [
+        62.0,
+        71.0,
+        78.0,
+        80.0,
+        80.0
+      ],
+      "source": "Calculated, calc.py of each hand and the PC program",
+      "drop": {
+        "link": [
+          134.0,
+          84.0
+        ]
+      }
+    },
+    {
+      "id": "springs",
+      "type": "bars",
+      "title": "Grip left without power",
+      "text": "Per finger, from the springs alone.",
+      "names": [
+        "Closed"
+      ],
+      "numbers": [
+        "hold",
+        "hold_half",
+        "hold_open"
+      ],
+      "source": "Calculated, motion.json of each hand"
+    },
+    {
+      "id": "give",
+      "type": "bars",
+      "title": "How much a fingertip gives",
+      "text": "Both in the grip direction. The play comes first, the rest when the hand pushes with 50 N.",
+      "names": [
+        "Play",
+        "Gives at 50 N"
+      ],
+      "numbers": [
+        "play",
+        "give"
+      ],
+      "source": "Calculated, calc.py of each hand"
+    },
+    {
+      "id": "cost",
+      "type": "bars",
+      "title": "Three ways to buy one hand",
+      "text": "In Canadian dollars, before tax.",
+      "numbers": [
+        "cost_all",
+        "cost_cheap",
+        "cost_have"
+      ],
+      "source": "Parts list, bom/olga.json. The metal parts are an estimate"
+    },
+    {
+      "id": "pick",
+      "type": "empty",
+      "title": "Picking from bins, simulated",
+      "text": "How many mixed parts each hand moves out of a bin. The runs are made again with the final CAD."
+    },
+    {
+      "id": "strength",
+      "type": "empty",
+      "title": "Strength of the printed and metal parts",
+      "text": "Stress and reserve of each part under grip, side force and a crash. The last runs use the final CAD."
+    }
+  ],
+  "cost": {
+    "currency": "C$",
+    "title": "What one hand costs",
+    "case": "all",
+    "text": "If you buy everything new, with whole spools of filament: {cost_all.link} for {link.name} and {cost_all.rail} for {rail.name}. If you have a motor, a XIAO and filament already: {cost_have.link} and {cost_have.rail}.",
+    "range": "The metal parts are an estimate, not a quote. With the lowest and the highest guess {link.short} costs {cost_low.link} to {cost_high.link}, {rail.short} {cost_low.rail} to {cost_high.rail}.",
+    "note": "Not included: sales tax, duty, tools, options, and delivery from shops that show it only at checkout. To keep both hands built you need a second motor.",
+    "rows": [
+      {
+        "label": "Motor with its driver",
+        "items": [
+          "MO01"
+        ],
+        "link": 224,
+        "rail": 224
+      },
+      {
+        "label": "Metal parts made to order, estimate",
+        "groups": [
+          "custom"
+        ],
+        "link": 234,
+        "rail": 282
+      },
+      {
+        "label": "Bearings, pins, springs, rails, racks, gear",
+        "groups": [
+          "bearings",
+          "drive"
+        ],
+        "link": 90,
+        "rail": 167
+      },
+      {
+        "label": "Screws, inserts, glue",
+        "groups": [
+          "screws",
+          "glue"
+        ],
+        "link": 207,
+        "rail": 223
+      },
+      {
+        "label": "Board with its parts, cables",
+        "groups": [
+          "board",
+          "cables"
+        ],
+        "link": 98,
+        "rail": 98
+      },
+      {
+        "label": "Filament, whole spools",
+        "groups": [
+          "filament"
+        ],
+        "link": 113,
+        "rail": 113
+      },
+      {
+        "label": "Delivery, where the shop shows it",
+        "delivery": true,
+        "link": 79,
+        "rail": 82
+      }
+    ]
+  },
+  "files": [
+    {
+      "title": "Start here",
+      "path": "START_HERE.md",
+      "text": "Which hand to build, what you need, and in which order to work"
+    },
+    {
+      "title": "Safety",
+      "path": "SAFETY.md",
+      "text": "What can hurt you, and what the hand does when the power goes"
+    },
+    {
+      "title": "Build {link.name}",
+      "path": "mechanical/link/BUILD.md",
+      "text": "All steps with pictures, tools and torques"
+    },
+    {
+      "title": "Build {rail.name}",
+      "path": "mechanical/rail/BUILD.md",
+      "text": "All steps with pictures, tools and torques"
+    },
+    {
+      "title": "Print the parts",
+      "path": "mechanical/PRINT.md",
+      "text": "Plates, settings and material"
+    },
+    {
+      "title": "Order the metal parts",
+      "path": "mechanical/ORDER_METAL.md",
+      "text": "Drawings, STEP files and what to tell the shop"
+    },
+    {
+      "title": "Parts list",
+      "path": "bom/README.md",
+      "text": "Every bought part with supplier, order number and price"
+    },
+    {
+      "title": "How it works, part by part",
+      "path": "subsystems/README.md",
+      "text": "Drive, body, fingers, electronics, firmware, robot side and camera"
+    },
+    {
+      "title": "Options",
+      "path": "mechanical/options/README.md",
+      "text": "Longer and soft fingers, camera bracket, adapter for UR20 and UR30"
+    },
+    {
+      "title": "Simulation",
+      "path": "simulation/README.md",
+      "text": "Bin picking, strength, fingers and robot models"
+    },
+    {
+      "title": "Test plan",
+      "path": "tests/README.md",
+      "text": "What to measure on the first hand, and what the calculation expects"
+    },
+    {
+      "title": "Why it looks like this",
+      "path": "docs/decisions.md",
+      "text": "The choices, and what was given up for them"
+    },
+    {
+      "title": "CAD scripts",
+      "path": "mechanical/README.md",
+      "text": "Python scripts that draw every part, with STEP files"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Springs always pull the hand closed.",
+      "text": "Keep hands, sleeves and faces away from an open hand that has power."
+    },
+    {
+      "title": "Without the 24 V an open hand closes.",
+      "text": "Every emergency stop of a UR arm does this. The board then brakes the motor, and the hand closes slowly, in about a second. Only a parked {link.name} should stay open."
+    },
+    {
+      "title": "It can also snap shut.",
+      "text": "If the 24 V are there but the motor driver is dead, or the board restarts, an open hand closes in about 0.2 s. Nothing stops that."
+    },
+    {
+      "title": "It is not a safety device.",
+      "text": "No sensor measures the force, it is worked out from the motor current. The hand is not rated for work near people. That needs your own risk assessment."
+    },
+    {
+      "title": "Red is GND in the robot cable.",
+      "text": "Wire by pin number, never by color, and measure before you plug in."
+    },
+    {
+      "title": "Start gently.",
+      "text": "Use 30 N or less when only one finger may touch first. Set the collision limit of the robot to 150 N or less. Push a fingertip sideways with 50 N at most."
+    },
+    {
+      "title": "The spring cartridge of {link.name} is loaded.",
+      "text": "It stores about 140 N. Wear glasses, and lock it before you work on it."
+    }
+  ]
+}

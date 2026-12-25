@@ -1,0 +1,4 @@
+[
+ {"name": "board_in_link", "g": "link", "view": "0.12,-1,0.35", "args": "open=0 show=Back?Shell,Front?Shell,Board,Robot?Plate,Motor*,Cable*,USB*", "alt": "The controller board in the foot of OLGA Link, seen from the rear with the rear door, the motor and the arms left out"},
+ {"name": "board_in_rail", "g": "rail", "view": "0.3,-0.7,-1", "args": "open=0 show=Back?Shell,Front?Shell,Board,m2*,Foot?Strip,Cable*,olga*,USB* ground=0", "alt": "The controller board in the foot of OLGA Rail, seen from below without the robot plate, held by four small screws"}
+]

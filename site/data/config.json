@@ -1,0 +1,11 @@
+{
+  "title": "OLGA",
+  "long": "Open Low-cost Gripper for Arms",
+  "link": {"name": "OLGA Link", "short": "Link"},
+  "rail": {"name": "OLGA Rail", "short": "Rail"},
+  "repo": "https://github.com/hronkrobotics/Cobot_Gripper",
+  "branch": "main",
+  "page": "https://hronkrobotics.github.io/Cobot_Gripper/",
+  "author": {"name": "Haroon Khalid", "url": "https://haroon.hronk.ca"},
+  "license": "MIT"
+}

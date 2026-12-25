@@ -1,0 +1,6 @@
+[
+ {"name": "system_board_in_foot", "g": "link", "view": "iso", "args": "open=70 show=Board,ak45*,plug_link,Motor?Plate*,Robot?Plate,Front?Shell,olga_robot_cable zoom=1.2", "alt": "The green board lies on the robot plate in the foot of OLGA Link, under the motor. The rear shell and the door are left out"},
+ {"name": "system_robot_plate", "g": "link", "view": "iso", "args": "open=0 show=Robot?Plate,Centring?Ring,m6x10_low,dowel_6x12*", "alt": "The robot plate from above with its four low head screws"},
+ {"name": "system_ur_adapter", "g": "options", "view": "iso", "args": "show=UR*,Centring*,m8*,dowel*", "alt": "The adapter disc for UR20 and UR30 with six M8 screws"},
+ {"name": "system_camera_on_foot", "g": "shared_demo", "view": "0.75,1,0.55", "args": "hide=olga_robot_cable,Board", "alt": "The camera sits in front of the foot and looks past the body to the fingertips"}
+]

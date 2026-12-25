@@ -1,0 +1,5 @@
+[
+ {"name": "link_hero", "g": "link", "view": "iso", "args": "open=70", "alt": "OLGA Link, the arm gripper: a black printed body with two slim fingers on parallel arms, half open"},
+ {"name": "rail_hero", "g": "rail", "view": "iso", "args": "open=70", "alt": "OLGA Rail, the parallel gripper: a black printed body with two fingers that slide on steel rails, half open"},
+ {"name": "both_hero", "pair": ["link_hero", "rail_hero"], "alt": "OLGA Link on the left, OLGA Rail on the right"}
+]

@@ -1,0 +1,22 @@
+{
+ "_": "Plain names for the page. Left: name in table.py, * and ? allowed. Right: what people read. Names that are missing here are made from the table name.",
+ "ak45_10": "Motor AK45-10",
+ "ak45_plug*": "Motor plug",
+ "pinion*": "Gear, 24 teeth",
+ "mgn9_rail_*": "Rail MGN9",
+ "mgn9c": "Rail block MGN9C",
+ "mgn9h": "Rail block MGN9H",
+ "rack_m1_*": "Steel rack",
+ "spring_*": "Closing spring",
+ "plug_link": "Motor plug with its wires",
+ "plug_rail": "Motor plug with its wires",
+ "olga_robot_cable": "Robot cable, M8, 8 wires",
+ "olga_cable_tie": "Cable tie 2.5 x 99",
+ "standoff_m4_8": "Hex sleeve M4 x 8",
+ "b688*": "Ball bearing 688, 8 x 16 x 5",
+ "b695*": "Ball bearing 695, 5 x 13 x 4",
+ "insert_m3": "M3 heat-set insert",
+ "insert_m5": "M5 heat-set insert",
+ "m5_washer": "M5 washer",
+ "m3_washer": "M3 washer"
+}

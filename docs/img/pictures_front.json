@@ -1,0 +1,4 @@
+[
+ {"name": "front_link_inside", "g": "link", "view": "isoback", "args": "open=70 hide=Front?Shell,Rim?Guard,Lever?Cover*,Foot?Strip,m3x50*,m4x10*", "alt": "OLGA Link without its front shell: a round cam disc with two spiral grooves sits between the four arms, the green board lies above the robot plate"},
+ {"name": "front_rail_inside", "g": "rail", "view": "isoback", "args": "open=70 hide=Front?Shell,Deck,Foot?Strip,Stop*,m3x40*,m4x10*,insert_m3", "alt": "OLGA Rail without its front shell: a steel rail with two blocks and a spring runs across the body, the motor stands below it and the green board lies above the robot plate"}
+]

@@ -1,0 +1,6 @@
+[
+ {"name": "build_options", "g": "options", "view": "high", "args": "", "alt": "Optional parts laid out: long and soft fingers, the camera bracket with its heads, and the round adapter for UR20 and UR30"},
+ {"name": "build_camera", "g": "options", "view": "iso", "args": "show=Camera*,USB*,cam_*,m2x6*,m5_nyloc,m5x20*", "alt": "Camera bracket seen from the hand: a U with two legs for the side screws, a slot for the height, and a small USB camera on top"},
+ {"name": "build_link_metal", "g": "link", "view": "isoback", "args": "open=70 show=Cam?Disc,Lever?Plate*,Motor?Plate,Robot?Plate,Foot?Strip explode=1", "alt": "Metal parts of OLGA Link pulled apart: cam disc, two lever plates, motor plate, robot plate and four small foot strips"},
+ {"name": "build_rail_metal", "g": "rail", "view": "iso", "args": "open=70 show=Jaw,Hub,Deck,Motor?Plate,Robot?Plate,Foot?Strip explode=1", "alt": "Metal parts of OLGA Rail pulled apart: two long jaws, deck, hub, motor plate, robot plate and four small foot strips"}
+]

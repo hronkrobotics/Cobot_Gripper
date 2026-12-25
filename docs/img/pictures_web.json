@@ -1,0 +1,4 @@
+[
+ {"name": "web_link_inside", "g": "link", "view": "back", "args": "open=70 hide=Front?Shell,m3x50_csk,Rim?Guard zoom=1.1", "alt": "OLGA Link from the front without its front shell, half open: a black disc with two spiral grooves in the middle, on each side two parallel arms that carry an upright finger"},
+ {"name": "web_rail_inside", "g": "rail", "view": "0,0.3,1", "args": "open=70 cut=z<84.2", "alt": "OLGA Rail cut open and seen from above: a light steel gear in the middle, a black toothed rack in front of it and one behind it"}
+]
