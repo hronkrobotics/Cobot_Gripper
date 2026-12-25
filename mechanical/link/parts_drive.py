@@ -40,7 +40,7 @@ def cam_disc(name='Cam Disc', width=None):
 
 
 def motor_plate():
-    """Holds the motor and spreads its heat into shell and air. The front heads of the motor screws stand 0.35 proud: they need the depth, the cam is 1.2 away"""
+    """Holds the motor and spreads its heat into shell and air. The front heads of the motor screws stand 0.25 proud: they need the depth, the cam is 1.2 away"""
     p = Part('Motor Plate')
     L, y0, y1 = P.LUGS, P.YR, P.YR + P.MP_T
     p.ext('xz', hull([(0, P.MZ, 27.5), (*L[2], 5.4)]), y0, y1, NEW, name='Sheet')

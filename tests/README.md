@@ -25,7 +25,7 @@ This needs a built gripper and the motor settings from T02 part B. Lines 1 to 4 
 2. **The worst case:** 24 V are on and the motor driver dies or loses its data cable. The open hand then snaps shut in about a quarter of a second, and nothing on the board stops it. A parked OLGA Link should stay open. That is calculated, T07 tests it.
 3. **The brake is not proven yet.** First try with weak springs, foam and glasses (T06).
 4. **Springs of OLGA Link:** each one pushes with up to 170 N. Lock the cartridge (two lines at the arrow) before you take it out or put it in, glasses on, never look along it.
-5. **Red is GND on the robot cable, grey is +24 V.** Count the pin numbers. Swapped wires at the motor plug kill the motor.
+5. **Red is GND on the robot cable, gray is +24 V.** Count the pin numbers. Swapped wires at the motor plug kill the motor.
 6. **Always a supply with a current limit:** 0.1 A for a new board, 0.5 A to listen to the motor, 1 A for homing, 1.5 A for normal tests.
 7. First touch of a part with 30 N or less. Not more than 50 N from the side on a fingertip. Soft Finger 30 N, never over 40 N.
 8. On the robot: 10 % speed, the lowest collision limit that the robot offers, somebody at the stop button, foam below. Nobody stands under a carried part.

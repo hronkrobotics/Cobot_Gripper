@@ -324,7 +324,7 @@ def screws(out):
     for n, L, t, r in (('plate on the fixed ring', 1.65, .25, 23.75), ('cam on the turning disc', 3.5, .45, 13.5)):
         F, st = t / .2 / .0025, .5 * pi * 2.5 * L * .6 * 310
         row((n, 26), (f'{L:.2f}', 9), (f'{t:.2f}', 11), (f'{F:.0f}', 12), (f'{st:.0f} N', 16), (f'{st / F:.1f}', 6), (f'{3 * F * .15 * r / 1000:.1f}', 18), (f'{3 * F * .15 * r / 1000 / 2.43:.1f}', 9))
-    print('  ring: M2.5 x 8 through the 3 mm plate, head 0.35 proud, tip 4.65 deep; the maker STEP file shows a clear hole for the first 3 mm and 5 mm in all. Measure it on the motor before the plate is ordered')
+    print('  ring: M2.5 x 8 through the 3 mm plate, head 0.25 proud, tip 4.75 deep; the maker STEP file shows a clear hole for the first 3 mm and 5 mm in all. Measure it on the motor before the plate is ordered')
 
 
 # ================================================================ spring

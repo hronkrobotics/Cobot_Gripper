@@ -77,7 +77,7 @@ def hub():
 
 def motor_plate():
     """Motor Plate, 3 mm. Carries motor, hub and pinion, ties both shells together and takes the heat of the motor. Comes out through the foot as one unit.
-    Laser cut, countersinks afterwards. The three M2.5 x 8 of the motor ring stand 0.35 proud, so they reach a little deeper into the motor."""
+    Laser cut, countersinks afterwards. The three M2.5 x 8 of the motor ring stand 0.25 proud, so they reach a little deeper into the motor."""
     p = Part('Motor Plate')
     m, (nx, ny), n = P.MP_MAX, P.MP_SCREW, P.MP_NOTCH
     x, y = m['x_far'], m['y']

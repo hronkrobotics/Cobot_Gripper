@@ -263,8 +263,8 @@ def build(old):
           lambda g: (round(S[g]['peak_worst_N_25'], 1), round(H[g].friction(40, 10)), 40, 'simulated', 'expected_sim.cpp. Accepted: the friction between motor and pad'), 'low')
     value('force_even', 'T12', 'Largest difference of the force between the openings', '%', 'above',
           lambda g: (10, 8, 40, 'estimate', 'the firmware takes springs and leverage out by a table, 10 % tolerance of the springs is left'), 'low')
-    touch = grab('mechanical/link/TALK.md', r'first touch with (\d+) N or less', 30)
-    fact('T11', 'Most force when one finger alone touches. The firmware does not know this case', 'N', lambda g: touch, 'text', 'decision of the design (mechanical/link/TALK.md)')
+    touch = grab('SAFETY.md', r'Touch a part with \*\*(\d+) N or less\*\*', 30)
+    fact('T11', 'Most force when one finger alone touches. The firmware does not know this case', 'N', lambda g: touch, 'text', 'decision of the design (SAFETY.md)')
     if all(H[g].limit(40, 'torque_limit_one_printed_finger') for g in GRIPPERS):
         fact('T11', 'Motor torque that one printed finger alone may see, 40 mm', 'N m', lambda g: round(H[g].limit(40, 'torque_limit_one_printed_finger'), 2), 'calculated', 'torque_limit_one_printed_finger in motion.json')
 
@@ -347,7 +347,7 @@ def build(old):
     # ================================================================ the lists to tick off
     low24, high24 = grab(BOARD, r'pin 1 to pin 2 \| \*\*(\d+) to ([\d.]+) V\*\*', [23, 26.5])
     ceiling = grab(BOARD, r'More than (\d+) V is too much', 28)
-    tip = float((re.search(r'tip ([\d.]+) deep', C['link']['text']) or [0, 4.65])[1])
+    tip = float((re.search(r'tip ([\d.]+) deep', C['link']['text']) or [0, 4.75])[1])
     flange = grab(SHARED, r'M6 x 10 goes ([\d.]+) in', 6.3)
     coil = [round(q) for q in C['link']['spring_N']]
     yes('T01', 'A1. Motor label says AK45-10 V3.0 KV75 and 24 V', 'read it, take a photo')

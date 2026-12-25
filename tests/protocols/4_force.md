@@ -35,7 +35,7 @@
 
 | Good to know before you start | Unit | Rail | Link | Where from |
 |---|---|---|---|---|
-| Most force when one finger alone touches. The firmware does not know this case | N | 30 | 30 | From a text. decision of the design (mechanical/link/TALK.md) |
+| Most force when one finger alone touches. The firmware does not know this case | N | 30 | 30 | From a text. decision of the design (SAFETY.md) |
 <!-- end -->
 
 ## T12 Force over the opening

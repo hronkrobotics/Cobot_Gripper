@@ -943,9 +943,9 @@
     "item": "A2. Depth of the threaded holes in the outer ring of the motor",
     "how": "thin rod and caliper",
     "unit": "mm",
-    "low": 4.8,
+    "low": 4.9,
     "high": null,
-    "source": "the M2.5 x 8 go 4.65 mm in (calc.py). Shorter hole: do not order the Motor Plate yet"
+    "source": "the M2.5 x 8 go 4.75 mm in (calc.py). Shorter hole: do not order the Motor Plate yet"
    },
    {
     "item": "A3. Turns of an M2.5 screw in this hole, by hand, until it stops",
@@ -2015,7 +2015,7 @@
    "rail": 30.0,
    "link": 30.0,
    "kind": "text",
-   "source": "decision of the design (mechanical/link/TALK.md)"
+   "source": "decision of the design (SAFETY.md)"
   },
   {
    "test": "T13",

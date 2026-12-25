@@ -59,7 +59,7 @@ Other optional fields: `load`, `nozzle`, `walls`, `fill`, `brim`, `support`. The
 | TPU 95A | Bambu A1, 0.4 | 225, 45 | 50 to 100 % | 65 C, 6 h | from the outside spool, not through the AMS lite |
 | PEBA 90A | Bambu A1, 0.4 | 240, 70 | 20 to 50 % | 70 to 75 C, 6 to 8 h | first try a small piece |
 
-No fibre filament on the A1, its standard nozzle would wear out. Sources: `_media_in/research/materials.md`. TPU drying is our own value.
+No fibre filament on the A1, its standard nozzle would wear out. Sources: the data sheets named in [PROCESS.md](../tolerances/PROCESS.md). TPU drying is our own value.
 
 Two kinds of PET-CF print:
 - **strong**: 5 walls and 100 % fill. This is what the allowed stresses in `README.md` stand for (16 / 8 MPa short, 10 / 5 MPa held).

@@ -189,7 +189,7 @@ The repairs made the model more correct, they did not raise the rate: the four b
 - **Cell.** Worktop 900 x 600 mm at 750 mm height, robot axis 130 mm from the front and left edges, light meshes from the cell CAD. The task board sits one bed rail (100 mm) further left than in the cell CAD, so that both bins are well within reach.
 - **Bins.** 210 x 160 mm at the rim, 55 mm high, STL and STEP in `simulation/mujoco/assets/parts`. The walls lean out by 12 degrees and the corners are cut, so that a finger fits behind a part that lies at the wall.
 - **Parts.** 12 parts, 15 to 80 mm, 20 to 700 g: blocks, cylinders, tubes, a bottle, a carton. Dropped in at random and shaken level. Each run changes size (3 %), mass (10 %) and friction (15 %) of every part. The planner knows the changed sizes.
-- **Contacts.** Pads as soft contacts, five upright lines per pad for flat parts and one box per pad for round parts. Friction 0.40 on metal, 0.30 on hard plastic and 0.20 on cardboard. These are design values based on published pin on disc tests, see `_media_in/research/materials.md`.
+- **Contacts.** Pads as soft contacts, five upright lines per pad for flat parts and one box per pad for round parts. Friction 0.40 on metal, 0.30 on hard plastic and 0.20 on cardboard. These are design values based on published pin on disc tests.
 
 ## What is not modelled
 

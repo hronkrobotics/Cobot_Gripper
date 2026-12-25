@@ -31,7 +31,7 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 | Check | How | Good | Why this number |
 |---|---|---|---|
 | A1. Motor label says AK45-10 V3.0 KV75 and 24 V | read it, take a photo | yes |  |
-| A2. Depth of the threaded holes in the outer ring of the motor | thin rod and caliper | 4.8 mm or more | the M2.5 x 8 go 4.65 mm in (calc.py). Shorter hole: do not order the Motor Plate yet |
+| A2. Depth of the threaded holes in the outer ring of the motor | thin rod and caliper | 4.9 mm or more | the M2.5 x 8 go 4.75 mm in (calc.py). Shorter hole: do not order the Motor Plate yet |
 | A3. Turns of an M2.5 screw in this hole, by hand, until it stops | count, one turn is 0.45 mm | 3.5 turns or more | only about 1.6 mm of thread in the maker model, we need all of it |
 | A4. Depth of the M6 threads in the flange of your robot | thin rod and caliper | 7 mm or more | our screws go 6.3 mm in, a long one 6.9. The manuals give 8 for CR3, UR3e and UR5e, and only 6 for an older UR5 CB3: grind the screws to 9.0 there (mechanical/common/OLGA_SHARED.md) |
 | A5. Supply voltage, nothing connected | multimeter | 23.5 to 24.5 V | more than 28 V is too much for the board |
