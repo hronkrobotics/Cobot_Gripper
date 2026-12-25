@@ -1,0 +1,2656 @@
+[
+ {
+  "cad": "m2.5x5_csk",
+  "id": "S01",
+  "group": "screws",
+  "name": "M2.5 x 5 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 5 x 1.5, 1.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Link: lever cover to the M2.5 thread in the lever plate, 3.6 mm of thread",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A012",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A012/",
+   "price": 7.48,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008828481165",
+   "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "M2.5 (100pcs) + 5mm",
+   "link": "https://www.aliexpress.com/item/1005008828481165.html",
+   "price": 4.22,
+   "currency": "CAD",
+   "pack": 100,
+   "stock_text": "49965 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/91294A012/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "Do not take 6 mm without a change: it stands 0.6 behind the lever plate and leaves 0.2 to the cam. The drawing is the 2-D PDF on the McMaster page.",
+  "counts_today": {
+   "link": 2,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m2.5x6_csk",
+  "id": "S02",
+  "group": "screws",
+  "name": "M2.5 x 6 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 5 x 1.5, 1.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: 3 hold the motor on the motor plate, 3 hold the hub on the turning disc",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A034",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A034/",
+   "price": 7.0,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008828481165",
+   "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "M2.5 (100pcs) + 6mm",
+   "link": "https://www.aliexpress.com/item/1005008828481165.html",
+   "price": 4.44,
+   "currency": "CAD",
+   "pack": 100,
+   "stock_text": "Only 3 left",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005013532198451",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M2.5-20pcs + 6mm",
+    "link": "https://www.aliexpress.com/item/1005013532198451.html",
+    "price": 1.46,
+    "currency": "CAD",
+    "pack": 20,
+    "stock_text": "1000 available",
+    "shipping_text": "C$6.31, delivery 9 to 17 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened by the checker, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A034/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "CAD ERROR in the Rail Motor Plate: the 3 screws in the motor ring get only 0.1 mm of thread, because the maker CAD has a 3 mm clearance hole before the thread. These 3 become m2.5x8_csk with the head 0.35 proud, as in Link, and the Front Shell needs a small pocket over the head at (-10.0, 21.5). The 3 screws of the hub stay M2.5 x 6 (3.9 mm of thread), so this line stays, with 3 pieces.",
+  "counts_today": {
+   "link": 0,
+   "rail": 6,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m2.5x8_csk",
+  "id": "S03",
+  "group": "screws",
+  "name": "M2.5 x 8 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 5 x 1.5, 1.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Link: motor plate to the motor ring. Reaches 4.65 deep, the drawing depth is 5",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A035",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A035/",
+   "price": 8.05,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008828481165",
+   "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "M2.5 (100pcs) + 8mm",
+   "link": "https://www.aliexpress.com/item/1005008828481165.html",
+   "price": 4.63,
+   "currency": "CAD",
+   "pack": 100,
+   "stock_text": "Only 10 left",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005013532198451",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M2.5-20pcs + 8mm",
+    "link": "https://www.aliexpress.com/item/1005013532198451.html",
+    "price": 1.46,
+    "currency": "CAD",
+    "pack": 20,
+    "stock_text": "1000 available",
+    "shipping_text": "C$6.31, delivery 9 to 17 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened by the checker, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A035/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "Rail needs 3 of these too, see m2.5x6_csk. Reaches only about 1.6 mm of thread in the motor ring (maker CAD). The owner has the motor: measure the real thread depth there before you order. The drawing is the 2-D PDF on the McMaster page.",
+  "counts_today": {
+   "link": 3,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m2.5x10_csk",
+  "id": "S04",
+  "group": "screws",
+  "name": "M2.5 x 10 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 5 x 1.5, 1.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Link: cam disc to the turning disc of the motor, 5.5 mm of thread",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A018",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A018/",
+   "price": 6.4,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008828481165",
+   "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "M2.5 (100pcs) + 10mm",
+   "link": "https://www.aliexpress.com/item/1005008828481165.html",
+   "price": 4.89,
+   "currency": "CAD",
+   "pack": 100,
+   "stock_text": "Only 5 left",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005013532198451",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M2.5-20pcs + 10mm",
+    "link": "https://www.aliexpress.com/item/1005013532198451.html",
+    "price": 1.46,
+    "currency": "CAD",
+    "pack": 20,
+    "stock_text": "1000 available",
+    "shipping_text": "C$6.31, delivery 9 to 17 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened by the checker, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A018/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "Not longer: the hole in the motor is 6 deep. The drawing is the 2-D PDF on the McMaster page.",
+  "counts_today": {
+   "link": 3,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x8_csk",
+  "id": "S05",
+  "group": "screws",
+  "name": "M3 x 8 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 6 x 1.7, 2 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: 16 hold the jaws on the rail blocks (2.75 deep, 3 is the limit). Link: 2 in the rear door",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A128",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A128/",
+   "price": 5.82,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M3 50pcs + 8mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 2.93,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "Only 3 left",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M3 (50pcs) + 8mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 4.14,
+    "currency": "CAD",
+    "pack": 50,
+    "stock_text": "Only 6 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A128/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "Not longer in the rail blocks. The drawing is the 2-D PDF on the McMaster page. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
+  "counts_today": {
+   "link": 2,
+   "rail": 16,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x10_csk",
+  "id": "S06",
+  "group": "screws",
+  "name": "M3 x 10 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 6 x 1.7, 2 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Link: motor plate to the back shell",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A130",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A130/",
+   "price": 6.36,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M3 50pcs + 10mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 3.2,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "Only 4 left",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M3 (50pcs) + 10mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 4.22,
+    "currency": "CAD",
+    "pack": 50,
+    "stock_text": "Only 5 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A130/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "M3 x 8 does the same here, see the hints. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
+  "counts_today": {
+   "link": 3,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x12_csk",
+  "id": "S07",
+  "group": "screws",
+  "name": "M3 x 12 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 6 x 1.7, 2 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: 4 hold the noses on the jaws, 2 hold the moving spring plugs",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A132",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A132/",
+   "price": 7.34,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M3 50pcs + 12mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 3.44,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "13 available",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M3 (50pcs) + 12mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 4.49,
+    "currency": "CAD",
+    "pack": 50,
+    "stock_text": "Only 1 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A132/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "The drawing is the 2-D PDF on the McMaster page. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
+  "counts_today": {
+   "link": 0,
+   "rail": 6,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x20_csk",
+  "id": "S08",
+  "group": "screws",
+  "name": "M3 x 20 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 6 x 1.7, 2 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: pulls the fixed spring plug to the end wall and stays there",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A136",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A136/",
+   "price": 11.03,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008828481165",
+   "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "M3 (50pcs) + 20mm",
+   "link": "https://www.aliexpress.com/item/1005008828481165.html",
+   "price": 5.09,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "Only 2 left",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/91294A136/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "The length is needed for assembly: it catches the plug and pulls the spring tight. The drawing is the 2-D PDF on the McMaster page. AliExpress: only 2 packs left, the other listing (32800975883) has no black M3 x 20.",
+  "counts_today": {
+   "link": 0,
+   "rail": 2,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x40_csk",
+  "id": "S09",
+  "group": "screws",
+  "name": "M3 x 40 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, threaded to the head. Head 6 x 1.7, 2 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: holds the two shells together",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "92125A150",
+   "description": "18-8 stainless, bright",
+   "option": null,
+   "link": "https://www.mcmaster.com/92125A150/",
+   "price": 5.39,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M3 50pcs + 40mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 6.09,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "1983 available",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M3 (50pcs) + 40mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 7.19,
+    "currency": "CAD",
+    "pack": 50,
+    "stock_text": "Only 3 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/92125A150/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "McMaster has no black steel one, its black series 91294A ends at 35 mm. The strength of stainless is enough, the brass insert in plastic is weaker. The heads are bright, the CAD shows black. AliExpress has black, class 10.9. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
+  "counts_today": {
+   "link": 0,
+   "rail": 4,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x50_csk",
+  "id": "S10",
+  "group": "screws",
+  "name": "M3 x 50 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, threaded to the head. Head 6 x 1.7, 2 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Link: holds the two shells together at the shoulders",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "92125A151",
+   "description": "18-8 stainless, bright",
+   "option": null,
+   "link": "https://www.mcmaster.com/92125A151/",
+   "price": 7.92,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M3 50pcs + 50mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 7.39,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "1990 available",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M3 (50pcs) + 50mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 8.11,
+    "currency": "CAD",
+    "pack": 50,
+    "stock_text": "Only 3 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/92125A151/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "McMaster has no black steel one, its black series 91294A ends at 35 mm. Bright heads. AliExpress has black, class 10.9. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD. The CAD table wants the head painted black: the AliExpress one is black already and costs less.",
+  "counts_today": {
+   "link": 2,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m4x10_csk",
+  "id": "S11",
+  "group": "screws",
+  "name": "M4 x 10 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 8 x 2.3, 2.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Link: lever plates to the steel sleeves in the arms, 6.1 mm of thread",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A190",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A190/",
+   "price": 6.38,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M4 10pcs + 10mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 2.37,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "1975 available",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M4 (30pcs) + 10mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 4.29,
+    "currency": "CAD",
+    "pack": 30,
+    "stock_text": "Only 4 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A190/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "Also right for the four side screws of both hands, see the hints. The drawing is the 2-D PDF on the McMaster page. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
+  "counts_today": {
+   "link": 6,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m4x12_csk",
+  "id": "S12",
+  "group": "screws",
+  "name": "M4 x 12 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 8 x 2.3, 2.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Both: four side screws, body to robot plate, 7.3 mm of thread in aluminum",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A192",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A192/",
+   "price": 6.38,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M4 10pcs + 12mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 2.26,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "Only 5 left",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M4 (30pcs) + 12mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 4.35,
+    "currency": "CAD",
+    "pack": 30,
+    "stock_text": "Only 3 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A192/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "With the camera bracket these four become m4x16_csk. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD. M4 x 10 does the same without a camera. CAD ERROR in Link: the slot in the ears of the Front Shell is 2.15 wide instead of 4.3, so the two front screws do not pass.",
+  "counts_today": {
+   "link": 4,
+   "rail": 4,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m4x16_csk",
+  "id": "S13",
+  "group": "screws",
+  "name": "M4 x 16 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 90 degree head, class 10.9, black, threaded to the head. Head 8 x 2.3, 2.5 mm key",
+  "unit": "pc",
+  "status": "optional",
+  "owner_has": false,
+  "use": "Camera bracket: replaces the four side screws M4 x 10",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A194",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A194/",
+   "price": 7.57,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "32800975883",
+   "description": "HZYUEGOU, DIN 7991 countersunk hex socket, class 10.9, black",
+   "option": "10.9 class steel + M4 10pcs + 16mm",
+   "link": "https://www.aliexpress.com/item/32800975883.html",
+   "price": 2.48,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "1965 available",
+   "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005008828481165",
+    "description": "DIN 7991 countersunk hex socket, class 10.9, black",
+    "option": "M4 (30pcs) + 16mm",
+    "link": "https://www.aliexpress.com/item/1005008828481165.html",
+    "price": 4.82,
+    "currency": "CAD",
+    "pack": 30,
+    "stock_text": "Only 1 left",
+    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91294A194/",
+  "standard": "https://www.fasteners.eu/standards/ISO/10642/",
+  "notes": "Only with a camera. Not in the count of link or rail, the camera table is common/olga_camera.py. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
+  "counts_today": {
+   "link": 0,
+   "rail": 0,
+   "camera_mount": 4,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 0,
+    "second": 0
+   }
+  },
+  "qty_link": 4,
+  "qty_rail": 4
+ },
+ {
+  "cad": "m3x6_cap",
+  "id": "S15",
+  "group": "screws",
+  "name": "M3 x 6 socket head cap screw",
+  "spec": "ISO 4762, head 5.5 x 3, 2.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: rails to the shells, 3.0 mm in the insert",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91290A111",
+   "description": "black, class 12.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91290A111/",
+   "price": 11.59,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "socket head cap screw, class 8.8, black",
+   "option": "M3 40pcs + 6mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 3.18,
+   "currency": "CAD",
+   "pack": 40,
+   "stock_text": "7985 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "McMaster-Carr",
+    "part_number": "91292A111",
+    "description": "18-8 stainless",
+    "option": null,
+    "link": "https://www.mcmaster.com/91292A111/",
+    "price": 11.58,
+    "currency": "USD",
+    "pack": 100,
+    "stock_text": "In stock",
+    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91290A111/",
+  "standard": "https://www.fasteners.eu/standards/ISO/4762/",
+  "notes": "Tighten by hand, the thread is only one diameter long. The drawing is the 2-D PDF on the McMaster page.",
+  "counts_today": {
+   "link": 0,
+   "rail": 16,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x10_cap",
+  "id": "S16",
+  "group": "screws",
+  "name": "M3 x 10 socket head cap screw",
+  "spec": "ISO 4762, head 5.5 x 3, 2.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: motor plate to the shells, from below",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91292A113",
+   "description": "18-8 stainless",
+   "option": null,
+   "link": "https://www.mcmaster.com/91292A113/",
+   "price": 7.11,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "socket head cap screw, class 8.8, black",
+   "option": "M3 40pcs + 10mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 3.39,
+   "currency": "CAD",
+   "pack": 40,
+   "stock_text": "7990 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "McMaster-Carr",
+    "part_number": "91290A115",
+    "description": "black, class 12.9",
+    "option": null,
+    "link": "https://www.mcmaster.com/91290A115/",
+    "price": 13.23,
+    "currency": "USD",
+    "pack": 100,
+    "stock_text": "In stock",
+    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91292A113/",
+  "standard": "https://www.fasteners.eu/standards/ISO/4762/",
+  "notes": "The CAD table names 91290A115, stainless is US$6.12 cheaper and strong enough for a brass insert.",
+  "counts_today": {
+   "link": 0,
+   "rail": 4,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3x12_cap",
+  "id": "S17",
+  "group": "screws",
+  "name": "M3 x 12 socket head cap screw",
+  "spec": "ISO 4762, class 12.9, head 5.5 x 3, 2.5 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: racks to the jaws, 5.5 mm of thread in 6061",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91290A500",
+   "description": "black, class 12.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91290A500/",
+   "price": 5.87,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "socket head cap screw, class 8.8, black",
+   "option": "M3 40pcs + 12mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 3.72,
+   "currency": "CAD",
+   "pack": 40,
+   "stock_text": "7995 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/91290A500/",
+  "standard": "https://www.fasteners.eu/standards/ISO/4762/",
+  "notes": "The drawing is the 2-D PDF on the McMaster page.",
+  "counts_today": {
+   "link": 0,
+   "rail": 6,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m5x16_cap",
+  "id": "S18",
+  "group": "screws",
+  "name": "M5 x 16 socket head cap screw",
+  "spec": "ISO 4762, head 8.5 x 5, 4 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Both: fingers to the seats, 6.5 mm of thread",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "95263A374",
+   "description": "class 12.9, zinc flake coated",
+   "option": null,
+   "link": "https://www.mcmaster.com/95263A374/",
+   "price": 5.92,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "socket head cap screw, class 8.8, black",
+   "option": "M5 10pcs + 16mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 3.89,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "7994 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "McMaster-Carr",
+    "part_number": "91290A232",
+    "description": "black, class 12.9",
+    "option": null,
+    "link": "https://www.mcmaster.com/91290A232/",
+    "price": 17.27,
+    "currency": "USD",
+    "pack": 100,
+    "stock_text": "In stock",
+    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/95263A374/",
+  "standard": "https://www.fasteners.eu/standards/ISO/4762/",
+  "notes": "The CAD table names 91290A232 for the camera, this small pack is cheaper. One more for the camera slide. It is silver gray. For black heads take the AliExpress one (class 8.8, enough here) or 91290A232.",
+  "counts_today": {
+   "link": 2,
+   "rail": 2,
+   "camera_mount": 1,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m5x20_cap",
+  "id": "S19",
+  "group": "screws",
+  "name": "M5 x 20 socket head cap screw",
+  "spec": "ISO 4762, head 8.5 x 5, 4 mm key",
+  "unit": "pc",
+  "status": "optional",
+  "owner_has": false,
+  "use": "Camera: tilt axis",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91290A242",
+   "description": "black, class 12.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91290A242/",
+   "price": 17.51,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "socket head cap screw, class 8.8, black",
+   "option": "M5 10pcs + 20mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 3.91,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "7992 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [
+   {
+    "supplier": "McMaster-Carr",
+    "part_number": "91292A128",
+    "description": "18-8 stainless",
+    "option": null,
+    "link": "https://www.mcmaster.com/91292A128/",
+    "price": 19.61,
+    "currency": "USD",
+    "pack": 100,
+    "stock_text": "In stock",
+    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25"
+   },
+   {
+    "supplier": "McMaster-Carr",
+    "part_number": "91290A660",
+    "description": "M5 x 22, black, class 12.9. Stands 2 mm further out of the nut",
+    "option": null,
+    "link": "https://www.mcmaster.com/91290A660/",
+    "price": 5.58,
+    "currency": "USD",
+    "pack": 50,
+    "stock_text": "In stock",
+    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened again by the checker, 2026-12-25"
+   }
+  ],
+  "drawing": "https://www.mcmaster.com/91290A242/",
+  "standard": "https://www.fasteners.eu/standards/ISO/4762/",
+  "notes": "One screw per camera, so buy the AliExpress pack of 10.",
+  "counts_today": {
+   "link": 0,
+   "rail": 0,
+   "camera_mount": 1,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 0,
+    "second": 0
+   }
+  },
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
+  "cad": "m6x10_low",
+  "id": "S20",
+  "group": "screws",
+  "name": "M6 x 10 low head screw",
+  "spec": "DIN 7984, class 8.8, head 10 x 4, 4 mm key",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Both: robot plate to the robot, 6.3 mm into the flange. UR allows 8",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "93070A141",
+   "description": "class 8.8, black",
+   "option": null,
+   "link": "https://www.mcmaster.com/93070A141/",
+   "price": 8.11,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008877279236",
+   "description": "DIN 7984 low head, class 8.8, black",
+   "option": "10pcs M6 + 10mm",
+   "link": "https://www.aliexpress.com/item/1005008877279236.html",
+   "price": 4.03,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "49952 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/93070A141/",
+  "standard": "https://www.fasteners.eu/standards/DIN/7984/",
+  "notes": "Not longer than 10 mm, the threads in the robot flange are short. For an older UR5 (CB3) grind the four screws to 9.0 mm, its threads are only 6 mm deep.",
+  "counts_today": {
+   "link": 4,
+   "rail": 4,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m8x12_low",
+  "id": "S21",
+  "group": "screws",
+  "name": "M8 x 12 low head screw",
+  "spec": "DIN 7984, class 8.8, head 13 x 5, 5 mm key",
+  "unit": "pc",
+  "status": "optional",
+  "owner_has": false,
+  "use": "UR20 / UR30 adapter to the robot, 6.6 mm into the flange. UR allows 7",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "93070A170",
+   "description": "class 8.8, black",
+   "option": null,
+   "link": "https://www.mcmaster.com/93070A170/",
+   "price": 8.88,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008877279236",
+   "description": "DIN 7984 low head, class 8.8, black",
+   "option": "5pcs M8 + 12mm",
+   "link": "https://www.aliexpress.com/item/1005008877279236.html",
+   "price": 4.13,
+   "currency": "CAD",
+   "pack": 5,
+   "stock_text": "49990 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/93070A170/",
+  "standard": "https://www.fasteners.eu/standards/DIN/7984/",
+  "notes": "Only for UR20 and UR30. AliExpress: 2 packs of 5. The 8 x 16 dowel of the adapter is not a screw and not in this file. The drawing is the 2-D PDF on the McMaster page.",
+  "counts_today": {
+   "link": 0,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 6
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 0,
+    "second": 0
+   }
+  },
+  "qty_link": 6,
+  "qty_rail": 6
+ },
+ {
+  "cad": "m2x6_plastic",
+  "id": "S22",
+  "group": "screws",
+  "name": "M2 x 6 thread forming screw for plastic",
+  "spec": "pan head, 18-8 stainless, hole 1.6",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: 4 for the board. Camera: 4 for the USB camera board",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "99461A915",
+   "description": "for plastic, 18-8 stainless",
+   "option": null,
+   "link": "https://www.mcmaster.com/99461A915/",
+   "price": 5.4,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005007721830160",
+   "description": "pan head, Phillips, black carbon steel, self tapping, sold as wood screws",
+   "option": "200pcs M2 + 6mm",
+   "link": "https://www.aliexpress.com/item/1005007721830160.html",
+   "price": 3.55,
+   "currency": "CAD",
+   "pack": 200,
+   "stock_text": "49968 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/99461A915/",
+  "standard": null,
+  "notes": "Try one AliExpress screw in a test print first, the thread shape is not stated. It is black carbon steel, not stainless.",
+  "counts_today": {
+   "link": 0,
+   "rail": 4,
+   "camera_mount": 4,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m3_washer",
+  "id": "S23",
+  "group": "screws",
+  "name": "M3 washer",
+  "spec": "ISO 7089, 3.2 x 7 x 0.5, zinc",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: 4 under the motor plate screws",
+  "first": {
+   "supplier": "DigiKey.ca",
+   "part_number": "H767-ND",
+   "description": "B&F MFWZ 003",
+   "option": null,
+   "link": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-003/274978",
+   "price": 3.1,
+   "currency": "CAD",
+   "pack": 100,
+   "stock_text": "In-Stock: 36,621",
+   "shipping_text": "free from C$100 per order, else C$15",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25: stock the same, but the site showed US dollars, US$1.94 for 100. The C$ price is from the reading earlier today"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005009412753888",
+   "description": "304 stainless, black",
+   "option": "M3x7x0.5 50pcs",
+   "link": "https://www.aliexpress.com/item/1005009412753888.html",
+   "price": 3.17,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "14 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-003/274978",
+  "standard": "https://www.fasteners.eu/standards/ISO/7089/",
+  "notes": "DigiKey shows C$ or US$ depending on the currency chosen on the page (US$1.94 = C$2.78 at the bank rate).",
+  "counts_today": {
+   "link": 1,
+   "rail": 5,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m5_washer",
+  "id": "S24",
+  "group": "screws",
+  "name": "M5 washer",
+  "spec": "ISO 7089, 5.3 x 10 x 1, zinc",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Both: under the finger screws",
+  "first": {
+   "supplier": "DigiKey.ca",
+   "part_number": "H769-ND",
+   "description": "B&F MFWZ 005",
+   "option": null,
+   "link": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-005/274980",
+   "price": 1.65,
+   "currency": "CAD",
+   "pack": 100,
+   "stock_text": "In-Stock: 677",
+   "shipping_text": "free from C$100 per order, else C$15",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25: stock the same, but the site showed US dollars, US$1.03 for 100. The C$ price is from the reading earlier today"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005009412753888",
+   "description": "304 stainless, black",
+   "option": "M5x10x1 30pcs",
+   "link": "https://www.aliexpress.com/item/1005009412753888.html",
+   "price": 2.81,
+   "currency": "CAD",
+   "pack": 30,
+   "stock_text": "20 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-005/274980",
+  "standard": "https://www.fasteners.eu/standards/ISO/7089/",
+  "notes": "DigiKey shows C$ or US$ depending on the currency chosen on the page (US$1.03 = C$1.48 at the bank rate). DigiKey does not state the thickness, the CAD has 1.0.",
+  "counts_today": {
+   "link": 2,
+   "rail": 2,
+   "camera_mount": 2,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "m5_nyloc",
+  "id": "S25",
+  "group": "screws",
+  "name": "M5 nylon insert lock nut",
+  "spec": "DIN 985, class 8, zinc, 8 across flats, 5 high",
+  "unit": "pc",
+  "status": "optional",
+  "owner_has": false,
+  "use": "Camera: height screw and tilt axis",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "90576A104",
+   "description": "zinc plated steel",
+   "option": null,
+   "link": "https://www.mcmaster.com/90576A104/",
+   "price": 4.04,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005005909005201",
+   "description": "black carbon steel, class not stated",
+   "option": "M5 (25pcs)(Custom) + black carbon steel",
+   "link": "https://www.aliexpress.com/item/1005005909005201.html",
+   "price": 2.49,
+   "currency": "CAD",
+   "pack": 25,
+   "stock_text": "999952 available",
+   "shipping_text": "C$4.79, free from C$12.72, delivery January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/90576A104/",
+  "standard": "https://www.fasteners.eu/standards/DIN/985/",
+  "notes": "",
+  "counts_today": {
+   "link": 0,
+   "rail": 0,
+   "camera_mount": 2,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 0,
+    "second": 0
+   }
+  },
+  "qty_link": 2,
+  "qty_rail": 2
+ },
+ {
+  "cad": "insert_m3",
+  "id": "S26",
+  "group": "screws",
+  "name": "M3 heat-set insert, brass",
+  "spec": "4.7 outside, 4.3 long, hole 4.0",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Shells, noses and spring plugs",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "94459A130",
+   "description": "4.3 long",
+   "option": null,
+   "link": "https://www.mcmaster.com/94459A130/",
+   "price": 10.91,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008666672949",
+   "description": "4.5 outside, 4 long",
+   "option": "M3 (OD4.5mm) 50pcs + Length 4mm",
+   "link": "https://www.aliexpress.com/item/1005008666672949.html",
+   "price": 4.05,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "Only 5 left",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/94459A130/",
+  "standard": null,
+  "notes": "One pack of 50 is enough for both hands (39). The AliExpress insert is 0.2 thinner and 0.3 shorter: melt one into a test print with a 4.0 hole first. Its 4.6 x 4 version is sold out. The 4.6 x 5 one is in stock (49922, C$4.55 for 50), but it is too long for the 4.2 to 4.4 deep holes.",
+  "counts_today": {
+   "link": 7,
+   "rail": 32,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "insert_m5",
+  "id": "S27",
+  "group": "screws",
+  "name": "M5 heat-set insert, brass",
+  "spec": "7.11 outside, 7.87 long, hole 6.4",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Link: finger seats",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "94459A775",
+   "description": "7.9 long",
+   "option": null,
+   "link": "https://www.mcmaster.com/94459A775/",
+   "price": 6.82,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008666672949",
+   "description": "7 outside, 8 long",
+   "option": "M5 (OD7mm) 20pcs + Length 8mm",
+   "link": "https://www.aliexpress.com/item/1005008666672949.html",
+   "price": 4.93,
+   "currency": "CAD",
+   "pack": 20,
+   "stock_text": "49895 available",
+   "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/94459A775/",
+  "standard": null,
+  "notes": "AliExpress: 0.13 longer than the CAD, hole is 8.0 deep, so it just fits.",
+  "counts_today": {
+   "link": 2,
+   "rail": 0,
+   "camera_mount": 0,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "unc14x38_cap",
+  "id": "S28",
+  "group": "screws",
+  "name": "1/4-20 x 3/8 in socket head screw",
+  "spec": "UNC camera thread, 3/16 in key",
+  "unit": "pc",
+  "status": "optional",
+  "owner_has": false,
+  "use": "Camera shelf for cameras with a tripod thread",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91864A730",
+   "description": "black alloy steel",
+   "option": null,
+   "link": "https://www.mcmaster.com/91864A730/",
+   "price": 5.8,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened again by the checker, 2026-12-25"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005008374742590",
+   "description": "socket head cap screw, class 12.9, black",
+   "option": "10Pcs 1l4-20 + 3l8 (that is 1/4-20 x 3/8 in)",
+   "link": "https://www.aliexpress.com/item/1005008374742590.html",
+   "price": 4.59,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "49986 available",
+   "shipping_text": "Choice, free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened by the checker, option clicked"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/91864A730/",
+  "standard": null,
+  "notes": "Only with the tripod or strap shelf. AliExpress writes l for the slash: 1l4-20 is 1/4-20, 3l8 is 3/8 in. Do not take 10-24 or 10-32 beside it.",
+  "counts_today": {
+   "link": 0,
+   "rail": 0,
+   "camera_mount": 1,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 0,
+    "second": 0
+   },
+   "rail": {
+    "first": 0,
+    "second": 0
+   },
+   "both": {
+    "first": 0,
+    "second": 0
+   }
+  },
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
+  "cad": "nut_m3",
+  "id": "S29",
+  "group": "screws",
+  "name": "Nut M3, hexagon",
+  "spec": "DIN 934 / ISO 4032, class 8, 5.5 across flats, 2.4 high",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Rail: four nuts that hold the motor plate in the shells",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "90592A085",
+   "description": "steel hex nut, class 8, M3 x 0.5, 5.5 wide, 2.4 high, pack of 100",
+   "option": null,
+   "link": "https://www.mcmaster.com/90592A085/",
+   "price": 2.94,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "price, pack and stock read on the page"
+  },
+  "second": {
+   "supplier": "DigiKey.ca",
+   "part_number": "H762-ND",
+   "description": "BFirst Industrial MHNZ 003, zinc plated, 5.51 wide, sold from 100 pieces",
+   "option": null,
+   "link": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MHNZ-003/274973",
+   "price": 11.42,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In-Stock: 24,300",
+   "shipping_text": "free over US$100 per order (page banner), else shown at checkout",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "price, pack and stock read on the page"
+  },
+  "other": [],
+  "drawing": "https://www.mcmaster.com/90592A085/",
+  "standard": "https://www.fasteners.eu/standards/ISO/7089/",
+  "notes": [
+   "Any M3 nut with 5.5 across flats and 2.4 height does it. 4 are used."
+  ],
+  "counts_today": {
+   "link": 2,
+   "rail": 2,
+   "camera_mount": 2,
+   "ur20_ur30_adapter": 0
+  },
+  "packs_to_buy": {
+   "link": {
+    "first": 1,
+    "second": 1
+   },
+   "rail": {
+    "first": 1,
+    "second": 1
+   },
+   "both": {
+    "first": 1,
+    "second": 1
+   }
+  }
+ },
+ {
+  "cad": "",
+  "id": "S30",
+  "group": "tests",
+  "name": "M6 x 40 low head screw",
+  "spec": "DIN 7984, class 8.8, head 10 x 4, 4 mm key",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Bench stand of the tests: robot plate under the plywood",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "93070A155",
+   "description": "black steel, low head",
+   "option": null,
+   "link": "https://www.mcmaster.com/93070A155/",
+   "price": 10.78,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "4000017334207",
+   "description": "304 stainless, DIN 7984, 10 pieces",
+   "option": "M6x40mm 10pcs",
+   "link": "https://www.aliexpress.com/item/4000017334207.html",
+   "price": 4.43,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "346 available",
+   "shipping_text": "C$5.45",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "Four pieces.",
+  "qty_link": 4,
+  "qty_rail": 4
+ },
+ {
+  "cad": "",
+  "id": "S31",
+  "group": "tests",
+  "name": "M6 washer",
+  "spec": "6.4 x 12, stainless",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Bench stand of the tests: under the nuts",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "93475A250",
+   "description": "18-8 stainless",
+   "option": null,
+   "link": "https://www.mcmaster.com/93475A250/",
+   "price": 6.19,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005009412753888",
+   "description": "304 stainless, black, 6.4 x 12 x 1, 20 pieces",
+   "option": "M6x12x1 20pcs",
+   "link": "https://www.aliexpress.com/item/1005009412753888.html",
+   "price": 2.86,
+   "currency": "CAD",
+   "pack": 20,
+   "stock_text": "Only 7 left",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "Four pieces.",
+  "qty_link": 4,
+  "qty_rail": 4
+ },
+ {
+  "cad": "",
+  "id": "S32",
+  "group": "tests",
+  "name": "M6 nut",
+  "spec": "class 8, zinc",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Bench stand of the tests: on top of the plywood",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "90591A151",
+   "description": "zinc plated steel",
+   "option": null,
+   "link": "https://www.mcmaster.com/90591A151/",
+   "price": 3.42,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005006667385105",
+   "description": "304 stainless lock nuts, 10 pieces",
+   "option": "M6 (10pcs)",
+   "link": "https://www.aliexpress.com/item/1005006667385105.html",
+   "price": 3.43,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "401 available",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "Four pieces. Nuts with a nylon ring are fine too.",
+  "qty_link": 4,
+  "qty_rail": 4
+ },
+ {
+  "cad": "",
+  "id": "S33",
+  "group": "tests",
+  "name": "M5 x 45 socket head cap screw",
+  "spec": "ISO 4762, 4 mm key",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Force Block of the tests: axis of the lever",
+  "first": {
+   "supplier": "AliExpress",
+   "part_number": "1005002263947226",
+   "description": "class 12.9, black, 10 pieces",
+   "option": "M5 10pcs + 45mm",
+   "link": "https://www.aliexpress.com/item/1005002263947226.html",
+   "price": 5.39,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "992 available",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91290A260",
+   "description": "black steel",
+   "option": null,
+   "link": "https://www.mcmaster.com/91290A260/",
+   "price": 17.01,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "One piece. Its nut is S37.",
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
+  "cad": "",
+  "id": "S34",
+  "group": "tests",
+  "name": "M5 x 35 socket head cap screw",
+  "spec": "ISO 4762, 4 mm key",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Force Block of the tests: roller",
+  "first": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "class 8.8, black, 10 pieces",
+   "option": "M5 10pcs + 35mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 5.09,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "7994 available",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91290A256",
+   "description": "black steel",
+   "option": null,
+   "link": "https://www.mcmaster.com/91290A256/",
+   "price": 15.25,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "One piece. Its two nuts are S37.",
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
+  "cad": "",
+  "id": "S35",
+  "group": "tests",
+  "name": "M3 nylon insert lock nut",
+  "spec": "DIN 985, class 8, zinc",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Indicator Arm of the tests",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "90576A102",
+   "description": "zinc plated steel",
+   "option": null,
+   "link": "https://www.mcmaster.com/90576A102/",
+   "price": 4.88,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "second": {
+   "supplier": "AliExpress",
+   "part_number": "1005006667385105",
+   "description": "304 stainless, 50 pieces",
+   "option": "M3 (50pcs)",
+   "link": "https://www.aliexpress.com/item/1005006667385105.html",
+   "price": 3.72,
+   "currency": "CAD",
+   "pack": 50,
+   "stock_text": "405 available",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "One piece, with one M3 x 20 (S38).",
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
+  "cad": "",
+  "id": "S36",
+  "group": "tests",
+  "name": "M5 x 20 socket head cap screw",
+  "spec": "ISO 4762, 4 mm key",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Indicator Post of the tests: height of the arm",
+  "first": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "class 8.8, black, 10 pieces",
+   "option": "M5 10pcs + 20mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 3.91,
+   "currency": "CAD",
+   "pack": 10,
+   "stock_text": "7992 available",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91290A660",
+   "description": "M5 x 22, black, class 12.9, 2 mm longer",
+   "option": null,
+   "link": "https://www.mcmaster.com/91290A660/",
+   "price": 5.58,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "One piece. If you buy the camera option, S19 has some left over. Its washer is left over from S24.",
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
+  "cad": "",
+  "id": "S37",
+  "group": "tests",
+  "name": "M5 nylon insert lock nut",
+  "spec": "DIN 985, 8 across flats",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Force Block (3) and Indicator Post (1) of the tests",
+  "first": {
+   "supplier": "AliExpress",
+   "part_number": "1005006667385105",
+   "description": "304 stainless, 20 pieces",
+   "option": "M5 (20pcs)",
+   "link": "https://www.aliexpress.com/item/1005006667385105.html",
+   "price": 3.52,
+   "currency": "CAD",
+   "pack": 20,
+   "stock_text": "61 available",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "90576A104",
+   "description": "zinc plated steel",
+   "option": null,
+   "link": "https://www.mcmaster.com/90576A104/",
+   "price": 4.04,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "Four pieces. If you buy the camera option, S25 has some left over.",
+  "qty_link": 4,
+  "qty_rail": 4
+ },
+ {
+  "cad": "",
+  "id": "S38",
+  "group": "tests",
+  "name": "M3 x 20 socket head cap screw",
+  "spec": "ISO 4762, 2.5 mm key",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Indicator Arm of the tests: clamps the dial indicator",
+  "first": {
+   "supplier": "AliExpress",
+   "part_number": "1005012433785334",
+   "description": "class 8.8, black, 40 pieces",
+   "option": "M3 40pcs + 20mm",
+   "link": "https://www.aliexpress.com/item/1005012433785334.html",
+   "price": 4.43,
+   "currency": "CAD",
+   "pack": 40,
+   "stock_text": "7996 available",
+   "shipping_text": "free over C$10",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91292A123",
+   "description": "18-8 stainless",
+   "option": null,
+   "link": "https://www.mcmaster.com/91292A123/",
+   "price": 9.69,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005002263947226",
+    "description": "class 12.9, black, 50 pieces",
+    "option": "M3 50pcs + 20mm",
+    "link": "https://www.aliexpress.com/item/1005002263947226.html",
+    "price": 5.03,
+    "currency": "CAD",
+    "pack": 50,
+    "stock_text": "Only 5 left",
+    "shipping_text": "free over C$10",
+    "date": "2026-12-25",
+    "seen": true
+   }
+  ],
+  "drawing": null,
+  "notes": "One piece.",
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
+  "cad": "",
+  "id": "S39",
+  "group": "tests",
+  "name": "M2.5 x 10 countersunk hex socket screw",
+  "spec": "ISO 10642 / DIN 7991, 1.5 mm key",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Torque Lever of the tests, 3 pieces",
+  "first": {
+   "supplier": "AliExpress",
+   "part_number": "1005013532198451",
+   "description": "DIN 7991, class 10.9, black, 20 pieces",
+   "option": "M2.5-20pcs + 10mm",
+   "link": "https://www.aliexpress.com/item/1005013532198451.html",
+   "price": 1.46,
+   "currency": "CAD",
+   "pack": 20,
+   "stock_text": "1000 available",
+   "shipping_text": "C$6.31",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today, option clicked"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A018",
+   "description": "black alloy steel, class 10.9",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A018/",
+   "price": 6.4,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "Only if you build the Rail alone. With a Link they are left over from S04.",
+  "qty_link": 0,
+  "qty_rail": 3
+ },
+ {
+  "cad": "",
+  "id": "S40",
+  "group": "tests",
+  "name": "Wood screw no. 8 x 1 in",
+  "spec": "round head, zinc, square, Phillips or slotted drive",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Force Base of the tests: holds it on its board, 4 pieces",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91070A255",
+   "description": "for plywood, round head, 30 pieces",
+   "option": null,
+   "link": "https://www.mcmaster.com/91070A255/",
+   "price": 6.88,
+   "currency": "USD",
+   "pack": 30,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "90011A199",
+   "description": "round head, zinc plated, slotted, 100 pieces",
+   "option": null,
+   "link": "https://www.mcmaster.com/90011A199/",
+   "price": 11.84,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "Four pieces. 25 mm long: 8 mm of plastic and 17 mm of wood. The second choice has a slot, it needs a flat screwdriver.",
+  "qty_link": 4,
+  "qty_rail": 4
+ },
+ {
+  "cad": "",
+  "id": "S41",
+  "group": "tests",
+  "name": "Wood screw no. 8 x 1 1/2 in",
+  "spec": "round head, zinc, square, Phillips or slotted drive",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Bench stand of the tests: top board to the side boards",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91070A257",
+   "description": "for plywood, round head, 25 pieces",
+   "option": null,
+   "link": "https://www.mcmaster.com/91070A257/",
+   "price": 6.88,
+   "currency": "USD",
+   "pack": 25,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "90011A203",
+   "description": "round head, zinc plated, slotted, 100 pieces",
+   "option": null,
+   "link": "https://www.mcmaster.com/90011A203/",
+   "price": 8.62,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "In stock",
+   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "opened again by the checker today"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "About eight pieces. Drill 2 mm first, so the plywood does not split. The second choice has a slot, it needs a flat screwdriver.",
+  "qty_link": 8,
+  "qty_rail": 8
+ }
+]
