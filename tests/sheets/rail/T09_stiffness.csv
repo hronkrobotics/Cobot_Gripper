@@ -1,0 +1,29 @@
+﻿# test=T09
+# gripper=rail
+# data=measured
+# expected=expected.json of 2026-12-25
+run,finger,opening_mm,repeat,at_0N_mm,at_10N_mm,at_20N_mm,at_30N_mm,at_40N_mm,at_50N_mm,back_at_0N_mm,says_at_0N_mm,says_at_50N_mm,note
+1,left,130,2,,,,,,,,,,
+2,left,130,1,,,,,,,,,,
+3,left,130,3,,,,,,,,,,
+4,left,130,4,,,,,,,,,,
+5,left,70,2,,,,,,,,,,
+6,left,70,3,,,,,,,,,,
+7,left,70,4,,,,,,,,,,
+8,left,70,1,,,,,,,,,,
+9,left,10,1,,,,,,,,,,
+10,left,10,4,,,,,,,,,,
+11,left,10,2,,,,,,,,,,
+12,left,10,3,,,,,,,,,,
+13,right,130,1,,,,,,,,,,
+14,right,130,2,,,,,,,,,,
+15,right,130,4,,,,,,,,,,
+16,right,130,3,,,,,,,,,,
+17,right,70,4,,,,,,,,,,
+18,right,70,2,,,,,,,,,,
+19,right,70,3,,,,,,,,,,
+20,right,70,1,,,,,,,,,,
+21,right,10,3,,,,,,,,,,
+22,right,10,2,,,,,,,,,,
+23,right,10,4,,,,,,,,,,
+24,right,10,1,,,,,,,,,,

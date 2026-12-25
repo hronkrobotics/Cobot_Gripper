@@ -1,0 +1,25 @@
+﻿# test=T19
+# gripper=rail
+# data=measured
+# expected=expected.json of 2026-12-25
+run,direction,force_N,before_mm,after_mm,note
+1,closing way,50,,,
+2,closing way,50,,,
+3,closing way,50,,,
+4,closing way,50,,,
+5,closing way,50,,,
+6,opening way,50,,,
+7,opening way,50,,,
+8,opening way,50,,,
+9,opening way,50,,,
+10,opening way,50,,,
+11,from below,50,,,
+12,from below,50,,,
+13,from below,50,,,
+14,from below,50,,,
+15,from below,50,,,
+16,sideways,50,,,
+17,sideways,50,,,
+18,sideways,50,,,
+19,sideways,50,,,
+20,sideways,50,,,

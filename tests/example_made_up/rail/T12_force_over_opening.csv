@@ -1,0 +1,23 @@
+﻿# test=T12
+# gripper=rail
+# data=made up
+# expected=expected.json of 2026-12-25
+run,opening_mm,command_N,lever_ratio,scale_g,note
+1,40,50,3,1695,made up
+2,40,50,3,1735,made up
+3,40,50,3,1665,made up
+4,120,50,3,1645,made up
+5,120,50,3,1675,made up
+6,120,50,3,1610,made up
+7,40,50,3,1675,made up
+8,40,50,3,1655,made up
+9,40,50,3,1575,made up
+10,120,50,3,1650,made up
+11,120,50,3,1600,made up
+12,120,50,3,1635,made up
+13,75,50,3,1800,made up
+14,75,50,3,1895,made up
+15,75,50,3,1725,made up
+16,75,50,3,1880,made up
+17,75,50,3,1785,made up
+18,75,50,3,1760,made up

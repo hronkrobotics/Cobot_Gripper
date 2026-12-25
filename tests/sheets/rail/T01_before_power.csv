@@ -1,0 +1,21 @@
+﻿# test=T01
+# gripper=rail
+# data=measured
+# expected=expected.json of 2026-12-25
+run,item,how,unit,low,high,reading,note
+1,A1. Motor label says AK45-10 V3.0 KV75 and 24 V,"read it, take a photo",1 = yes,1,1,,
+2,A2. Depth of the threaded holes in the outer ring of the motor,thin rod and caliper,mm,4.8,,,
+3,"A3. Turns of an M2.5 screw in this hole, by hand, until it stops","count, one turn is 0.45 mm",turns,3.5,,,
+4,A4. Depth of the M6 threads in the flange of your robot,thin rod and caliper,mm,7.0,,,
+5,"A5. Supply voltage, nothing connected",multimeter,V,23.5,24.5,,
+6,"A6. Robot port: pin 5 (gray) to pin 8 (red), tool power on, gripper not connected","multimeter at the free wire ends of the robot cable, red probe on pin 5. **RED IS GND on this cable.** Count the pins, do not trust colors",V,23.0,26.5,,
+7,"A7. Supply: current limit set to 0.1 A, checked with the leads touching",look,1 = yes,1,1,,
+8,"B1. Every spring plug pulled once with 80 N on a screw, **without a spring on it**","luggage scale, safety glasses on",1 = yes,1,1,,
+9,"B2. Closed, both fingers stand the same distance from the body",steel rule,1 = yes,1,1,,
+10,"B3. No loose screw, all nuts and screws marked with paint","hex key, by hand",1 = yes,1,1,,
+11,B4a. Finger screws M5 x 16,"torque key, or two fingers on the short leg",N m,0.45,0.55,,
+12,"B4b. The four side screws of the foot, each through its glued metal strip","torque key. Again after one day and after one week, the plastic gives way a little",N m,0.9,1.1,,
+13,B5. Fingers move over the whole stroke without a hard spot,"**before the springs go in**, power off, slowly by hand",1 = yes,1,1,,
+14,"B6. Pull that opens the fingers from closed, power off","gripper loose on the table. One fingertip tied to a fixed hook, luggage scale on the other one, pull apart slowly",N,18,36,,
+15,"B7. Pull that holds the fingers 140 mm open, power off","gripper loose on the table. One fingertip tied to a fixed hook, luggage scale on the other one, pull apart slowly",N,38,72,,
+16,B8. Pull on the robot cable once,"luggage scale, 5 seconds. The plug on the board must not move",N,48,52,,

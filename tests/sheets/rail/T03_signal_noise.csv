@@ -1,0 +1,20 @@
+﻿# test=T03
+# gripper=rail
+# data=measured
+# expected=expected.json of 2026-12-25
+run,state,repeat,std_current_A,std_speed_rad_s,log_file,note
+1,"still, holding",2,,,,
+2,moving 10 mm/s,3,,,,
+3,"still, motor off",5,,,,
+4,"still, holding",1,,,,
+5,"still, motor off",1,,,,
+6,moving 10 mm/s,2,,,,
+7,"still, motor off",4,,,,
+8,"still, holding",4,,,,
+9,moving 10 mm/s,4,,,,
+10,"still, holding",3,,,,
+11,"still, motor off",3,,,,
+12,moving 10 mm/s,1,,,,
+13,"still, motor off",2,,,,
+14,moving 10 mm/s,5,,,,
+15,"still, holding",5,,,,

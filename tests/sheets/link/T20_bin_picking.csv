@@ -1,0 +1,29 @@
+﻿# test=T20
+# gripper=link
+# data=measured
+# expected=expected.json of 2026-12-25
+run,round,finger,pad,speed,battery_AA,marker_pen,bolt_M12x60,soap_bar,card_deck,paper_tube,tennis_ball,drink_can,rice_bag_500g,spoon,minutes,note
+1,1,hard,plain,fast,,,,,,,,,,,,
+2,1,soft,plain,slow,,,,,,,,,,,,
+3,1,soft,rubber,slow,,,,,,,,,,,,
+4,1,hard,rubber,fast,,,,,,,,,,,,
+5,1,soft,plain,fast,,,,,,,,,,,,
+6,1,soft,rubber,fast,,,,,,,,,,,,
+7,1,hard,plain,slow,,,,,,,,,,,,
+8,1,hard,rubber,slow,,,,,,,,,,,,
+9,2,hard,rubber,slow,,,,,,,,,,,,
+10,2,soft,plain,slow,,,,,,,,,,,,
+11,2,hard,rubber,fast,,,,,,,,,,,,
+12,2,hard,plain,fast,,,,,,,,,,,,
+13,2,soft,rubber,fast,,,,,,,,,,,,
+14,2,soft,plain,fast,,,,,,,,,,,,
+15,2,soft,rubber,slow,,,,,,,,,,,,
+16,2,hard,plain,slow,,,,,,,,,,,,
+17,3,soft,plain,slow,,,,,,,,,,,,
+18,3,soft,plain,fast,,,,,,,,,,,,
+19,3,hard,plain,fast,,,,,,,,,,,,
+20,3,hard,rubber,fast,,,,,,,,,,,,
+21,3,soft,rubber,fast,,,,,,,,,,,,
+22,3,hard,plain,slow,,,,,,,,,,,,
+23,3,hard,rubber,slow,,,,,,,,,,,,
+24,3,soft,rubber,slow,,,,,,,,,,,,

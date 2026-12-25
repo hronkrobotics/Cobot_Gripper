@@ -1,0 +1,25 @@
+﻿# test=T19
+# gripper=link
+# data=made up
+# expected=expected.json of 2026-12-25
+run,direction,force_N,before_mm,after_mm,note
+1,from below,50,1.0,1.026,made up
+2,from below,50,1.018,1.015,made up
+3,from below,50,1.019,1.043,made up
+4,from below,50,1.037,1.064,made up
+5,from below,50,1.049,1.065,made up
+6,closing way,50,0.993,1.027,made up
+7,closing way,50,1.012,1.015,made up
+8,closing way,50,1.032,1.039,made up
+9,closing way,50,1.037,1.05,made up
+10,closing way,50,1.05,1.066,made up
+11,opening way,50,1.014,1.011,made up
+12,opening way,50,1.005,1.022,made up
+13,opening way,50,1.036,1.038,made up
+14,opening way,50,1.033,1.038,made up
+15,opening way,50,1.039,1.065,made up
+16,sideways,50,1.002,1.031,made up
+17,sideways,50,1.026,1.053,made up
+18,sideways,50,1.053,1.076,made up
+19,sideways,50,1.082,1.115,made up
+20,sideways,50,1.108,1.135,made up

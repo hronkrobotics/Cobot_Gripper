@@ -1,0 +1,29 @@
+﻿# test=T11
+# gripper=link
+# data=made up
+# expected=expected.json of 2026-12-25
+run,opening_mm,command_N,way,lever_ratio,scale_g,gripper_says_N,note
+1,40,50,from above,3,1750,49.5,made up
+2,40,35,from above,3,1240,35.1,made up
+3,40,10,from below,3,460,9.7,made up
+4,40,20,from below,3,660,19.9,made up
+5,40,20,from above,3,745,20.8,made up
+6,40,35,from below,3,1125,34.5,made up
+7,40,10,from below,3,370,10.1,made up
+8,40,65,from above,3,2105,65.5,made up
+9,40,80,from above,3,2735,79.9,made up
+10,40,35,from below,3,1235,36.2,made up
+11,40,50,from below,3,1680,49.9,made up
+12,40,10,from above,3,460,10.5,made up
+13,40,65,from below,3,2140,64.9,made up
+14,40,35,from above,3,1215,35.2,made up
+15,40,80,from above,3,2715,79.9,made up
+16,40,10,from above,3,495,8.9,made up
+17,40,50,from below,3,1625,50.1,made up
+18,40,20,from above,3,745,20.4,made up
+19,40,80,from below,3,2680,80.3,made up
+20,40,80,from below,3,2495,79.7,made up
+21,40,65,from above,3,2095,65.4,made up
+22,40,65,from below,3,2135,64.5,made up
+23,40,20,from below,3,685,19.8,made up
+24,40,50,from above,3,1710,50.2,made up

@@ -1,0 +1,22 @@
+﻿# test=T02
+# gripper=link
+# data=measured
+# expected=expected.json of 2026-12-25
+run,item,how,unit,low,high,reading,note
+1,"A1. **Nothing connected.** Turn the output by hand, one turn in a second: volts on the two big contacts of the motor plug","multimeter, DC. The most important minute of this whole plan",V,2.6,13.2,,
+2,"A2. Which contact was plus? 1 = the one far from the two CAN pins, 2 = the one next to them",the red probe is on plus when the meter shows no minus. Mark it with paint,1 or 2,,,,
+3,"A3. Turned the other way round, the same contact is plus",as A1,1 = yes,1,1,,
+4,"A4. Torque that turns the output, no power","lever and kitchen scale, 1 N m = 1020 g at 100 mm",N m,0,0.25,,
+5,A5. Ohms between the two CAN pins of the motor,"multimeter, no power",ohm,,,,
+6,A6. Answer of CubeMars: allowed side load on the output,write to the maker,N,,,,
+7,B1. Phase current limit in the PC tool,"set it, switch off and on, read it back",A,2.2,2.3,,
+8,B2. Bus current limit in the PC tool,the same,A,1.4,1.5,,
+9,B3. Messages of the motor each second,"PC tool: set 500, read back",Hz,480,520,,
+10,B4. CAN id of the motor,PC tool. The board finds it alone,id,,,,
+11,B5. 90 degrees by hand shows this angle,set square on the lever,deg,88,92,,
+12,B6. Angle before minus angle after 24 V off and on,note both,deg,-0.3,0.3,,
+13,"B7. The same, but turned by 180 degrees while it was off: angle seen",turn by hand,deg,178,182,,
+14,B8. Send 12.0 rad and read the angle back,"PC tool, MIT mode, lever free, hands away",rad,11.9,12.1,,
+15,"B9. Data wires (CAN) pulled while the motor pushes 0.5 N m on the scale: 0 = lets go, 1 = keeps pushing, 2 = brakes",film the scale. Decides if a part survives a broken cable,"0, 1 or 2",,,,
+16,B10. Time from pulling the data wires until the motor reacts,from the film,ms,0,300,,
+17,"B11. A motor fault can be cleared without switching off: 1 = yes, 0 = no","cause one with a very low current limit, then set the limit back",0 or 1,,,,

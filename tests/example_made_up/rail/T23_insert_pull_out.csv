@@ -1,0 +1,13 @@
+﻿# test=T23
+# gripper=rail
+# data=made up
+# expected=expected.json of 2026-12-25
+run,sample,pull_N,what_broke,note
+1,1,635,block split,made up
+2,2,510,insert came out,made up
+3,3,728,insert came out,made up
+4,4,772,insert came out,made up
+5,5,848,insert came out,made up
+6,6,646,insert came out,made up
+7,7,875,insert came out,made up
+8,8,882,insert came out,made up

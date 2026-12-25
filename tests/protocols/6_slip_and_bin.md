@@ -1,0 +1,90 @@
+# 6. Slip, bumps, bin picking (T15, T19, T20)
+
+## T15 Slip with different fingers, pads and materials
+
+**Why:** friction decides how heavy a part can be. `friction = pull / (2 x grip force)`. One plan answers three questions at once: finger, pad, and if the two together are more than each alone.
+
+**You need:** luggage scale, hard and soft fingers, plain TPU pads and rubber pads, flat test pieces 30 to 40 mm wide with a hole for a string: steel, the same steel with a drop of oil, hard plastic (PLA or a cutting board), cardboard (three layers glued).
+
+**Steps**
+1. Clean the pads and the dry pieces with alcohol, let them dry for 5 minutes. After an oily piece clean the pads again.
+2. The Soft Finger is made for 40 N at most, better 30 N, and for parts up to about 60 mm. So this test uses 30 N. Finger screws M5 x 16 with 0.55 N m, not more.
+3. The sheet has 8 blocks. In a block finger and pad stay the same. Every pair is fitted two times, on purpose: how you fit a pad also matters.
+4. Grip the piece with 30 N (if T11 showed that 30 N asked gives another force, write the real one into `grip_N`), wait 5 seconds, pull straight down, slowly, with the luggage scale and a string. Hand below the part, never beside the fingers. Write the highest force before it slides.
+5. A piece that is pulled below 6 N at 30 N grip counts as "not held".
+
+**Plan:** 2 fingers x 2 pads x 4 materials, 4 pulls each = 64 pulls, about 2 hours.
+
+**Sheet:** `T15_slip.csv`
+
+<!-- values T15 -->
+**Repeats:** 16 for each side of the comparison. If single readings scatter by 0.1 and a difference of 0.11 on a log scale, that is 11 % matters, 15 are needed (80 % chance to see it).
+
+| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+|---|---|---|---|---|---|
+| Friction of the plain TPU pad on dry steel |  | 0.4 +/-0.1 | 0.4 +/-0.1 | below 0.1 | From the maker or published tests. simulation/mujoco/config/parts.json: published tests, not our pads |
+| Friction of the plain TPU pad on hard plastic |  | 0.3 +/-0.1 | 0.3 +/-0.1 | below 0.1 | From the maker or published tests. simulation/mujoco/config/parts.json: published tests, not our pads |
+| Friction of the plain TPU pad on cardboard |  | 0.2 +/-0.1 | 0.2 +/-0.1 | below 0.1 | From the maker or published tests. simulation/mujoco/config/parts.json: published tests, not our pads |
+| Friction of the plain TPU pad on oily steel |  | 0.2 +/-0.1 | 0.2 +/-0.1 | below 0.1 | Our guess. half of dry steel, as in mechanical/design/arm_study/adaptive.md |
+<!-- end -->
+
+## T19 Bump against a bin wall
+
+**Why:** in bin picking the fingers touch the wall sooner or later. After a bump everything must still be where it was.
+
+**You need:** dial indicator with post and arm, luggage scale with a flat hook or a block of wood. First on the bench, never first with the robot.
+
+**Steps**
+1. The indicator reads the opening direction, for all four kinds of bumps. Do not touch it during the five bumps of one direction.
+2. Open to 100 mm, close to 70 mm, wait 5 seconds, read (`before_mm`). Always come from the open side: friction lets the motor stop up to 0.1 mm away from its last place, and that is no damage.
+3. Push the fingertip with 50 N (5.1 kg) in the direction of the sheet for one second, let go. **Never more than 50 N from the side:** the foot of the gripper is the weak point. Push with a block of wood, not with the hand. "from below" means pushing up along the finger.
+4. Open to 100 mm, close to 70 mm, read again (`after_mm`). Five bumps in each direction, 20 in all.
+5. Then look at every joint with a lamp: cracks, white lines, gaps. Look first at the four side screws of the foot and at the metal strips under them. A loose strip must be glued again before you go on. Write it into the notes.
+6. On the robot, only when the bench part was good: robot speed 10 %, collision limit of the robot at 150 N or less, soft foam on the bin wall for the first try.
+
+**Sheet:** `T19_bump.csv`
+
+<!-- values T19 -->
+**Repeats:** 5 for each setting. If single readings scatter by 0.02 and a difference of 0.04 mm matters, 5 are needed (80 % chance to see it).
+
+| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+|---|---|---|---|---|---|
+| Lasting shift of the fingertip after 5 bumps of 50 N, worst direction | mm | 0 +/-0.05 | 0 +/-0.05 | above 0.1 | Our guess. goal of the design: everything comes back, 0.1 mm at most |
+
+| Good to know before you start | Unit | Rail | Link | Where from |
+|---|---|---|---|---|
+| Most force from the side on one fingertip | N | 50 | 50 | From a text. mechanical/common/OLGA_SHARED.md: the screws in the foot are the weak point |
+<!-- end -->
+
+## T20 Bin picking with household parts
+
+**Why:** this is what the gripper is for. A fixed set of parts makes two grippers, or a gripper before and after a change, comparable.
+
+**The set, always these ten:** AA battery, marker pen, bolt M12 x 60, bar of soap (dry, in its box), deck of cards, empty paper tube, tennis ball, full 330 ml drink can, 500 g bag of rice, soup spoon. Take photos of your set. Buy a spare of the soft ones.
+
+**You need:** bin about 400 x 300 x 150 mm, the robot at its speed limit for tests, a person at the stop button.
+
+**Safety:** collision limit of the robot 150 N or less. Nobody reaches into the bin or between the fingers while the 24 V are on. First touch with 30 N or less, because one finger may touch alone. Soft Finger 30 N.
+
+**Steps**
+1. Put the ten parts into a bucket, shake it, tip it into the bin. Do not sort anything by hand.
+2. Pick one part after the other, the same person or the same program for all rounds. First try gets 1 when the part is lifted 200 mm, held for 5 seconds and put into the second bin. Otherwise 0. After a failed first try pick the part again so the bin gets empty, but it stays 0.
+3. "slow" and "fast": fingers at 25 % and 100 %.
+4. Between two parts the hand waits at 60 mm, or the Link parked at 140 mm. Wider openings only for the moment of the pick.
+5. Change finger and pad in the order of the sheet.
+
+**Plan:** 2 fingers x 2 pads x 2 speeds, three rounds = 24 bins with 240 parts. Each effect is the difference between 12 and 12 bins. One bin counts as one result, because the parts in one bin are not independent. A day of work. If you have only half a day, do round 1 and 2.
+
+**Sheet:** `T20_bin_picking.csv`, 1 or 0 for each part.
+
+<!-- values T20 -->
+**Repeats:** 12 for each side of the comparison. If single readings scatter by 0.08 and a difference of 0.1 of the parts matters, 12 are needed (80 % chance to see it).
+
+| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+|---|---|---|---|---|---|
+| Parts picked at the first try | % | 99 +/-10 | 100 +/-10 | below 75 | Simulated. simulation/mujoco, share of grips that worked, other parts, study version, not the final design. A rough hint only |
+
+| Good to know before you start | Unit | Rail | Link | Where from |
+|---|---|---|---|---|
+| Parts that came out of the bin at all | % | 84 | 77 | Simulated. simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above |
+<!-- end -->

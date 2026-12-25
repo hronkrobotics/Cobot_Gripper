@@ -1,0 +1,20 @@
+﻿# test=T06
+# gripper=rail
+# data=measured
+# expected=expected.json of 2026-12-25
+run,stage,repeat,from_mm,shut_s,note
+1,"weak springs, no power",1,100,,
+2,"weak springs, no power",2,100,,
+3,"weak springs, no power",3,100,,
+4,"weak springs, no power",4,100,,
+5,"weak springs, no power",5,100,,
+6,"all springs, plug pulled",1,140,,
+7,"all springs, plug pulled",2,140,,
+8,"all springs, plug pulled",3,140,,
+9,"all springs, plug pulled",4,140,,
+10,"all springs, plug pulled",5,140,,
+11,"all springs, supply switched off",1,140,,
+12,"all springs, supply switched off",2,140,,
+13,"all springs, supply switched off",3,140,,
+14,"all springs, supply switched off",4,140,,
+15,"all springs, supply switched off",5,140,,

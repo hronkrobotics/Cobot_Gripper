@@ -1,0 +1,30 @@
+﻿# test=T24
+# gripper=link
+# data=made up
+# expected=expected.json of 2026-12-25
+run,print,drawn_mm,measured_mm,fit,sink_mm,note
+1,1,16.0,15.89,press,,made up
+2,1,16.05,15.93,press,,made up
+3,1,16.1,16.0,push,0.016,made up
+4,1,16.15,16.05,loose,,made up
+5,1,16.2,16.09,loose,,made up
+6,2,16.0,15.89,press,,made up
+7,2,16.05,15.92,press,,made up
+8,2,16.1,16.01,push,0.02,made up
+9,2,16.15,16.03,loose,,made up
+10,2,16.2,16.08,loose,,made up
+11,3,16.0,15.87,press,,made up
+12,3,16.05,15.96,press,,made up
+13,3,16.1,15.98,push,0.023,made up
+14,3,16.15,16.06,loose,,made up
+15,3,16.2,16.09,loose,,made up
+16,4,16.0,15.9,press,,made up
+17,4,16.05,15.94,press,,made up
+18,4,16.1,16.0,push,0.014,made up
+19,4,16.15,16.03,loose,,made up
+20,4,16.2,16.09,loose,,made up
+21,5,16.0,15.9,press,,made up
+22,5,16.05,15.95,press,,made up
+23,5,16.1,15.98,push,0.022,made up
+24,5,16.15,16.03,loose,,made up
+25,5,16.2,16.08,loose,,made up

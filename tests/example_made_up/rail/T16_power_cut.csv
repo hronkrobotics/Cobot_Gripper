@@ -1,0 +1,50 @@
+﻿# test=T16
+# gripper=rail
+# data=made up
+# expected=expected.json of 2026-12-25
+run,kind,set_N,opening_mm,lever_ratio,before_g,after_g,after_10min_g,dropped,note
+1,force block,45,40,3,1370,1115,1085,,made up
+2,force block,45,40,3,1430,1185,1160,,made up
+3,force block,45,40,3,1470,1170,1145,,made up
+4,force block,15,40,3,535,845,825,,made up
+5,force block,70,40,3,2155,1210,1185,,made up
+6,force block,15,40,3,535,900,875,,made up
+7,force block,45,40,3,1395,1135,1120,,made up
+8,force block,70,40,3,2205,1220,1215,,made up
+9,force block,15,40,3,530,870,865,,made up
+10,force block,70,40,3,2140,1215,1190,,made up
+11,force block,70,40,3,2110,1230,1215,,made up
+12,force block,70,40,3,2155,1210,1185,,made up
+13,force block,45,40,3,1375,1215,1205,,made up
+14,force block,15,40,3,515,855,845,,made up
+15,force block,15,40,3,555,950,910,,made up
+16,1 kg part,25,,,,,,0,made up
+17,1 kg part,25,,,,,,0,made up
+18,1 kg part,25,,,,,,0,made up
+19,1 kg part,25,,,,,,0,made up
+20,1 kg part,25,,,,,,0,made up
+21,1 kg part,25,,,,,,0,made up
+22,1 kg part,25,,,,,,0,made up
+23,1 kg part,25,,,,,,0,made up
+24,1 kg part,25,,,,,,0,made up
+25,1 kg part,25,,,,,,0,made up
+26,1 kg part,25,,,,,,0,made up
+27,1 kg part,25,,,,,,0,made up
+28,1 kg part,25,,,,,,0,made up
+29,1 kg part,25,,,,,,0,made up
+30,1 kg part,25,,,,,,0,made up
+31,1 kg part,25,,,,,,0,made up
+32,1 kg part,25,,,,,,0,made up
+33,1 kg part,25,,,,,,0,made up
+34,1 kg part,25,,,,,,0,made up
+35,1 kg part,25,,,,,,0,made up
+36,1 kg part,25,,,,,,0,made up
+37,1 kg part,25,,,,,,0,made up
+38,1 kg part,25,,,,,,0,made up
+39,1 kg part,25,,,,,,0,made up
+40,1 kg part,25,,,,,,0,made up
+41,1 kg part,25,,,,,,0,made up
+42,1 kg part,25,,,,,,0,made up
+43,1 kg part,25,,,,,,0,made up
+44,1 kg part,25,,,,,,0,made up
+45,1 kg part,25,,,,,,0,made up

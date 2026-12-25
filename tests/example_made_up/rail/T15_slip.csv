@@ -1,0 +1,69 @@
+﻿# test=T15
+# gripper=rail
+# data=made up
+# expected=expected.json of 2026-12-25
+run,finger,pad,fitted,part,grip_N,pull_N,note
+1,soft,rubber,1,plastic,30,44.7,made up
+2,soft,rubber,1,oily steel,30,18.6,made up
+3,soft,rubber,1,steel,30,61.8,made up
+4,soft,rubber,1,oily steel,30,18.6,made up
+5,soft,rubber,1,plastic,30,40.6,made up
+6,soft,rubber,1,cardboard,30,30.5,made up
+7,soft,rubber,1,cardboard,30,36.6,made up
+8,soft,rubber,1,steel,30,57.6,made up
+9,hard,rubber,2,oily steel,30,17.6,made up
+10,hard,rubber,2,steel,30,42.0,made up
+11,hard,rubber,2,oily steel,30,15.4,made up
+12,hard,rubber,2,cardboard,30,28.7,made up
+13,hard,rubber,2,steel,30,50.5,made up
+14,hard,rubber,2,plastic,30,34.4,made up
+15,hard,rubber,2,plastic,30,47.7,made up
+16,hard,rubber,2,cardboard,30,29.7,made up
+17,soft,plain,1,oily steel,30,13.2,made up
+18,soft,plain,1,plastic,30,29.4,made up
+19,soft,plain,1,steel,30,32.2,made up
+20,soft,plain,1,plastic,30,29.6,made up
+21,soft,plain,1,cardboard,30,21.2,made up
+22,soft,plain,1,cardboard,30,24.4,made up
+23,soft,plain,1,oily steel,30,15.7,made up
+24,soft,plain,1,steel,30,35.4,made up
+25,soft,rubber,2,steel,30,59.8,made up
+26,soft,rubber,2,cardboard,30,34.3,made up
+27,soft,rubber,2,oily steel,30,17.0,made up
+28,soft,rubber,2,cardboard,30,35.6,made up
+29,soft,rubber,2,oily steel,30,21.4,made up
+30,soft,rubber,2,steel,30,52.4,made up
+31,soft,rubber,2,plastic,30,48.2,made up
+32,soft,rubber,2,plastic,30,42.4,made up
+33,soft,plain,2,plastic,30,28.9,made up
+34,soft,plain,2,steel,30,33.7,made up
+35,soft,plain,2,steel,30,36.9,made up
+36,soft,plain,2,cardboard,30,20.8,made up
+37,soft,plain,2,cardboard,30,22.5,made up
+38,soft,plain,2,plastic,30,23.7,made up
+39,soft,plain,2,oily steel,30,13.1,made up
+40,soft,plain,2,oily steel,30,14.0,made up
+41,hard,plain,1,plastic,30,24.2,made up
+42,hard,plain,1,plastic,30,22.9,made up
+43,hard,plain,1,steel,30,27.3,made up
+44,hard,plain,1,oily steel,30,10.4,made up
+45,hard,plain,1,cardboard,30,21.0,made up
+46,hard,plain,1,steel,30,29.0,made up
+47,hard,plain,1,cardboard,30,18.9,made up
+48,hard,plain,1,oily steel,30,14.0,made up
+49,hard,plain,2,oily steel,30,12.1,made up
+50,hard,plain,2,cardboard,30,17.2,made up
+51,hard,plain,2,steel,30,30.8,made up
+52,hard,plain,2,steel,30,35.6,made up
+53,hard,plain,2,cardboard,30,19.1,made up
+54,hard,plain,2,plastic,30,26.9,made up
+55,hard,plain,2,oily steel,30,11.7,made up
+56,hard,plain,2,plastic,30,26.9,made up
+57,hard,rubber,1,steel,30,42.0,made up
+58,hard,rubber,1,oily steel,30,17.8,made up
+59,hard,rubber,1,cardboard,30,28.3,made up
+60,hard,rubber,1,plastic,30,31.7,made up
+61,hard,rubber,1,plastic,30,38.0,made up
+62,hard,rubber,1,cardboard,30,29.3,made up
+63,hard,rubber,1,steel,30,38.9,made up
+64,hard,rubber,1,oily steel,30,20.2,made up

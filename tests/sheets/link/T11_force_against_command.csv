@@ -1,0 +1,29 @@
+﻿# test=T11
+# gripper=link
+# data=measured
+# expected=expected.json of 2026-12-25
+run,opening_mm,command_N,way,lever_ratio,scale_g,gripper_says_N,note
+1,40,10,from below,3,,,
+2,40,10,from below,3,,,
+3,40,80,from below,3,,,
+4,40,20,from above,3,,,
+5,40,35,from below,3,,,
+6,40,20,from below,3,,,
+7,40,50,from above,3,,,
+8,40,80,from below,3,,,
+9,40,65,from above,3,,,
+10,40,35,from below,3,,,
+11,40,10,from above,3,,,
+12,40,20,from above,3,,,
+13,40,50,from below,3,,,
+14,40,80,from above,3,,,
+15,40,10,from above,3,,,
+16,40,65,from below,3,,,
+17,40,50,from above,3,,,
+18,40,20,from below,3,,,
+19,40,80,from above,3,,,
+20,40,35,from above,3,,,
+21,40,50,from below,3,,,
+22,40,65,from below,3,,,
+23,40,35,from above,3,,,
+24,40,65,from above,3,,,

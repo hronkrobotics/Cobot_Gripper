@@ -1,0 +1,25 @@
+﻿# test=T22
+# gripper=link
+# data=measured
+# expected=expected.json of 2026-12-25
+run,bar,printed,span_mm,width_mm,thickness_mm,sag_at_20N_mm,break_N,note
+1,1,flat,64,,,,,
+2,2,flat,64,,,,,
+3,3,upright,64,,,,,
+4,4,upright,64,,,,,
+5,5,upright,64,,,,,
+6,6,upright,64,,,,,
+7,7,upright,64,,,,,
+8,8,flat,64,,,,,
+9,9,upright,64,,,,,
+10,10,flat,64,,,,,
+11,11,flat,64,,,,,
+12,12,flat,64,,,,,
+13,13,upright,64,,,,,
+14,14,upright,64,,,,,
+15,15,flat,64,,,,,
+16,16,flat,64,,,,,
+17,17,flat,64,,,,,
+18,18,upright,64,,,,,
+19,19,upright,64,,,,,
+20,20,flat,64,,,,,

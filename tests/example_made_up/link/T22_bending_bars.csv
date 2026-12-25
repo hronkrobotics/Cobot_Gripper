@@ -1,0 +1,25 @@
+﻿# test=T22
+# gripper=link
+# data=made up
+# expected=expected.json of 2026-12-25
+run,bar,printed,span_mm,width_mm,thickness_mm,sag_at_20N_mm,break_N,note
+1,1,upright,64,9.98,4.07,1.12,36.1,made up
+2,2,flat,64,10.03,4.11,0.48,108.7,made up
+3,3,upright,64,10.02,4.05,1.13,40.5,made up
+4,4,flat,64,10.0,4.02,0.55,98.4,made up
+5,5,upright,64,10.04,4.04,1.12,30.8,made up
+6,6,upright,64,10.01,4.07,1.16,42.6,made up
+7,7,upright,64,10.03,3.99,1.26,37.2,made up
+8,8,flat,64,10.12,4.01,0.5,103.4,made up
+9,9,upright,64,10.02,4.06,1.18,45.1,made up
+10,10,flat,64,9.89,4.07,0.53,90.8,made up
+11,11,upright,64,10.03,4.04,1.12,24.1,made up
+12,12,flat,64,10.02,4.0,0.54,95.8,made up
+13,13,flat,64,9.99,4.09,0.5,94.3,made up
+14,14,flat,64,10.01,4.07,0.52,96.9,made up
+15,15,flat,64,9.94,3.99,0.54,84.0,made up
+16,16,flat,64,9.98,4.07,0.5,92.7,made up
+17,17,upright,64,9.92,3.98,1.28,19.0,made up
+18,18,flat,64,10.0,4.03,0.51,87.3,made up
+19,19,upright,64,9.99,4.01,1.17,47.5,made up
+20,20,upright,64,10.04,4.08,1.17,26.4,made up

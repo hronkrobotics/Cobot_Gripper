@@ -1,0 +1,29 @@
+﻿# test=T13
+# gripper=link
+# data=measured
+# expected=expected.json of 2026-12-25
+run,speed_pct,way,time_s,peak_supply_A,note
+1,50,closing,,,
+2,50,opening,,,
+3,50,closing,,,
+4,100,opening,,,
+5,25,closing,,,
+6,25,opening,,,
+7,100,closing,,,
+8,100,opening,,,
+9,25,closing,,,
+10,25,opening,,,
+11,50,closing,,,
+12,25,closing,,,
+13,50,opening,,,
+14,100,closing,,,
+15,50,closing,,,
+16,25,opening,,,
+17,25,opening,,,
+18,50,opening,,,
+19,100,opening,,,
+20,25,closing,,,
+21,50,opening,,,
+22,100,opening,,,
+23,100,closing,,,
+24,100,closing,,,

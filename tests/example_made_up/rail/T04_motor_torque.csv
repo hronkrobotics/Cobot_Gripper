@@ -1,0 +1,25 @@
+﻿# test=T04
+# gripper=rail
+# data=made up
+# expected=expected.json of 2026-12-25
+run,command_Nm,way,lever_mm,scale_g,motor_A,supply_A,note
+1,2.0,up,100,1745,1.771,0.425,made up
+2,0.5,down,100,592,0.44,0.084,made up
+3,1.5,down,100,1509,1.332,0.27,made up
+4,2.0,down,100,1959,1.774,0.425,made up
+5,1.0,down,100,1028,0.887,0.157,made up
+6,0.5,up,100,338,0.443,0.082,made up
+7,0.25,down,100,336,0.217,0.073,made up
+8,1.5,down,100,1490,1.329,0.27,made up
+9,1.0,up,100,805,0.884,0.162,made up
+10,0.5,up,100,341,0.446,0.084,made up
+11,1.5,up,100,1251,1.325,0.255,made up
+12,0.25,up,100,128,0.227,0.064,made up
+13,1.5,up,100,1287,1.329,0.254,made up
+14,1.0,up,100,805,0.89,0.149,made up
+15,0.25,up,100,124,0.227,0.063,made up
+16,0.5,down,100,574,0.437,0.084,made up
+17,1.0,down,100,1047,0.88,0.15,made up
+18,2.0,up,100,1748,1.778,0.428,made up
+19,2.0,down,100,1946,1.769,0.427,made up
+20,0.25,down,100,330,0.216,0.067,made up
