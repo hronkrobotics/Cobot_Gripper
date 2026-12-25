@@ -1544,6 +1544,68 @@
   "qty_rail": 1
  },
  {
+  "cad": "",
+  "id": "E105",
+  "group": "brake",
+  "name": "One-time thermal fuse 115 °C for the robot lead",
+  "spec": "axial, ceramic body 3.3 x 11.5 mm, leads 0.8 mm, opens at 109 to 113 °C, 7 A at 50 V DC",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "in the 24 V wire of the robot lead, lies on R11. Should cut the 24 V for good when a broken Q1 heats R11",
+  "first": {
+   "supplier": "LCSC",
+   "part_number": "C3032538",
+   "description": "SETfuse C2, made by SETsafe",
+   "option": null,
+   "link": "https://www.lcsc.com/product-detail/C3032538.html",
+   "price": 0.67,
+   "currency": "USD",
+   "pack": 5,
+   "stock_text": "In-Stock: 240, ships now. Minimum 5, multiple 5",
+   "shipping_text": "shown only at checkout. At the LCSC checkout you can combine the order with a JLCPCB order (https://www.lcsc.com/faqs/notice/combine-lcsc-jlcpcb-orders)",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened today. US$0.1332 each"
+  },
+  "second": {
+   "supplier": "DigiKey.ca",
+   "part_number": "317-1132-ND",
+   "description": "Cantherm SDF DF119S, 119 °C, 10 A, axial, metal case that carries voltage",
+   "option": null,
+   "link": "https://www.digikey.ca/en/products/detail/cantherm/SDF-DF119S/1014761",
+   "price": 0.87,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "In-Stock: 32,985",
+   "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
+   "date": "2026-12-25",
+   "seen": true,
+   "checked": "page opened today. Data sheet gives only an AC rating, 250 V"
+  },
+  "other": [
+   {
+    "supplier": "AliExpress",
+    "part_number": "1005006779704912",
+    "description": "AUPO BF121, 121 °C, 10 A, axial, metal case that carries voltage, 10 pieces",
+    "option": "10A",
+    "link": "https://www.aliexpress.com/item/1005006779704912.html",
+    "price": 3.01,
+    "currency": "CAD",
+    "pack": 10,
+    "stock_text": "not read",
+    "shipping_text": "Standard C$8.23",
+    "date": "2026-12-25",
+    "seen": true,
+    "checked": "page opened today. No data sheet on the page, no DC rating seen"
+   }
+  ],
+  "drawing": "https://datasheet.lcsc.com/datasheet/pdf/0cfac66fa0bc4f025614ba451040ee05.pdf",
+  "notes": "One for each hand. The pack of 5 leaves one to open on purpose and spares. Order the boards at JLCPCB first, then choose \"combine\" with that order at the LCSC checkout, so both come in one parcel. Not on the board: it goes between two wires. The iron can open it, see The thermal fuse in the robot lead in electrical/olga_board/README.md.",
+  "qty_link": 1,
+  "qty_rail": 1
+ },
+ {
   "cad": "olga_robot_cable",
   "id": "E36",
   "group": "cable",

@@ -23,6 +23,7 @@
   "JLCMC": "about US$8 for one parcel (estimate from the pages)",
   "JLCCNC": "by weight, 8 to 12 business days up to US$99 of goods, else UPS",
   "JLCPCB": "US$1.50, 8 to 12 business days",
+  "LCSC": "shown only at checkout. LCSC and JLCPCB can send both orders in one parcel",
   "CubeMars": "US$20 from US$100, free from US$200",
   "West3D": "shown only at checkout",
   "NorthPrint3D": "shown only at checkout"
@@ -2214,6 +2215,90 @@
    "other_options": [],
    "drawing": "https://www.onsemi.com/pdf/datasheet/1n5221b-d.pdf",
    "notes": []
+  },
+  {
+   "id": "E105",
+   "cad": "",
+   "group": "board",
+   "name": "One-time thermal fuse 115 °C for the robot lead",
+   "spec": "axial, ceramic body 3.3 x 11.5 mm, leads 0.8 mm, opens at 109 to 113 °C, 7 A at 50 V DC",
+   "use": "in the 24 V wire of the robot lead, lies on R11. Should cut the 24 V for good when a broken Q1 heats R11",
+   "qty_link": 1,
+   "qty_rail": 1,
+   "qty_both": 2,
+   "unit": "pc",
+   "status": "required",
+   "owner_has": false,
+   "primary": {
+    "supplier": "LCSC",
+    "part_number": "C3032538",
+    "description": "SETfuse C2, made by SETsafe",
+    "option": null,
+    "link": "https://www.lcsc.com/product-detail/C3032538.html",
+    "price": 0.67,
+    "currency": "USD",
+    "pack": 5,
+    "packs_to_buy": {
+     "link": 1,
+     "rail": 1,
+     "both": 1
+    },
+    "line_cost": {
+     "link": 0.67,
+     "rail": 0.67,
+     "both": 0.67
+    },
+    "shipping_text": "shown only at checkout. At the LCSC checkout you can combine the order with a JLCPCB order (https://www.lcsc.com/faqs/notice/combine-lcsc-jlcpcb-orders)",
+    "stock_text": "In-Stock: 240, ships now. Minimum 5, multiple 5",
+    "date": "2026-12-25",
+    "seen": true
+   },
+   "alternative": {
+    "supplier": "DigiKey.ca",
+    "part_number": "317-1132-ND",
+    "description": "Cantherm SDF DF119S, 119 °C, 10 A, axial, metal case that carries voltage",
+    "option": null,
+    "link": "https://www.digikey.ca/en/products/detail/cantherm/SDF-DF119S/1014761",
+    "price": 0.87,
+    "currency": "USD",
+    "pack": 1,
+    "packs_to_buy": {
+     "link": 1,
+     "rail": 1,
+     "both": 2
+    },
+    "line_cost": {
+     "link": 0.87,
+     "rail": 0.87,
+     "both": 1.74
+    },
+    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
+    "stock_text": "In-Stock: 32,985",
+    "date": "2026-12-25",
+    "seen": true
+   },
+   "alternative_note": "",
+   "other_options": [
+    {
+     "supplier": "AliExpress",
+     "part_number": "1005006779704912",
+     "description": "AUPO BF121, 121 °C, 10 A, axial, metal case that carries voltage, 10 pieces",
+     "option": "10A",
+     "link": "https://www.aliexpress.com/item/1005006779704912.html",
+     "price": 3.01,
+     "currency": "CAD",
+     "pack": 10,
+     "stock_text": "not read",
+     "shipping_text": "Standard C$8.23",
+     "date": "2026-12-25",
+     "seen": true,
+     "checked": "page opened today. No data sheet on the page, no DC rating seen"
+    }
+   ],
+   "drawing": "https://datasheet.lcsc.com/datasheet/pdf/0cfac66fa0bc4f025614ba451040ee05.pdf",
+   "notes": [
+    "One for each hand. The pack of 5 leaves one to open on purpose and spares. Order the boards at JLCPCB first, then choose \"combine\" with that order at the LCSC checkout, so both come in one parcel. Not on the board: it goes between two wires. The iron can open it, see The thermal fuse in the robot lead in electrical/olga_board/README.md."
+   ]
   },
   {
    "id": "E36",
@@ -10686,12 +10771,57 @@
    ]
   },
   {
+   "id": "E106",
+   "cad": "",
+   "group": "tools",
+   "name": "Nitrile gloves, box of 100",
+   "spec": "4 mil (0.1 mm), powder free, 9 1/2 in long",
+   "use": "Both build guides: epoxy and Loctite can cause an allergy that stays. Never at the drill press",
+   "qty_link": 1,
+   "qty_rail": 1,
+   "qty_both": 1,
+   "unit": "pc",
+   "status": "tool",
+   "owner_has": false,
+   "primary": {
+    "supplier": "McMaster-Carr",
+    "part_number": "9359N15",
+    "description": "nitrile disposable gloves, sizes S to 2XL",
+    "option": "your size, for example L (9)",
+    "link": "https://www.mcmaster.com/9359N15/",
+    "price": 12.1,
+    "currency": "USD",
+    "pack": 100,
+    "packs_to_buy": {
+     "link": 1,
+     "rail": 1,
+     "both": 1
+    },
+    "line_cost": {
+     "link": 12.1,
+     "rail": 12.1,
+     "both": 12.1
+    },
+    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+    "stock_text": "In stock",
+    "date": "2026-12-25",
+    "seen": true
+   },
+   "alternative": null,
+   "alternative_note": "",
+   "other_options": [],
+   "drawing": null,
+   "notes": [
+    "Choose your size on the page. Any nitrile gloves from a pharmacy do the job. Put on a new pair when glue is on them."
+   ]
+  },
+  {
    "id": "E71",
    "cad": "",
    "group": "tools",
    "name": "Vise that opens 115 mm or more",
    "spec": "5 in class, jaws about 125 mm wide",
-   "use": "Link steps 12 and 13: press the springs. Step 13 of both guides and the tests: hold the foot",
+   "use": "Link steps 12 and 13: press the springs. Step 13 of both guides and the tests: hold the foot. Holds a plate under the drill press",
    "qty_link": 1,
    "qty_rail": 1,
    "qty_both": 1,
@@ -13600,6 +13730,11 @@
      "delivery": 2.15,
      "delivery_text": "US$1.50"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "AliExpress": {
      "goods": 35.49,
      "delivery": 0.0,
@@ -13631,10 +13766,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1076.37,
-   "total_usd": 750.66,
-   "total_cad_metal_low": 923.52,
-   "total_cad_metal_high": 1411.19,
+   "total_cad": 1077.33,
+   "total_usd": 751.33,
+   "total_cad_metal_low": 924.48,
+   "total_cad_metal_high": 1412.15,
    "second_choice_used": [],
    "lines": [
     {
@@ -13905,6 +14040,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -14293,6 +14437,11 @@
      "delivery": 15.0,
      "delivery_text": "C$15 below US$100"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "AliExpress": {
      "goods": 35.49,
      "delivery": 0.0,
@@ -14314,10 +14463,10 @@
      "delivery_text": "about US$8 for one parcel"
     }
    },
-   "total_cad": 715.31,
-   "total_usd": 498.86,
-   "total_cad_metal_low": 562.46,
-   "total_cad_metal_high": 1050.13,
+   "total_cad": 716.27,
+   "total_usd": 499.53,
+   "total_cad_metal_low": 563.42,
+   "total_cad_metal_high": 1051.09,
    "second_choice_used": [],
    "lines": [
     {
@@ -14579,6 +14728,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -14945,6 +15103,11 @@
      "delivery": 9.8,
      "delivery_text": "fees of the single sellers"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "CubeMars": {
      "goods": 223.55,
      "delivery": 28.68,
@@ -14971,10 +15134,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 966.33,
-   "total_usd": 673.92,
-   "total_cad_metal_low": 834.79,
-   "total_cad_metal_high": 1322.46,
+   "total_cad": 967.29,
+   "total_usd": 674.59,
+   "total_cad_metal_low": 835.75,
+   "total_cad_metal_high": 1323.42,
    "second_choice_used": [
     "E08",
     "E36",
@@ -15261,6 +15424,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -15654,6 +15826,11 @@
      "delivery": 9.8,
      "delivery_text": "fees of the single sellers"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "JLCCNC": {
      "goods": 251.65,
      "delivery": 15.51,
@@ -15670,10 +15847,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 590.27,
-   "total_usd": 411.65,
-   "total_cad_metal_low": 458.73,
-   "total_cad_metal_high": 946.4,
+   "total_cad": 591.23,
+   "total_usd": 412.32,
+   "total_cad_metal_low": 459.69,
+   "total_cad_metal_high": 947.36,
    "second_choice_used": [
     "E08",
     "E36",
@@ -15951,6 +16128,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -16312,6 +16498,11 @@
      "delivery": 2.15,
      "delivery_text": "US$1.50"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "AliExpress": {
      "goods": 10.2,
      "delivery": 0.0,
@@ -16348,10 +16539,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1228.84,
-   "total_usd": 856.99,
-   "total_cad_metal_low": 1060.22,
-   "total_cad_metal_high": 1580.87,
+   "total_cad": 1229.8,
+   "total_usd": 857.66,
+   "total_cad_metal_low": 1061.18,
+   "total_cad_metal_high": 1581.83,
    "second_choice_used": [],
    "lines": [
     {
@@ -16622,6 +16813,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -17028,6 +17228,11 @@
      "delivery": 15.0,
      "delivery_text": "C$15 below US$100"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "AliExpress": {
      "goods": 10.2,
      "delivery": 0.0,
@@ -17054,10 +17259,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 867.78,
-   "total_usd": 605.19,
-   "total_cad_metal_low": 699.16,
-   "total_cad_metal_high": 1219.81,
+   "total_cad": 868.74,
+   "total_usd": 605.86,
+   "total_cad_metal_low": 700.12,
+   "total_cad_metal_high": 1220.77,
    "second_choice_used": [],
    "lines": [
     {
@@ -17319,6 +17524,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -17703,6 +17917,11 @@
      "delivery": 9.62,
      "delivery_text": "fees of the single sellers"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "CubeMars": {
      "goods": 223.55,
      "delivery": 28.68,
@@ -17729,10 +17948,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1049.18,
-   "total_usd": 731.7,
-   "total_cad_metal_low": 889.56,
-   "total_cad_metal_high": 1410.21,
+   "total_cad": 1050.14,
+   "total_usd": 732.37,
+   "total_cad_metal_low": 890.52,
+   "total_cad_metal_high": 1411.17,
    "second_choice_used": [
     "E08",
     "E36",
@@ -18023,6 +18242,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -18443,6 +18671,11 @@
      "delivery": 9.62,
      "delivery_text": "fees of the single sellers"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "JLCMC": {
      "goods": 19.33,
      "delivery": 11.47,
@@ -18459,10 +18692,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 673.12,
-   "total_usd": 469.43,
-   "total_cad_metal_low": 513.5,
-   "total_cad_metal_high": 1034.15,
+   "total_cad": 674.08,
+   "total_usd": 470.1,
+   "total_cad_metal_low": 514.46,
+   "total_cad_metal_high": 1035.11,
    "second_choice_used": [
     "E08",
     "E36",
@@ -18744,6 +18977,15 @@
      "packs": 1,
      "pieces": 1,
      "cost": 0.17,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -19132,6 +19374,11 @@
      "delivery": 2.15,
      "delivery_text": "US$1.50"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "AliExpress": {
      "goods": 41.5,
      "delivery": 0.0,
@@ -19168,10 +19415,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1893.73,
-   "total_usd": 1320.68,
-   "total_cad_metal_low": 1621.29,
-   "total_cad_metal_high": 2580.57,
+   "total_cad": 1894.69,
+   "total_usd": 1321.35,
+   "total_cad_metal_low": 1622.25,
+   "total_cad_metal_high": 2581.53,
    "second_choice_used": [],
    "lines": [
     {
@@ -19442,6 +19689,15 @@
      "packs": 2,
      "pieces": 2,
      "cost": 0.34,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -20001,6 +20257,11 @@
      "delivery": 0.0,
      "delivery_text": "free from US$100"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "AliExpress": {
      "goods": 41.5,
      "delivery": 0.0,
@@ -20032,10 +20293,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1564.3,
-   "total_usd": 1090.94,
-   "total_cad_metal_low": 1291.86,
-   "total_cad_metal_high": 2251.14,
+   "total_cad": 1565.26,
+   "total_usd": 1091.61,
+   "total_cad_metal_low": 1292.82,
+   "total_cad_metal_high": 2252.1,
    "second_choice_used": [],
    "lines": [
     {
@@ -20297,6 +20558,15 @@
      "packs": 2,
      "pieces": 2,
      "cost": 0.34,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -20843,6 +21113,11 @@
      "delivery": 13.79,
      "delivery_text": "fees of the single sellers"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "CubeMars": {
      "goods": 447.09,
      "delivery": 0.0,
@@ -20869,10 +21144,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1659.62,
-   "total_usd": 1157.42,
-   "total_cad_metal_low": 1374.97,
-   "total_cad_metal_high": 2346.46,
+   "total_cad": 1660.58,
+   "total_usd": 1158.09,
+   "total_cad_metal_low": 1375.93,
+   "total_cad_metal_high": 2347.42,
    "second_choice_used": [
     "E08",
     "E36",
@@ -21168,6 +21443,15 @@
      "packs": 2,
      "pieces": 2,
      "cost": 0.34,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -21741,6 +22025,11 @@
      "delivery": 13.79,
      "delivery_text": "fees of the single sellers"
     },
+    "LCSC": {
+     "goods": 0.96,
+     "delivery": null,
+     "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
+    },
     "CubeMars": {
      "goods": 223.55,
      "delivery": 28.68,
@@ -21762,10 +22051,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1345.19,
-   "total_usd": 938.13,
-   "total_cad_metal_low": 1060.54,
-   "total_cad_metal_high": 2032.03,
+   "total_cad": 1346.15,
+   "total_usd": 938.8,
+   "total_cad_metal_low": 1061.5,
+   "total_cad_metal_high": 2032.99,
    "second_choice_used": [
     "E08",
     "E36",
@@ -22052,6 +22341,15 @@
      "packs": 2,
      "pieces": 2,
      "cost": 0.34,
+     "currency": "USD"
+    },
+    {
+     "id": "E105",
+     "supplier": "LCSC",
+     "part_number": "C3032538",
+     "packs": 1,
+     "pieces": 5,
+     "cost": 0.67,
      "currency": "USD"
     },
     {
@@ -22652,6 +22950,26 @@
     "needed": 8,
     "bought": 10,
     "left": 2
+   }
+  },
+  {
+   "id": "E105",
+   "name": "One-time thermal fuse 115 °C for the robot lead",
+   "unit": "pc",
+   "link": {
+    "needed": 1,
+    "bought": 5,
+    "left": 4
+   },
+   "rail": {
+    "needed": 1,
+    "bought": 5,
+    "left": 4
+   },
+   "both": {
+    "needed": 2,
+    "bought": 5,
+    "left": 3
    }
   },
   {

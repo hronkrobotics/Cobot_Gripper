@@ -329,6 +329,8 @@ class Shop:
             return v * USD, f'US${v}'
         if s == 'JLCPCB':
             return 1.50 * USD, 'US$1.50'
+        if s == 'LCSC':
+            return None, 'shown only at checkout, can travel with the JLCPCB boards'
         if s == 'JLCMC':
             return 8.0 * USD, 'about US$8 for one parcel'
         if s == 'JLCCNC':
@@ -401,7 +403,7 @@ class Shop:
 
 # ---------------------------------------------------------------- write
 CASES = [('all', 'Buy everything', False, False), ('owner', 'You have a motor, a XIAO and filament', True, False), ('cheap', 'Cheapest way, buy everything', False, True), ('cheap_owner', 'Cheapest way, you have motor, XIAO and filament', True, True)]
-ORDER = ['DigiKey.ca', 'McMaster-Carr', 'AliExpress', 'JLCMC', 'JLCCNC', 'JLCPCB', 'CubeMars', 'West3D', 'NorthPrint3D']
+ORDER = ['DigiKey.ca', 'McMaster-Carr', 'AliExpress', 'JLCMC', 'JLCCNC', 'JLCPCB', 'LCSC', 'CubeMars', 'West3D', 'NorthPrint3D']
 SIGN = {'CAD': 'C$', 'USD': 'US$'}
 MAKER = {'JLCCNC', 'JLCPCB'}
 
@@ -484,7 +486,7 @@ def make_json(cad, board, cat, qty, printed, shop, res, left, addon):
                 exchange_rate=dict(usd_cad=USD, meaning='1 USD in CAD', date='2026-12-24', source='Bank of Canada, daily exchange rates', link=RATE_LINK),
                 status_meaning=dict(required='needed, counted in the totals', optional='not needed for a basic build, not counted', filament='printed parts, whole spools', tool='tool, not counted, one does both hands'),
                 delivery={'DigiKey.ca': 'free from US$100, else C$15 (charge from the first list)', 'McMaster-Carr': 'shown only at checkout', 'AliExpress': 'Choice items ship together, free from C$10. Other sellers as listed',
-                          'JLCMC': 'about US$8 for one parcel (estimate from the pages)', 'JLCCNC': 'by weight, 8 to 12 business days up to US$99 of goods, else UPS', 'JLCPCB': 'US$1.50, 8 to 12 business days',
+                          'JLCMC': 'about US$8 for one parcel (estimate from the pages)', 'JLCCNC': 'by weight, 8 to 12 business days up to US$99 of goods, else UPS', 'JLCPCB': 'US$1.50, 8 to 12 business days', 'LCSC': 'shown only at checkout. LCSC and JLCPCB can send both orders in one parcel',
                           'CubeMars': 'US$20 from US$100, free from US$200', 'West3D': 'shown only at checkout', 'NorthPrint3D': 'shown only at checkout'},
                 counts_from=dict(link='mechanical/link/table.py', rail='mechanical/rail/table.py', board=f"{board['file']}, revision {board['rev']}"),
                 items=items, printed_parts=printed, cost_cases=cases, options=dict(camera=dict(lines=CAMERA, about_cad=round(addon['camera'], 2), about_cad_first_choice=round(addon['camera1'], 2)), ur20_ur30_adapter=dict(lines=ADAPTER, about_cad=round(addon['adapter'], 2), about_cad_first_choice=round(addon['adapter1'], 2))), leftovers=left,

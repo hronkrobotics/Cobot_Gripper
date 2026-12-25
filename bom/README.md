@@ -15,17 +15,17 @@ The list of the first design, with a NEMA 17 motor, is in [first_design](first_d
 <!-- total -->
 |  | OLGA Link | OLGA Rail | One of each |
 |---|---|---|---|
-| Buy everything | **C$1,076**<br>US$751 | **C$1,229**<br>US$857 | **C$1,894**<br>US$1,321 |
-| You have a motor, a XIAO and filament | **C$715**<br>US$499 | **C$868**<br>US$605 | **C$1,564**<br>US$1,091 |
-| Cheapest way, buy everything | **C$966**<br>US$674 | **C$1,049**<br>US$732 | **C$1,660**<br>US$1,157 |
-| Cheapest way, you have motor, XIAO and filament | **C$590**<br>US$412 | **C$673**<br>US$469 | **C$1,345**<br>US$938 |
+| Buy everything | **C$1,077**<br>US$751 | **C$1,230**<br>US$858 | **C$1,895**<br>US$1,321 |
+| You have a motor, a XIAO and filament | **C$716**<br>US$500 | **C$869**<br>US$606 | **C$1,565**<br>US$1,092 |
+| Cheapest way, buy everything | **C$967**<br>US$675 | **C$1,050**<br>US$732 | **C$1,661**<br>US$1,158 |
+| Cheapest way, you have motor, XIAO and filament | **C$591**<br>US$412 | **C$674**<br>US$470 | **C$1,346**<br>US$939 |
 <!-- /total -->
 
 Exchange rate: US$1 = C$1.4339, [Bank of Canada](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/), 24 December 2026.
 
 * **Not in these numbers:** sales tax, duty, delivery from McMaster-Carr, West3D and NorthPrint3D (their sites show it only at checkout), tools, options, and small things like tape and paper towels.
 <!-- range -->
-* **The metal parts are an estimate, not a quote.** They are C$252 of the Link and C$286 of the Rail. With the lowest and the highest guess, "Buy everything" is C$924 to 1,411 for the Link, C$1,060 to 1,581 for the Rail and C$1,621 to 2,581 for one of each.
+* **The metal parts are an estimate, not a quote.** They are C$252 of the Link and C$286 of the Rail. With the lowest and the highest guess, "Buy everything" is C$924 to 1,412 for the Link, C$1,061 to 1,582 for the Rail and C$1,622 to 2,582 for one of each.
 * **One of each with one motor of your own:** a second motor is in the sum (C$252 with delivery), so that both hands can stay built. If you move your motor from hand to hand, take it off.
 * **Filament:** "Buy everything" has whole spools in it, C$65 for PET-CF and C$48 for TPU. The Link needs 546 g and 12 g of them, the Rail 431 g and 11 g.
 <!-- /range -->
@@ -47,10 +47,11 @@ Exchange rate: US$1 = C$1.4339, [Bank of Canada](https://www.bankofcanada.ca/rat
 | JLCMC | C$29.51 + C$11.47 delivery | C$29.51 + C$11.47 delivery | C$29.51 + C$11.47 delivery | C$29.51 + C$11.47 delivery |
 | JLCCNC | C$251.65 + C$36.82 delivery | C$251.65 + C$36.82 delivery | C$251.65 + C$15.51 delivery | C$251.65 + C$15.51 delivery |
 | JLCPCB | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery |
+| LCSC | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout |
 | CubeMars | C$223.55 + C$28.68 delivery | - | C$223.55 + C$28.68 delivery | - |
 | NorthPrint3D | C$65.00 + delivery at checkout | - | C$65.00 + delivery at checkout | - |
-| **Total in C$** | **C$1,076.37** | **C$715.31** | **C$966.33** | **C$590.27** |
-| **Total in US$** | **US$750.66** | **US$498.86** | **US$673.92** | **US$411.65** |
+| **Total in C$** | **C$1,077.33** | **C$716.27** | **C$967.29** | **C$591.23** |
+| **Total in US$** | **US$751.33** | **US$499.53** | **US$674.59** | **US$412.32** |
 
 ### OLGA Rail
 
@@ -62,11 +63,12 @@ Exchange rate: US$1 = C$1.4339, [Bank of Canada](https://www.bankofcanada.ca/rat
 | JLCMC | C$19.33 + C$11.47 delivery | C$19.33 + C$11.47 delivery | C$19.33 + C$11.47 delivery | C$19.33 + C$11.47 delivery |
 | JLCCNC | C$286.06 + C$36.82 delivery | C$286.06 + C$36.82 delivery | C$286.06 + C$27.82 delivery | C$286.06 + C$27.82 delivery |
 | JLCPCB | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery |
+| LCSC | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout |
 | CubeMars | C$223.55 + C$28.68 delivery | - | C$223.55 + C$28.68 delivery | - |
 | West3D | C$100.00 + delivery at checkout | C$100.00 + delivery at checkout | - | - |
 | NorthPrint3D | C$65.00 + delivery at checkout | - | C$65.00 + delivery at checkout | - |
-| **Total in C$** | **C$1,228.84** | **C$867.78** | **C$1,049.18** | **C$673.12** |
-| **Total in US$** | **US$856.99** | **US$605.19** | **US$731.70** | **US$469.43** |
+| **Total in C$** | **C$1,229.80** | **C$868.74** | **C$1,050.14** | **C$674.08** |
+| **Total in US$** | **US$857.66** | **US$605.86** | **US$732.37** | **US$470.10** |
 
 ### One of each
 
@@ -78,11 +80,12 @@ Exchange rate: US$1 = C$1.4339, [Bank of Canada](https://www.bankofcanada.ca/rat
 | JLCMC | C$48.84 + C$11.47 delivery | C$48.84 + C$11.47 delivery | C$48.84 + C$11.47 delivery | C$48.84 + C$11.47 delivery |
 | JLCCNC | C$537.71 + C$36.82 delivery | C$537.71 + C$36.82 delivery | C$537.71 + C$36.82 delivery | C$537.71 + C$36.82 delivery |
 | JLCPCB | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery |
+| LCSC | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout |
 | CubeMars | C$447.09, free delivery | C$223.55 + C$28.68 delivery | C$447.09, free delivery | C$223.55 + C$28.68 delivery |
 | West3D | C$100.00 + delivery at checkout | C$100.00 + delivery at checkout | - | - |
 | NorthPrint3D | C$65.00 + delivery at checkout | - | C$65.00 + delivery at checkout | - |
-| **Total in C$** | **C$1,893.73** | **C$1,564.30** | **C$1,659.62** | **C$1,345.19** |
-| **Total in US$** | **US$1,320.68** | **US$1,090.94** | **US$1,157.42** | **US$938.13** |
+| **Total in C$** | **C$1,894.69** | **C$1,565.26** | **C$1,660.58** | **C$1,346.15** |
+| **Total in US$** | **US$1,321.35** | **US$1,091.61** | **US$1,158.09** | **US$938.80** |
 <!-- /suppliers -->
 
 * **Nearly everything comes from three shops:** DigiKey, McMaster-Carr and AliExpress. All tools do too. Six others sell one kind of thing each:
@@ -295,6 +298,7 @@ The same board goes into both grippers. Two boards need twice the parts, but one
 | E32 | **Q1: P-channel MOSFET 55 to 60 V, 19 A or more**<br>brake switch, TO-220 | 1 | 1 | [DigiKey FQP27P06-ND](https://www.digikey.ca/en/products/detail/onsemi/FQP27P06/965349)<br>onsemi FQP27P06, the part the brake was calculated with<br>US$4.06 each<br>In-Stock: 13,606 | none |
 | E33 | **R11: resistor 1 ohm 1 W, wirewound**<br>body 3.5 x 9.0 mm, 5 %, limit 3.8 x 9.5 mm | 1 | 1 | [DigiKey 13-KNP1WSJT-52-1RCT-ND](https://www.digikey.ca/en/products/detail/yageo/KNP1WSJT-52-1R/9119596)<br>Yageo KNP1WSJT-52-1R<br>US$0.19 each<br>In-Stock: 5,000 | none |
 | E34 | **Z1: zener diode 15 V 0.5 W**<br>DO-35 | 1 | 1 | [DigiKey 1N5245BFS-ND](https://www.digikey.ca/en/products/detail/onsemi/1N5245B/977604)<br>onsemi 1N5245B<br>US$0.17 each<br>In-Stock: 7,820 | [AliExpress 1005010146208787](https://www.aliexpress.com/item/1005010146208787.html)<br>BZX55C15, 50 pieces<br>option "0.5W 15V 50pcs"<br>C$2.96 for 50, Choice<br>Only 10 left at this price, then C$3.22 |
+| E105 | **One-time thermal fuse 115 °C for the robot lead**<br>axial, ceramic body 3.3 x 11.5 mm, leads 0.8 mm, opens at 109 to 113 °C, 7 A at 50 V DC | 1 | 1 | [LCSC C3032538](https://www.lcsc.com/product-detail/C3032538.html)<br>SETfuse C2, made by SETsafe<br>US$0.67 for 5<br>In-Stock: 240, ships now | [DigiKey 317-1132-ND](https://www.digikey.ca/en/products/detail/cantherm/SDF-DF119S/1014761)<br>Cantherm SDF DF119S, 119 °C, 10 A, axial, metal case that carries voltage<br>US$0.87 each<br>In-Stock: 32,985 |
 | E40 | **Hook-up wire, solid, 22 AWG**<br>insulated, tinned copper, 7.6 m | 1 for both | 1 for both | [DigiKey 1528-1752-ND](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/290/6226989)<br>Adafruit 290, black<br>US$2.95<br>In-Stock: 39 | [AliExpress 1005011883927788](https://www.aliexpress.com/item/1005011883927788.html)<br>UL1007 solid tinned wire, other colors too<br>option "UL1007-Red-Hard + 5m + 22 AWG"<br>C$7.91, Choice<br>5490 available |
 | E41 | **Heat shrink tube, small sizes**<br>assorted, black | 1 for both | 1 for both | [AliExpress 1005008146302901](https://www.aliexpress.com/item/1005008146302901.html)<br>127 pieces<br>option "Black-127pcs (bags)"<br>C$4.19 for 127, Choice<br>57 available | none |
 <!-- /board -->
@@ -364,7 +368,7 @@ Not needed for a basic build and not in the sums. "Qty" is for one gripper.
 One set does both grippers. The build guides also use things from the house: scissors, a knife, a marker, tape, string, rubber bands, kitchen foil, a glass plate or mirror, a wooden block 40 mm wide, a flat piece of wood 40 x 20 mm and 5 to 6 mm thick, a towel, dry cardboard, foam, a heavy pan as a thick metal plate, a vacuum cleaner and a phone with slow motion video. They are not in this list.
 
 <!-- toolcost -->
-**Needed to build:** all of them together cost about C$720, or C$585 without the bench supply. The lines marked "as needed" are not counted. Not in the totals above.
+**Needed to build:** all of them together cost about C$737, or C$602 without the bench supply. The lines marked "as needed" are not counted. Not in the totals above.
 
 **You may have these already, so they are not counted:** a drill press or a hand drill (E102, C$416 or C$79) and a filament dryer or a small oven that holds 90 to 100 °C (E103, C$542 or C$228). Borrow the drill. You can do without it if you order the lever plates with the countersinks made. The dryer is only for PET-CF.
 <!-- /toolcost -->
@@ -393,6 +397,7 @@ One set does both grippers. The build guides also use things from the house: sci
 | E68 | **Digital caliper, 150 mm**<br>0.01 mm steps | 1 | [DigiKey 1568-10997-ND](https://www.digikey.ca/en/products/detail/sparkfun-electronics/10997/21443014)<br>SparkFun 10997 digital caliper<br>US$23.50 each<br>In-Stock: 114 | [AliExpress 1005010773961604](https://www.aliexpress.com/item/1005010773961604.html)<br>ET50 digital caliper, stainless steel<br>option "ET50"<br>C$30.58 each, free delivery<br>Only 8 left |
 | E69 | **Eye protection, clear glasses**<br>worn at the bench | 1 | [DigiKey 3M155887-ND](https://www.digikey.ca/en/products/detail/3m/11326-00000-20/3863720)<br>3M 11326-00000-20<br>US$3.05 each<br>In-Stock: 118 | [AliExpress 1005012467925602](https://www.aliexpress.com/item/1005012467925602.html)<br>clear protective glasses<br>option "Light pink"<br>C$5.31 each, Choice<br>492 available |
 | E70 | **Dust mask N95**<br>one size, pack of 20 | 1 | [McMaster-Carr 5450T42](https://www.mcmaster.com/5450T42/)<br>N95 masks, NIOSH TC-84A-0007<br>US$27.52 for 20<br>In stock | [DigiKey 3M160841-ND](https://www.digikey.ca/en/products/detail/3m/9105S/5128357)<br>3M 9105S, N95, size small<br>US$1.41 each<br>In-Stock: 2,360 |
+| E106 | **Nitrile gloves, box of 100**<br>4 mil (0.1 mm), powder free, 9 1/2 in long | 1 | [McMaster-Carr 9359N15](https://www.mcmaster.com/9359N15/)<br>nitrile disposable gloves, sizes S to 2XL<br>US$12.10 for 100<br>In stock | none |
 | E71 | **Vise that opens 115 mm or more**<br>5 in class, jaws about 125 mm wide | 1 | [AliExpress 1005009020994519](https://www.aliexpress.com/item/1005009020994519.html)<br>flat drill press vise, cast iron, jaws 125 mm wide, opens about 122 mm<br>option "Green"<br>C$94.99 each, free delivery<br>Only 10 left | [McMaster-Carr 5310A43](https://www.mcmaster.com/5310A43/)<br>steel bench vise with anvil, 5 in<br>US$226.33 each<br>In stock |
 | E72 | **Drill 8 mm**<br>HSS, straight shank | 1 | [AliExpress 33041404446](https://www.aliexpress.com/item/33041404446.html)<br>HSS twist drill 8.0 mm<br>option "8.0mm"<br>C$5.19 each, Choice<br>Only 10 left | [AliExpress 1005006994783096](https://www.aliexpress.com/item/1005006994783096.html)<br>M35 cobalt twist drills 8.0 mm, 5 pieces<br>option "5pcs 8.0mm"<br>C$19.78 for 5, free delivery<br>Only 13 left |
 | E73 | **Countersink, 90 degrees, 10.4 mm**<br>for M4 and M5, makes 8.8 mm wide | 1 | [AliExpress 1005005185448605](https://www.aliexpress.com/item/1005005185448605.html)<br>countersink 90 degrees, 10.4 mm<br>option "10.4mm"<br>C$5.03 each, Choice<br>20 available | [McMaster-Carr 2739A37](https://www.mcmaster.com/2739A37/)<br>90 degree countersink, HSS, 7/16 in<br>US$14.16 each<br>In stock |
@@ -533,6 +538,7 @@ Whole packs leave spare parts. "2 of 25, 23 left" means: 2 are needed, 25 are in
 |---|---|---|---|---|
 | E03 | Bare controller board, 5 pieces | 1 of 5, 4 left | 1 of 5, 4 left | 2 of 5, 3 left |
 | E24 | Jumper shunt | 4 of 10, 6 left | 4 of 10, 6 left | 8 of 10, 2 left |
+| E105 | One-time thermal fuse 115 °C for the robot lead | 1 of 5, 4 left | 1 of 5, 4 left | 2 of 5, 3 left |
 | E38 | Cable tie 2.5 x 99 mm | 3 of 7, 4 left | 2 of 6, 4 left | 5 of 13, 8 left |
 | E41 | Heat shrink tube, small sizes | 1 of 127, 126 left | 1 of 127, 126 left | 1 of 127, 126 left |
 | CU10 | Foot Strip, four equal pieces | 4 of 5, 1 left | 4 of 5, 1 left | 8 of 10, 2 left |
@@ -575,8 +581,8 @@ Prices without tax and delivery. The Robotiq page was opened on 25 December 2026
 <!-- compare -->
 | Gripper | Stroke | Force | Price | In C$ | Delivery |
 |---|---|---|---|---|---|
-| **OLGA Link** | 140 mm | 100 N for up to 5 minutes, 70 N all the time (calculated) | parts, everything bought | C$1,076 | not built yet |
-| **OLGA Rail** | 140 mm | 116 to 150 N for a short time, 62 to 95 N all the time (calculated) | parts, everything bought | C$1,229 | not built yet |
+| **OLGA Link** | 140 mm | 100 N for up to 5 minutes, 70 N all the time (calculated) | parts, everything bought | C$1,077 | not built yet |
+| **OLGA Rail** | 140 mm | 116 to 150 N for a short time, 62 to 95 N all the time (calculated) | parts, everything bought | C$1,230 | not built yet |
 | [Robotiq 2F-140 kit for UR](https://robotiq.com/products/2f85-140-adaptive-robot-gripper) | 140 mm | 10 to 125 N | C$8,680.10 | C$8,680 | ships in 4 weeks |
 | [DH-Robotics AG-105-145](https://ca.robotshop.com/products/dh-robotics-ag-105-145-w-s-linkage-type-adaptive-robot-gripper) | 145 mm | not stated on the shop page | C$4,600.00 | C$4,600 | special order, 2 to 6 weeks |
 | [DH-Robotics AG-160-95](https://ca.robotshop.com/products/dh-robotics-dh-robotics-ag-160-95-w-s-linkage-type-adaptive-electric-robot-gripper) | 95 mm | 45 to 160 N | C$4,395.00 | C$4,395 | special order, 2 to 6 weeks |
@@ -616,7 +622,7 @@ To bring a new file into the same online spreadsheet, run `python bom/make_sheet
 ## How sure is this
 
 <!-- links -->
-* 283 different product pages stand behind the first and second choices, all read on 25 December 2026. 343 of the 346 offers were opened again by a second reader. At the end eleven pages drawn at random, the motor page and the rail page were opened once more: the prices were the same.
+* 286 different product pages stand behind the first and second choices, all read on 25 December 2026. 346 of the 349 offers were opened again by a second reader. At the end eleven pages drawn at random, the motor page and the rail page were opened once more: the prices were the same.
 <!-- /links -->
 * **Read on a page:** the price of every line except CU01 to CU09. Prices and stock change, so look again before you order.
 * **Estimated:** all metal parts made to order, delivery from JLCMC (about US$8) and JLCCNC (from its table by weight), and the filament for brims and supports.
