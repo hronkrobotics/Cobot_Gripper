@@ -125,7 +125,7 @@ end
 gripper_park()              # when you are done and the hand is empty
 ```
 
-For the first moves with the arm: 10 % speed, collision limit 150 N or less, one hand at the stop button. Use 30 N or less if only one finger may touch.
+For the first moves with the arm: 10 % speed, the lowest collision limit that the robot offers, one hand at the stop button. Use 30 N or less if only one finger may touch.
 
 ## PC over USB, and ROS 2
 

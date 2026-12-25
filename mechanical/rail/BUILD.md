@@ -295,16 +295,17 @@ Where the notch is: the motor plug stands on this side. Later nobody can turn th
 > Measure the depth of the holes in the motor ring first: the maker model has 3 mm of clear hole and then only 2 mm of thread. Put each screw through the motor plate: what stands out must be 0.1 mm less than that depth. A longer screw stands on the bottom, feels tight and holds nothing. Count the turns by hand: 3.5 or more. Give the glue a day, no activator. On aluminum it has about half of its best strength then, still about ten times more than the motor asks for. It opens again only with heat.
 
 1. Measure the round recess in the motor disc: the lower boss of the hub must drop in with 0.04 to 0.08 of play.
-2. Set the CAN number and two limits in the PC tool of the motor, if you have not done it in test T02: phase current 2.3 A, bus current 1.5 A.
-3. Then switch the 24 V off, wait 10 seconds and unplug the motor.
-4. It stays unplugged for the rest of this step.
-5. Put the three M2.5 x 8 into the hub, heads toward the gear. 5.9 mm may stand out of the hub at most, grind a longer one now, with glasses on.
-6. They stay there.
-7. Try the gear dry on the stem, it must slide on.
-8. Put on nitrile gloves.
-9. Glue it on with Loctite 638, a tooth gap over each screw, a 1.5 mm key through each gap into its screw until the glue holds, no glue on the screws.
-10. Screw the motor plate to the motor, countersinks up, the motor plug on the side with the small round notch: it points to the ear that stands nearer to the middle.
-11. Then screw the hub to the turning disc through the tooth gaps, half a turn on each screw in turns.
+2. Set the motor in the PC tool of its maker, if you have not done it in test T02: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz, timeout about 100 ms.
+3. Any CAN number is fine.
+4. Then switch the 24 V off, wait 10 seconds and unplug the motor.
+5. It stays unplugged for the rest of this step.
+6. Put the three M2.5 x 8 into the hub, heads toward the gear. 5.9 mm may stand out of the hub at most, grind a longer one now, with glasses on.
+7. They stay there.
+8. Try the gear dry on the stem, it must slide on.
+9. Put on nitrile gloves.
+10. Glue it on with Loctite 638, a tooth gap over each screw, a 1.5 mm key through each gap into its screw until the glue holds, no glue on the screws.
+11. Screw the motor plate to the motor, countersinks up, the motor plug on the side with the small round notch: it points to the ear that stands nearer to the middle.
+12. Then screw the hub to the turning disc through the tooth gaps, half a turn on each screw in turns.
 
 **Torque:** M2.5 in the motor ring: 0.25 N m, not more. M2.5 in the disc: 0.45 N m.
 
@@ -320,7 +321,7 @@ About 60 minutes.
 |---|---|---|---|
 | 1 | Motor plug with its wires | 1 | [AliExpress 1005008255764206](https://www.aliexpress.com/item/1005008255764206.html), list no. E39 |
 
-**Tools:** soldering iron, shrink tube, wire stripper, side cutter, meter.
+**Tools:** soldering iron, shrink tube, long nose pliers, polyimide tape, wire stripper, side cutter, meter.
 
 > [!WARNING]
 > In the robot cable RED IS GROUND and gray is +24 V. CubeMars does not say which motor contact is plus, so step 6 of the first power-on in electrical/olga_board/README.md finds it out with this lead, before it ever goes onto the motor. Plus and minus swapped kills the board or the motor.
@@ -333,13 +334,15 @@ About 60 minutes.
 6. Robot lead: a board plug with 4 pins.
 7. The wires of pins 2, 3 and 4 are 40 mm long.
 8. The wire of pin 1 is longer, because the one-time thermal fuse sits in it and later lies against the resistor R11 in the middle of the board.
-9. The page electrical/olga_board/README.md gives its length and shows how to join the fuse without heating it.
-10. Pin 1 goes through this fuse to gray (24 V), pin 2 to RED (GND), pin 3 to white (A), pin 4 to brown (B) of the robot cable.
-11. Leave these four ends free, they meet the cable in step 10.
-12. Join the wires at different heights and put shrink tube over every joint.
-13. Cut the robot cable to about 450 mm from its round plug, take 45 mm of the jacket off and insulate its four spare wires one by one.
+9. The page electrical/olga_board/README.md shows how to join the fuse without heating it.
+10. This wire has three parts: 40 mm of wire from the plug, the fuse with leads of 30 mm, one of them folded back, and 80 mm of wire to the gray one.
+11. Touch each joint of the fuse for 3 seconds at most, else it opens.
+12. Pin 1 goes through this fuse to gray (24 V), pin 2 to RED (GND), pin 3 to white (A), pin 4 to brown (B) of the robot cable.
+13. Leave these four ends free, they meet the cable in step 10.
+14. Join the wires at different heights and put shrink tube over every joint.
+15. Cut the robot cable to about 450 mm from its round plug, take 45 mm of the jacket off and insulate its four spare wires one by one.
 
-**Check:** The meter beeps from each contact to the right wire and to no other.
+**Check:** The meter beeps from each contact to the right wire and to no other. No beep at pin 1 means that the thermal fuse has opened, take a new one.
 
 ## Step 6: Trial without springs
 
@@ -395,11 +398,13 @@ How the gear stands between the racks with 70 mm opening. The rear shell is take
 33. Plug in the USB cable with the cut 5 V wire.
 34. Switch on 24 V with a limit of 1 A.
 35. Do part C of the first start (software/firmware_ak/README.md, part 2).
-36. The command trial rail moves the hand to both ends by itself, with 0.3 N m at most.
-37. The command silent at its end belongs to it, it only works well without springs.
-38. When all is well, switch the 24 V off, wait 10 seconds and take the supply, the USB cable and the board off.
-39. Take the fingers off, the motor unit out and the halves apart.
-40. Put a drop of Loctite 243 on each of the sixteen M3 x 8 and tighten them again, one at a time.
+36. The command trial rail closes the hand first, then opens it, with 0.3 N m at most.
+37. If it opens first, type off: the direction of the motor is wrong, and the board does not notice it.
+38. When the board says good, type trial rail once more, and silent 1000 while it moves.
+39. Write the answer into the sheet of T07, line C5.
+40. When all is well, switch the 24 V off, wait 10 seconds and take the supply, the USB cable and the board off.
+41. Take the fingers off, the motor unit out and the halves apart.
+42. Put a drop of Loctite 243 on each of the sixteen M3 x 8 and tighten them again, one at a time.
 
 **Torque:** M3 x 8: 0.8 N m.
 
@@ -577,7 +582,7 @@ The cable inside, front shell and motor taken away in the picture: grommet, tie 
 | 4 | Tie stop | 1 | [DigiKey 298-1040-ND](https://www.digikey.ca/en/products/detail/panduit-corp/PLT1M-C0/280053), list no. E38 |
 | 5 | M2 x 6 thread-forming screw | 4 | [McMaster-Carr 99461A915](https://www.mcmaster.com/99461A915/), list no. S22 |
 
-**Tools:** soldering iron, shrink tube, long pliers, small screwdriver for the M2, side cutter, luggage scale, meter.
+**Tools:** soldering iron, shrink tube, long pliers, small screwdriver for the M2, polyimide tape, 10 mm, polyimide tape, cut to strips of 5 mm, tweezers, side cutter, luggage scale, meter.
 
 > [!WARNING]
 > In the robot cable RED IS GROUND and gray is +24 V. The wrong way round may destroy the board, so do the check with the beeper before the plug goes into the board. Never plug in a normal USB cable while the 24 V are on.
@@ -587,18 +592,20 @@ The cable inside, front shell and motor taken away in the picture: grommet, tie 
 3. Put the grommet and the second cable tie, still open, on the robot cable.
 4. Push the cable from outside through the rear wall until it comes out at the bottom of the foot.
 5. Solder the four wires of the robot lead on here, shrink tube over each joint.
-6. At the wire of pin 1 hold the wire between joint and fuse with pliers, so that the fuse stays cool.
-7. Check the board plug with the beeper of the meter: its pin 1 to pin 5 of the round plug, 2 to 8, 3 to 1, 4 to 2, and no other pair.
-8. Pull the cable back until its jacket ends about 28 mm inside the wall, press the grommet in.
-9. Close the tie in the saddle with long pliers, then the second tie round the cable alone, right behind the saddle: it is the stop.
-10. Turn the heads of both ties toward the side wall: a hex key must pass beside them later, to the rear left screw of the motor plate.
-11. Lead the motor wires straight down at the front left.
-12. Plug both leads into the board BEFORE it goes in, later there is no room.
-13. Bend the wires flat right above the plugs, only 5 mm are free there.
-14. Lay the thermal fuse against R11 as the board page shows.
-15. Push the board up onto its four posts.
-16. Start all four screws from below, then tighten them.
-17. Does one miss its post, open that hole of the board to 2.5 mm.
+6. The long wire of pin 1 goes to gray.
+7. Its joint is far enough from the thermal fuse, but touch it for 3 seconds at most.
+8. Check the board plug with the beeper of the meter: its pin 1 to pin 5 of the round plug, 2 to 8, 3 to 1, 4 to 2, and no other pair.
+9. Pull the cable back until its jacket ends about 28 mm inside the wall, press the grommet in.
+10. Close the tie in the saddle with long pliers, then the second tie round the cable alone, right behind the saddle: it is the stop.
+11. Turn the heads of both ties toward the side wall: a hex key must pass beside them later, to the rear left screw of the motor plate.
+12. Lead the motor wires straight down at the front left.
+13. Plug both leads into the board BEFORE it goes in, later there is no room.
+14. Bend the wires flat right above the plugs, only 5 mm are free there.
+15. Bind the thermal fuse onto R11 with polyimide tape, as electrical/olga_board/README.md shows.
+16. Lay its two wires flat, nothing may stand higher than 12 mm above the board.
+17. Push the board up onto its four posts.
+18. Start all four screws from below, then tighten them.
+19. Does one miss its post, open that hole of the board to 2.5 mm.
 
 **Torque:** M2 in plastic: snug, no more.
 
@@ -682,9 +689,10 @@ About 120 minutes.
 9. The easy way is a second M8 cable with pins, E37 in the parts list.
 10. Find its two wires with the beeper, never by color, and clip the supply to them while it is off.
 11. Take your hands away from the jaws before you switch on.
-12. Next T07, the first run with homing, page tests/protocols/2_brake_and_size.md.
+12. Next T07 part A, the first run with homing, page tests/protocols/2_brake_and_size.md.
 13. Last T06, the brake test, stages 2 and 3, on the same page.
-14. Stop at the first "no".
+14. Parts B and C of T07 come after that.
+15. Stop at the first "no".
 
 **Check:** The hand creeps shut every time the power goes. If it snaps shut even once, stop. Leave the hand closed, switch the 24 V off and take the springs out as in "Change a spring" in DESIGN.md.
 

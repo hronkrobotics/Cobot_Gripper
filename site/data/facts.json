@@ -577,7 +577,7 @@
     },
     {
       "title": "Start gently.",
-      "text": "Use 30 N or less when only one finger may touch first. Set the collision limit of the robot to 150 N or less. Push a fingertip sideways with 50 N at most."
+      "text": "Use 30 N or less when only one finger may touch first. Set the lowest force limit that your robot offers. Push a fingertip sideways with 50 N at most. Never stand under the hand."
     },
     {
       "title": "The spring cartridge of {link.name} is loaded.",

@@ -28,7 +28,7 @@ MOVES = [                                                              # name, s
     ('M4 screws and a 4 mm wide driver', 7, lambda g, n: hit(n, 'm4x10_csk'), (0, 1, 0), 45),
     ('front shell with bearings', 8, lambda g, n: not hit(n, 'm3x50_csk'), (0, 1, 0), 50),
     ('service: motor out to the rear, cam and arms stay', 90, lambda g, n: n == 'ak45_10', (0, -1, 0), 75),
-    ('rim guard (soft, open hand)', 9, lambda g, n: True, (0, 0, 1), 20),
+    ('rim guard', 6, lambda g, n: n == 'Rim Guard', (0, 1, 0), 45),
 ]
 
 

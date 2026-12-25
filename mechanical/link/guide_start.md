@@ -39,15 +39,17 @@ flowchart LR
 
 Each box must be good before you go on to the next one.
 
-1. **Printed cam, no springs.** These are steps 1 to 11. First you move the hand by hand over its whole way. Nothing may rub or jam. When the board is in, the motor does the same: type `trial link`. It pushes with 0.3 N m at most, turns once to each end and tells you the tightest place ([how to](../../software/firmware_ak/README.md), part 2). Then order the metal cam.
+1. **Printed cam, no springs.** These are steps 1 to 11. First you move the hand by hand over its whole way. Nothing may rub or jam. When the board is in, the motor does the same: type `trial link`. It pushes with 0.3 N m at most, closes first, then opens, and tells you the tightest place ([how to](../../software/firmware_ak/README.md), part 2). Then order the metal cam.
 2. **Metal cam, one spring.** This is step 12. The metal cam runs once without springs. Then the spring of **one** side goes in. The board stays plugged into the motor all the time. In step 13 you do stage 1 of the [brake test](../../tests/protocols/2_brake_and_size.md), without power. The hand must creep shut, not snap.
 3. **Both springs.** Only when stage 1 of the brake test has passed, go on with step 13 and put in the second spring. Lock the first one again before you take anything off.
 
 The pictures show the metal cam from step 6 on. You use the printed cam there. Between the rounds the hand comes apart again: the pins of the arms are not glued into the bearings of the shells, they slide out.
 
+**How to read the lock.** Each spring sits on a printed post inside a printed tube. The edge of the tube has an arrow, with ONE line on one side of it and TWO lines on the other. The edge of the post has a single line. Only the place of this single line counts: over the TWO lines the spring is on LOCK, over the ONE line it is on WORK. In the hand the post is the upper flange and the tube the lower one.
+
 **What holds a spring, at every moment.** A spring is locked, or a block holds the arms, or the closed hand is at its end.
 
-| When | The spring shows | What holds it |
+| When | The line of the post stands over | What holds it |
 |---|---|---|
 | From the vise until it lies between its arms | TWO lines, LOCK | the lock, and a long cable tie round both flanges |
 | While its arms go into the shell | TWO lines, LOCK | the lock, and a long cable tie round both arms |
@@ -66,7 +68,7 @@ In a finished set of arms there is no room to put the cable tie round the flange
 - [ ] All bought parts for OLGA Link from the [parts list](../../bom/README.md), or from the short list [olga_link.csv](../../bom/olga_link.csv).
 - [ ] The controller board, soldered and tested alone: [on the PCB](../../electrical/olga_board/BUILD_PCB.md) or [on perfboard](../../electrical/olga_board/BUILD_PERFBOARD.md), then tests 1, 3, 4 and 5 of the build page. **Test 6 comes when you have made the motor lead in step 2, before step 3 plugs it into the motor.** It shows which contact is plus. Swapped, it kills the motor.
 - [ ] The motor, turned by hand with a meter on its plug. It showed 2.6 V or more. **At 0 V the brake cannot work: do not go on.** See T02 in the [first tests](../../tests/protocols/1_before_power.md#t02-motor-alone).
-- [ ] The limits of the motor, set once with the PC tool of the maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz. See [first start](../../software/firmware_ak/README.md#2-first-start-in-safe-steps).
+- [ ] The limits of the motor, set once with the PC tool of the maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz, timeout about 100 ms. See [first start](../../software/firmware_ak/README.md#2-first-start-in-safe-steps).
 - [ ] The bench tools below, printed.
 
 <!-- source: 2.6 V: tests/protocols/1_before_power.md, T02 A1. Limits: software/firmware_ak/README.md, part 2 -->
@@ -90,7 +92,7 @@ Print the [test coupon](../print_coupon/README.md) before these. They are small,
 | Tool | What it is for |
 |---|---|
 | **Cam Trial** | The trial cam: a printed cam disc for round 1. Its grooves are a little wider than those of the metal cam. Never use it with springs or for work |
-| **Spring Block** | A flat wedge with a long handle. It opens the hand to 78 mm and holds the knuckles 82 mm apart while you turn the springs from LOCK to WORK or back. You hold it by the handle, so no hand comes between the knuckles |
+| **Spring Block** | A flat wedge with a long handle. It opens the hand to 78 mm and holds it there while you turn the springs from LOCK to WORK or back. Its sides are straight, so it slides out without a jerk. You hold it by the handle, so no hand comes between the knuckles |
 | **Hold Block** | A small block, 54 mm wide. It holds the hand 50 mm open while there is no spring in it, or a locked one |
 | **Arm Jig** | Holds both arms of one side while the glue sets, so the pins stand at the right distance and square |
 | **Pin Gauge** | Shows how far each pin stands out of its part |
@@ -112,7 +114,9 @@ To make the print files:
 - A straight rod of 8 mm and two of 5 mm, about 70 mm long.
 - Vise that opens at least 115 mm, two small flat screwdrivers with blade and shaft 2 mm thick, steel ruler, side cutter, wire stripper, caliper, luggage scale, multimeter.
 - Slow two-part epoxy, Loctite 638, 243 and 222, super glue, grease, clear varnish.
-- Two wood blocks, 50 mm high or more, strong rubber bands, strong string, long cable ties 292 x 4.8 mm.
+- Two wood blocks, 50 mm high or more, strong rubber bands, strong string, five long cable ties 292 x 4.8 mm, polyimide tape 5 mm wide.
+- 24 V bench supply with a current limit, a USB cable with its 5 V wire cut, long pliers.
+- For the brake test a stick 100 mm long, a foam block 60 mm wide, and a phone for slow motion video.
 - Safety glasses, a dust mask, nitrile gloves for epoxy and Loctite. No gloves at the drill press.
 - A second person for step 13. Alone, tie one string to a fixed hook.
 

@@ -66,7 +66,7 @@ SHORT = {('MO01', 1): 'with driver, motor cable and serial cable', ('MO04', 1): 
          ('E39', 1): 'bare plug, solder your own wires', ('E44', 2): 'class 12.9, black', ('MO03', 2): 'power and CAN cable only, 50 cm', ('MO02', 1): 'for AK V3.0 motors', ('SP07', 1): '416 stainless, m6, sold singly'}
 SPEC = {'SP01': '8 x 16 x 5 mm, rubber seals', 'SP25': '5 x 13 x 4 mm, rubber seals', 'SP02': '5 x 13 x 4 mm, metal shields, chrome steel', 'MO01': '24 V, gear 10:1, driver with CAN inside', 'MO04': '9 mm rail, 150 mm long',
         'MO06': 'module 1, 10 x 12 x 78 mm, hardened, holes at 7, 39 and 71 mm', 'MO07': 'module 1, 24 teeth, 10 mm wide, bore 12 H7, hardened', 'SP13': '24.8 mm outside, 2.44 mm wire, 101.6 mm long, 2.80 N/mm',
-        'E07': '1 A, SIP-3, low body', 'E32': 'brake switch, TO-220', 'SP20': 'for metal in printed parts', 'E36': '1 m. Dobot CR3, UR CB3 and older UR e-Series', 'E37': '2 m, instead of E36, for newer UR arms with a female port',
+        'E07': '1 A, SIP-3, low body', 'E32': 'brake switch, TO-220', 'SP20': 'for metal in printed parts', 'E36': '1 m. Dobot CR3, UR CB3 and older UR e-Series', 'E37': '2 m, instead of E36, for newer UR arms with a female port. With E36 a second cable with pins joins the bench supply to the finished hand in the first tests',
         'SP03': 'g6 or h6, hardened', 'SP04': 'g6 or h6, hardened', 'SP05': 'g6 or h6, hardened', 'SP06': 'g6 or h6, hardened', 'MO02': 'sets the CAN number of a new motor'}
 
 

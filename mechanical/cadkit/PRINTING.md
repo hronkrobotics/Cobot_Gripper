@@ -54,8 +54,8 @@ Other optional fields: `load`, `nozzle`, `walls`, `fill`, `brim`, `support`. The
 
 | Material | Printer | Nozzle, bed | Fan | Dry before | Remarks |
 |---|---|---|---|---|---|
-| PET-CF | Adventurer 5M, hardened nozzle 0.4 (or 0.6) | 280, 85 | off, 30 % on bridges | 90 to 100 C, 12 h | 280 is the limit of the printer. Cover the printer. Do not bake parts with bearing or insert holes |
-| ASA-GF | Adventurer 5M, hardened nozzle 0.4 | 270, 108 | 0 to 10 % | 80 C, 5 h | bends up at corners more than PET-CF, needs a closed cover. Smells, use fresh air |
+| PET-CF | Adventurer 5M, hardened nozzle 0.4 (or 0.6) | 280, 85 | off, 30 % on bridges | 90 to 100 C, 12 h | 280 is the limit of the printer. Close the printer with the enclosure kit of its maker or a real enclosure, never with cloth, foam or cardboard. Stay near it, with a smoke alarm in the room. Do not bake parts with bearing or insert holes |
+| ASA-GF | Adventurer 5M, hardened nozzle 0.4 | 270, 108 | 0 to 10 % | 80 C, 5 h | bends up at corners more than PET-CF, needs a real enclosure. Smells, use fresh air |
 | TPU 95A | Bambu A1, 0.4 | 225, 45 | 50 to 100 % | 65 C, 6 h | from the outside spool, not through the AMS lite |
 | PEBA 90A | Bambu A1, 0.4 | 240, 70 | 20 to 50 % | 70 to 75 C, 6 to 8 h | first try a small piece |
 

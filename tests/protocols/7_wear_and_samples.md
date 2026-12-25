@@ -12,7 +12,7 @@
 3. Take the gripper off and put it on again between repeats 3 and 4. This shows how much of a change is only your setup.
 4. Take a photo of the pads, pins and racks each time, always from the same place.
 5. Do not leave it running alone in an empty house. Put a lamp timer or a watchdog in the 24 V line and a cover over the fingers.
-6. Every 10,000 cycles do the brake test again: one try of stage 2 of T06 with foam, then one without. A broken brake does not show in normal use. Faster than before: open the body and do T05 line E1.
+6. Every 10,000 cycles do the brake test again: one try of stage 2 of T06 with foam, then one without. Do it also before the first use after every repair. A broken brake does not show in normal use. Faster than before: open the body and do T05 line E1.
 7. Stop when a stop limit is passed, when a part cracks or when the motor is 35 K warmer than the room.
 
 **Sheet:** `T21_wear.csv`. The order is not random, because cycles only go up.

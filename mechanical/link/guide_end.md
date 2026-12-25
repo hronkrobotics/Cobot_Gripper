@@ -2,7 +2,7 @@
 
 Do this in step 13, when both springs are in and before the first run T07. Power off, robot cable out, the motor plugged into the board. Wear glasses. Open the hand only with the two loops of string. One "no" means: do not switch on.
 
-- [ ] Both springs show ONE line at the arrow (WORK). No cable tie is left on them.
+- [ ] On both springs the line of the upper flange stands over the ONE line (WORK). No cable tie is left on them.
 - [ ] The hand creeps shut by itself from 50 mm when you let the string loops go. Nobody holds it.
 - [ ] The fingers move over the whole way without a hard spot.
 - [ ] The two pads meet over their full length.
@@ -20,7 +20,7 @@ The hand is not on the robot yet. The bench supply gives the 24 V.
 
 Every test has its own page with steps, danger and a sheet to fill in: [test plan](../../tests/README.md). Do not change the order. Each line makes the next one less dangerous.
 
-1. [Board and motor without springs](../../tests/protocols/1_before_power.md): T01 part A, T02 and T05. You did them before the springs came in.
+1. [Board and motor without springs](../../tests/protocols/1_before_power.md): T01 part A, T02 and T05. You did them before the springs came in, and part G of T05 in step 3.
 2. [Brake test, stage 1](../../tests/protocols/2_brake_and_size.md): one spring, no power. The hand must creep shut.
 3. Second spring in as step 13 says, then the lines of [T01 part B](../../tests/protocols/1_before_power.md) that need both springs.
 4. [First run](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass): supply limited to 1 A, then `home link`. The hand looks for both ends of its way and learns them. **The fingers move.**
@@ -32,8 +32,8 @@ Never connect a normal USB cable while the 24 V are on. Use a cable with its 5 V
 
 ## First run on the robot
 
-1. Switch the tool power off. Do steps 14 and 15. The plug on the robot turns with the hand, so the robot cable needs no loop for the last joint. Never tie it to the arm behind that joint, it would wind up and tear.
-2. Before you plug the cable in, check 24 V in the plug of the robot by pin number. **Red is GND in the robot cable.**
+1. Switch the tool power on and check 24 V in the plug of the robot by pin number, before the cable of the hand goes in. **Red is GND in the robot cable.** Then switch the tool power off and wait 10 seconds.
+2. Do steps 14 and 15 with the tool power off. The plug on the robot turns with the hand, so the robot cable needs no loop for the last joint. Never tie it to the arm behind that joint, it would wind up and tear.
 3. Enter mass and tool point: [Dobot CR3](../../software/robot/dobot_cr3/README.md) or [Universal Robots](../../software/robot/ur/README.md).
 4. Set the collision limit of the robot to the lowest force that it offers, and its speed to 10 %. The body is made for 50 N from the side at a fingertip. By calculation a printed shell starts to yield at about 125 N, and 150 N can crack it.
 5. When the tool power comes on, nothing moves. The hand never looks for its ends by itself. Send the command for homing only when everybody's hands are away.
@@ -42,9 +42,9 @@ Never connect a normal USB cable while the 24 V are on. Use a cable with its 5 V
 8. Then touch a soft block with 30 N or less, and lift it 50 mm.
 9. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
 
-For a long wait, open the hand fully: it parks there and the motor rests. Not parked, let it wait at <!--=link.wait_opening_mm-->60<!--/--> mm or less.
+For a long wait with people near, close the hand. In a running program the hand can also wait fully open: it parks there and the motor rests. A knock can release a parked hand, so nobody reaches in. Not parked, let it wait at <!--=link.wait_opening_mm-->60<!--/--> mm or less.
 
-**Before you reach between the fingers,** put a block between the knuckles, 5 mm smaller than their gap. Use long pliers for it. Then switch the tool power off. Only then reach in. A parked hand alone is not enough: it can close when something bumps it or when the motor gets a wrong command.
+**Before you reach between the fingers,** put a block between the knuckles, 5 mm smaller than the opening. Use long pliers for it. Then switch the tool power off. Only then reach in. When you are done, take your hands out first, then pull the block out with the pliers. A parked hand alone is not enough: it can close when something bumps it or when the motor gets a wrong command.
 
 <!-- source: 20 mm: numbers link.tip_closed_mm and link.tip_open_mm. 10 %, 30 N, 50 N: SAFETY.md. 125 N: strength runs of the printed shells. No homing at power on: software/firmware_ak/README.md, part 6 -->
 
@@ -84,7 +84,7 @@ How to change the board, the motor, a spring or a finger: [Service](DESIGN.md#se
 | The front shell leaves a gap | One bearing sits crooked, or a pin stands too far out | Take the shell off and look. Never pull the gap closed with the screws |
 | One finger runs ahead of the other | The cam sits half a turn wrong, or a roller is not in its groove | Lever plates off, dot of the cam to the top, try again |
 | The hand is hard to move at one place | A screw head or a wire touches the cam, or the groove has a burr | Turn slowly, find the place, look inside with a lamp |
-| The hand does not close by itself | A spring is still locked (TWO lines), or something rubs | Look at the lines from the front, with a lamp, no finger between the arms. Then take the springs out as in [Change a spring](DESIGN.md#service) and look for the hard spot |
+| The hand does not close by itself | A spring is still on LOCK (its line stands over the TWO lines), or something rubs | Look at the lines from the front, with a lamp, no finger between the arms. Then take the springs out as in [Change a spring](DESIGN.md#service) and look for the hard spot |
 | It snaps shut, even once | The brake does not work | Leave it closed. Take the springs out as in [Change a spring](DESIGN.md#service): the spring block opens the hand, never your fingers. Then go to [How the brake works](../../electrical/olga_board/README.md#how-the-brake-works) and test the board again |
 | Homing stops with "travel or springs do not fit" | It was homed as the other hand, or a spring is missing | Look at the springs, then type `home link` |
 | It does not stay parked | Dirt or wear at the cam | Clean the grooves. The motor holds the hand open until then, and without 24 V it closes |

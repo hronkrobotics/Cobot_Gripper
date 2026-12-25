@@ -91,7 +91,7 @@
 1. Lines with "force block": grip with the force in the sheet, read the scale (`before_g`), pull the robot cable off the supply (the plug of the board is inside the body), read after 5 seconds (`after_g`) and after 10 minutes (`after_10min_g`).
 2. It is right that a soft grip gets **stronger** without power: the springs take over. A soft part can be damaged by that.
 3. The sheet means the pulled cable. Do three tries more where the supply is switched off instead, and write that into the note.
-4. Lines with "1 kg part": feet and hands away, grip at 25 N, lift 5 cm above the foam, pull the plug, wait 10 seconds. Write 0 = held, 1 = dropped.
+4. Lines with "1 kg part": feet and hands away, grip at 25 N, lift 5 cm above the foam. The arm stands still. Pull the plug, wait 10 seconds. When an arm brakes hard in the same moment, the hand keeps less: [how heavy a part may be](../../SAFETY.md#how-heavy-a-part-may-be). Write 0 = held, 1 = dropped.
 
 **Sheet:** `T16_power_cut.csv`
 

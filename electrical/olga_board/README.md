@@ -289,7 +289,7 @@ If the supply reaches 8 V without current, the brake does not work: check Q1, R9
 1. Find which contact of this lead carries plus. Then find plus on the motor itself: turn the bare motor by hand and measure at its plug, test [T02 A1](../../tests/protocols/1_before_power.md#t02-motor-alone) shows how. If the motor gives no voltage, compare with the markings on the motor and with the maker's drawing, or ask CubeMars. **Do not go by the wire colors alone, and do not plug in until you are sure.**
 2. Check that the two CAN contacts show about 2.5 V and never 24 V.
 3. Switch off, wait 10 seconds, set JP3 as in the table above, plug the motor in.
-4. Feed the board from the bench supply instead of the robot, 24 V and 1 A limit, plus to J1 pin 1 and minus to J1 pin 2. First read the status messages only. Then turn slowly, without springs.
+4. Feed the board from the bench supply instead of the robot, 24 V and 1 A limit, plus to J1 pin 1 and minus to J1 pin 2. First only listen, with the limit at 0.5 A, and check the direction. Then do the trial without springs, with the limit at 1 A. These are parts B and C of the [first start](../../software/firmware_ak/README.md#2-first-start-in-safe-steps).
 
 **Step 7, the brake with springs.** This is test [T06](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power), and you do it when the hand is built. Follow that page, it has the times to compare with. No hands near the fingers, safety glasses on. The fingers must creep shut every time, never snap. One snap is enough to stop.
 

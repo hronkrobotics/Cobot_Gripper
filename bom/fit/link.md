@@ -38,9 +38,9 @@ All rows with sizes and sources: [link.csv](link.csv). Gaps are the worst case, 
 | 35 | 5 | Pin 5 x 36 in the knuckle (4) | -0.016 to +0.09 | 0.01 to 0.1 for epoxy | Drill with 5.0. The pin must slide in by hand. |
 | 37 | 5 | Shim 5 x 7 x 0.5 on the pin, beside the seal (4) | +0.00 to +0.15 | shim does not rub on the seal | Turn the bearing with the shim pressed on. If it drags sand the shim to 6.6. |
 | 39 | 5 | Pin Cap in its pocket (4) | -0.30 to +0.30 | a light press on the disc, the plug itself is loose | One drop of super glue under the disc. |
-| 41 | 5 | Spring beside the outer arm, shifted and pressed | -0.13 to +0.60 | 0, a light rub does no harm | Look for shiny marks after 100 grips. Round the edge of the arm if it rubs. |
-| 44 | 5 | Cable tie round both flanges of the locked spring | +100.00 to +110.00 | loop must close | Only the long tie E99 goes round, the 2.5 x 99 tie is about 65 mm too short. Lay it beside the hole of the flanges, on the side that later points away from the middle of the hand, running from front to rear. There the seats of the arms leave room for it, in the middle the studs are in the way. |
-| 45 | 5 | Locked spring between the arms of one set | -0.20 to +5.20 | 2.6: the tie is 1.3 thick at each end | Swing the outer arm away, lay the spring on its stud and swing the arm back. Do it with the arms 20 to 30 open, not 60 as step 5 says: at 60 there is only 0.1 of air and no room for the tie. |
+| 41 | 12 | Spring beside the outer arm, shifted and pressed | -0.13 to +0.60 | 0, a light rub does no harm | Look for shiny marks after 100 grips. Round the edge of the arm if it rubs. |
+| 44 | 12 | Cable tie round both flanges of the locked spring | +100.00 to +110.00 | loop must close | Only the long tie E99 goes round, the 2.5 x 99 tie is about 65 mm too short. Lay it beside the hole of the flanges, on the side that later points away from the middle of the hand, running from front to rear. There the seats of the arms leave room for it, in the middle the studs are in the way. |
+| 45 | 12 | Locked spring between the arms of one set | -0.20 to +5.20 | 2.6: the tie is 1.3 thick at each end | Swing the outer arm away, lay the spring on its stud and swing the arm back. Do it with the arms 20 to 30 open, as step 12 says: at 60 there is only 0.1 of air and no room for the tie. |
 | 47 | 5 | Rear end of pin 8 x 24 to the shell | -0.10 to +0.95 | 0.1 | Set the pins with the gauge. Too long means the arm can not go to the rear: file the pin. |
 | 48 | 5 | End play of the arms between front and rear 688 (4) | -0.19 to +1.33 | 0.1 to 0.6. Usual 0.13 to 0.96 (99.7 %) | Step 8 asks for 0.1 at most, nearly every hand has more (drawn 0.30). Put the front shell on dry with its four bearings and measure. Over 0.6 lay paper rings, 12.5 inside and 15.8 outside, on the floor of the front seats, one sheet is 0.1. No steel shim beside the bearing: over 9.6 outside it rubs on the rubber seal. |
 | 57 | 7 | Roller to the floor of the groove | -0.75 to +1.30 | 0.1. Usual -0.21 to 0.45 with the arm pushed fully to the rear (99.7 %) | Push the arm to the rear and measure lever plate to cam with a feeler gauge. 0.5 or more is good (drawn 0.8, then 0.1 is left under the roller). Below 0.5 take one of the two shims off this roller pin, that gives 0.5 more. |
@@ -54,8 +54,8 @@ All rows with sizes and sources: [link.csv](link.csv). Gaps are the worst case, 
 | 78 | 10 | USB-C plug through the side window | -0.20 to +0.60 | goes in without force | Take a cable with a body of 11.5 x 6.5 or less, straight for the first 7 mm, or sand the plug. |
 | 79 | 11 | Rear door in its opening | +0.00 to +0.50 | 0.1 | Sand the edge of the door if it does not drop in. Do not pull it in with the screws. |
 | 81 | 11 | M3 insert in the lug of the door (2) | +1.15 to +1.35 | wall 1.6 is better | Go slowly, 250 C. Look for a bulge on the lug, sand it off. |
-| 85 | 12 | Key of the finger in the knuckle (2) | -0.05 to +0.35 | 0.05 to 0.2 | File the key until it goes in without force. It must not rattle, or the tips turn. |
-| 89 | 12 | Two pads meet over their full length | +0.00 to +2.10 | 0.5 at the tip. Usual 0 to 0.8 (99.7 %) | Measure at the tip with a feeler gauge. Over 0.5 put foil under one end of the finger foot: 0.1 mm moves the tip by about 0.2. |
+| 85 | 9 | Key of the finger in the knuckle (2) | -0.05 to +0.35 | 0.05 to 0.2 | File the key until it goes in without force. It must not rattle, or the tips turn. |
+| 89 | 9 | Two pads meet over their full length | +0.00 to +2.10 | 0.5 at the tip. Usual 0 to 0.8 (99.7 %) | Measure at the tip with a feeler gauge. Over 0.5 put foil under one end of the finger foot: 0.1 mm moves the tip by about 0.2. |
 | 93 | 14 | Pin 6 x 12 in the robot flange | -0.015 to +0.014 | the pin must come out of the robot again | Step 14 says press it into the robot. Do not, its hole has a floor. Press it into the plate (hole goes through) until 5.5 stands out, then put the plate on. |
 | 98 | 15 | Foot over the robot plate, side to side | -0.13 to +0.65 | 0 to 0.4. Usual 0 to 0.5 (99.7 %) | Try the plate in the foot before the shells are glued. If it sticks sand the pocket. It must slide in by hand. |
 | 102 | 15 | M4 holes of foot and plate in one line | -0.10 to +0.50 | all four screws start by hand | Glue the strips with the plate and the four screws in place as a gauge. |
@@ -68,7 +68,7 @@ None of these needs a new shape of a metal part.
 2. **Older UR5 (CB3), step 14.** Its threads are only 6 mm deep, our screws go 6.3 in. Grind them to 9.0 for this robot. CR3, UR3e and UR5e are 8 deep, there they fit.
 3. **Pin 6 x 12, step 14.** The step presses it into the robot. Press it into the robot plate until 5.5 stands out, then slide the plate onto the robot.
 4. **Lever plate, M2.5 hole, step 4.** Add this hole to the three countersinks you cut by hand: 90 degrees, 3.4 mm wide, same face. Without it the head of the cover screw gets tight on the metal and not on the cover. The ordered part stays as it is. A shop that cuts the countersinks must get two different plates, a left and a right one.
-5. **Locked springs, step 5.** Name the long tie E99 in the step. Lay it beside the hole of the flanges, on the side away from the middle of the hand. Put the spring in with the arms 20 to 30 mm open, not 60.
+5. **Locked springs, step 12.** Name the long tie E99 in the step. Lay it beside the hole of the flanges, on the side away from the middle of the hand. Put the spring in with the arms 20 to 30 mm open, not 60.
 6. **End play of the arms, step 8.** The guide asks for 0.1 mm at most. The CAD has 0.30, the usual hand 0.13 to 0.96. A good hand would fail this check. 0.6 is a better limit. About 4 of 10 hands need a paper ring in the front seats (calculated).
 7. **Rollers, step 7.** Add a check: with the arm pushed to the rear, 0.5 mm or more between lever plate and cam. If there is less, take one of the two shims off the roller pin.
 8. **Depth of the threaded holes in the motor ring, step 3 and test A2.** The limit 4.8 in the test is too low: a real screw goes 4.75 in, a long one 5.0. Compare each screw with its hole.
@@ -82,17 +82,17 @@ Checked by moving the parts in the CAD:
 | Step | Result |
 |---|---|
 | 3 Motor with plate from the front, plug from the side | free |
-| 5 Locked spring between the arms | free when the outer arm swings away and back. Do it with the arms 20 to 30 mm open, at 60 mm there is no air left |
+| 12 Locked spring between the arms | free when the outer arm swings away and back. Do it with the arms 20 to 30 mm open, at 60 mm there is no air left |
 | 5 Both arm sets into the shell | free |
 | 6 Cam | free, but the strips must come after the screws, and one of them needs a cut corner |
 | 7 Lever plates, screws with a 4 mm wide driver | free. Grease holds the roller on its pin until it is in the groove |
 | 8 Front shell with bearings | free |
-| 9 Rim guard | free with the hand open |
+| 6 Rim guard from the front, before the lever plates | free from 20 to 58 mm open |
 | 10 Board from the rear | free |
 | 11 Rear door | swings to 8 degrees, then goes down 1 to 2 mm. Take the hand off the robot plate first |
 | Motor out for repair | free to the rear. The third ring screw needs the right lever plate off and the hand 69 to 70 mm open |
 
-Before the second spring goes in, the rim guard has to come off too. Step 13 does not say it. Glue on the pins is not a problem here: the front bearings stay in the front shell and slide off the pins.
+Before the second spring goes in, the rim guard has to come off too, as step 13 says. Glue on the pins is not a problem here: the front bearings stay in the front shell and slide off the pins.
 
 The parts were moved once in the CAD, this was not done a second time.
 

@@ -1493,7 +1493,7 @@
    }
   ],
   "drawing": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-KNP_DATASHEET",
-  "notes": "The board team changed this part today from a Vishay film resistor (PR01) to wirewound, because the first brake pulse is too much for film. A 1 ohm 1 W wirewound exists on AliExpress, but it is sold as a fuse resistor (it may open on a pulse) and its body size is not stated, so it is not a second choice. Searched again: only fuse or film types on AliExpress.",
+  "notes": "The board team changed this part today from a Vishay film resistor (PR01) to wirewound, because the first brake pulse is too much for film. A 1 ohm 1 W wirewound exists on AliExpress, but it is sold as a fuse resistor (it may open on a pulse) and its body size is not stated, so it is not a second choice. Searched again: only fuse or film types on AliExpress. Order two: the second one is for opening a thermal fuse on purpose.",
   "qty_link": 1,
   "qty_rail": 1
  },

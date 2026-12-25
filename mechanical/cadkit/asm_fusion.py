@@ -312,18 +312,21 @@ def unbuild():
     print('timeline', tl.count, 'top-level parts', d.rootComponent.occurrences.count)
 
 
-def swap(*names, show=70):
+def swap(*names, show=70, old=None):
     """puts the newest version of own parts into the finished assembly: builds the part, places it in its groups, takes the old one out.
-    Joints and camera stay. Rolling the timeline closes the hand, so it is opened to `show` again at the end. For small changes while somebody looks at the model; a big change is better built fresh"""
+    Joints and camera stay. Rolling the timeline closes the hand, so it is opened to `show` again at the end. For small changes while somebody looks at the model; a big change is better built fresh.
+    old: {new name: old name} when a part gets another name, also when one part becomes two"""
     import adsk.fusion
     from frames import mul
     root, tl = fx.design().rootComponent, fx.design().timeline
     gf, was, first = T.groups(T.OPENINGS[0]), {}, None
     for n in names:
-        was[n] = comp_named(n)
+        was[n] = comp_named((old or {}).get(n, n))
         if was[n] is None:
             raise RuntimeError('not in the assembly: ' + n)
-        was[n].name = n + ' before'
+    for c in was.values():
+        if not c.name.endswith(' before'):
+            c.name += ' before'
     for i in range(tl.count):                      # the new parts are drawn before the assembly begins in the timeline: many times faster than at its end
         o = None if tl.item(i).isGroup else adsk.fusion.Occurrence.cast(tl.item(i).entity)
         if o and o.component.name == next(iter(gf)):
@@ -335,7 +338,7 @@ def swap(*names, show=70):
     tl.moveToEnd()
     print(f'   assembly back {time.time() - t:.1f} s')
     for n in names:
-        old, new, g, put, out = was[n], comp_named(n), _group_occ(), 0, 0
+        gone, new, g, put, out = was[n], comp_named(n), _group_occ(), 0, 0
         for grp, part, f, _ in T.CH:
             if part == n:
                 w = mul(gf[grp], _local(part, f))
@@ -347,7 +350,7 @@ def swap(*names, show=70):
         for grp in {c[0] for c in T.CH if c[1] == n}:
             q = g[grp].component.occurrences
             for i in reversed(range(q.count)):
-                if q.item(i).component == old:
+                if q.item(i).component == gone:
                     q.item(i).deleteMe()
                     out += 1
         for i in reversed(range(root.occurrences.count)):

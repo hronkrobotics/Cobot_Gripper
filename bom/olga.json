@@ -2146,7 +2146,7 @@
    ],
    "drawing": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-KNP_DATASHEET",
    "notes": [
-    "The board team changed this part today from a Vishay film resistor (PR01) to wirewound, because the first brake pulse is too much for film. A 1 ohm 1 W wirewound exists on AliExpress, but it is sold as a fuse resistor (it may open on a pulse) and its body size is not stated, so it is not a second choice. Searched again: only fuse or film types on AliExpress."
+    "The board team changed this part today from a Vishay film resistor (PR01) to wirewound, because the first brake pulse is too much for film. A 1 ohm 1 W wirewound exists on AliExpress, but it is sold as a fuse resistor (it may open on a pulse) and its body size is not stated, so it is not a second choice. Searched again: only fuse or film types on AliExpress. Order two: the second one is for opening a thermal fuse on purpose."
    ]
   },
   {
@@ -10691,7 +10691,7 @@
    "group": "tools",
    "name": "Vise that opens 115 mm or more",
    "spec": "5 in class, jaws about 125 mm wide",
-   "use": "Link step 5: press the springs. Step 13 of both guides and the tests: hold the foot",
+   "use": "Link steps 12 and 13: press the springs. Step 13 of both guides and the tests: hold the foot",
    "qty_link": 1,
    "qty_rail": 1,
    "qty_both": 1,
@@ -11332,7 +11332,7 @@
    "group": "tools",
    "name": "Small screwdriver set",
    "spec": "flat and Phillips, 6 pieces",
-   "use": "Link step 5: two small flat ones. Rail step 10: the M2 screws of the board. Board guides: jumpers and terminals",
+   "use": "Link steps 12 and 13: two small flat ones, blade and shaft 2 mm thick. Rail step 10: the M2 screws of the board. Board guides: jumpers and terminals",
    "qty_link": 1,
    "qty_rail": 1,
    "qty_both": 1,
@@ -12204,7 +12204,7 @@
    "group": "tools",
    "name": "Long cable tie, 292 x 4.8 mm",
    "spec": "nylon, 50 lb (222 N)",
-   "use": "Link step 5, step 13 and test T01: holds the locked spring together, round both flanges",
+   "use": "Link steps 12 and 13 and test T01: round both flanges of a locked spring, and round both arms while a set goes into the shell. The build needs 5",
    "qty_link": 6,
    "qty_rail": 0,
    "qty_both": 6,
@@ -12571,7 +12571,7 @@
    "group": "tests",
    "name": "Kapton tape, 10 mm",
    "spec": "polyimide, 33 m",
-   "use": "T07 and T17: holds the sensors on hot metal, up to 100 °C",
+   "use": "binds the thermal fuse onto R11. T07 and T17: holds the sensors on hot metal, up to 100 °C",
    "qty_link": 1,
    "qty_rail": 1,
    "qty_both": 1,

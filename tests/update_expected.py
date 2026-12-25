@@ -357,8 +357,8 @@ def build(old):
     check('T01', 'A5. Supply voltage, nothing connected', 'multimeter', 'V', 23.5, 24.5, f'more than {ceiling:.0f} V is too much for the board')
     check('T01', 'A6. Robot port: pin 5 (gray) to pin 8 (red), tool power on, gripper not connected', 'multimeter at the free wire ends of the robot cable, red probe on pin 5. **RED IS GND on this cable.** Count the pins, do not trust colors', 'V', low24, high24, f'{SHARED} and {BOARD}')
     yes('T01', 'A7. Supply: current limit set to 0.1 A, checked with the leads touching', 'look')
-    yes('T01', 'B1. Every spring of the Link locked before it goes in: TWO lines at the arrow, cable tie round both flanges', 'look, safety glasses on. Never look along the spring', f'each one pushes with {coil[0]} to {coil[1]} N', 'link')
-    yes('T01', 'B2. Cable ties off, ONE line at the arrow of each spring, gripper shut', 'look, safety glasses on', 'mechanical/link/BUILD.md, step with the springs', 'link')
+    yes('T01', 'B1. Every spring of the Link locked before it goes in: line of the post over the TWO lines, cable tie round both flanges', 'look, safety glasses on. Never look along the spring', f'each one pushes with {coil[0]} to {coil[1]} N', 'link')
+    yes('T01', 'B2. Cable ties off, line of the post over the ONE line at each spring (WORK), gripper shut', 'look, safety glasses on', 'mechanical/link/BUILD.md, steps 12 and 13', 'link')
     steps = 'mechanical/rail/steps.json'
     pulled = grab(steps, r'Pull every bare spring plug once with (\d+) N', 80)
     thick, single, pair = grab(steps, r'thick spring with more than (\d+) N, the thin one with more than (\d+), the pair with more than (\d+)', [40, 22, 60])

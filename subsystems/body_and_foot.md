@@ -38,7 +38,7 @@ Two kinds of load behave differently:
 - **Grip.** Both fingers press against each other. The force closes inside the hand. The shells bend a little and the foot feels nothing.
 - **Push from outside.** The whole push goes down to the foot, and gets a long lever on the way. Example: 50 N sideways at a closed fingertip of Link, <!--=link.tip_closed_mm-->230.8<!--/--> mm above the flange, gives 50 x 0.2308 = 11.5 N m at the flange. That is why a side push is the bad case, and why we say 50 N at most.
 
-The CR3 robot allows 2.35 N m of bending at its flange when it holds a load still. A crash gives more. Set the collision limit of the robot to 150 N or less. For other robots read the manual.
+The CR3 robot allows 2.35 N m of bending at its flange when it holds a load still. A crash gives more. Set the collision limit of the robot to the lowest force that it offers, [SAFETY.md](../SAFETY.md#on-the-robot) says where. For other robots read the manual.
 
 <!-- source: CR3 limit from simulation/mujoco/README.md, Load on the robot -->
 

@@ -16,9 +16,9 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 **Part B, when the springs go in**
 1. **OLGA Link: each spring sits in a cartridge with a lock.** These rules count for every spring, also for the single one in stage 1 of T06.
    - Glasses on. Never look along the spring, never carry it unlocked.
-   - Lock it in a vise: press post and tube together until they stop, turn them until **two lines** stand at the arrow (LOCK). Open the vise slowly. If it moves apart, close the vise again. Then a cable tie round both flanges.
-   - Unlock it only when it lies between its two arms and the 82 mm side of the spring block stands between the knuckles. Cut the cable tie, turn the flanges with two small screwdrivers along the arrow to **one line** (WORK). Fingers stay out of the arms. Pull the block out slowly, the hand closes.
-   - Taking a spring out goes the other way: block in, turn to two lines, cable tie on, then take it out. The pictures are in the [build guide](../../mechanical/link/BUILD.md).
+   - Lock it in a vise, as in step 12 of the [build guide](../../mechanical/link/BUILD.md). The tube has an arrow between one line and two lines, the post has a single line. The place of this single line counts: over the **two lines** is LOCK, over the **one line** is WORK. Put the parts together with the single line two notches beyond the two lines, close the vise until the parts stop, and turn the post along the arrow to the two lines (LOCK). Leave the vise closed and put a long cable tie round both flanges, with 12 mm of slack in the loop. Only then open the vise slowly. Pull the tie tight before you take the spring out of the vise.
+   - Unlock it only when it lies between its two arms, the tested board is plugged into the motor, the robot cable is connected to nothing, and the spring block holds the hand 78 mm open. The front shell is still off, else no screwdriver reaches the lower flange. Hold the lower flange and turn the upper one along the arrow, two notches, until its line stands over the **one line** (WORK). Put the front shell on. Pull the block out slowly by its handle, the hand should creep shut.
+   - Taking a spring out goes the other way: block in, front shell off, turn the line of the post to the two lines, then as under "Change a spring" in [Service](../../mechanical/link/DESIGN.md#service). The pictures are in the [build guide](../../mechanical/link/BUILD.md).
 2. **OLGA Rail:** pull every spring plug once with the force in line B1, on a screw and without a spring. A bad plug then breaks on the bench and not in the gripper. Do not pull the springs that hard, they would stay long. Glasses on.
 3. Line B5 comes **before** any spring is in. With springs in, never move the fingers by hand from the inside.
 4. Do lines B6 and B7 only after stage 1 of T06 has passed, with the board plugged to the motor and the robot cable not connected to anything. The fingers then creep shut if the string slips.
@@ -37,8 +37,8 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 | A5. Supply voltage, nothing connected | multimeter | 23.5 to 24.5 V | more than 28 V is too much for the board |
 | A6. Robot port: pin 5 (gray) to pin 8 (red), tool power on, gripper not connected | multimeter at the free wire ends of the robot cable, red probe on pin 5. **RED IS GND on this cable.** Count the pins, do not trust colors | 23 to 26.5 V | mechanical/common/OLGA_SHARED.md and electrical/olga_board/README.md |
 | A7. Supply: current limit set to 0.1 A, checked with the leads touching | look | yes |  |
-| B1. Every spring of the Link locked before it goes in: TWO lines at the arrow, cable tie round both flanges (Link only) | look, safety glasses on. Never look along the spring | yes | each one pushes with 117 to 169 N |
-| B2. Cable ties off, ONE line at the arrow of each spring, gripper shut (Link only) | look, safety glasses on | yes | mechanical/link/BUILD.md, step with the springs |
+| B1. Every spring of the Link locked before it goes in: line of the post over the TWO lines, cable tie round both flanges (Link only) | look, safety glasses on. Never look along the spring | yes | each one pushes with 117 to 169 N |
+| B2. Cable ties off, line of the post over the ONE line at each spring (WORK), gripper shut (Link only) | look, safety glasses on | yes | mechanical/link/BUILD.md, steps 12 and 13 |
 | B1. Every spring plug pulled once with 80 N on a screw, **without a spring on it** (Rail only) | luggage scale, safety glasses on | yes | mechanical/rail/steps.json. Never pull the springs themselves that hard, they would stay long: thick 40 N at most, thin 22 N, both together 60 N |
 | B2. Closed, both fingers stand the same distance from the body (Rail only) | steel rule | yes | one tooth wrong is 3 mm |
 | B3. No loose screw, all nuts and screws marked with paint | hex key, by hand | yes |  |
@@ -156,7 +156,7 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 
 **Steps**
 1. **A, no power.** The three small modules (XIAO, U2, U4) are out. Measure the ohms.
-2. **B, the plug of the robot cable alone,** not in the board yet.
+2. **B, the plug of the robot cable alone,** not in the board yet. First without power: beep from pin 1 of this plug to the gray wire. No beep means that the thermal fuse in the lead is open. First without power: beep from pin 1 of this plug to pin 5 (gray) of the round plug. No beep means that the thermal fuse in the lead is open.
 3. **C, first power,** modules still out, 24 V with a limit of 0.1 A. If the supply goes into its limit, switch off and look for the short. Q1 must stay cold.
 4. **D, modules one after the other.** Switch off and wait 10 seconds before each one.
 5. **E, brake without a motor.** Robot plug out, motor plug out. Plus of the supply on J2 pin 6, minus on J2 pin 3, limit 0.3 A. Turn the voltage up from 0, not above 8 V. The transistor Q1 must switch on by itself. It gets warm, about 1 W, so only a few seconds.
@@ -168,6 +168,10 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 **If G2 does not feel heavier, do not put springs into the gripper.**
 
 **What gets hot:** Q1 in part E. If Q1 is broken, the resistor R11 gets very hot and the board goes dark. Then switch off, do not touch.
+
+**Once, away from the board: open a thermal fuse on purpose.** You need a spare fuse (E105) and a spare R11 (E33). Work on a ceramic tile, with the window open and glasses on. Bind the fuse onto the resistor with polyimide tape. Connect both in series to the bench supply, 24 V with a limit of 2 A. The fuse must open and stay open when it is cold. Write down the time. Not open after 2 minutes: switch off, the test has failed. The [board page](../../electrical/olga_board/README.md#the-thermal-fuse-in-the-robot-lead) has the details.
+
+**Once, away from the board: open a thermal fuse on purpose.** You need a spare fuse (E105), a second resistor R11 (E33) and polyimide tape (E95). Glasses on, window open, work on a ceramic tile. Bind the fuse onto the resistor as the [board page](../../electrical/olga_board/README.md#the-thermal-fuse-in-the-robot-lead) shows. Connect both in series to the bench supply, 24 V with a limit of 2 A. The fuse must open and stay open when it is cold. Write down the time. Not open after 2 minutes: switch off, the test has failed. Let everything cool for 10 minutes before you touch it.
 
 **Sheet:** `T05_board_on_bench.csv`
 

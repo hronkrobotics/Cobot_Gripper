@@ -87,7 +87,7 @@ The next part needs the lead between motor and board. You make it in the buildin
 
 Follow the pictures: [OLGA Link](mechanical/link/BUILD.md) in <!--=link.steps-->15<!--/--> steps, about <!--=link.build_h-->10<!--/--> hours of work. [OLGA Rail](mechanical/rail/BUILD.md) in <!--=rail.steps-->15<!--/--> steps, about <!--=rail.build_h-->11<!--/--> hours.
 
-The glue needs longer than you do. Epoxy wants 24 hours, and 72 hours before full load. The strong metal glue (Loctite 638) wants a week. Glue early, then do something else.
+The glue needs longer than you do. Epoxy wants 24 hours, and 72 hours before full load. The strong metal glue (Loctite 638) wants 24 hours, without activator. Glue early, then do something else.
 
 **Do not build straight from the first step to the last.** The first run without springs and the brake test come in between, that is steps 10 and 11 of this page. Each guide says at which step to stop. The hand goes on the robot only after that.
 
@@ -95,7 +95,7 @@ The glue needs longer than you do. Epoxy wants 24 hours, and 72 hours before ful
 
 ## 10. First run without springs
 
-Put the hand together without springs. Lay the board beside it. Move the hand by hand from closed to open and back: no rubbing, no hard spot. Then let the motor move it slowly, with the supply limited to 1 A: type `trial rail` or `trial link`. It pushes with 0.3 N m at most, goes once to each end and says `good` or `NOT GOOD` ([first start](software/firmware_ak/README.md#2-first-start-in-safe-steps), part C).
+Put the hand together without springs. In OLGA Link the board is in its place already (step 11), in OLGA Rail it lies beside the hand (step 6). Move the hand by hand from closed to open and back: no rubbing, no hard spot. Then let the motor move it slowly, with the supply limited to 1 A: type `trial rail` or `trial link`. Start with the hand about half open. It pushes with 0.3 N m at most, closes first, then opens, and says `good` or `NOT GOOD`. If it opens first, type `off`: the direction of the motor is wrong ([first start](software/firmware_ak/README.md#2-first-start-in-safe-steps), part C).
 
 Without springs you feel every fault. With springs you do not, and the hand can hurt you. OLGA Link does this run with the printed cam, and once more with the metal one.
 

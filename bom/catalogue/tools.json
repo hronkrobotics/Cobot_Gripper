@@ -345,7 +345,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Link step 5: press the springs. Step 13 of both guides and the tests: hold the foot",
+  "use": "Link steps 12 and 13: press the springs. Step 13 of both guides and the tests: hold the foot",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005009020994519",
@@ -790,7 +790,7 @@
   "unit": "set",
   "status": "tool",
   "owner_has": false,
-  "use": "Link step 5: two small flat ones. Rail step 10: the M2 screws of the board. Board guides: jumpers and terminals",
+  "use": "Link steps 12 and 13: two small flat ones, blade and shaft 2 mm thick. Rail step 10: the M2 screws of the board. Board guides: jumpers and terminals",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005012530430895",
@@ -1389,7 +1389,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Link step 5, step 13 and test T01: holds the locked spring together, round both flanges",
+  "use": "Link steps 12 and 13 and test T01: round both flanges of a locked spring, and round both arms while a set goes into the shell. The build needs 5",
   "first": {
    "supplier": "DigiKey.ca",
    "part_number": "298-1033-ND",
@@ -1648,7 +1648,7 @@
   "unit": "roll",
   "status": "tool",
   "owner_has": false,
-  "use": "T07 and T17: holds the sensors on hot metal, up to 100 °C",
+  "use": "binds the thermal fuse onto R11. T07 and T17: holds the sensors on hot metal, up to 100 °C",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005007518587827",

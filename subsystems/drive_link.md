@@ -58,7 +58,7 @@ An open hand that is **not** parked closes when the power goes. The last half mi
 
 Each spring sits on a printed post and a printed tube that slide into each other. The three parts together are the spring cartridge. Post and tube guide the spring, so it cannot bend out.
 
-**The cartridge holds about 140 N when it is locked. Wear glasses, and lock it before you take it in or out.** Turn the two flanges against each other by about 60 degrees. Two lines show LOCK, one line shows WORK. Put a cable tie round both flanges while the cartridge is outside of the hand.
+**The cartridge holds about 140 N when it is locked. Wear glasses, and lock it before you take it in or out.** Turn the two flanges against each other by about 60 degrees. The post has a single line. Over the two lines of the tube it shows LOCK, over the one line WORK. The cable tie goes round both flanges while the vise is still closed.
 
 <!-- source: mechanical/link/DESIGN.md and steps.json, spring cartridge -->
 
@@ -146,9 +146,11 @@ The two hard wishes were no play and an open hand that needs no power. A cam giv
 - **First: the inner arms, at the shelf that carries the spring.** The spring pushes there all the time. A small corner sees about 17 MPa, also when the hand rests, and we allow 10 MPa for a long load. It does not break at once, but it can creep or crack after weeks. Look at this corner every week. With both fingers on the part, keep to 100 N per finger for a short time. The firmware does not press harder.
 - **One finger alone is the bad case.** If only one finger touches, it takes the whole torque. At 100 N the back shell sees about 31 MPa beside the screws of the motor plate, and we allow 16. It bends for good at 40. At 50 N it is just at our limit. So touch with 30 N or less, and press harder only when the part stands free between both fingers.
 - **Do not press against one finger for a long time.** Held with 70 N the back shell sees about 22 MPa. We allow 10 MPa for a long load. That is reached at about 30 N.
-- **From the side:** at most 50 N at a fingertip. Then the arms and shells are at our limit or up to 10 % above it, the corner at the spring shelf more. At about <!--=fea.link_yield_side_N-->125<!--/--> N the first part bends for good. Set the collision limit of the robot to 150 N or less.
+- **From the side:** at most 50 N at a fingertip. Then the arms and shells are at our limit or up to 10 % above it, the corner at the spring shelf more. At about <!--=fea.link_yield_side_N-->125<!--/--> N the first part bends for good. Set the lowest force limit that the robot offers, see [SAFETY.md](../SAFETY.md#on-the-robot). At 150 N a shell can crack.
 - **The ends of the grooves** hold small rubber strips. They are stops for an accident, not for daily work. At full speed a roller gets 420 to 450 N there, more than its rating of 400 N. The back shell then sees more than its yield point beside the screws of the motor plate and can crack.
 - **Chips.** The rim guard, a soft strip over the disc, keeps most of them off the cam. Work with the fingers down where you can.
+- **Fingertips get caught beside the middle post of the body.** The gap to each inner arm is more than 25 mm wide when the hand is open and about 1.5 mm when it is closed. The arm presses there with about three times the force at the pads.
+- **Fingertips get caught beside the middle post of the body.** The gap to each inner arm is more than 25 mm wide when the hand is open and 1.5 mm when it is closed. The arm presses there with about three times the force at the pads.
 - **A powered open hand is a trap.** If 24 V is on and the motor driver dies, an open hand that is not parked snaps shut in about <!--=link.snap_time_s-->0.18<!--/--> s. Nothing stops that. Keep your hands out. When the robot switches 24 V off, the board brakes the motor and the hand closes slowly, in <!--=link.shut_off_s-->0.49<!--/--> to <!--=link.shut_time_s-->0.73<!--/--> s.
 
 <!-- source: mechanical/link/calc.py TIME, POWER LOSS, CRASH; mechanical/link/DESIGN.md, Strength of the body -->

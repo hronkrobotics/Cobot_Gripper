@@ -62,7 +62,7 @@ Friction holds the part, on two pads:
 
 weight that can hang = 2 x friction x grip force
 
-Example: 30 N per finger and a friction of 0.3, a low value for smooth or oily parts. That is 2 x 0.3 x 30 = 18 N, or 1.8 kg. This is only the point where a part starts to slide while the hand stands still. A robot that starts and stops needs much more grip, so stay far below. Try it with your part, low over a table.
+Example: 30 N per finger and a friction of 0.3, our value for dry plastic. For smooth or oily parts and cardboard take 0.2. That is 2 x 0.3 x 30 = 18 N, or 1.8 kg. This is only the point where a part starts to slide while the hand stands still. A robot that starts and stops needs much more grip, so stay far below. Try it with your part, low over a table. After a power cut or an emergency stop only the springs hold, and that is much less: [how heavy a part may be](../SAFETY.md#how-heavy-a-part-may-be).
 
 <!-- source: friction 0.3 as in mechanical/common/FINGERS.md, bar pull -->
 

@@ -40,7 +40,7 @@
 3. Push the fingertip with 50 N (5.1 kg) in the direction of the sheet for one second, let go. **Never more than 50 N from the side:** the foot of the gripper is the weak point. Push with a block of wood, not with the hand. "from below" means pushing up along the finger.
 4. Open to 100 mm, close to 70 mm, read again (`after_mm`). Five bumps in each direction, 20 in all.
 5. Then look at every joint with a lamp: cracks, white lines, gaps. Look first at the four side screws of the foot and at the metal strips under them. A loose strip must be glued again before you go on. Write it into the notes.
-6. On the robot, only when the bench part was good: robot speed 10 %, collision limit of the robot at 150 N or less, soft foam on the bin wall for the first try.
+6. On the robot, only when the bench part was good: robot speed 10 %, the lowest collision limit that the robot offers, soft foam on the bin wall for the first try.
 
 **Sheet:** `T19_bump.csv`
 
@@ -64,7 +64,7 @@
 
 **You need:** bin about 400 x 300 x 150 mm, the robot at its speed limit for tests, a person at the stop button.
 
-**Safety:** collision limit of the robot 150 N or less. Nobody reaches into the bin or between the fingers while the 24 V are on. First touch with 30 N or less, because one finger may touch alone. Soft Finger 30 N.
+**Safety:** set the lowest collision limit that the robot offers. Nobody reaches into the bin or between the fingers while the 24 V are on. First touch with 30 N or less, because one finger may touch alone. Soft Finger 30 N.
 
 **Steps**
 1. Put the ten parts into a bucket, shake it, tip it into the bin. Do not sort anything by hand.
@@ -82,9 +82,9 @@
 
 | Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
-| Parts picked at the first try | % | 99 +/-10 | 100 +/-10 | below 75 | Simulated. simulation/mujoco, share of grips that worked, other parts, study version, not the final design. A rough hint only |
+| Parts picked at the first try | % | 99 +/-10 | 100 +/-10 | below 75 | Simulated. Rail: simulation/mujoco, share of grips that worked, other parts, study version, not the final design. A rough hint only. Link: simulation/mujoco, share of grips that worked, other parts, design in mechanical/link as it was on 2026-12-25 16:20. A rough hint only |
 
 | Good to know before you start | Unit | Rail | Link | Where from |
 |---|---|---|---|---|
-| Parts that came out of the bin at all | % | 84 | 77 | Simulated. simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above |
+| Parts that came out of the bin at all | % | 84 | 78 | Simulated. simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above |
 <!-- end -->

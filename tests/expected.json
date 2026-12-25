@@ -753,7 +753,7 @@
     "accept": 10,
     "stop": 75,
     "kind": "simulated",
-    "source": "simulation/mujoco, share of grips that worked, other parts, study version, not the final design. A rough hint only"
+    "source": "simulation/mujoco, share of grips that worked, other parts, design in mechanical/link as it was on 2026-12-25 16:20. A rough hint only"
    }
   },
   "wear_play": {
@@ -988,7 +988,7 @@
     "source": ""
    },
    {
-    "item": "B1. Every spring of the Link locked before it goes in: TWO lines at the arrow, cable tie round both flanges",
+    "item": "B1. Every spring of the Link locked before it goes in: line of the post over the TWO lines, cable tie round both flanges",
     "how": "look, safety glasses on. Never look along the spring",
     "unit": "1 = yes",
     "low": 1,
@@ -997,12 +997,12 @@
     "only": "link"
    },
    {
-    "item": "B2. Cable ties off, ONE line at the arrow of each spring, gripper shut",
+    "item": "B2. Cable ties off, line of the post over the ONE line at each spring (WORK), gripper shut",
     "how": "look, safety glasses on",
     "unit": "1 = yes",
     "low": 1,
     "high": 1,
-    "source": "mechanical/link/BUILD.md, step with the springs",
+    "source": "mechanical/link/BUILD.md, steps 12 and 13",
     "only": "link"
    },
    {
@@ -2067,7 +2067,7 @@
    "text": "Parts that came out of the bin at all",
    "unit": "%",
    "rail": 84,
-   "link": 77,
+   "link": 78,
    "kind": "simulated",
    "source": "simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above"
   },

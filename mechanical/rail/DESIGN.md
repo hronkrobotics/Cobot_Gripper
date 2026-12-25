@@ -52,7 +52,7 @@ All numbers of the drive, and how they were found: `calc.py`, `motion.json`.
 - **More than 2.43 N m only when both fingers touch.** 4.4 N m on one finger alone leaves only 1.1 against yield in the metal jaw, 2.43 N m leave 1.7.
 - **The printed fingers** keep a factor of 2 up to 100 N for a short time and 80 N for a long time (`common/FINGERS.md`). The motor can do more: 150 N short, 95 N for ever with a wide open hand. At 150 N the finger sees 12 of the 16 MPa we allow. One finger alone reaches 16 MPa at about 208 N. When only one finger is blocked it gets the motor and **both** springs: the spring of the free jaw pushes on it through the gear. So the firmware uses `torque_limit_one_printed_finger` in `motion.json`: 2.07 N m closed, 1.23 wide open. A normal grip of 100 N with both fingers needs only 2.01 and 1.17 N m, so this limit can always be on.
 - **Holding for hours:** 62 N closed, 71 at 40 mm, 80 from about 80 mm on (`grip` in `motion.json`). Below that the heat of the motor is the limit, above it the printed finger. The firmware warns, it never lets go by itself.
-- **Sideways:** set the collision limit of the robot low. Our own limit for the plastic is reached at about 55 N on one fingertip, at the lower round corner of the side window.
+- **Sideways:** set the lowest force limit that the robot offers, see [SAFETY.md](../../SAFETY.md#on-the-robot). It can still be too high, and 150 N can crack a shell. Our own limit for the plastic is reached at about 55 N on one fingertip, at the lower round corner of the side window.
 - **Slow near the ends.** In the last 5 mm before both ends the motor may turn with 30 rpm and 2.4 N m at most, homing with 10 rpm (`near_the_stops` in `motion.json`). A full speed hit (680 N) can crack the wall behind the open stop, so this slow zone in the firmware is a part of the design. With it the stop gets about 160 N.
 
 ## Strength of the body
@@ -194,7 +194,7 @@ The order numbers for shopping are in `bom/olga_rail.csv`, that list counts. Thi
 
 **Wires:** a 6 pin and a 4 pin JST XH plug with wires (E12, E13, E15 in the parts list), shrink tube. The cut lengths are in step 5.
 
-You also need: Loctite 638 (gear on its hub, one day of rest, no activator), Loctite 243 (screws in metal), Loctite 222 (long screws, four side screws), slow two-part epoxy (metal strips), super glue (rubber stops), a little grease. Hex keys 1.5 (three of them), 2, 2.5 and 4 mm, soldering iron for the inserts, a steel ruler, a caliper, a glass plate, a luggage scale, a bench supply 24 V.
+You also need: Loctite 638 (gear on its hub, one day of rest, no activator), Loctite 243 (screws in metal), Loctite 222 (four side screws), slow two-part epoxy (metal strips), super glue (rubber stops), a little grease. Hex keys 1.5 (three of them), 2, 2.5 and 4 mm, soldering iron for the inserts, a steel ruler, a caliper, a glass plate, a luggage scale, a bench supply 24 V.
 
 ## Order of assembly
 

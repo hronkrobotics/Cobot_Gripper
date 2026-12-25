@@ -18,14 +18,14 @@ Words used here: the **front** is the side with the word OLGA, the **rear** the 
 - **Arms.** Each finger hangs on two parallel arms, so it stays upright all the way. It moves on an arc: the fingertip drops 20 mm between closed and 140 mm. The robot program must follow this.
 - **Springs.** One spring between the two arms of each side closes the hand. When the power is lost, it still holds with about 25 N.
 - **Careful: without power an open hand closes by itself.** It takes 0.1 to 0.3 s, with 240 mm/s per finger in the usual case and up to 1000 mm/s if the motor wires are cut (calculated). The board is meant to brake this to about 50 to 80 mm/s (simulated by the board team, not tested). Keep your fingers out.
-- **Parking.** The last 5 degrees of the cam are round. There the hand stays open without power and without heat. Parking rests the motor, it does not protect your fingers. Before you reach in, put a block between the knuckles, 5 mm smaller than their gap. Then switch the power off. Then reach in.
+- **Parking.** The last 5 degrees of the cam are round. There the hand stays open without power and without heat. Parking rests the motor, it does not protect your fingers. Before you reach in, put a block between the knuckles, 5 mm smaller than the opening. Then switch the power off. Then reach in.
 - **Body.** Two printed shells carry everything. They meet in one plane. The front is plain, no screws. All arms turn in ball bearings that sit in both shells.
 - **Foot.** A metal plate stays on the robot. The gripper goes over it and is held by four screws from the two narrow sides. Round each of them a small aluminum strip is glued into the shell, so the screw pulls on metal. OLGA Rail fits on the same plate, uses the same board, motor, cable and fingers.
 
 ## Rules for the robot program
 
 1. **First touch with 30 N or less per finger** (that is what our programs do by default). More only when the part stands free between both fingers.
-2. **Set the collision limit of the robot to 150 N or less.** One finger alone is good for 100 N. At 200 N the shells are near their end, see below.
+2. **Set the collision limit of the robot to the lowest force that it offers.** The body is made for 50 N from the side at a fingertip. By the strength runs a printed shell starts to yield at about 125 N, and 150 N can crack it.
 3. **Wait parked at 140 mm, or at 60 mm or less.** In between the motor holds against the springs and gets too warm in the long run.
 4. **Slow near the ends.** Less than 5 mm open, and in the last 5 degrees before each end of the groove: 30 rpm at most, 1.9 N m at the closed end, 0.5 N m at the open end, 10 rpm while it looks for its zero. Then a mistake only squeezes the rubber strips (5.9 N m at the gear, it may see 7). At 150 rpm it would be 32 N m. The numbers stand in `motion.json` under `near_the_stops`.
 5. The hand grips with the motor up to 134 mm. Wider than that only the springs grip.
@@ -68,9 +68,9 @@ Both shells together with the motor plate and the four foot strips, finite eleme
 
 All of them pull along the layers. Right at sharp inside corners the method has no true value, these places are left out of the table.
 
-**A robot can push harder than the shells like.** In its normal safety setting a UR e-Series stops at about 150 N, and a CR3 cannot push 200 N sideways. That is why the 200 N line is there, and why rules 1 and 2 above matter. The torque limit in the firmware protects the metal and the ball bearings, not the plastic: with full torque on one finger alone its tip gets 180 to 207 N. `motion.json` holds the torque that puts 100 N on one finger (`torque_100N_on_one_finger`).
+**A robot can push harder than the shells like.** The picture in the UR e-Series handbook shows a tool force limit of 150 N, and that can already crack a shell. That is why rules 1 and 2 above matter. The torque limit in the firmware protects the metal and the ball bearings, not the plastic: with full torque on one finger alone its tip gets 180 to 207 N. `motion.json` holds the torque that puts 100 N on one finger (`torque_100N_on_one_finger`).
 
-**The front corner of the foot is solved.** The four side screws were the weak place. Now a glued aluminum strip spreads the force of each one, and the lower end of the front shell is higher and rounder. A finer model of this corner gives 7.2 MPa across the layers with 145 N on one screw (limit 8, before it was 9.8 or more). 145 N is what 50 N sideways at the fingertip can do. Look at the glue after every crash.
+**The front corner of the foot is better, but not solved.** The four side screws were the weak place. Now a glued aluminum strip spreads the force of each one, and the lower end of the front shell is higher and rounder. With 50 N at a fingertip the plastic sees about 6 MPa across the layers in this corner (limit 8). With 100 N on one finger alone one side screw takes about 300 N, and the corner sees about 9 MPa. That is above our limit. Look at the glue and at the corner after every bump.
 
 **Do not press a part against one finger for a long time.** Let the robot center the part, so that both fingers carry the same.
 
@@ -86,7 +86,8 @@ Folder `bench/`, scripts in `tools.py`. They are printed once and do not belong 
 |---|---|---|
 | Arm Jig | 10 | holds both arms of one side while the glue sets, so that they get the same length. Two 5 mm rods are part of it |
 | Pin Gauge | 6 | steps for the pins: 5.85, 1.0 and 0.3 mm |
-| Spring Block | 12 | 82 mm wide for unlocking the springs, 14 mm wide for the lever plates |
+| Spring Block | 47 | wedge with a handle, 79 mm wide, holds the hand 78 mm open while the springs are turned |
+| Hold Block | 11 | 54 mm wide, holds the hand 50 mm open while the springs are locked |
 | Cam Trial | 35, with its supports 42 | the cam in plastic, see below |
 
 Together 86 g of PET-CF and 5 h 40 of printing. Plates: `bench/print/plates/`.
@@ -107,16 +108,16 @@ PET-CF with a 0.4 nozzle, 0.2 layers, 5 walls. Dry the filament. The table in `t
 | Outer Arm Right | 1 | PET-CF | keeps the finger upright | 42 | 4 |
 | Knuckle Seat | 2 | PET-CF | holds the finger | 16 | 5 |
 | Pin Cap | 4 | TPU 95A | closes the hole behind a tip pin | 0.1 | 5 |
-| Spring Post | 2 | PET-CF | guides the spring, locks it | 6 | 5 |
-| Spring Tube | 2 | PET-CF | guides the spring, locks it | 6 | 5 |
+| Spring Post | 2 | PET-CF | guides the spring, locks it | 6 | 12 |
+| Spring Tube | 2 | PET-CF | guides the spring, locks it | 6 | 12 |
 | Lever Cover Left | 1 | PET-CF | mirror image | 2 | 7 |
 | Lever Cover Right | 1 | PET-CF | hides the lever plate | 2 | 7 |
 | Front Shell | 1 | PET-CF | holds the front pivots and the front pair of side screws | 78 | 8 |
-| Rim Guard | 1 | TPU 95A | keeps chips off the cam | 2 | 9 |
+| Rim Guard | 1 | TPU 95A | keeps chips off the cam | 2 | 6 |
 | Rear Door | 1 | PET-CF | way out for board and motor | 20 | 11 |
 | USB Flap | 1 | TPU 95A | closes the USB window | 0.6 | 11 |
-| Hard Finger 62 | 2 | PET-CF | finger | 37 | 12 |
-| TPU Pad 62 | 2 | TPU 95A | grip face | 4 | 12 |
+| Hard Finger 62 | 2 | PET-CF | finger | 37 | 9 |
+| TPU Pad 62 | 2 | TPU 95A | grip face | 4 | 9 |
 | Centring Ring | 1 | PET-CF | centers the plate on the robot | 2 | 14 |
 
 **Before the big parts:**
@@ -162,15 +163,15 @@ Drawings and STEP files: `python cadkit/drawing.py link` writes `drawings/`. Rea
 | Dowel pin 5 x 36, hardened | 4 | JLCMC BACA-M1G1-D5-L36, shaft 5 g6, hardened | 5 |
 | Melt-in insert M5 | 2 | McMaster 94459A775 | 5 |
 | Shim 5 x 7 x 0.5 | 8 | AliExpress 1005001878233881, M5 x 7 x 0.5 (or 1005002301164770) | 5, 7 |
-| Spring, 24.8 x 101.6, 2.8 N/mm | 2 | McMaster 9657K517 | 5 |
+| Spring, 24.8 x 101.6, 2.8 N/mm | 2 | McMaster 9657K517 | 12 |
 | Stop Strip, rubber | 4 | McMaster 1376N13, neoprene 60A, 1/16 inch (1.6), self adhesive: cut 4.4 x 7 | 6 |
 | Bearing 695ZZ, 5 x 13 x 4, metal shields, the two rollers | 2 | AliExpress 32819517870, 695ZZ, pack of 10 (2 are used, the rollers. Metal shields turn easier than seals) | 7 |
 | Screw M2.5 x 5, countersunk | 2 | McMaster 91294A012, black | 7 |
 | Screw M4 x 10, countersunk | 10 | McMaster 91294A190 | 7, 15 |
 | Screw M3 x 50, countersunk | 2 | AliExpress 32800975883, option 10.9 class steel, M3 x 50, black (or McMaster 92125A151, stainless: paint the head black) | 8 |
 | Board | 1 | OLGA board, electrical/olga_board | 10 |
-| Washer M5 | 2 | DigiKey H769-ND | 12 |
-| Screw M5 x 16, cap head | 2 | McMaster 91290A232 | 12 |
+| Washer M5 | 2 | DigiKey H769-ND | 9 |
+| Screw M5 x 16, cap head | 2 | McMaster 91290A232 | 9 |
 | Dowel pin 6 x 12, hardened | 1 | McMaster 98380A149 (single) | 14 |
 | Screw M6 x 10, low head | 4 | McMaster 93070A141 | 14 |
 
@@ -183,8 +184,8 @@ Drawings and STEP files: `python cadkit/drawing.py link` writes `drawings/`. Rea
 The cam decides if the hand works. So:
 
 1. Print the Cam Trial. Its grooves are 13.3 wide, because printed walls are rough. It needs supports under the disc.
-2. Do steps 5 to 8 with it. Leave the two springs, posts and tubes out. Use at most 0.3 N m motor torque. Do not put a hard part between the fingers.
-3. Turn it by hand from closed to open and back. Nothing may rub or jam. Look at the rim guard, the lever plates and the shell. The front shell comes off again, so do not glue its bearings yet.
+2. Do steps 5 to 11 with it. Leave the two springs, posts and tubes out. Use at most 0.3 N m motor torque. Do not put a hard part between the fingers.
+3. Turn it by hand from closed to open and back. Nothing may rub or jam. Look at the rim guard, the lever plates and the shell. The front shell comes off again, its glued bearings slide off the pins.
 4. Measure the opening at closed, 70 and 140 mm. Both knuckles must stay equally far from the middle, within 1 mm.
 5. Only then order the metal cam.
 
@@ -198,14 +199,14 @@ The long text with tools, torque and warnings is in `steps.json`, the build guid
 2. **Make the two leads, robot cable into the shell.**
 3. **Motor, motor plate, motor plug.**
 4. **Pins and bearings into the arms.**
-5. **Knuckles and springs, arm sets into the shell.**
-6. **Cam on the motor.**
+5. **Knuckles, arm sets into the shell.**
+6. **Cam on the motor, rim guard.**
 7. **Lever plates with rollers.**
 8. **Front shell.**
-9. **Rim guard.**
+9. **Fingers, first check by hand.**
 10. **Board.**
-11. **Rear door and USB flap.**
-12. **Fingers.**
+11. **Rear door, USB flap, trial run.**
+12. **Metal cam, first spring.**
 13. **First tests on the bench.**
 14. **Robot plate on the robot.**
 15. **Gripper onto the robot plate.**
@@ -220,11 +221,11 @@ It cannot be put together the wrong way round without being noticed:
 - The two lever plates are equal until you cut the countersinks. Lay them down as a mirror pair first.
 - **Not protected:** the two finger seats are equal, so fingers fit on both sides (that is wanted). The gripper also fits on the robot plate turned by 180 degrees. Rule: the cable leaves on the side of the robot plug.
 
-An assembly check in CAD (`assembly.py`) pulls every group out in this order. Nothing hits, except the rim guard: it is soft and must snap over two lips of 0.35 mm.
+An assembly check in CAD (`assembly.py`) pulls every group out in this order. Nothing hits, except the rim guard, because the script still puts it in last and from above. In the build order it goes in from the front before the lever plates. That was moved in the CAD apart from the script, with the hand 45 to 55 mm open, and it is free.
 
 ## Service
 
-**Every week:** brush chips out of the arms and springs, blow only outward, and look at the glue of the four foot strips. Look at both springs, too: ONE line must stand at the arrow. Between 74 and 88 mm open only friction keeps a cartridge from turning to LOCK. It should not happen (we expect less than 1 degree of twist there, it needs much more), but nobody has tried it.
+**Every week:** brush chips out of the arms and springs, blow only outward, and look at the glue of the four foot strips. Look at both springs, too: the line of the upper flange must stand over the ONE line. Between 74 and 88 mm open only friction keeps a cartridge from turning to LOCK. It should not happen (we expect less than 1 degree of twist there, it needs much more), but nobody has tried it.
 
 **Do not store a locked spring for days.** The small lugs of the lock are printed, and the spring pulls across their layers (about 7 MPa, our limit for a long time is 5). Lock it just before you use it.
 
@@ -238,23 +239,24 @@ An assembly check in CAD (`assembly.py`) pulls every group out in this order. No
 3. Unplug motor and robot cable. Pull the board out to the rear, it slides in rails. The drive is not touched.
 
 **Change the motor**
-1. Gripper off the robot, rear door off. The motor plug stays on the motor, unplug its lead at the board.
-2. Rim guard out, two M3 x 50 at the rear out, pull the front shell off to the front. The arms stay in the rear bearings.
-3. Take the right lever cover and lever plate off, one screw of the motor ring is behind it.
-4. First the three screws of the motor ring, through the holes in the cam: they show when the hand stands about 139, 69.5 and 1.5 mm open. The three screws of the cam come last, the cam stays between the rollers.
-5. Pull the motor out to the rear. Arms and springs stay where they are.
+1. Do steps 1 to 7 of "Change a spring" below, until both springs are out. Without the motor nothing brakes the arms, so no spring may be in. The cam and both arm sets are off then, too.
+2. Take rear door and board out, as in "Change the board" above.
+3. Cut the cable tie of the motor lead and pull the plug straight off the motor.
+4. Take the three M3 x 8 of the motor plate out and slide the motor with its plate out to the front. This is step 3 of the build guide the other way round.
+5. Take the motor plate off. Check and set up the new motor like the first one (T02).
+6. Put the hand together again as in steps 3, 6, 7 and 10 to 13 of the build guide, with the trial run before the first spring. Nothing has to be glued again.
 
 **Change a spring** (eye protection)
 1. Gripper off the robot, robot cable connected to nothing. The motor stays plugged into the board, so that the brake can work.
 2. Lay the hand on its back on two wood blocks, 50 mm high. Pull the fingers apart to about 60 mm with two loops of string. Push the spring block in from the front, nose first, until its stop touches the arms. It holds the hand 78 mm open. Your fingers stay on its handle.
 3. Two M3 x 50 at the rear out, pull the front shell off to the front. With the shell on, no screwdriver reaches the lower flange.
-4. Lock BOTH springs: hold the lower flange with one screwdriver, 2 mm thick, and turn the upper one with another against the arrow, two notches, until TWO lines stand at the arrow (LOCK).
+4. Lock BOTH springs: hold the lower flange with one screwdriver, 2 mm thick, and turn the upper one with another against the arrow, two notches, until its line stands over the TWO lines (LOCK).
 5. Pull the spring block out by its handle. The hand stops at about 60 mm. Push the arms together from outside to 50 mm, put the hold block between the knuckles and two strong rubber bands round both.
-6. Take covers and lever plates off, and put a long cable tie (292 x 4.8 mm) tightly round both arms of each side. Only then take rim guard and cam off.
+6. Take covers and lever plates off. From here on nothing brakes the hand, only the locks hold the springs. Put a long cable tie (292 x 4.8 mm) tightly round both arms of each side at once. Then take rim guard and cam off.
 7. Take rubber bands and hold block off and pull the arm set out to the front. On the table put a new cable tie round both arms, with 20 mm of slack, and cut the tight one. Swing the outer arm out and put a long cable tie round both flanges of the spring. Then cut the loose tie, open the arms and take the spring out.
-8. Unlock the spring only in a vise. It pushes with 117 to 169 N. Put the new one in as in steps 12 and 13 of the build guide.
+8. Open the lock only in a vise that opens at least 115 mm. Set the spring in with its cable tie on, and close the vise until the parts stop. Cut the tie. Turn the post against the arrow, two notches beyond the TWO lines. Now open the vise slowly, the spring pushes with about 150 N and gets 50 mm longer. Put the new one in as in steps 12 and 13 of the build guide.
 
-**Change a finger:** open the hand with the string loops and the spring block, as in steps 1 and 2 above. Long 4 mm hex key from the tip side, one M5 x 16. The new finger has its key in the groove. 0.55 N m and not more, the plastic under the washer is the limit. Again after one day.
+**Change a finger:** open the hand with the string loops and the spring block, as in steps 1 and 2 above. Long 4 mm hex key from the tip side, one M5 x 16. The new finger has its key in the groove. 0.55 N m and not more, the plastic under the washer is the limit. Then pull the spring block out slowly by its handle. Tighten again after one day.
 
 ## The look
 

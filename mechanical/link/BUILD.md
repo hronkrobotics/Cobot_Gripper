@@ -39,15 +39,17 @@ flowchart LR
 
 Each box must be good before you go on to the next one.
 
-1. **Printed cam, no springs.** These are steps 1 to 11. First you move the hand by hand over its whole way. Nothing may rub or jam. When the board is in, the motor does the same: type `trial link`. It pushes with 0.3 N m at most, turns once to each end and tells you the tightest place ([how to](../../software/firmware_ak/README.md), part 2). Then order the metal cam.
+1. **Printed cam, no springs.** These are steps 1 to 11. First you move the hand by hand over its whole way. Nothing may rub or jam. When the board is in, the motor does the same: type `trial link`. It pushes with 0.3 N m at most, closes first, then opens, and tells you the tightest place ([how to](../../software/firmware_ak/README.md), part 2). Then order the metal cam.
 2. **Metal cam, one spring.** This is step 12. The metal cam runs once without springs. Then the spring of **one** side goes in. The board stays plugged into the motor all the time. In step 13 you do stage 1 of the [brake test](../../tests/protocols/2_brake_and_size.md), without power. The hand must creep shut, not snap.
 3. **Both springs.** Only when stage 1 of the brake test has passed, go on with step 13 and put in the second spring. Lock the first one again before you take anything off.
 
 The pictures show the metal cam from step 6 on. You use the printed cam there. Between the rounds the hand comes apart again: the pins of the arms are not glued into the bearings of the shells, they slide out.
 
+**How to read the lock.** Each spring sits on a printed post inside a printed tube. The edge of the tube has an arrow, with ONE line on one side of it and TWO lines on the other. The edge of the post has a single line. Only the place of this single line counts: over the TWO lines the spring is on LOCK, over the ONE line it is on WORK. In the hand the post is the upper flange and the tube the lower one.
+
 **What holds a spring, at every moment.** A spring is locked, or a block holds the arms, or the closed hand is at its end.
 
-| When | The spring shows | What holds it |
+| When | The line of the post stands over | What holds it |
 |---|---|---|
 | From the vise until it lies between its arms | TWO lines, LOCK | the lock, and a long cable tie round both flanges |
 | While its arms go into the shell | TWO lines, LOCK | the lock, and a long cable tie round both arms |
@@ -66,7 +68,7 @@ In a finished set of arms there is no room to put the cable tie round the flange
 - [ ] All bought parts for OLGA Link from the [parts list](../../bom/README.md), or from the short list [olga_link.csv](../../bom/olga_link.csv).
 - [ ] The controller board, soldered and tested alone: [on the PCB](../../electrical/olga_board/BUILD_PCB.md) or [on perfboard](../../electrical/olga_board/BUILD_PERFBOARD.md), then tests 1, 3, 4 and 5 of the build page. **Test 6 comes when you have made the motor lead in step 2, before step 3 plugs it into the motor.** It shows which contact is plus. Swapped, it kills the motor.
 - [ ] The motor, turned by hand with a meter on its plug. It showed 2.6 V or more. **At 0 V the brake cannot work: do not go on.** See T02 in the [first tests](../../tests/protocols/1_before_power.md#t02-motor-alone).
-- [ ] The limits of the motor, set once with the PC tool of the maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz. See [first start](../../software/firmware_ak/README.md#2-first-start-in-safe-steps).
+- [ ] The limits of the motor, set once with the PC tool of the maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz, timeout about 100 ms. See [first start](../../software/firmware_ak/README.md#2-first-start-in-safe-steps).
 - [ ] The bench tools below, printed.
 
 <!-- source: 2.6 V: tests/protocols/1_before_power.md, T02 A1. Limits: software/firmware_ak/README.md, part 2 -->
@@ -118,7 +120,7 @@ Print the [test coupon](../print_coupon/README.md) before these. They are small,
 | Tool | What it is for |
 |---|---|
 | **Cam Trial** | The trial cam: a printed cam disc for round 1. Its grooves are a little wider than those of the metal cam. Never use it with springs or for work |
-| **Spring Block** | A flat wedge with a long handle. It opens the hand to 78 mm and holds the knuckles 82 mm apart while you turn the springs from LOCK to WORK or back. You hold it by the handle, so no hand comes between the knuckles |
+| **Spring Block** | A flat wedge with a long handle. It opens the hand to 78 mm and holds it there while you turn the springs from LOCK to WORK or back. Its sides are straight, so it slides out without a jerk. You hold it by the handle, so no hand comes between the knuckles |
 | **Hold Block** | A small block, 54 mm wide. It holds the hand 50 mm open while there is no spring in it, or a locked one |
 | **Arm Jig** | Holds both arms of one side while the glue sets, so the pins stand at the right distance and square |
 | **Pin Gauge** | Shows how far each pin stands out of its part |
@@ -145,7 +147,9 @@ To make the print files:
 - A straight rod of 8 mm and two of 5 mm, about 70 mm long.
 - Vise that opens at least 115 mm, two small flat screwdrivers with blade and shaft 2 mm thick, steel ruler, side cutter, wire stripper, caliper, luggage scale, multimeter.
 - Slow two-part epoxy, Loctite 638, 243 and 222, super glue, grease, clear varnish.
-- Two wood blocks, 50 mm high or more, strong rubber bands, strong string, long cable ties 292 x 4.8 mm.
+- Two wood blocks, 50 mm high or more, strong rubber bands, strong string, five long cable ties 292 x 4.8 mm, polyimide tape 5 mm wide.
+- 24 V bench supply with a current limit, a USB cable with its 5 V wire cut, long pliers.
+- For the brake test a stick 100 mm long, a foam block 60 mm wide, and a phone for slow motion video.
 - Safety glasses, a dust mask, nitrile gloves for epoxy and Loctite. No gloves at the drill press.
 - A second person for step 13. Alone, tie one string to a fixed hook.
 
@@ -214,7 +218,7 @@ About 90 minutes.
 | 2 | Cable Grommet | 1 | printed, TPU 95A, [file](print/stl/Cable_Grommet.stl) |
 | 3 | Cable tie 2.5 x 99 | 2 | [DigiKey 298-1040-ND](https://www.digikey.ca/en/products/detail/panduit-corp/PLT1M-C0/280053), list no. E38 |
 
-**Tools:** soldering iron, shrink sleeve, wire stripper, side cutter, meter, luggage scale.
+**Tools:** soldering iron, shrink sleeve, long nose pliers, polyimide tape, wire stripper, side cutter, meter, luggage scale.
 
 > [!WARNING]
 > In the robot cable RED IS GROUND and gray is +24 V. CubeMars does not say which motor contact is plus, so the lead does not go onto the motor before test 6 of the next step. Plus and minus swapped kills the board or the motor.
@@ -224,13 +228,21 @@ About 90 minutes.
 3. It is 105 mm long, from the back of the motor plug to the top of the white board plug.
 4. Robot cable: cut it to about 450 mm from its round plug, then take 45 mm of the jacket off the bare end.
 5. Push this end from outside through the rear wall, put the grommet on, and pull 200 mm through so that you can work beside the shell.
-6. Solder a crimped plug wire, cut to 40 mm, to every wire you need and put a shrink sleeve over each joint.
-7. Between pin 1 and the gray wire goes the one-time thermal fuse, made ready and soldered as electrical/olga_board/README.md says.
-8. Too much heat opens it, so beep through it at the end.
-9. Robot plug, 4 pins: 1 is gray (24 V), 2 is RED (GND), 3 is white (A), 4 is brown (B).
-10. Motor plug, 6 pins: 1 is CAN H, 2 is CAN L, 3 and 4 are GND, 5 and 6 are 24 V.
-11. Insulate the four other robot wires one by one.
-12. Pull the cable back until its jacket ends 28 mm inside the wall, press the grommet in, and tie the cable to its saddle with two cable ties.
+6. Solder a crimped plug wire, cut to 40 mm, to the red, the white and the brown wire and put a shrink sleeve over each joint.
+7. The gray wire is different, the one-time thermal fuse goes in between.
+8. Cut both leads of the fuse to 30 mm and fold one of them back along its body.
+9. Solder the straight lead to the crimped wire of pin 1, also 40 mm long.
+10. Solder the folded lead to one more wire of 40 mm, and this wire to the gray one.
+11. Touch each joint of the fuse for 3 seconds at most, else it opens.
+12. The page electrical/olga_board/README.md shows every move.
+13. Between pin 1 and the gray wire goes the one-time thermal fuse, made ready and soldered as electrical/olga_board/README.md says.
+14. On the plug side it has 40 mm of wire, on the gray side 80 mm.
+15. Touch each joint of the fuse for 3 seconds at most, too much heat opens it.
+16. Beep through it at the end.
+17. Robot plug, 4 pins: 1 is gray (24 V), 2 is RED (GND), 3 is white (A), 4 is brown (B).
+18. Motor plug, 6 pins: 1 is CAN H, 2 is CAN L, 3 and 4 are GND, 5 and 6 are 24 V.
+19. Insulate the four other robot wires one by one.
+20. Pull the cable back until its jacket ends 28 mm inside the wall, press the grommet in, and tie the cable to its saddle with two cable ties.
 
 **Check:** The meter beeps from each contact to the right wire and to no other, and from pin 1 through the thermal fuse to the gray wire. Pull the cable with 50 N on a luggage scale, it does not move in its ties.
 
@@ -253,12 +265,12 @@ The same from the rear: the plug goes straight onto the motor, the tie holds its
 | 5 | M3 x 8 countersunk screw | 3 | [McMaster-Carr 91294A128](https://www.mcmaster.com/91294A128/), list no. S05 |
 | 6 | M2.5 x 8 countersunk screw | 3 | [McMaster-Carr 91294A035](https://www.mcmaster.com/91294A035/), list no. S03 |
 
-**Tools:** 1.5 mm hex key, 2 mm hex key, Loctite 243, CubeMars PC adapter, side cutter.
+**Tools:** 1.5 mm hex key, 2 mm hex key, Loctite 243, CubeMars PC adapter, 24 V bench supply with a current limit, USB cable with its 5 V wire cut, meter, side cutter.
 
 > [!WARNING]
 > Never longer screws than M2.5 x 8 here: the holes in the motor are 5 mm deep, the screws go in about 4.75. Only the last 1.7 mm have a thread, so do not tighten more. Put each screw through the plate first: what stands out must be 0.1 mm less than the depth of its hole, else grind the tip. A screw that stands on the bottom feels tight and holds nothing. Then count the turns by hand: 3.5 or more.
 
-1. First set two limits in the PC tool of the motor maker: phase current 2.3 A, bus current 1.5 A (see software/firmware_ak/README.md).
+1. First set the motor in the PC tool of its maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz, timeout about 100 ms (see software/firmware_ak/README.md, part 2, A).
 2. Screw the motor plate to the front ring of the motor with three M2.5 x 8.
 3. Slide both into the back shell from the front, the socket of the motor low on the side of the USB window.
 4. Look from the rear: when the gap between motor and round opening is the same all round, about 0.7 mm, fix the plate with three M3 x 8.
@@ -266,7 +278,16 @@ The same from the rear: the plug goes straight onto the motor, the tie holds its
 6. Do test 6 of electrical/olga_board/README.md with the motor lead now, it tells which contact is plus.
 7. Switch the 24 V off and wait 10 seconds.
 8. Only then push the lead straight onto the motor, later nobody can reach the plug.
-9. Tie its wires to the small wedge on the side wall, head of the tie to the rear, and lead them under the motor to the other side.
+9. Do part G of test T05 now (tests/protocols/1_before_power.md), with the tested board beside the shell.
+10. In its line G2 the board gets no power, and the motor must feel clearly heavier when you turn it fast by hand.
+11. If it does not, the brake does not work, and no spring may go into this hand.
+12. In its line G6 turn the motor disc counterclockwise, seen from the front: the angle must grow.
+13. If it falls, stop and do part 2, B5 of software/firmware_ak/README.md first.
+14. Then switch the 24 V off, wait 10 seconds and take the board off the lead.
+15. Leave the other end of the lead in the board beside the shell, and do part B, only listen, of the first start in software/firmware_ak/README.md.
+16. It shows that the angle grows in the right direction.
+17. Switch the 24 V off, wait 10 seconds and pull the lead out of the board.
+18. Tie its wires to the small wedge on the side wall, head of the tie to the rear, and lead them under the motor to the other side.
 
 **Torque:** M2.5 in the motor: only 0.25 N m. M3 of the motor plate: 0.4 N m, only when the metal rests on the brass.
 
@@ -309,7 +330,7 @@ The outer arm of the same side: two pins, two bearings. The other side is its mi
 7. Run an 8 mm drill by hand through the front and the rear pin hole of every arm in one pass.
 8. Try the hex sleeves in their holes, they must slide in, else file the holes.
 9. Put on nitrile gloves.
-10. Glue three into each inner arm: screw the lever plate on lightly with its M4 screws, push an 8 mm rod through plate and rear pin hole, and let the epoxy set like this.
+10. Glue three sleeves into each inner arm: screw the lever plate on lightly with its M4 screws, push an 8 mm rod through plate and rear pin hole, and let the epoxy set like this.
 11. Next day take the plates off and glue in their pins with Loctite 638: 8 x 12 stands 0.3 mm out at the rear, 5 x 10 stands 1.0 mm out in front, where the countersinks are.
 12. Glue the 8 x 24 pins into the arms on the arm jig: one into each inner arm, 5.85 mm out over the flat face of the arm (5.15 mm over the small collar), two into each outer arm down to the stop.
 13. Try the knuckle with one shim dry between the two bearings of every arm tip, it goes in by hand, else sand its flat side.
@@ -513,7 +534,7 @@ About 40 minutes.
 |---|---|---|---|
 | 1 | Board | 1 | [JLCPCB own Gerber file](https://cart.jlcpcb.com/quote), list no. E03 |
 
-**Tools:** clear varnish, tape, polyimide tape, 5 mm wide, meter, 24 V bench supply with a current limit.
+**Tools:** clear varnish, polyimide tape, 10 mm, tape, polyimide tape, cut to strips of 5 mm, tweezers, meter, 24 V bench supply with a current limit.
 
 > [!WARNING]
 > First test the board on the bench, in the order of electrical/olga_board/README.md. Never push a plug in or pull it out while the 24 V are on. From now on the motor stays plugged into the board: the brake works only like this.
@@ -525,10 +546,11 @@ About 40 minutes.
 5. Switch the 24 V off and wait 10 seconds.
 6. Now push both plugs into the board: the 4 pin robot plug at the rear, the 6 pin motor plug in front of it.
 7. Bind the thermal fuse onto the resistor R11 with polyimide tape, as electrical/olga_board/README.md says.
-8. Slide the board into its rails.
-9. Lay the spare wire flat above the plugs, away from the motor plate.
+8. Its bent lead must not reach the middle of the holes in row 18, because the cam disc turns there.
+9. Slide the board into its rails.
+10. Lay the spare wire flat above the plugs, away from the motor plate.
 
-**Check:** A USB-C plug goes in through the side window. Both plugs sit home, and the thermal fuse touches R11 along its body.
+**Check:** A USB-C plug goes in through the side window. Both plugs sit home, and the thermal fuse lies firmly on R11. Its bent lead does not reach the middle of the holes in row 18.
 
 ## Step 11: Rear door, USB flap, trial run
 
@@ -550,18 +572,21 @@ The door from inside, with its two inserts and the tongue at the top:
 **Tools:** 2 mm hex key, soldering iron with an M3 insert tip, steel ruler, 24 V bench supply with a current limit, USB cable with its 5 V wire cut.
 
 > [!WARNING]
-> No wire may lie between door and motor. The command trial link is only for a hand without springs.
+> No wire may lie between door and motor. The command trial link is only for a hand without springs. Type silent only in this trial, or when test T07 asks for it.
 
 1. Melt two M3 inserts into the lugs of the door, flush and never deeper.
 2. Hook its tongue in at the top, swing the door shut and fix it from the two narrow sides with M3 x 8.
 3. Its ribs hold the board.
 4. Now the motor moves the hand for the first time, still without springs and with the trial cam.
 5. Lay the hand on the table and keep your hands away from the arms.
-6. Do part C of the first start in software/firmware_ak/README.md: 24 V limited to 1 A, and the command trial link.
-7. The hand turns once to each end.
-8. Then switch the 24 V off, wait 10 seconds, and take the robot cable off the supply and the USB cable out.
-9. Press the USB flap into its window.
-10. Order the metal cam only when the board has said good.
+6. Do part C of the first start in software/firmware_ak/README.md, part B comes from step 3.
+7. With the 24 V off, move the hand by hand to about half open.
+8. Limit the 24 V to 1 A, switch them on, and type the command trial link.
+9. The hand closes first, then it opens.
+10. If it opens first, type off and do part B again.
+11. Then switch the 24 V off, wait 10 seconds, and take the robot cable off the supply and the USB cable out.
+12. Press the USB flap into its window.
+13. Order the metal cam only when the board has said good.
 
 **Torque:** M3 of the rear door: 0.2 N m.
 
@@ -573,7 +598,7 @@ About 120 minutes.
 
 ![Step 12](guide/step_12.jpg)
 
-The spring in its cartridge, left the tube, right the post. In the vise: press, turn to TWO lines (LOCK), put a loose cable tie round both flanges, open the vise slowly, and pull the tie tight before the spring leaves the vise:
+The spring in its cartridge, left the tube, right the post. In the vise: press, turn the line of the post to the TWO lines (LOCK), put a cable tie with 12 mm of slack round both flanges, open the vise slowly, and pull the tie tight before the spring leaves the vise:
 
 ![Step 12](guide/step_12b.jpg)
 
@@ -594,7 +619,7 @@ The gap between the two arms. Through it both screwdrivers reach the flanges, fr
 **Tools:** safety glasses, vise and cloth, spring block and hold block (print them, folder link/bench), two small flat screwdrivers, blade and shaft 2 mm thick, long cable ties, 292 x 4.8 mm, side cutter, strong rubber bands, two wood blocks, 50 mm high or more, hex keys 1.5, 2 and 2.5 mm, Loctite 243, super glue, 24 V bench supply with a current limit, USB cable with its 5 V wire cut.
 
 > [!WARNING]
-> Glasses on from the first spring to the end of step 13. A locked spring holds about 140 N, never look along it. Do this step and stage 1 of the brake test on one day, a locked spring must not wait overnight. Nobody has tried the brake yet: from the moment the spring shows ONE line, no finger goes between the arms or between the fingers of the hand. While a spring is locked, never close the hand below 40 mm, else the spring slips off its studs and jams. If the front shell does not go on by hand, do not hammer: move the arms a little with a wood stick.
+> Glasses on from the first spring to the end of step 13. A locked spring holds about 140 N, never look along it. Do this step and stage 1 of the brake test on one day, a locked spring must not wait overnight. Nobody has tried the brake yet: from the moment the spring is on WORK, no finger goes between the arms or between the fingers of the hand. While a spring is locked, never close the hand below 45 mm, else the spring slips off its studs and jams. If the front shell does not go on by hand, do not hammer: move the arms a little with a wood stick.
 
 1. The metal cam has come, and it runs without springs first.
 2. Switch the 24 V off, wait 10 seconds, take the robot cable off the supply and the USB cable out.
@@ -602,48 +627,64 @@ The gap between the two arms. Through it both screwdrivers reach the flanges, fr
 4. Unscrew the two M3 x 50 and pull the front shell off to the front, its glued bearings slide off the pins.
 5. Put the hold block between the knuckles.
 6. Take off the lever covers, the lever plates, the rim guard and the trial cam.
-7. Put the metal cam on as in step 6, with four new rubber strips, then rim guard, lever plates, covers and front shell.
-8. Take the hold block out, move the hand by hand over its whole way, take the USB flap out, and do the trial run of step 11 once more.
-9. Go on only when the board says good.
-10. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in.
-11. Take off front shell, covers, lever plates, rim guard and cam as before.
-12. Now lock ONE spring, glasses on.
-13. Put spring post, spring and spring tube together and set them into the vise, so that about 8 mm of both flanges stand above the jaws.
-14. Close the vise until the parts stop, then turn the two flanges against each other until TWO lines stand at the arrow (LOCK).
-15. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws.
-16. Close the tie, but leave about 6 mm of slack, because the spring gets 5 mm longer until the lock holds it.
-17. Only now open the vise slowly, until the lock holds and the jaws let go.
-18. Pull the tie tight before you take the spring out of the vise.
-19. Pull the arm set on the side of the USB window out of the shell to the front.
-20. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away.
-21. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand.
-22. Put a second long cable tie loosely round both arms, a little above half their length.
-23. Swing the outer arm back until its lower end is still 20 mm away.
-24. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring.
-25. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight.
-26. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles.
-27. Put the metal cam on, this time with Loctite 243, then the rim guard.
-28. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short.
-29. Put the lever plates and covers on, with Loctite 243.
-30. Leave the front shell off, it would hide the lower flange of the spring.
-31. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them.
-32. Take the rubber bands and the hold block away.
-33. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms.
-34. The last 30 mm go a little harder, then the block sits firmly.
-35. Now the hand stands 78 mm open, and the spring block holds it.
-36. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm.
-37. Turn both flanges together until a notch of the lower one shows in the gap.
-38. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until ONE line stands at the arrow (WORK).
-39. From now on the spring pushes with its full force, and only the spring block holds the hand open.
-40. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block.
-41. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m.
-42. Clamp the foot softly in the vise, with cloth in the jaws.
-43. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper.
-44. The spring closes the hand, and the motor should brake it.
+7. Put the metal cam on as in step 6, with four new rubber strips and still without Loctite, then rim guard, lever plates, covers and front shell.
+8. Take the hold block out, move the hand by hand over its whole way, leave it about half open, take the USB flap out, and do the trial run of step 11 once more.
+9. It must close first again.
+10. Go on only when the board says good.
+11. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in.
+12. Take off front shell, covers, lever plates, rim guard and cam as before.
+13. Now lock ONE spring, glasses on.
+14. Look at the edges of the two flanges first.
+15. The tube has an arrow between ONE line and TWO lines, the post has only a single line.
+16. The line of the post shows how the lock stands.
+17. Over the TWO lines it is on LOCK, over the ONE line it is on WORK.
+18. Put spring post, spring and spring tube together.
+19. Turn the post until its line stands two notches beyond the TWO lines, on the side away from the arrow.
+20. Only like this its two lugs find the open slots of the tube.
+21. Set the parts into the vise, so that about 8 mm of both flanges stand above the jaws.
+22. Close the vise slowly.
+23. If it gets hard at once when the jaws are 80 mm apart, the lugs stand on the edge of the tube, so open the vise and turn the post a little.
+24. Close the vise until the parts stop, the jaws are then about 53 mm apart.
+25. Put the two small screwdrivers into notches above the jaws and turn the post along the arrow, two notches, until its line stands over the TWO lines (LOCK).
+26. There it stops.
+27. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws.
+28. Close the tie, but leave about 12 mm of slack in the loop.
+29. The spring gets nearly 6 mm longer until the lock holds it, and the tie runs along it twice.
+30. A tie that is too short stops the spring in the one place where the lock can still turn open.
+31. Only now open the vise slowly, until the lock holds and the jaws let go.
+32. The tie must still hang loose then, else close the vise again and take a longer loop.
+33. Pull the tie tight before you take the spring out of the vise.
+34. Pull the arm set on the side of the USB window out of the shell to the front.
+35. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away.
+36. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand.
+37. Put a second long cable tie loosely round both arms, a little above half their length.
+38. Swing the outer arm back until its lower end is still 20 mm away.
+39. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring.
+40. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight, until the spring sits firmly on both studs.
+41. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles.
+42. Put the metal cam on, this time with Loctite 243, then the rim guard.
+43. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short.
+44. Put the lever plates and covers on, with Loctite 243.
+45. Leave the front shell off, it would hide the lower flange of the spring.
+46. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them.
+47. Take the rubber bands and the hold block away.
+48. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms.
+49. It gets harder until the wide part lies between the arms.
+50. Now the hand stands 78 mm open, and the spring block holds it by friction.
+51. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm.
+52. Turn both flanges together until the arrow stands in front and a notch of the lower flange shows in the gap.
+53. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until its line stands over the ONE line (WORK).
+54. There it stops.
+55. From now on the spring pushes with its full force, and only the spring block holds the hand open.
+56. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block.
+57. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m.
+58. Clamp the foot softly in the vise, with cloth in the jaws.
+59. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper.
+60. The spring closes the hand, and the motor should brake it.
 
 **Torque:** Cam M2.5: 0.45 N m. Lever plates M4: 1.5 N m. Covers M2.5: about 0.1 N m. M3 x 50: 0.2 N m.
 
-**Check:** The spring shows ONE line at the arrow, and the hand creeps shut until the pads meet. If it snaps shut, stop, leave it closed, and go to the table at the end of this page.
+**Check:** The line of the upper flange stands over the ONE line, and the hand creeps shut until the pads meet. If it snaps shut, stop, leave it closed, and go to the table at the end of this page.
 
 ## Step 13: First tests on the bench
 
@@ -660,25 +701,31 @@ About 180 minutes.
 2. The foot stands softly clamped in the vise, one spring is in, the hand is closed.
 3. Do T01 part B, all lines that need neither the second spring nor the robot plate.
 4. Then do T06 stage 1 with this ONE spring and without any power.
-5. Open the hand with the two loops of string, the stick then holds it, and the hand must creep shut five times.
-6. Only when this stage has passed, the second spring goes in.
-7. Take the hand out of the vise and lay it on its back on the two wood blocks.
-8. Put one loop of string round each finger, and pull the fingers apart to about 60 mm.
-9. A second person holds the foot and pushes the spring block in until its stop, alone you tie one loop to a fixed hook.
-10. Lift the hand by its foot, take the two M3 x 50 out, and pull the front shell off.
-11. Lock the first spring again: hold its lower flange still and turn the upper one against the arrow, two notches, until TWO lines stand at the arrow (LOCK).
-12. Pull the spring block out by its handle, the hand stops by itself at about 60 mm, because the locked spring gets no longer.
-13. Push the arms together from outside to 50 mm, put the hold block between the knuckles and two rubber bands round both knuckles.
-14. Take off covers and lever plates, and put a long cable tie tightly round both arms of the first side, a little above half their length.
-15. Now take off rim guard and cam: from here on nothing brakes the hand, the lock and the cable tie hold the first spring.
-16. Take off rubber bands and hold block, pull both arm sets out to the front, and lay the first one aside.
-17. Lock the second spring and put it into the other arm set exactly as in step 12.
-18. Push both sets into their rear bearings and go on as in step 12, until the spring block is in and the hand stands 78 mm open.
-19. Turn BOTH springs to ONE line (WORK), put the front shell on with its two screws, and pull the spring block out by its handle.
-20. Measure both springs, lines B6 and B7 of T01, with the hand loose on the table.
-21. Then do T07 part A, the first run: home and park.
-22. Then do T06 stages 2 and 3 with both springs.
-23. The pages are tests/protocols/1_before_power.md and tests/protocols/2_brake_and_size.md, each one has a sheet to fill in.
+5. Open the hand with the two loops of string and put the stick in with pliers, as the test page says.
+6. Pull the stick out from 2 m away.
+7. The hand must creep shut five times.
+8. Only when this stage has passed, the second spring goes in.
+9. Take the hand out of the vise and lay it on its back on the two wood blocks.
+10. Put one loop of string round each finger, and pull the fingers apart to about 60 mm.
+11. A second person holds the foot and pushes the spring block in until its stop, alone you tie one loop to a fixed hook.
+12. Lift the hand by its foot, take the two M3 x 50 out, and pull the front shell off.
+13. Lock the first spring again: hold its lower flange still and turn the upper one against the arrow, two notches, until its line stands over the TWO lines (LOCK).
+14. Pull the spring block out by its handle, the hand stops by itself at about 60 mm, because the locked spring gets no longer.
+15. Push the arms together from outside to 50 mm, put the hold block between the knuckles and two rubber bands round both knuckles.
+16. Take off covers and lever plates.
+17. From here on nothing brakes the hand, only the lock holds the first spring.
+18. Put a long cable tie tightly round both arms of the first side at once, a little above half their length.
+19. Then take off rim guard and cam.
+20. Take off rubber bands and hold block, pull both arm sets out to the front, and lay the first one aside.
+21. Lock the second spring and put it into the other arm set exactly as in step 12.
+22. Push both sets into their rear bearings and go on as in step 12, until the spring block is in and the hand stands 78 mm open.
+23. Turn BOTH springs to the ONE line (WORK), put the front shell on with its two screws, hold the hand by its foot, and pull the spring block out slowly by its handle.
+24. The hand must creep shut.
+25. Measure both springs, lines B6 and B7 of T01, with the hand loose on the table.
+26. Then do T07 part A, the first run: home and park.
+27. Then do T06 stages 2 and 3 with both springs.
+28. Parts B and C of T07 come after that.
+29. The pages are tests/protocols/1_before_power.md and tests/protocols/2_brake_and_size.md, each one has a sheet to fill in.
 
 **Check:** The hand creeps shut every time. If it snaps shut even once, stop and take the springs out.
 
@@ -743,7 +790,7 @@ About 10 minutes.
 
 Do this in step 13, when both springs are in and before the first run T07. Power off, robot cable out, the motor plugged into the board. Wear glasses. Open the hand only with the two loops of string. One "no" means: do not switch on.
 
-- [ ] Both springs show ONE line at the arrow (WORK). No cable tie is left on them.
+- [ ] On both springs the line of the upper flange stands over the ONE line (WORK). No cable tie is left on them.
 - [ ] The hand creeps shut by itself from 50 mm when you let the string loops go. Nobody holds it.
 - [ ] The fingers move over the whole way without a hard spot.
 - [ ] The two pads meet over their full length.
@@ -761,7 +808,7 @@ The hand is not on the robot yet. The bench supply gives the 24 V.
 
 Every test has its own page with steps, danger and a sheet to fill in: [test plan](../../tests/README.md). Do not change the order. Each line makes the next one less dangerous.
 
-1. [Board and motor without springs](../../tests/protocols/1_before_power.md): T01 part A, T02 and T05. You did them before the springs came in.
+1. [Board and motor without springs](../../tests/protocols/1_before_power.md): T01 part A, T02 and T05. You did them before the springs came in, and part G of T05 in step 3.
 2. [Brake test, stage 1](../../tests/protocols/2_brake_and_size.md): one spring, no power. The hand must creep shut.
 3. Second spring in as step 13 says, then the lines of [T01 part B](../../tests/protocols/1_before_power.md) that need both springs.
 4. [First run](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass): supply limited to 1 A, then `home link`. The hand looks for both ends of its way and learns them. **The fingers move.**
@@ -773,8 +820,8 @@ Never connect a normal USB cable while the 24 V are on. Use a cable with its 5 V
 
 ## First run on the robot
 
-1. Switch the tool power off. Do steps 14 and 15. The plug on the robot turns with the hand, so the robot cable needs no loop for the last joint. Never tie it to the arm behind that joint, it would wind up and tear.
-2. Before you plug the cable in, check 24 V in the plug of the robot by pin number. **Red is GND in the robot cable.**
+1. Switch the tool power on and check 24 V in the plug of the robot by pin number, before the cable of the hand goes in. **Red is GND in the robot cable.** Then switch the tool power off and wait 10 seconds.
+2. Do steps 14 and 15 with the tool power off. The plug on the robot turns with the hand, so the robot cable needs no loop for the last joint. Never tie it to the arm behind that joint, it would wind up and tear.
 3. Enter mass and tool point: [Dobot CR3](../../software/robot/dobot_cr3/README.md) or [Universal Robots](../../software/robot/ur/README.md).
 4. Set the collision limit of the robot to the lowest force that it offers, and its speed to 10 %. The body is made for 50 N from the side at a fingertip. By calculation a printed shell starts to yield at about 125 N, and 150 N can crack it.
 5. When the tool power comes on, nothing moves. The hand never looks for its ends by itself. Send the command for homing only when everybody's hands are away.
@@ -783,9 +830,9 @@ Never connect a normal USB cable while the 24 V are on. Use a cable with its 5 V
 8. Then touch a soft block with 30 N or less, and lift it 50 mm.
 9. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
 
-For a long wait, open the hand fully: it parks there and the motor rests. Not parked, let it wait at <!--=link.wait_opening_mm-->60<!--/--> mm or less.
+For a long wait with people near, close the hand. In a running program the hand can also wait fully open: it parks there and the motor rests. A knock can release a parked hand, so nobody reaches in. Not parked, let it wait at <!--=link.wait_opening_mm-->60<!--/--> mm or less.
 
-**Before you reach between the fingers,** put a block between the knuckles, 5 mm smaller than their gap. Use long pliers for it. Then switch the tool power off. Only then reach in. A parked hand alone is not enough: it can close when something bumps it or when the motor gets a wrong command.
+**Before you reach between the fingers,** put a block between the knuckles, 5 mm smaller than the opening. Use long pliers for it. Then switch the tool power off. Only then reach in. When you are done, take your hands out first, then pull the block out with the pliers. A parked hand alone is not enough: it can close when something bumps it or when the motor gets a wrong command.
 
 <!-- source: 20 mm: numbers link.tip_closed_mm and link.tip_open_mm. 10 %, 30 N, 50 N: SAFETY.md. 125 N: strength runs of the printed shells. No homing at power on: software/firmware_ak/README.md, part 6 -->
 
@@ -825,7 +872,7 @@ How to change the board, the motor, a spring or a finger: [Service](DESIGN.md#se
 | The front shell leaves a gap | One bearing sits crooked, or a pin stands too far out | Take the shell off and look. Never pull the gap closed with the screws |
 | One finger runs ahead of the other | The cam sits half a turn wrong, or a roller is not in its groove | Lever plates off, dot of the cam to the top, try again |
 | The hand is hard to move at one place | A screw head or a wire touches the cam, or the groove has a burr | Turn slowly, find the place, look inside with a lamp |
-| The hand does not close by itself | A spring is still locked (TWO lines), or something rubs | Look at the lines from the front, with a lamp, no finger between the arms. Then take the springs out as in [Change a spring](DESIGN.md#service) and look for the hard spot |
+| The hand does not close by itself | A spring is still on LOCK (its line stands over the TWO lines), or something rubs | Look at the lines from the front, with a lamp, no finger between the arms. Then take the springs out as in [Change a spring](DESIGN.md#service) and look for the hard spot |
 | It snaps shut, even once | The brake does not work | Leave it closed. Take the springs out as in [Change a spring](DESIGN.md#service): the spring block opens the hand, never your fingers. Then go to [How the brake works](../../electrical/olga_board/README.md#how-the-brake-works) and test the board again |
 | Homing stops with "travel or springs do not fit" | It was homed as the other hand, or a spring is missing | Look at the springs, then type `home link` |
 | It does not stay parked | Dirt or wear at the cam | Clean the grooves. The motor holds the hand open until then, and without 24 V it closes |

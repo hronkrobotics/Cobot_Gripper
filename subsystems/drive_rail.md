@@ -128,10 +128,10 @@ The goal was a straight movement without the feeling of a loose drawer. Ball bea
 
 - **First: the foot and the printed finger.** When one finger alone takes the whole motor, the wall of the foot reaches our limit at about 145 N. The finger reaches it at about 208 N, and nothing bends for good yet. 208 N is what the firmware allows. That is about <!--=rail.one_finger_low_Nm-->1.23<!--/--> N m when open. So touch a part with 30 N or less, and press harder only when both fingers touch.
 - **Then: the jaw.** 100 N from the side give 92 MPa, one finger alone with 208 N gives 152. We allow 130, and the metal starts to bend for good at 276.
-- **From the side:** at most 50 N at a fingertip in normal work. The plastic at the side window bends for good at about <!--=fea.rail_yield_side_N-->150<!--/--> N, and the inserts behind the rails may give way at about 115 N. So set the collision limit of the robot to 100 N or less.
+- **From the side:** at most 50 N at a fingertip in normal work. The plastic at the side window bends for good at about <!--=fea.rail_yield_side_N-->150<!--/--> N, and the inserts behind the rails may give way at about 115 N. So set the collision limit of the robot to the lowest force that it offers.
 - **The ends of the stroke** have rubber stops. Move slowly in the last 5 mm: 30 rpm and 2.4 N m at most. A hand without fingers hits the closed stop harder, because the springs push too: there use 10 rpm and 1.0 N m.
 - **It cannot park.** At 140 mm the motor has to work against the springs and gets warm. Wait at <!--=rail.wait_opening_mm-->90<!--/--> mm or less. For hours 60 mm or less is better: the springs bend the end walls, and plastic creeps.
-- **An empty hand closes softly.** The rubber stops stand just behind the pads, so the pads meet with only a few N.
+- **An empty hand closes softly.** The pads meet first, then the rubber stops take a part of the force. So the pads press with less than the springs give.
 - **Dirt.** A thin plate, the deck, closes the channel between the jaws. Chips can still get in at the ends. Work with the fingers down, wipe, and blow outward.
 - **A powered open hand is a trap.** If 24 V is on and the motor driver dies, an open hand snaps shut in about <!--=rail.snap_time_s-->0.26<!--/--> s. Nothing stops that. Keep your hands out. When the robot switches 24 V off, the board brakes the motor and the hand closes slowly, in <!--=rail.shut_off_s-->0.82<!--/--> to <!--=rail.shut_time_s-->1.22<!--/--> s.
 
