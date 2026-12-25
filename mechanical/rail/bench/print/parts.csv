@@ -1,0 +1,4 @@
+part,pieces,material,nozzle_mm,up,direction_from,size_x_mm,size_y_mm,size_z_mm,first_layer_mm2,warp_risk,steep_mm2,longest_bridge_mm,height_to_width,walls,fill,brim_mm,supports,result,remarks,minutes_each,grams_each,grams_solid_cad
+Rack Gauge,1,PET-CF,0.4,+z,table,34.0,14.0,3.0,474,low,0,0,0.2,,1.0,0,False,ok,,7.0,1.9,1.8
+Spring Stretcher,1,PET-CF,0.4,+z,table,85.7,20.0,11.0,1607,some,29,0,0.6,4,0.4,5,False,LOOK,"wall 1.30 mm thin (5 mm long, height 4.6 to 5.2) and 1 more places, limit 1.6",52.3,13.1,16.7
+Length Bar,1,PET-CF,0.4,+z,table,140.0,10.0,3.0,1192,high,0,0,0.3,,1.0,5,False,LOOK,"long first layer (139 x 9), corners may lift: brim, clean plate, covered printer",21.7,5.9,5.3

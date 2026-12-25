@@ -1,0 +1,2 @@
+Jaw: thread 1 x Ø4.2 at (84.26, 22.2): only 5.9 mm of thread is used by m5x16_cap, that is short for M5
+Jaw: shape: 12 sloped, rounded or curved face(s) have no numbers on the drawing, the first near (0.29, 9.6), 28.69 below the front face. The STEP file has them. Add a note if their size matters

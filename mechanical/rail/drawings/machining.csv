@@ -1,0 +1,7 @@
+﻿part,name of the files,step,drawing,dxf,material,finish,size mm,quantity per gripper,threads,thread kinds,tight sizes,"price class (JLCCNC, from their web pages)",open thread questions
+Jaw,jaw,jaw.step,jaw.pdf,,Aluminum 6061-T6,"Bead blasted, anodized black",106.4 x 36.55 x 22.2,2,4,3xM3 1xM5,0,"standard order, holes in the edges",0
+Hub,hub,hub.step,hub.pdf,hub.dxf,Aluminum 6061-T6,"As machined, no coating",34 x 34 x 14.1,1,0,,2,"standard order, work on both faces",0
+Motor Plate,motor_plate,motor_plate.step,motor_plate.pdf,motor_plate.dxf,"Aluminum 5052-H32 or 6061-T6, 3.0 sheet","As cut, edges broken",70 x 60.25 x 3,1,0,,0,"monthly offer size, flat, may be refused as too simple",0
+Deck,deck,deck.step,deck.pdf,deck.dxf,"Aluminum 5052, 1.5 sheet",Anodized black,155.8 x 30 x 1.5,1,0,,0,standard order,0
+Foot Strip,foot_strip,foot_strip.step,foot_strip.pdf,foot_strip.dxf,"Aluminum 5052-H32 or 6061-T6, 3.0 sheet","Anodized black, or as cut",23.8 x 9.4 x 3,4,0,,0,"monthly offer size, flat, may be refused as too simple",0
+Robot Plate,robot_plate,robot_plate.step,robot_plate.pdf,robot_plate.dxf,Aluminum 6061-T6,"As machined, no coating",70.4 x 58 x 8,1,4,4xM4,2,"standard order, work on both faces",0

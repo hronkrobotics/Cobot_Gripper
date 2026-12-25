@@ -1,0 +1,3 @@
+part,pieces,material,nozzle_mm,up,direction_from,size_x_mm,size_y_mm,size_z_mm,first_layer_mm2,warp_risk,steep_mm2,longest_bridge_mm,height_to_width,walls,fill,brim_mm,supports,result,remarks,minutes_each,grams_each,grams_solid_cad
+Front Shell,1,PET-CF,0.4,-y,table,160.0,109.3,35.8,10804,high,1003,6.2,0.3,,1.0,5,False,LOOK,"long first layer (150 x 104), corners may lift: brim, clean plate, covered printer",,,146.5
+Back Shell,1,PET-CF,0.4,+y,table,160.0,109.3,35.8,10688,high,930,7.9,0.3,,1.0,5,False,LOOK,"long first layer (150 x 104), corners may lift: brim, clean plate, covered printer; wall 0.96 mm thin (6 mm long, height 0.1 to 0.6), limit 1.6",,,148.8
