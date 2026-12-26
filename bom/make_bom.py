@@ -47,7 +47,7 @@ KEEP_FIRST = {                                     # the cheapest way does not u
     'MO06': 'the AliExpress rack has no holes and is hardened'}
 WASTE = 1.10                                       # filament for brims, supports and purge, assumed
 AS_NEEDED = {'E02': 1, 'E37': 1, 'E49': 1, 'E50': 1, 'E51': 1, 'E63': 1, 'MO03': 1, 'SP18': 1, 'MO05': 2,
-             'SP26': 1, 'E86': 1, 'E87': 1, 'E88': 1, 'E89': 1, 'E90': 1, 'E96': 1, 'E98': 1, 'S39': 3, 'SP31': 2, 'E100': 1, 'E101': 1, 'E102': 1, 'E103': 1, 'E104': 1}          # pieces of an option or tool, if you want it
+             'SP26': 1, 'E86': 1, 'E87': 1, 'E88': 1, 'E89': 1, 'E90': 1, 'E96': 1, 'E98': 1, 'S39': 3, 'SP31': 2, 'E100': 1, 'E101': 1, 'E102': 1, 'E103': 1, 'E104': 1, 'E107': 1}          # pieces of an option or tool, if you want it
 MAY_HAVE = ('E102', 'E103')                          # dear tools that many builders have already. Also in AS_NEEDED, their price is told apart
 CAMERA = {'E42': 1, 'S13': 4, 'S18': 1, 'S19': 1, 'S22': 4, 'S24': 2, 'S25': 2, 'E38': 2}
 ADAPTER = {'CU09': 1, 'S21': 6, 'SP09': 1}         # UR20 and UR30
@@ -636,7 +636,7 @@ def blocks(J, cat, qty, printed, shop, res, left, addon):
         return f"C${cad_of(o['price'], o['currency']) + (float(m.group(1)) if m else 0):,.0f}"
     B['toolcost'] = (f"**Needed to build:** all of them together cost about C${tools('tools'):,.0f}, or C${tools('tools', ('E58',)):,.0f} without the bench supply. The lines marked \"as needed\" are not counted. Not in the totals above.\n\n"
                      f"**You may have these already, so they are not counted:** a drill press or a hand drill (E102, {price('E102', 'first')} or {price('E102', 'second')}) and a filament dryer or a small oven that holds 90 to 100 °C (E103, {price('E103', 'first')} or {price('E103', 'second')}). "
-                     "Borrow the drill. You can do without it if you order the lever plates with the countersinks made. The dryer is only for PET-CF.")
+                     "Borrow the drill. You can do without it if you order the foot strips and the motor plates with the countersinks made. The dryer is only for PET-CF.")
     B['testcost'] = f"**Only for the tests:** all of them together cost about C${tools('tests'):,.0f} on top of the tools, without the lines marked \"as needed\". Not in the totals above."
     B['options_cost'] = f"* **Camera** (E42, S13, S18, S19, S22, S24, S25): about C${math.ceil(addon['camera'])} more the cheapest way, C${math.ceil(addon['camera1'])} with the first choices, without the printed bracket.\n* **UR20 or UR30 adapter** (CU09, S21, SP09): about C${math.ceil(addon['adapter'])} more the cheapest way, C${math.ceil(addon['adapter1'])} with the first choices. The disc is an estimate, US${cat['CU09']['first']['price_low']} to {cat['CU09']['first']['price_high']}."
     dont = [(d, o) for d in cat.values() for o in d.get('other') or [] if str(o.get('note') or o.get('description') or '').startswith('DO NOT BUY') or 'NOT advised' in str(o.get('description') or '')]

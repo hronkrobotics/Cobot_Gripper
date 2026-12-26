@@ -42,7 +42,7 @@ PARTS |= a
 B('olga_cable_tie', ((P.WIRES['x'] + 3.1, P.WIRES['y'] - 7.45, sum(P.WIRES['z']) / 2), (0., 0., 1.), (0., 1., 0.), (-1., 0., 0.)), 3)      # third tie: motor wires
 _CABLES = ('olga_robot_cable', 'Cable Grommet', 'olga_cable_tie')                       # the robot cable goes into the empty shell (2), the board late (10), then door and flap (11), fingers (12), tests on the bench (13, no parts), robot plate (14), side screws (15)
 CH += [(g, n, f, 15 if n == 'm4x10_csk' else 2 if n in _CABLES else s) for g, n, f, s in b]
-a, b, c2 = S.foot_strips(front=8, rear=1)                               # aluminium round every side screw, glued into the shells
+a, b, c2 = S.foot_strips(front=1, rear=1)                               # aluminum round every side screw, glued in with both shells closed on the robot plate
 PARTS |= a
 CH += b
 FITS += c2 + [q for q in c if not q[2].startswith('cone seat')] + [                    # no excuse for screws in shells: a hole that is too narrow must show as a clash

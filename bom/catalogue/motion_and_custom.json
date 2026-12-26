@@ -662,7 +662,7 @@
   "id": "CU04",
   "group": "custom metal",
   "name": "Cam Disc",
-  "spec": "7075-T6, diameter 89.4, about 11.4 thick, 69.5 g",
+  "spec": "7075-T6, diameter 89.4, 11.2 thick, 68.2 g",
   "unit": "pc",
   "status": "required",
   "owner_has": false,
@@ -781,7 +781,7 @@
    "Yeyuan list 25 July 2026, 1 to 10 pcs: 6061 simple 5 to 25, medium 25 to 80, complex 80 to 250+; 7075 6 to 30, 30 to 100, 100 to 300+; anodize +1 to 5, hard anodize +3 to 8 per part; 0.01 mm +20 to 100 %: https://yeyuancnc.com/pricing/",
    "SendCutSend: small laser cut 5052 part US$19.51; 5052 0.125 inch 4 x 3.25 inch with bends, countersinks and anodize US$45.87 for one, 11.36 at 100: https://sendcutsend.com/pricing/ and https://sendcutsend.com/services/anodizing/"
   ],
-  "notes": "JLC sheet metal has no 7075, so they are milled. Two equal pieces with plain 4.4 holes are cheaper than a left and a right one. You cut the three M4 countersinks yourself, on opposite sides of the two plates, with a 90 degree countersink.",
+  "notes": "JLC sheet metal has no 7075, so they are milled. A mirror pair: order one right and one left plate, with the countersinks made by the shop. Two equal plates do not work.",
   "counts_today": {
    "link": 2,
    "rail": 0,

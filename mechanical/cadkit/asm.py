@@ -397,7 +397,7 @@ def lint(A):
     f = os.path.join(A.dir, 'steps.json')
     if os.path.exists(f):
         text = json.load(open(f, encoding='utf8'))['steps']
-        have, only_tests = {q['step'] for q in text}, {q['step'] for q in text if 'test' in q['title'].lower()}      # a step with tests may come without a part
+        have, only_tests = {q['step'] for q in text}, {q['step'] for q in text if any(w in q['title'].lower() for w in ('test', 'trial'))}      # a step with tests or a trial may come without a part
         bad += [f'step {k} has no text in steps.json' for k in sorted({c[3] for c in T.CH} - have)] + [f'step {k} in steps.json has no part' for k in sorted(have - {c[3] for c in T.CH} - only_tests)]
     else:
         bad.append('no steps.json (texts of the build steps, format in site/README.md)')

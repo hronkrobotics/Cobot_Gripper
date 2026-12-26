@@ -63,7 +63,7 @@ The bearing face in the plate is 3.7 above the robot flange. M6 x 12 would go 8.
 
 **On an older UR5 (CB3) grind the four M6 x 10 to 9.0 mm.** Then 4.9 to 5.7 go in. Do not use washers instead, the heads would stand 0.7 out of the plate. A screw that is too long stands on the bottom of its hole before the plate is tight, and [Universal Robots warns](https://www.universal-robots.com/articles/ur/application-installation/end-effector-mounting-on-tool-output-flange/) that it can also cause a short circuit.
 
-On UR20/UR30 the limit is 7. Our M8 x 12 goes 6.6 in, but a long screw can reach 7.15. Measure how far each screw stands out of the disc: 6.8 or less, else file it.
+On UR20/UR30 the limit is 7. Our M8 x 12 goes 6.4 in, a long screw 6.95. Measure how far each screw stands out of the disc: 6.8 or less, else file it.
 
 Torque: 5 N m for the M6, 10 N m for the M8. That is less than the robot maker allows, because the threads are short.
 

@@ -35,7 +35,7 @@ for s in (1, -1):
         B('insert_m3', frame((s * x, 0.2, z), YP), INSERTS)
         B('m3x40_csk', frame((s * x, -P.YO + .1, z), YP), CLOSE)
     for x, z in P.PINS:
-        B('dowel_3x12', frame((s * x, 0, z), YP), TRIAL)
+        B('dowel_3x12', frame((s * x, 0, z), YP), INSERTS)
 # motor plug with its wires, seen from the motor: 36.05 behind the turning face, 23.97 from the axis
 MF = mul(at(0, 0, D.M_DISC), rot_z(D.MOTOR_TURN))
 B('plug_rail', mul(MF, ((0.0, -23.97, -36.05), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0))), LEADS)

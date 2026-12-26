@@ -230,7 +230,7 @@ def build(old):
     # ------------------------------------------------ T08, T09, T10: play, stiffness, stopping
     def side(g):
         p = C[g]['play grip direction, with springs']['p95'] if g == 'rail' else C[g]['play_typical_high'][1]
-        return round(p, 2), max(.03, round(p / 2, 2)), .3, 'calculated', f'{calc_py(g)}, 95 of 100 hands are better. The springs press the gears to one side'
+        return round(p, 2), max(.03, round(p / 2, 2)), .3, 'calculated', f'{calc_py(g)}, 95 of 100 hands are better. ' + ('The springs press the gears to one side' if g == 'rail' else 'The springs press the rollers against one side of the groove')
     value('play', 'T08', 'Play of one fingertip, worst place', 'mm', 'above', side, 'low')
     fact('T08', 'Play if the springs did not press', 'mm', lambda g: round(C[g]['play grip direction, no springs']['p95'] if g == 'rail' else C[g]['play_no_springs'][1], 2), 'calculated', 'calc.py of the gripper')
     fact('T08', 'Torque of the motor to hold 130 mm open. For ever it may give', 'N m', lambda g: f'{H[g].spring(130) * H[g].slope(130) / 1000:.2f}, {H[g].for_ever:.2f}', 'calculated', 'motion.json')

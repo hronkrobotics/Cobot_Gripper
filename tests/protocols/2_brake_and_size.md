@@ -119,6 +119,6 @@
 | D2. Center of mass over the robot face, closed (Link only) | hang it on a string from two points, see step 6 | 79 to 87 mm | CAD, 83.3 mm. The other two are 0 and 0.9 from the middle |
 | D3. Fingertip above the robot face, closed (Link only) | caliper or steel rule | 229.3 to 232.3 mm | CAD, 230.8 mm |
 | D4. Fingertip height over the stroke, highest minus lowest (Link only) | steel rule | 19.9 to 22.9 mm | CAD, 21.4 mm |
-| D5. Gap between the pads at the foot when the tips just touch | feeler gauge | 0 to 0.3 mm | pads parallel within 0.3 degrees |
+| D5. Gap between the pads at the foot when the tips just touch | feeler gauge | 0 to 0.3 mm | pads parallel within 0.3 degrees. OLGA Link reaches this only after its fingers are set with foil, build step 9. Without foil up to 1.1 mm is usual |
 | D6. Largest opening | caliper between the pads | 138 to 142 mm |  |
 <!-- end -->

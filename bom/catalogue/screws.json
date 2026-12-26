@@ -1502,7 +1502,7 @@
   "unit": "pc",
   "status": "optional",
   "owner_has": false,
-  "use": "UR20 / UR30 adapter to the robot, 6.6 mm into the flange. UR allows 7",
+  "use": "UR20 / UR30 adapter to the robot, 6.4 mm into the flange. UR allows 7",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "93070A170",

@@ -8,7 +8,7 @@
     g.pad_forces(), g.opening(), g.power(False)
 
 pieces(name) gives the parts of the MJCF as text, with the same keys as gripper() in simulation/mujoco/gripper_model.py,
-so that a scene can put the gripper on a robot arm.  Look at a model:  python gripper_sim.py rail
+so that a scene can put the gripper on a robot arm.  simulation/mujoco/ak45.py has the newer model with the real motor and springs.  Look at a model:  python gripper_sim.py rail
 """
 import csv
 import json

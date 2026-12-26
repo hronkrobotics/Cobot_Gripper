@@ -13,6 +13,7 @@ Everything you can touch: the printed and the metal parts of both hands, their d
 | order the metal parts | [ORDER_METAL.md](ORDER_METAL.md) |
 | add a camera, other fingers or a bigger UR robot | [options](options/README.md) |
 | open a whole hand in my own CAD program | [OLGA Link files](link/cad) or [OLGA Rail files](rail/cad) |
+| know which sizes matter and how exact they must be | [Tolerances](tolerances/README.md) |
 | know why it looks like this | [OLGA Link design](link/DESIGN.md), [OLGA Rail design](rail/DESIGN.md), [subsystems](../subsystems/README.md) |
 | buy screws, bearings and the motor | [parts list](../bom/README.md) |
 | change the CAD | [below](#change-a-dimension) and [CAD kit](cadkit/README.md) |
@@ -24,6 +25,7 @@ Everything you can touch: the printed and the metal parts of both hands, their d
 | [link](link), [rail](rail) | One hand each. The CAD scripts, `steps.json` with the text of the build steps, and these folders: `drawings` (STEP, PDF and DXF of the metal parts), `print` (STL files and finished plates), `cad` (the whole hand as STEP and as a Fusion archive), `guide` (pictures of the steps), `bench` (printed tools for building) |
 | [common](common) | Parts that both hands share: foot, robot plate, fingers, camera bracket, screws |
 | [options](options/README.md) | Optional parts with their print files and drawing |
+| [tolerances](tolerances/README.md) | How much every size may vary, by material and way of making, and what that does to the fits |
 | [print_coupon](print_coupon/README.md) | Test print for hole sizes |
 | [print_settings](print_settings/README.md) | Settings for the slicers |
 | [cadkit](cadkit/README.md) | The scripts that turn the CAD into files: check, print, drawings, pictures, guide |
