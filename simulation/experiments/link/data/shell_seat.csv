@@ -1,0 +1,4 @@
+rings,unknowns,shells_g,tip_front_along,tip_front_across,tip_front_at,tip_seat_0mm,tip_seat_0.5mm,tip_seat_1mm,grip_front_along,grip_front_across,grip_front_at,grip_seat_0mm,grip_seat_0.5mm,grip_seat_1mm,seconds
+none,276036,169.34,17.871,2.1566,Front Shell 38.7 29.5 79.3,17.871,17.871,17.871,14.507,1.7589,Front Shell 39.1 29.5 81.1,14.507,14.507,14.507,163.2
+glued,280986,169.34,5.6488,1.9556,Front Shell -17.2 29.5 90.0,6.2344,5.5762,5.0461,5.1143,1.7819,Front Shell -17.2 29.5 90.0,5.2626,4.6667,4.1812,178.7
+loose,284034,169.34,6.4483,3.7529,Front Shell 39.3 29.5 81.6,9.9012,9.9012,8.6038,5.3405,3.3161,Front Shell -17.2 29.5 90.0,8.128,8.128,7.122,171.8

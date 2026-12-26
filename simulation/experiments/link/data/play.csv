@@ -1,0 +1,9 @@
+what,value,play_springs_mm,play_no_springs_mm
+as designed,,0.072,0.62
+ball bearings,half the clearance (C2 or pressed),0.036,0.55
+ball bearings,double the clearance,0.144,0.768
+ball bearings,"worn, 0.05 mm each",0.382,1.397
+cam groove,0.05 narrower (13.00 to 13.05),0.072,0.455
+cam groove,0.10 wider (13.15 to 13.20),0.072,0.987
+gearbox,half the play,0.072,0.587
+gearbox,double the play,0.072,0.688

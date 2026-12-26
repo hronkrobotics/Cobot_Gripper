@@ -1,6 +1,6 @@
 """Designed experiments for OLGA Link: which size matters, and is the chosen value a good one? Everything is calculated, nothing was measured.
 
-    python experiments.py strength     all finite elements (about 40 minutes, 3 GB of memory). The pieces alone: arms, body, shell, side, fine
+    python experiments.py strength     all finite elements (about 2 hours, 4 GB of memory). The pieces alone, in this order: arms, side, body, shell, fine
     python experiments.py drive        grip, torque, time, play and give of every run (calc.py with other numbers), after "strength"
     python experiments.py fine_drive   finer steps of spring, cam slope and roller lever
     python experiments.py play         ball bearings, groove and gearbox, and another spring in a finished cam
@@ -38,7 +38,6 @@ PAR = dict(
     SLOPE=(68.4, 76.0, 83.6, 'N', 'Cam slope (grip at 1.5 N m)'),
     FINGER=(62.0, 62.0, 80.0, 'mm', 'Finger length'))
 BASE = {k: v[1] for k, v in PAR.items()}
-OPEN = (0, 134)                                                         # openings for the strength runs. 134 mm is the widest with the motor
 
 
 def plan():
@@ -158,7 +157,8 @@ class Read:
         self.r, self.s = r, r.sols[-1] if hasattr(r, 'sols') else r
         q = self.s
         n = np.unique(np.concatenate([q.sharp] + [np.unique(k['nodes']) for k in q.sup if k['kind'] != 'spring' and not k['quiet']]).astype(int))
-        self.free = cKDTree(q.m.X[n]).query(q.m.X[q.rn])[0] > EDGE
+        self.far = cKDTree(q.m.X[n]).query(q.m.X[q.rn])[0]
+        self.free = self.far > EDGE
 
     def mix(self, load):
         return sum(f * self.s.sig[self.s.cases.index(c)] for c, f in load.items() if f)
@@ -182,6 +182,15 @@ class Read:
                 best[0], best[2] = float(v.max()), n + ' ' + ' '.join(f'{x:.1f}' for x in self.s.m.X[self.s.rn[k[np.argmax(v)]]])
             best[1] = max(best[1], w)
         return best
+
+    def near(self, load, body, at, r, edge):
+        """highest stress along the layers within r of a point, more than edge mm away from edges and glued faces"""
+        import numpy as np
+        q = self.s
+        X = q.m.X[q.rn]
+        k = np.flatnonzero((q.rb == q.m.names.index(body)) & (np.linalg.norm(X - np.asarray(at), axis=1) < r) & (self.far > edge - 1e-9))
+        mt = q.model.mats[q.m.names.index(body)]
+        return float((mt.judge(self.mix(load)[k])['along layers'] * mt.along).max()) if len(k) else 0.0
 
     def work(self, a, b):
         """work of the loads a on the movements of b, N mm"""
@@ -210,10 +219,10 @@ def two_steps(m, size, smallest, refine, max_dof=290000):
             f = min(max((n / limit) ** .5, 1.03), 1.4)
             size, smallest, GROW[0] = size * f, smallest * f, GROW[0] * f
         raise RuntimeError('no mesh found')
-    GROW = [1.0]
+    GROW = [1.0]                                                       # how much bigger than in the first mesh
     q = mesh(size, smallest, 5, 230000, refine=())
     if refine:
-        GROW[0] = 1.12
+        GROW[0] = 1.3
         corner = q.X[q.T[:, :4]]
         long_ = np.mean([np.linalg.norm(corner[:, i] - corner[:, j], axis=1) for i, j in SIDES], 0)
         nd = np.full(len(q.X), np.inf)
@@ -258,7 +267,7 @@ def pivots(m, P):
 
 
 def arm(kind, p, layers='x', mesh=None, plate='7075'):
-    """one arm, solved. Cases for every opening: grip = 100 N at the middle of the pad, tip = 100 N, 5 mm below the fingertip, spring = the spring alone. Sy, Sx, Sz = 25 N and 1 N m at the tip bearings, for the push from the side.
+    """one arm, solved. Cases for every opening: grip = 100 N at the middle of the pad, tip = 100 N, 5 mm below the fingertip, spring = the spring alone. Syf, Syr, Sx, Sz = 25 N at one tip bearing and 1 N m at both, for the push from the side.
     Model as in mechanical/link/arm_fem.py, bearings and shelf corner as in simulation/fea/olga/link.py"""
     import numpy as np
     from build123d import Plane as BP, Polygon, extrude
@@ -310,8 +319,13 @@ def arm(kind, p, layers='x', mesh=None, plate='7075'):
                 m.remote(Cyl('y', at=(P.CROWN_IN, P.SPR_IN[1] + g), r=g, span=(-13, 13)).of('Arm'), point=(P.CROWN_IN - g * f['lean'], 0, P.SPR_IN[1]), F=(a[0], 0, a[1]), case=c, name=c + ' spring')
             else:
                 m.remote(Cyl('y', at=(P.CROWN_OUT, P.SPR_OUT[1] - g), r=g, span=(-13, 13)).of('Arm'), point=(P.CROWN_OUT + g * f['lean'], 0, P.SPR_OUT[1]), F=(-a[0], 0, -a[1]), case=c, name=c + ' spring')
-    for c, F, M in (('Sy', (0, 25.0, 0), (0, 0, 0)), ('Sx', (0, 0, 0), (1000.0, 0, 0)), ('Sz', (0, 0, 0), (0, 0, 1000.0))):
+    for k, s in m.eye.items():                                              # the seats of the tip bearings are open to the inside: the finger seat can push the front eye to the front and the rear eye to the rear, nothing else
+        m.force(s, (0, 25.0, 0), case='Sy' + k[0], name='Sy ' + k)
+    for c, F, M in (('Sx', (0, 0, 0), (1000.0, 0, 0)), ('Sz', (0, 0, 0), (0, 0, 1000.0))):
         m.remote(m.eye['front'] | m.eye['rear'], point=(0, 0, P.R), F=F, M=M, case=c, name=c)
+    if kind == 'inner':                                                     # the front bearing pushes back when its pin tilts, see bearing_tilt
+        for c, M in (('Tx', (1000.0, 0, 0)), ('Tz', (0, 0, 1000.0))):
+            m.remote(Cyl('y', at=(0, 0), r=4.0, span=(29.5, P.BRG_F)).of('Front Pin'), point=(0, P.BRG_F, 0), M=M, case=c, name=c)
     for k, s in m.eye.items():
         m.probe_face('eye ' + k, s)
     if kind == 'inner':
@@ -330,32 +344,73 @@ def arm(kind, p, layers='x', mesh=None, plate='7075'):
     return r
 
 
+TILT_FREE, TILT_1NM, TILT_SEAT = 5.5e-3, 3.9e-3, 5.0e-3                # rad, as in simulation/fea/olga/link.py: free play of a 688 bearing, tilt of its balls for 1 N m (grows with M ** (2/3)), tilt of the printed seat per N m. Estimates
+
+
+def bearing_tilt(w):
+    """moment of the bearing in its seat for the tilt w of the pin (rad), N mm"""
+    lo, hi = 0.0, 100.0
+    for _ in range(50):
+        M = (lo + hi) / 2
+        lo, hi = (M, hi) if TILT_FREE + TILT_1NM * M ** (2 / 3) + TILT_SEAT * M < w else (lo, M)
+    return 1000 * lo
+
+
 def together(p, I, O, o, case, F=0.0, h=None):
+    """see held(). A push along y goes into the front eye of an arm when it points to the front, into the rear eye when it points to the rear: takes the pair of eyes that fits"""
+    if not F:
+        return held(p, I, O, o, case, F, h)
+    best = []
+    for a in 'fr':
+        for b in 'fr':
+            q = held(p, I, O, o, case, F, h, (a, b))
+            best.append((max(0.0, -q[3][0] if a == 'f' else q[3][0]) + max(0.0, -q[3][1] if b == 'f' else q[3][1]), len(best), q))
+    return min(best)[2]
+
+
+def held(p, I, O, o, case, F=0.0, h=None, eyes=('f', 'f')):
     """both arms hold the same stiff finger seat: same movement along y, same tilt, same twist. The part of the load that goes over between the arms follows from their stiffness.
+    The front pin of the inner arm tilts until its bearing pushes back.
     case: load case in the plane of the grip. F: push along +y at the fingertip (5 mm below its end) on top. Without a push the play along the pins leaves the outer arm free along y.
-    Returns {case: factor} for the inner and for the outer arm, the movement (along y mm, tilt, twist) at the tip of the inner arm, and the forces along y"""
+    Returns {case: factor} for the inner and for the outer arm, the movement (along y mm, tilt, twist) at the tip of the inner arm, the forces along y, and the tilt of the pin in mrad with its moment in N m"""
     import numpy as np
     P = I.r.P
     h = p['FINGER'] - 5 if h is None else h
-    unit, n = np.array((25.0, 1000.0, 1000.0)), ('Sy', 'Sx', 'Sz')
+    unit, t2 = np.array((25.0, 1000.0, 1000.0)), ('Tx', 'Tz')
+    ni, no = (('Sy' + e, 'Sx', 'Sz') for e in eyes)
     lev = P.TIP_IN + 17.6                                                # distance of the two tip bearings
     ball = np.diag((1 / KB, 2 / (KB * lev ** 2), 2 / (KB * lev ** 2)))
-    if not hasattr(I, 'C'):
-        for q in (I, O):
-            c = np.array([[q.work(a, b) for b in n] for a in n]) / np.outer(unit, unit) + ball
-            q.C = (c + c.T) / 2
-    Ci, Co = I.C.copy(), O.C.copy()
-    if not F:
-        Co[0, 0] += 1e4
-    Ki, Ko = np.linalg.inv(Ci), np.linalg.inv(Co)
-    di, do = (np.array([q.work(a, case) for a in n]) / unit for q in (I, O))
+    CC = []
+    for q, n in ((I, ni), (O, no)):
+        c = np.array([[q.work(a, b) for b in n] for a in n]) / np.outer(unit, unit) + ball
+        CC.append((c + c.T) / 2)
+    Ci, Co = CC
+    TS = np.array([[I.work(a, b) for b in ni] for a in t2]) / 1000 / unit          # tilt of the pin for one unit at the tip
+    TT = np.array([[I.work(a, b) for b in t2] for a in t2]) / 1e6                 # and for a moment on itself
     u, v = (np.array(q) for q in P.dirs(P.theta(o)))
     d, t = ((np.array(q) @ u, np.array(q) @ v) for q in (P.OFF, (0.0, P.H_SEAT + h)))
     at = lambda q: np.array([[1, 0, 0], [-q[1], 1, 0], [q[0], 0, 1.0]])         # force and moments at a point -> the same about the tip of the inner arm
     T, W = at(d), at(t) @ np.array((F, 0, 0))
-    x = np.linalg.solve(Ki + T @ Ko @ T.T, W + Ki @ di + T @ Ko @ do)
-    wi, wo = Ki @ (x - di), Ko @ (T.T @ x - do)
-    return {case: 1.0} | dict(zip(n, wi / unit)), {case: 1.0} | dict(zip(n, wo / unit)), at(t).T @ x, (wi[0], wo[0])
+    if not F:
+        Co[0, 0] += 1e4
+    Ko = np.linalg.inv(Co)
+    d0, do = (np.array([q.work(a, case) for a in n]) / unit for q, n in ((I, ni), (O, no)))
+    td = np.array([I.work(a, case) for a in t2]) / 1000
+
+    def solve(k):
+        G = k * np.linalg.inv(np.eye(2) + k * TT)                       # moment of the bearing for the tilt that would be there without it
+        Ki, di = np.linalg.inv(Ci - TS.T @ G @ TS), d0 - TS.T @ G @ td
+        x = np.linalg.solve(Ki + T @ Ko @ T.T, W + Ki @ di + T @ Ko @ do)
+        wi, wo = Ki @ (x - di), Ko @ (T.T @ x - do)
+        M = -G @ (td + TS @ wi)
+        return x, wi, wo, M, float(np.linalg.norm(td + TS @ wi + TT @ M))
+    lo, hi = 1.0, 1e8
+    for _ in range(50):                                                  # stiffness at which bearing and arm agree
+        k = math.sqrt(lo * hi)
+        w = solve(k)[4]
+        lo, hi = (k, hi) if bearing_tilt(w) / w > k else (lo, k)
+    x, wi, wo, M, w = solve(k)
+    return {case: 1.0} | dict(zip(ni, wi / unit)) | dict(zip(t2, M / 1000)), {case: 1.0} | dict(zip(no, wo / unit)), at(t).T @ x, (wi[0], wo[0]), (w * 1000, float(np.linalg.norm(M)) / 1000)
 
 
 def mixed(a, fa, b, fb):
@@ -374,12 +429,19 @@ def pair(p, layers='x', mesh=None, plate='7075'):
         sd = [together(p, I, O, o, f'spring{o}', F) for F in (50.0, -50.0)]
         out[f'side{o}_arms_mm'] = (sd[0][2][0] - sd[1][2][0]) / 2          # without what the springs alone do
         out[f'side{o}_inner_N'], out[f'side{o}_outer_N'] = sd[0][3]
+        out[f'pin{o}_tilt_mrad'], out[f'pin{o}_Nm'] = g[4]
+        for sg, w in zip('fr', sd):                                         # what the push to the front (f) or rear (r) puts on the bearings in the shells, springs taken off
+            for j, k in enumerate('AB'):
+                fy, mx, mz = (f * sum(w[j].get(c, 0.0) - s[j].get(c, 0.0) for c in cs) for cs, f in ((('Syf', 'Syr'), 25.0), (('Sx',), 1000.0), (('Sz',), 1000.0)))
+                u, v = I.r.P.dirs(I.r.P.theta(o))
+                a, b = -mz / (2 * I.r.P.BRG_F), (mx - I.r.P.R * fy) / (2 * I.r.P.BRG_F)     # across and along the arm, front bearing. The rear one gets the opposite
+                out |= {f'push{o}{sg}_{k}x': a * u[0] + b * v[0], f'push{o}{sg}_{k}y': fy, f'push{o}{sg}_{k}z': a * u[1] + b * v[1]}
         hold = 0.7 if o < 110 else 0.65                                    # 70 N for hours, 65 N from 110 mm on
         for j, (k, q) in enumerate((('inner', I), ('outer', O))):
             for n, c in (('grip', [g[j]]), ('tip', [t[j]]), ('spring', [s[j]]), ('held', [mixed(t[j], hold, s[j], 1 - hold)]), ('side', [sd[0][j], sd[1][j]])):
                 a = [q.worst(z, 'Arm') for z in c]
                 out[f'{k}_{n}{o}_along'], out[f'{k}_{n}{o}_across'], out[f'{k}_{n}{o}_at'] = max(z[0] for z in a), max(z[1] for z in a), max(a)[2]
-        out[f'plate{o}'] = max(I.worst(c, 'Lever Plate')[0] for c in (g[0], t[0], sd[0][0], sd[1][0]))
+        out[f'plate{o}'], _, out[f'plate{o}_at'] = max(I.worst(c, 'Lever Plate') for c in (g[0], t[0], sd[0][0], sd[1][0]))
         D, e, P = I.r.data['cases'], I.r.e, I.r.P                         # give of the fingertip for 50 N more, the way arm_fem.py does it
         n = np.array(I.r.back[f'grip{o}']['roll']) / np.hypot(*I.r.back[f'grip{o}']['roll'])
 
@@ -414,8 +476,8 @@ SEATS = [((26.7, 30.5, 81.7), 10.0, 1.7), ((46.7, 30.5, 78.5), 10.0, 1.9)]      
 LUGS = [((-49.4, 12.0, 52.0), 6.0, 1.3), ((42.0, 11.4, 43.5), 6.0, 1.6)]                         # corners at the lugs of the motor plate in the back shell
 
 
-def shell(cases, change=None, rings='glued', fine=None, size=7.0):
-    """both shells with motor plate, motor and foot strips, the model of mechanical/link/fem_body.py, plus the steel outer rings of the 688 bearings (rings='none' leaves them out). cases: {name: shell_loads(...)}"""
+def shell(cases, change=None, rings='glued', fine=None, size=7.0, plus={}):
+    """both shells with motor plate, motor and foot strips, the model of mechanical/link/fem_body.py, plus the steel outer rings of the 688 bearings (rings='none' leaves them out). cases: {name: shell_loads(...)}. plus: {case: case that is there at the same time}, for the stress"""
     import numpy as np
     from build123d import Cylinder, Location, Plane as BP
     from fea import Box, Cyl, Model, Plane, Ring
@@ -466,18 +528,20 @@ def shell(cases, change=None, rings='glued', fine=None, size=7.0):
             for (s, k, y), f in w['q']:
                 m.bearing(hole[s, k, y], (f[0], 0, f[1]), case=c, name=f'{c} {k} {y} {s}')
             m.remote(Plane(y=D.YR).of('Motor'), point=(0, w['roll'], D.MZ), F=(w['F'][0], 0, w['F'][1]), M=(0, w['T'], 0), case=c, name=c + ', motor')
-        else:                                                            # 50 N toward the front at one fingertip
-            g = np.array(w['side'])
+        else:                                                            # push from the side at the right fingertip: {'A': (x, y, z) on the front bearing, ...}. x and z are opposite on the rear one, y goes into the bearing it points at
             for k, (x, z) in piv.items():
+                g = w['side'][k]
                 for yy, t in (('front', 1), ('rear', -1)):
-                    m.bearing(hole[1, k, yy], (t * g[0], 0, t * g[1]), case=c, name=f'{c} {k} {yy}')
-                m.force(Plane(y=P.CF + P.BRG_D).of('Front Shell') & Box(x=(x - 8.2, x + 8.2), z=(z - 8.2, z + 8.2)), (0, 25.0, 0), case=c, name=f'{c} {k} push')
+                    m.bearing(hole[1, k, yy], (t * g[0], 0, t * g[2]), case=c, name=f'{c} {k} {yy}')
+                on = Plane(y=P.CF + P.BRG_D).of('Front Shell') if g[1] > 0 else Plane(y=P.CB - P.BRG_D).of('Back Shell')
+                m.force(on & Box(x=(x - 8.2, x + 8.2), z=(z - 8.2, z + 8.2)), (0, g[1], 0), case=c, name=f'{c} {k} push')
     fine = SEATS + LUGS if fine is None else fine
     r = two_steps(m, size, 2.4, fine)
     R, out = Read(r), {}
     for c in cases:
-        a, b = (R.worst({c: 1.0}, n) for n in ('Front Shell', 'Back Shell'))
+        a, b = (R.worst({c: 1.0} | ({plus[c]: 1.0} if c in plus else {}), n) for n in ('Front Shell', 'Back Shell'))
         out[c] = dict(front_along=a[0], front_across=a[1], front_at=a[2], back_along=b[0], back_across=b[1], back_at=b[2], shell_along=max(a[0], b[0]), shell_across=max(a[1], b[1]), energy_mJ=R.work(c, c) / 2)
+    shell.last = R
     return dict(unknowns=r.ndof, shells_g=sum(x.volume for n, x in m.bodies if n.endswith('Shell')) * 1.31e-3), out
 
 
@@ -486,10 +550,10 @@ def _box(x, y, z):
     return Box(x, y, z)
 
 
-def shell_side(o, p):
-    P, _, FB, _ = load(p)
-    k = (P.seat_z(o) + p['FINGER'] - 5 - (P.A[1] + P.B[1]) / 2) / (P.seat_z(o) + 62.0 - (P.A[1] + P.B[1]) / 2)
-    return dict(side=[float(x) for x in FB.side_push(o, 50.0) * (1, k)])
+def shell_side(o, L=62.0, way='f'):
+    """bearing forces from pair() for 50 N toward the front (f) or the rear (r) at the right fingertip"""
+    r = next(r for r in (read('arms') if L < 70 else read('side_arms')) if r['FINGER'] == L and all(r[k] == BASE[k] for k in PAR if k != 'FINGER') and r.get('mesh', 'same') in ('same', 'finger 80') and r.get('layers', 'x') == 'x')
+    return dict(side={k: tuple(r[f'push{o}{way}_{k}{d}'] for d in 'xyz') for k in 'AB'})
 
 
 def body():
@@ -503,10 +567,14 @@ def body():
         q['more'] = less(q['tip'], shell_loads(134, p, (0, 0), L - 5))
         for n, w in q.items():
             cases[f"{n}{r['run']}"], key[f"{n}{r['run']}"] = w, (r['run'], n)
-    for L in (62.0, 80.0):
-        for o in (0, 134):
-            cases[f'side{L:g} {o}'], key[f'side{L:g} {o}'] = shell_side(o, dict(BASE, FINGER=L)), (f'finger {L:g}, open {o}', 'side')
-    head, out = shell(cases)
+    plus = {}
+    for o in (0, 134):
+        cases[f'springs {o}'], key[f'springs {o}'] = shell_loads(o, BASE, (0, 0)), (f'open {o}', 'springs')
+        for L in (62.0, 80.0):
+            for w in 'fr':
+                c = f'side{L:g} {o} {w}'
+                cases[c], key[c], plus[c] = shell_side(o, L, w), (f'finger {L:g}, open {o}', 'side ' + dict(f='front', r='rear')[w]), f'springs {o}'
+    head, out = shell(cases, plus=plus)
     write('shells', [dict(run=key[c][0], load=key[c][1], **q, **head) for c, q in out.items()])
     print('complete: shells', head)
 
@@ -556,7 +624,7 @@ def rows_drive():
         p = {k: r[k] for k in PAR}
         q = {}
         if r['run'] in a:
-            q = {f'side{o}': next(x['energy_mJ'] for x in h if x['run'] == f"finger {p['FINGER']:g}, open {o}") for o in (0, 134)} | dict(more=next(x['energy_mJ'] for x in h if x['run'] == r['run'] and x['load'] == 'more'))
+            q = {f'side{o}': next(x['energy_mJ'] for x in h if x['run'] == f"finger {p['FINGER']:g}, open {o}" and x['load'] == 'side front') for o in (0, 134)} | dict(more=next(x['energy_mJ'] for x in h if x['run'] == r['run'] and x['load'] == 'more'))
         out.append({**r, **drive(p, a.get(r['run']), q)})
         print(r['run'], {k: round(v, 3) for k, v in out[-1].items() if k not in r}, flush=True)
     write('drive', out)
@@ -564,13 +632,13 @@ def rows_drive():
 
 # ================================================================ side studies
 def side_rows():
-    return [dict(layers=l, mesh='same', **BASE) for l in 'yz'] + [dict(layers='x', mesh=m, **BASE) for m in ('coarser', 'finer')] + [dict(layers='x', mesh=f'steel plate {t:g}', **dict(BASE, PLATE=t)) for t in (3.0, 4.0)]
+    return [dict(layers=l, mesh='same', **BASE) for l in 'yz'] + [dict(layers='x', mesh=m, **BASE) for m in ('coarser', 'finer')] + [dict(layers='x', mesh=f'steel plate {t:g}', **dict(BASE, PLATE=t)) for t in (3.0, 4.0)] + [dict(layers='x', mesh='finger 80', **dict(BASE, FINGER=80.0))]
 
 
 def side_one(layers, mesh, **p):
     if 'steel' in mesh:
         return pair(p, plate='steel')
-    return pair(p, layers=layers, mesh=dict(same=1.0, coarser=1.2, finer=.87)[mesh])
+    return pair(p, layers=layers, mesh=dict(coarser=1.2, finer=.87).get(mesh))
 
 
 SHELLS = dict(asdesigned=(2.6, 2.6), wall=(2.6, 3.2), thick=(3.4, 2.6))  # front and rear skin, side walls
@@ -578,8 +646,8 @@ SHELLS = dict(asdesigned=(2.6, 2.6), wall=(2.6, 3.2), thick=(3.4, 2.6))  # front
 
 def shell_one(skin, wall):
     """front and rear skin or the side walls thicker, forces as designed"""
-    cases = dict(grip=shell_loads(134, BASE), tip=shell_loads(134, BASE, h=57.0), one=shell_loads(134, BASE, (100, 0), 57.0), side=shell_side(134, BASE))
-    head, out = shell(cases, change={'params_body.SKIN': skin, 'params_body.WALL': wall})
+    cases = dict(grip=shell_loads(134, BASE), tip=shell_loads(134, BASE, h=57.0), one=shell_loads(134, BASE, (100, 0), 57.0), side=shell_side(134), springs=shell_loads(134, BASE, (0, 0)))
+    head, out = shell(cases, plus=dict(side='springs'), change={'params_body.SKIN': skin, 'params_body.WALL': wall})
     head['side_mm'] = 2 * out['side']['energy_mJ'] / 50
     for n, q in out.items():
         head |= {f'{n}_{k}': v for k, v in q.items() if k != 'energy_mJ'}
@@ -592,6 +660,7 @@ def shell_seat(rings):
     head, out = shell(cases, rings=rings, fine=SEATS)
     for n, q in out.items():
         head |= {f'{n}_{k}': q[k] for k in ('front_along', 'front_across', 'front_at')}
+        head |= {f'{n}_seat_{d:g}mm': shell.last.near({n: 1.0}, 'Front Shell', (38.7, 29.5, 79.6), 6.0, d) for d in (0.0, .5, 1.0)}
     return head
 
 
@@ -656,32 +725,48 @@ def fine_drive():
 WHAT = dict(                                                             # result: (name, unit, digits, what is better: +1 more, -1 less, 0 neither)
     grip_short_N=('Grip, short, weakest opening', 'N', 0, 1), grip_long_N=('Grip for hours, weakest opening', 'N', 1, 1), no_power_N=('Grip without power', 'N', 1, 1),
     wait_Nm=('Torque to wait, worst opening', 'N m', 2, -1), wait_opening_mm=('Widest opening for waiting', 'mm', 0, 1), open_s=('Fastest opening', 's', 3, -1), roller_N=('Force on a roller', 'N', 0, -1),
-    cam_wall_mm=('Wall between the cam grooves', 'mm', 2, 1), play_no_spring_mm=('Play, springs not pressing', 'mm', 2, -1), give_mm=('Give at 50 N grip', 'mm', 2, -1), side_open_mm=('Give at 50 N sideways, open', 'mm', 2, -1),
-    arm_MPa=('Stress in the inner arm, 100 N', 'MPa', 1, -1), arm_tip_MPa=('Same, part at the fingertip', 'MPa', 1, -1), side_arm_MPa=('Stress in the outer arm, 50 N sideways', 'MPa', 1, -1),
-    shell_MPa=('Stress in the shells, 100 N', 'MPa', 1, -1), shell_tip_MPa=('Same, part at the fingertip', 'MPa', 1, -1), shell_one_MPa=('Same, one finger alone, at the tip', 'MPa', 1, -1), mass_g=('Mass of the hand', 'g', 0, -1))
+    cam_wall_mm=('Wall between the cam grooves', 'mm', 2, 1), play_no_spring_mm=('Play, springs not pressing', 'mm', 2, -1), give_all_mm=('Give at 50 N grip, all parts', 'mm', 2, -1), side_open_mm=('Give at 50 N sideways, open', 'mm', 2, -1),
+    shelf_MPa=('Spring shelf of the inner arm, always loaded (limit 10)', 'MPa', 1, -1), arm_MPa=('Arms, 100 N grip near the fingertip (limit 16)', 'MPa', 1, -1), side_arm_MPa=('Arms, 50 N sideways (limit 16)', 'MPa', 1, -1),
+    shell_MPa=('Shells, 100 N grip near the fingertip (limit 16)', 'MPa', 1, -1), shell_one_MPa=('Shells, one finger alone, 100 N (limit 16)', 'MPa', 1, -1), margin=('Smallest margin, normal use', '', 2, 1), mass_g=('Mass of the hand', 'g', 0, -1))
+
+
+def margins(arms, shl=None):
+    """{part and load: allowed / found} for everything a user may do with both fingers. One finger alone stands apart"""
+    out = {}
+    for o in ARM_OPEN:
+        for k in ('inner', 'outer'):
+            for n, kind in (('grip', 'short'), ('tip', 'short'), ('side', 'short'), ('spring', 'held'), ('held', 'held')):
+                out[f'{k} arm, {n}, {o} mm'] = margin(arms[f'{k}_{n}{o}_along'], arms[f'{k}_{n}{o}_across'], kind)
+        out[f'lever plate, {o} mm'] = 200.0 / arms[f'plate{o}']
+    for n, kind in (('grip', 'short'), ('tip', 'short'), ('held', 'held'), ('side front', 'short'), ('side rear', 'short')):
+        if shl:
+            out[f'shells, {n}, 134 mm'] = margin(shl[n]['shell_along'], shl[n]['shell_across'], kind)
+    return out
 
 
 def joined():
     """one row per run with all answers"""
-    inn, out, shl = ({r['run']: r for r in read(n)} for n in ('arms_inner', 'arms_outer', 'x'))
+    arms, shl = {r['run']: r for r in read('arms')}, {}
     for r in read('shells'):
         if not isinstance(r['run'], str):
             shl.setdefault(r['run'], {})[r['load']] = r
     rows = []
     for r in read('drive'):
-        i, o, s = inn.get(r['run']), out.get(r['run']), shl.get(r['run'], {})
-        if i:
-            r['arm_MPa'], r['arm_tip_MPa'] = max(i['grip0_along'], i['grip134_along']), max(i['tip0_along'], i['tip134_along'])
-            r['arm_across_MPa'] = max(i[f'{k}{q}_across'] for k in ('grip', 'tip', 'spring') for q in OPEN)
-        if i and o:                                                      # the two arms share a push along y like two springs side by side
-            r['side_arm_MPa'] = max(o[f'side{q}_along'] * 2 * o[f'side{q}_N_per_mm'] / (o[f'side{q}_N_per_mm'] + i[f'side{q}_N_per_mm']) for q in OPEN)
-            r['outer_tip_MPa'] = max(o['tip0_along'], o['tip134_along'])
-            r['mass_g'] = 1268 + 2 * (i['arm_g'] - inn[0]['arm_g'] + o['arm_g'] - out[0]['arm_g'] + i['plate_g'] - inn[0]['plate_g']) + 67.4 * (((r['SPRING'] / 2.802) ** .5) - 1) + 72.1 * ((r['cam_dia_mm'] / 89.4) ** 2 - 1) + (2 * (51 + 5 - 37 - 4) if r['FINGER'] > 70 else 0)
-        for n, k in (('grip', 'shell_MPa'), ('tip', 'shell_tip_MPa'), ('one', 'shell_one_MPa')):
-            if n in s:
-                r[k] = s[n]['shell_along']
+        i, s = arms.get(r['run']), shl.get(r['run'])
+        s = s and s | {x['load']: x for x in read('shells') if x['run'] == f"finger {r['FINGER']:g}, open 134"}
+        if i and s:
+            top = lambda n, kinds=('inner', 'outer'): max(i[f'{k}_{n}{o}_along'] for k in kinds for o in ARM_OPEN)
+            r['shelf_MPa'], r['arm_MPa'], r['side_arm_MPa'] = top('spring', ('inner',)), top('tip'), top('side')
+            r['shell_MPa'], r['shell_one_MPa'] = s['tip']['shell_along'], s['one']['shell_along']
+            m = margins(i, s)
+            r['margin_at'] = min(m, key=m.get)
+            r['margin'] = m[r['margin_at']]
+            r['mass_g'] = MASS + 2 * sum(i[k] - arms[0][k] for k in ('inner_g', 'outer_g', 'plate_g')) + 67.4 * (((r['SPRING'] / 2.802) ** .5) - 1) + 72.1 * ((r['cam_dia_mm'] / 89.4) ** 2 - 1) + (2 * (51 + 5 - 37 - 4) if r['FINGER'] > 70 else 0)
         rows.append(r)
     return rows
+
+
+MASS = 1268.0                                                           # g, whole hand as designed (mechanical/link/DESIGN.md)
 
 
 def effects(rows):
@@ -733,7 +818,7 @@ def save(fig, name):
 
 
 NAME = dict(LEVER='Roller lever longer', PLATE='Lever Plate thicker', WALL='Arm walls thicker', WIDTH='Arms wider', SPRING='Spring stiffer', SLOPE='Cam slope flatter, more grip', FINGER='Finger longer')
-PANEL = [('grip_long_N', 'Grip for hours', 1), ('no_power_N', 'Grip without power', 1), ('side_open_mm', 'Give sideways', -1), ('arm_MPa', 'Stress in the inner arm', -1), ('shell_MPa', 'Stress in the shells', -1)]
+PANEL = [('grip_long_N', 'Grip for hours', 1), ('no_power_N', 'Grip without power', 1), ('side_open_mm', 'Give sideways', -1), ('arm_MPa', 'Stress in the arms', -1), ('shelf_MPa', 'Stress in the spring shelf', -1)]
 
 
 def chart_effects():
@@ -764,53 +849,53 @@ def chart_effects():
 
 
 def chart_window():
-    """chart 2: spring and cam slope, the free window"""
+    """chart 2: spring and cam slope, where the cam can be built and how much the motor can hold for hours"""
     import numpy as np
     from scipy.interpolate import RectBivariateSpline
     R = read('fine_drive')
     a, b = sorted({r['SPRING'] for r in R}), sorted({r['SLOPE'] for r in R})
     f = lambda k: RectBivariateSpline(a, b, np.array([[next(r[k] for r in R if r['SPRING'] == p and r['SLOPE'] == q) for q in b] for p in a]), kx=2, ky=2)
-    x, y = np.linspace(a[0], a[-1], 400), np.linspace(66, 88, 400)          # tighter bends of the groove than 6.55 mm lie at the lower left, outside the window
-    G, W, B = (f(k)(x, y).T for k in ('grip_short_N', 'cam_wall_mm', 'cam_bend_mm'))
+    x, y = np.linspace(a[0], a[-1], 400), np.linspace(66, 88, 400)
+    G, W, B = (f(k)(x, y).T for k in ('grip_long_N', 'cam_wall_mm', 'cam_bend_mm'))
     fig, ax = plt.subplots(figsize=(7.4, 5.6))
     fig.subplots_adjust(left=.115, right=.97, top=.82, bottom=.185)
-    ok = (G >= 100) & (W >= WALL_MIN) & (B >= 6.55)
+    ok = (W >= WALL_MIN) & (B >= 6.55)
     ax.contourf(x, y, ok, levels=[.5, 1.5], colors=['#cce3fd'])
-    ax.contour(x, y, G, levels=[100], colors=[INK], linewidths=1.6)
     ax.contour(x, y, np.where(B >= 6.4, W, np.nan), levels=[WALL_MIN], colors=[INK], linewidths=1.6)
+    c = ax.contour(x, y, G, levels=[65, 70, 75], colors=[SOFT], linewidths=1.1, linestyles='dashed')
+    ax.clabel(c, fmt=lambda v: f'{v:.0f} N', fontsize=11, manual=[(3.2, v) for v in (71.5, 77.4, 83.4)])
     ax.plot(2.802, 76, 'o', ms=11, color=BLUE, mec='white', mew=2)
-    ax.annotate('as designed', (2.802, 76), xytext=(3.0, 77.6), fontsize=11.5, weight='bold', arrowprops=dict(arrowstyle='-', color=SOFT, lw=1), va='center')
-    ax.text(3.33, 74.3, 'less than 100 N of grip', ha='right', va='top', fontsize=11, color=SOFT)
-    ax.text(3.33, 84.5, f'wall between the two\ngrooves under {WALL_MIN} mm', ha='right', va='center', fontsize=11, color=SOFT)
-    ax.text(2.60, 77.2, 'works', ha='center', va='center', fontsize=11.5, color='#0f4a96')
+    ax.annotate('as designed', (2.802, 76), xytext=(2.99, 74.6), fontsize=11.5, weight='bold', arrowprops=dict(arrowstyle='-', color=SOFT, lw=1), va='center')
+    ax.text(2.94, 86, f'wall between the two\ngrooves under {WALL_MIN} mm', ha='left', va='center', fontsize=11, color=SOFT)
+    ax.text(2.25, 66.4, 'groove\ntoo tight', ha='left', va='bottom', fontsize=10, color=SOFT)
+    ax.text(2.50, 70.2, 'cam can\nbe made', ha='center', va='center', fontsize=11.5, color='#0f4a96')
     ax.set_xlim(a[0], a[-1]); ax.set_ylim(66, 88)
     ax.set_yticks(range(66, 89, 4))
     ax.set_xlabel('Spring rate, N/mm'); ax.set_ylabel('Cam slope: grip in N that 1.5 N m gives')
-    head(fig, 'Only a small window works, and the design sits in it', 'Blue: 100 N of grip and a cam that holds. A new cam for every point.')
+    head(fig, 'The cam leaves room for 70 N for hours, hardly more', 'Dashed lines: grip the motor can hold for hours (1.25 N m). A new cam for every point.')
     save(fig, 'chart_2_spring_and_cam.png')
-
 
 
 def chart_arms():
     """chart 3: width and wall of the inner arm"""
-    R = [r for r in read('fine_arms') if r['kind'] == 'inner']
-    base = next(r for r in read('arms_inner') if r['run'] == 0)
+    R = read('fine_arms')
+    top = lambda r: max(r[f'{k}_tip{o}_along'] for k in ('inner', 'outer') for o in ARM_OPEN)
     fig, ax = plt.subplots(figsize=(7.4, 5.2))
     fig.subplots_adjust(left=.10, right=.80, top=.81, bottom=.17)
     for w, c in ((3.4, ORANGE), (4.2, BLUE), (5.0, AQUA)):
-        q = sorted((r['WIDTH'], max(r['grip0_along'], r['grip134_along'])) for r in R if r['WALL'] == w)
+        q = sorted((r['WIDTH'], top(r)) for r in R if r['WALL'] == w)
         ax.plot(*zip(*q), '-', color=c, lw=2, marker='o', ms=8, mec='white', mew=1.5)
         ax.annotate(f'wall {w} mm', q[-1], xytext=(10, 0), textcoords='offset points', va='center', fontsize=11.5)
-    s = max(base['grip0_along'], base['grip134_along'])
+    s = top(next(r for r in R if r['WALL'] == 4.2 and r['WIDTH'] == 16))
     ax.plot(16, s, 'o', ms=13, mfc='none', mec=INK, mew=1.6)
-    ax.text(16.03, s + .42, 'as designed', fontsize=11.5, weight='bold')
+    ax.text(16.0, s + .95, f'as designed {s:.1f}', fontsize=11.5, weight='bold', ha='center', va='bottom')
     ax.axhline(16, color=SOFT, lw=1.5, ls=(0, (6, 4)))
-    ax.text(15.1, 16.15, 'our limit 16 MPa', fontsize=11, color=SOFT, va='bottom')
-    ax.set_ylim(0, 18); ax.set_xlim(15.0, 17.0)
+    ax.text(15.1, 15.6, 'our limit 16 MPa', fontsize=11, color=SOFT, va='top', bbox=dict(fc='white', ec='none', pad=1))
+    ax.set_ylim(0, 28); ax.set_xlim(15.0, 17.0)
     ax.set_xticks([15.1, 15.55, 16, 16.45, 16.9])
     ax.set_xlabel('Width of the side walls, mm'); ax.set_ylabel('Highest stress, MPa')
     ax.grid(axis='y', color=GRID, lw=1); ax.set_axisbelow(True)
-    head(fig, 'One millimeter of wall helps twice as much as one of width', 'Inner arm, 100 N at the middle of each pad, 134 mm open')
+    head(fig, 'Thicker arm walls help, but not below our limit', 'Inner arm, 100 N on each finger near the fingertip, worst opening')
     save(fig, 'chart_3_arm_walls.png')
 
 
@@ -836,10 +921,8 @@ def readme_table():
     out = ['| Answer | As designed | ' + ' | '.join('10 % ' + v for v in short.values()) + ' |', '|---|' + '---:|' * 8]
     for e in read('effects'):
         name, unit, d, _ = WHAT[e['result']]
-        if name.startswith('Same'):
-            name = {'arm_tip_MPa': 'Stress in the inner arm, 100 N near the fingertip', 'shell_tip_MPa': 'Stress in the shells, 100 N near the fingertip', 'shell_one_MPa': 'Stress in the shells, one finger alone'}[e['result']]
         num = lambda v, n: f'{v:+.{n}f}'.replace('-', '\u2212') if abs(v) >= .5 * 10 ** -n else '0'
-        out.append(f"| {name}, {unit} | {e['now']:.{d}f} | " + ' | '.join(num(e[k + '_per_10_percent'], d) for k in short) + ' |')
+        out.append(f"| {name}{', ' * bool(unit)}{unit} | {e['now']:.{d}f} | " + ' | '.join(num(e[k + '_per_10_percent'], d) for k in short) + ' |')
     s = open(f, encoding='utf8').read()
     a, b = '<!-- table effects -->', '<!-- end of table -->'
     s = s[:s.index(a) + len(a)] + '\n' + '\n'.join(out) + '\n' + s[s.index(b):]
@@ -854,17 +937,17 @@ if __name__ == '__main__':
         print(pair(dict(BASE)), round(time.time() - t))
     elif a[0] in ('strength', 'arms', 'body', 'shell', 'side', 'fine'):       # everything with finite elements, or one piece. LIMIT_S = seconds after which no new row starts
         on = lambda n: a[0] in ('strength', n)
-        if on('body') and not read('shells'):
-            body()
         if on('arms'):
             do('arms', plan(), lambda run, **p: pair(p))
+        if on('side'):
+            do('side_arms', side_rows(), side_one)
+        if on('body') and not read('shells'):                            # needs the two pieces before
+            body()
         if on('shell'):
             if not read('shell_openings'):
                 shell_openings()
             do('shell_seat', [dict(rings=n) for n in ('none', 'glued', 'loose')], shell_seat)
             do('shell_walls', [dict(skin=x, wall=w) for x, w in SHELLS.values()], shell_one)
-        if on('side'):
-            do('side_arms', side_rows(), side_one)
         if on('fine'):
             do('fine_arms', fine_arm_rows(), fine_arm)
     elif a[0] == 'drive':
