@@ -40,6 +40,7 @@ _add(_p, _c, _f, {'body': at(0, -130.0, 12.0)}, 4)
 for _n, _b in (('m5x16_cap', 'McMaster 91290A232'), ('m5_washer', 'DigiKey H769-ND')):
     PARTS[_n] = PARTS[_n] | {'bom': _b}
 DRAW = {'UR Adapter': S.DRAW['UR Adapter']}
+TOGETHER = [('Hard Finger 80',), ('Finger Shell',)]                    # for printing.py: pairs on one plate, so that both shrink the same way
 
 
 def groups(o):

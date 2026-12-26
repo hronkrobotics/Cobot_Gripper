@@ -3,10 +3,10 @@ Hard Finger 80,2,PET-CF,0.4,+y,script,34.0,81.9,27.0,1556,low,345,6.3,0.8,,1.0,0
 TPU Pad 80,2,TPU 95A,0.4,+x,script,27.0,79.6,3.7,1413,none,348,0,0.1,,1.0,0,False,ok,,42.7,5.0,4.9
 Soft Finger 62,2,PEBA 90A,0.4,+y,script,26.5,62.0,27.0,441,none,66,0,1.0,,1.0,0,False,ok,,122.9,11.8,11.8
 Finger Shell,2,PET-CF,0.4,+y,script,32.8,35.9,27.0,413,low,35,0,0.9,,1.0,0,False,ok,,57.2,15.8,15.4
-Camera Bracket,1,PET-CF,0.4,+z,table,88.0,68.1,42.6,1019,some,119,9.3,0.6,,1.0,5,False,ok,,114.2,29.6,28.7
+Camera Bracket,1,PET-CF,0.4,+z,table,88.0,68.1,42.6,1019,some,123,9.3,0.6,,1.0,5,False,ok,,114.1,29.6,28.7
 Camera Slide,1,PET-CF,0.4,+y,table,24.0,29.5,22.5,629,low,56,4.9,1.0,,1.0,0,False,ok,,34.4,7.5,7.4
 USB Camera Holder,1,PET-CF,0.4,-z,table,38.0,45.0,23.0,640,low,47,0,0.6,,1.0,0,False,LOOK,"small ledge hangs free 2.5 mm, 14 mm2 at height 6.5",37.8,6.6,6.4
 Tripod Shelf,1,PET-CF,0.4,-y,table,44.0,33.0,21.0,1132,low,26,0,0.7,,1.0,0,False,ok,,42.0,9.5,9.4
 Strap Shelf,1,PET-CF,0.4,-y,table,130.0,44.0,21.0,4866,some,26,0,0.5,,1.0,5,False,ok,,133.7,38.4,37.5
 Prong Adapter,1,PET-CF,0.4,-z,table,15.0,15.0,43.5,55,low,105,3.4,4.7,,1.0,5,False,ok,,44.1,4.8,4.7
-Centring Ring 80,1,PET-CF,0.4,+z,table,49.9,49.9,8.3,491,low,0,0,0.2,,1.0,0,False,ok,,19.5,6.1,6.1
+Centring Ring 80,1,PET-CF,0.4,+z,table,49.9,49.9,8.3,491,low,0,0,0.2,,1.0,0,False,ok,,19.4,6.1,6.1

@@ -1,5 +1,6 @@
 part,pieces,material,nozzle_mm,up,direction_from,size_x_mm,size_y_mm,size_z_mm,first_layer_mm2,warp_risk,steep_mm2,longest_bridge_mm,height_to_width,walls,fill,brim_mm,supports,result,remarks,minutes_each,grams_each,grams_solid_cad
-Cam Trial,1,PET-CF,0.4,+y,table,89.3,89.4,11.4,146,low,5371,0,0.8,,1.0,0,True,FIX,"flat ledge hangs free 26.8 mm, 5348 mm2 at height 1.5 to 4.7",157.2,42.1,34.6
-Spring Block,1,PET-CF,0.4,+z,table,82.0,20.0,14.0,1558,some,27,0,0.7,4,0.4,5,False,ok,,79.0,17.9,11.9
+Cam Trial,1,PET-CF,0.4,+y,table,89.3,89.4,11.2,146,low,5364,0,0.8,,1.0,0,True,FIX,"flat ledge hangs free 26.8 mm, 5348 mm2 at height 1.5 to 4.7",152.3,40.6,32.7
+Spring Block,1,PET-CF,0.4,+z,table,92.0,198.0,12.0,7370,high,0,0,0.1,4,0.4,5,False,LOOK,"long first layer (197 x 91), corners may lift: brim, clean plate, covered printer",302.3,69.9,47.7
+Hold Block,1,PET-CF,0.4,+z,table,54.0,27.0,14.0,1393,low,0,0,0.5,4,0.4,0,False,ok,,67.5,15.4,10.6
 Arm Jig,1,PET-CF,0.4,+z,table,40.0,94.0,16.8,2968,some,0,0,0.4,4,0.4,5,False,ok,,82.5,20.1,10.3
-Pin Gauge,1,PET-CF,0.4,+z,table,42.0,30.0,4.0,1179,low,0,0,0.1,,1.0,0,False,ok,,21.7,6.3,6.1
+Pin Gauge,1,PET-CF,0.4,+z,table,42.0,30.0,4.0,1158,low,0,0,0.1,,1.0,0,False,ok,,21.5,6.2,6.0

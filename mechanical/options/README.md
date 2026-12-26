@@ -20,19 +20,19 @@ Nothing here is needed for a first hand. All parts fit OLGA Link and OLGA Rail a
 <!-- table options printed_parts -->
 | Part | Pieces | Material | Nozzle | Time each | Grams each | Plate |
 |---|---|---|---|---|---|---|
-| [Hard Finger 80](print/stl/Hard_Finger_80.stl) | 2 | PET-CF | 0.4 | 2 h 50 | 52 | 1, 2 |
-| [Strap Shelf](print/stl/Strap_Shelf.stl) | 1 | PET-CF | 0.4 | 2 h 14 | 38 | 3 |
-| [Camera Bracket](print/stl/Camera_Bracket.stl) | 1 | PET-CF | 0.4 | 1 h 54 | 30 | 4 |
-| [Finger Shell](print/stl/Finger_Shell.stl) | 2 | PET-CF | 0.4 | 57 min | 16 | 3, 4 |
-| [Tripod Shelf](print/stl/Tripod_Shelf.stl) | 1 | PET-CF | 0.4 | 42 min | 9.5 | 2 |
-| [Camera Slide](print/stl/Camera_Slide.stl) | 1 | PET-CF | 0.4 | 34 min | 7.5 | 3 |
-| [USB Camera Holder](print/stl/USB_Camera_Holder.stl) | 1 | PET-CF | 0.4 | 38 min | 6.6 | 4 |
-| [Centring Ring 80](print/stl/Centring_Ring_80.stl) | 1 | PET-CF | 0.4 | 20 min | 6.1 | 4 |
-| [Prong Adapter](print/stl/Prong_Adapter.stl) | 1 | PET-CF | 0.4 | 44 min | 4.8 | 1 |
+| [Hard Finger 80](print/stl/Hard_Finger_80.stl) | 2 | PET-CF | 0.4 | 2 h 50 | 52 | 1 |
+| [Strap Shelf](print/stl/Strap_Shelf.stl) | 1 | PET-CF | 0.4 | 2 h 14 | 38 | 2 |
+| [Camera Bracket](print/stl/Camera_Bracket.stl) | 1 | PET-CF | 0.4 | 1 h 54 | 30 | 3 |
+| [Finger Shell](print/stl/Finger_Shell.stl) | 2 | PET-CF | 0.4 | 57 min | 16 | 4 |
+| [Tripod Shelf](print/stl/Tripod_Shelf.stl) | 1 | PET-CF | 0.4 | 42 min | 9.5 | 4 |
+| [Camera Slide](print/stl/Camera_Slide.stl) | 1 | PET-CF | 0.4 | 34 min | 7.5 | 4 |
+| [USB Camera Holder](print/stl/USB_Camera_Holder.stl) | 1 | PET-CF | 0.4 | 38 min | 6.6 | 2 |
+| [Centring Ring 80](print/stl/Centring_Ring_80.stl) | 1 | PET-CF | 0.4 | 19 min | 6.1 | 3 |
+| [Prong Adapter](print/stl/Prong_Adapter.stl) | 1 | PET-CF | 0.4 | 44 min | 4.8 | 3 |
 | [TPU Pad 80](print/stl/TPU_Pad_80.stl) | 2 | TPU 95A | 0.4 | 43 min | 5.0 | 6 |
 | [Soft Finger 62](print/stl/Soft_Finger_62.stl) | 2 | PEBA 90A | 0.4 | 2 h 03 | 12 | 5 |
 
-All plates together: 19 h 07, 271 g. With all printers running, everything takes about 5 h 41, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
+All plates together: 19 h 02, 271 g. With all printers running, everything takes about 5 h 54, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
 
 <!-- /table -->
 

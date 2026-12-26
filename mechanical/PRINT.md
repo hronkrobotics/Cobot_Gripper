@@ -122,12 +122,12 @@ All plates together: 31 h 28, 506 g. With all printers running, everything takes
 | Plate | Printer | Parts | Nozzle | Material | Time | Grams |
 |---|---|---|---|---|---|---|
 | 1 | 5M no. 1 | 1 x Back Shell | 0.4 | PET-CF | 9 h 31 | 154 |
-| 2 | 5M no. 2 | 1 x Front Shell | 0.4 | PET-CF | 9 h 20 | 152 |
-| 3 | 5M no. 3 | 1 x Hard Finger 62, 1 x Nose, 1 x Centring Ring, 1 x Spring Plug | 0.4 | PET-CF | 2 h 30 | 44 |
-| 4 | 5M no. 4 | 1 x Hard Finger 62, 1 x Nose, 3 x Spring Plug | 0.4 | PET-CF | 2 h 28 | 43 |
-| 5 | A1 | 2 x TPU Pad 62, 1 x USB Flap, 1 x Cable Grommet, 2 x Stop Closed, 2 x Stop Open | 0.4 | TPU 95A | 1 h 14 | 9 |
+| 2 | 5M no. 1, later | 1 x Front Shell | 0.4 | PET-CF | 9 h 20 | 152 |
+| 3 | 5M no. 2 | 2 x Hard Finger 62 | 0.4 | PET-CF | 4 h 12 | 76 |
+| 4 | 5M no. 3 | 2 x Nose, 1 x Centring Ring, 4 x Spring Plug | 0.4 | PET-CF | 0 h 54 | 10 |
+| 5 | A1 | 2 x TPU Pad 62, 1 x USB Flap, 1 x Cable Grommet, 2 x Stop Closed, 2 x Stop Open | 0.4 | TPU 95A | 1 h 13 | 9 |
 
-All plates together: 25 h 03, 402 g. With all printers running, everything takes about 9 h 46, with 15 minutes for heating and changing per plate.
+All plates together: 25 h 09, 402 g. With all printers running, everything takes about 19 h 21, with 15 minutes for heating and changing per plate.
 
 <!-- /table -->
 
