@@ -1,8 +1,8 @@
-# Test plan for OLGA Rail and OLGA Link
+# Measure a real hand
 
-Both grippers are designed and not built yet. This folder says how to test them, what to expect, and when to stop. **Every number here is calculated or simulated. Nothing was measured** until somebody has filled in a sheet.
+What to measure on the first hand, what to expect, and when to stop. You need tests T01 and T02 before you build, the rest when the hand is built. For the tests of the software see [CONTRIBUTING.md](../CONTRIBUTING.md#test-it).
 
-Design: Haroon Khalid, HRONK Robotics
+> **Status: designed, not built, not tested.** Every number here is calculated or simulated, until somebody has filled in a sheet.
 
 **The day before (10 minutes, please do not skip):** T02 line A1. Motor in your hand, nothing plugged in, multimeter on its plug, turn it. It tells you if the brake of the whole design can work at all.
 
@@ -13,7 +13,7 @@ Design: Haroon Khalid, HRONK Robotics
 | 1 | [T01 part A](protocols/1_before_power.md), T02 part A | 45 min | plugs and threads fit, the brake can work |
 | 2 | [T05](protocols/1_before_power.md#t05-board-on-the-bench) | 2 h | the board is good |
 | 3 | [T06 stage 1](protocols/2_brake_and_size.md), then all springs in, T01 part B | 1.5 h | the hand creeps shut and does not snap |
-| 4 | [T07 parts A and B](protocols/2_brake_and_size.md#t07-first-run-size-and-mass), T06 stages 2 and 3 | 1.5 h | it homes, parks, waits and closes safely |
+| 4 | [T07 parts A and B](protocols/2_brake_and_size.md#t07-first-run-size-and-mass), T06 stages 2 and 3 | 1.5 h | it homes, parks, waits and closes slowly |
 | 5 | [T11](protocols/4_force.md) | 45 min | you get the force you ask for |
 | 6 | [T16](protocols/4_force.md#t16-is-the-part-held-after-a-power-cut), only the 10 force block lines with 15 and 70 N | 1 h | the part stays when the power goes |
 

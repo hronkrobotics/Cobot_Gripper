@@ -12,6 +12,6 @@
  {"name": "link_metal", "g": "link", "view": "isoback", "args": "open=70 show=Motor?Plate,Lever?Plate,Foot?Strip,Robot?Plate,Cam?Disc", "alt": "The metal parts of OLGA Link: the cam disc with two long lever plates, the motor plate hidden behind it, and below the robot plate with four small strips"},
  {"name": "rail_metal", "g": "rail", "view": "iso", "args": "open=70 show=Jaw,Motor?Plate,Hub,pinion*,Foot?Strip,Robot?Plate", "alt": "The metal parts of OLGA Rail: two long jaws at the top, hub, gear and motor plate below them, the robot plate with four small strips at the bottom"},
  {"name": "body_metal", "pair": ["link_metal", "rail_metal"], "alt": "Metal parts of OLGA Link on the left and of OLGA Rail on the right"},
- {"name": "finger_hard_cut", "g": "link", "view": "back", "args": "open=40 show=Hard*,TPU*,m5*,Knuckle*,insert_m5,dowel_5x36 cut=y<0", "alt": "Two hard fingers cut open: orange pad with two ribs in grooves, one screw from the tip into a brass insert in the finger seat"},
+ {"name": "finger_hard_cut", "g": "link", "view": "back", "args": "open=40 show=Hard*,TPU*,m5*,Knuckle*,nut_m5_flange,dowel_5x36 cut=y<0", "alt": "Two hard fingers cut open: orange pad with two ribs in grooves, one screw from the tip clamps the finger to its seat, with a steel nut behind it"},
  {"name": "finger_soft", "g": "options", "view": "iso", "args": "show=Soft*,Finger?Shell", "alt": "Two soft fingers: a light, flexible body with three fins near the tip, held at the foot by a hard black shell"}
 ]

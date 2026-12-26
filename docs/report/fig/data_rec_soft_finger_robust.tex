@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{127mm}
+\subsection{What if the plastic or the friction is different?}\label{rec:soft_finger_robust}
+
+\textbf{Answer:} A bar of 20~mm holds 12 to 16~N, friction matters most. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_fingers_soft_other_hold}\captionof{figure}{Friction matters most: 12~N when slippery, not 14~N. As planned: 13.6~N. \statefinal}\label{fig:fingers_soft_other_hold}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_fingers_soft_other_bend}\captionof{figure}{Softer plastic: it bends 2.9~mm, not 1.9~mm. \statefinal}\label{fig:fingers_soft_other_bend}\end{minipage}
+\par\vspace{6pt}
+
+Clean, dry pads are worth more than the exact plastic: only friction changes the hold much. Softer plastic bends more and is stretched more, up to 18~\% at 40~N (TPU 95A, cheaper) instead of 12~\%, so expect a shorter life. A wall folds first at 61~N (TPU 95A, cheaper), when the load sits near the tip or in the middle. These numbers come from the simpler model, so the finger as planned holds 13.6~N here. The model of the whole finger gives 13.2~N.
+
+\textit{How far to trust it.} Good for seeing what matters. The real stiffness of printed PEBA is not known to us, so print one finger and bend it before you trust the numbers.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The chosen shape with softer and harder plastic, with TPU 95A and with other friction. The soft finger of today has the same sizes. \textit{Settings:} Grip 20~N, bar of 20~mm. As planned: PEBA 90A with a stiffness of 75~MPa, friction 0.3. \textit{Runs:} 8 cases. \textit{Note on the state:} After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:soft_finger_robust_0}.}

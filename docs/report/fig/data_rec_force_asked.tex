@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{75mm}
+\subsection{Does the hand grip as hard as we ask?}\label{rec:force_asked}
+
+\textbf{Answer:} 10~N asked: OLGA Link 10.4~N, OLGA Rail 10.5~N. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_force_asked}\captionof{figure}{10~N asked: OLGA Link gives 10.4~N, OLGA Rail gives 10.5~N. \statefinal}\label{fig:force_asked}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+In the simulation you get the force that you ask for: 10.4~N on OLGA Link and 10.5~N on OLGA Rail for 10~N. On a real hand expect every grip to be up to 3.9~N (OLGA Link) or 4.9~N (OLGA Rail) higher or lower, because friction holds back a part of the force. We measure no force: the hand works it out from the current of the motor.
+\end{minipage}
+\par\vspace{6pt}
+
+\textit{How far to trust it.} Weak until a real hand has pressed on a scale. If the torque for each ampere is wrong, all forces are wrong by about the same share. One setting in the program corrects that after the first measurement.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The asked force, on a hard block of 40~mm. \textit{Settings:} No noise on the signals. The torque for each ampere is the value from the motor maker. \textit{Runs:} 6 touches for each hand. \textit{Date of the data:} 2026-12-26. \textit{All numbers:} \cref{tab:force_asked_0}.}

@@ -5,7 +5,7 @@ Units: mm, N, g. Flange face of the robot: z = 0, fingertips: +Z, front (camera)
 
 | File | What is in it |
 |---|---|
-| `olga_shared.py` | numbers of the foot, helpers for the body designers, table of the shared parts |
+| `olga_shared.py` | numbers of the foot, helpers for the scripts of the two bodies, table of the shared parts |
 | `olga_shared_parts.py` | our own shared parts |
 | `olga_camera.py` | camera bracket, slide, choice of camera heads, view check |
 | `olga_shared_steps.py` | writes the simple STEP models of robot cable and cable tie |
@@ -90,7 +90,7 @@ Without a torque key: hold the hex key by its long leg with two fingers, stop wh
 **Warning: red is ground here, not plus.** If you connect red to 24 V you may destroy the board. Measure before you plug in: tool power on, black probe on red, red probe on gray, the meter must show +24 V. Then switch the tool power off, wait 10 seconds, and plug in.
 These colors are for the cable above on the Dobot tool connector. For a UR look up the pins in the UR manual and measure as well.
 
-## For the body designers
+## If you change a body
 
 - **Side screws: x = +/-40, y = +/-12, z = 5.0.** Each one goes through a Foot Strip: 3 mm aluminum, glued flush into the outside of the foot with epoxy. The hole in the strip is 4.3 and sits 0.1 higher in the body, so the screws pull the body down. The way behind it is 4.8 wide.
 - OLGA Link: `out='rear'`, board slides in from the rear, the rear door holds it. Put the parting line at board_y + 25.3 or further back.

@@ -1,10 +1,12 @@
 # Simulation
 
+What the computer says about both hands: how strong they are, how the soft finger bends, and how well they pick parts out of a bin. You do not need this folder to build a hand. It is for people who check our numbers or want a model for their own simulation.
+
 > **Status: designed, not built, not tested.** Everything on this page is calculated or simulated. Nothing was measured on a real hand.
 
-We calculated how strong the hands are, how the soft finger bends, and how well both hands pick parts out of a bin. The strength runs use the finished CAD. The picking runs use the CAD of 25 December 2026, before the last small changes of OLGA Link.
+**[All results in charts](../docs/results/README.md)** · [Robot models, MuJoCo and URDF](robots/README.md) · [Measure a real hand](../tests/README.md)
 
-[Front page](../README.md) · [How the hands work](../subsystems/README.md) · [What to measure on a real hand](../subsystems/simulation_and_tests.md) · [All results in charts](../docs/results/README.md) · [Report (PDF)](../docs/report/OLGA_report.pdf) · [Data book (PDF)](../docs/report/OLGA_data_book.pdf) · [Test plan](../tests/README.md)
+The strength runs use the finished CAD. The picking runs use the CAD of 25 December 2026, before the last small changes of OLGA Link.
 
 ## What was calculated with what
 

@@ -1,10 +1,8 @@
 # Tools
 
-What to run after you change the CAD, so that print files, prices, software, pictures, reports, website and texts fit together again.
+Scripts for people who change the design. To build or use a hand you need nothing from here.
 
-> **Status: designed, not built, not tested.** All numbers that these scripts handle are calculated.
-
-[Front page](../README.md) · [How to change a dimension](../mechanical/README.md#change-a-dimension) · [CAD kit](../mechanical/cadkit/README.md) · [Website](../site/README.md)
+After a change of the CAD they make print files, prices, software, pictures, reports, website and texts fit together again. Start with [how to change a dimension](../mechanical/README.md#change-a-dimension). All numbers that they handle are calculated.
 
 ## The order
 
@@ -46,7 +44,7 @@ Run the commands in the main folder of the repository, from top to bottom. Where
 | 14 | `python tools/pictures.py` | 15 s per picture | The pictures in `docs/img` |
 | 15 | `python tools/results.py` | under 1 min | All pages and charts in [Results](../docs/results/README.md), from the result files. Also run it after each new result. It starts no simulation. With `--check` it changes nothing and says which page is older than its data |
 | 16 | `python site/tools/export_site_data.py` | not measured | 3D models, part lists and step texts of the website |
-| 17 | `python tools/renders.py`<br>`python tools/hero_film.py run`, then `frames`, `film` and `stills` | not measured, many pictures | Large pictures and the picking film of the website and the report. Only when the look of a hand or the picking runs changed |
+| 17 | `python tools/renders.py`<br>`python tools/mechanism_film.py`<br>`python tools/hero_film.py run`, then `frames`, `film` and `stills` | not measured, many pictures | Large pictures and the picking film of the website and the report. Only when the look of a hand or the picking runs changed |
 | 18 | `python docs/report/fig/report_figures.py`<br>`python tools/report.py` | not measured | The [report](../docs/report/OLGA_report.pdf) and the [data book](../docs/report/OLGA_data_book.pdf), as PDF |
 | 19 | `python site/build.py --check` | not measured | Puts the website together in `site/_site` and looks for dead links. It goes online by hand, see the [website page](../site/README.md) |
 | 20 | `python tools/check_repo.py` | 40 s | Says whether you can publish |
@@ -71,8 +69,8 @@ Each script reads files that an earlier one has written. If you skip a step, the
 | `calc.py` | `params.py`, for OLGA Rail also `shots/fem_*.json` | `motion.json` |
 | `drawing.py` | `table.py` | `drawings/`, with `machining.csv` |
 | `printing.py` | `table.py`, `mechanical/print_settings/` | `print/`, with `parts.csv` and `PLATES.md` |
-| `make_bom.py` | `table.py`, `parts.csv`, `machining.csv`, the board files | `bom/olga.json`, the tables in `bom/README.md` |
-| `make_sheet.py` | `bom/olga.json`, `bom/README.md` | the Excel file |
+| `make_bom.py` | `table.py`, `parts.csv`, `machining.csv`, the board files | `bom/olga.json`, the lists and tables in `bom` |
+| `make_sheet.py` | `bom/olga.json` | the Excel file |
 | `update_from_cad.py` | `table.py`, `motion.json` | tables in `software/`, `CONTROL.md` |
 | `run_all.py` | `table.py`, `motion.json` | `simulation/mujoco/results/` |
 | `update_expected.py` | `table.py`, `motion.json`, the firmware, the picking results | `tests/expected.json`, tables in `tests/` |

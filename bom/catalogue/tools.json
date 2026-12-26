@@ -22,7 +22,7 @@
    "shipping_text": "C$8.68",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -37,7 +37,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -53,7 +53,7 @@
     "shipping_text": "free shipping",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    },
    {
     "supplier": "AliExpress",
@@ -98,7 +98,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -113,7 +113,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [
    {
@@ -129,7 +129,7 @@
     "shipping_text": "free shipping",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "DigiKey.ca",
@@ -144,7 +144,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": null,
@@ -175,7 +175,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -190,7 +190,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -221,7 +221,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -236,7 +236,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -267,7 +267,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -282,7 +282,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -313,7 +313,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -328,7 +328,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -391,7 +391,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -406,7 +406,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [
    {
@@ -422,7 +422,7 @@
     "shipping_text": "free shipping",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "McMaster-Carr",
@@ -437,7 +437,7 @@
     "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": null,
@@ -468,7 +468,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -483,7 +483,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -514,7 +514,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -529,7 +529,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -560,7 +560,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -575,7 +575,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -606,7 +606,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -621,7 +621,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -652,7 +652,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -667,7 +667,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -698,7 +698,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -713,7 +713,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -744,7 +744,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -759,7 +759,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -790,7 +790,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -805,7 +805,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -836,7 +836,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -851,7 +851,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -882,7 +882,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -897,7 +897,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -928,7 +928,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -943,7 +943,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -974,7 +974,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -989,7 +989,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1020,7 +1020,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [],
@@ -1052,7 +1052,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1067,7 +1067,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1113,7 +1113,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1128,7 +1128,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1159,7 +1159,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1174,7 +1174,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1205,7 +1205,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -1220,7 +1220,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -1251,7 +1251,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -1266,7 +1266,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -1297,7 +1297,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1312,7 +1312,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -1343,7 +1343,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1358,7 +1358,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1389,7 +1389,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1404,7 +1404,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1481,7 +1481,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1496,7 +1496,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1527,7 +1527,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1542,7 +1542,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1602,7 +1602,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1617,7 +1617,7 @@
    "shipping_text": "C$16.18",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1648,7 +1648,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1663,7 +1663,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1694,7 +1694,7 @@
    "shipping_text": "C$14.12",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1709,7 +1709,7 @@
    "shipping_text": "C$19.01",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -1740,7 +1740,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1755,7 +1755,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1786,7 +1786,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1801,7 +1801,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1832,7 +1832,7 @@
    "shipping_text": "C$15.65",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1847,7 +1847,7 @@
    "shipping_text": "C$18.01",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -1878,7 +1878,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -1893,7 +1893,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -1924,7 +1924,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1939,7 +1939,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1985,7 +1985,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2000,7 +2000,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -2016,7 +2016,7 @@
     "shipping_text": "free shipping",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    },
    {
     "supplier": "McMaster-Carr",
@@ -2031,7 +2031,7 @@
     "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": null,
@@ -2062,7 +2062,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2077,7 +2077,7 @@
    "shipping_text": "C$179.03",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -2093,7 +2093,7 @@
     "shipping_text": "C$75.59",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "McMaster-Carr",
@@ -2108,7 +2108,7 @@
     "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": null,

@@ -1,14 +1,19 @@
 # Build the OLGA board as a PCB
 
-> **Designed, not built, not tested.** The numbers on this page are calculated or come from datasheets.
+> **Designed, not built, not tested.** You would be the first. The numbers on this page are calculated or come from datasheets.
 
-You order the bare board, then you solder 31 parts and 8 wires by hand. All parts have legs, nothing is smaller than a small resistor. The copper tracks are already on the board, so this is the easier way. No PCB service? Build the [same board on a perfboard](BUILD_PERFBOARD.md).
+You order the bare board, then you solder 31 parts and 8 wires by hand in 7 steps, and test the board without the motor. All parts have legs. No PCB service? Build the [same board on a perfboard](BUILD_PERFBOARD.md).
 
-[What it does, plugs, jumpers](README.md) · [Parts list](../../bom/README.md#controller-board) · [Schematic](docs/schematic.png) · [3D model](3d/README.md)
+**You can order all of it now.** Nothing on the board waits for the printed trial fits.
+
+[What it does, plugs, jumpers](README.md) · [Parts list](../../bom/BOARD.md) · [Schematic](docs/schematic.png) · [3D model](3d/README.md)
 
 ![The bare board from the parts side](docs/board_top.png)
 
 ## What you need
+
+<details>
+<summary>All parts with order numbers</summary>
 
 <!-- parts -->
 | List no. | Part | For one board | Order number |
@@ -46,22 +51,24 @@ You order the bare board, then you solder 31 parts and 8 wires by hand. All part
 | E40 | Hook-up wire, solid, 22 AWG | 1 roll | [DigiKey 1528-1752-ND](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/290/6226989), Adafruit 290 |
 <!-- /parts -->
 
-You also need one part that does not sit on the board: the one-time thermal fuse E105 (SETfuse C2) for the robot lead. Order it with the board parts. To make this lead you also need long nose pliers, shrink sleeve and polyimide tape (E95).
+</details>
 
-Other shops and second choices are in the [parts list](../../bom/README.md#controller-board). Three warnings:
+You also need one part that does not sit on the board: the one-time thermal fuse SETfuse C2 for the robot lead. It is on the [parts list of the board](../../bom/BOARD.md). To make this lead you also need long nose pliers, shrink sleeve and polyimide tape.
+
+Three warnings:
 
 * **R11 must be wirewound.** The first pulse of the brake is too much for a film resistor.
 * **U2 must be an MCP2562.** An MCP2551 or MCP2561 sends 5 V into the XIAO and destroys it.
 * **C1 must be an 8 mm can.** A 10 mm can is too high for the hands.
 
-**Tools:** soldering iron, solder **with lead** (63/37 or 60/40), flux, side cutters, tweezers, multimeter with beeper and diode test, a small screwdriver, a bench supply with a current limit, a USB-C data cable. Order numbers: E52 to E60 in the [parts list](../../bom/README.md).
+**Tools:** soldering iron, solder **with lead** (63/37 or 60/40), flux, side cutters, tweezers, multimeter with beeper and diode test, a small screwdriver, a bench supply with a current limit, a USB-C data cable. Where to buy them: [tools](../../bom/TOOLS.md).
 
 * **Why solder with lead?** The low sockets of the XIAO do not stand the heat of lead-free solder. Open a window and wash your hands afterwards.
-* **Why a bench supply?** Test 5 cannot be done without a current limit, and tests 3 and 4 are much safer with one.
+* **Why a bench supply?** Test 5 cannot be done without a current limit, and in tests 3 and 4 the limit protects the board from a mistake.
 
 ## Order the bare board
 
-JLCPCB sells five boards as the smallest order. With the cheapest delivery to Canada that was about US$3.50 before tax on 2026-12-25. <!-- source: jlcpcb/ORDER.md -->
+JLCPCB sells five boards as the smallest order. With the cheapest delivery to Canada that was about C$5 before tax in December 2026. <!-- source: bom/olga.json, cost_cases, JLCPCB, goods and delivery -->
 
 1. Download [olga_board_gerbers.zip](jlcpcb/olga_board_gerbers.zip). Do not unpack it.
 2. Open https://cart.jlcpcb.com/quote and add the file.
@@ -265,7 +272,7 @@ You need them for the tests, and later for the hand.
 
 **The motor plug counts from the bottom.** A mirrored plug puts 24 V on the data wires and can kill the motor. Leave the wires long now. The build guide of your hand says how long they must be and where they are soldered on. In the robot cable **red is GND**, so wire by pin number.
 
-**The thermal fuse comes later.** For the bench tests you clip the supply straight to wire 1. When you make the robot lead for the hand, the one-time thermal fuse goes between wire 1 and the gray robot wire. It opens when you solder too long, so follow [The thermal fuse in the robot lead](README.md#the-thermal-fuse-in-the-robot-lead).
+**The thermal fuse comes later.** For the bench tests you clip the supply straight to wire 1. When you make the robot lead for the hand, the one-time thermal fuse goes between wire 1 and the gray robot wire. It opens when you solder too long, so follow [The thermal fuse in the robot lead](docs/THERMAL_FUSE.md).
 
 ## Load the firmware
 
@@ -282,7 +289,7 @@ Do this on the desk, with the XIAO **out of the board**. Then a mistake in the b
 
 XIAO, U2 and U4 are out. No shunts on the jumpers. The motor is not connected.
 
-The tests have the same numbers as the steps on the [overview page](README.md#first-power-on-in-safe-steps). **Test 2** needs the robot cable, so it comes later. Here you use the bench supply:
+The tests have the same numbers as the steps on the [overview page](README.md#first-power-on-step-by-step). **Test 2** needs the robot cable, so it comes later. Here you use the bench supply:
 
 1. Clip plus to wire 1 of the J1 plug and minus to wire 2.
 2. Set 24 V and a limit of 0.1 A. Measure in the plug before you push it in: **+24 V from pin 1 to pin 2**. Minus means that the wires are swapped.
@@ -367,9 +374,9 @@ Write your numbers into the sheet of [test T05](../../tests/protocols/1_before_p
 
 | Test | What | When |
 |---|---|---|
-| [Test 2](README.md#first-power-on-in-safe-steps) | the robot plug alone, before it goes into the board. First beep through the thermal fuse, pin 1 to gray | when the robot cable is soldered to its plug |
-| [Test 6](README.md#first-power-on-in-safe-steps) | the motor lead: which contact is plus | **before the motor is plugged in for the first time.** Plus and minus swapped kills it |
-| [Test 7](README.md#first-power-on-in-safe-steps) | the brake with springs, first with one weak spring | when the hand is built |
+| [Test 2](README.md#first-power-on-step-by-step) | the robot plug alone, before it goes into the board. First beep through the thermal fuse, pin 1 to gray | when the robot cable is soldered to its plug |
+| [Test 6](README.md#first-power-on-step-by-step) | the motor lead: which contact is plus | **before the motor is plugged in for the first time.** Plus and minus swapped kills it |
+| [Test 7](README.md#first-power-on-step-by-step) | the brake with springs, first with one weak spring | when the hand is built |
 
 Nobody has run test 7 yet. Until it has passed, treat an open hand as if it had no brake. Even with a good brake an open powered hand can snap shut in about 0.2 s when the motor driver fails. Keep your hands away from it. The board page lists all [known limits](README.md#known-limits-and-the-next-board-version).
 <!-- source: mechanical/link/DESIGN.md line 18 (0.1 to 0.3 s), README.md What the brake does not stop -->
@@ -378,31 +385,9 @@ Jumpers for normal use: JP1 with two shunts, G6 to H6 and G7 to H7. JP2 empty. J
 
 ## Put it into the hand
 
-The USB socket looks to the window in the side of the foot. If you see no socket in the window, the board is turned round. In both hands the plugs go in **before** the board is in its place.
+Step 10 of the build guide shows it: [OLGA Link](../../mechanical/link/BUILD.md#step-10-board) or [OLGA Rail](../../mechanical/rail/BUILD.md#step-10-cable-and-board).
 
-Then bind the thermal fuse onto R11, also while the board is still outside. The [board page](README.md#the-thermal-fuse-in-the-robot-lead) shows how. A fuse that hangs loose does not notice a hot R11. Its bent lead must not reach the middle of the holes in row 18: in OLGA Link the cam disc turns there.
-
-![OLGA Link from the rear without its door, the board lies in its rails](../../docs/img/board_in_link.jpg)
-
-**OLGA Link:** the board slides in from the rear and has no screws.
-
-1. Cover plugs and sockets with tape. Spray clear varnish on a strip 10 mm wide along the edge beside row 18 and let it dry. The cam disc turns close to this edge.
-2. Hold the board behind the shell. Push both plugs in, the robot plug is the one at the rear.
-3. Bind the thermal fuse onto R11.
-4. Slide the board into its rails and lay the wires flat above the plugs.
-5. Put the rear door on last. Its ribs hold the board.
-
-![OLGA Rail from below without the robot plate, the board is held by four small screws](../../docs/img/board_in_rail.jpg)
-
-**OLGA Rail:** the board comes from below, through the foot.
-
-1. Push both plugs in while the board is still outside. Later there is no room.
-2. Bend the wires flat right above the plugs. Only about 5 mm are free there.
-3. Bind the thermal fuse onto R11.
-4. Push the board up onto its four posts.
-5. Fix it from below with four M2 x 6 screws for plastic (list no. S22). Stop when they are snug.
-
-The full steps are in [Build OLGA Link](../../mechanical/link/BUILD.md) and [Build OLGA Rail](../../mechanical/rail/BUILD.md), step "Board" and step "Cable and board".
+In both hands the plugs go in and the thermal fuse is [bound onto R11](docs/THERMAL_FUSE.md#lay-it-on-r11) **before** the board is in its place. A fuse that hangs loose does not notice a hot R11. The USB socket looks to the window in the side of the foot, else the board is turned round.
 
 ## Common mistakes
 

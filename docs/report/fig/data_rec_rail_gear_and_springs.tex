@@ -1,0 +1,17 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{123mm}
+\subsection{Did we choose the best gear and springs for OLGA Rail?}\label{rec:rail_gear_and_springs}
+
+\textbf{Answer:} No spring that lasts grips more with this gear: 62~N for hours. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_rail_gear_and_springs}\captionof{figure}{No spring that lasts grips more with this gear. \statefinal}\label{fig:rail_gear_and_springs}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+Keep 24 teeth and 54 coils, and never cut the springs shorter: their margin against wear is only 1.02. With 56 coils the margin is 1.07 and the hand loses 1.7~N.
+
+A gear with 20 teeth would hold 70~N for hours instead of 62~N, and the hand could wait 128~mm open instead of 91~mm. But it does not fit into this hand: every other gear moves both racks. With 20 teeth they move inward, and then their screws miss the metal of the jaw. That is a new jaw, not only a new gear. The gears between were calculated, but nobody has drawn a place for their racks. The strength run uses a fixed limit of 700~MPa for the wire and gives a margin of 1.00, the formula here counts the strokes and gives 1.02. Both say: no reserve.
+
+\textit{How far to trust it.} Forces and wear come from spring formulas and from a simple heat model of the motor. The comparison is better than the exact newtons.
+\end{minipage}
+\par\vspace{6pt}
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Teeth of the gear and coils of the thick spring in fine steps. The thin spring changes in the same proportion. \textit{Settings:} Everything else as designed. A spring lasts when its margin against wear and against setting is 1 or more. \textit{Runs:} 40 combinations. \textit{Note on the state:} After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:rail_gear_and_springs_0}.}

@@ -1,6 +1,6 @@
-"""OLGA Rail, owner RAIL DRIVE: force, springs, play, movement, stress, screws, time, crash, power loss, heat. Everything is calculated, nothing was measured.
+"""OLGA Rail: force, springs, play, movement, stress, screws, time, crash, power loss, heat. Everything is calculated, nothing was measured.
     python calc.py          the table
-    python calc.py --json   also writes motion.json for firmware, simulation and website (format: ../design/MOTION_JSON.md)
+    python calc.py --json   also writes motion.json for firmware, simulation and website (format: ../MOTION_JSON.md)
 Units mm, N, N m, MPa, degrees, seconds. "maker" = read on a maker page, "assumed" = our own guess, "FE" = finite elements (fem_jaw.py, fem_body.py; run them first)."""
 import json
 import math
@@ -8,13 +8,9 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DES = os.path.join(os.path.dirname(HERE), 'design')
 sys.path[:0] = [HERE, os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
 import params as P                                   # noqa: E402
-_ours = sys.modules.pop('params')                    # the drive study imports its own params.py
-sys.path[1:1] = [os.path.join(DES, 'drive_study'), DES]
-import common as C                                   # noqa: E402
-sys.modules['params'] = _ours
+import hand_calc as C                                # noqa: E402
 
 pi, sqrt = math.pi, math.sqrt
 R = P.RP                                             # mm
@@ -135,7 +131,7 @@ def play(out):
     line('springs press the teeth', f'on one side as long as the hand pulls outward with less than {F_spr(0):.0f} N closed, {F_spr(140):.0f} N open. When a grip starts, the motor crosses the play of the teeth, the pad does not move')
 
 
-# hard finger 62 mm, finite elements of the finger team, common/FINGERS.md: 100 N on the pad moves 0.16 mm, 7.7 MPa along and 3.3 across the layers; 50 N sideways 0.05 mm
+# hard finger 62 mm, finite elements, common/FINGERS.md: 100 N on the pad moves 0.16 mm, 7.7 MPa along and 3.3 across the layers; 50 N sideways 0.05 mm
 FINGER = dict(grip=.16 / 100, side=.05 / 50, along=7.7 / 100, across=3.3 / 100)
 F16 = min(16 / FINGER['along'], 8 / FINGER['across'])
 
@@ -268,7 +264,7 @@ def motion(out):
             t += dt
         line(n, f'{t:.2f} s, {vv * 1000:.0f} mm/s at the end, {.5 * m * vv * vv:.2f} J per finger')
         out['loss_' + n] = (t, vv * 1000, .5 * m * vv * vv)
-    line('so', 'keep fingers out. The board has a brake for this case, it closes the hand in about 0.8 to 1.2 s (calculated by the board team, electrical/olga_board/README.md and tests/protocols/2_brake_and_size.md). A driver that stops while the 24 V stay on is like the second line: nothing brakes more')
+    line('so', 'keep fingers out. The board has a brake for this case, it closes the hand in about 0.8 to 1.2 s (calculated, electrical/olga_board/README.md and tests/protocols/2_brake_and_size.md). A driver that stops while the 24 V stay on is like the second line: nothing brakes more')
 
 
 # ================================================================ heat
@@ -309,7 +305,7 @@ def heat(out):
     # waiting open: the motor carries the springs. Friction may help or not, so it is left out
     wait = max((o for o in range(0, 141) if 2 * F_spr(o) * R / 1000 <= safe), default=0)
     line('waiting open for ever', f'up to {wait} mm (friction not counted). At 140 mm the springs ask for {2 * F_spr(140) * R / 1000:.2f} N m, {max(0, 2 * (F_spr(140) - RAIL_DRAG) * R / 1000 * EFF - BACK):.2f} if friction helps')
-    # the picking cycle of the lead: 2.5 s open at 80 to 100 mm, 3 s holding a 40 mm part with 70 N, 1 s moving
+    # a picking cycle: 2.5 s open at 80 to 100 mm, 3 s holding a 40 mm part with 70 N, 1 s moving
     Tw, Tg, Tm = 2 * F_spr(90) * R / 1000, (70 - F_spr(40) + RAIL_DRAG) / rack(1), 1.5
     part = ((2.5, Tw), (3.0, Tg), (1.0, Tm))
     rms = sqrt(sum(t * T * T for t, T in part) / 6.5)
@@ -361,7 +357,7 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
              torque_limit_one_printed_finger_why=f'one printed finger alone may see about {F16:.0f} N (16 MPa, PET-CF, short). A finger that is blocked alone gets the motor and both springs: the spring of the free jaw pushes on it through pinion and racks. The firmware always uses this limit, it can not know if one finger is alone. 100 N with both fingers need {need(0):.2f} N m closed and {need(140):.2f} open, so a closed hand stops a little below 100 N',
              grip=dict(max_N=100.0, long_N=long, long_why=f'force one finger may hold for hours, the smaller one of two: what the motor holds with {ever:.2f} N m (heat, simple calculated model) and 80 N for the printed finger (common/FINGERS.md)'),
              wait_opening_mm=float(out['wait_mm'] // 5 * 5), wait_opening_why='widest opening the motor may hold against the springs for ever, friction not counted',
-             heat=dict(for_ever_Nm=ever, short=[[2.43, float(out['s243'])], [4.4, 1.0]], short_after_Nm=.84, why='plastic at the motor 60 C at 25 C room, simple calculated model. The time for 2.43 N m was calculated from a motor warm from 1.0 N m for ever, 0.84 is the choice of the firmware team'),
+             heat=dict(for_ever_Nm=ever, short=[[2.43, float(out['s243'])], [4.4, 1.0]], short_after_Nm=.84, why='plastic at the motor 60 C at 25 C room, simple calculated model. The time for 2.43 N m was calculated from a motor warm from 1.0 N m for ever, 0.84 is what the firmware assumes'),
              near_the_stops=NEAR | dict(why=f"calculated: at full speed and full torque a jaw hits a rubber stop with {out['crash_open'][1]:.0f} N. The plastic behind it is inside our own limits up to about {out['stop_ok_open_N'] // 5 * 5:.0f} N at the open end and 235 N at the closed end. With this rule the open stop gets {out['near_N']:.0f} N. The closed stop gets up to 280 N, because the springs push along, but only from a hand without fingers and a program that keeps pushing. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.8 N m at most, better 1.5 (simulation/experiments/rail)"),
              give_side_50N_mm=round(out['flex_side'], 2), give_side_note=f"hand open, 50 N across, jaw + body + printed finger, calculated; add up to {out['side_play']:.1f} mm of play",
              play_mm=round(out['play grip direction, no springs']['p50'], 2), play_note=f"one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is {out['play grip direction, with springs']['p50']:.2f}",

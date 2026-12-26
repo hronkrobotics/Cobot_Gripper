@@ -59,8 +59,8 @@ def one(s):
 # thread_to = depth from the 2D drawing. bolt = how far a screw may reach below that face (0.5 less than the drawing depth).
 # clear = (diameter, depth) of the wider hole through the cover, measured in the maker STEP file.
 # AK45-10 front and rear: the drawing says M2.5, 5 deep, and the STEP file shows 2.7 and 2.8 mm clearance holes through the 3.0 and 4.3 mm thick covers.
-# So the thread starts behind the cover. Owner's decision (2026-12-25): the maker's CAD file is the reference, nothing has to be measured first.
-# Front screws reach 4.2 to 4.7 (1.2 to 1.7 mm of thread, tighten to 0.25 N m, see design/SHARED_CORE.md). The rear holes carry no load.
+# So the thread starts behind the cover. We take the maker's CAD file as the reference.
+# Front screws reach 4.2 to 4.7 (1.2 to 1.7 mm of thread, tighten to 0.25 N m). The rear holes carry no load.
 # In the STEP file the disc holes go right through the 7.0 thick disc, so a screw that is too long comes out behind it.
 # The maker says nothing about what lies behind the holes. Treat the drawing depth as the end.
 HOLES = {

@@ -173,8 +173,8 @@ def gather():
         if os.path.exists(f):
             r = list(csv.DictReader(open(f, encoding='utf8')))
             if r and all(q['minutes_each'] and q['grams_each'] for q in r):
-                h = sum(float(q['minutes_each']) * int(q['pieces']) for q in r) / 60
-                put(f'{g}.print_h', h, 0, src + '/print/parts.csv')
+                t = re.search(r'\| all plates \|[ |]*?(\d+) h (\d+)', open(path('mechanical', g, 'print', 'PLATES.md'), encoding='utf8').read())      # whole plates, one part alone would take longer
+                put(f'{g}.print_h', int(t[1]) + int(t[2]) / 60, 0, src + '/print/PLATES.md')
                 for mat, n in (('PET-CF', 'petcf'), ('TPU 95A', 'tpu')):
                     put(f'{g}.print_{n}_g', sum(float(q['grams_each']) * int(q['pieces']) for q in r if q['material'] == mat), 0, src + '/print/parts.csv')
     old = (load('tools', 'numbers.json') or {}).get('both.same_kinds')

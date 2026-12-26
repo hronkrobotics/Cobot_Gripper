@@ -1,4 +1,4 @@
-"""Owner DRIVE: bought parts of the drive that common/step does not have, made with the shared generator. Writes step/<name>.step in this folder"""
+"""Bought parts of the drive that common/step does not have, made with the shared generator. Writes step/<name>.step in this folder"""
 import os
 import sys
 

@@ -76,7 +76,7 @@ The foot strips and the robot plate are the same for both hands. In the calculat
 
 ## Screws and inserts
 
-Most screws in printed parts turn in brass inserts. You press these into the plastic with a soldering iron. A screw straight in plastic wears out after a few times.
+Most screws in printed parts turn in brass inserts. You press these into the plastic with a soldering iron. A screw straight in plastic wears out after a few times. The fingers are different: their screws go into a steel nut on OLGA Link and into the aluminum jaw on OLGA Rail.
 
 | Where | Screw | Tighten to |
 |---|---|---|
@@ -126,7 +126,7 @@ An earlier design had the motor behind a base plate and a box for the board besi
 
 We also thought about a thicker foot. That would have broken the flat sides that the camera bracket needs. The metal strips do the same job without any extra width.
 
-<!-- source: mechanical/design/ONE_SHAPE.md, rejected_layout.png -->
+<!-- source: docs/studies/drives.md, block_layout.jpg -->
 
 ## How to change it
 

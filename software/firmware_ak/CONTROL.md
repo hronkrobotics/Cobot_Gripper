@@ -196,7 +196,7 @@ It still worked with half and 1.5 times the friction, no play and double play, 2
 
 The peaks come when commands turn round within ms, when fingers bounce, and after a CAN gap, because the first new command is a few ms old. The highest ones only brake fingers that were just knocked, for 1 to 3 ms. They are so short that they hardly turn the rotor: 0.004 N m s, and one normal fast move has 0.02 in its rotor. So the parts do not feel them.
 
-**One case is longer, and the firmware cannot help it:** while the data wires are cut, the motor goes on with its last command until its own timeout. If the fingers are pushed in that time, it can pull with all that its phase current limit allows, 2.6 N m. That is up to 0.17 N m over the limit of the cam of OLGA Link, and up to 1.4 N m over what one printed finger of OLGA Rail alone should get, wide open. The timeout is set in the PC tool of the motor, and so is the current limit, see [README.md](README.md#2-first-start-in-safe-steps).
+**One case is longer, and the firmware cannot help it:** while the data wires are cut, the motor goes on with its last command until its own timeout. If the fingers are pushed in that time, it can pull with all that its phase current limit allows, 2.6 N m. That is up to 0.17 N m over the limit of the cam of OLGA Link, and up to 1.4 N m over what one printed finger of OLGA Rail alone should get, wide open. The timeout is set in the PC tool of the motor, and so is the current limit, see [README.md](README.md#2-first-start-step-by-step).
 
 **After homing the friction may change**, by new grease, wear or cold. Up to 1.4 x and springs up to 5 % stronger or weaker OLGA Link parked every time (simulated). With 1.8 x and 10 % stronger springs it stopped on the way with "blocked". So home again after new grease, springs or fingers.
 
@@ -216,7 +216,7 @@ The peaks come when commands turn round within ms, when fingers bounce, and afte
 
 ## Tuning, in this order
 
-First do the safe steps in [README.md](README.md#2-first-start-in-safe-steps). Clear bench, current-limited supply, hand on the power switch. The numbers are in `struct Tuning` in `lib/grip_control/src/controller.h`.
+First do the steps in [README.md](README.md#2-first-start-step-by-step). Clear bench, current-limited supply, hand on the power switch. The numbers are in `struct Tuning` in `lib/grip_control/src/controller.h`.
 
 1. After homing compare friction and springs in `status` with the drawing. More than 30 % off means something rubs.
 2. Move slowly, then faster. If it hums, lower `bandwidth` to 60. If it stops falsely, raise `contactForce` by 1 N at a time. That also raises the smallest force it can grip with.

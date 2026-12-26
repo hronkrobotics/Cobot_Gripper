@@ -1,0 +1,132 @@
+% Shared look of the OLGA documents: OLGA_data_book.tex and the project report.
+%
+%   \documentclass[10pt,a4paper]{article}
+%   \usepackage{olga}
+%   \input{numbers}          % written by tools/report.py
+%
+%   \val{link.mass_kg}       a number of the repository. All keys: numbers.tex. An unknown key prints a red mark and a warning
+%   \Link  \Rail             the names of the two hands in their colors
+%   \olgatitle{Title}{Subtitle}{Kind of document}      title block with author, date and version
+%   \begin{status} ... \end{status}                    gray box, for the one clear sentence "designed, not built"
+%   \begin{note}{Title} ... \end{note}                 box with a colored edge
+%   \statefinal  \stateolder  \statetrial  \stateearlier  \statetested  \stateplanned     the state of the data, for captions and tables
+%   \cmd{python tools/results.py}   a command     \file{docs/results/}   a file name, it may break at / and _
+%   \fig[width]{file without folder}{caption}{label}   a figure from the folder fig
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{olga}[2026/12/26 OLGA documents]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{textcomp}
+\RequirePackage{newpxtext}
+\RequirePackage{newpxmath}
+\RequirePackage[scaled=.92]{helvet}
+\RequirePackage[scaled=.92]{zi4}
+\RequirePackage[protrusion=true,expansion=false]{microtype}
+\RequirePackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{array,booktabs,longtable,multirow,tabularx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\RequirePackage{listings}
+\RequirePackage[most]{tcolorbox}
+\PassOptionsToPackage{obeyspaces,spaces,hyphens}{url}
+\RequirePackage[hidelinks,breaklinks=true]{hyperref}
+\RequirePackage{xurl}
+\RequirePackage[nameinlink]{cleveref}
+
+% ---- colors, the same as on the result pages: OLGA Link orange, OLGA Rail blue
+\definecolor{olink}{HTML}{B8410F}
+\definecolor{orail}{HTML}{1C62B8}
+\definecolor{osame}{HTML}{067A50}
+\definecolor{oink}{HTML}{1B1D1F}
+\definecolor{osoft}{HTML}{514E47}
+\definecolor{orule}{HTML}{B3AEA3}
+\definecolor{ozone}{HTML}{F1EEE7}
+\color{oink}
+\hypersetup{colorlinks=true,linkcolor=orail,urlcolor=orail,citecolor=orail,pdfauthor={Haroon Khalid, HRONK Robotics}}
+
+% ---- names and numbers
+\newcommand{\Link}{\mbox{\textcolor{olink}{OLGA Link}}}
+\newcommand{\Rail}{\mbox{\textcolor{orail}{OLGA Rail}}}
+\pdfstringdefDisableCommands{\def\Link{OLGA Link}\def\Rail{OLGA Rail}\def\val#1{#1}}
+\newcommand{\olgadef}[2]{\expandafter\gdef\csname olga@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname olga@#1\endcsname\csname olga@#1\endcsname\else\textcolor{red}{??}\PackageWarning{olga}{unknown number #1}\fi}
+
+% ---- state of the data
+\newcommand{\statetag}[2]{\mbox{\textcolor{#1}{\sffamily\bfseries\footnotesize #2}}}
+\newcommand{\statefinal}{\statetag{osame}{final parts}}
+\newcommand{\stateolder}{\statetag{olink}{older parts}}
+\newcommand{\stateearlier}{\statetag{olink}{earlier parts and earlier picking program}}
+\newcommand{\statetrial}{\statetag{olink}{short trial}}
+\newcommand{\statetested}{\statetag{osame}{tested on the computer}}
+\newcommand{\stateplanned}{\statetag{osoft}{not run yet}}
+
+% ---- text
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1.5pt minus 1pt}
+\linespread{1.06}
+\setlist{nosep,leftmargin=1.4em,topsep=2pt}
+\newcommand{\cmd}[1]{{\ttfamily\nolinkurl{#1}}}
+\newcommand{\file}[1]{{\ttfamily\nolinkurl{#1}}}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,frame=none,backgroundcolor=\color{ozone},xleftmargin=6pt,framexleftmargin=6pt,aboveskip=6pt,belowskip=6pt}
+\urlstyle{tt}
+\emergencystretch=2.5em
+\hbadness=3000
+\widowpenalty=9000 \clubpenalty=9000
+
+% ---- headings, head and foot
+\titleformat{\section}{\sffamily\bfseries\Large\color{oink}}{\thesection}{.7em}{}[\vspace{-3pt}{\color{orule}\titlerule[.6pt]}]
+\titleformat{\subsection}{\sffamily\bfseries\large\color{oink}}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{osoft}}{\thesubsubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{20pt plus 4pt}{9pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{9pt plus 2pt}{2pt}
+\newcommand{\olgashort}{OLGA}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{{\color{orule}\hrule width\headwidth height\headrulewidth}}
+\fancyhead[L]{\sffamily\footnotesize\color{osoft}\olgashort}
+\fancyhead[R]{\sffamily\footnotesize\color{osoft}Designed, not built. Calculated or simulated}
+\fancyfoot[L]{\sffamily\footnotesize\color{osoft}Haroon Khalid, HRONK Robotics}
+\fancyfoot[R]{\sffamily\footnotesize\color{osoft}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\sffamily\footnotesize\color{osoft}Haroon Khalid, HRONK Robotics}\fancyfoot[R]{\sffamily\footnotesize\color{osoft}\thepage}}
+
+% ---- figures and tables
+\graphicspath{{fig/}{../img/}{../../simulation/fea/olga/results/}{../../simulation/fea/results/}}
+\DeclareCaptionFont{osmall}{\sffamily\footnotesize}
+\DeclareCaptionFont{osoftc}{\color{osoft}}
+\captionsetup{font={osmall},labelfont={bf},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\captionsetup[table]{position=top,skip=4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\LTpre}{6pt} \setlength{\LTpost}{8pt}
+\setlength{\LTcapwidth}{\textwidth}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\hspace{0pt}}p{#1}}
+\newcommand{\tablefont}{\sffamily\footnotesize}
+\newcommand{\fig}[4][.62\textwidth]{\begin{figure}[htbp]\centering\includegraphics[width=#1]{#2}\caption{#3}\label{#4}\end{figure}}
+\renewcommand{\topfraction}{.9} \renewcommand{\bottomfraction}{.8} \renewcommand{\textfraction}{.07} \renewcommand{\floatpagefraction}{.75}
+\setcounter{topnumber}{3} \setcounter{totalnumber}{5}
+
+% ---- boxes
+\newtcolorbox{status}{enhanced,colback=ozone,colframe=ozone,boxrule=0pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=8pt,after skip=10pt}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colframe=orule,boxrule=.4pt,leftrule=2.5pt,arc=1pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\sffamily\bfseries\small,coltitle=oink,title={#1},attach title to upper={\par\vspace{2pt}},before skip=8pt,after skip=10pt}
+
+% ---- title block
+\newcommand{\olgatitle}[3]{\thispagestyle{plain}\hypersetup{pdftitle={#1}}%
+{\sffamily\color{osoft}\small #3\hfill \val{doc.date}\par}\vspace{7mm}%
+{\sffamily\bfseries\Huge #1\par}\vspace{2.5mm}%
+{\sffamily\large\color{osoft} #2\par}\vspace{5mm}%
+{\color{olink}\rule{.5\textwidth}{1.6pt}}{\color{orail}\rule{.5\textwidth}{1.6pt}}\par\vspace{3mm}%
+{\sffamily Haroon Khalid, HRONK Robotics\par}%
+{\sffamily\small\color{osoft} MIT license. Data and source: \url{https://github.com/hronkrobotics/Cobot_Gripper}\par}\vspace{3mm}}
+\endinput

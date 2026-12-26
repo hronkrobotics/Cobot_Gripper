@@ -1,4 +1,4 @@
-"""Printed body of OLGA Rail, owner RAIL BODY. World frame, closed hand. Designed, not built.
+"""Printed body of OLGA Rail. World frame, closed hand. Designed, not built.
 
     Front Shell   PET-CF, y = +35.75 on the bed. Holds the rail of the right jaw. Plain outside, only OLGA
     Back Shell    PET-CF, y = -35.75 on the bed. The same shell turned half a turn about Z. Holds the rail of the left jaw, the cable exit and the heads of the four long screws

@@ -22,7 +22,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -37,7 +37,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/91294A012/",
@@ -87,7 +87,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -102,7 +102,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -118,7 +118,7 @@
     "shipping_text": "C$6.31, delivery 9 to 17 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened by the checker, option clicked"
+    "checked": "page opened, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A034/",
@@ -168,7 +168,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -183,7 +183,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -199,12 +199,12 @@
     "shipping_text": "C$6.31, delivery 9 to 17 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened by the checker, option clicked"
+    "checked": "page opened, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A035/",
   "standard": "https://www.fasteners.eu/standards/ISO/10642/",
-  "notes": "Rail needs 3 of these too, see m2.5x6_csk. Reaches only about 1.6 mm of thread in the motor ring (maker CAD). The owner has the motor: measure the real thread depth there before you order. The drawing is the 2-D PDF on the McMaster page.",
+  "notes": "Rail needs 3 of these too, see m2.5x6_csk. Reaches only about 1.6 mm of thread in the motor ring (maker CAD). Measure the real thread depth in your motor before you order. The drawing is the 2-D PDF on the McMaster page.",
   "counts_today": {
    "link": 3,
    "rail": 0,
@@ -249,7 +249,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -264,7 +264,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -280,7 +280,7 @@
     "shipping_text": "C$6.31, delivery 9 to 17 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened by the checker, option clicked"
+    "checked": "page opened, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A018/",
@@ -330,7 +330,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -345,7 +345,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -361,7 +361,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A128/",
@@ -411,7 +411,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -426,7 +426,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -442,7 +442,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A130/",
@@ -492,7 +492,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -507,7 +507,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -523,7 +523,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A132/",
@@ -573,7 +573,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -588,7 +588,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/91294A136/",
@@ -638,7 +638,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -653,7 +653,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -669,7 +669,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/92125A150/",
@@ -719,7 +719,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -734,7 +734,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -750,7 +750,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/92125A151/",
@@ -800,7 +800,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -815,7 +815,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -831,7 +831,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A190/",
@@ -881,7 +881,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -896,7 +896,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -912,7 +912,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A192/",
@@ -962,7 +962,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -977,7 +977,7 @@
    "shipping_text": "free over C$10, delivery 7 to 13 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [
    {
@@ -993,7 +993,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25, option clicked"
+    "checked": "page opened twice, 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.mcmaster.com/91294A194/",
@@ -1045,7 +1045,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1060,7 +1060,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1076,7 +1076,7 @@
     "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25"
+    "checked": "page opened twice, 2026-12-25"
    }
   ],
   "drawing": "https://www.mcmaster.com/91290A111/",
@@ -1126,7 +1126,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1141,7 +1141,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1157,7 +1157,7 @@
     "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25"
+    "checked": "page opened twice, 2026-12-25"
    }
   ],
   "drawing": "https://www.mcmaster.com/91292A113/",
@@ -1207,7 +1207,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1222,7 +1222,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/91290A500/",
@@ -1272,7 +1272,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1287,7 +1287,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1303,7 +1303,7 @@
     "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25"
+    "checked": "page opened twice, 2026-12-25"
    }
   ],
   "drawing": "https://www.mcmaster.com/95263A374/",
@@ -1353,7 +1353,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1368,7 +1368,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1384,7 +1384,7 @@
     "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25"
+    "checked": "page opened twice, 2026-12-25"
    },
    {
     "supplier": "McMaster-Carr",
@@ -1399,7 +1399,7 @@
     "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "page opened again by the checker, 2026-12-25"
+    "checked": "page opened twice, 2026-12-25"
    }
   ],
   "drawing": "https://www.mcmaster.com/91290A242/",
@@ -1451,7 +1451,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1466,7 +1466,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/93070A141/",
@@ -1516,7 +1516,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1531,7 +1531,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/93070A170/",
@@ -1583,7 +1583,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1598,7 +1598,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/99461A915/",
@@ -1648,7 +1648,7 @@
    "shipping_text": "free from C$100 per order, else C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25: stock the same, but the site showed US dollars, US$1.94 for 100. The C$ price is from the reading earlier today"
+   "checked": "page opened twice, 2026-12-25: stock the same, but the site showed US dollars, US$1.94 for 100. The C$ price is from the reading earlier today"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1663,7 +1663,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-003/274978",
@@ -1713,7 +1713,7 @@
    "shipping_text": "free from C$100 per order, else C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25: stock the same, but the site showed US dollars, US$1.03 for 100. The C$ price is from the reading earlier today"
+   "checked": "page opened twice, 2026-12-25: stock the same, but the site showed US dollars, US$1.03 for 100. The C$ price is from the reading earlier today"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1728,7 +1728,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-005/274980",
@@ -1778,7 +1778,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1793,7 +1793,7 @@
    "shipping_text": "C$4.79, free from C$12.72, delivery January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/90576A104/",
@@ -1845,7 +1845,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1860,7 +1860,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25, option clicked"
+   "checked": "page opened twice, 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/94459A130/",
@@ -1975,7 +1975,7 @@
    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checker, 2026-12-25"
+   "checked": "page opened twice, 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1990,7 +1990,7 @@
    "shipping_text": "Choice, free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened by the checker, option clicked"
+   "checked": "page opened, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/91864A730/",
@@ -2109,7 +2109,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2124,7 +2124,7 @@
    "shipping_text": "C$5.45",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -2155,7 +2155,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2170,7 +2170,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -2201,7 +2201,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2216,7 +2216,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -2247,7 +2247,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2262,7 +2262,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -2293,7 +2293,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2308,7 +2308,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -2339,7 +2339,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2354,7 +2354,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": null,
@@ -2385,7 +2385,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2400,7 +2400,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -2431,7 +2431,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2446,7 +2446,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -2477,7 +2477,7 @@
    "shipping_text": "free over C$10",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2492,7 +2492,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [
    {
@@ -2538,7 +2538,7 @@
    "shipping_text": "C$6.31",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2553,11 +2553,11 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
-  "notes": "Only if you build the Rail alone. With a Link they are left over from S04.",
+  "notes": "Not used in a hand. Only for the Torque Lever.",
   "qty_link": 0,
   "qty_rail": 3
  },
@@ -2584,7 +2584,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2599,7 +2599,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,
@@ -2630,7 +2630,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "McMaster-Carr",
@@ -2645,7 +2645,7 @@
    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": null,

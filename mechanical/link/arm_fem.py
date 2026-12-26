@@ -1,4 +1,4 @@
-"""Strength and give of the moving parts of OLGA Link, owner DRIVE. Calculated, not tested. Uses simulation/fea.
+"""Strength and give of the moving parts of OLGA Link. Calculated, not tested. Uses simulation/fea.
 
     python arm_fem.py inner [opening] [held]       inner arm with lever plate, steel sleeves and pins
     python arm_fem.py outer [opening] [held]       outer arm with its two pins

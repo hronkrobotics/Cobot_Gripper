@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{112mm}
+\subsection{What happens when the power goes away?}\label{rec:power_cut}
+
+\textbf{Answer:} An open hand closes in 0.7~s (OLGA Link), 1.2~s (OLGA Rail) when the brake works. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_power_cut_time}\captionof{figure}{Time until an open hand is closed. Plug pulled, brake works: OLGA Link 0.73~s, OLGA Rail 1.22~s. \statefinal}\label{fig:power_cut_time}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_power_cut_force}\captionof{figure}{Force that stays on a part of 40~mm after a power cut. 15~N asked before: OLGA Link 36~N, OLGA Rail 31~N. \statefinal}\label{fig:power_cut_force}\end{minipage}
+\par\vspace{6pt}
+
+A hand that holds a part keeps 25 to 36~N after a power cut, but a hand that is open closes by itself, so keep your fingers out. The brake makes this slow (OLGA Link 0.73~s, OLGA Rail 1.22~s). It cannot help when the 24~V stay on and only the motor driver is dead: then the hand is closed after 0.18~s (OLGA Link) and 0.26~s (OLGA Rail). OLGA Link that is parked stays open.
+
+\textit{How far to trust it.} Weak until somebody has tested it. The brake works only if the motor feeds its own plug when it is turned without power. That is a guess. Check it with a multimeter before any spring goes in.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Power cut while a hand is open, and while it holds a part of 40~mm. \textit{Settings:} All springs in. OLGA Link starts at 130~mm, because at 140~mm it is parked and stays open. OLGA Rail starts at 140~mm. \textit{Runs:} 4 cases with an open hand, 4 with a part. \textit{Date of the data:} 2026-12-26. \textit{All numbers:} \cref{tab:power_cut_0}.}

@@ -545,7 +545,7 @@ def angle_over(length, dev=None):
 
 # growth per K in millionths: (low, usual, high)
 MATERIALS = {
-    'aluminum': (23.6, 23.6, 23.6),         # _media_in/research/drive/frame.md, chapter 4
+    'aluminum': (23.6, 23.6, 23.6),
     'steel': (11.7, 11.7, 11.7),            # same
     'PET-CF flat': (20.0, 24.0, 27.0),      # in the layer. Stand-in: printed PETG with 30 % glass, Materials 2022, 15, 2764. None found for PET-CF
     'PET-CF up': (63.0, 70.0, 74.0),        # across the layers, same source, same warning

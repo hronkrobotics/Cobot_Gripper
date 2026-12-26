@@ -1,4 +1,4 @@
-"""Body half of the table of OLGA Link, owner BODY: shells, door, crown guard, pivot bearings, inserts, screws, shared parts. Joined in table.py"""
+"""Body half of the table of OLGA Link: shells, door, crown guard, pivot bearings, inserts, screws, shared parts. Joined in table.py"""
 import params as D
 import params_body as P
 import olga_shared as S

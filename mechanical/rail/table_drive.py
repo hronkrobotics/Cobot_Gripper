@@ -1,4 +1,4 @@
-"""Drive half of the table of OLGA Rail, owner RAIL DRIVE: motor unit, jaws with rack, blocks and nose, rails, springs, deck, rubber stops, fingers. Joined with the body in table.py.
+"""Drive half of the table of OLGA Rail: motor unit, jaws with rack, blocks and nose, rails, springs, deck, rubber stops, fingers. Joined with the body in table.py.
 Names: groups(o), PARTS, CH, FITS, DRAW (the same as PARTS_D, CH_D, FITS_D, DRAW_D).
 The step numbers here are its own: 2 rails, 3 jaws, 4 springs, 5 deck, 6 motor unit, 7 motor unit into the body, 12 fingers. table.py turns them into the steps of steps.json (_STEP)."""
 import params as P

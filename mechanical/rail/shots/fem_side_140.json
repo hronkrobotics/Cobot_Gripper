@@ -11,7 +11,7 @@
     "rho_g_cm3": 1.3100000000000003,
     "load": "short",
     "allowed_MPa": 16.0,
-    "source": "E, Ez, along and across: mechanical/design/drive_study/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
+    "source": "E, Ez, along and across: docs/studies/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
     "allowed_across_layers_MPa": 8.0,
     "layers_across": [
      0.0,
@@ -34,7 +34,7 @@
     "rho_g_cm3": 1.3100000000000003,
     "load": "short",
     "allowed_MPa": 16.0,
-    "source": "E, Ez, along and across: mechanical/design/drive_study/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
+    "source": "E, Ez, along and across: docs/studies/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
     "allowed_across_layers_MPa": 8.0,
     "layers_across": [
      0.0,
@@ -57,7 +57,7 @@
     "rho_g_cm3": 2.7,
     "load": "short",
     "allowed_MPa": 130.0,
-    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+    "source": "E and allowed stress: docs/studies/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
    },
    "mass_g": 1.709,
    "volume_mm3": 632.852,
@@ -71,7 +71,7 @@
     "rho_g_cm3": 2.7,
     "load": "short",
     "allowed_MPa": 130.0,
-    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+    "source": "E and allowed stress: docs/studies/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
    },
    "mass_g": 1.702,
    "volume_mm3": 630.443,
@@ -85,7 +85,7 @@
     "rho_g_cm3": 2.7,
     "load": "short",
     "allowed_MPa": 130.0,
-    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+    "source": "E and allowed stress: docs/studies/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
    },
    "mass_g": 1.709,
    "volume_mm3": 632.929,
@@ -99,7 +99,7 @@
     "rho_g_cm3": 2.7,
     "load": "short",
     "allowed_MPa": 130.0,
-    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+    "source": "E and allowed stress: docs/studies/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
    },
    "mass_g": 1.702,
    "volume_mm3": 630.543,
@@ -113,7 +113,7 @@
     "rho_g_cm3": 7.85,
     "load": "short",
     "allowed_MPa": 110.0,
-    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice"
+    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), own choice"
    },
    "mass_g": 68.88,
    "volume_mm3": 8775.0,
@@ -127,7 +127,7 @@
     "rho_g_cm3": 7.85,
     "load": "short",
     "allowed_MPa": 110.0,
-    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice"
+    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), own choice"
    },
    "mass_g": 68.88,
    "volume_mm3": 8775.0,
@@ -141,7 +141,7 @@
     "rho_g_cm3": 2.7,
     "load": "short",
     "allowed_MPa": 130.0,
-    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+    "source": "E and allowed stress: docs/studies/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
    },
    "mass_g": 18.08,
    "volume_mm3": 6696.41,

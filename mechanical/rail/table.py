@@ -39,4 +39,4 @@ ONE_PRINTER = ('Back Shell', 'Front Shell')
 _SPR = [k for k in groups(0) if k.startswith('spr')]
 JOINTS, LINKS, DRIVE = fusion(lambda o: {k: f for k, f in groups(o).items() if k not in _SPR}, OPENINGS)
 JOINTS = JOINTS + [('slide', f'{k} fixed', k, 'body', groups(OPENINGS[0])[k][0], 'x', (0.0, 0.0)) for k in _SPR]
-ROBOT = dict(motor='pinion', fingers=('finR', 'finL'), spring=((0, 21.8), (70, 38.6), (140, 55.4)))          # N on every finger, from motion.json (calc.py of RAIL DRIVE)
+ROBOT = dict(motor='pinion', fingers=('finR', 'finL'), spring=((0, 21.8), (70, 38.6), (140, 55.4)))          # N on every finger, from motion.json (calc.py)

@@ -1,5 +1,5 @@
-"""OLGA Rail, owner RAIL DRIVE: every number of the layout that both halves need. Outline and shell-only sizes: params_body.py (owner RAIL BODY).
-World frame of ONE_SHAPE.md, CLOSED gripper, mm: robot flange face z = 0, +Z to the fingertips, X opening, +Y front (camera), -Y rear (robot cable).
+"""OLGA Rail: every number of the layout that both halves need. Outline and shell-only sizes: params_body.py.
+World frame, CLOSED gripper, mm: robot flange face z = 0, +Z to the fingertips, X opening, +Y front (camera), -Y rear (robot cable).
 The gripper is its own twin. Everything here is the front half (y > 0) with the RIGHT jaw; the rear half with the left jaw is the same thing turned half a turn about Z.
 Designed, not built."""
 import math
@@ -22,7 +22,7 @@ SEAT_Z = 106.5                          # finger seat. The whole jaw is flat on 
 SEAT_T = 6.0
 TIP_Z = SEAT_Z + 62.0                   # 168.5
 JAW_Z = (RACK_Z[1], SEAT_Z)             # 84.3 to 106.5, the jaw plate
-RAIL_Z = 95.4                           # middle of rail and blocks (OLGA_SPEC says 95; 0.4 more gives both rows of block screws the same edge)
+RAIL_Z = 95.4                           # middle of rail and blocks (0.4 more than a round 95 gives both rows of block screws the same edge)
 LIP_Z = 107.3                           # lower face of the shell lip: 0.8 above the jaw
 
 # ================================================================ along Y, front half
@@ -47,7 +47,7 @@ SLOT_Y = 14.4                           # half width of the slot between the two
 
 # ================================================================ along X, right jaw closed
 HALF_W = 80.0                           # half width of the head
-END_IN = 75.5                           # inside face of the end walls (RAIL BODY)
+END_IN = 75.5                           # inside face of the end walls (params_body.py)
 END_PAD = 2.2                           # above the racks the closed end wall is thicker by this much, with a pocket for plug and springs: they pull on it all the time
 BLK_X = (-56.0, -16.0)                  # blocks, 40 apart
 BLK_HOLE = (5.0, 7.5)                   # M3 of the block, +/- x and z from its middle

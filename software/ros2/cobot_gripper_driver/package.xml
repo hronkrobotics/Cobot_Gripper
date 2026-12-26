@@ -3,7 +3,7 @@
   <name>cobot_gripper_driver</name>
   <version>0.3.0</version>
   <description>ROS 2 driver of OLGA Rail and OLGA Link. Needs the Python package software/host</description>
-  <maintainer email="maintainer@example.com">Cobot Gripper</maintainer>
+  <maintainer email="noreply@hronk.ca">HRONK Robotics</maintainer>
   <license>MIT</license>
 
   <exec_depend>ament_index_python</exec_depend>

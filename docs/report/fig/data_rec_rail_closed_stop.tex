@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{113mm}
+\subsection{How hard does OLGA Rail hit its closed stop?}\label{rec:rail_closed_stop}
+
+\textbf{Answer:} 116~N at most with our firmware, the wall takes about 235~N. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_rail_closed_stop}\captionof{figure}{Our firmware stays far below the limit. \statefinal}\label{fig:rail_closed_stop}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+With our firmware the hit stays small in the simulation: 24 to 116~N, then the motor lets go and about 16~N stay. If you write your own program, use 1.8~N m at most near the closed stop. With 2.4~N m the hit is 280~N, and the wall behind the stop takes only about 235~N inside our limit. At full speed the hit would be 680~N. With fingers the pads meet first, so this concerns only a hand without fingers.
+
+\textit{How far to trust it.} The control program is the real one, the rest is a model. How soft the rubber and the teeth are is a guess, so we tried a wide range. A real hand needs this test before anybody trusts it.
+\end{minipage}
+\par\vspace{6pt}
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} A hand without fingers closes until the jaws hit the rubber. \textit{Settings:} The real control program runs against a calculated drive. Speed 20 and 125~mm/s, asked force 20 and 100~N, softness of the rubber 260, 400 and 600~N m/rad and of the teeth 300 and 3000~N m/rad, play of the gearbox 0 and 18 arcmin (60 arcmin are 1\textdegree{}). \textit{Runs:} 48 runs of the control program, 72 calculated hits. \textit{Note on the state:} After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:rail_closed_stop_0,tab:rail_closed_stop_1}.}

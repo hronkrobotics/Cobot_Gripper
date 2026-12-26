@@ -22,7 +22,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -37,11 +37,11 @@
    "shipping_text": "C$10.34",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6209/Seeed%20113991114.pdf",
-  "notes": "Owner has some XIAO boards. This or E02, not both. Needs two 7-pin strips soldered on, cut from E23. AliExpress trap: the page opens on \"7pins(5pcs)\", that is only pin strips. Click \"1pc\".",
+  "notes": "This or E02, not both. Needs two 7-pin strips soldered on, cut from E23. AliExpress trap: the page opens on \"7pins(5pcs)\", that is only pin strips. Click \"1pc\".",
   "qty_link": 1,
   "qty_rail": 1
  },
@@ -68,7 +68,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -83,7 +83,7 @@
    "shipping_text": "C$11.65",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6209/Seeed%20113991054.pdf",
@@ -114,7 +114,7 @@
    "shipping_text": "Global Standard Direct Line to Canada US$1.50 (list US$6.69), 8 to 12 business days. The form starts on UPS at US$25.68: change it",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today: size 70 x 50, 5 pieces, HASL with lead set in the form, no file, no sign-in. List US$4.00, offer US$2.00"
+   "checked": "page opened twice on 2026-12-25: size 70 x 50, 5 pieces, HASL with lead set in the form, no file, no sign-in. List US$4.00, offer US$2.00"
   },
   "second": null,
   "other": [],
@@ -146,7 +146,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -161,7 +161,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4289/4786_Web.pdf",
@@ -192,7 +192,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [
@@ -209,7 +209,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "AliExpress",
@@ -224,7 +224,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6129/slw-1xx-01-x-x-mkt.pdf",
@@ -255,7 +255,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [
@@ -272,7 +272,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005167C.pdf",
@@ -303,7 +303,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [
@@ -320,7 +320,7 @@
     "shipping_text": "C$5.07",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.digikey.ca/en/products/detail/traco-power/TSR-1-2450/9383780",
@@ -351,7 +351,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -366,7 +366,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.ti.com/lit/ds/symlink/sn75hvd12.pdf",
@@ -397,7 +397,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -412,7 +412,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
@@ -443,7 +443,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -458,7 +458,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
@@ -489,7 +489,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -504,7 +504,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
@@ -535,7 +535,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -550,7 +550,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
@@ -581,7 +581,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -596,7 +596,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -612,7 +612,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "DigiKey.ca",
@@ -627,7 +627,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
@@ -658,7 +658,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -673,7 +673,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/693/RUEF_Series_DS.pdf",
@@ -704,7 +704,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -719,7 +719,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.vishay.com/docs/88717/sb220.pdf",
@@ -750,7 +750,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -765,7 +765,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.digikey.ca/en/products/detail/littelfuse-inc/P6KE30A/285938",
@@ -796,7 +796,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -811,7 +811,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://services.taiwansemi.com/storage/resources/datasheet/1N5817%20SERIES_H2104.pdf",
@@ -842,7 +842,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -857,7 +857,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
@@ -888,7 +888,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -903,7 +903,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.vishay.com/docs/45171/kseries.pdf",
@@ -934,7 +934,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -949,7 +949,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039",
@@ -980,7 +980,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -995,7 +995,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2585/z%20RzCzzzSzzN-RC%2C%20ST%2C11635-B.pdf",
@@ -1026,7 +1026,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1041,7 +1041,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://s3.amazonaws.com/catalogspreads-pdf/PAGE128-129%20.100%20JUMPER.pdf",
@@ -1072,7 +1072,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1087,7 +1087,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.seielect.com/catalog/SEI-CF_CFM.pdf",
@@ -1118,7 +1118,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1133,7 +1133,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.seielect.com/catalog/SEI-CF_CFM.pdf",
@@ -1164,7 +1164,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1179,7 +1179,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.seielect.com/catalog/SEI-CF_CFM.pdf",
@@ -1210,7 +1210,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1225,7 +1225,7 @@
    "shipping_text": "C$8.12",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.seielect.com/catalog/SEI-CF_CFM.pdf",
@@ -1256,7 +1256,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1271,7 +1271,7 @@
    "shipping_text": "C$8.12",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.seielect.com/catalog/SEI-CF_CFM.pdf",
@@ -1302,7 +1302,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1317,7 +1317,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf",
@@ -1348,7 +1348,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1363,7 +1363,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.digikey.ca/en/products/detail/vishay-semiconductor-opto-division/TLLR4400/4074716",
@@ -1394,7 +1394,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [
@@ -1411,7 +1411,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "DigiKey.ca",
@@ -1426,7 +1426,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "AliExpress",
@@ -1441,7 +1441,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://www.onsemi.com/download/data-sheet/pdf/fqp27p06-d.pdf",
@@ -1472,7 +1472,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [
@@ -1489,11 +1489,11 @@
     "shipping_text": "Choice, free from C$10 of Choice items",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-KNP_DATASHEET",
-  "notes": "The board team changed this part today from a Vishay film resistor (PR01) to wirewound, because the first brake pulse is too much for film. A 1 ohm 1 W wirewound exists on AliExpress, but it is sold as a fuse resistor (it may open on a pulse) and its body size is not stated, so it is not a second choice. Searched again: only fuse or film types on AliExpress. Order two: the second one is for opening a thermal fuse on purpose.",
+  "notes": "This part is wirewound and not a film resistor, because the first brake pulse is too much for film. A 1 ohm 1 W wirewound exists on AliExpress, but it is sold as a fuse resistor (it may open on a pulse) and its body size is not stated, so it is not a second choice. Searched again: only fuse or film types on AliExpress. Order two: the second one is for opening a thermal fuse on purpose.",
   "qty_link": 1,
   "qty_rail": 1
  },
@@ -1520,7 +1520,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1535,7 +1535,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.onsemi.com/pdf/datasheet/1n5221b-d.pdf",
@@ -1628,7 +1628,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1643,7 +1643,7 @@
    "shipping_text": "C$5.63",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1659,7 +1659,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.cuidevices.com/product/resource/digikeypdf/cdm818.pdf",
@@ -1690,7 +1690,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1705,7 +1705,7 @@
    "shipping_text": "C$5.63",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1721,7 +1721,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.cuidevices.com/product/resource/digikeypdf/cdm817.pdf",
@@ -1752,7 +1752,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1767,7 +1767,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.digikey.ca/en/products/detail/panduit-corp/PLT1M-C0/280053",
@@ -1798,7 +1798,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1813,7 +1813,7 @@
    "shipping_text": "C$7.24",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -1829,7 +1829,7 @@
     "shipping_text": "not shown",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    },
    {
     "supplier": "AliExpress",
@@ -1844,7 +1844,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    },
    {
     "supplier": "AliExpress",
@@ -1859,7 +1859,7 @@
     "shipping_text": "free over C$10",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://datasheet.lcsc.com/datasheet/pdf/8a36c80ffc29e926cf78cd59e3e4c412.pdf",
@@ -1890,7 +1890,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1905,7 +1905,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1047/290_Web.pdf",
@@ -1936,7 +1936,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": null,
   "other": [
@@ -1953,7 +1953,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.aliexpress.com/item/1005008146302901.html",
@@ -1984,7 +1984,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -1999,7 +1999,7 @@
    "shipping_text": "C$5.48",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [
    {
@@ -2015,7 +2015,7 @@
     "shipping_text": "not shown",
     "date": "2026-12-25",
     "seen": false,
-    "checked": "the checker got \"503 Service Temporarily Unavailable\" today. Price read earlier today for bom.json, not confirmed"
+    "checked": "the page did not answer (error 503). Price from an earlier reading on the same day, not confirmed"
    }
   ],
   "drawing": "https://www.dfrobot.com/product-2537.html",
@@ -2046,7 +2046,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2061,7 +2061,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://app.adam-tech.com/products/download/data_sheet/243014/ca-usb-am-af-10ft-data-sheet.pdf",
@@ -2092,7 +2092,7 @@
    "shipping_text": "shown only at checkout",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2107,7 +2107,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/91864A730/",
@@ -2139,7 +2139,7 @@
    "shipping_text": "shown only at checkout",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2154,7 +2154,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/91290A242/",
@@ -2186,7 +2186,7 @@
    "shipping_text": "shown only at checkout",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2201,7 +2201,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -2217,7 +2217,7 @@
     "shipping_text": "shown only at checkout",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.mcmaster.com/95263A374/",
@@ -2249,7 +2249,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2264,7 +2264,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-005/274980",
@@ -2296,7 +2296,7 @@
    "shipping_text": "shown only at checkout",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2311,7 +2311,7 @@
    "shipping_text": "C$4.79",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mcmaster.com/90576A104/",
@@ -2343,7 +2343,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2358,7 +2358,7 @@
    "shipping_text": "C$8.14",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-as5600-datasheet-en.pdf",
@@ -2389,7 +2389,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [
@@ -2406,7 +2406,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/20/8995_Dwg.pdf",
@@ -2437,7 +2437,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": null,
   "other": [],
@@ -2469,7 +2469,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2484,7 +2484,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2306/TOL-14456_Web.pdf",
@@ -2515,7 +2515,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2530,7 +2530,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://www.mgchemicals.com/downloads/catalogs/Solder%20products%20catalog%20Web.pdf",
@@ -2561,7 +2561,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2576,7 +2576,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -2592,7 +2592,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://mgchemicals.com/downloads/tds/tds-8341.pdf",
@@ -2623,7 +2623,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2638,7 +2638,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": "https://hakkousa.com/media/manuals/CHP-Digital-Catalog.pdf",
@@ -2669,7 +2669,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2684,7 +2684,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [],
   "drawing": "https://hakkousa.com/media/manuals/CHP-Digital-Catalog.pdf",
@@ -2715,7 +2715,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -2730,7 +2730,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [
    {
@@ -2746,7 +2746,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9032/DMM-4000AR_DS-en.pdf",
@@ -2777,7 +2777,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2792,7 +2792,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -2808,7 +2808,7 @@
     "shipping_text": "C$43.54",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    },
    {
     "supplier": "AliExpress",
@@ -2823,7 +2823,7 @@
     "shipping_text": "C$93.07",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.sra-shops.com/pub/media/docs/srasolder/datasheet/tds-kd-series.pdf",
@@ -2854,7 +2854,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -2869,7 +2869,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [
    {
@@ -2885,7 +2885,7 @@
     "shipping_text": "Choice, free from C$10 of Choice items",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today, option clicked"
+    "checked": "page opened twice on 2026-12-25, option clicked"
    }
   ],
   "drawing": "https://edatec.cn/docs/assets/acc/cab-usbc/ED-CAB-USBC-datasheet-en.pdf",
@@ -2916,7 +2916,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2931,7 +2931,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -2947,7 +2947,7 @@
     "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.olimex.com/Products/USB-Modules/Interfaces/USB-RS485/",
@@ -2978,7 +2978,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "second": {
    "supplier": "AliExpress",
@@ -2993,7 +2993,7 @@
    "shipping_text": "Choice, free from C$10 of Choice items",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -3009,7 +3009,7 @@
     "shipping_text": "shown only at checkout",
     "date": "2026-12-25",
     "seen": true,
-    "checked": "opened again by the checker today"
+    "checked": "page opened twice on 2026-12-25"
    }
   ],
   "drawing": "https://www.aliexpress.com/item/1005013414122988.html",
@@ -3040,7 +3040,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -3055,7 +3055,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "other": [
    {
@@ -3101,7 +3101,7 @@
    "shipping_text": "free shipping",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today, option clicked"
+   "checked": "page opened twice on 2026-12-25, option clicked"
   },
   "second": {
    "supplier": "DigiKey.ca",
@@ -3116,7 +3116,7 @@
    "shipping_text": "free over US$100 (banner on the page today); below that the charge is not shown. bom.json says C$15",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "opened again by the checker today"
+   "checked": "page opened twice on 2026-12-25"
   },
   "other": [],
   "drawing": "https://www.aliexpress.com/item/1005006328569020.html",

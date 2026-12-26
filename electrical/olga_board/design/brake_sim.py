@@ -2,7 +2,7 @@
 
 Calculated, not measured. python brake_sim.py prints the tables of README.md.
 Motor numbers: CubeMars AK45-10 V3.0 KV75 page (Km, resistance, rotor inertia, 10:1). Spring numbers: 25 N per jaw closed and 60 N per jaw
-open, a little above the strongest choice of mechanical/design/drive_study/hold.md (58 N), 70 mm travel, 12 mm pinion radius.
+open, a little above the strongest choice of docs/studies/hold.md (58 N), 70 mm travel, 12 mm pinion radius.
 The motor is treated as one DC motor at the output shaft. Its driver is treated as six diodes (1.4 V in series). That the driver really
 feeds its own supply plug like this when it is dead is an assumption that somebody has to test.
 """

@@ -2,7 +2,7 @@
 
     python expected_calc.py            prints what they give for both grippers
 
-All numbers of a gripper come from its mechanical/<gripper>/motion.json, those of the motor from mechanical/design/drive_study/common.py and those of the brake
+All numbers of a gripper come from its mechanical/<gripper>/motion.json, those of the motor from mechanical/common/hand_calc.py and those of the brake
 from electrical/olga_board/design/brake_sim.py. Nothing about a gripper is typed in here. update_expected.py uses these functions and writes expected.json.
 """
 import bisect
@@ -14,9 +14,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 sys.dont_write_bytecode = True
-sys.path[:0] = [os.path.join(ROOT, 'mechanical', 'design', 'drive_study'), os.path.join(ROOT, 'electrical', 'olga_board', 'design')]
+sys.path[:0] = [os.path.join(ROOT, 'mechanical', 'common'), os.path.join(ROOT, 'electrical', 'olga_board', 'design')]
 from brake_sim import DIODES, J as _J, KM, KT, RM, fet                 # noqa: E402,F401
-from common import AK45, ak45_hold                                    # noqa: E402
+from hand_calc import AK45, ak45_hold                                 # noqa: E402
 
 ROOM = 25.0                                                            # C, the room of all heat calculations
 R11 = 1.0                                                              # ohm, brake resistor of the board (its name in board.py is "1R")

@@ -1,4 +1,4 @@
-"""Own parts of the moving half of OLGA Rail, owner RAIL DRIVE. World frame, closed hand, RIGHT jaw and front half; the left side is the same part turned half a turn about Z.
+"""Own parts of the moving half of OLGA Rail. World frame, closed hand, RIGHT jaw and front half; the left side is the same part turned half a turn about Z.
 Sizes: params.py. Designed, not built.
 
     Jaw           6061, milled, black anodised. One part number for both sides

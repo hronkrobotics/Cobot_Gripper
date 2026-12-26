@@ -1,4 +1,4 @@
-"""Can OLGA Link be put together in the planned order? Owner DRIVE. Every group is pulled out along a straight line, last step first, and must not hit what is already there.
+"""Can OLGA Link be put together in the planned order? Every group is pulled out along a straight line, last step first, and must not hit what is already there.
 
     python assembly.py [opening ...]          default: 0, 40 and 140 (only the rim guard)
 

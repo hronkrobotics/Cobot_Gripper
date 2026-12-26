@@ -13,7 +13,7 @@ All rows with sizes and sources: [link.csv](link.csv). Gaps are the worst case, 
 | No. | Step | Joint | Gap, mm | Needed | What to do |
 |---|---|---|---|---|---|
 | 51 | 6 | Rubber strip over a cam screw (1) | -1.30 to -0.50 | head must pass | Fix the cam with its three screws first, then glue the strips. Cut about 1.5 mm off the corner of this one strip, so that the head passes: the cam comes off again in step 13. The 1.5 mm key goes through (radius 0.87). |
-| 96 | 14 | M6 x 10 low head into an older UR5 (CB3) (4) | -0.90 to +0.30 | 0.5 under the tip | Grind the four screws to 9.0 for this robot only. Then 4.9 to 5.7 go in. |
+| 96 | 14 | M6 x 10 low head into an older UR5 (CB3) (4) | -0.90 to +0.30 | 0.5 under the tip | Grind the four screws to 9.0 for this robot only. Then 4.9 to 5.7 go in. The same joint is no. 127 in [electronics.md](electronics.md) |
 
 ## Tight
 

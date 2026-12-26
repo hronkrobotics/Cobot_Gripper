@@ -7,7 +7,7 @@ Start with the hard finger, 62 mm long. It fits most parts. Take the soft finger
 | Finger | For what | Most force per finger |
 |---|---|---|
 | Hard, 62 mm, with pad | boxes, bars, plates, metal and wood, small parts | 100 N, 80 N for a long time |
-| Hard, 80 mm, with pad | the same, deeper in a bin | 100 N, 80 N for a long time |
+| Hard, 80 mm, with pad | the same, deeper in a bin | below 79 N. Above that its foot starts to lift |
 | Soft, 62 mm | round, soft or uneven parts, best up to 40 mm wide, 60 mm at most | 40 N, better 30 N |
 
 <!-- source: mechanical/common/FINGERS.md -->
@@ -16,7 +16,7 @@ Start with the hard finger, 62 mm long. It fits most parts. Take the soft finger
 
 ## The hard finger and its pad
 
-![Two hard fingers cut open: orange pad with two ribs in grooves, one screw from the tip into a brass insert in the finger seat](../docs/img/finger_hard_cut.jpg)
+![Two hard fingers cut open: orange pad with two ribs in grooves, one screw from the tip into the finger seat](../docs/report/fig/finger_nut_cut.jpg)
 
 ```mermaid
 flowchart LR
@@ -28,11 +28,11 @@ flowchart LR
   screw --> seat
 ```
 
-The pad gives the friction and the finger gives the strength. The cross key, a small ridge under the finger, stops it from turning and takes the grip force. The screw only holds it down.
+The pad gives the friction and the finger gives the strength. The cross key, a small ridge under the finger, stops it from turning and takes the grip force. The screw only holds it down. On OLGA Link it goes into a steel nut that is pressed into the printed knuckle from the front, on OLGA Rail into a thread in the aluminum jaw. So a finger never hangs on a brass insert.
 
 - **Finger:** PET-CF, printed lying on its side. The layers then run along the finger, the strong way.
 - **Pad:** TPU 95A, a rubber-like plastic, 2 mm thick. Two ribs slide into two grooves, from the side, until it clicks. No glue. Change it when it is worn.
-- **Tip:** only 7 mm thick with the pad. In a bin this matters more than anything else. In our picking simulation a tip of 7.5 mm emptied 17 of 20 bins. A tip of 8 mm that got thicker faster emptied 5.
+- **Tip:** only 7 mm thick with the pad. In a bin this matters more than anything else. In a picking simulation with earlier parts and an earlier program, a tip of 7.5 mm emptied 17 of 20 bins. A tip of 8 mm that got thicker faster emptied 5.
 
 <!-- source: mechanical/common/FINGERS.md; mechanical/common/fingers.py PAD_T, TIP_X -->
 

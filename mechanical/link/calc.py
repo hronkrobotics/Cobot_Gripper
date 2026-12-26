@@ -1,6 +1,6 @@
-"""OLGA Link, owner DRIVE: force, play, flex, springs, heat, crash, power loss, stress. Everything is calculated, nothing was measured.
+"""OLGA Link: force, play, flex, springs, heat, crash, power loss, stress. Everything is calculated, nothing was measured.
     python calc.py          the tables
-    python calc.py --json   also writes motion.json for firmware, simulation and website (format: ../design/MOTION_JSON.md)
+    python calc.py --json   also writes motion.json for firmware, simulation and website (format: ../MOTION_JSON.md)
 Units mm, N, N m, MPa, degrees, seconds. Named values come from maker pages; "assumed" marks our own guess."""
 import json
 import math
@@ -8,14 +8,10 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DES = os.path.join(os.path.dirname(HERE), 'design')
-sys.path[:0] = [HERE]
+sys.path[:0] = [HERE, os.path.join(HERE, '../common')]
 import params as P                                   # noqa: E402
-_ours = sys.modules.pop('params')                    # the older studies import their own params.py
-sys.path[1:1] = [os.path.join(DES, 'drive_study'), os.path.join(DES, 'arm_study'), DES]
-import common as C                                   # noqa: E402
-import arms                                          # noqa: E402
-sys.modules['params'] = _ours
+import hand_calc as C                                # noqa: E402
+arms = C                                             # the formulas of the arms are in the same file
 
 rad, deg, cos, sin, pi = math.radians, math.degrees, math.cos, math.sin, math.pi
 TIP = P.H_SEAT + 62.0                                # fingertip above the tip pins
@@ -216,7 +212,7 @@ def give_table(out):
         out['give_rows'].append((o, t))
         w, twist = max(w, t), max(twist, abs(ff - fr))
         row((o, 7), *((f'{v:.3f}', n) for v, n in ((ff, 20), (fr, 6), (rol, 6), (piv, 8), (seat, 6), (cheek, 6), (FE_FINGER_GRIP, 6))), (f'{t:.2f}', 11), (f'{fr - ff:.2f}', 13))
-    print('  seats: 20 kN/mm for one bearing seat in PET-CF (the reviewers found 14 to 28), cheeks 25 kN/mm (assumed)')
+    print('  seats: 20 kN/mm for one bearing seat in PET-CF (a second calculation gave 14 to 28), cheeks 25 kN/mm (assumed)')
     print(f'  front to rear is {twist:.2f} at most, {twist / (2 * 15.95) * 57.3:.2f} deg turn of the pad: MORE than the goal of 0.2. The outer arm holds against this turn too, that is not counted, so the real one is smaller')
     out['give_50N'], out['give_front_rear_50N'] = w, twist
 
@@ -420,7 +416,7 @@ def moving(out, E_spring):
             q.append((o0, round(t, 2), round(v * 1000), round(.5 * J * w ** 2 / 2 + .5 * M_FIN * v ** 2, 2)))
         res[nm] = q
         print(f'  power lost, {nm}: ' + '; '.join(f'from {o} mm {t} s, {v} mm/s and {e} J per finger' for o, t, v, e in q))
-    print('  parked: nothing moves. The board team finds 49 to 78 mm/s and 0.9 to 1.2 s for its brake transistor (their simulation, not tested). If the 24 V stay on and only the driver lets go, the second line counts: the firmware must never switch the motor off with an open hand, it parks first')
+    print('  parked: nothing moves. The simulation of the board gives 49 to 78 mm/s and 0.9 to 1.2 s with its brake transistor (not tested). If the 24 V stay on and only the driver lets go, the second line counts: the firmware must never switch the motor off with an open hand, it parks first')
     out['power_loss'] = res
     # crash into the rubber strips at full motor speed
     Ek = .5 * J * wn ** 2

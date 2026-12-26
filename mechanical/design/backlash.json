@@ -1,0 +1,159 @@
+{
+ "assumed_play_mm": {
+  "mesh": [
+   0.1,
+   0.2,
+   0.35
+  ],
+  "nut": [
+   0.02,
+   0.1,
+   0.3
+  ],
+  "brg608": [
+   0.035,
+   0.065,
+   0.09
+  ],
+  "brg625": [
+   0.002,
+   0.007,
+   0.013
+  ],
+  "pivot": [
+   0.02,
+   0.1,
+   0.25
+  ]
+ },
+ "tip_height_above_pins": 81.0,
+ "mesh_play_measured": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2
+ ],
+ "closed": {
+  "gain": {
+   "drive": 3.147,
+   "eA": 0.656,
+   "eB": 3.893,
+   "eC": 3.794,
+   "eD": 3.893
+  },
+  "typical": {
+   "gear teeth": 0.629,
+   "screw nut": 0.315,
+   "screw bearing (one 608)": 0.205,
+   "link bearings (625)": 0.086,
+   "pivot bolts not clamped solid": 1.224
+  },
+  "bar_joints": 0.049,
+  "now": [
+   2.27,
+   2.91,
+   3.6
+  ],
+  "now_clamped": [
+   1.02,
+   1.4,
+   1.84
+  ],
+  "bars": [
+   0.54,
+   0.83,
+   1.24
+  ],
+  "bars_sprung": [
+   0.11,
+   0.14,
+   0.17
+  ]
+ },
+ "half open": {
+  "gain": {
+   "drive": 3.172,
+   "eA": 1.695,
+   "eB": 3.522,
+   "eC": 3.841,
+   "eD": 3.522
+  },
+  "typical": {
+   "gear teeth": 0.634,
+   "screw nut": 0.317,
+   "screw bearing (one 608)": 0.206,
+   "link bearings (625)": 0.088,
+   "pivot bolts not clamped solid": 1.258
+  },
+  "bar_joints": 0.046,
+  "now": [
+   2.33,
+   2.97,
+   3.65
+  ],
+  "now_clamped": [
+   1.03,
+   1.41,
+   1.86
+  ],
+  "bars": [
+   0.52,
+   0.79,
+   1.17
+  ],
+  "bars_sprung": [
+   0.11,
+   0.14,
+   0.17
+  ]
+ },
+ "open": {
+  "gain": {
+   "drive": 2.567,
+   "eA": 3.405,
+   "eB": 3.893,
+   "eC": 4.57,
+   "eD": 3.893
+  },
+  "typical": {
+   "gear teeth": 0.513,
+   "screw nut": 0.257,
+   "screw bearing (one 608)": 0.167,
+   "link bearings (625)": 0.11,
+   "pivot bolts not clamped solid": 1.576
+  },
+  "bar_joints": 0.043,
+  "now": [
+   2.45,
+   3.13,
+   3.86
+  ],
+  "now_clamped": [
+   0.87,
+   1.19,
+   1.54
+  ],
+  "bars": [
+   0.51,
+   0.76,
+   1.11
+  ],
+  "bars_sprung": [
+   0.13,
+   0.16,
+   0.19
+  ]
+ },
+ "bar_gaps": {
+  "coupler": 1.48,
+  "motor plate": 8.84,
+  "release wheel": 3.56,
+  "own link": 1.69,
+  "other bar": 13.2
+ }
+}

@@ -1,7 +1,7 @@
 """Does the indicator holder fit in front of a gripper? Checks post and arm against every part of its table, at every opening, on the right and on the left finger.
 No CAD is changed.
 
-    python fit.py rail           (or link, core_demo, or the full path of a folder with a table.py)
+    python fit.py rail           (or link, or the full path of a folder with a table.py)
     python fit.py rail out.png   and draws a picture at the middle opening
 
 The camera and its bracket are left out: they come off for the test.

@@ -10,7 +10,7 @@ Every number of OLGA starts as a calculation. This page shows how it becomes a t
 | The most important ones | one free day |
 | First of all | turn the bare motor by hand with a multimeter on its plug, 10 minutes |
 
-[All results in charts](../docs/results/README.md) · [Test plan](../tests/README.md) · [Simulation](../simulation/README.md) · [Strength calculation](../simulation/fea/README.md) · [Bin picking](../simulation/mujoco/README.md) · [Safety](../SAFETY.md)
+[All results in charts](../docs/results/README.md) · [Report (PDF)](../docs/report/OLGA_report.pdf) · [Data book (PDF)](../docs/report/OLGA_data_book.pdf) · [Test plan](../tests/README.md) · [Simulation](../simulation/README.md) · [Strength calculation](../simulation/fea/README.md) · [Bin picking](../simulation/mujoco/README.md) · [Safety](../SAFETY.md)
 
 ## From a claim to a test
 
@@ -39,14 +39,14 @@ A calculation checked against a formula is only a good calculation. It does not 
 | Full stroke, open / close | <!--=link.open_time_s-->0.6<!--/--> / <!--=link.close_time_s-->1.1<!--/--> s | <!--=rail.open_time_s-->0.7<!--/--> / <!--=rail.close_time_s-->1.4<!--/--> s | the same, with a 1 A limit | [T13](../tests/protocols/5_speed_and_heat.md#t13-speed-and-time) |
 | Play of one fingertip, typical | <!--=link.play_mm-->0.05<!--/--> mm | <!--=rail.play_mm-->0.02<!--/--> mm | sum of all gaps, many thousand random hands | [T08](../tests/protocols/3_play_and_stiffness.md#t08-play-of-the-fingers) |
 | Play, 95 of 100 hands are better than | <!--=link.play_high_mm-->0.07<!--/--> mm | <!--=rail.play_high_mm-->0.04<!--/--> mm | the same | T08 |
-| A fingertip gives way at 50 N | <!--=link.give_grip_50N_mm-->0.62<!--/--> mm | <!--=rail.give_grip_50N_mm-->0.21<!--/--> mm | stiffness of each part, added up | [T09](../tests/protocols/3_play_and_stiffness.md#t09-stiffness) |
+| A fingertip gives way at 50 N of grip | up to <!--=fea.link_give_grip_50N_mm-->2.17<!--/--> mm | <!--=fea.rail_give_grip_50N_mm-->0.21<!--/--> mm | strength run of the whole hand | [T09](../tests/protocols/3_play_and_stiffness.md#t09-stiffness) |
 | Holding 50 N without a time limit, hottest plastic, room of 25 °C | 38 °C | 39 °C | simple heat model | [T17](../tests/protocols/5_speed_and_heat.md#t17-heat-and-supply-current-while-holding) |
 | Parked OLGA Link stays open without power | yes | cannot park | shape of the cam and friction | [T07](../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass) |
 | The hand comes back to its place after a bump of 50 N | no lasting shift | no lasting shift | goal of the design | [T19](../tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall) |
 
 <!-- source: tests/expected.json, keys shut_time, cut_soft, force_slope, peak_50, stroke_open, stroke_close, plastic_max, bump_shift. Play and stiffness: mechanical/link/calc.py, mechanical/rail/calc.py -->
 
-For OLGA Link the stiffness is without the bend of the finger itself. T09 measures both together and expects a little more.
+Much of the give of OLGA Link is the small tilt of the ball bearings in its arms, and that tilt is an estimate. Without it the middle of the pad moves only <!--=link.give_grip_50N_mm-->0.67<!--/--> mm. So T09 accepts a wide range.
 
 Three guesses sit under many of these numbers. They get their own tests:
 

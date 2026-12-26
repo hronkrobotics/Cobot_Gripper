@@ -121,7 +121,7 @@
    [4.4, 1.0]
   ],
   "short_after_Nm": 0.84,
-  "why": "plastic at the motor 60 C at 25 C room, simple calculated model. The time for 2.43 N m was calculated from a motor warm from 1.0 N m for ever, 0.84 is the choice of the firmware team"
+  "why": "plastic at the motor 60 C at 25 C room, simple calculated model. The time for 2.43 N m was calculated from a motor warm from 1.0 N m for ever, 0.84 is what the firmware assumes"
  },
  "near_the_stops": {
   "mm": 5,

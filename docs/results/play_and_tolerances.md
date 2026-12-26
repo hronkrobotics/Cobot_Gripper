@@ -11,17 +11,19 @@ Every place in a hand is counted on its own. A real hand must get all of them ri
 
 | Question | State |
 |---|---|
-| [How much play does a fingertip have?](#how-much-play-does-a-fingertip-have) | final |
-| [Does OLGA Link go together when no size is exact?](#does-olga-link-go-together-when-no-size-is-exact) | final |
+| [How much play does a fingertip have?](#how-much-play-does-a-fingertip-have) | Link: older parts, Rail: final |
+| [Does OLGA Link go together when no size is exact?](#does-olga-link-go-together-when-no-size-is-exact) | older parts |
 | [Does OLGA Rail go together when no size is exact?](#does-olga-rail-go-together-when-no-size-is-exact) | final |
-| [Do body, foot and robot plate fit?](#do-body-foot-and-robot-plate-fit) | final |
+| [Do body, foot and robot plate fit?](#do-body-foot-and-robot-plate-fit) | older parts |
 | [Can a shop make the parts within the drawing?](#can-a-shop-make-the-parts-within-the-drawing) | final |
-| [Does every joint go together?](#does-every-joint-go-together) | final |
+| [Does every joint go together?](#does-every-joint-go-together) | older parts |
 
-<!-- made from play.link=f43c0af5cbad:final play.rail=b2cd2b50bd48:final -->
+<!-- made from play.link=00955618188a:older_parts play.rail=a9abc598c3a4:final -->
 ## How much play does a fingertip have?
 
-State: **final.**
+State: **OLGA Link: made with older parts. OLGA Rail: final.**
+
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
 **For a builder:** In normal work the springs press everything to one side, and a fingertip has nearly no play: 0.05 mm on OLGA Link, 0.02 mm on OLGA Rail. When you grip about as hard as the springs push, or pull a finger harder than that, the play of gear or cam appears: 0.53 mm on OLGA Link, 0.27 mm on OLGA Rail. So stay away from that force for exact work. For OLGA Link our two calculations do not agree: the short one gives 0.53 mm, the random hands give 0.40 mm in the middle. Plan with the larger one.
 
@@ -75,8 +77,8 @@ State: **final.**
 | **What we loaded or changed** | One fingertip, pushed one way and pulled back, without bending anything |
 | **Settings** | The bars: usual play of bearings, gear or cam and gearbox, added up. The ranges: random hands from the tolerance work |
 | **Number of runs** | Random hands: 200,000 for OLGA Link, 60,000 for OLGA Rail |
-| **State** | OLGA Link: Final. Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result.<br>OLGA Rail: Final. Made with the parts of today. |
-| **Result of** | OLGA Link: 2026-12-25, check number of the parts `aa5b82a8`<br>OLGA Rail: 2026-12-25, check number of the parts `88e248ba` |
+| **State** | OLGA Link: Made with older parts. Changed after the run: parts of OLGA Link.<br>OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | OLGA Link: 2026-12-26<br>OLGA Rail: 2026-12-25, check number of the parts `d84c77e2` |
 | **Program** | [calc.py of OLGA Link](../../mechanical/link/calc.py) and [of OLGA Rail](../../mechanical/rail/calc.py), [link_drive.py](../../mechanical/tolerances/link_drive.py), [rail_drive.py](../../mechanical/tolerances/rail_drive.py) |
 | **Raw data** | [mechanical/link/motion.json](../../mechanical/link/motion.json), [mechanical/rail/motion.json](../../mechanical/rail/motion.json)<br>Shared with another record: [link_drive.csv](../../mechanical/tolerances/results/link_drive.csv), [rail_drive.csv](../../mechanical/tolerances/results/rail_drive.csv) |
 | **Make it again** | `python mechanical/link/calc.py --json`<br>`python mechanical/rail/calc.py --json`<br>`python mechanical/tolerances/link_drive.py`<br>`python mechanical/tolerances/rail_drive.py` |
@@ -85,10 +87,12 @@ State: **final.**
 
 More: [test: play](../../tests/protocols/3_play_and_stiffness.md).
 
-<!-- made from link_fits=326e64975172:final -->
+<!-- made from link_fits=f1d597efc1cf:older_parts -->
 ## Does OLGA Link go together when no size is exact?
 
-State: **final.**
+State: **made with older parts.**
+
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
 **For a builder:** After the steps of the build guide most places fit, but 3 of 14 still miss too often and need more work by hand. Without the new sizes and these steps the worst place was "End play of an outer arm": 93 % missed. Now it is 8.1 %.
 
@@ -96,7 +100,7 @@ State: **final.**
 - **Pin 8 x 12 free of the front shell:** 11 % of the arms still miss. What to do: [Step 4](../../mechanical/link/BUILD.md#step-4-pins-and-bearings-into-the-arms): measure the pins, 12.1 long or less. Longer pins: grind one end.
 - **End play of an outer arm:** 8.1 % of the arms still miss. What to do: [Step 8](../../mechanical/link/BUILD.md#step-8-front-shell), dry: over 0.6 paper rings, under 0.1 sand the collars.
 
-Tight, look at them on the bench: "Pin 8 x 12 free of the cam" (4.3 %) and "Roller rolls and is not loose" (1 %).
+Tight, look at them on the bench: "Pin 8 x 12 free of the cam" (4.3 %), "Roller rolls and is not loose" (1 %) and "Rear pin free of the back shell" (0.58 %).
 
 **7 more places also need work.** They are not in the chart, because the hand works without them. The worst:
 
@@ -107,7 +111,7 @@ Tight, look at them on the bench: "Pin 8 x 12 free of the cam" (4.3 %) and "Roll
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/link_fits_dark.svg">
-  <img src="img/link_fits_light.svg" width="520" alt="OLGA Link: 9 of 14 places missed too often, now 3. Bearing 688 goes into its seat: before 18%, now 18%; Pin 8 x 12 free of the front shell: before 42%, now 11%; End play of an outer arm: before 93%, now 8.1%; Pin 8 x 12 free of the cam: before 77%, now 4.3%; Roller rolls and is not loose: before 1%, now 1%; Rear pin free of the rear door: before 54%, now 0.062%; Lever plate free of the cam: before 12%, now 0.014%; Knuckles turn freely: before 8%, now <0.01%; Pin 5 x 10 free of the groove: before 88%, now <0.01%; Pads touch all along: before 16%, now <0.01%. 4 other places miss in less than 1 of 100.">
+  <img src="img/link_fits_light.svg" width="520" alt="OLGA Link: 9 of 14 places missed too often, now 3. Bearing 688 goes into its seat: before 18%, now 18%; Pin 8 x 12 free of the front shell: before 42%, now 11%; End play of an outer arm: before 93%, now 8.1%; Pin 8 x 12 free of the cam: before 77%, now 4.3%; Roller rolls and is not loose: before 1%, now 1%; Rear pin free of the back shell: before 54%, now 0.58%; Lever plate free of the cam: before 12%, now 0.014%; Knuckles turn freely: before 8%, now <0.01%; Pin 5 x 10 free of the groove: before 88%, now <0.01%; Pads touch all along: before 16%, now <0.01%. 4 other places miss in less than 1 of 100.">
 </picture>
 </p>
 
@@ -122,9 +126,9 @@ Tight, look at them on the bench: "Pin 8 x 12 free of the cam" (4.3 %) and "Roll
 | End play of an outer arm | 0.1 to 0.6 | 93 % | 8.1 % of the arms | 0.01 to 0.80 | −0.53 to 1.43 | does not fit without fitting | [Step 8](../../mechanical/link/BUILD.md#step-8-front-shell), dry: over 0.6 paper rings, under 0.1 sand the collars |
 | Pin 8 x 12 free of the cam | 0 or more | 77 % | 4.3 % of the arms | −0.20 to 0.75 | −1.08 to 1.57 | tight | [Step 4](../../mechanical/link/BUILD.md#step-4-pins-and-bearings-into-the-arms): measure the pins, 12.1 long or less |
 | Roller rolls and is not loose | 0.01 to 0.12 | 1 % | 1 % of the arms | −0.01 to 0.10 | −0.12 to 0.12 | tight | Roll a bearing through both grooves of the metal cam. It sticks: send the cam back |
+| Rear pin free of the back shell | 0 or more | 54 % | 0.58 % of the arms | −0.04 to 0.41 | −0.26 to 0.64 | tight | [Step 4](../../mechanical/link/BUILD.md#step-4-pins-and-bearings-into-the-arms): set the pins with the arm jig |
 | Knuckles stand in the middle | −1 to 1 | 0.13 % | 0.13 % of the hands | −0.94 to 0.93 | −5.55 to 5.55 | fits in practice | [Step 7](../../mechanical/link/BUILD.md#step-7-lever-plates-with-rollers): half open, left and right may differ by 2 mm at most |
 | Springs alone grip hard enough | 21.3 or more N | 0.068 % | 0.068 % of the hands | 21.52 to 29.07 | 18.80 to 32.13 | fits in practice | Test T01 measures it |
-| Rear pin free of the rear door | 0 or more | 54 % | 0.062 % of the arms | 0.03 to 0.75 | −0.39 to 1.17 | fits in practice | [Step 4](../../mechanical/link/BUILD.md#step-4-pins-and-bearings-into-the-arms): set the pins with the arm jig |
 | Cam free of the board | 0.1 or more | 0.042 % | 0.042 % of the hands | 0.17 to 1.51 | −0.87 to 2.55 | fits in practice | Pass a 0.3 mm feeler between board and cam |
 | Roller free of the groove floor | 0 or more | 2.6 % | 0.034 % of the arms | 0.04 to 0.88 | −0.93 to 1.99 | fits in practice | [Step 7](../../mechanical/link/BUILD.md#step-7-lever-plates-with-rollers): under 0.5 mm take one of the two shims off |
 | Lever plate free of the cam | 0 or more | 12 % | 0.014 % of the arms | 0.11 to 1.04 | −0.99 to 1.98 | fits in practice | [Step 7](../../mechanical/link/BUILD.md#step-7-lever-plates-with-rollers): push each arm to the rear and measure with a feeler gauge |
@@ -166,8 +170,8 @@ Tight, look at them on the bench: "Pin 8 x 12 free of the cam" (4.3 %) and "Roll
 | **What we loaded or changed** | All sizes that add up to a gap, a play or a force |
 | **Settings** | Errors of printing, of bought parts and of metal parts, [each with its source](../../mechanical/tolerances/PROCESS.md). Printed parts come from a printer that was tuned with the test coupon |
 | **Number of runs** | Up to 200,000 random hands for each place, 60,000 where the arms move |
-| **State** | Final. The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD. |
-| **Result of** | 2026-12-25, check number of the parts `aa5b82a8` |
+| **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
+| **Result of** | 2026-12-26 |
 | **Program** | [link_arms.py](../../mechanical/tolerances/link_arms.py), [link_drive.py](../../mechanical/tolerances/link_drive.py) |
 | **Raw data** | [link_arms.csv](../../mechanical/tolerances/results/link_arms.csv), [link_drive.csv](../../mechanical/tolerances/results/link_drive.csv) |
 | **Make it again** | `python mechanical/tolerances/link_arms.py`<br>`python mechanical/tolerances/link_drive.py` |
@@ -249,8 +253,8 @@ Tight, look at them on the bench: "Jaw slides, rail with preload" (4.7 %), "Teet
 | **What we loaded or changed** | All sizes that add up to a gap, a play or a force |
 | **Settings** | Errors of printing, of bought parts and of metal parts, [each with its source](../../mechanical/tolerances/PROCESS.md). Printed parts come from a printer that was tuned with the test coupon |
 | **Number of runs** | 100,000 random hands for each place, 60,000 for the teeth |
-| **State** | Final. The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD. |
-| **Result of** | 2026-12-25, check number of the parts `88e248ba` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
 | **Program** | [rail_guides.py](../../mechanical/tolerances/rail_guides.py), [rail_drive.py](../../mechanical/tolerances/rail_drive.py) |
 | **Raw data** | [rail_guides.csv](../../mechanical/tolerances/results/rail_guides.csv), [rail_drive.csv](../../mechanical/tolerances/results/rail_drive.csv) |
 | **Make it again** | `python mechanical/tolerances/rail_guides.py`<br>`python mechanical/tolerances/rail_drive.py` |
@@ -259,10 +263,12 @@ Tight, look at them on the bench: "Jaw slides, rail with preload" (4.7 %), "Teet
 
 More: [all pages of this work](../../mechanical/tolerances/README.md).
 
-<!-- made from both_fits=0b5ddaf3745f:final -->
+<!-- made from both_fits=0b5ddaf3745f:older_parts -->
 ## Do body, foot and robot plate fit?
 
-State: **final.**
+State: **made with older parts.**
+
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
 **For a builder:** After the steps of the build guide most places fit, but 2 of 9 still miss too often and need more work by hand. Without the new sizes and these steps the worst place was "Side screws meet their threads": 76 % missed. Now it is <0.01 %.
 
@@ -327,8 +333,8 @@ Tight, look at them on the bench: "Foot strips do not stand out" (3.8 %) and "Li
 | **What we loaded or changed** | The bodies of both hands, the foot and the robot plate |
 | **Settings** | Errors of printing, of bought parts and of metal parts, [each with its source](../../mechanical/tolerances/PROCESS.md). Printed parts come from a printer that was tuned with the test coupon |
 | **Number of runs** | Up to 100,000 random hands for each place |
-| **State** | Final. The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD. |
-| **Result of** | 2026-12-25, check number of the parts `9ceaa1cd` |
+| **State** | Made with older parts. Changed after the run: parts of OLGA Link, parts of OLGA Rail. |
+| **Result of** | 2026-12-25 |
 | **Program** | [body_foot.py](../../mechanical/tolerances/body_foot.py) |
 | **Raw data** | [body_foot.csv](../../mechanical/tolerances/results/body_foot.csv) |
 | **Make it again** | `python mechanical/tolerances/body_foot.py` |
@@ -337,7 +343,7 @@ Tight, look at them on the bench: "Foot strips do not stand out" (3.8 %) and "Li
 
 More: [all pages of this work](../../mechanical/tolerances/README.md).
 
-<!-- made from made_parts=d5dfaf5d345e:final -->
+<!-- made from made_parts=afb62eb3413b:final -->
 ## Can a shop make the parts within the drawing?
 
 State: **final.**
@@ -382,7 +388,6 @@ Send the drawing with every metal part, not the 3D file alone. Without the mark 
 | both | Hard Finger 62: key in the milled groove of the Jaw (Rail) | 0 to 0.25 | as printed | 20 % | after coupon | 6.9 % | 2 | 13 % |
 | Link | Pin Gauge (tool): notch 0.30 | 0.2 to 0.4 | as printed | 42 % | after coupon | 4.5 % | 1 | 4.5 % |
 | Link | Rear Door: lug, hole for the M3 insert | 0.5 to 0.9 | as printed | 20 % | after the change: hole 4.1, like the Nose of OLGA Rail | 3.9 % | 2 | 7.6 % |
-| Link | Knuckle Seat: hole for the M5 insert | 0.5 to 1 | as printed | 3.6 % | after coupon | 3.6 % | 2 | 7.2 % |
 | Link | Motor Plate: three countersunk M2.5 on circle 47.5 | 0.1 or less | as cut | 3.5 % | as cut, tightened in turns | 3.5 % | 1 | 3.5 % |
 | Rail | Motor Plate: three countersunk M2.5 on circle 47.5 | 0.1 or less | as cut | 3.5 % | as cut, tightened in turns | 3.5 % | 1 | 3.5 % |
 | Link | Cam Trial (tool): boss in the motor recess 15.0 | 0 to 0.25 | as printed | 45 % | after coupon | 3.1 % | 1 | 3.1 % |
@@ -410,6 +415,7 @@ Send the drawing with every metal part, not the 3D file alone. Without the mark 
 | Link | Rim Guard: height between the two shells | 0 or more | as printed | 0.016 % | after coupon | 0.028 % | 1 | 0.03 % |
 | Rail | Spring Plug: thick core in the spring | -0.3 to 0.4 | as printed | 1.9 % | after coupon | 0.019 % | 4 | 0.08 % |
 | both | Shells: USB window, room for the soft plug | -0.6 to 0.5 | as printed | 0.013 % | after coupon | 0.013 % | 1 | 0.01 % |
+| Link | Knuckle Seat: slot for the M5 flange nut | 0.05 to 0.6 | as printed | 7.9 % | after coupon | 0.012 % | 2 | 0.02 % |
 | Link | Lever Cover: skin, upright wall | 1.2 or more | as printed | <0.01 % | after coupon | <0.01 % | 2 | 0.01 % |
 | Link | Cam Disc: boss in the motor recess | 0.03 to 0.2 | size before the layer | 2.7 % | size after the layer | <0.01 % | 1 | <0.01 % |
 | Link | Lever Plate: hole for the 5 mm pin | 0.01 to 0.1 | as drawn today | 0.44 % | with the mark proposed | <0.01 % | 2 | 0.01 % |
@@ -455,8 +461,8 @@ Send the drawing with every metal part, not the 3D file alone. Without the mark 
 | **What we loaded or changed** | Every size that matters for a fit, on every part that is printed, milled or cut |
 | **Settings** | Errors of printing, of bought parts and of metal parts, [each with its source](../../mechanical/tolerances/PROCESS.md). Printed parts come from a printer that was tuned with the test coupon |
 | **Number of runs** | 75 sizes, 100,000 random parts for each |
-| **State** | Final. The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD. |
-| **Result of** | 2026-12-25, check number of the parts `9ceaa1cd` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-26, check number of the parts `646b2d1e` |
 | **Program** | [made_parts.py](../../mechanical/tolerances/made_parts.py) |
 | **Raw data** | [made_parts.csv](../../mechanical/tolerances/results/made_parts.csv) |
 | **Make it again** | `python mechanical/tolerances/made_parts.py` |
@@ -465,12 +471,14 @@ Send the drawing with every metal part, not the 3D file alone. Without the mark 
 
 More: [every size with its verdict](../../mechanical/tolerances/made_parts.md).
 
-<!-- made from joint_fit=786da860f44b:final -->
+<!-- made from joint_fit=76567143b813:older_parts -->
 ## Does every joint go together?
 
-State: **final.**
+State: **made with older parts.**
 
-**For a builder:** 5 of 413 joints do not go together as they are, and each one has a way out. Read them before you order:
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
+
+**For a builder:** 5 of 414 joints do not go together as they are, and each one has a way out. Read them before you order:
 
 - **Rubber strip over a cam screw (1)** (OLGA Link). Fix the cam with its three screws first, then glue the strips. Cut about 1.5 mm off the corner of this one strip, so that the head passes: the cam comes off again in step 13. The 1.5 mm key goes through (radius 0.87).
 - **Iron at the two inserts beside the closed end wall (1 in each shell, x 70)** (OLGA Rail). A barrel of 8 to 10 does not go straight in here. Take a slim tip: 5.7 thick or less over the first 20, measured from the insert. No such tip: set the insert on its hole, warm it with a thin pointed tip, then push it in with the cold flat bar. Practice this on the coupon. Never lean the iron on the wall.
@@ -481,7 +489,7 @@ State: **final.**
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/joint_fit_dark.svg">
-  <img src="img/joint_fit_light.svg" width="520" alt="269 of 413 joints fit, 139 are tight, 5 are wrong. OLGA Link: 79 fit, 38 tight, 1 wrong; OLGA Rail: 96 fit, 32 tight, 1 wrong; Board, cables, robot side: 94 fit, 69 tight, 3 wrong.">
+  <img src="img/joint_fit_light.svg" width="520" alt="272 of 414 joints fit, 137 are tight, 5 are wrong. OLGA Link: 82 fit, 36 tight, 1 wrong; OLGA Rail: 96 fit, 32 tight, 1 wrong; Board, cables, robot side: 94 fit, 69 tight, 3 wrong.">
 </picture>
 </p>
 
@@ -491,13 +499,13 @@ State: **final.**
 
 | List | Joints | Fit | Tight | Wrong |
 |---|---:|---:|---:|---:|
-| OLGA Link | 118 | 79 | 38 | 1 |
+| OLGA Link | 119 | 82 | 36 | 1 |
 | OLGA Rail | 129 | 96 | 32 | 1 |
 | Board, cables, robot side | 166 | 94 | 69 | 3 |
 
 </details>
 
-<details><summary>All 144 joints that are tight or wrong</summary>
+<details><summary>All 142 joints that are tight or wrong</summary>
 
 | List | Step | Joint | Gap in mm, minus means press | Needed |
 |---|---|---|---|---|
@@ -514,8 +522,6 @@ State: **final.**
 | OLGA Link | 4 | Hex sleeve flush with the bed | −0.30 to +0.40 | the plate should pull on the sleeve and lie on the bed. Usual -0.20 to 0.30 (99.7 %) |
 | OLGA Link | 4 | Pin 8 x 24 in the arms (6) | −0.05 to +0.16 | 0.02 to 0.15 for epoxy. Usual -0.04 to 0.16 (99.7 %) |
 | OLGA Link | 4 | Bearing 695-2RS in the arm tips (8) | 0.00 to +0.31 | 0.02 to 0.2 for epoxy. Usual 0.00 to 0.28 (99.7 %) |
-| OLGA Link | 5 | M5 insert in the knuckle (2) | −1.16 to −0.50 | 0.5 to 1.0 of melted press; 0.13 room at the bottom. Usual 0.55 to 1.12 (99.7 %) |
-| OLGA Link | 5 | Wall between M5 insert and pin hole | +0.18 to +0.38 | more than 0 |
 | OLGA Link | 5 | Pin 5 x 36 in the knuckle (4) | −0.05 to +0.16 | 0.01 to 0.15 for epoxy. Usual -0.04 to 0.16 (99.7 %) |
 | OLGA Link | 5 | Shim 5 x 7 x 0.5 on the pin, beside the seal (4) | 0.00 to +0.15 | shim does not rub on the seal |
 | OLGA Link | 5 | Pin Cap in its pocket (4) | −0.70 to +0.46 | a light press on the disc, the plug itself is loose. Usual -0.52 to 0.29 (99.7 %) |
@@ -654,9 +660,9 @@ State: **final.**
 |---|---|
 | **What we loaded or changed** | Every screw, bearing, seal, plug and glued joint, in the order of the assembly |
 | **Settings** | Worst case of both parts. Where it is tight, also the usual case (997 of 1000) |
-| **Number of runs** | 413 joints. 53 rows of the list of OLGA Rail are taken over from the electronics list, they are counted once. A few joints of board, cables and robot stand in the list of OLGA Link and in the electronics list, so the total is a little too high. The 5 wrong ones are all different |
-| **State** | Final. Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result. |
-| **Result of** | 2026-12-25, check number of the parts `9ceaa1cd` |
+| **Number of runs** | 414 joints. 53 rows of the list of OLGA Rail are taken over from the electronics list, they are counted once. A few joints of board, cables and robot stand in the list of OLGA Link and in the electronics list, so the total is a little too high. The 5 wrong ones are all different |
+| **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link, parts of OLGA Rail. |
+| **Result of** | 2026-12-25 |
 | **Program** | Lists made by hand from the CAD and the data sheets. The long chains come from the tolerance work |
 | **Raw data** | [link.csv](../../bom/fit/link.csv), [rail.csv](../../bom/fit/rail.csv), [electronics.csv](../../bom/fit/electronics.csv) |
 | **Make it again** | No program. By hand, see the pages under More |
@@ -665,4 +671,4 @@ State: **final.**
 
 More: [OLGA Link](../../bom/fit/link.md), [OLGA Rail](../../bom/fit/rail.md), [electronics](../../bom/fit/electronics.md).
 
-<!-- text 596d5a9f5e23 -->
+<!-- text 0868ef1c6750 -->

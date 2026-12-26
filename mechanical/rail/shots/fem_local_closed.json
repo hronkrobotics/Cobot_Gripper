@@ -11,7 +11,7 @@
     "rho_g_cm3": 1.3100000000000003,
     "load": "short",
     "allowed_MPa": 16.0,
-    "source": "E, Ez, along and across: mechanical/design/drive_study/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
+    "source": "E, Ez, along and across: docs/studies/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
     "allowed_across_layers_MPa": 8.0,
     "layers_across": [
      0.0,

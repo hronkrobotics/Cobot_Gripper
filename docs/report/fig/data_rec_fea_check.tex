@@ -1,0 +1,17 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{169mm}
+\subsection{Does our strength program calculate correctly?}\label{rec:fea_check}
+
+\textbf{Answer:} 70 of 70 checks passed. \hfill\mbox{}\quad \statetested
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_fea_check}\captionof{figure}{All 70 checks passed. The worst check uses 62 percent of the allowed difference. \statetested}\label{fig:fea_check}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+The program calculates correctly: 70 of 70 known answers came out right, and the largest difference was 1.4~\% (cosine load on a hole, factor on the bearing stress, surface).
+
+\textit{How far to trust it.} This shows that the program solves the task that we give it. It does not show that the task is right: loads, plastic and screws of a real hand can be different.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Shapes with an answer that is known from a formula or a published paper. \textit{Settings:} Every check has its own allowed difference, written down in the program. \textit{Runs:} 70 checks in 13 groups. \textit{Date of the data:} 2026-12-26. \textit{All numbers:} \cref{tab:fea_check_0}.}
+\end{minipage}
+\par\vspace{6pt}
+
+

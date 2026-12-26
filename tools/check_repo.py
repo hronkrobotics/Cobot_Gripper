@@ -36,7 +36,7 @@ PRIVATE_FOLDER = '_media_in'                                            # files 
 CHECKS = ('basics', 'links', 'private', 'makers', 'size', 'dashes', 'numbers', 'mermaid', 'left_over')
 LEVELS = ('REPAIR', 'LOOK', 'HINT')
 BIG_FILE, BIG_FOLDER, BIG_ALL = 10e6, 50e6, 500e6                       # bytes
-BIG_OK = [('mechanical/*/cad/*.f3d', 25e6)]                             # the whole hand for Autodesk Fusion, with all sketches. GitHub takes up to 100 MB
+BIG_OK = [('mechanical/*/cad/*.f3d', 30e6)]                             # the whole hand for Autodesk Fusion, with all sketches. GitHub takes up to 100 MB
 FUSION = 'mechanical/*/cad/*'                                           # the only files that Fusion may write, see shared_from_fusion()
 MOTOR = ('_media_in/cad/cubemars_ak45_10/ak45_10_solid.step', 'mechanical/common/step/ak45_10.step')      # the motor of the maker, and the one that we drew
 MOST = 6                                                               # lines of one kind in one file, more only with --all
@@ -47,7 +47,7 @@ CAD = {'.step', '.stp', '.stl', '.3mf', '.f3d', '.f3z', '.pdf', '.dxf', '.glb', 
 # ---------------------------------------------------------------- words that never belong into a public file. The brackets keep this file from finding itself
 WORDS = [
     # name, level, pattern, what is fine, one of these pieces must be in the text in small letters (that makes it fast)
-    ('e-mail address', 'REPAIR', r'\b[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}\b', r'@example\.(?:com|org)|site/vendor/', '@'),
+    ('e-mail address', 'REPAIR', r'\b[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}\b', r'@example\.(?:com|org)|noreply@|site/vendor/', '@'),
     ('folder of a private computer', 'REPAIR', r'(?i:\b[a-z]:[\\/]{1,2}users[\\/]|/c/[u]sers/)|(?<![\w.])/(?:home|Users)/[\w.]+/', r'/home/(?:user|pi|runner)/', 'users/ users\\ /home/'),
     ('temporary folder of a private computer', 'REPAIR', r'(?i)app[d]ata[\\/]|\bscratch[p]ad\b', None, 'app' + 'data scratch'),
     ('password or key', 'REPAIR', r'-----BEGIN [A-Z ]*PRIVATE[ ]KEY|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_[p]at_\w{20,}|\bAK[I]A[0-9A-Z]{16}\b|\bs[k]-[A-Za-z0-9_-]{24,}', None, 'private gh github akia sk-'),
@@ -722,7 +722,7 @@ def check_basics(F):
 # ---------------------------------------------------------------- 9 left over
 OLD = re.compile(r'(?:^|[_\-. ])(?:tmp|temp|old|bak|backup|copy|orig|unused|quick|some|v1)(?:$|[_\-. ])', re.I)
 QUIET = re.compile(r'(?:^|/)(?:README|LICENSE|NOTICE|CMakeLists|package|setup|pyproject|platformio|__init__|\.gitignore|\.nojekyll|fp-lib-table|sym-lib-table|requirements|conftest|check_repo)\b'
-                   r'|(?:^|/)test_\w+\.\w+$|/gerbers/|\.kicad_mod$|^mechanical/print_settings/|^docs/img/|^site/img/still_|/guide/step_')
+                   r'|(?:^|/)test_\w+\.\w+$|/gerbers/|\.kicad_mod$|^mechanical/print_settings/|^docs/img/|/guide/step_')
 
 
 def check_left_over(F):

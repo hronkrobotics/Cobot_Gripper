@@ -1,4 +1,4 @@
-"""OLGA Link, owner DRIVE: all sizes and the kinematics of the drive. Pure Python (math only). Body-only sizes: params_body.py (owner BODY).
+"""OLGA Link: all sizes and the kinematics of the drive. Pure Python (math only). Body-only sizes: params_body.py.
 World frame, closed hand: robot flange face z = 0, +Z to the fingertips, X opening, +Y front (cam side), -Y rear (motor, robot cable).
 
 One flat cam disc sits on the motor (axis along Y). It has two spiral grooves. A small ball bearing on a short steel lever of each inner arm runs in one

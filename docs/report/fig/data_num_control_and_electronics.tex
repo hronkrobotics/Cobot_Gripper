@@ -1,0 +1,213 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{9\baselineskip}
+{\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}L{82.7mm}L{9.6mm}L{9.6mm}L{56.9mm}@{}}
+\caption{All numbers, and where each one comes from. \statefinal}\label{tab:force_asked_0}\\
+\toprule
+\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Kind}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Kind}\\
+\midrule
+\endhead
+\midrule\multicolumn{4}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Force that comes out when 10~N are asked for & 10.4~N & 10.5~N & simulated\\[1.2pt]
+Measured force divided by asked force, slope of the line & 1.00 & 1.00 & written in the description of the control program\\[1.2pt]
+Scatter of the force, 2 x standard deviation & 3.9~N & 4.9~N & our guess\\[1.2pt]
+Largest difference of the force between the openings & 10~\% & 10~\% & our guess\\[1.2pt]
+\end{longtable}}
+
+\par\Needspace{10\baselineskip}
+{\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}L{46.2mm}L{10.6mm}L{12.5mm}L{12.2mm}L{12.2mm}L{10.6mm}L{13.9mm}@{}}
+\caption{What does the brake on the board do when the power goes away: all numbers. \stateolder}\label{tab:brake_0}\\
+\toprule
+\textbf{Case} & \textbf{Closed after} & \textbf{Speed at the end} & \textbf{Highest current} & \textbf{Highest voltage} & \textbf{Heat in the switch} & \textbf{Heat in the resistor}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Case} & \textbf{Closed after} & \textbf{Speed at the end} & \textbf{Highest current} & \textbf{Highest voltage} & \textbf{Heat in the switch} & \textbf{Heat in the resistor}\\
+\midrule
+\endhead
+\midrule\multicolumn{7}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+No brake, no clamp diode & 0.13~s & 969~mm/s & 0.00~A & 101.4~V & 0.00 J & 0.00 J\\[1.2pt]
+Only the clamp diode helps & 0.24~s & 307~mm/s & 0.97~A & 30.6~V & 0.00 J & 0.00 J\\[1.2pt]
+Brake works, switches early & 1.37~s & 44~mm/s & 1.04~A & 2.6~V & 1.68 J & 0.73 J\\[1.2pt]
+Brake works, switches late & 1.00~s & 63~mm/s & 1.04~A & 4.6~V & 2.64 J & 0.54 J\\[1.2pt]
+24~V stay on, motor driver dead & 0.25~s & 289~mm/s & 0.98~A & 28.6~V & 4.30 J & 0.11 J\\[1.2pt]
+\end{longtable}}
+
+\par\Needspace{14\baselineskip}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{12.2mm}L{62.8mm}L{77.5mm}L{9.3mm}@{}}
+\caption{All 52 checks. \statetested}\label{tab:board_checks_0}\\
+\toprule
+\textbf{Group} & \textbf{Check} & \textbf{Value} & \textbf{Result}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Group} & \textbf{Check} & \textbf{Value} & \textbf{Result}\\
+\midrule
+\endhead
+\midrule\multicolumn{4}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+gerber & every net joined, no shorts (wires fitted) & 29 of 29 nets & passed\\[1.2pt]
+gerber & each wire W1 to W8 is needed, none is missing & 8 gaps, 8 wires & passed\\[1.2pt]
+gerber & every plated hole has a pad on both sides & 119 holes & passed\\[1.2pt]
+drill & part holes match board.py and sit on the 2.54~mm grid & 119 holes, grid offset 5.79 / 3.41~mm & passed\\[1.2pt]
+drill & four M2 holes & 2.2~mm at 2/1.8, 68/1.8, 2/48.2, 68/48.2 & passed\\[1.2pt]
+rules & copper gap at least 0.50~mm & smallest 0.54~mm, 24~V nets to others 0.54~mm & passed\\[1.2pt]
+rules & 24~V supply at least 0.6~mm from logic copper, so never in the next hole & smallest 1.14~mm & passed\\[1.2pt]
+rules & copper ring at least 0.25~mm & smallest 0.45~mm & passed\\[1.2pt]
+rules & part holes are 1.1~mm & [1.1] mm & passed\\[1.2pt]
+rules & track width per net class & 0.8~mm x 81, 1.5~mm x 46 & passed\\[1.2pt]
+rules & outline is 70 x 50~mm & 70 x 50~mm & passed\\[1.2pt]
+rules & copper to board edge at least 0.5~mm & smallest 2.41~mm & passed\\[1.2pt]
+rules & copper clear of the 4.5~mm screw heads & closest copper 3.37~mm from a screw centre & passed\\[1.2pt]
+rules & hole to hole at least 0.5~mm & smallest 1.44~mm & passed\\[1.2pt]
+rules & solder mask open on pads only &  & passed\\[1.2pt]
+rules & silkscreen clear of pads and inside the board & closest 0.15~mm & passed\\[1.2pt]
+rules & no printed text over another text & 181 texts & passed\\[1.2pt]
+kicad\_pcb & pads: position and net match board.py & 119 pads & passed\\[1.2pt]
+kicad\_pcb & every net joined, no shorts (wires fitted) & 29 nets & passed\\[1.2pt]
+kicad\_pcb & track nets match the copper they touch & 127 tracks & passed\\[1.2pt]
+kicad\_pcb & outline and mounting holes &  & passed\\[1.2pt]
+kicad\_pcb & same copper as the Gerbers & 1110 mm2 on the bottom & passed\\[1.2pt]
+kicad\_sch & netlist matches board.py & 29 nets, 117 pins & passed\\[1.2pt]
+kicad\_sch & no loose wires, labels or missing junctions & 110 wires & passed\\[1.2pt]
+kicad\_sch & same parts, values and footprints as the board, and linked & 41 symbols & passed\\[1.2pt]
+kicad\_sch & every footprint is in olga.pretty & 32 footprints & passed\\[1.2pt]
+kicad\_sch & no text over text or wires, fits A4 & 317 texts & passed\\[1.2pt]
+parts & outlines do not overlap, only low parts under modules & 33 parts & passed\\[1.2pt]
+parts & clear of screw heads and inside the board & nothing looks over an edge & passed\\[1.2pt]
+parts & nothing taller than 12~mm & U1 11.6, U3 10.2, J2 9.8, J1 9.8, C1 9.0 & passed\\[1.2pt]
+parts & uncut legs stay below 3~mm under the board & SW1 1.9, J2 1.8, J1 1.8, all others are cut to 2~mm & passed\\[1.2pt]
+parts & the plugs have different pin counts, so none fits a wrong header & J1 4 pins, J2 6 pins & passed\\[1.2pt]
+parts & every lead fits a 1.1~mm hole & thickest 1.01~mm (J2) & passed\\[1.2pt]
+parts & wires are straight, cross nothing and run under no part body & 8 wires of 1.6~mm, 1 pass between the socket rows of a module. To pass a part, push: W1 0.05~mm to column A & passed\\[1.2pt]
+room & 0.8~mm air above every part, with its plug, in both hands & least air: U1 1.3, R1 2.2, U3 2.9, J1 3.0, J2 3.3 & passed\\[1.2pt]
+room & 0.2~mm air beside every part, to all that is lower than its top & least: Q1 0.24, J2 0.44, F1 0.65, U1 1.11, counted to the edge of a 1~mm cell & passed\\[1.2pt]
+room & the board slides in: nothing low outside x 32.6, nothing at all outside 34.0 & widest low part: J2 at x 31.56 & passed\\[1.2pt]
+room & corners free for the rails and posts, 4.0~mm around each screw & closest: D1 4.98~mm & passed\\[1.2pt]
+room & nothing over the edges, no solder joint on the ledges below & joints reach x 30.2 and y 22.6 & passed\\[1.2pt]
+room & 15~mm free above the pins of J1 and J2, so the wires go straight up & lowest 15.2~mm at J1 A5 & passed\\[1.2pt]
+jlcpcb & zip holds the nine files of the folder & 35 kB & passed\\[1.2pt]
+jlcpcb & BOM and position files list every part once & 27 lines, 31 parts & passed\\[1.2pt]
+docs & the wiring table alone gives the same netlist as the board & 135 steps, 320 pieces between neighbour holes & passed\\[1.2pt]
+docs & tables in README.md are up to date & 7 tables & passed\\[1.2pt]
+electric & track current below 70~\% of the 10 C limit & 1.5~mm: 3.2~A, 0.8~mm: 2.0~A & passed\\[1.2pt]
+electric & 24~V reads below 3.1~V and a 20~\% high supply still fits & 24~V gives 2.18~V (1.99 to 2.39 with 5~\% parts), 28.8~V gives 2.62~V & passed\\[1.2pt]
+electric & R1 stays below 60~\% of its 0.25~W & 0.10~W at 24~V, 0.15~W at 28.8~V & passed\\[1.2pt]
+electric & sensor pull-ups inside the 3 mA of I2C & 0.7 mA each, fitted here only & passed\\[1.2pt]
+electric & motor plug: 2~A over two contacts of 3~A each (JST, 22 AWG) & 1.0~A per contact & passed\\[1.2pt]
+electric & RS485 driver stays off at boot & DE at most 0.32~V with 30 uA leakage, the chip needs over 2~V to send and calls below 0.8~V low & passed\\[1.2pt]
+electric & LED current inside the pin limit & 1.4 mA & passed\\[1.2pt]
+electric & 24~V drop in the copper below 0.1~V at 0.6~A & 25 mV over all 127~mm of 24~V track & passed\\[1.2pt]
+\end{longtable}}
+
+\par\Needspace{14\baselineskip}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{85.4mm}L{11.0mm}L{11.0mm}L{6.5mm}L{33.0mm}L{11.0mm}@{}}
+\caption{All checks of both hands. \statefinal}\label{tab:robot_models_0}\\
+\toprule
+\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Unit} & \textbf{Limit} & \textbf{Result}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Unit} & \textbf{Limit} & \textbf{Result}\\
+\midrule
+\endhead
+\midrule\multicolumn{6}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+MuJoCo frames, joints on their curves, 21 openings & 3.39e-07 & 0 & mm & 0.02 & ok\\[1.2pt]
+same, angle & 2.82e-06 & 2.06e-07 & deg & 0.02 & ok\\[1.2pt]
+MuJoCo frames, driven by the motor alone, tips down, springs on & 0.0792 & 0.0141 & mm & 0.2 & ok\\[1.2pt]
+URDF frames, 21 openings & 3.65e-07 & 2.51e-07 & mm & 0.02 & ok\\[1.2pt]
+URDF joints besides the leading one: with mimic / published by the driver & 5 / 5 & 2 / 0 &  &  & no limit\\[1.2pt]
+mass of the MuJoCo model & 1.29e+03 & 1.4e+03 & g & 1286.0 in the table & ok\\[1.2pt]
+mass of the URDF & 1.29e+03 & 1.4e+03 & g & 1286.0 in the table & ok\\[1.2pt]
+meshes missing for the ROS paths & 0 & 0 &  & 0.0 & ok\\[1.2pt]
+biggest mesh file & 287 & 288 & kB & 300.0 & ok\\[1.2pt]
+at rest, open 70~mm, step 1~ms: finger moves & 5.83e-09 & 4.21e-09 & um & 1.0 & ok\\[1.2pt]
+holds a block with 60~N, step 1~ms: finger moves & 0.000325 & 1.07e-11 & um & 2.0 & ok\\[1.2pt]
+force changes by & 4.54e-06 & 7.95e-12 & N & 0.5 & ok\\[1.2pt]
+at rest, open 70~mm, step 2~ms: finger moves & 4.89e-09 & 1.69e-08 & um & 1.0 & ok\\[1.2pt]
+holds a block with 60~N, step 2~ms: finger moves & 0.000961 & 3.91e-11 & um & 2.0 & ok\\[1.2pt]
+run time, holding a block, 1~ms step: times faster than real & 33.4 & 91 & x & over 1 & ok\\[1.2pt]
+pad force on a 50~mm block, 15~N commanded & 15.1 & 15 & N & 15.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm block, 30~N commanded & 30 & 30 & N & 30.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm block, 60~N commanded & 59.8 & 60 & N & 60.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm block, 90~N commanded & 89.6 & 90 & N & 90.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+largest difference to the command, blocks 10 to 130~mm & 1.21 & 0.00712 & N & 5.0 & ok\\[1.2pt]
+largest difference right to left & 8.2e-07 & 7.3e-06 & N & 5.0 & ok\\[1.2pt]
+part seen in the jaws (flag 2) & 16 of 16 & 16 of 16 &  & all & ok\\[1.2pt]
+dry friction could shift the real force by, at 50~mm & 2.95 & 5.67 & N & + or - & no limit\\[1.2pt]
+strongest grip of the model at 50~mm, motor torque 2.43~N m & 105 & 135 & N &  & no limit\\[1.2pt]
+same with 7~\% lost between motor and pads & 100 &  & N &  & no limit\\[1.2pt]
+1~kg block, 60~N on every pad, shaken with 1~g for 6~s: moved & 0.234 & 0.124 & mm & 1.0 & ok\\[1.2pt]
+1~kg block, 45~N on every pad, shaken with 1~g for 6~s: moved & 0.257 & 0.127 & mm &  & no limit\\[1.2pt]
+1~kg block, 30~N on every pad, shaken with 1~g for 6~s: moved & 0.281 & 0.13 & mm &  & no limit\\[1.2pt]
+grip that simple friction asks for at 1~g up and down (0.35) & 28 & 28 & N &  & no limit\\[1.2pt]
+1~kg block hangs still at 12~N, simple friction asks for 14.0~N: slides in 1~s & 22.6 & 10.7 & mm & over 2 & ok\\[1.2pt]
+power cut with 1~kg at 60~N: force left after 2~s & 34.2 & 33.7 & N & 35.0 from the spring, friction left out & ok\\[1.2pt]
+the block moved & 0.0772 & 0.0431 & mm & 1.0 & ok\\[1.2pt]
+power cut when parked at 140~mm: opening after 4~s & 140 &  & mm & stays over 139 & ok\\[1.2pt]
+power cut at 138~mm, empty, brake resistor on: closed after & 0.796 &  & s & 4.0 & ok\\[1.2pt]
+top speed of one finger & 913 & 872 & mm/s &  & no limit\\[1.2pt]
+power cut at 138~mm, empty, nothing brakes: closed after & 0.164 &  & s & 4.0 & ok\\[1.2pt]
+same with 5~\% lost between motor and pads &  & 130 & N &  & no limit\\[1.2pt]
+power cut at 140~mm, empty, brake resistor on: closed after &  & 1.48 & s & 4.0 & ok\\[1.2pt]
+power cut at 140~mm, empty, nothing brakes: closed after &  & 0.137 & s & 4.0 & ok\\[1.2pt]
+\end{longtable}}
+
+\noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
+\captionof{table}{How hard is the first touch: all numbers. \statefinal}\label{tab:contact_peak_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{11.0mm}L{9.3mm}L{9.3mm}L{8.4mm}L{8.4mm}@{}}
+\toprule
+\textbf{Speed of a finger} & \textbf{OLGA Link, middle} & \textbf{OLGA Rail, middle} & \textbf{OLGA Link, worst} & \textbf{OLGA Rail, worst}\\
+\midrule
+25~mm/s & 10.3~N & 10.4~N & 10.4~N & 10.5~N\\
+50~mm/s & 12.4~N & 14.0~N & 12.9~N & 14.7~N\\
+100~mm/s & 20.9~N & 24.4~N & 21.9~N & 25.3~N\\
+\bottomrule\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
+\captionof{table}{The moment when the robot cable is pulled. \stateolder}\label{tab:brake_1}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{29.0mm}L{10.8mm}L{22.2mm}L{12.2mm}@{}}
+\toprule
+\textbf{Capacitors on the board} & \textbf{Highest current} & \textbf{Highest power in the resistor} & \textbf{Heat in the resistor}\\
+\midrule
+100 uF, the one on the board & 21~A & 460~W, for less than 1~ms & 25 mJ\\
+320 uF, with a guess for the motor & 21~A & 460~W, for less than 2~ms & 81 mJ\\
+\bottomrule\end{tabular}}
+\end{minipage}
+\par\vspace{8pt}
+
+\noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
+\captionof{table}{All groups. \statetested}\label{tab:firmware_tests_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{28.2mm}L{18.2mm}R{9.3mm}R{9.3mm}L{6.5mm}@{}}
+\toprule
+\textbf{Group} & \textbf{Programs} & \textbf{Passed} & \textbf{Failed} & \textbf{Time}\\
+\midrule
+registers & PC and robot programs & 26 & 0 & 3~s\\
+PC: geometry, frames, gripper & PC and robot programs & 153 & 0 & 27~s\\
+UR & PC and robot programs & 88 & 0 & 9~s\\
+Dobot & PC and robot programs & 79 & 0 & 65~s\\
+firmware: homing & firmware & 17 & 0 & 15~s\\
+firmware: parking & firmware & 9 & 0 & 11~s\\
+firmware: parts & firmware & 15 & 0 & 23~s\\
+firmware: registers & firmware & 8 & 0 & 36~s\\
+\bottomrule\end{tabular}}
+\end{minipage}
+\par\vspace{8pt}

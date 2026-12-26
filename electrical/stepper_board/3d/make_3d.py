@@ -4,7 +4,7 @@
     python make_3d.py check           overlaps and gaps between all parts, seats of the modules, plugs, and reads the written files back
     python make_3d.py views           writes three pictures into img/
 Options: --board NAME   other data file in ../design, for example my_board (then my_shapes.py is used when it is there)
-         --cad FOLDER   folder with the makers' STEP models (default ../../../_media_in/cad), see README.md
+         --cad FOLDER   folder with the makers' STEP models, see README.md
 
 Every part is read from the PARTS table when the script runs, so run it again after a change of the board.
 Frame: millimetres, origin at the lower left corner of the board on the component side, x right, y up, z out of the component side.

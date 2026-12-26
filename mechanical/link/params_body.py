@@ -1,5 +1,5 @@
-"""OLGA Link, owner BODY: all sizes of the printed body. Pure Python (math only). World frame, closed hand: flange face z = 0, +Z tips, X opening, +Y front.
-The drive and the pivots come from params.py (owner DRIVE), the foot, board, cable and USB window from common/olga_shared.py (owner SHARED)."""
+"""OLGA Link: all sizes of the printed body. Pure Python (math only). World frame, closed hand: flange face z = 0, +Z tips, X opening, +Y front.
+The drive and the pivots come from params.py, the foot, board, cable and USB window from common/olga_shared.py."""
 import math
 
 import params as D

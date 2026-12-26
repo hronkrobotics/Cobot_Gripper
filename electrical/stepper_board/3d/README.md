@@ -59,7 +59,7 @@ python make_3d.py views     # the three pictures
 * `--board my_board` takes another data file from `../design`.
 * A package without a shape is drawn as a pink block, and the script says so. Add a function for it in `parts.py`.
 
-Two makers' models are needed and are not in this repository. Download them and put them into `_media_in/cad`, or into another folder and add `--cad FOLDER`:
+Two makers' models are needed and are not in this repository. Download them, put them into a folder of your own and add `--cad FOLDER`:
 
 | Model | Put the file here |
 |---|---|

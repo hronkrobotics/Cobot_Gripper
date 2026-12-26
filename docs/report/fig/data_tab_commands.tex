@@ -1,0 +1,56 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{14\baselineskip}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{69.5mm}L{96.6mm}@{}}
+\caption{The command that makes each result again.}\label{tab:commands}\\
+\toprule
+\textbf{Question} & \textbf{Command, from the main folder of the repository}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Question} & \textbf{Command, from the main folder of the repository}\\
+\midrule
+\endhead
+\midrule\multicolumn{2}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Do the parts of OLGA Rail hold? & \cmd{python simulation/fea/olga/rail.py}\\[1.2pt]
+Do the parts of OLGA Link hold? & \cmd{python simulation/fea/olga/link.py}\\[1.2pt]
+How far does a fingertip give way? & \cmd{python simulation/fea/olga/rail.py}. \cmd{python simulation/fea/olga/link.py}\\[1.2pt]
+Does our strength program calculate correctly? & \cmd{python simulation/fea/validate.py}\\[1.2pt]
+Which size decides what on OLGA Link? & \cmd{python simulation/experiments/link/experiments.py strength}. \cmd{python simulation/experiments/link/experiments.py drive}. \cmd{python simulation/experiments/link/experiments.py report}\\[1.2pt]
+Did we choose the best spring and cam for OLGA Link? & \cmd{python simulation/experiments/link/experiments.py fine_drive}. \cmd{python simulation/experiments/link/experiments.py play}\\[1.2pt]
+How thick must the arms of OLGA Link be? & \cmd{python simulation/experiments/link/experiments.py fine}. \cmd{python simulation/experiments/link/experiments.py side}\\[1.2pt]
+What makes the shells of OLGA Link strong enough? & \cmd{python simulation/experiments/link/experiments.py arms}. \cmd{python simulation/experiments/link/experiments.py side}. \cmd{python simulation/experiments/link/experiments.py body}. \cmd{python simulation/experiments/link/experiments.py shell}\\[1.2pt]
+Which size decides what on OLGA Rail? & \cmd{python simulation/experiments/rail/experiments.py jaw body drive report}\\[1.2pt]
+What makes OLGA Rail stiffer and stronger? & \cmd{python simulation/experiments/rail/experiments.py jaw fine side close}\\[1.2pt]
+Did we choose the best gear and springs for OLGA Rail? & \cmd{python simulation/experiments/rail/experiments.py drive}\\[1.2pt]
+How hard does OLGA Rail hit its closed stop? & \cmd{python simulation/experiments/rail/experiments.py drive stop}\\[1.2pt]
+How hard do the hands grip? How far open may a hand wait for hours? & \cmd{python mechanical/link/calc.py --json}. \cmd{python mechanical/rail/calc.py --json}\\[1.2pt]
+How fast do the hands open and close? What happens when the power goes away? How warm does a hand get? How hard is the first touch? Does the hand grip as hard as we ask? & \cmd{python tests/update_expected.py}\\[1.2pt]
+How much play does a fingertip have? & \cmd{python mechanical/link/calc.py --json}. \cmd{python mechanical/rail/calc.py --json}. \cmd{python mechanical/tolerances/link_drive.py}. \cmd{python mechanical/tolerances/rail_drive.py}\\[1.2pt]
+Does OLGA Link go together when no size is exact? & \cmd{python mechanical/tolerances/link_arms.py}. \cmd{python mechanical/tolerances/link_drive.py}\\[1.2pt]
+Does OLGA Rail go together when no size is exact? & \cmd{python mechanical/tolerances/rail_guides.py}. \cmd{python mechanical/tolerances/rail_drive.py}\\[1.2pt]
+Do body, foot and robot plate fit? & \cmd{python mechanical/tolerances/body_foot.py}\\[1.2pt]
+Can a shop make the parts within the drawing? & \cmd{python mechanical/tolerances/made_parts.py}\\[1.2pt]
+Does every joint go together? & No program. By hand, see the pages under More\\[1.2pt]
+How many parts do the hands take out of a bin? Which parts come out of the low bin? Which parts come out of the deep bin? Why do parts stay behind? How many grips fail, and why? How long does one pick take? Does the hand overload the robot flange? & \cmd{python simulation/mujoco/run_all.py --gripper link}. \cmd{python simulation/mujoco/run_all.py --gripper rail}\\[1.2pt]
+Does it help when the hand may lean? Do longer fingers pick more? & Put in the patch as improved says. Nobody has repeated the trial with it yet\\[1.2pt]
+How well does OLGA Rail pick small parts from a tray? & \cmd{python simulation/mujoco/run_all.py --gripper rail}\\[1.2pt]
+Does the simulated hand behave like the calculated one? & \cmd{python simulation/mujoco/olga_checks.py link}. \cmd{python simulation/mujoco/olga_checks.py rail}\\[1.2pt]
+Would other finger shapes pick more? & \cmd{python simulation/mujoco/what_if.py --gripper link --fingers fingers_v2}. \cmd{python simulation/mujoco/what_if.py --gripper rail --fingers fingers_v2}\\[1.2pt]
+Does the hard finger hold? & \cmd{python simulation/finray/hard_final.py 62}. \cmd{python simulation/finray/hard_final.py 80}. \cmd{python simulation/finray/hard_final.py shell}. \cmd{python simulation/finray/hard_final.py joint}\\[1.2pt]
+How thick must the hard finger be? & \cmd{python simulation/finray/doe_hard.py scan}\\[1.2pt]
+How well does the soft finger hold a part? & \cmd{python simulation/finray/compare_final.py run}. \cmd{python simulation/finray/compare_final.py whole}. \cmd{python simulation/finray/compare_final.py foot}. \cmd{python simulation/finray/compare_final.py solid}\\[1.2pt]
+How deep may a part sit in the soft finger? & \cmd{python simulation/finray/compare_final.py heights}\\[1.2pt]
+What if the plastic or the friction is different? & \cmd{python simulation/finray/compare_final.py robust}\\[1.2pt]
+Which shape of the soft finger is best? & \cmd{python simulation/finray/doe_soft.py scan 1024}. \cmd{python simulation/finray/doe_soft.py zoom}. \cmd{python simulation/finray/doe_soft.py robust}\\[1.2pt]
+Which soft finger has the height of the hard one? & \cmd{python simulation/finray/search_62.py random 7 60}. \cmd{python simulation/finray/search_62.py near 8 60}. \cmd{python simulation/finray/search_62.py show}. Repeat the second line as often as you like. New shapes are added to the file. The third line shows the best ones\\[1.2pt]
+Does the finger program calculate correctly? & \cmd{python simulation/finray/verify.py closed}. \cmd{python simulation/finray/verify.py mesh}. \cmd{python simulation/finray/verify.py solid}. \cmd{python simulation/finray/verify.py pull}. \cmd{python simulation/finray/verify.py slide}. \cmd{python simulation/finray/verify.py width}. \cmd{python simulation/finray/verify.py paper}\\[1.2pt]
+What does the brake on the board do when the power goes away? & \cmd{python electrical/olga_board/design/brake_sim.py}\\[1.2pt]
+Is the board drawn without a mistake? & \cmd{python electrical/olga_board/design/check.py}\\[1.2pt]
+Do the programs do what they should? & \cmd{python software/update_from_cad.py}\\[1.2pt]
+Does the software get through a whole day? & \cmd{python software/day/day.py}\\[1.2pt]
+Do the models for robot programs move like the hands? & \cmd{python mechanical/cadkit/export_robot.py link}. \cmd{python mechanical/cadkit/export_robot.py rail}\\[1.2pt]
+\end{longtable}}

@@ -1,4 +1,4 @@
-"""Everything that OLGA Rail and OLGA Link have in common: numbers of the foot, helpers for the two body designers, and the table of the shared parts.
+"""Everything that OLGA Rail and OLGA Link have in common: numbers of the foot, helpers for the scripts of the two bodies, and the table of the shared parts.
 Designed, not built. Text version: OLGA_SHARED.md. The part scripts are in olga_shared_parts.py, the camera bracket in olga_camera.py.
 
     import olga_shared as S
@@ -20,7 +20,7 @@ Two ways for the board, choose with out= in foot_pocket, board_seat and shared:
             they hold the board. No screws in the board, the gripper may stay on the robot
     'down'  (OLGA Rail) it comes out through the foot, after the gripper is off the robot plate. Four M2 screws from below. board_y within +/-3.7,
             only the strips in front of and behind the board rest on the plate
-All positions are in the world frame of ONE_SHAPE.md: flange face z = 0, +Z to the fingertips, +Y front.
+All positions are in the world frame: flange face z = 0, +Z to the fingertips, +Y front.
 """
 import math
 import os
@@ -47,7 +47,7 @@ UR_SEAT, UR_T = 5.6, 12.0                        # M8 x 12 goes 6.4 into the UR2
 DOWEL_X = 25.0
 SIDE_Y = (12.0, -12.0)                            # M4 x 10 countersunk, two in each narrow side
 SIDE_SCREW = 'm4x10_csk'      # 5.3 mm of thread in the robot plate (6061), 1.3 x diameter
-SIDE_Z = 5.0                                     # height of the threads in the plate (OLGA_SPEC.md said 4.4 and y = +/-9, see its section 6)
+SIDE_Z = 5.0                                     # height of the threads in the plate
 SIDE_UP = 0.1                                    # the holes in the body sit this much higher, so the screws pull the body down
 SIDE_D, SIDE_HEAD = 4.3, 8.8                      # close hole: the shank must help to carry (OLGA_SHARED.md, strength). Run a 4.3 drill through after printing
 SCREW_SINK = 0.1                                 # flat of the head below the side face
@@ -57,12 +57,12 @@ STRIP = dict(l=23.8, h=9.4, t=3.0, gap=.2, glue=.15)      # Foot Strip, 3 mm alu
 BOARD = dict(x=35.0, y=25.0, t=1.6, r=1.5)       # half sizes
 BOARD_TOP = 13.2                                 # z of the upper face
 BOARD_H = 12.5                                   # parts and plugged-in connectors above the upper face
-SOLDER = 3.0                                     # legs below the lower face, most: 0.6 air to the metal plate (OLGA_SPEC.md said 3.5, that leaves 0.1)
+SOLDER = 3.0                                     # legs below the lower face, most: 0.6 air to the metal plate
 BOARD_HOLES = [(a * 33.0, b * 23.2) for a in (1, -1) for b in (1, -1)]
 USB_V, USB_H = 0.0, 1.7                          # middle of the USB-C socket: along y from the middle of the board, and above the upper face
 USB_SIDE = 1                                     # 1: window in the right wall (+X), -1: left wall
 try:
-    import olga_board_dims as BD                 # written by the board team
+    import olga_board_dims as BD                 # sizes of the board
     USB_V, USB_H = getattr(BD, 'USB_V', USB_V), getattr(BD, 'USB_H', USB_H)
     BOARD_HOLES = list(getattr(BD, 'HOLES', BOARD_HOLES))
     BOARD_H = getattr(BD, 'HEIGHT', BOARD_H)
@@ -88,7 +88,7 @@ GROM = dict(bore=5.1, neck=9.0, out=12.0, head=1.2, lip=10.6, lip_t=1.4)      # 
 POST = dict(w=8.0, under=5.5, l=22.0, tie=(3.2, 1.6), ties=(6.0, 15.0))      # saddle under the cable: width, plastic below the cable, length, tunnel for the tie, distance of the two ties from the wall
 CABLE_LINK = (-36.0, 26.0)                       # x, z, only a proposal
 
-# ================================================================ helpers for the body designers
+# ================================================================ helpers for the scripts of the bodies
 XW = 38.5                                        # ledges and rails reach out to here, inside the material of the side walls
 
 

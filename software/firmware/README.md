@@ -1,3 +1,5 @@
+> **You do not need this.** It belongs to the first design with a stepper motor. The firmware of OLGA Link and OLGA Rail is in [firmware_ak](../firmware_ak/README.md).
+
 # Gripper firmware
 
 For a XIAO ESP32-S3 or ESP32-C3. It finds both ends of the travel by itself, follows the screw with a magnetic encoder, estimates the grip force from the motor load, and answers Modbus RTU over RS485 and USB with the same registers as the common 2F grippers.

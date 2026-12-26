@@ -14,7 +14,7 @@ Models, part numbers and prices: `python bought_fasteners.py list`. Make any siz
 | M6 | 10 x 6 (5) | 10 x 4 (4) | 12 x 3.3 (4) | 10, 6 | 6.4 / 6.6 | 12.8, 3.1 |
 | M8 | 13 x 8 (6) | 13 x 5 (5) | 16 x 4.4 (5) | 13, 8 | 8.4 / 9 | 17, 4.0 |
 
-- Printed holes: use the normal size. Drilled metal plates: close or normal. The M5 axle holes of the arm gripper are a special case, see `../design/arm_study/pivots.md`.
+- Printed holes: use the normal size. Drilled metal plates: close or normal. The M5 axle holes of the arm gripper are a special case, see [pivots](../../docs/studies/pivots.md).
 - The countersink widths are ours (calculated). The head has a short straight rim, 0.2 to 0.4 high. The width counts it in, so the head sits 0.1 below the surface.
 - The countersunk heads are the size McMaster sells (made to DIN 7991 and ISO 10642). Heads from other shops can be a little wider and up to 0.5 higher. Measure them first.
 - Cap heads with a knurl may be up to 0.18 (M2.5, M3), 0.22 (M4 to M6) or 0.27 (M8) wider than the table. Leave room for that in a counterbore.

@@ -1,14 +1,8 @@
 # How the hands work, part by part
 
+For everybody who wants to understand a hand. These pages explain, the files are in [mechanical](../mechanical/README.md), [electrical](../electrical/README.md) and [software](../software/README.md).
+
 > **Status: designed, not built, not tested.** Every number on these pages is calculated or simulated.
-
-OLGA is a family of two robot hands. **OLGA Link** moves its fingers on arms. **OLGA Rail** slides them on rails. Only the drive in the middle is different. Fingers, motor, board, programs and the plate on the robot are the same.
-
-[Front page](../README.md) · [Build one](../START_HERE.md) · [Safety](../SAFETY.md) · [All decisions](../docs/decisions.md)
-
-![OLGA Link on the left, OLGA Rail on the right](../docs/img/both_hero.jpg)
-
-## The whole system
 
 ```mermaid
 flowchart LR
@@ -21,24 +15,46 @@ flowchart LR
   motor -->|angle and current| board
 ```
 
-The robot sends a command, the board turns it into a motor torque, and the drive turns that into a push of the fingers. The springs help to close and hold the part when the power is gone.
+Only the drive in the middle is different. Fingers, motor, board, programs and robot plate are the same in both hands. To change from one hand to the other you take out four screws and one plug.
 
-The body is not in the chart because everything sits in it. It carries the forces from the fingers back to the robot.
-
-## Which page answers what
-
-| Subsystem | What it does | Page |
+| Page | What it explains | Its files |
 |---|---|---|
-| Drive of OLGA Link | a cam disc swings two arms per finger, and holds the open hand without power | [drive_link.md](drive_link.md) |
-| Drive of OLGA Rail | one gear pushes two jaws apart on ball bearing rails | [drive_rail.md](drive_rail.md) |
-| Body and foot | holds everything, carries the force to the robot, takes the heat of the motor away | [body_and_foot.md](body_and_foot.md) |
-| Fingers | touch the part; hard, long or soft, one screw each | [fingers.md](fingers.md) |
-| Electronics and power | board, brake, cable, 24 V | [electronics_and_power.md](electronics_and_power.md) |
-| Firmware and control | grips with a chosen force, watches for faults | [firmware_and_control.md](firmware_and_control.md) |
-| Robot interfaces | how a robot, a PLC or a computer talks to the hand | [robot_interfaces.md](robot_interfaces.md) |
-| Camera | optional camera on the foot | [camera.md](camera.md) |
-| Simulation and tests | what was calculated, and how to measure the real hand | [simulation_and_tests.md](simulation_and_tests.md) |
+| [Drive of OLGA Link](drive_link.md) | a cam disc swings two arms per finger, and holds the open hand without power | [mechanical/link](../mechanical/link) |
+| [Drive of OLGA Rail](drive_rail.md) | one gear pushes two jaws apart on ball bearing rails | [mechanical/rail](../mechanical/rail) |
+| [Body and foot](body_and_foot.md) | holds everything, carries the force to the robot, takes the heat of the motor away | [mechanical](../mechanical/README.md) |
+| [Fingers](fingers.md) | touch the part: hard, long or soft, one screw each | [mechanical/common](../mechanical/common) |
+| [Electronics and power](electronics_and_power.md) | board, brake, cable, 24 V | [electrical/olga_board](../electrical/olga_board/README.md) |
+| [Firmware and control](firmware_and_control.md) | grips with a chosen force, watches for faults | [software/firmware_ak](../software/firmware_ak/README.md) |
+| [Robot interfaces](robot_interfaces.md) | how a robot, a PLC or a computer talks to the hand | [software](../software/README.md) |
+| [Camera](camera.md) | optional camera on the foot | [mechanical/options](../mechanical/options/README.md) |
+| [Simulation and tests](simulation_and_tests.md) | what was calculated, and how to measure a real hand | [simulation](../simulation/README.md), [tests](../tests/README.md) |
 
 ## Which hand for what
 
-Take OLGA Link for deep bins and for a hand that waits open. Take OLGA Rail for small parts on a table and for a short hand. All numbers side by side, and the limits of each hand: [front page](../README.md#which-hand-for-which-job).
+**Take OLGA Link for bins.** It is the slimmer one and reaches deeper. Parked fully open, it should stay open without power. In return its fingertips move on an arc, so your robot program must follow in height. It gives way more, and the widest parts are held by the springs only.
+
+**Take OLGA Rail for work on a table, for trays and for exact places.** Its fingertips stay at one height, and it is shorter, which is easier on the wrist of the robot. It is also easier to build, nearly everything is screwed. In return its body is too wide for deep bins, and an open hand closes when the power goes.
+
+Both hands miss parts that lie close to the wall of a bin, see [bin picking](../simulation/README.md#bin-picking). Both are for light parts only: [how heavy a part may be](../SAFETY.md#how-heavy-a-part-may-be).
+
+## The two hands in numbers
+
+| | OLGA Link | OLGA Rail |
+| --- | --- | --- |
+| Opening | 0 to <!--=link.opening_mm-->140<!--/--> mm | 0 to <!--=rail.opening_mm-->140<!--/--> mm |
+| Grip force on each finger, without a time limit | <!--=link.grip_always_low_N-->65<!--/--> to <!--=link.grip_always_high_N-->70<!--/--> N, for parts up to <!--=link.grip_wide_mm-->134<!--/--> mm | <!--=rail.grip_always_low_N-->62<!--/--> to <!--=rail.grip_always_high_N-->80<!--/--> N |
+| Short grip, for about four minutes on OLGA Link and one on OLGA Rail | <!--=link.grip_short_low_N-->83<!--/--> to <!--=link.grip_short_high_N-->99<!--/--> N, for parts up to <!--=link.grip_wide_mm-->134<!--/--> mm | <!--=rail.grip_short_low_N-->96<!--/--> N |
+| Grip without power, springs only | <!--=link.springs_closed_N-->29<!--/--> N closed, <!--=link.springs_open_N-->49<!--/--> N open | <!--=rail.springs_closed_N-->22<!--/--> N closed, <!--=rail.springs_open_N-->55<!--/--> N open |
+| Mass | <!--=link.mass_kg-->1.29<!--/--> kg | <!--=rail.mass_kg-->1.40<!--/--> kg |
+| Width closed, at 60 mm, open | <!--=link.width_closed_mm-->119<!--/-->, <!--=link.width_60_mm-->139<!--/-->, <!--=link.width_open_mm-->219<!--/--> mm | <!--=rail.width_closed_mm-->160<!--/-->, <!--=rail.width_60_mm-->160<!--/-->, <!--=rail.width_open_mm-->212<!--/--> mm |
+| Height, robot flange to fingertip | <!--=link.tip_closed_mm-->230.8<!--/--> mm closed, <!--=link.tip_open_mm-->211.1<!--/--> mm open | <!--=rail.tip_closed_mm-->168.5<!--/--> mm, always |
+| Play at the fingertip while the springs pull | <!--=link.play_mm-->0.05<!--/--> to <!--=link.play_high_mm-->0.07<!--/--> mm | <!--=rail.play_mm-->0.02<!--/--> to <!--=rail.play_high_mm-->0.04<!--/--> mm |
+| A fingertip gives way at 50 N of grip | <!--=fea.link_give_grip_50N_mm-->2.17<!--/--> mm at most | <!--=fea.rail_give_grip_50N_mm-->0.21<!--/--> mm at most |
+
+<!-- source: four minutes and one: software/firmware_ak/CONTROL.md, section Heat, 100 N on a 60 mm part -->
+
+10 N is about the weight of 1 kg. After a short grip the force slowly falls to the value without a time limit. The firmware stops at 100 N because the printed fingers are made for that, and for 80 N in a long hold. For grips of many hours give OLGA Link 50 N at most, or 35 N for parts wider than 70 mm: [why](../simulation/README.md#strength).
+
+<!-- source: 100 N short, 80 N long: mechanical/common/FINGERS.md. 50 and 35 N: simulation/README.md, Strength -->
+
+A UR20 or UR30 needs an [adapter plate](../mechanical/options/README.md#adapter-for-ur20-and-ur30). What the arm can carry: [loads on the robot flange](robot_interfaces.md#loads-on-the-robot-flange). Every calculation and chart: [results](../docs/results/README.md). Why it is made this way: [decisions](../docs/decisions.md).

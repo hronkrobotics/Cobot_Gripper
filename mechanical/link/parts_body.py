@@ -1,4 +1,4 @@
-"""Printed body of OLGA Link, owner BODY. World frame, closed hand. Designed, not built.
+"""Printed body of OLGA Link. World frame, closed hand. Designed, not built.
 
     Front Shell   PET-CF, y = +36 on the bed. Plain outside, holds the front pivots. Its two lower ends run back beside the robot plate, the front pair of side screws goes through them
     Back Shell    PET-CF, y = -36 on the bed. Holds rear pivots, motor plate, board, cable, and sits on the robot plate

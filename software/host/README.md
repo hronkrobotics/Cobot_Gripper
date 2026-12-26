@@ -1,78 +1,57 @@
-# Gripper on a PC
+# Python and the command line
 
-Python package and command line tool for OLGA Rail (jaws on rails) and OLGA Link (arms). One class for both, the board says which one it is.
+One Python class and one command, `cobot-gripper`, for OLGA Link and OLGA Rail. The board says which hand it is.
 
-The grippers are designed, not built. Everything here ran only against the simulated gripper and the real firmware with a simulated motor ([../day](../day/day.py)), on a PC.
+> Designed, not built: this ran only against simulated hands. **Springs close the fingers without power, so hands out. Never 24 V together with a normal USB cable.** [All warnings](../README.md)
 
 ## First grip
 
-    cd software/host
-    pip install -e .
+In the main folder of the repository:
 
-**Without a gripper:** `cobot-gripper sim link --part 60` in one window. In a second one use `-p socket://127.0.0.1:5020` instead of `-p COM5` and start with `activate`, because the simulated gripper is homed already.
+    pip install -e software/host
 
-**With a gripper:** first the safe steps of the [firmware page](../firmware_ak/README.md#2-first-start-in-safe-steps): trial without springs, brake test with weak springs, then all springs. Only then home it, homing fails with weak springs. The fingers move only with 24 V. **24 V and a normal USB cable together can damage the board:** use a USB cable whose 5 V wire is cut, or a USB to RS485 adapter. Then
+### Without a hand
 
-    cobot-gripper ports                      which port is it
-    cobot-gripper -p COM5 home rail          once after the assembly (or: home link). READ WHAT IT SAYS, the fingers move
-    cobot-gripper -p COM5 activate           after every power on
+    cobot-gripper sim link --part 60                         # leave this window open
+
+    cobot-gripper -p socket://127.0.0.1:5020 activate        # in a second window
+    cobot-gripper -p socket://127.0.0.1:5020 open
+    cobot-gripper -p socket://127.0.0.1:5020 close --force 20
+    cobot-gripper -p socket://127.0.0.1:5020 status
+
+`--part 60` puts a simulated part of 60 mm between the fingers.
+
+### With a hand
+
+It must be tested and homed. If `status` says "home it first", go to the [first start of a new hand](../firmware_ak/README.md#2-first-start-step-by-step). Use a USB to RS485 adapter, or a USB cable with its 5 V wire cut.
+
+    cobot-gripper ports                      # which port is it
+    cobot-gripper -p COM5 activate           # after every power on
     cobot-gripper -p COM5 open
-    cobot-gripper -p COM5 close --force 20   put a part between the pads first, not your hand
+    cobot-gripper -p COM5 close --force 20   # put a part between the pads first, with pliers
     cobot-gripper -p COM5 status
-    cobot-gripper -p COM5 park               before a break, and before you switch the 24 V off
+    cobot-gripper -p COM5 open               # the part comes free
+    cobot-gripper -p COM5 park               # before you switch the 24 V off
 
-If the board is the only one on USB, leave `-p COM5` out. With a USB to RS485 adapter it is the same, with the port of the adapter.
-
-## Three things to know first
-
-1. **The springs close the fingers without power.** Off does not mean safe. A part stays held by the springs, see the table below. After `off` open fingers close slowly. If the 24 V go away, **open fingers close**: a brake on the board slows them down. OLGA Rail takes <!--=rail.shut_off_s-->0.82<!--/--> to <!--=rail.shut_time_s-->1.22<!--/--> s from fully open, and OLGA Link <!--=link.shut_off_s-->0.49<!--/--> to <!--=link.shut_time_s-->0.73<!--/--> s from 130 mm, because fully open it parks. The long time counts when the cable is pulled, then a finger ends with <!--=rail.shut_speed_low_mm_s-->41<!--/--> to <!--=rail.shut_speed_high_mm_s-->60<!--/--> mm/s (Rail) or <!--=link.shut_speed_low_mm_s-->58<!--/--> to <!--=link.shut_speed_high_mm_s-->81<!--/--> mm/s (Link). Calculated, the board is not built yet. Keep hands out. This gripper is not a safety device.
-2. **Park before you switch off, or press the stop button on purpose:** `park`. OLGA Link then stands fully open and stays there without power. OLGA Rail cannot do that, its fingers close.
-3. **Home it with nothing between the fingers.** The wrong type and a thick part are noticed. Something thinner than about 5 mm is not. So look at the end: the pads must touch.
-
-### How long may it wait open?
-
-<!-- numbers, written by make_geometry.py in software/host, do not edit -->
-- **OLGA Rail** holds itself open with the motor. Let it wait at 90 mm or less, there it never gets too warm. Go to 140 mm only for the moment you need it.
-- **OLGA Link** parks when it is told to open to 140 mm. The motor then lets go, and the hand may stay open as long as you like. Not parked it may wait at 58 mm or less.
-<!-- end of numbers -->
-
-- Open for hours in the wrong place, the motor gets too warm. The gripper never closes because of that, but the next grip is weaker. `status` and `warnings()` say so.
-
-### How hard does it grip, and how long?
-
-<!-- numbers, written by make_geometry.py in software/host, do not edit -->
-| Part between the pads, mm | 0 | 20 | 40 | 60 | 80 | 100 | 120 | 130 | 134 | 140 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Rail, springs alone, 24 V off, N | 22 | 27 | 31 | 36 | 41 | 46 | 50 | 53 | 54 | 55 |
-| Rail, for hours, N | 62 | 67 | 71 | 76 | 80 | 80 | 80 | 80 | 80 | 80 |
-| Rail, for a short time, N | 97 | 97 | 97 | 97 | 96 | 96 | 96 | 96 | 96 | 96 |
-| Link, springs alone, 24 V off, N | 29 | 31 | 34 | 36 | 39 | 43 | 46 | 48 | 48 | 49 |
-| Link, for hours, N | 68 | 68 | 69 | 70 | 70 | 70 | 65 | 65 | 65 | 49 |
-| Link, for a short time, N | 83 | 88 | 91 | 95 | 96 | 99 | 92 | 86 | 84 | 49 |
-
-Force on each finger. Calculated from the motion files, not measured. **60 N can stay for hours with every part up to 134 mm.** With a part of more than 134 mm count only on the springs of OLGA Link: at the first touch its motor can add almost nothing there.
-<!-- end of numbers -->
-
-- **"For hours" counts the heat of the motor and the plastic, which creeps.** After half an hour with more force `status` shows `long_hold`, and `warnings()` says so. It is only a warning, the grip stays. With 60 N you are always right.
-- Ask for more than possible, and it grips with what it can. `status` then says `limited`, and shows the force.
-- Stronger grips get weaker after one to five minutes, slowly. The part is never let go because of heat.
+After `park` OLGA Link stays open without power. OLGA Rail cannot do that, its fingers close.
 
 ## Python
 
 ```python
 from cobot_gripper import Gripper
 
-with Gripper('COM5') as g:                # or '/dev/ttyUSB0', 'socket://...', 'sim', 'sim:link'
+with Gripper('COM5') as g:                # or '/dev/ttyUSB0', 'socket://127.0.0.1:5020', 'sim:link'
     g.activate()
     g.open()
     s = g.close(width=60, force=40)       # leave width out if you do not know it
     if s.holding:
         print(f'about {s.mm:.0f} mm wide')
-    g.close(force=70)                     # press harder on the same part
     print(g.warnings())                   # [] = all is well
     g.open(100)                           # only as far as needed
     g.park()                              # at the end of the work
 ```
+
+`'sim:link'` and `'sim'` (OLGA Rail) have no part between the fingers, so `holding` is False. For a part use the simulator in its own window, as above.
 
 | Call | What it does |
 |---|---|
@@ -98,9 +77,56 @@ with Gripper('COM5') as g:                # or '/dev/ttyUSB0', 'socket://...', '
 - Problems raise `GripperError`, `ModbusError` (no or bad reply) or `ValueError` (number out of range), with a text that says what to do.
 - **`BrakeBroken`** is a `GripperError` that cannot wait: a resistor on the board gets very hot. Your program must switch the 24 V of the gripper off at once, then stop. A part stays in the springs.
 - **`BoardSilent`** is a `ModbusError` that cannot wait either: no good reply for 4 s, or the port is gone that long. It comes only if you ask for it with `Gripper(port, patience=PATIENCE)`, and that is right for every program that moves an arm. `how_off='...'` adds your own sentence on how to switch the 24 V off. After that every call fails until you start the program again. Without `patience` a silent board gives a normal `ModbusError` after three tries.
-- **Opening the port does not restart the board.** With an ESP32-C3 on USB that needs care, because its USB port restarts the chip when RTS is on and DTR is off. This package never sets them like that (tested without a board). Other programs may: [USB](../firmware_ak/README.md#6-what-it-never-does).
+- **Opening the port does not restart the board.** With an ESP32-C3 on USB that needs care, because its USB port restarts the chip when RTS is on and DTR is off. This package never sets them like that (tested without a board). Other programs may: [USB](../firmware_ak/DETAILS.md#usb-and-uploads).
 
 All registers: [../registers](../registers/README.md). The names in `cobot_gripper/gripper_registers.py` come from there, do not edit that file.
+
+## Homing
+
+Once after the assembly, and again after changing the motor, fingers, pads, springs or grease: `cobot-gripper -p COM5 home link` or `home rail`. **The fingers move.** Nothing may be between them. The wrong type and a thick part are noticed, something thinner than about 5 mm is not. So look at the end: the pads must touch.
+
+## If something does not work
+
+| Text | Try |
+|---|---|
+| no reply from the gripper | 24 V on? Right port? On RS485 swap A and B |
+| **switch the 24 V off now** | the brake on the board is broken. Do it, support the part, repair the board |
+| home it first | `cobot-gripper home rail` or `home link` |
+| the pads do not meet where they should | something was between the fingers. Home it again |
+| the travel or the springs do not fit this gripper type | home it as the other type |
+| does not stay parked | dirt or wear at the cam of OLGA Link. The motor holds the hand open now, so without the 24 V it closes |
+| less force than asked | the part is too wide for that force, or the motor is warm. See [the table](#how-hard-does-it-grip-and-how-long) |
+| stopped before the target ... no message for too long | your program did not ask for the status for 1.25 s |
+| 24 V too low | thin cable, or the supply limits the current. Lower it: `off`, then `settings peak_current 0.6` |
+| not possible in this state | activate first |
+
+## How long may it wait open?
+
+<!-- numbers, written by make_geometry.py in software/host, do not edit -->
+- **OLGA Rail** holds itself open with the motor. Let it wait at 90 mm or less, there it never gets too warm. Go to 140 mm only for the moment you need it.
+- **OLGA Link** parks when it is told to open to 140 mm. The motor then lets go, and the hand may stay open as long as you like. Not parked it may wait at 58 mm or less.
+<!-- end of numbers -->
+
+- Open for hours in the wrong place, the motor gets too warm. The gripper never closes because of that, but the next grip is weaker. `status` and `warnings()` say so.
+
+## How hard does it grip, and how long?
+
+<!-- numbers, written by make_geometry.py in software/host, do not edit -->
+| Part between the pads, mm | 0 | 20 | 40 | 60 | 80 | 100 | 120 | 130 | 134 | 140 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rail, springs alone, 24 V off, N | 22 | 27 | 31 | 36 | 41 | 46 | 50 | 53 | 54 | 55 |
+| Rail, for hours, N | 62 | 67 | 71 | 76 | 80 | 80 | 80 | 80 | 80 | 80 |
+| Rail, for a short time, N | 97 | 97 | 97 | 97 | 96 | 96 | 96 | 96 | 96 | 96 |
+| Link, springs alone, 24 V off, N | 29 | 31 | 34 | 36 | 39 | 43 | 46 | 48 | 48 | 49 |
+| Link, for hours, N | 68 | 68 | 69 | 70 | 70 | 70 | 65 | 65 | 65 | 49 |
+| Link, for a short time, N | 83 | 88 | 91 | 95 | 96 | 99 | 92 | 86 | 84 | 49 |
+
+Force on each finger. Calculated from the motion files, not measured. **60 N can stay for hours with every part up to 134 mm.** With a part of more than 134 mm count only on the springs of OLGA Link: at the first touch its motor can add almost nothing there.
+<!-- end of numbers -->
+
+- **"For hours" counts the heat of the motor and the plastic, which creeps.** After half an hour with more force `status` shows `long_hold`, and `warnings()` says so. It is only a warning, the grip stays. With 60 N you are always right.
+- Ask for more than possible, and it grips with what it can. `status` then says `limited`, and shows the force.
+- Stronger grips get weaker after one to five minutes, slowly. The part is never let go because of heat.
 
 ## Where the fingertips are
 
@@ -120,8 +146,6 @@ heaviest_part('link')         # kg at the fingertips on a CR3, by bending moment
 **The easy way without moving along:** set the tool center point for the width of the part, and let the robot stand still while the fingers close. Open tips are then higher than the part needs, never lower, down to about 40 mm width. For thinner parts keep 2 mm of air. The way with moving along is only needed if the open fingers must reach the table too.
 
 The same on the command line: `cobot-gripper tips link`, `cobot-gripper tips link 140 60` and `cobot-gripper load link --part 0.2`.
-
-After a change in the CAD run `python ../update_from_cad.py`. It brings the firmware, the registers and this package to the new state ([../README.md](../README.md)). `make_geometry.py` here is one part of it.
 
 ## Tests on the bench
 
@@ -145,19 +169,6 @@ The sheets come from the test plan in [../../tests](../../tests). The tool does 
 - If something stops a move that should reach its target, the tool stops and the row stays empty.
 - The simulated gripper never writes into a sheet. It makes a copy that ends in `_simulated.csv` and says "made up". Delete these before you run `analyse.py`.
 
-## If something does not work
+## Tests
 
-| Text | Try |
-|---|---|
-| no reply from the gripper | 24 V on? Right port? On RS485 swap A and B |
-| **switch the 24 V off now** | the brake on the board is broken. Do it, support the part, repair the board |
-| home it first | `cobot-gripper home rail` or `home link` |
-| the pads do not meet where they should | something was between the fingers. Home it again |
-| the travel or the springs do not fit this gripper type | home it as the other type |
-| does not stay parked | dirt or wear at the cam of OLGA Link. The motor holds the hand open now, so without the 24 V it closes |
-| less force than asked | the part is too wide for that force, or the motor is warm. See the table above |
-| stopped before the target ... no message for too long | your program did not ask for the status for 1.25 s |
-| 24 V too low | thin cable, or the supply limits the current. Lower it: `off`, then `settings peak_current 0.6` |
-| not possible in this state | activate first |
-
-Tests of this package: `python -m pytest`.
+`python software/test.py` in the main folder runs the tests of this package and all others.

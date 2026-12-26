@@ -32,7 +32,7 @@ Nothing here is needed for a first hand. All parts fit OLGA Link and OLGA Rail a
 | [TPU Pad 80](print/stl/TPU_Pad_80.stl) | 2 | TPU 95A | 0.4 | 43 min | 5.0 | 6 |
 | [Soft Finger 62](print/stl/Soft_Finger_62.stl) | 2 | PEBA 90A | 0.4 | 2 h 03 | 12 | 5 |
 
-All plates together: 19 h 02, 271 g. With all printers running, everything takes about 5 h 54, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
+All plates one after the other: 19 h 02, 271 g. [All plates](print/PLATES.md).
 
 <!-- /table -->
 
@@ -117,9 +117,9 @@ These robots have a flange with six M8 holes. The hand needs four M6 on a circle
 | Dowel pin 8 x 16 | 1 | stops the hand from turning |
 
 <!-- table options metal_parts -->
-| Part | Pieces | Material | Finish | Size, mm | Files | Price guess, all pieces |
-|---|---|---|---|---|---|---|
-| UR Adapter | 1 | Aluminum 6061-T6 | As machined, no coating | 100 x 100 x 12 | [STEP](drawings/ur_adapter.step), [PDF](drawings/ur_adapter.pdf), [DXF](drawings/ur_adapter.dxf) | US$50 (28 to 120), list no. CU09 |
+| Part | Upload | Quantity | Material | Finish | When to order |
+|---|---|---|---|---|---|
+| UR Adapter | [STEP](drawings/ur_adapter.step), [PDF](drawings/ur_adapter.pdf), [DXF](drawings/ur_adapter.dxf) | 1 | Aluminum 6061-T6 | As machined, no coating | after the test coupon |
 
 <!-- /table -->
 

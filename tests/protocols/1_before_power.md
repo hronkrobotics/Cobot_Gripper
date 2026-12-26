@@ -58,13 +58,13 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 
 **The question:** when the power is gone, the springs turn the motor, and the motor works like a bicycle dynamo. The brake on the board can only work if this power comes out of the motor's own 24 V plug. Nobody has tested that.
 
-**You need for part A:** the motor, the Torque Lever (printed, `rigs/`) and a multimeter. Hold the motor in your hand. **Do part A on the day the motor arrives, before you order any metal.**
+**You need for part A:** the motor and a multimeter. Hold the motor in your hand. The printed [Torque Lever](../README.md#printed-helpers-rigs-designed-not-printed-yet) makes it easier to turn, and line A4 needs it. **Do part A on the day the motor arrives, before you order any metal.**
 
-**You need for part B:** also the motor plate with the motor screwed on, a vise that holds the plate, a kitchen scale, a CAN adapter with the maker's PC tool, and a 24 V supply with the limit at 1 A. Lines B1 to B4 also work with the motor lying on the table.
+**You need for part B:** also the motor plate with the motor screwed on, a vise that holds the plate, a kitchen scale, the setup adapter of the motor (RUBIK LINK) with the maker's PC tool, and a 24 V supply with the limit at 1 A. Lines B1 to B4 also work with the motor lying on the table.
 
 **Part A, nothing plugged in**
 1. Multimeter on 20 V DC, probes on the two big contacts of the motor plug. Do not let the probes touch each other or a CAN pin.
-2. Screw the Torque Lever on (three M2.5 x 10). Turn the motor as evenly as you can, about one turn in a second, and read the highest steady value.
+2. Turn the disc of the motor as evenly as you can, about one turn in a second, and read the highest steady value.
 3. Write down which contact is plus. **This is also the answer to the question which contact is +24 V**, because the parts inside let current out in one direction only. Turn the other way: the same contact must stay plus.
 4. If the meter stays at 0 V: stop here. Do not put springs in. Ask the maker, and tell the person who designed the board.
 
@@ -145,12 +145,12 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 |---|---|---|---|---|---|
 | Torque of the motor for each ampere of motor current | N m/A | 1.1286 +/-0.15 | 1.1286 +/-0.15 | outside 0.8 to 1.5 | From the maker or published tests. the CAN table of the maker says 1.1286, his product page 1.27 |
 | Friction inside the motor | N m | 0.1 +/-0.05 | 0.1 +/-0.05 | above 0.25 | From the maker or published tests. back-drive torque on the product page |
-| Current from the 24 V supply at 1 N m, standing still | A | 0.153 +/-0.05 | 0.153 +/-0.05 | above 0.35 | Calculated. winding loss from the motor constant + 1.5 W (drive_study/common.py). 1.5 times as much if the maker counts the winding for each phase |
+| Current from the 24 V supply at 1 N m, standing still | A | 0.153 +/-0.05 | 0.153 +/-0.05 | above 0.35 | Calculated. winding loss from the motor constant + 1.5 W (mechanical/common/hand_calc.py). 1.5 times as much if the maker counts the winding for each phase |
 <!-- end -->
 
 ## T05 Board on the bench
 
-**Why:** a mistake on the board shows here with a tenth of an ampere, and not later with a broken motor. The steps follow the [board page](../../electrical/olga_board/README.md#first-power-on-in-safe-steps), which has the pictures and the pin numbers. Keep it open.
+**Why:** a mistake on the board shows here with a tenth of an ampere, and not later with a broken motor. The steps follow the [board page](../../electrical/olga_board/README.md#first-power-on-step-by-step), which has the pictures and the pin numbers. Keep it open.
 
 **You need:** board, bench supply, multimeter, USB cable with its 5 V wire cut, USB to RS485 adapter. **Never plug in a normal USB cable while the robot cable is in: the board would push current into the computer.**
 

@@ -1,4 +1,4 @@
-"""Body half of the table of OLGA Rail, owner RAIL BODY: shells, inserts, dowels, long screws, motor plug, shared parts. Joined in table.py"""
+"""Body half of the table of OLGA Rail: shells, inserts, dowels, long screws, motor plug, shared parts. Joined in table.py"""
 import params as D
 import params_body as P
 import olga_shared as S

@@ -112,14 +112,14 @@
     "accept": 0.05,
     "stop": 0.35,
     "kind": "calculated",
-    "source": "winding loss from the motor constant + 1.5 W (drive_study/common.py). 1.5 times as much if the maker counts the winding for each phase"
+    "source": "winding loss from the motor constant + 1.5 W (mechanical/common/hand_calc.py). 1.5 times as much if the maker counts the winding for each phase"
    },
    "link": {
     "value": 0.153,
     "accept": 0.05,
     "stop": 0.35,
     "kind": "calculated",
-    "source": "winding loss from the motor constant + 1.5 W (drive_study/common.py). 1.5 times as much if the maker counts the winding for each phase"
+    "source": "winding loss from the motor constant + 1.5 W (mechanical/common/hand_calc.py). 1.5 times as much if the maker counts the winding for each phase"
    }
   },
   "shut_weak": {
@@ -558,14 +558,14 @@
     "accept": 0.1,
     "stop": 0.1,
     "kind": "estimate",
-    "source": "half of dry steel, as in mechanical/design/arm_study/adaptive.md"
+    "source": "half of dry steel, as in docs/studies/scripts/adaptive_calc.py"
    },
    "link": {
     "value": 0.2,
     "accept": 0.1,
     "stop": 0.1,
     "kind": "estimate",
-    "source": "half of dry steel, as in mechanical/design/arm_study/adaptive.md"
+    "source": "half of dry steel, as in docs/studies/scripts/adaptive_calc.py"
    }
   },
   "cut_soft": {
@@ -918,14 +918,14 @@
     "accept": 0.02,
     "stop": 0.1,
     "kind": "estimate",
-    "source": "mechanical/design/arm_study/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage. The Rail has no such seat"
+    "source": "docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage. The Rail has no such seat"
    },
    "link": {
     "value": 0.03,
     "accept": 0.02,
     "stop": 0.1,
     "kind": "estimate",
-    "source": "mechanical/design/arm_study/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage"
+    "source": "docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage"
    }
   }
  },

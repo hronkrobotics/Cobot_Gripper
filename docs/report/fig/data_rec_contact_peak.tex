@@ -1,0 +1,17 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{104mm}
+\subsection{How hard is the first touch?}\label{rec:contact_peak}
+
+\textbf{Answer:} 10~N asked, closing with 100~mm/s: OLGA Link 21~N, OLGA Rail 24~N. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_contact_peak}\captionof{figure}{Highest force at the first touch when 10~N are asked. \statefinal}\label{fig:contact_peak}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+Close with 25~mm/s or slower when a part breaks easily: then the first touch is not much harder than the force that you ask for. At 100~mm/s it reaches 21~N (OLGA Link) and 24~N (OLGA Rail) instead of 10~N, because the turning motor cannot stop at once. The program sees the touch and lets the force down again.
+
+\textit{How far to trust it.} The control program is the real one. The motor is calculated, and nobody knows yet how much noise its signals have. Soft pads make the peak smaller.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} A hard block of 40~mm between the fingers, three closing speeds. \textit{Settings:} The rule that slows the fingers for a small force is switched off here, to see the bare peak. Fingers of 20~N/mm, no noise on the signals. \textit{Runs:} 6 touches for each speed and hand. \textit{Date of the data:} 2026-12-26. \textit{All numbers:} \cref{tab:contact_peak_0}.}
+\end{minipage}
+\par\vspace{6pt}
+
+

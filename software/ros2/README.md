@@ -1,16 +1,15 @@
 # ROS 2 Humble
 
-For OLGA Rail and OLGA Link. Designed, not built, and **not run in ROS yet**. What was checked is at the end.
+A driver with the usual `GripperCommand` action, for OLGA Link and OLGA Rail.
 
-| Package | Where | What it does |
-|---|---|---|
-| `cobot_gripper_driver` | here | node for the real or the simulated gripper: action, joint states, diagnostics, services |
-| `cobot_gripper_robots` | [../../simulation/robots](../../simulation/robots/README.md) | the robot models, made from the CAD: `rail/`, `link/` |
+> Designed, not built, and **not run in ROS yet**: [what was checked](#what-was-checked). Springs close the fingers without power, so hands out. Not a safety device. [All warnings](../README.md)
 
-## Quick start (no gripper needed)
+**On a Dobot V3 controller** the wrist port is not a serial device for the PC, so this node cannot use it. Take a USB to RS485 adapter there.
+
+## Quick start, no hand needed
 
     mkdir -p ~/ws/src && cd ~/ws/src
-    git clone <this repository> cobot_gripper
+    git clone https://github.com/hronkrobotics/Cobot_Gripper cobot_gripper
     pip install ./cobot_gripper/software/host
     cd .. && rosdep install --from-paths src/cobot_gripper/software/ros2 src/cobot_gripper/simulation/robots --ignore-src -y
     colcon build --base-paths src/cobot_gripper/software/ros2 src/cobot_gripper/simulation/robots
@@ -20,28 +19,27 @@ For OLGA Rail and OLGA Link. Designed, not built, and **not run in ROS yet**. Wh
 
 In a second terminal:
 
+    source ~/ws/install/setup.bash
     ros2 service call /cobot_gripper/activate std_srvs/srv/Trigger
     ros2 action send_goal /cobot_gripper/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.05, max_effort: 15.0}}"
 
-For the rail gripper: `port:=sim view:=rail`.
+For OLGA Rail: `port:=sim view:=rail`.
 
-**The model folders `rail/` and `link/` come from the CAD.** If one is missing: `python mechanical/cadkit/export_robot.py rail` (or `link`). Without it the action works, only `joint_states` stays empty. If you do not want the whole repository in the workspace, copy the one folder: `cp -r simulation/robots ~/ws/src/cobot_gripper_robots`.
+## With a real hand
 
-## First grip with a real gripper
+It must be tested and homed on a PC first ([how to see that](../host/README.md#with-a-hand)). The node never does the homing, because somebody must look at the fingers. Wiring: the page of your robot, [UR](../robot/ur/README.md) or [Dobot](../robot/dobot_cr3/README.md).
 
-1. Home it on the PC, once after the assembly: `cobot-gripper -p /dev/ttyACM0 home rail` (or `home link`). The node never does this, because somebody must look at the pads.
-2. `ros2 launch cobot_gripper_driver gripper.launch.py port:=/dev/ttyACM0 view:=rail`
-3. Call activate and send a goal, as above.
+1. `ros2 launch cobot_gripper_driver gripper.launch.py port:=/dev/ttyUSB0 view:=link`
+2. Call activate and send a goal, as above.
 
 | Connection | `port:=` |
 |---|---|
-| USB cable to the gripper, its 5 V wire cut (see [../host](../host/README.md)) | `/dev/ttyACM0` (default) |
+| USB cable to the gripper, its 5 V wire cut | `/dev/ttyACM0` (default) |
 | USB to RS485 adapter | `/dev/ttyUSB0` |
 | UR e-Series tool port, URCap forwarder | `socket://ROBOT_IP:54321` |
 | the same through the UR driver with `use_tool_communication:=true` | `/tmp/ttyUR` |
 | simulated | `sim`, `sim:link`, or `socket://127.0.0.1:5020` with `cobot-gripper sim link --part 60` |
 
-The wrist port of a Dobot V3 controller is not a serial device for the PC. Use the USB cable or a USB to RS485 adapter there.
 If the port is not allowed: `sudo usermod -aG dialout $USER`, then log in again.
 
 ## The driver
@@ -64,7 +62,7 @@ A goal succeeds when the fingers reach the opening (`reached_goal`) or hold a pa
 
 **Level ERROR with the text "SWITCH THE 24 V OF THE GRIPPER OFF NOW":** the brake on the gripper board is broken and gets very hot. The node cannot switch the 24 V. Let your robot program do it when it sees `switch_off_24v` = `yes`, for example with the `set_io` service of the UR driver.
 
-**"no reply from the gripper" for more than 4 s** needs the same: switch the 24 V off. Nobody commands the motor any more then. The node only reports it and goes on asking, so your robot program has to watch it. Why 4 s: [rule 9](../robot/README.md).
+**"no reply from the gripper" for more than 4 s** needs the same: switch the 24 V off. Nobody commands the motor any more then. The node only reports it and goes on asking, so your robot program has to watch it. Why: [rule 6](../robot/README.md#the-same-rules-on-every-robot).
 
 All parameters with their units are in `cobot_gripper_driver/config/gripper.yaml`.
 
@@ -89,6 +87,15 @@ MoveIt sends the value of the leading joint, not the opening. Set `goal_is_joint
         joints: [jawR_joint]     # rail gripper. For the link gripper look into link.json
 
 Let the setup assistant switch off collision checks between the gripper's own links.
+
+## The packages
+
+| Package | Where | What it does |
+|---|---|---|
+| `cobot_gripper_driver` | here | node for the real or the simulated hand: action, joint states, diagnostics, services |
+| `cobot_gripper_robots` | [simulation/robots](../../simulation/robots/README.md) | the robot models, made from the CAD: `rail/`, `link/` |
+
+**The model folders `rail/` and `link/` come from the CAD.** If one is missing: `python mechanical/cadkit/export_robot.py rail` (or `link`). Without it the action works, only `joint_states` stays empty. If you do not want the whole repository in the workspace, copy the one folder: `cp -r simulation/robots ~/ws/src/cobot_gripper_robots`.
 
 ## What was checked
 

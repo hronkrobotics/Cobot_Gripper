@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{116mm}
+\subsection{How many parts do the hands take out of a bin?}\label{rec:bins}
+
+\textbf{Answer:} OLGA Link 78~\% (low bin) and 25~\% (deep bin), OLGA Rail 79~\% (low bin) and 5~\% (deep bin). \hfill\mbox{}\quad \stateearlier
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_moved}\captionof{figure}{Parts moved: OLGA Link 25 to 78\%, OLGA Rail 5 to 79\%. \stateearlier}\label{fig:picking_moved}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+OLGA Link took 78~\% of the parts out of the best container (low bin, 55~mm high) and 25~\% out of the worst one (deep bin, 120~mm high). OLGA Rail took 79~\% of the parts out of the best container (low bin, 55~mm high) and 5~\% out of the worst one (deep bin, 120~mm high). No container was empty at the end of every run. The best was OLGA Rail with the low bin, 55~mm high: empty in 6 of 40 runs. So plan for the parts that stay behind. The difference between the two hands is larger than chance here: deep bin, 120~mm high (OLGA Link is better). The hand of our first design, on the same seeds, still moves more parts here: low bin, 55~mm high.
+\end{minipage}
+\par\vspace{6pt}
+
+\textit{How far to trust it.} Good for comparing hands, fingers and containers, weak for the exact share. The parts of the hands and the program are older than the hands of today. The program knows the place of every part exactly. A real camera makes errors, so a real robot will move fewer parts. The range in the chart shows only the luck of the seeds. It does not know errors of the model. The robot program was first made with the hand of the first design, and that can favor that hand.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} 12 mixed parts in two bins: low bin, 55~mm high; deep bin, 120~mm high. \textit{Settings:} Seeds 360 to 399, the same for both hands. The place, size, mass and friction of the parts change with the seed. Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30~N. The arm moves at half of its top speed at most. The hand always comes straight from above. \textit{Runs:} 40 for each hand and each container. \textit{Note on the state:} OLGA Link: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. OLGA Rail: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:bins_0}.}

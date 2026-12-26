@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{109mm}
+\subsection{Does the hand overload the robot flange?}\label{rec:flange_load}
+
+\textbf{Answer:} OLGA Link 2.83 of 2.35~N m with the heaviest part, OLGA Rail 2.27 of 2.35~N m with the heaviest part. \hfill\mbox{}\quad \stateearlier
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_flange_still}\captionof{figure}{OLGA Link with the heaviest part: over the limit. \stateearlier}\label{fig:picking_flange_still}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_flange_knocks}\captionof{figure}{78 of 907 picks go over the limit for a moment. \stateearlier}\label{fig:picking_flange_knocks}\end{minipage}
+\par\vspace{6pt}
+
+Held level, OLGA Link may carry about 550~g before the robot flange is at its limit of 2.35~N m. Held level, OLGA Rail may carry about 800~g before the robot flange is at its limit of 2.35~N m. In the good picks the load is over the limit for 0.4~s at most. The limit is made for a steady load, and nobody told us if the robot takes such knocks. In 3 grips the arm hit something and stopped. The highest load there was 24~N m.
+
+\textit{How far to trust it.} The load that is held still is only mass and distance, so it is quite sure. The knocks are less sure: the simulated arm is stiffer than a real one, so real knocks can be lower.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Bending moment at the robot flange: held still with the heaviest part, and the highest value in every pick. \textit{Settings:} Seeds 360 to 399, the same runs as in the first record, with the same settings. The hand always comes straight from above. \textit{Runs:} 40 for each hand and each container. \textit{Note on the state:} OLGA Link: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. OLGA Rail: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:flange_load_0}.}

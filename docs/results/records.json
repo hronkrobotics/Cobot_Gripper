@@ -50,13 +50,29 @@
      "page": "docs/results/strength.md",
      "anchor": "do-the-parts-of-olga-link-hold",
      "question": "Do the parts of OLGA Link hold?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "link": "older parts"
+      "link": "final"
      },
-     "answer": "final run still to do",
+     "answer": "smallest margin at work: 0.7, 6 loads are over our limit. Too much: 4 loads from stops, mounting and accidents",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/strength_link_daily_light.svg",
+       "dark": "docs/results/img/strength_link_daily_dark.svg",
+       "alt": "OLGA Link. Work: 6 of 11 loads are over our limit. Smallest margins: 70 N for hours, long finger: outer arm 0.7, Grip 70 N for hours: outer arm 0.8, Grip 100 N, long finger: front bearing 0.8, 100 N on one long finger: front bearing 0.8, Grip 100 N: front bearing 0.9, 100 N on one finger: front bearing 0.9, Grip 70 N + 50 N side: front bearing 1.0, Only the springs, always: outer arm 1.1, 50 N side, long finger: inner arm 1.1, 50 N from the side: inner arm 1.2, 100 N onto the table: back shell 1.7."
+      },
+      {
+       "light": "docs/results/img/strength_link_special_light.svg",
+       "dark": "docs/results/img/strength_link_special_dark.svg",
+       "alt": "OLGA Link. Stops, screws and handling: 1 of 6 loads are over our limit. Smallest margins: Screws tightened: M3 insert with 0.4 N m 0.3, Slow stop, motor pushes on: motor plate slips 1.0, Finger screw, always: knuckle seat 1.0, Thumb on the rear door: rear door 1.0, Spring locked, assembly: spring tube 1.2, Spring at work, always: spring post 1.2."
+      },
+      {
+       "light": "docs/results/img/strength_link_accident_light.svg",
+       "dark": "docs/results/img/strength_link_accident_dark.svg",
+       "alt": "OLGA Link. Accidents: 3 of 5 are too much for a part. Smallest margins: Stop at full speed: motor plate slips 0.1, Motor 7 N m, stop: motor plate slips 0.7, One finger, full force: front bearing 0.7, 100 N side, long: knuckle seat 1.6, 100 N from the side: front bearing 1.7."
+      }
+     ]
     },
     {
      "key": "fingertip_give",
@@ -64,18 +80,18 @@
      "page": "docs/results/strength.md",
      "anchor": "how-far-does-a-fingertip-give-way",
      "question": "How far does a fingertip give way?",
-     "state": "Rail: final, Link: older parts",
+     "state": "final",
      "states": {
       "rail": "final",
-      "link": "older parts"
+      "link": "final"
      },
-     "answer": "OLGA Rail 0.21 mm in the grip and 1.1 mm from the side, at 50 N",
+     "answer": "OLGA Rail 0.21 mm in the grip and 1.1 mm from the side, at 50 N, OLGA Link 2.2 mm in the grip and 1.7 mm from the side, at 50 N",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/fingertip_give_light.svg",
        "dark": "docs/results/img/fingertip_give_dark.svg",
-       "alt": "Grip, 50 N on each finger: OLGA Rail 0.21 mm; 50 N from the side, one finger: OLGA Rail 1.1 mm."
+       "alt": "Grip, 50 N on each finger: OLGA Rail 0.21 mm, OLGA Link 2.2 mm; 50 N from the side, one finger: OLGA Rail 1.1 mm, OLGA Link 1.7 mm."
       }
      ]
     },
@@ -300,7 +316,7 @@
       "link": "final",
       "rail": "final"
      },
-     "answer": "for hours: OLGA Link 65 to 70 N, OLGA Rail 62 to 80 N on each finger",
+     "answer": "the motor holds for hours: OLGA Link 65 to 70 N, OLGA Rail 62 to 80 N on each finger",
      "older": false,
      "charts": [
       {
@@ -342,13 +358,19 @@
      "page": "docs/results/grip_and_motion.md",
      "anchor": "how-fast-do-the-hands-open-and-close",
      "question": "How fast do the hands open and close?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "both": "older parts"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "full stroke, open and close: OLGA Link 0.6 s and 1.1 s, OLGA Rail 0.7 s and 1.4 s",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/speed_light.svg",
+       "dark": "docs/results/img/speed_dark.svg",
+       "alt": "Opening at 100 % speed: OLGA Link 0.63 s, OLGA Rail 0.68 s; Closing at 100 % speed: OLGA Link 1.08 s, OLGA Rail 1.35 s; Opening at 50 % speed: OLGA Link 1.18 s, OLGA Rail 1.18 s; Closing at 50 % speed: OLGA Link 1.25 s, OLGA Rail 1.35 s; Opening at 25 % speed: OLGA Link 2.32 s, OLGA Rail 2.27 s; Closing at 25 % speed: OLGA Link 2.44 s, OLGA Rail 2.24 s."
+      }
+     ]
     },
     {
      "key": "power_cut",
@@ -356,13 +378,24 @@
      "page": "docs/results/grip_and_motion.md",
      "anchor": "what-happens-when-the-power-goes-away",
      "question": "What happens when the power goes away?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "both": "older parts"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "an open hand closes in 0.7 s (OLGA Link), 1.2 s (OLGA Rail) when the brake works",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/power_cut_time_light.svg",
+       "dark": "docs/results/img/power_cut_time_dark.svg",
+       "alt": "Time until an open hand is closed. Plug pulled, brake works: OLGA Link 0.73 s, OLGA Rail 1.22 s; Switched off, plug stays in: OLGA Link 0.49 s, OLGA Rail 0.82 s; Plug pulled, brake broken: OLGA Link 0.16 s, OLGA Rail 0.24 s; 24 V on, motor driver dead: OLGA Link 0.18 s, OLGA Rail 0.26 s."
+      },
+      {
+       "light": "docs/results/img/power_cut_force_light.svg",
+       "dark": "docs/results/img/power_cut_force_dark.svg",
+       "alt": "Force that stays on a part of 40 mm after a power cut. 15 N asked before: OLGA Link 36 N, OLGA Rail 31 N; 25 N asked before: OLGA Link 28 N, OLGA Rail 25 N; 45 N asked before: OLGA Link 36 N, OLGA Rail 32 N; 70 N asked before: OLGA Link 30 N, OLGA Rail 27 N."
+      }
+     ]
     },
     {
      "key": "heat",
@@ -370,13 +403,24 @@
      "page": "docs/results/grip_and_motion.md",
      "anchor": "how-warm-does-a-hand-get",
      "question": "How warm does a hand get?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "both": "older parts"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "after hours at 50 N: 38 °C (OLGA Link), 39 °C (OLGA Rail)",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/heat_hold_light.svg",
+       "dark": "docs/results/img/heat_hold_dark.svg",
+       "alt": "Plastic beside the motor after hours of holding 50 N: OLGA Link 13 °C warmer than the room, OLGA Rail 14 °C warmer than the room. The limit is 35 °C warmer."
+      },
+      {
+       "light": "docs/results/img/heat_minutes_light.svg",
+       "dark": "docs/results/img/heat_minutes_dark.svg",
+       "alt": "Time at 100 N until the hand warns: OLGA Link 3.6 minutes, OLGA Rail 1.1 minutes."
+      }
+     ]
     }
    ]
   },
@@ -389,13 +433,13 @@
      "page": "docs/results/play_and_tolerances.md",
      "anchor": "how-much-play-does-a-fingertip-have",
      "question": "How much play does a fingertip have?",
-     "state": "final",
+     "state": "Link: older parts, Rail: final",
      "states": {
-      "link": "final",
+      "link": "older parts",
       "rail": "final"
      },
      "answer": "with the springs OLGA Link 0.05 mm, OLGA Rail 0.02 mm. Without them 0.53 mm, 0.27 mm",
-     "older": false,
+     "older": true,
      "charts": [
       {
        "light": "docs/results/img/play_light.svg",
@@ -415,17 +459,17 @@
      "page": "docs/results/play_and_tolerances.md",
      "anchor": "does-olga-link-go-together-when-no-size-is-exact",
      "question": "Does OLGA Link go together when no size is exact?",
-     "state": "final",
+     "state": "older parts",
      "states": {
-      "link": "final"
+      "link": "older parts"
      },
      "answer": "11 of 14 places are right in 95 of 100 hands or more. Work by hand: Bearing 688 goes into its seat, Pin 8 x 12 free of the front shell and End play of an outer arm",
-     "older": false,
+     "older": true,
      "charts": [
       {
        "light": "docs/results/img/link_fits_light.svg",
        "dark": "docs/results/img/link_fits_dark.svg",
-       "alt": "OLGA Link: 9 of 14 places missed too often, now 3. Bearing 688 goes into its seat: before 18%, now 18%; Pin 8 x 12 free of the front shell: before 42%, now 11%; End play of an outer arm: before 93%, now 8.1%; Pin 8 x 12 free of the cam: before 77%, now 4.3%; Roller rolls and is not loose: before 1%, now 1%; Rear pin free of the rear door: before 54%, now 0.062%; Lever plate free of the cam: before 12%, now 0.014%; Knuckles turn freely: before 8%, now <0.01%; Pin 5 x 10 free of the groove: before 88%, now <0.01%; Pads touch all along: before 16%, now <0.01%. 4 other places miss in less than 1 of 100."
+       "alt": "OLGA Link: 9 of 14 places missed too often, now 3. Bearing 688 goes into its seat: before 18%, now 18%; Pin 8 x 12 free of the front shell: before 42%, now 11%; End play of an outer arm: before 93%, now 8.1%; Pin 8 x 12 free of the cam: before 77%, now 4.3%; Roller rolls and is not loose: before 1%, now 1%; Rear pin free of the back shell: before 54%, now 0.58%; Lever plate free of the cam: before 12%, now 0.014%; Knuckles turn freely: before 8%, now <0.01%; Pin 5 x 10 free of the groove: before 88%, now <0.01%; Pads touch all along: before 16%, now <0.01%. 4 other places miss in less than 1 of 100."
       }
      ]
     },
@@ -455,12 +499,12 @@
      "page": "docs/results/play_and_tolerances.md",
      "anchor": "do-body-foot-and-robot-plate-fit",
      "question": "Do body, foot and robot plate fit?",
-     "state": "final",
+     "state": "older parts",
      "states": {
-      "both": "final"
+      "both": "older parts"
      },
      "answer": "7 of 9 places are right in 95 of 100 hands or more. Work by hand: Hand stands straight on the robot and Rail: four dowels go in",
-     "older": false,
+     "older": true,
      "charts": [
       {
        "light": "docs/results/img/both_fits_light.svg",
@@ -495,17 +539,17 @@
      "page": "docs/results/play_and_tolerances.md",
      "anchor": "does-every-joint-go-together",
      "question": "Does every joint go together?",
-     "state": "final",
+     "state": "older parts",
      "states": {
-      "both": "final"
+      "both": "older parts"
      },
-     "answer": "269 fit, 139 are tight, 5 are wrong",
-     "older": false,
+     "answer": "272 fit, 137 are tight, 5 are wrong",
+     "older": true,
      "charts": [
       {
        "light": "docs/results/img/joint_fit_light.svg",
        "dark": "docs/results/img/joint_fit_dark.svg",
-       "alt": "269 of 413 joints fit, 139 are tight, 5 are wrong. OLGA Link: 79 fit, 38 tight, 1 wrong; OLGA Rail: 96 fit, 32 tight, 1 wrong; Board, cables, robot side: 94 fit, 69 tight, 3 wrong."
+       "alt": "272 of 414 joints fit, 137 are tight, 5 are wrong. OLGA Link: 82 fit, 36 tight, 1 wrong; OLGA Rail: 96 fit, 32 tight, 1 wrong; Board, cables, robot side: 94 fit, 69 tight, 3 wrong."
       }
      ]
     }
@@ -518,76 +562,85 @@
      "key": "bins",
      "group": "picking",
      "page": "docs/results/picking.md",
-     "anchor": "how-many-parts-do-the-hands-take-out-of-a-container",
-     "question": "How many parts do the hands take out of a container?",
-     "state": "still to do",
+     "anchor": "how-many-parts-do-the-hands-take-out-of-a-bin",
+     "question": "How many parts do the hands take out of a bin?",
+     "state": "earlier parts and program",
      "states": {
-      "link": "still to do",
-      "rail": "still to do"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "OLGA Link 78 % (low bin) and 25 % (deep bin), OLGA Rail 79 % (low bin) and 5 % (deep bin)",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_moved_light.svg",
+       "dark": "docs/results/img/picking_moved_dark.svg",
+       "alt": "Parts moved: OLGA Link 25 to 78%, OLGA Rail 5 to 79%. Low bin, 55 mm high: OLGA Link 78 percent, OLGA Rail 79 percent; Deep bin, 120 mm high: OLGA Link 25 percent, OLGA Rail 5 percent."
+      }
+     ]
+    },
+    {
+     "key": "lean_trial",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "does-it-help-when-the-hand-may-lean",
+     "question": "Does it help when the hand may lean?",
+     "state": "short trial",
+     "states": {
+      "link": "short trial",
+      "rail": "short trial"
+     },
+     "answer": "yes in most containers: OLGA Link 27 to 68 % in the deep bin, OLGA Rail 5 to 7 % in the deep bin",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_lean_light.svg",
+       "dark": "docs/results/img/picking_lean_dark.svg",
+       "alt": "A hand that leans takes more parts out. Low bin, 55 mm high: OLGA Link 73 percent straight, 96 percent leaning, OLGA Rail 78 percent straight, 96 percent leaning; Deep bin, 120 mm high: OLGA Link 27 percent straight, 68 percent leaning, OLGA Rail 5 percent straight, 7 percent leaning; Box 300 x 200 x 120 mm: OLGA Link 52 percent straight, 86 percent leaning, OLGA Rail 15 percent straight, 46 percent leaning; Box 400 x 300 x 120 mm: OLGA Link 80 percent straight, 97 percent leaning, OLGA Rail 62 percent straight, 86 percent leaning."
+      }
+     ]
     },
     {
      "key": "bin_shallow",
      "group": "picking",
      "page": "docs/results/picking.md",
-     "anchor": "how-many-parts-come-out-of-the-low-bin",
-     "question": "How many parts come out of the low bin?",
-     "state": "older parts",
+     "anchor": "which-parts-come-out-of-the-low-bin",
+     "question": "Which parts come out of the low bin?",
+     "state": "earlier parts and program",
      "states": {
-      "link": "older parts",
-      "rail": "older parts"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "OLGA Link 78 % of the parts, OLGA Rail 79 % of the parts",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_shallow_light.svg",
+       "dark": "docs/results/img/picking_shallow_dark.svg",
+       "alt": "Low bin, 55 mm high. OLGA Link moves 78%, OLGA Rail moves 79% of the parts. bar: OLGA Link 62 percent, OLGA Rail 65 percent; cube: OLGA Link 65 percent, OLGA Rail 65 percent; roller: OLGA Link 70 percent, OLGA Rail 65 percent; block: OLGA Link 68 percent, OLGA Rail 75 percent; bottle: OLGA Link 70 percent, OLGA Rail 78 percent; printed: OLGA Link 75 percent, OLGA Rail 82 percent; rod: OLGA Link 82 percent, OLGA Rail 80 percent; carton: OLGA Link 85 percent, OLGA Rail 78 percent; pin: OLGA Link 82 percent, OLGA Rail 88 percent; ring: OLGA Link 90 percent, OLGA Rail 88 percent; tube: OLGA Link 90 percent, OLGA Rail 90 percent; slug: OLGA Link 100 percent, OLGA Rail 98 percent."
+      }
+     ]
     },
     {
      "key": "bin_deep",
      "group": "picking",
      "page": "docs/results/picking.md",
-     "anchor": "how-many-parts-come-out-of-the-deep-bin",
-     "question": "How many parts come out of the deep bin?",
-     "state": "older parts",
+     "anchor": "which-parts-come-out-of-the-deep-bin",
+     "question": "Which parts come out of the deep bin?",
+     "state": "earlier parts and program",
      "states": {
-      "link": "older parts",
-      "rail": "older parts"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
-    },
-    {
-     "key": "bin_box300",
-     "group": "picking",
-     "page": "docs/results/picking.md",
-     "anchor": "how-many-parts-come-out-of-the-small-box",
-     "question": "How many parts come out of the small box?",
-     "state": "still to do",
-     "states": {
-      "link": "still to do",
-      "rail": "still to do"
-     },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
-    },
-    {
-     "key": "bin_box400",
-     "group": "picking",
-     "page": "docs/results/picking.md",
-     "anchor": "how-many-parts-come-out-of-the-large-box",
-     "question": "How many parts come out of the large box?",
-     "state": "still to do",
-     "states": {
-      "link": "still to do",
-      "rail": "still to do"
-     },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "OLGA Link 25 % of the parts, OLGA Rail 5 % of the parts",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_deep_light.svg",
+       "dark": "docs/results/img/picking_deep_dark.svg",
+       "alt": "Deep bin, 120 mm high. OLGA Link moves 25%, OLGA Rail moves 5% of the parts. rod: OLGA Link 18 percent, OLGA Rail 0 percent; block: OLGA Link 20 percent, OLGA Rail 0 percent; roller: OLGA Link 20 percent, OLGA Rail 0 percent; ring: OLGA Link 18 percent, OLGA Rail 2 percent; cube: OLGA Link 18 percent, OLGA Rail 5 percent; bar: OLGA Link 22 percent, OLGA Rail 2 percent; pin: OLGA Link 25 percent, OLGA Rail 2 percent; tube: OLGA Link 20 percent, OLGA Rail 10 percent; printed: OLGA Link 20 percent, OLGA Rail 12 percent; bottle: OLGA Link 35 percent, OLGA Rail 5 percent; carton: OLGA Link 35 percent, OLGA Rail 10 percent; slug: OLGA Link 45 percent, OLGA Rail 8 percent."
+      }
+     ]
     },
     {
      "key": "left_over",
@@ -595,14 +648,20 @@
      "page": "docs/results/picking.md",
      "anchor": "why-do-parts-stay-behind",
      "question": "Why do parts stay behind?",
-     "state": "still to do",
+     "state": "earlier parts and program",
      "states": {
-      "link": "still to do",
-      "rail": "still to do"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "most often: the wall is in the way",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_left_over_light.svg",
+       "dark": "docs/results/img/picking_left_over_dark.svg",
+       "alt": "The wall is in the way: 57% of the parts that stay. The wall is in the way: 117 parts; A wall on one side, a part on the other: 53 parts; Other parts are in the way: 19 parts; A wall and also other parts: 12 parts; Moved, but together with another part: 2 parts; A grip fits, but no way in, or given up: 1 parts."
+      }
+     ]
     },
     {
      "key": "grips",
@@ -610,14 +669,25 @@
      "page": "docs/results/picking.md",
      "anchor": "how-many-grips-fail-and-why",
      "question": "How many grips fail, and why?",
-     "state": "still to do",
+     "state": "earlier parts and program",
      "states": {
-      "link": "still to do",
-      "rail": "still to do"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "OLGA Link 494 of 500 grips worked, OLGA Rail 403 of 407 grips worked",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_grips_light.svg",
+       "dark": "docs/results/img/picking_grips_dark.svg",
+       "alt": "10 of 907 grips failed. Low bin, 55 mm high, OLGA Link: 376 of 376 worked; Low bin, 55 mm high, OLGA Rail: 380 of 383 worked; Deep bin, 120 mm high, OLGA Link: 118 of 124 worked; Deep bin, 120 mm high, OLGA Rail: 23 of 24 worked."
+      },
+      {
+       "light": "docs/results/img/picking_failed_grips_light.svg",
+       "dark": "docs/results/img/picking_failed_grips_dark.svg",
+       "alt": "Most frequent fault: arm stopped, hit something. arm stopped, hit something: 3; stuck on the way up: 2; slipped out: 2; wrong width: 1; blocked on the way down: 1; slipped out, fell into the second bin: 1."
+      }
+     ]
     },
     {
      "key": "pick_time",
@@ -625,14 +695,20 @@
      "page": "docs/results/picking.md",
      "anchor": "how-long-does-one-pick-take",
      "question": "How long does one pick take?",
-     "state": "still to do",
+     "state": "earlier parts and program",
      "states": {
-      "link": "still to do",
-      "rail": "still to do"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "5.3 to 6.1 s for one pick, middle value",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_time_light.svg",
+       "dark": "docs/results/img/picking_time_dark.svg",
+       "alt": "One pick takes 5.3 to 6.1 s, middle value. Low bin, 55 mm high, OLGA Link: 6.1 s; Low bin, 55 mm high, OLGA Rail: 6.0 s; Deep bin, 120 mm high, OLGA Link: 6.0 s; Deep bin, 120 mm high, OLGA Rail: 5.3 s."
+      }
+     ]
     },
     {
      "key": "flange_load",
@@ -640,14 +716,25 @@
      "page": "docs/results/picking.md",
      "anchor": "does-the-hand-overload-the-robot-flange",
      "question": "Does the hand overload the robot flange?",
-     "state": "still to do",
+     "state": "earlier parts and program",
      "states": {
-      "link": "still to do",
-      "rail": "still to do"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "OLGA Link 2.83 of 2.35 N m with the heaviest part, OLGA Rail 2.27 of 2.35 N m with the heaviest part",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_flange_still_light.svg",
+       "dark": "docs/results/img/picking_flange_still_dark.svg",
+       "alt": "OLGA Link with the heaviest part: over the limit. Limit 2.35 N m. OLGA Link alone 1.04 N m, with the heaviest part 2.83 N m; OLGA Rail alone 0.97 N m, with the heaviest part 2.27 N m."
+      },
+      {
+       "light": "docs/results/img/picking_flange_knocks_light.svg",
+       "dark": "docs/results/img/picking_flange_knocks_dark.svg",
+       "alt": "78 of 907 picks go over the limit for a moment. The worst pick has 24.2 N m. Low bin, 55 mm high, OLGA Link: 30 of 376 over, highest 6.3 N m; Low bin, 55 mm high, OLGA Rail: 31 of 383 over, highest 8.3 N m; Deep bin, 120 mm high, OLGA Link: 16 of 124 over, highest 24.2 N m; Deep bin, 120 mm high, OLGA Rail: 1 of 24 over, highest 4.7 N m."
+      }
+     ]
     },
     {
      "key": "tray",
@@ -655,13 +742,19 @@
      "page": "docs/results/picking.md",
      "anchor": "how-well-does-olga-rail-pick-small-parts-from-a-tray",
      "question": "How well does OLGA Rail pick small parts from a tray?",
-     "state": "older parts",
+     "state": "earlier parts and program",
      "states": {
-      "rail": "older parts"
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "480 of 480 parts moved",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_tray_light.svg",
+       "dark": "docs/results/img/picking_tray_dark.svg",
+       "alt": "480 of 480 small parts were moved. nut 100 percent, pin3 100 percent, dowel 100 percent, spacer 100 percent, key 100 percent, chip 100 percent, cube8 100 percent, bushing 100 percent, led 100 percent, clip 100 percent, magnet 100 percent, plate 100 percent."
+      }
+     ]
     },
     {
      "key": "long_fingers",
@@ -669,14 +762,20 @@
      "page": "docs/results/picking.md",
      "anchor": "do-longer-fingers-pick-more",
      "question": "Do longer fingers pick more?",
-     "state": "still to do",
+     "state": "short trial",
      "states": {
-      "link": "still to do",
-      "rail": "still to do"
+      "link": "short trial",
+      "rail": "short trial"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "OLGA Link +1.2 parts per run (deep bin), OLGA Rail +1.6 parts per run (deep bin), OLGA Link +0.1 parts per run (400 x 300), OLGA Rail +1.1 parts per run (400 x 300)",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_long_fingers_light.svg",
+       "dark": "docs/results/img/picking_long_fingers_dark.svg",
+       "alt": "Fingers of 80 mm help only in some cases. Deep bin, 120 mm high, OLGA Link: +1.2 parts per run; Deep bin, 120 mm high, OLGA Rail: +1.6 parts per run; Box 400 x 300 x 120 mm, OLGA Link: +0.1 parts per run; Box 400 x 300 x 120 mm, OLGA Rail: +1.1 parts per run."
+      }
+     ]
     },
     {
      "key": "hand_model_checks",
@@ -689,8 +788,8 @@
       "link": "older parts",
       "rail": "older parts"
      },
-     "answer": "final run still to do",
-     "older": false,
+     "answer": "OLGA Link 11 of 13 checks and OLGA Rail 13 of 13 checks",
+     "older": true,
      "charts": []
     },
     {
@@ -699,14 +798,20 @@
      "page": "docs/results/picking.md",
      "anchor": "would-other-finger-shapes-pick-more",
      "question": "Would other finger shapes pick more?",
-     "state": "older parts",
+     "state": "earlier parts and program",
      "states": {
-      "link": "older parts",
-      "rail": "older parts"
+      "link": "earlier parts and program",
+      "rail": "earlier parts and program"
      },
-     "answer": "final run still to do",
-     "older": false,
-     "charts": []
+     "answer": "OLGA Link +0.5 parts per run with v1, OLGA Link +0.8 parts per run with v2, OLGA Rail +0.8 parts per run with v1, OLGA Rail +0.2 parts per run with v2",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/picking_other_fingers_light.svg",
+       "dark": "docs/results/img/picking_other_fingers_dark.svg",
+       "alt": "Older finger shapes against the finger of that time: OLGA Link, v1: +0.5 parts per run; OLGA Link, v2: +0.8 parts per run; OLGA Rail, v1: +0.8 parts per run; OLGA Rail, v2: +0.2 parts per run."
+      }
+     ]
     }
    ]
   },
@@ -904,13 +1009,19 @@
      "page": "docs/results/control_and_electronics.md",
      "anchor": "how-hard-is-the-first-touch",
      "question": "How hard is the first touch?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "both": "older parts"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "10 N asked, closing with 100 mm/s: OLGA Link 21 N, OLGA Rail 24 N",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/contact_peak_light.svg",
+       "dark": "docs/results/img/contact_peak_dark.svg",
+       "alt": "Highest force at the first touch when 10 N are asked. Fingers close with 25 mm/s: OLGA Link 10.3 N, OLGA Rail 10.4 N; Fingers close with 50 mm/s: OLGA Link 12.4 N, OLGA Rail 14.0 N; Fingers close with 100 mm/s: OLGA Link 20.9 N, OLGA Rail 24.4 N."
+      }
+     ]
     },
     {
      "key": "force_asked",
@@ -918,13 +1029,19 @@
      "page": "docs/results/control_and_electronics.md",
      "anchor": "does-the-hand-grip-as-hard-as-we-ask",
      "question": "Does the hand grip as hard as we ask?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "both": "older parts"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "10 N asked: OLGA Link 10.4 N, OLGA Rail 10.5 N",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/force_asked_light.svg",
+       "dark": "docs/results/img/force_asked_dark.svg",
+       "alt": "10 N asked: OLGA Link gives 10.4 N, OLGA Rail gives 10.5 N."
+      }
+     ]
     },
     {
      "key": "brake",
@@ -932,12 +1049,12 @@
      "page": "docs/results/control_and_electronics.md",
      "anchor": "what-does-the-brake-on-the-board-do-when-the-power-goes-away",
      "question": "What does the brake on the board do when the power goes away?",
-     "state": "final",
+     "state": "older parts",
      "states": {
-      "both": "final"
+      "both": "older parts"
      },
      "answer": "it slows the fingers from 969 to 63 mm/s",
-     "older": false,
+     "older": true,
      "charts": [
       {
        "light": "docs/results/img/brake_speed_light.svg",
@@ -957,11 +1074,11 @@
      "page": "docs/results/control_and_electronics.md",
      "anchor": "is-the-board-drawn-without-a-mistake",
      "question": "Is the board drawn without a mistake?",
-     "state": "still to do",
+     "state": "final",
      "states": {
-      "both": "still to do"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "52 of 52 checks passed",
      "older": false,
      "charts": []
     },
@@ -969,15 +1086,21 @@
      "key": "firmware_tests",
      "group": "control_and_electronics",
      "page": "docs/results/control_and_electronics.md",
-     "anchor": "does-the-control-program-do-what-it-should",
-     "question": "Does the control program do what it should?",
-     "state": "still to do",
+     "anchor": "do-the-programs-do-what-they-should",
+     "question": "Do the programs do what they should?",
+     "state": "final",
      "states": {
-      "both": "still to do"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "395 of 395 tests passed",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/software_tests_light.svg",
+       "dark": "docs/results/img/software_tests_dark.svg",
+       "alt": "All 395 tests passed. registers: 26; PC: geometry, frames, gripper: 153; UR: 88; Dobot: 79; firmware: homing: 17; firmware: parking: 9; firmware: parts: 15; firmware: registers: 8."
+      }
+     ]
     },
     {
      "key": "working_day",
@@ -985,11 +1108,11 @@
      "page": "docs/results/control_and_electronics.md",
      "anchor": "does-the-software-get-through-a-whole-day",
      "question": "Does the software get through a whole day?",
-     "state": "still to do",
+     "state": "final",
      "states": {
-      "both": "still to do"
+      "both": "final"
      },
-     "answer": "final run still to do",
+     "answer": "yes, both programs agree",
      "older": false,
      "charts": []
     },
@@ -999,14 +1122,25 @@
      "page": "docs/results/control_and_electronics.md",
      "anchor": "do-the-models-for-robot-programs-move-like-the-hands",
      "question": "Do the models for robot programs move like the hands?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "link": "older parts",
-      "rail": "older parts"
+      "link": "final",
+      "rail": "final"
      },
-     "answer": "final run still to do",
+     "answer": "OLGA Link: 31 of 31 checks passed, OLGA Rail: 30 of 30 checks passed",
      "older": false,
-     "charts": []
+     "charts": [
+      {
+       "light": "docs/results/img/robot_models_link_light.svg",
+       "dark": "docs/results/img/robot_models_link_dark.svg",
+       "alt": "Model of OLGA Link: all 31 checks passed. Largest difference between asked and simulated force: part of 10 mm 1.2 N; part of 50 mm 0.4 N; part of 100 mm 0.3 N; part of 130 mm 0.3 N. Limit 5 N."
+      },
+      {
+       "light": "docs/results/img/robot_models_rail_light.svg",
+       "dark": "docs/results/img/robot_models_rail_dark.svg",
+       "alt": "Model of OLGA Rail: all 30 checks passed. Largest difference between asked and simulated force: part of 10 mm 0.0 N; part of 50 mm 0.0 N; part of 100 mm 0.0 N; part of 130 mm 0.0 N. Limit 5 N."
+      }
+     ]
     }
    ]
   }

@@ -1,4 +1,4 @@
-"""Drive half of the table of OLGA Link, owner DRIVE: motor, motor plate, cam, arms, levers, springs, knuckles, pins, roller and tip bearings. Joined in table.py"""
+"""Drive half of the table of OLGA Link: motor, motor plate, cam, arms, levers, springs, knuckles, pins, roller and tip bearings. Joined in table.py"""
 import math
 
 import params as P
@@ -130,4 +130,4 @@ FITS = [
     ('dowel_8x12', 'Lever Cover *', 'the cover sits on the pin'),
 ]
 DRAW = {}
-PARTS_D, CH_D, FITS_D = PARTS, CH, FITS                                  # the names of the task sheet
+PARTS_D, CH_D, FITS_D = PARTS, CH, FITS                                  # table.py joins both halves by these names

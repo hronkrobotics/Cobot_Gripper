@@ -1,4 +1,4 @@
-"""Order names of the bought parts in rail/step. Pure Python, so the table can read it inside Fusion too. Owner RAIL DRIVE."""
+"""Order names of the bought parts in rail/step. Pure Python, so the table can read it inside Fusion too."""
 import params as P
 
 _h = P.RACK_HOLES

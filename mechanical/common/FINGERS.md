@@ -5,7 +5,7 @@ Designed, not built. All numbers are calculated, not measured. The CAD is `finge
 | Finger | Use it for | Force limit, per finger |
 |---|---|---|
 | Hard, 62 mm | Exact picking, small parts, heavy parts, flat parts, full bins | 100 N for short, 80 N for a long hold |
-| Hard, 80 mm | The same, 18 mm more reach | 100 N for short, 80 N for a long hold |
+| Hard, 80 mm | The same, 18 mm more reach | 79 N, above that its foot begins to lift at the front |
 | Soft, 62 mm | Round, soft or odd parts up to about 40 mm. The finger bends and has three fins | 40 N, better 30 N |
 
 All fingers fit both grippers. Left and right are the same part. The hard and the soft 62 mm finger have the same tip height, so a taught point stays right.
@@ -97,7 +97,7 @@ The bold numbers come from the drawn part with its solid foot (`compare_final.py
 
 **What it does worse.** It wraps less than the 75 mm finger (9 against 45 degrees on a 40 mm bar), its middle is stiffer, and with the grip force kept it holds 1 to 2 N less on 20 and 40 mm bars.
 
-- The owner's first finger, in the same calculation, starts to slide later: 10.1 N on average, and 10 N on an 80 mm bar. But it uses 55 instead of 8 cm3 of soft plastic, is three times softer sideways (3.1 N per mm) and holds about the same with the grip force kept (11 to 12 N).
+- The soft finger of the first design, in the same calculation, starts to slide later: 10.1 N on average, and 10 N on an 80 mm bar. But it uses 55 instead of 8 cm3 of soft plastic, is three times softer sideways (3.1 N per mm) and holds about the same with the grip force kept (11 to 12 N).
 - **Not for bars over about 60 mm.** The solid foot stands 5.4 mm further forward than the wall. With 2 mm of finger below them, thicker bars rest on the foot. They come loose at once and are first pushed out with 2 N (80 mm) to 5 N (70 mm). Only after 12 to 17 mm of sliding the finger holds 10 N. Use the hard finger for them and for flat parts.
 - Bars of 50 and 60 mm still sit on the soft wall. They start to slide at 9 and 7 N.
 - From the pad plane to its back it is 9 mm deep near the tip and 18.5 mm deep 17 mm lower down (hard finger: 7.3 and 9.2 mm). In a full bin the hard finger gets in much better.

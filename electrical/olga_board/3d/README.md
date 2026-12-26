@@ -95,7 +95,7 @@ python fit_hands.py link    # about three minutes, and again with rail. Also aft
 * `--board FOLDER` takes another board folder. The files then go into its own `3d` folder, and `mechanical` stays as it is unless you add `--cad-files`.
 * `--no-cad-files` leaves `mechanical` alone.
 * A package without a shape is drawn as a pink block, and the script says so. Add it in `olga_parts.py`.
-* The model of the [Seeed XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip) is not in this repository. Put it into `_media_in/cad/seeed_xiao_esp32s3/x/XIAO-ESP32S3 v2.step`, or into another folder and add `--cad FOLDER`.
+* The model of the [Seeed XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip) is not in this repository. Put it into a folder of your own as `seeed_xiao_esp32s3/x/XIAO-ESP32S3 v2.step` and add `--cad FOLDER`.
 
 **Do not pass on** `olga_board.step` and `olga_board.glb`: they contain Seeed's model, and Seeed states no license for it. Git ignores both files. The two `_light` files are free to use.
 

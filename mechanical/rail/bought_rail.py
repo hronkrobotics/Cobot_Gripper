@@ -1,5 +1,5 @@
 """Bought parts of OLGA Rail that are not in common/step. Run once, writes step/*.step:  python bought_rail.py
-Owner RAIL DRIVE. Sizes from maker pages opened 2026-12-25, see bought_rail_names.py. Frames like common/bought_fasteners.py and common/bought_motion.py."""
+Sizes from maker pages opened 2026-12-25, see bought_rail_names.py. Frames like common/bought_fasteners.py and common/bought_motion.py."""
 import os
 import sys
 HERE = os.path.dirname(os.path.abspath(__file__))

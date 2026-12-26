@@ -4,11 +4,11 @@ The arm gripper of the OLGA family (Open Low-cost Gripper for Arms). Two paralle
 
 **Designed, not built, not tested.** Every number here is calculated, or it comes from a maker page. Build one slowly and tell us what was wrong.
 
-![closed](shots/closed.png)
+![OLGA Link, the arm gripper with its printed body, half open](../../docs/img/link_hero.jpg)
 
-| | | |
-|---|---|---|
-| ![half open](shots/half_open.png) | ![open](shots/open.png) | ![rear](shots/rear_iso.png) |
+| | |
+|---|---|
+| ![The cam and the levers, cut open](../../docs/img/link_drive_cut.jpg) | ![The closing springs, cut open](../../docs/img/link_springs_cut.jpg) |
 
 Words used here: the **front** is the side with the word OLGA, the **rear** the one with LINK and the cable. **Right** is the side of the USB window, whichever way you look.
 
@@ -17,7 +17,7 @@ Words used here: the **front** is the side with the word OLGA, the **rear** the 
 - **Cam.** A flat metal disc sits straight on the motor. It has two spiral grooves, one for each side. A small ball bearing on each inner arm runs in a groove. When the disc turns 262 degrees, both arms open to 140 mm, always by the same amount.
 - **Arms.** Each finger hangs on two parallel arms, so it stays upright all the way. It moves on an arc: the fingertip drops 20 mm between closed and 140 mm. The robot program must follow this.
 - **Springs.** One spring between the two arms of each side closes the hand. When the power is lost, it still holds with about 25 N.
-- **Careful: without power an open hand closes by itself.** It takes 0.1 to 0.3 s, with 240 mm/s per finger in the usual case and up to 1000 mm/s if the motor wires are cut (calculated). The board is meant to brake this to about 50 to 80 mm/s (simulated by the board team, not tested). Keep your fingers out.
+- **Careful: without power an open hand closes by itself.** It takes 0.1 to 0.3 s, with 240 mm/s per finger in the usual case and up to 1000 mm/s if the motor wires are cut (calculated). The board is meant to brake this to about 50 to 80 mm/s (simulated with the board, not tested). Keep your fingers out.
 - **Parking.** The last 5 degrees of the cam are round. There the hand stays open without power and without heat. Parking rests the motor, it does not protect your fingers. Before you reach in, put a block between the knuckles, 5 mm smaller than the opening. Then switch the power off. Then reach in.
 - **Body.** Two printed shells carry everything. They meet in one plane. The front is plain, no screws. All arms turn in ball bearings that sit in both shells.
 - **Foot.** A metal plate stays on the robot. The gripper goes over it and is held by four screws from the two narrow sides. Round each of them a small aluminum strip is glued into the shell, so the screw pulls on metal. OLGA Rail fits on the same plate, uses the same board, motor, cable and fingers.

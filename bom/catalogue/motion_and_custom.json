@@ -8,7 +8,7 @@
   "unit": "pc",
   "status": "required",
   "owner_has": true,
-  "use": "Drives both grippers. The owner has one motor, so it is bought only for a second gripper that stays built at the same time",
+  "use": "Drives both grippers. One motor is enough if you move it from one gripper to the other",
   "first": {
    "supplier": "CubeMars",
    "part_number": "AK45-10 V3.0 KV75",
@@ -22,7 +22,7 @@
    "shipping_text": "CubeMars policy page: US$30 below US$100, US$20 for US$100 to 199.99, free from US$200 (regular areas, not remote); processing 1 to 5 business days, delivery 7 to 15 business days, UPS or DHL. Duty and tax are extra",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, options tried"
+   "checked": "page opened twice, options tried"
   },
   "second": null,
   "other": [
@@ -59,7 +59,7 @@
    }
   ],
   "drawing": "https://www.cubemars.com/data/cms/202612/ak45-10-v3-0-kv75-2d-drawing.pdf",
-  "notes": "One motor and one RUBIK LINK together: US$177.80 + US$20 shipping = US$197.80 (about C$284) before tax. Two motors pass US$200 and ship free. No reseller with stock was found. Only the CAN FD driver board can be ordered today. The CubeMars V4 manual (22 December 2026, for motors with CAN FD) says that the board does CAN and CAN FD, that CAN FD frames are used only when the data rate is set above 1 Mbit/s, and that the servo mode ids and 8 byte frames are as in V3. The ESP32-S3 reads CAN FD frames as errors, so set the bus to 1 Mbit/s once with the RUBIK LINK (MO02). The rate set at the factory is not stated: ask CubeMars before ordering. No matching V3.0 motor was found on AliExpress. Look at the driver label of the motor that the owner has: CAN or CAN FD.",
+  "notes": "One motor and one RUBIK LINK together: US$177.80 + US$20 shipping = US$197.80 (about C$284) before tax. Two motors pass US$200 and ship free. No reseller with stock was found. Only the CAN FD driver board can be ordered today. The CubeMars V4 manual (22 December 2026, for motors with CAN FD) says that the board does CAN and CAN FD, that CAN FD frames are used only when the data rate is set above 1 Mbit/s, and that the servo mode ids and 8 byte frames are as in V3. The ESP32-S3 reads CAN FD frames as errors, so set the bus to 1 Mbit/s once with the RUBIK LINK (MO02). The rate set at the factory is not stated: ask CubeMars before ordering. No matching V3.0 motor was found on AliExpress. If you have a motor already, look at the label of its driver: CAN or CAN FD.",
   "counts_today": {
    "link": 1,
    "rail": 1,
@@ -67,7 +67,7 @@
    "ur20_ur30_adapter": 0
   },
   "drawing_2": "https://www.cubemars.com/data/cms/202612/ak-akh-series-robotic-actuator-v4-driver-software-user-manual-new-en.pdf",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "",
@@ -76,7 +76,7 @@
   "name": "RUBIK LINK V3.0 setup adapter",
   "spec": "USB adapter for the serial port of AK V3.0 motors, with CubeMars TOOL V3.0; 73.8 x 23.6 x 14.5 mm, 14 g",
   "unit": "pc",
-  "status": "tool",
+  "status": "required",
   "owner_has": false,
   "use": "Needed once per motor to set the CAN id, and the bus rate of a new CAN FD motor. One adapter does every motor",
   "first": {
@@ -92,7 +92,7 @@
    "shipping_text": "CubeMars policy page: US$30 below US$100, US$20 for US$100 to 199.99, free from US$200 (regular areas, not remote); processing 1 to 5 business days, delivery 7 to 15 business days, UPS or DHL. Duty and tax are extra",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer"
+   "checked": "page opened twice"
   },
   "second": null,
   "other": [
@@ -111,7 +111,7 @@
     "link": "https://www.aliexpress.com/item/1005012569589354.html",
     "price": 100.99,
     "currency": "CAD",
-    "stock_text": "item page opened by the checking buyer, stock not noted",
+    "stock_text": "item page opened, stock not noted",
     "date": "2026-12-25",
     "seen": true,
     "note": "DO NOT BUY: this is version V2.0, not for V3.0 motors",
@@ -119,11 +119,11 @@
    }
   ],
   "drawing": "https://www.cubemars.com/product/rubik-link-v-3-0.html",
-  "notes": "Alone it costs US$21.90 + US$30 shipping = US$51.90 (about C$74), so order it together with other CubeMars parts. Whether the owner already has one is not known: ask first. The CubeMars FAQ (https://www.cubemars.com/faq) says serial communication tools can be used in place of the older R-LINK; not proven for V3.0. No V3.0 adapter was found on AliExpress. The size is on the product page (73.8 x 23.6 x 14.5 mm), there is no separate drawing file.",
+  "notes": "Alone it costs US$21.90 + US$30 shipping = US$51.90 (about C$74), so order it together with other CubeMars parts. The CubeMars FAQ (https://www.cubemars.com/faq) says serial communication tools can be used in place of the older R-LINK; not proven for V3.0. No V3.0 adapter was found on AliExpress. The size is on the product page (73.8 x 23.6 x 14.5 mm), there is no separate drawing file.",
   "qty_link": 1,
   "qty_rail": 1,
   "shared_between_grippers": true,
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "",
@@ -148,7 +148,7 @@
    "shipping_text": "CubeMars policy page: US$30 below US$100, US$20 for US$100 to 199.99, free from US$200 (regular areas, not remote); processing 1 to 5 business days, delivery 7 to 15 business days, UPS or DHL. Duty and tax are extra",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, option clicked"
+   "checked": "page opened twice, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -163,15 +163,15 @@
    "shipping_text": "Choice item, free only above the Choice order minimum shown at checkout",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, option clicked",
+   "checked": "page opened twice, option clicked",
    "warning": "The page opens on \"XT30PB Male\" (C$2.79), the wrong gender. The loose plug \"XT30 (2+2) Female\" is C$2.89 and must be soldered"
   },
   "other": [],
   "drawing": "https://atta.szlcsc.com/upload/public/pdf/source/20240112/A815AE62CB016131F8636555ECBDABF7.pdf",
-  "notes": "The model list on the page does not name AK45-10 V3.0; the plug type is the same. That the owner still has the cables from the motor box is assumed. The drawing is for the socket on the motor, XT30PW(2+2)-M. The drawing link answers, its content was not read again by the checking buyer.",
+  "notes": "The model list on the page does not name AK45-10 V3.0; the plug type is the same. We assume that you still have the cables from the box of the motor. The drawing is for the socket on the motor, XT30PW(2+2)-M. The drawing link answers, its content was not read again.",
   "qty_link": 0,
   "qty_rail": 0,
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "mgn9_rail_150, mgn9c",
@@ -196,7 +196,7 @@
    "shipping_text": "at checkout only; processed within 2 business days, ships from Oregon, USA; import duty may apply",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer",
+   "checked": "page opened twice",
    "sale_price": 22.5,
    "sale_text": "XMAS 2026 10%"
   },
@@ -213,7 +213,7 @@
    "shipping_text": "free, delivery 9 to 18 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, both options clicked",
+   "checked": "page opened twice, both options clicked",
    "warning": "The page opens on \"Only 1PCS carriage\" (C$12.56), a block WITHOUT rail. Pick 150mm + MGN9C"
   },
   "other": [
@@ -262,7 +262,7 @@
    }
   ],
   "drawing": "https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf",
-  "notes": "First choice for one gripper: 4 sets = C$100 (C$90 on sale) + shipping, two rails left over. Second choice: 2 sets + 2 loose blocks from the same page (MO05) = C$54.32 with free shipping, about half the price; 4 full sets there = C$58.40. Buy all from one seller; do not mix makers. The HIWIN catalog (tables 3.79 and 3.81, read earlier by the project, not by this buyer) is the drawing for size only, clones have no own datasheet. HIWIN classes: ZF 4 to 10 um play, Z0 0 to 3 um play, Z1 light preload. Two blocks per rail make the class nearly unimportant for play, and Z1 drags more on a printed base. Measure the first hole: the CAD has 8 holes, first hole 5 mm from the end; a 7 hole rail with 15 mm ends also exists. DigiKey has none; the McMaster 9 mm rails do not take these blocks. West3D: 8 holes counted on the photo, not measured. The HIWIN catalog link answers, the tables were not read again by the checking buyer.",
+  "notes": "First choice for one gripper: 4 sets = C$100 (C$90 on sale) + shipping, two rails left over. Second choice: 2 sets + 2 loose blocks from the same page (MO05) = C$54.32 with free shipping, about half the price; 4 full sets there = C$58.40. Buy all from one seller; do not mix makers. The HIWIN catalog (tables 3.79 and 3.81, read earlier, not again for this list) is the drawing for size only, clones have no own datasheet. HIWIN classes: ZF 4 to 10 um play, Z0 0 to 3 um play, Z1 light preload. Two blocks per rail make the class nearly unimportant for play, and Z1 drags more on a printed base. Measure the first hole: the CAD has 8 holes, first hole 5 mm from the end; a 7 hole rail with 15 mm ends also exists. DigiKey has none; the McMaster 9 mm rails do not take these blocks. West3D: 8 holes counted on the photo, not measured. The HIWIN catalog link answers, the tables were not read again.",
   "counts_today": {
    "link": 0,
    "rail": 2,
@@ -280,7 +280,7 @@
     "second": 2
    }
   },
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "",
@@ -305,7 +305,7 @@
    "shipping_text": "free, delivery about 9 to 18 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, option clicked"
+   "checked": "page opened twice, option clicked"
   },
   "second": {
    "supplier": "AliExpress",
@@ -320,7 +320,7 @@
    "shipping_text": "free, delivery 10 to 19 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, option clicked",
+   "checked": "page opened twice, option clicked",
    "warning": "Another block family (green and red caps, HIWIN look) than the rail of MO04. The two makers may not fit together. The page opens on MGN7H (C$17.78)"
   },
   "other": [
@@ -339,7 +339,7 @@
   "notes": "Move a block only over a plastic dummy rail, or the balls fall out. No preload class stated. Two pieces cost C$25.12. The old lot of 2 is C$6.74 cheaper but it breaks the rule not to mix makers. The drawing is for size only.",
   "qty_link": 0,
   "qty_rail": 2,
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "rack_m1_78",
@@ -364,7 +364,7 @@
    "shipping_text": "US$7.29 estimated to Canada for this line alone, Global Standard Direct Line, 8 to 12 business days",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, code built again, A 6.6 refused by the page"
+   "checked": "page opened twice, code built again, A 6.6 refused by the page"
   },
   "second": {
    "supplier": "AliExpress",
@@ -379,19 +379,19 @@
    "shipping_text": "C$6.20, delivery 4 to 10 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, option clicked",
+   "checked": "page opened twice, option clicked",
    "warning": "Bar without holes; the option with holes was grayed out. It must be cut to 78 mm and drilled in hardened steel, so only when JLCMC cannot deliver. The page opens on 10x10x500 (C$23.38), which is 2 mm too low"
   },
   "other": [],
   "drawing": "https://jlcmc.com/product/s/C06/CALB/straight-rack",
-  "notes": "The CAD holes A6.6 B31 C33 CANNOT be ordered: the page takes whole millimeters only. Proposed code: 7 / 32 / 32, the jaw holes move to x -66.56, -34.56, -2.56 (now -67, -36, -3). Checked in the CAD solid: at the new places there is at least 1 mm of metal all round the 2.5 mm holes. The designer must decide. L78-A8-B31-C31 and L78-A9-B32-C30 cost the same. The JLCMC drawing DOES show where the teeth start: the end lies in a tooth gap, the first tooth is 1.57 mm (half a pitch) from the end. The CAD has 1.30 mm, so the teeth stand about 0.27 mm off the CAD. Which end is the reference is not stated, the other end has about 1.03 mm. The same shift on both jaws only moves the zero angle of the motor; order both racks together. The counterbores let each rack fit only one way round. A is measured from the end, B and C from hole to hole. The PDF drawing 19.CALB is shown on the page; the hole sizes come from its table for module 1.",
+  "notes": "The page takes whole millimeters only. The holes in the CAD follow this code, 7 / 32 / 32: x -66.56, -34.56, -2.56. In the CAD there is at least 1 mm of metal all round the 2.5 mm holes of the jaw. L78-A8-B31-C31 and L78-A9-B32-C30 cost the same. The JLCMC drawing DOES show where the teeth start: the end lies in a tooth gap, the first tooth is 1.57 mm (half a pitch) from the end. The CAD has 1.30 mm, so the teeth stand about 0.27 mm off the CAD. Which end is the reference is not stated, the other end has about 1.03 mm. The same shift on both jaws only moves the zero angle of the motor; order both racks together. The counterbores let each rack fit only one way round. A is measured from the end, B and C from hole to hole. The PDF drawing 19.CALB is shown on the page; the hole sizes come from its table for module 1.",
   "counts_today": {
    "link": 0,
    "rail": 2,
    "camera_mount": 0,
    "ur20_ur30_adapter": 0
   },
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "pinion_m1_24_b12",
@@ -416,7 +416,7 @@
    "shipping_text": "US$6.23 estimated to Canada for this line alone, Global Standard Direct Line, 8 to 12 business days",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, code built again"
+   "checked": "page opened twice, code built again"
   },
   "second": {
    "supplier": "AliExpress",
@@ -431,7 +431,7 @@
    "shipping_text": "C$8.34, delivery 8 to 17 January 2027",
    "date": "2026-12-25",
    "seen": true,
-   "checked": "page opened again by the checking buyer, option clicked",
+   "checked": "page opened twice, option clicked",
    "warning": "Has a keyway, hardness is not stated and the bore tolerance is not stated. Measure the bore before bonding. The page opens on 12 teeth, bore 5 (C$7.29)"
   },
   "other": [
@@ -440,10 +440,10 @@
     "link": null,
     "price": 12.83,
     "currency": "USD",
-    "stock_text": "not checked by this buyer",
+    "stock_text": "not checked",
     "date": "2026-12-25",
     "seen": false,
-    "note": "SSA1-24, bore 8 plain: must be bored to 12. No page was opened by either buyer, so do not use this price"
+    "note": "SSA1-24, bore 8 plain: must be bored to 12. No page was opened, so do not use this price"
    }
   ],
   "drawing": "https://jlcmc.com/product/s/C06/CCLD/standard-spur-gear-pressure-angle-20-module-1",
@@ -454,7 +454,7 @@
    "camera_mount": 0,
    "ur20_ur30_adapter": 0
   },
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Robot Plate",
@@ -479,7 +479,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 18,
    "price_likely": 35,
@@ -521,7 +521,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Hub",
@@ -546,7 +546,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 12,
    "price_likely": 30,
@@ -588,7 +588,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Jaw",
@@ -613,7 +613,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 28,
    "price_likely": 50,
@@ -639,7 +639,7 @@
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. Tight sizes: see the frames on the drawing, among them the plate 5.2 +/-0.05, the finger seat and the holes of the two blocks (0.1 to each other)",
   "finish": "bead blast + black anodize (mat), hard anodize black, natural, none. Bead blasting must be chosen, it is not included in plain anodizing",
-  "local_3_axis": "Vice, 3 set-ups, stock 110 x 40 x 24: lower side with a long 6 mm cutter 22 deep, upper side, inner side with 5 mm cutter for the windows. The best candidate for the owner's mill, it is the dearest Rail part",
+  "local_3_axis": "Vice, 3 set-ups, stock 110 x 40 x 24: lower side with a long 6 mm cutter 22 deep, upper side, inner side with 5 mm cutter for the windows. If you have a mill, make this one yourself: it is the dearest Rail part",
   "print_petcf": "Yes, for a motion and fit trial with low force. Not for load: the FEM gives 115 MPa at 100 N, printed PET-CF is allowed 16 for a short time",
   "price_basis": [
    "JLCCNC home page: CNC milling from US$5.00, 3 days; sheet metal starting at US$0.4, 2 days: https://jlccnc.com/",
@@ -655,7 +655,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Cam Disc",
@@ -680,7 +680,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 40,
    "price_likely": 80,
@@ -722,7 +722,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Lever Plate Right, Lever Plate Left",
@@ -747,7 +747,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 12,
    "price_likely": 22,
@@ -789,7 +789,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Motor Plate (Link)",
@@ -814,7 +814,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 5,
    "price_likely": 14,
@@ -848,7 +848,7 @@
    "Yeyuan list 25 July 2026, 1 to 10 pcs: 6061 simple 5 to 25, medium 25 to 80, complex 80 to 250+; 7075 6 to 30, 30 to 100, 100 to 300+; anodize +1 to 5, hard anodize +3 to 8 per part; 0.01 mm +20 to 100 %: https://yeyuancnc.com/pricing/",
    "SendCutSend: small laser cut 5052 part US$19.51; 5052 0.125 inch 4 x 3.25 inch with bends, countersinks and anodize US$45.87 for one, 11.36 at 100: https://sendcutsend.com/pricing/ and https://sendcutsend.com/services/anodizing/"
   ],
-  "notes": "The CAD says 6061, the sheet service has only 5052. 5052 is enough here in the view of this buyer, the designer must confirm.",
+  "notes": "The sheet service has only 5052. The drawing allows 5052 and 6061.",
   "counts_today": {
    "link": 1,
    "rail": 0,
@@ -856,7 +856,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Motor Plate (Rail)",
@@ -881,7 +881,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 5,
    "price_likely": 12,
@@ -915,7 +915,7 @@
    "Yeyuan list 25 July 2026, 1 to 10 pcs: 6061 simple 5 to 25, medium 25 to 80, complex 80 to 250+; 7075 6 to 30, 30 to 100, 100 to 300+; anodize +1 to 5, hard anodize +3 to 8 per part; 0.01 mm +20 to 100 %: https://yeyuancnc.com/pricing/",
    "SendCutSend: small laser cut 5052 part US$19.51; 5052 0.125 inch 4 x 3.25 inch with bends, countersinks and anodize US$45.87 for one, 11.36 at 100: https://sendcutsend.com/pricing/ and https://sendcutsend.com/services/anodizing/"
   ],
-  "notes": "Same CAD name as the Link plate but a different part: give them two names before ordering. The motor bore is 38.4 here and 38.6 in the Link plate: one number for both would be simpler, the designer decides.",
+  "notes": "Same CAD name as the Link plate but a different part: give them two names before ordering. The motor bore is 38.4 here and 38.6 in the Link plate, so they are not the same plate.",
   "counts_today": {
    "link": 0,
    "rail": 1,
@@ -923,7 +923,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Deck",
@@ -948,7 +948,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 3,
    "price_likely": 10,
@@ -990,7 +990,7 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "UR Adapter",
@@ -1015,7 +1015,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 28,
    "price_likely": 50,
@@ -1057,7 +1057,7 @@
    "ur20_ur30_adapter": 1
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  },
  {
   "cad": "Foot Strip",
@@ -1082,7 +1082,7 @@
    "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
    "date": "2026-12-25",
    "seen": false,
-   "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
+   "checked": "supplier pages opened twice; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
    "price_low": 1,
    "price_likely": 2.5,
@@ -1124,6 +1124,6 @@
    "ur20_ur30_adapter": 0
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
-  "checked_by_second_buyer": "2026-12-25"
+  "checked_again": "2026-12-25"
  }
 ]

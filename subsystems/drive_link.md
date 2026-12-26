@@ -119,8 +119,8 @@ Force per finger in N, motor and springs together:
 | Motor | CubeMars AK45-10, lies across the hand |
 | Full stroke with our firmware | opens in <!--=link.open_time_s-->0.6<!--/--> s, closes in <!--=link.close_time_s-->1.1<!--/--> s |
 | Opening against the springs | up to 1.65 N m |
-| Fingertip gives way under 50 N grip | <!--=link.give_grip_50N_mm-->0.62<!--/--> mm in the middle of the pad, without shells and finger. All parts together, at the tip: up to <!--=fea.link_give_grip_50N_mm-->2.4<!--/--> mm. About half of that is the small tilt of the pivot bearings, an estimate |
-| Fingertip gives way under 50 N from the side | up to <!--=fea.link_give_side_50N_mm-->1.53<!--/--> mm |
+| Fingertip gives way under 50 N grip | <!--=link.give_grip_50N_mm-->0.67<!--/--> mm in the middle of the pad, without shells, finger and tilting bearings. All parts together, at the very tip: up to <!--=fea.link_give_grip_50N_mm-->2.17<!--/--> mm. A large part of that is the small tilt of the pivot bearings, an estimate |
+| Fingertip gives way under 50 N from the side | up to <!--=fea.link_give_side_50N_mm-->1.68<!--/--> mm |
 | Height of the fingertip | <!--=link.tip_closed_mm-->230.8<!--/--> mm closed, <!--=link.tip_open_mm-->211.1<!--/--> mm open |
 | Wait open for a long time | parked, or at <!--=link.wait_opening_mm-->60<!--/--> mm or less |
 
@@ -139,7 +139,7 @@ The two hard wishes were no play and an open hand that needs no power. A cam giv
 | Crosshead on a screw | the springs came out too weak, too soft |
 | Crank | grip only 34 to 60 N, uneven over the opening |
 
-<!-- source: mechanical/design/one_shape, L1 to L4 and judges -->
+<!-- source: docs/studies/bodies.md, L1 to L4 -->
 
 ## Limits, and what gives way first
 

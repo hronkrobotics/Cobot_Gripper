@@ -1,0 +1,29 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{110mm}
+\subsection{Does OLGA Rail go together when no size is exact?}\label{rec:rail_fits}
+
+\textbf{Answer:} 11 of 12 places are right in 95 of 100 hands or more. Work by hand: Gear runs true. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_rail_fits}\captionof{figure}{OLGA Rail: 5 of 12 places missed too often, now 1. \statefinal}\label{fig:rail_fits}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+After the steps of the build guide most places fit, but 1 of 12 still misses too often and needs more work by hand. Without the new sizes and these steps the worst place was ``Gear runs true'': 49~\% missed. Now it is 5.1~\%.
+
+\begin{itemize}
+\item \textbf{Gear runs true:} 5.1~\% of the hands still miss. What to do: \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/rail/BUILD.md\#step-4-motor-unit}{Step 4}: pointer on the teeth, 0.10 at most, best of three places. The limit was 0.05.
+\end{itemize}
+
+Tight, look at them on the bench: ``Jaw slides, rail with preload'' (4.7~\%), ``Teeth never press on each other'' (4.2~\%), ``Opens 140~mm or more'' (3~\%), ``Fingertips at the same height'' (0.78~\%), ``Closed stop leaves room to grip'' (0.37~\%) and ``Thick spring free of the gear'' (0.34~\%).
+\end{minipage}
+\par\vspace{6pt}
+
+\textbf{5 more places also need work.} They are not in the chart, because the hand works without them. The worst:
+
+\begin{itemize}
+\item For a rail with preload the maker wants a seat flat within 0.013~mm, and a printed one bends by up to 0.09~mm. Take the light rail without preload. 96~\% of the hands miss our goal.
+\item The printed seat of a rail bends by up to 0.09~mm, the maker of the rail wants 0.026 at most. Use ruler, sandpaper and foil, see \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/rail/BUILD.md\#step-2-rails}{step 2}. 78~\% of the hands miss our goal.
+\item When the springs do not press, a fingertip has 0.08 to 0.51~mm of play, and we want 0.3 at most. See the play of a fingertip. 43~\% of the hands miss our goal.
+\end{itemize}
+
+\textit{How far to trust it.} Good for finding the places that need care, weaker for the exact share. For printed PET-CF there are few published errors, so many limits are our own estimate. Print the test coupon and measure: your own numbers are better.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} All sizes that add up to a gap, a play or a force. \textit{Settings:} Errors of printing, of bought parts and of metal parts, \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/PROCESS.md}{each with its source}. Printed parts come from a printer that was tuned with the test coupon. \textit{Runs:} 100,000 random hands for each place, 60,000 for the teeth. \textit{Note on the state:} After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:rail_fits_0,tab:rail_fits_1,tab:rail_fits_2}.}

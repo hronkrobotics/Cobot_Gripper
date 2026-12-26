@@ -1,43 +1,107 @@
 # Print the parts
 
-The body, the arms and the fingers of both hands are printed. This page says with which printer, which plastic and which settings, and in which order.
+**Designed, not built yet.** You can print everything now. Times and grams come from the slicer, nobody has printed and measured the parts yet.
 
-> **Status: designed, not built, not tested.** Times and grams come from the slicer, the program that cuts a part into layers. Nobody has printed and measured the parts yet.
+**Printer:** any printer with a bed of 220 x 220 mm, a hardened nozzle of 0.4 mm and 280 °C. **Plastic:** PET-CF for the hard parts, TPU 95A for the soft ones.
 
-| | OLGA Link | OLGA Rail |
-|---|---|---|
-| Printed pieces | <!--=link.printed_pieces-->27<!--/--> | <!--=rail.printed_pieces-->19<!--/--> |
-| Time, all plates one after the other | <!--=link.print_h-->36<!--/--> h | <!--=rail.print_h-->27<!--/--> h |
-| PET-CF | <!--=link.print_petcf_g-->518<!--/--> g | <!--=rail.print_petcf_g-->393<!--/--> g |
-| TPU | <!--=link.print_tpu_g-->11<!--/--> g | <!--=rail.print_tpu_g-->10<!--/--> g |
+**Settings for PET-CF:** nozzle 280 °C, bed 85 °C, layers 0.2 mm, 5 walls, 100 % fill, fan off, no supports. They are already inside the files below. Dry the filament first, [12 hours for PET-CF](#dry-the-filament).
 
-**Settings:** [print_settings](print_settings/README.md) · **Test print:** [print_coupon](print_coupon/README.md) · **Optional parts:** [options](options/README.md) · **The script behind it:** [PRINTING.md](cadkit/PRINTING.md)
+**Print in this order:**
 
-## What to print first
+1. The test coupon of your hand, about an hour. It shows if your holes come out too small.
+2. The bench tools. You need them while you build.
+3. The plates with the small parts.
+4. The shells last. Measure your bearings (Link) or rails (Rail) before that.
 
-Do not start with the big shells. Small prints show the faults of the printer for a few grams.
+> [!WARNING]
+> Stay near a running printer, one plate runs for many hours. Put a smoke alarm in the room, and keep paper and cloth away from the printer.
 
-1. **Test coupon** of your hand, about an hour. It tells you if your holes come out small, and you practice inserts and glue on it.
-2. **One Hard Finger 62 and one TPU Pad 62.** Click the pad in and pull on it. This tests both plastics.
-3. **Bench tools** of your hand. They are listed on the build pages of [OLGA Link](link/BUILD.md#print-these-bench-tools-first) and [OLGA Rail](rail/BUILD.md#print-these-bench-tools-first).
-4. **The other small parts.**
-5. **The shells last.** Measure the bearings and rails you really got before that.
+## OLGA Link
 
-## Material
+**First the test coupon:** [print this plate](print_coupon/link/print/plates/plate_1_PET-CF_0.4.3mf), then [check your holes](print_coupon/README.md).
 
-| Plastic | For | Why this one |
-|---|---|---|
-| **PET-CF**, polyester with short carbon fibers | body, arms, hard fingers, bench tools | stiff, takes the heat of the motor, does not swell much in damp air |
-| **TPU 95A**, hard rubber | pads, caps, flaps, stops | grips well and does not wear off quickly |
-| **PEBA 90A**, softer rubber | only the optional Soft Finger 62 | springs back faster than TPU |
+Open a file in Flash Studio, Bambu Studio or Orca Slicer and print it.
 
-Carbon fiber wears a brass nozzle out in a few prints. It makes the holes wrong before you see it. Use a **hardened steel nozzle**, 0.4 mm. A 0.6 mm nozzle also works for the big parts and is faster.
+<!-- table link print_plates -->
+| Open this file | Parts on it | Plastic | Time | Filament |
+|---|---|---|---|---|
+| [Plate 1](link/print/plates/plate_1_PET-CF_0.4.3mf) | Back Shell, Knuckle Seat, Spring Tube, Centring Ring | PET-CF | 7 h 42 | 118 g |
+| [Plate 2](link/print/plates/plate_2_PET-CF_0.4.3mf) | Front Shell, 2 x Hard Finger 62 | PET-CF | 8 h 59 | 157 g |
+| [Plate 3](link/print/plates/plate_3_PET-CF_0.4.3mf) | Inner Arm Left, Outer Arm Left, Rear Door, Spring Post, Lever Cover Right, Lever Cover Left | PET-CF | 7 h 19 | 121 g |
+| [Plate 4](link/print/plates/plate_4_PET-CF_0.4.3mf) | Inner Arm Right, Outer Arm Right, Knuckle Seat, Spring Post, Spring Tube | PET-CF | 7 h 17 | 120 g |
+| [Plate 5](link/print/plates/plate_5_TPU_95A_0.4.3mf) | 2 x TPU Pad 62, Rim Guard, USB Flap, Cable Grommet, 4 x Pin Cap | TPU 95A | 1 h 25 | 10 g |
 
-Buy a second spool of PET-CF. One failed shell is enough to run out in the middle of a print. Amounts and prices: [parts list](../bom/README.md#printed-parts-and-filament).
+All plates one after the other: 32 h 42, 527 g.
 
-ASA-GF, a plastic with glass fibers, is a second choice for the body. It bends up at the corners more and smells, so it needs a closed printer and fresh air.
+<!-- /table -->
 
-<!-- source: mechanical/cadkit/PRINTING.md, Printers and materials -->
+**Bench tools**
+
+<!-- table link bench_plates -->
+| Open this file | Parts on it | Plastic | Time | Filament |
+|---|---|---|---|---|
+| [Plate 1](link/bench/print/plates/plate_1_PET-CF_0.4.3mf) | Spring Block | PET-CF | 5 h 02 | 70 g |
+| [Plate 2](link/bench/print/plates/plate_2_PET-CF_0.4.3mf) | Cam Trial | PET-CF | 2 h 32 | 41 g |
+| [Plate 3](link/bench/print/plates/plate_3_PET-CF_0.4.3mf) | Arm Jig | PET-CF | 1 h 23 | 20 g |
+| [Plate 4](link/bench/print/plates/plate_4_PET-CF_0.4.3mf) | Hold Block, Pin Gauge | PET-CF | 1 h 29 | 22 g |
+
+All plates one after the other: 10 h 26, 152 g.
+
+<!-- /table -->
+
+## OLGA Rail
+
+**First the test coupon:** [print this plate](print_coupon/rail/print/plates/plate_1_PET-CF_0.4.3mf), then [check your holes](print_coupon/README.md).
+
+Print the **Length Bar** before the shells and measure it: [bench tools of OLGA Rail](rail/BUILD.md#print-these-bench-tools-first). Print one Nose more than you need, to practice the inserts.
+
+<!-- table rail print_plates -->
+| Open this file | Parts on it | Plastic | Time | Filament |
+|---|---|---|---|---|
+| [Plate 1](rail/print/plates/plate_1_PET-CF_0.4.3mf) | Back Shell | PET-CF | 9 h 31 | 154 g |
+| [Plate 2](rail/print/plates/plate_2_PET-CF_0.4.3mf) | Front Shell | PET-CF | 9 h 20 | 152 g |
+| [Plate 3](rail/print/plates/plate_3_PET-CF_0.4.3mf) | 2 x Hard Finger 62 | PET-CF | 4 h 12 | 76 g |
+| [Plate 4](rail/print/plates/plate_4_PET-CF_0.4.3mf) | 2 x Nose, Centring Ring, 4 x Spring Plug | PET-CF | 0 h 54 | 10 g |
+| [Plate 5](rail/print/plates/plate_5_TPU_95A_0.4.3mf) | 2 x TPU Pad 62, USB Flap, Cable Grommet, 2 x Stop Closed, 2 x Stop Open | TPU 95A | 1 h 13 | 9 g |
+
+All plates one after the other: 25 h 09, 402 g.
+
+<!-- /table -->
+
+**Bench tools**
+
+<!-- table rail bench_plates -->
+| Open this file | Parts on it | Plastic | Time | Filament |
+|---|---|---|---|---|
+| [Plate 1](rail/bench/print/plates/plate_1_PET-CF_0.4.3mf) | Spring Stretcher, Length Bar, Rack Gauge | PET-CF | 1 h 21 | 21 g |
+
+All plates one after the other: 1 h 21, 21 g.
+
+<!-- /table -->
+
+Single files, to print a part again: `print/stl/` in the folder of each hand. Other fingers and an adapter for bigger robots: [options](options/README.md).
+
+---
+
+# Good to know
+
+## Print the test coupon first
+
+Every printer makes holes a little too small, and each one a different amount. In these hands 0.1 mm decides if a bearing fits. The coupon is one small print with pieces cut out of the real parts, in the same position on the bed. Each hand has its own.
+
+![Test coupon of OLGA Link: small pieces of the real parts with numbers, and a row of rings for the bearing](print_coupon/coupon_link.jpg)
+
+Print it with the same printer, nozzle, plastic and settings as the real parts. Let it cool. Then do three things:
+
+1. **Find your number.** Try a bearing (Link) or a dowel pin (Rail) in a row of holes. The first hole that takes it tells you which **X-Y hole compensation** to type into the slicer.
+2. **Try every piece.** Each number has a line in a table: what to put in, what is good, and what to do when it does not fit. The piece for the metal foot strip waits until the metal parts are here.
+3. **Practice inserts and glue.** You melt in the first inserts and glue the first bearing here, where a mistake costs a few cents.
+
+The files and all tables: **[print_coupon](print_coupon/README.md)**.
+
+After the coupon print one Hard Finger 62 and one TPU Pad 62. Click the pad in and pull on it. This tests both plastics.
+
+<!-- source: mechanical/print_coupon/README.md -->
 
 ## Dry the filament
 
@@ -47,7 +111,7 @@ Wet filament prints with bubbles and hairs, and the layers hold badly together. 
 |---|---|---|
 | PET-CF | 90 to 100 °C | 12 h |
 | TPU 95A | 65 °C | 6 h |
-| PEBA 90A | 70 to 75 °C | 6 to 8 h |
+| PEBA 90A, only for the optional Soft Finger | 70 to 75 °C | 6 to 8 h |
 
 Many filament dryers stop at 70 °C. For PET-CF use an oven with moving air and check its real temperature first. Do not dry in an oven that you use for food.
 
@@ -55,12 +119,10 @@ Many filament dryers stop at 70 °C. For PET-CF use an oven with moving air and 
 
 ## Printer and settings
 
-We plan for four Flashforge Adventurer 5M and one Bambu Lab A1. Any other printer with 220 x 220 mm of bed, a hardened nozzle and 280 °C can print the PET-CF parts.
+The files are made for a Flashforge Adventurer 5M (PET-CF) and a Bambu Lab A1 (TPU). For another printer load the [settings](print_settings/README.md) by hand: File, Import, Import configs.
 
-> **Stay near a running printer.** One plate runs for many hours. Put a smoke alarm in the room, and keep paper and cloth away from the printer.
-
-- **Adventurer 5M:** PET-CF. It is an open printer, and cold air bends the part. Close it with the enclosure kit of the printer maker or with a real printer enclosure. **Never use cloth, foam or cardboard.** They can catch fire at the hot nozzle or bed.
-- **A1:** TPU and PEBA. Feed them from the spool on the outside, not through the AMS lite. No fiber filament here, its nozzle is too soft.
+- **An open printer needs an enclosure for PET-CF,** cold air bends the part. Take the kit of the printer maker or a real printer enclosure. **Never use cloth, foam or cardboard.** They can catch fire at the hot nozzle or bed.
+- **TPU** goes in from the spool on the outside, not through a filament changer.
 
 | | PET-CF, strong | PET-CF, light | TPU 95A | PEBA 90A |
 |---|---|---|---|---|
@@ -73,15 +135,13 @@ We plan for four Flashforge Adventurer 5M and one Bambu Lab A1. Any other printe
 | Fill | 100 % | 40 %, gyroid | 100 % | 100 % |
 | Speed outside, inside | 40, 60 mm/s | 40, 60 mm/s | 25, 30 mm/s | 25, 30 mm/s |
 
-With the 0.6 mm nozzle take 0.3 mm layers and 4 walls. The strength of the hand is calculated for the strong print. With less fill or fewer walls these numbers no longer count.
-
-**The easy way:** open a file from `print/plates/` of your hand in Flash Studio (Flashforge) or Bambu Studio (A1). All settings are inside. To load the settings by hand, use File, Import, Import configs, and pick the files from [print_settings](print_settings/README.md).
+With a 0.6 mm nozzle take 0.3 mm layers and 4 walls. The strength of the hand is calculated for the strong print. With less fill or fewer walls these numbers no longer count.
 
 <!-- source: mechanical/print_settings, mechanical/cadkit/PRINTING.md -->
 
 ## How a part lies on the bed
 
-A printed part is weak between its layers. There it carries only half as much as along the layers: 8 instead of 16 MPa in our calculations. So the parts lie in the direction in which their load runs **along** the layers. The STL files are already turned the right way. Do not turn them.
+The files are already turned the right way. **Do not turn the parts.** A printed part is weak between its layers, it carries only half as much there. So the parts lie in the direction in which their load runs along the layers.
 
 | Part | Lies on | Why |
 |---|---|---|
@@ -91,87 +151,26 @@ A printed part is weak between its layers. There it carries only half as much as
 | Pads | the grip face | The rough bed gives the face its grip |
 | Nose, Spring Plug, small parts | as in the file | No supports, inserts in full plastic |
 
-No part of the hand needs supports. The Cam Trial of OLGA Link is a bench tool and does need them.
+Only the Cam Trial of OLGA Link, a bench tool, needs supports.
 
-**The shells are the hard ones.** They have the longest first layer, and PET-CF pulls the corners up when it cools. Clean the plate with alcohol while it is cold, and let it dry. Use a brim, close the [enclosure](#printer-and-settings), and let the part cool on the bed before you take it off.
+**The shells are the hard ones.** They have the longest first layer, and PET-CF pulls the corners up when it cools. Clean the plate with alcohol while it is cold, use a brim, and let the part cool on the bed before you take it off.
 
 <!-- source: 16 and 8 MPa: mechanical/cadkit/PRINTING.md. Directions: "up" in mechanical/link/print/parts.csv and mechanical/rail/print/parts.csv -->
 
-## Plates and times
-
-These tables are written by a script. The printer column says how to share the work between four Adventurer 5M and one A1. With one printer, print the plates in the order of the table.
-
-### OLGA Link
-
-<!-- table link print_plates -->
-| Plate | Printer | Parts | Nozzle | Material | Time | Grams |
-|---|---|---|---|---|---|---|
-| 1 | 5M no. 1 | 1 x Back Shell, 1 x Knuckle Seat, 1 x Spring Tube, 1 x Centring Ring | 0.4 | PET-CF | 7 h 42 | 118 |
-| 2 | 5M no. 1, later | 1 x Front Shell, 2 x Hard Finger 62 | 0.4 | PET-CF | 8 h 59 | 157 |
-| 3 | 5M no. 2 | 1 x Inner Arm Left, 1 x Outer Arm Left, 1 x Rear Door, 1 x Spring Post, 1 x Lever Cover Right, 1 x Lever Cover Left | 0.4 | PET-CF | 7 h 19 | 121 |
-| 4 | 5M no. 3 | 1 x Inner Arm Right, 1 x Outer Arm Right, 1 x Knuckle Seat, 1 x Spring Post, 1 x Spring Tube | 0.4 | PET-CF | 7 h 17 | 120 |
-| 5 | A1 | 2 x TPU Pad 62, 1 x Rim Guard, 1 x USB Flap, 1 x Cable Grommet, 4 x Pin Cap | 0.4 | TPU 95A | 1 h 25 | 10 |
-
-All plates together: 32 h 42, 527 g. With all printers running, everything takes about 17 h 11, with 15 minutes for heating and changing per plate.
-
-<!-- /table -->
-
-### OLGA Rail
-
-<!-- table rail print_plates -->
-| Plate | Printer | Parts | Nozzle | Material | Time | Grams |
-|---|---|---|---|---|---|---|
-| 1 | 5M no. 1 | 1 x Back Shell | 0.4 | PET-CF | 9 h 31 | 154 |
-| 2 | 5M no. 1, later | 1 x Front Shell | 0.4 | PET-CF | 9 h 20 | 152 |
-| 3 | 5M no. 2 | 2 x Hard Finger 62 | 0.4 | PET-CF | 4 h 12 | 76 |
-| 4 | 5M no. 3 | 2 x Nose, 1 x Centring Ring, 4 x Spring Plug | 0.4 | PET-CF | 0 h 54 | 10 |
-| 5 | A1 | 2 x TPU Pad 62, 1 x USB Flap, 1 x Cable Grommet, 2 x Stop Closed, 2 x Stop Open | 0.4 | TPU 95A | 1 h 13 | 9 |
-
-All plates together: 25 h 09, 402 g. With all printers running, everything takes about 19 h 21, with 15 minutes for heating and changing per plate.
-
-<!-- /table -->
-
-Make the plates again after a change in the CAD, about 2 to 10 minutes for one hand:
-
-    python mechanical/cadkit/printing.py link
-
-The script looks for thin walls, steep slopes and long bridges. **FIX** means that the part does not print like this. **LOOK** means that you should look at this place in the slicer. The settings and the words are explained in [PRINTING.md](cadkit/PRINTING.md).
-
-## Print the test coupon first
-
-Every printer makes holes a little too small, and each one a different amount. In these hands 0.1 mm decides if a bearing fits. The coupon is one small print with pieces cut out of the real parts, in the same position on the print bed. If a piece fits, the real part should fit too.
-
-There is one coupon for each hand, because the hands have different holes:
-
-| | Coupon Link | Coupon Rail |
-|---|---|---|
-| Black plate, PET-CF | 1 h 04, 13 g | 49 min, 10 g |
-| Orange plate, TPU, if you like | 15 min, 1 g | 15 min, 1 g |
-
-![Test coupon of OLGA Link: small pieces of the real parts with numbers, and a row of rings for the bearing](print_coupon/coupon_link.jpg)
-
-Print it with the same printer, nozzle, plastic and settings as the real parts. Let it cool. Then do three things:
-
-1. **Find your number.** Try a bearing (Link) or a dowel pin (Rail) in a row of holes. The first hole that takes it tells you which **X-Y hole compensation** to type into the slicer, for example 0.05 when your holes are 0.1 mm too small. It takes two minutes.
-2. **Try every piece.** Each number has a table line: what to put in, what is good, and what to do when it is too tight or too loose.
-3. **Practice inserts and glue.** You melt in the first inserts and glue the first bearing here, where a mistake costs a few cents. After three days a bucket of 10 liters shows if the glue holds.
-
-This correction does not help holes that lie on their side, like those in the arms. Drill them.
-
-All steps, tables and a sheet for your results: **[print_coupon](print_coupon/README.md)**.
-
-<!-- source: mechanical/print_coupon/README.md, link/print/PLATES.md and rail/print/PLATES.md in that folder -->
-
 ## Shrinkage
 
-PET-CF shrinks little. A 40 mm part of one maker came out at 39.94 mm, but a 10 mm hole at 9.80 mm. So the outside sizes are nearly right and the holes are not. Measure one shell between two far holes. When it is more than 0.3 mm short over 100 mm, scale the part in the slicer. **The two shells of OLGA Rail need more care:** eight rail screws stand on a length of 140 mm there. Print the Length Bar first, one of the [bench tools of OLGA Rail](rail/BUILD.md#print-these-bench-tools-first), in the direction of the long side of the shells. It takes 22 minutes and is 140.0 mm long. Does it come out more than 0.25 mm short, scale both shells in the slicer by what is missing. Print both shells of one hand on one printer and from one spool, and both arms of one side of OLGA Link in one job, so that they shrink the same way. Turn one of the two fingers by 90 degrees on the plate: then a printer that is not quite square does not lean both fingertips to the same side.
+PET-CF shrinks little on the outside, but its holes come out small. Measure one shell between two far holes. When it is more than 0.3 mm short over 100 mm, scale the part in the slicer.
 
-Do not bake the finished parts. Heat makes PET-CF stronger, but it also bends it, and the seats for bearings and inserts move.
+- **Both shells of one hand:** one printer, one spool. Both arms of one side of OLGA Link: one job. Then they shrink the same way.
+- **Shells of OLGA Rail:** the Length Bar tells you the scale before you print them.
+- **Fingers:** turn one of the two by 90 degrees on the plate. A printer that is not quite square then does not lean both fingertips to the same side.
+- **Do not bake the finished parts.** Heat bends PET-CF, and the seats for bearings and inserts move.
 
-<!-- source: 39.94 and 9.80: data of Polymaker for its PET-CF at 30 % fill, collected in the material notes of the project. 0.3 mm in 100 mm: our own limit -->
+<!-- source: Polymaker data for its PET-CF at 30 % fill: a 40 mm part measured 39.94 mm, a 10 mm hole 9.80 mm. 0.3 mm in 100 mm: our own limit -->
 
 ## Inserts and glue
 
+> [!WARNING]
 > **Gloves for the glue, no gloves at the drill.** Epoxy and Loctite can cause an allergy that stays. Wear nitrile gloves and open the window. Wipe glue off your skin with soap, never with alcohol. Take the gloves off before you use a drill, a turning drill can catch them.
 
 An insert is a brass thread. You melt it into the plastic with a soldering iron.
@@ -181,14 +180,11 @@ An insert is a brass thread. You melt it into the plastic with a soldering iron.
 3. Stop when it is flush or 0.1 mm deep. Press a cold flat bar on it for ten seconds.
 4. Screw a screw in by hand. It must stand straight.
 
-| Insert | Hole in the part | Length |
-|---|---|---|
-| M3 (McMaster 94459A130) | 4.0 mm | 4.3 mm |
-| M5 (McMaster 94459A775) | 6.4 mm | 7.9 mm |
+The hole in the part is 4.0 mm for the M3 insert, which is 4.3 mm long (McMaster 94459A130).
 
-**Glue:** rough the face with sandpaper, clean it with alcohol, use slow two-part epoxy. Wait 24 hours before you move the part and 72 hours before full load. Super glue is only for the rubber strips: it breaks under shock.
+**Glue:** rough the face with sandpaper, clean it with alcohol, use slow two-part epoxy. Wait 24 hours before you move the part and 72 hours before full load. Super glue is only for the rubber strips and stops and the soft caps: it breaks under shock.
 
-<!-- source: inserts: bom/README.md, Screws, washers and inserts, and mechanical/common/README_fasteners.md. Glue times: mechanical/link/steps.json -->
+<!-- source: inserts: mechanical/common/README_fasteners.md. Glue times: mechanical/link/steps.json -->
 
 ## Typical faults
 
@@ -200,5 +196,7 @@ An insert is a brass thread. You melt it into the plastic with a soldering iron.
 | Holes get smaller from part to part | The nozzle wears out | New hardened nozzle, print the coupon again |
 | The nozzle is blocked | Fibers in a small nozzle | Clean it hot. When it happens often, use 0.6 mm |
 | The pad does not click in | Pad or groove too big | Try the pad in another finger, then correct the printer |
-| TPU jams in the feeder | Too fast, or it runs through the AMS lite | Slower, feed it from the outside spool |
+| TPU jams in the feeder | Too fast, or it runs through a filament changer | Slower, feed it from the outside spool |
 | A thin wall has a gap | Wall thinner than two lines | Look at this place in the slicer, use the 0.4 nozzle |
+
+You changed the CAD? [PRINTING.md](cadkit/PRINTING.md) says how to make the plate files again.

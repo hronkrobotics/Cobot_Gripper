@@ -1,6 +1,6 @@
 """Rebuilds everything the firmware knows about the mechanics of BOTH grippers, from the two motion files of the CAD:
 
-    mechanical/link/motion.json    mechanical/rail/motion.json    (what is in them: mechanical/design/MOTION_JSON.md)
+    mechanical/link/motion.json    mechanical/rail/motion.json    (what is in them: mechanical/MOTION_JSON.md)
 
 python make_grippers.py            writes what is below
 python make_grippers.py --check    writes nothing, exit code 1 if one of them is out of date

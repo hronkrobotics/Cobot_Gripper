@@ -1,4 +1,4 @@
-"""Strength and stiffness of the Jaw of OLGA Rail, owner RAIL DRIVE. Calculated, not tested. Uses simulation/fea.
+"""Strength and stiffness of the Jaw of OLGA Rail. Calculated, not tested. Uses simulation/fea.
 
     python fem_jaw.py [opening] [max unknowns] [pic]          0 = closed (rack held near its right end), 140 = open (near its left end)
 Model: the real jaw. Two steel blocks are screwed to it at their four shim washers. Each block stands on its two rows of balls, 4.6 above and below the middle of the rail, elastic

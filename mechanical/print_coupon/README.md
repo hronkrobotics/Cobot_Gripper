@@ -33,6 +33,8 @@ Take the parts from the parts list of your hand. Glued parts and inserts are use
 | Used up | 1 bearing 688-2RS, 1 pin 8 x 24, 1 Foot Strip, 2 M3 inserts | 1 Foot Strip, 5 M3 inserts |
 | Only to try | 1 bearing 695-2RS, 1 pin 5 x 36, 1 flange nut M5, M3 and M5 screws | 1 rail MGN9, 1 dowel pin 3 x 12, 1 M3 nut, M3 screws, 1 screw M2 x 6, both springs, 1 metal Jaw |
 
+**The Foot Strip and the Jaw come with the metal parts,** and you order those after this test. Try their pieces later, all others now.
+
 Tools: caliper, soldering iron with insert tips, flat steel bar, slow two-part epoxy, sandpaper 120, alcohol, strong cord, a bucket of 10 liters, a luggage scale, one wood screw 4 mm with a washer, one M5 washer, two pieces of wood, eye protection.
 
 ## 1. Find your number

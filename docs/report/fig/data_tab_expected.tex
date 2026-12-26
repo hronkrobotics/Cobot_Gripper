@@ -1,0 +1,61 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{14\baselineskip}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{6.5mm}L{63.3mm}L{7.1mm}L{17.3mm}L{17.3mm}L{23.7mm}L{18.6mm}@{}}
+\caption{Expected values of the bench tests, with the distance that still counts as the same, and the limit where the test stops. \stateplanned}\label{tab:expected}\\
+\toprule
+\textbf{Test} & \textbf{What is measured} & \textbf{Unit} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Stop} & \textbf{Value is}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test} & \textbf{What is measured} & \textbf{Unit} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Stop} & \textbf{Value is}\\
+\midrule
+\endhead
+\midrule\multicolumn{7}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+T03 & Noise of the motor current signal, standard deviation & A & not known & not known & above 0.05 & from a text\\[1.2pt]
+T03 & Noise of the motor speed signal, standard deviation & rad/s & not known & not known & above 0.02 & from a text\\[1.2pt]
+T04 & Torque of the motor for each ampere of motor current & N m/A & 1.1286 \textpm{} 0.15 & 1.1286 \textpm{} 0.15 & outside 0.8 to 1.5 & from the maker\\[1.2pt]
+T04 & Friction inside the motor & N m & 0.1 \textpm{} 0.05 & 0.1 \textpm{} 0.05 & above 0.25 & from the maker\\[1.2pt]
+T04 & Current from the 24~V supply at 1~N m, standing still & A & 0.153 \textpm{} 0.05 & 0.153 \textpm{} 0.05 & above 0.35 & calculated\\[1.2pt]
+T06 & Weak springs, no power, from 100~mm: time to close & s & 0.7 \textpm{} 0.19 & 1.13 \textpm{} 0.31 & Link below 0.3, Rail below 0.5 & calculated\\[1.2pt]
+T06 & All springs, plug pulled: time to close & s & 0.73 \textpm{} 0.17 & 1.22 \textpm{} 0.27 & Link below 0.32, Rail below 0.5 & calculated\\[1.2pt]
+T06 & All springs, plug stays in and the supply is switched off: time to close & s & 0.49 \textpm{} 0.23 & 0.82 \textpm{} 0.39 & Link below 0.22, Rail below 0.34 & calculated\\[1.2pt]
+T08 & Play of one fingertip, worst place & mm & 0.07 \textpm{} 0.04 & 0.04 \textpm{} 0.03 & above 0.3 & calculated\\[1.2pt]
+T09 & Bend of one fingertip from 0 to 50~N, hard 62~mm finger included, motor taken out & mm & 1.46 \textpm{} 0.71 & 0.21 \textpm{} 0.07 & Link above 4.3, Rail above 0.42 & calculated\\[1.2pt]
+T10 & Repeatability of the opening, 3 x standard deviation & mm & 0.06 \textpm{} 0.04 & 0.04 \textpm{} 0.03 & above 0.3 & estimate\\[1.2pt]
+T10 & Difference between closing and opening to the same target & mm & 0.17 \textpm{} 0.08 & 0.11 \textpm{} 0.06 & Link above 0.5, Rail above 0.3 & simulated\\[1.2pt]
+T11 & Measured force divided by commanded force, slope of the line &  & 1 \textpm{} 0.15 & 1 \textpm{} 0.15 & outside 0.6 to 1.4 & from a text\\[1.2pt]
+T11 & Scatter of the force, 2 x standard deviation & N & 3.9 \textpm{} 2.9 & 4.9 \textpm{} 3.7 & above 15 & estimate\\[1.2pt]
+T11 & Force that comes out when 10~N are asked for & N & 10.4 \textpm{} 4 & 10.5 \textpm{} 6 & above 40 & simulated\\[1.2pt]
+T12 & Largest difference of the force between the openings & \% & 10 \textpm{} 8 & 10 \textpm{} 8 & above 40 & estimate\\[1.2pt]
+T13 & Full stroke, opening & s & 0.63 \textpm{} 0.18 & 0.68 \textpm{} 0.19 & Link above 1.6, Rail above 1.7 & simulated\\[1.2pt]
+T13 & Full stroke, closing & s & 1.1 \textpm{} 0.27 & 1.4 \textpm{} 0.32 & Link above 2.7, Rail above 3.4 & simulated\\[1.2pt]
+T13 & Highest supply current in a full stroke & A & 0.94 \textpm{} 0.15 & 0.88 \textpm{} 0.15 & above 1.3 & simulated\\[1.2pt]
+T14 & Contact peak, 10~N asked, 25~mm/s & N & 10.3 \textpm{} 4 & 10.4 \textpm{} 4 & above 40 & simulated\\[1.2pt]
+T14 & Contact peak, 10~N asked, 50~mm/s & N & 12.4 \textpm{} 4 & 14 \textpm{} 5 & above 40 & simulated\\[1.2pt]
+T14 & Contact peak, 10~N asked, 100~mm/s & N & 20.9 \textpm{} 6 & 24.4 \textpm{} 7 & Link above 60, Rail above 70 & simulated\\[1.2pt]
+T15 & Friction of the plain TPU pad on dry steel &  & 0.4 \textpm{} 0.1 & 0.4 \textpm{} 0.1 & below 0.1 & from the maker\\[1.2pt]
+T15 & Friction of the plain TPU pad on hard plastic &  & 0.3 \textpm{} 0.1 & 0.3 \textpm{} 0.1 & below 0.1 & from the maker\\[1.2pt]
+T15 & Friction of the plain TPU pad on cardboard &  & 0.2 \textpm{} 0.1 & 0.2 \textpm{} 0.1 & below 0.1 & from the maker\\[1.2pt]
+T15 & Friction of the plain TPU pad on oily steel &  & 0.2 \textpm{} 0.1 & 0.2 \textpm{} 0.1 & below 0.1 & estimate\\[1.2pt]
+T16 & Force left on the part after a power cut, 15~N asked before, 40~mm part & N & 34 \textpm{} 9 & 31 \textpm{} 10 & Link below 16, Rail below 15 & calculated\\[1.2pt]
+T16 & Force left on the part after a power cut, 70~N asked before, 40~mm part & N & 34 \textpm{} 9 & 31 \textpm{} 10 & Link below 16, Rail below 15 & calculated\\[1.2pt]
+T16 & 1~kg part dropped after a power cut, share of the tries & \% & 0 \textpm{} 10 & 0 \textpm{} 10 & above 10 & calculated\\[1.2pt]
+T17 & Supply current while holding 50~N & A & 0.15 \textpm{} 0.05 & 0.15 \textpm{} 0.05 & above 0.6 & simulated\\[1.2pt]
+T17 & Motor warmer than the room in the end, 50~N, on the bench & K & 13 \textpm{} 6 & 14 \textpm{} 7 & above 35 & calculated\\[1.2pt]
+T17 & Hottest printed part & \textdegree{}C & 38 \textpm{} 6 & 39 \textpm{} 7 & above 60 & calculated\\[1.2pt]
+T18 & Strokes that stop although nothing is there & \% & 0 \textpm{} 1 & 0 \textpm{} 1 & above 2 & from a text\\[1.2pt]
+T19 & Lasting shift of the fingertip after 5 bumps of 50~N, worst direction & mm & 0 \textpm{} 0.05 & 0 \textpm{} 0.05 & above 0.1 & estimate\\[1.2pt]
+T20 & Parts picked at the first try & \% & 100 \textpm{} 10 & 99 \textpm{} 10 & below 75 & simulated\\[1.2pt]
+T21 & Play gained from the first to the last check & mm & not known & not known & above 0.1 & estimate\\[1.2pt]
+T21 & Change of the force at 50~N from the first to the last check & \% & 0 \textpm{} 10 & 0 \textpm{} 10 & outside -20 to 20 & calculated\\[1.2pt]
+T22 & Bending strength, bar printed flat & MPa & 50 \textpm{} 8 & 50 \textpm{} 8 & below 32 & estimate\\[1.2pt]
+T22 & Bending strength, bar printed upright (layers carry the pull) & MPa & 25 \textpm{} 4 & 25 \textpm{} 4 & below 16 & estimate\\[1.2pt]
+T22 & Stiffness E, bar printed flat & MPa & 3500 \textpm{} 700 & 3500 \textpm{} 700 & below 1900 & estimate\\[1.2pt]
+T22 & Stiffness E, bar printed upright & MPa & 2000 \textpm{} 400 & 2000 \textpm{} 400 & below 1100 & estimate\\[1.2pt]
+T23 & M3 insert pulls out at & N & 630 \textpm{} 200 & 630 \textpm{} 200 & below 300 & estimate\\[1.2pt]
+T24 & Bearing 16 x 5 sinks into its printed seat, 100~N for 24 h & mm & 0.03 \textpm{} 0.02 & 0.03 \textpm{} 0.02 & above 0.1 & estimate\\[1.2pt]
+\end{longtable}}

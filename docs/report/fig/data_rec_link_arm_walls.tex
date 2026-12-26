@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{117mm}
+\subsection{How thick must the arms of OLGA Link be?}\label{rec:link_arm_walls}
+
+\textbf{Answer:} Thicker and wider arms help, but not enough: 18.3~MPa with the thickest wall, our limit is 16~MPa. \hfill\mbox{}\quad \stateolder
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_link_arm_walls}\captionof{figure}{Thicker and wider arms help, but not enough. \stateolder}\label{fig:link_arm_walls}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_link_arm_layers}\captionof{figure}{Print the arms lying down, other ways are too weak. \stateolder}\label{fig:link_arm_layers}\end{minipage}
+\par\vspace{6pt}
+
+Make the walls thicker and print the arms lying on their side: 5~mm instead of 4.2~mm takes the stress from 20.8 to 18.3~MPa, but that alone is not enough, because our limit is 16~MPa. The plastic begins to bend for good at about 40~MPa, so such an arm does not break at once. Wider arms would help too, but at 16.9~mm the inner and the outer arm touch when the hand is open.
+
+\textit{How far to trust it.} Good for comparing. With smaller and with bigger blocks in the model this stress changed by 0.9~\% at most. We count stress only from 2~mm beside a sharp corner on, the check of the final parts looks closer and finds more. The pull across the layers is less exact: 6.2 to 8.1~MPa, and our limit is 8~MPa. How far the front bearing lets its pin tilt is an estimate, and it changes the result a lot.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Wall and width of both arms, 100~N on each finger near the fingertip. Then the print direction. \textit{Settings:} Hand 0, 100, 134~mm open, the worst one counts. Printed PET-CF: 16~MPa along the layers and 8~MPa across them. \textit{Runs:} 15 pairs of arms, 7 more for print direction, block size and other plates. \textit{Note on the state:} The result is older than the last change of: parts of OLGA Link. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:link_arm_walls_0,tab:link_arm_walls_1}.}

@@ -1,0 +1,17 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{126mm}
+\subsection{Do the programs do what they should?}\label{rec:firmware_tests}
+
+\textbf{Answer:} 395 of 395 tests passed. \hfill\mbox{}\quad \statetested
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_software_tests}\captionof{figure}{All 395 tests passed. registers: 26. \statetested}\label{fig:software_tests}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+395 tests passed and 0 failed: 346 for the PC and robot programs and 49 for the firmware. These are the quick tests. The code of the control program has 149 tests in all, and the long ones were not run. Run them before you load the program into a board.
+
+\textit{How far to trust it.} The hand and the robot are calculated in these tests. They show that the programs follow their own rules. They do not show that a real motor, cable or robot does the same.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The control program of the hand, the register table, the PC program and the programs for Universal Robots and Dobot, also with random messages and lost messages. \textit{Runs:} 395 tests in 8 groups. \textit{Date of the data:} 2026-12-26. \textit{All numbers:} \cref{tab:firmware_tests_0}.}
+\end{minipage}
+\par\vspace{6pt}
+
+

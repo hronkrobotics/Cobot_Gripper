@@ -1,4 +1,4 @@
-"""Bought parts only OLGA Link uses, owner BODY. Run once: writes step/plug_link.step and step/m3x50_csk.step"""
+"""Bought parts only OLGA Link uses. Run once: writes step/plug_link.step and step/m3x50_csk.step"""
 import os
 import sys
 HERE = os.path.dirname(os.path.abspath(__file__))

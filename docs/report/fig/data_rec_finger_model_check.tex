@@ -1,0 +1,28 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{122mm}
+\subsection{Does the finger program calculate correctly?}\label{rec:finger_model_check}
+
+\textbf{Answer:} 83 of 91 checks passed. \hfill\mbox{}\quad \statetested
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_fingers_model_check}\captionof{figure}{8 of 91 checks failed. Published paper: 4 checks 417\%. \statetested}\label{fig:fingers_model_check}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+The finger program is good for comparing shapes, but not exact: 83 of 91 checks passed. 1 of the failed checks is about the soft finger that the first study chose.
+
+These checks failed:
+\end{minipage}
+\par\vspace{6pt}
+
+\begin{itemize}
+\item Bending, solid blocks, first design, mid: tip moves back at 40~N: 0.8~mm off, 0.5~mm allowed.
+\item Pull-out, solid blocks, chosen finger, 40~mm bar at 20.0~N: pull-out force: 12~\% off, 10~\% allowed.
+\item Pull-out, solid blocks, first design, 20~mm bar at 20.0~N: wrap angle: 3.1\textdegree{} off, 3\textdegree{} allowed.
+\item Pull-out, solid blocks, first design, 20~mm bar at 20.0~N: pull-out force: 17~\% off, 10~\% allowed.
+\item Width of the finger, push at z 52: stiffness with its real width against the flat model: 4.1~\% off, 3~\% allowed.
+\item Width of the finger, push at z 63: stiffness with its real width against the flat model: 5.3~\% off, 3~\% allowed.
+\item Published paper, published ANSYS 3D, walls 3.31, ribs 1.6, gap 10: force at 25~mm: 20~\% off, 10~\% allowed.
+\item Published paper, published ANSYS 3D, walls 1.5, ribs 1.6, gap 10: force at 25~mm: 42~\% off, 10~\% allowed.
+\end{itemize}
+
+\textit{How far to trust it.} This compares programs with each other. It does not show how a printed finger behaves. The paper also has only calculated values, not measured ones.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Known answers, a second program with solid blocks, and tests from a published paper. \textit{Settings:} Every check has its own allowed difference, written down in the program. \textit{Runs:} 91 checks with a limit. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:finger_model_check_0}.}

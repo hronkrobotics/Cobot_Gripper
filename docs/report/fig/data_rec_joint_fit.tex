@@ -1,0 +1,33 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{119mm}
+\subsection{Does every joint go together?}\label{rec:joint_fit}
+
+\textbf{Answer:} 272 fit, 137 are tight, 5 are wrong. \hfill\mbox{}\quad \stateolder
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_joint_fit}\captionof{figure}{272 of 414 joints fit, 137 are tight, 5 are wrong. \stateolder}\label{fig:joint_fit}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+5 of 414 joints do not go together as they are, and each one has a way out. Read them before you order:
+
+\captionof{table}{The counts. \stateolder}\label{tab:joint_fit_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{32.6mm}R{9.3mm}R{5.1mm}R{7.9mm}R{7.9mm}@{}}
+\toprule
+\textbf{List} & \textbf{Joints} & \textbf{Fit} & \textbf{Tight} & \textbf{Wrong}\\
+\midrule
+Link & 119 & 82 & 36 & 1\\
+Rail & 129 & 96 & 32 & 1\\
+Board, cables, robot side & 166 & 94 & 69 & 3\\
+\bottomrule\end{tabular}}
+\end{minipage}
+\par\vspace{6pt}
+
+\begin{itemize}
+\item \textbf{Rubber strip over a cam screw (1)} (OLGA Link). Fix the cam with its three screws first, then glue the strips. Cut about 1.5~mm off the corner of this one strip, so that the head passes: the cam comes off again in step 13. The 1.5~mm key goes through (radius 0.87).
+\item \textbf{Iron at the two inserts beside the closed end wall (1 in each shell, x 70)} (OLGA Rail). A barrel of 8 to 10 does not go straight in here. Take a slim tip: 5.7 thick or less over the first 20, measured from the insert. No such tip: set the insert on its hole, warm it with a thin pointed tip, then push it in with the cold flat bar. Practice this on the coupon. Never lean the iron on the wall.
+\item \textbf{ready made plug (molded, not in the list any more) in OLGA Rail} (Board, cables, robot side). A molded head is almost surely longer. Take the bare plug XT30(2+2)-F and solder the wires on.
+\item \textbf{M6 x 10 in the flange, UR5 CB3} (Board, cables, robot side). Do not use the M6 x 10 as it is. Grind the four screws to 9.0 long and break the edge: then 4.9 to 5.7 go in. Turn each one in by hand without the plate and count the turns first.
+\item \textbf{OAK-D on the Tripod Shelf} (Board, cables, robot side). Do not order an OAK-D for this shelf. It needs a plate for its two M4 holes in the back, 75 apart.
+\end{itemize}
+
+\textit{How far to trust it.} Every size comes from the CAD, a drawing or a data sheet, and nothing was put together yet. Where a maker gives no size, the joint counts as tight.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Every screw, bearing, seal, plug and glued joint, in the order of the assembly. \textit{Settings:} Worst case of both parts. Where it is tight, also the usual case (997 of 1000). \textit{Runs:} 414 joints. 53 rows of the list of OLGA Rail are taken over from the electronics list, they are counted once. A few joints of board, cables and robot stand in the list of OLGA Link and in the electronics list, so the total is a little too high. The 5 wrong ones are all different. \textit{Note on the state:} The result is older than the last change of: parts of OLGA Link, parts of OLGA Rail. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:joint_fit_0,tab:joint_fit_1}.}

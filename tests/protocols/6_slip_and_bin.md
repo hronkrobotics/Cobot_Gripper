@@ -25,7 +25,7 @@
 | Friction of the plain TPU pad on dry steel |  | 0.4 +/-0.1 | 0.4 +/-0.1 | below 0.1 | From the maker or published tests. simulation/mujoco/config/parts.json: published tests, not our pads |
 | Friction of the plain TPU pad on hard plastic |  | 0.3 +/-0.1 | 0.3 +/-0.1 | below 0.1 | From the maker or published tests. simulation/mujoco/config/parts.json: published tests, not our pads |
 | Friction of the plain TPU pad on cardboard |  | 0.2 +/-0.1 | 0.2 +/-0.1 | below 0.1 | From the maker or published tests. simulation/mujoco/config/parts.json: published tests, not our pads |
-| Friction of the plain TPU pad on oily steel |  | 0.2 +/-0.1 | 0.2 +/-0.1 | below 0.1 | Our guess. half of dry steel, as in mechanical/design/arm_study/adaptive.md |
+| Friction of the plain TPU pad on oily steel |  | 0.2 +/-0.1 | 0.2 +/-0.1 | below 0.1 | Our guess. half of dry steel, as in docs/studies/scripts/adaptive_calc.py |
 <!-- end -->
 
 ## T19 Bump against a bin wall

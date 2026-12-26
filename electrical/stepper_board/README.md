@@ -1,3 +1,5 @@
+> **You do not need this.** It belongs to the first design with a stepper motor. The board of OLGA Link and OLGA Rail is the [OLGA board](../olga_board/README.md).
+
 # Controller board
 
 One small board that runs the gripper: 70 x 50 mm, through-hole parts only, one copper layer.

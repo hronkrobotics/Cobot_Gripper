@@ -75,7 +75,7 @@ Example, closed, with the torque that the motor may hold without a time limit:
 
 **Spring force.** Force grows evenly with the way. The pair gives 21.8 N closed and 0.277 + 0.200 = 0.477 N more for each millimeter that the jaw moves. A jaw moves 70 mm, so open it is 21.8 + 0.477 x 70 = 55.2 N.
 
-**Play.** Teeth need a little air between them, or they jam. One shim, a thin metal washer of 0.1 mm behind the blocks, takes 0.07 mm of play out of the teeth. Without springs a fingertip still has <!--=rail.play_no_springs_mm-->0.12<!--/--> mm of play. The springs hide it: they press the teeth on one side only. A grip presses on the same side. So the finger does not jump when it starts to grip, and only <!--=rail.play_mm-->0.02<!--/--> mm are left, at most about <!--=rail.play_high_mm-->0.04<!--/--> mm.
+**Play.** Teeth need a little air between them, or they jam. One shim, a thin metal washer of 0.1 mm behind the blocks, takes 0.07 mm of play out of the teeth. Without springs a fingertip still has <!--=rail.play_no_springs_mm-->0.27<!--/--> mm of play. The springs hide it: they press the teeth on one side only. A grip presses on the same side. So the finger does not jump when it starts to grip, and only <!--=rail.play_mm-->0.02<!--/--> mm are left, at most about <!--=rail.play_high_mm-->0.04<!--/--> mm.
 
 This holds as long as nobody pulls a finger outward harder than the springs: <!--=rail.springs_closed_N-->22<!--/--> N closed, <!--=rail.springs_open_N-->55<!--/--> N open.
 
@@ -122,7 +122,7 @@ The goal was a straight movement without the feeling of a loose drawer. Ball bea
 | Jaw bent from sheet metal | an open slot in the body, and less stiff |
 | Jaw glued from four parts | more work and more places to get it wrong |
 
-<!-- source: mechanical/design/DECISION.md, mechanical/design/one_shape R1 to R3, mechanical/rail/DESIGN.md -->
+<!-- source: docs/studies/drives.md, docs/studies/bodies.md, mechanical/rail/DESIGN.md -->
 
 ## Limits, and what gives way first
 

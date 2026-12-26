@@ -8,7 +8,8 @@ Options: --frames 21   --max-mb 3   --steps (only the texts, no new model)
 Out:  site/models/<id>.glb   one node per part, equal parts share one mesh, meshopt compression
       site/data/<id>.json    groups with their path over the opening, parts, items, build steps
 Step texts come from  <table folder>/steps.json  or  site/content/steps_<id>.json   (format: site/README.md)
-Plain names come from site/content/part_names.json
+Plain names come from site/content/part_names.json, the sentence about every part from site/content/part_info.json,
+prices and shop links from bom/olga.json. It also makes small web copies of the step pictures: site/img/steps/<id>_<picture>.webp
 Needs the CAD kit (mechanical/cadkit) and Node 18 or newer. Nothing else in the repo is changed.
 """
 import fnmatch
@@ -83,6 +84,57 @@ def plain_name(part, d, names):
     if s != part or s[:1].islower():                                    # a file name, not a name for people
         return s[:1].upper() + s[1:]
     return s
+
+
+# ---- what a part does, what it costs, where it comes from -----------------------
+def info(gid, order, note):
+    """{part: {does, cad, pack, shop, buy, files}}. cad: Canadian dollars for one piece, files: paths in the repository"""
+    text = {k: v for k, v in load(os.path.join(SITE, 'content', 'part_info.json'), {}).items() if not k.startswith('_')}
+    B = load(os.path.join(ROOT, 'bom', 'olga.json'))
+    rate, shop = B['exchange_rate']['usd_cad'], {}
+    for i in B['items']:
+        if i['status'] != 'required' or not i.get('qty_' + gid):
+            continue
+        for n in re.split(r', ?', re.sub(r' [(](Link|Rail)[)]$', '', i['cad'])):
+            p = i['primary']
+            shop.setdefault(n, {'cad': r(p['price'] * (rate if p['currency'] == 'USD' else 1) / (p['pack'] or 1), 2), 'pack': p['pack'], 'shop': p['supplier'], 'buy': p['link']}
+                            | ({'mat': 'Aluminum ' + m[0]} if (m := re.match(r'\d{4}( or \d{4})?(?=,)', i['spec'])) and i['id'].startswith('CU') else {}))
+    out = {}
+    for n in order:
+        d = next((v for k, v in text.items() if fnmatch.fnmatchcase(f'{n}@{gid}', k if '@' in k else k + '@*')), None)
+        if d is None:
+            note.append(f'no sentence for {n} in part_info.json')
+        q = ({'does': d} if isinstance(d, str) else d or {'does': ''}) | shop.get(n, {})
+        if n == 'Board':                                                # the shop line is only the bare board, the price of the full one stands in the parts list
+            q = {'does': q['does'], 'files': {'page': 'electrical/olga_board/README.md'}}
+        u, low = n.replace(' ', '_'), n.replace(' ', '_').lower()
+        F = {'stl': f'mechanical/{gid}/print/stl/{u}.stl', 'drawing': f'mechanical/{gid}/drawings/{low}.pdf', 'step': f'mechanical/{gid}/drawings/{low}.step'}
+        F = {k: v for k, v in F.items() if os.path.exists(os.path.join(ROOT, v))}
+        if F:
+            q['files'] = q.get('files', {}) | F
+        out[n] = q
+    return out
+
+
+def step_pictures(gid, folder):
+    """{step number in steps.json: [names]}: web copies of mechanical/<id>/guide/step_*.jpg"""
+    from PIL import Image
+    src, dst, out = os.path.join(folder, 'guide'), os.path.join(SITE, 'img', 'steps'), {}
+    if not os.path.isdir(src):
+        return out
+    os.makedirs(dst, exist_ok=True)
+    for f in sorted(os.listdir(src)):
+        m = re.fullmatch(r'step_(\d+)([a-z]?)\.jpg', f)
+        if not m:
+            continue
+        a, b = os.path.join(src, f), os.path.join(dst, f'{gid}_{m[1]}{m[2]}.webp')
+        if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(a):
+            im = Image.open(a).convert('RGB')
+            im.thumbnail((1200, 1200))
+            im.save(b, quality=80)
+        w, h = Image.open(b).size
+        out.setdefault(int(m[1]), []).append([os.path.basename(b), w, h])
+    return out
 
 
 # ---- motion ----------------------------------------------------------------
@@ -192,6 +244,10 @@ def explode(T, place, meshes, vol, rules):
     return S
 
 
+# small things come last in the list of a step, as in mechanical/cadkit/build_guide.py: the numbers in the pictures follow this order
+SMALL = re.compile(r'^(m\d[\d.]*x|insert_|dowel_|b\d{3}(_2rs|zz)?$|standoff|shim|m\d.*washer|m\d.*nut)')
+
+
 # ---- steps -------------------------------------------------------------------
 def read_steps(T, folder, gid, place, label, grams, middle):
     """(steps for the page, step number of every item, rules for the exploded view, notes)"""
@@ -224,10 +280,13 @@ def read_steps(T, folder, gid, place, label, grams, middle):
             s = {'title': 'Add: ' + (got[0] if got else 'parts'), 'text': 'Text comes later. New parts: ' + ', '.join(got) + '.'}
         elif not got:
             note.append(f'step {n} "{s["title"]}" has no parts in the table')
-        d = {'n': n, 'title': s['title'], 'text': s.get('text', '')}
-        for k in ('tools', 'torque', 'warn', 'view', 'open', 'from'):
+        d = {'n': n, 'title': s['title'], 'do': re.split(r'(?<=[.!?:])\s+(?=[A-Z])', s.get('text', '').strip())}      # one line per sentence, as in BUILD.md
+        d['notes'] = [q.get('text', '') for q in s.get('more', [])]      # words for the second and the next pictures
+        for k in ('tools', 'torque', 'warn', 'check', 'minutes', 'view', 'open', 'from'):
             if s.get(k) not in (None, '', []):
                 d[k] = s[k]
+        new_parts = dict.fromkeys(place[i][2] for i in range(len(place)) if num[i] == n)
+        d['list'] = sorted(new_parts, key=lambda p: (bool(SMALL.match(p)), -grams[p]))
         w = sum(grams[place[i][2]] for i in new)
         if new and 'view' not in d and w and sum(grams[place[i][2]] * middle[i] for i in new) / w < -20:
             d['back'] = True                                            # the new parts sit on the rear side: the page turns the gripper
@@ -258,6 +317,11 @@ def one(gid, folder, frames, max_mb, texts_only):
     order = list(meshes)
     label = {n: plain_name(n, T.PARTS[n], names) for n in order}
     steps, num, rules, note = read_steps(T, folder, gid, place, label, {n: A.grams(n) for n in order}, [float(A.world_mesh(p[2], p[3])[0][:, 1].mean()) for p in place])
+    about = info(gid, order, note)
+    pics = step_pictures(gid, folder)
+    for s in steps:
+        words = [''] + s.pop('notes')
+        s['pics'] = [q + [words[i] if i < len(words) else ''] for i, q in enumerate(pics.get(s['n'], []))]
     G0 = T.groups(ops[0])
     gi = {g: k for k, g in enumerate(G0)}
     parts = []
@@ -268,7 +332,10 @@ def one(gid, folder, frames, max_mb, texts_only):
         a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]
         area = np.linalg.norm(np.cross(b - a, c - a), axis=1).sum() / 2
         sig = hashlib.sha1(f"{d['kind']} {e.round(1).tolist()} {float(area):.3g} {A.vol[n]:.3g} {len(t)}".replace('-0.0', '0.0').encode()).hexdigest()[:8]
-        parts.append({'name': label[n], 'made': d['kind'], 'mat': '' if d['kind'] == 'bought' and MIXED.search(label[n]) else MAT.get(d.get('mat'), d.get('mat', '')), 'g': r(A.grams(n), 2 if A.grams(n) < 10 else 1), 'n': sum(p[2] == n for p in place), 'sig': sig})
+        mat = '' if d['kind'] == 'bought' and MIXED.search(label[n]) else MAT.get(d.get('mat'), d.get('mat', ''))
+        if d['kind'] == 'bought' and 'printed' in mat:                   # a bought part is never printed: rubber strips, cables with a soft jacket
+            mat = 'Rubber' if 'Strip' in label[n] else ''
+        parts.append({'id': n, 'name': label[n], 'made': d['kind'], 'mat': mat, 'g': r(A.grams(n), 2 if A.grams(n) < 10 else 1), 'n': sum(p[2] == n for p in place), 'sig': sig} | about[n])
     shift = explode(T, place, meshes, A.vol, rules)
     items = []
     for i, p in enumerate(place):
@@ -286,7 +353,7 @@ def one(gid, folder, frames, max_mb, texts_only):
     tot = sum(p['g'] * p['n'] for p in parts)
     real = os.path.normcase(os.path.abspath(folder)) == os.path.normcase(os.path.join(MECH, gid))       # any other table is only a stand-in
     save(os.path.join(SITE, 'data', gid + '.json'), {
-        'about': 'written by site/tools/export_site_data.py, do not edit', 'id': gid, 'name': T.NAME, 'sample': not real or None, 'model': f'site/models/{gid}.glb', 'bytes': os.path.getsize(glb),
+        'about': 'written by site/tools/export_site_data.py, do not edit', 'id': gid, 'name': T.NAME, 'sample': not real or None, 'model': f'models/{gid}.glb', 'bytes': os.path.getsize(glb),
         'version': hashlib.sha1(open(glb, 'rb').read()).hexdigest()[:8], 'mass': r(tot, 0), 'box': [[r(v, 1) for v in lo], [r(v, 1) for v in hi]], 'open': [r(o, 2) for o in ops],
         'groups': motion(T, ops), 'parts': parts, 'items': items, 'steps': steps})
     print(f'{gid}: {T.NAME}, {len(parts)} different parts, {len(items)} placed, {len(steps)} steps, {tot:.0f} g, model {os.path.getsize(glb) / 1e6:.2f} MB, data {os.path.getsize(os.path.join(SITE, "data", gid + ".json")) / 1e3:.0f} kB')

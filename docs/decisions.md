@@ -4,7 +4,7 @@
 
 This page is for you if you look at OLGA and ask "why not simply...". Each section gives the question, the numbers that decided, the price we pay, and what would change our mind.
 
-[Safety](../SAFETY.md) · [Drive of OLGA Link](../subsystems/drive_link.md) · [Drive of OLGA Rail](../subsystems/drive_rail.md) · [Electronics](../subsystems/electronics_and_power.md) · [Parts and prices](../bom/README.md)
+[Safety](../SAFETY.md) · [Drive of OLGA Link](../subsystems/drive_link.md) · [Drive of OLGA Rail](../subsystems/drive_rail.md) · [Electronics](../subsystems/electronics_and_power.md) · [Parts and prices](../bom/README.md) · [Results](results/README.md) · [Report (PDF)](report/OLGA_report.pdf)
 
 ## The short version
 
@@ -22,6 +22,7 @@ This page is for you if you look at OLGA and ask "why not simply...". Each secti
 | [build the camera in?](#10-the-camera-is-an-add-on) | Not everybody needs one, and it is the first thing to hit something |
 | [bolt the hand straight to the robot?](#11-a-plate-stays-on-the-robot) | The motor and the board would cover the bolts |
 | [make it simpler to build?](#12-made-to-be-built-by-somebody-else) | We tried at every part. Section 12 shows the rules, and what is still hard |
+| [keep changing it?](#13-the-last-changes-before-the-first-hand) | The last strength run and the finger screws did change it. More answers now need a real hand |
 
 The biggest guesses are the prices of the metal parts, the strength of the print across its layers, and the brake. The full list is [at the end](#what-is-still-a-guess).
 
@@ -48,7 +49,7 @@ Our first design had the stepper. It turned a screw, and the screw moved printed
 | Feels the part | yes, from the motor current | poorly, needs a sensor |
 | Knows its position at power on | yes, within one turn | no, must home or needs a sensor |
 
-<!-- source: mechanical/design/DECISION.md, section "AK45-10 or NEMA 17?", concept M1. US$ times usd_cad, rounded to 10 -->
+<!-- source: docs/studies/drives.md, section "AK45-10 or NEMA 17?". US$ times usd_cad, rounded to 10 -->
 
 **What won.** The AK45-10. Look at the play: both motors have the same. The few printed teeth were the problem of the first design, not the stepper.
 
@@ -56,7 +57,7 @@ Our first design had the stepper. It turned a screw, and the screw moved printed
 
 **What would change our mind.** The motor is no longer sold, or a low price matters more to you than speed and feeling. Then take the geared stepper with the same gear and racks. In the study it needed 1.3 s per stroke.
 
-<!-- source: mechanical/design/DECISION.md, concept R6 -->
+<!-- source: docs/studies/drives.md, NEMA 17 with gearbox -->
 
 ## 2. Springs hide the play
 
@@ -67,18 +68,18 @@ Our first design had the stepper. It turned a screw, and the screw moved printed
 | | OLGA Link | OLGA Rail |
 |---|---|---|
 | Springs push | <!--=link.play_mm-->0.05<!--/--> mm | <!--=rail.play_mm-->0.02<!--/--> mm |
-| Without springs | <!--=link.play_no_springs_mm-->0.53<!--/--> mm | <!--=rail.play_no_springs_mm-->0.12<!--/--> mm |
+| Without springs | <!--=link.play_no_springs_mm-->0.53<!--/--> mm | <!--=rail.play_no_springs_mm-->0.27<!--/--> mm |
 
 **What won.** The springs that close the hand also press every tooth and roller against one side. This costs nothing extra. A special gear without play was not worth its price. Only the pivots of the arms are outside this trick, so there we glue the ball bearings in. Loose bolts as pivots gave more than a millimeter in the first design.
 
-<!-- source: mechanical/link/calc.py, mechanical/rail/calc.py; mechanical/design/arm_study/pivots.md for loose bolts; mechanical/design/DECISION.md for the gear without play -->
+<!-- source: mechanical/link/calc.py, mechanical/rail/calc.py; docs/studies/pivots.md for loose bolts; docs/studies/drives.md for the gear without play -->
 
 **What it costs.** The play comes back for a moment when the motor takes over from the springs.
 
 - On OLGA Link this happens at a grip of <!--=link.springs_closed_N-->29<!--/--> N when closed, up to <!--=link.springs_open_N-->49<!--/--> N when open. The fingertip then gives a little, once. Stay away from that force for fine work.
 - On OLGA Rail the motor crosses the play, but the pad stays pressed on the part.
 
-Play is also not the same as bending. With 50 N of grip a fingertip of OLGA Link moves <!--=link.give_grip_50N_mm-->0.62<!--/--> mm, on OLGA Rail <!--=rail.give_grip_50N_mm-->0.21<!--/--> mm. With 50 N from the side it is <!--=link.give_side_50N_mm-->1.2<!--/--> mm and <!--=rail.give_side_50N_mm-->1.2<!--/--> mm with the hand open. Both hands are soft sideways.
+Play is also not the same as bending. With 50 N of grip a fingertip of OLGA Link moves up to <!--=fea.link_give_grip_50N_mm-->2.17<!--/--> mm, on OLGA Rail <!--=fea.rail_give_grip_50N_mm-->0.21<!--/--> mm. With 50 N from the side it is up to <!--=fea.link_give_side_50N_mm-->1.68<!--/--> mm and <!--=fea.rail_give_side_50N_mm-->1.10<!--/--> mm. Both hands are soft sideways.
 
 **What would change our mind.** A measured play well above these values. The test plan has a line for it.
 
@@ -110,7 +111,7 @@ A rack is a straight bar with teeth. We compared 13 drives, five of them are her
 | Stepper, belt and steel bands | 0.22 mm | 68 N | 0.8 s | about C$310 | 1.41 kg |
 | Worm gear | 0.07 mm | 72 N | 2.3 s | about C$740 | 2.04 kg |
 
-<!-- source: mechanical/design/DECISION.md, concepts RY, R5, W1, W2; mechanical/design/drive_study/concepts for R7. US$ of a builder without the motor, times usd_cad, rounded to 10 -->
+<!-- source: docs/studies/drives.md. The worm gear was calculated in the same study, its numbers are only here. US$ of a builder without the motor, times usd_cad, rounded to 10 -->
 
 **What won.** Gear and racks. No single number decided it. When we shook the weights and inputs at random, this family came first in 56 % of the runs, the next one in 11 %. Gear and racks are bought, hardened steel, cheap and easy to replace.
 
@@ -131,7 +132,7 @@ At first a rack with long levers won, with the motor behind the hand. When every
 | Screw | 232 mm | 139 mm | 1.29 kg | 86 N | softest, needs an extra angle sensor |
 | Crank and rods | 219 mm | 140 mm | 1.21 kg | 56 N | weakest grip, rods stand out |
 
-<!-- source: mechanical/design/one_shape/L1 to L4, CONCEPT.md. Grip at 1.5 N m, weakest opening. "Overloaded" = Goodman 0.90, below 1 -->
+<!-- source: docs/studies/bodies.md, L1 to L4. Grip at 1.5 N m, weakest opening. "Overloaded" = Goodman 0.90, below 1 -->
 
 **What won.** The cam disc. It has no teeth, no belt and no rail. We can shape the groove so that it fits the spring: the motor never has to fight a peak. It is also the narrowest. At the open end the groove runs round, so the hand can park open and the motor can rest. Whether it really stays there without power is on the test plan.
 
@@ -160,9 +161,9 @@ The first picture is the idea we dropped. The second shows OLGA Rail on the left
 | Depth | about 103 mm / about 103 mm | <!--=rail.depth_mm-->72<!--/--> mm | <!--=link.depth_mm-->72<!--/--> mm | 75 mm |
 | Width closed | not compared | <!--=rail.width_closed_mm-->160<!--/--> mm | <!--=link.width_closed_mm-->119<!--/--> mm | 128 mm |
 | Robot to fingertip, closed | 158 mm / 214 mm | <!--=rail.tip_closed_mm-->168.5<!--/--> mm | <!--=link.tip_closed_mm-->230.8<!--/--> mm | 232.8 mm |
-| Mass | 1.46 kg / 1.77 kg | <!--=rail.mass_kg-->1.40<!--/--> kg | <!--=link.mass_kg-->1.27<!--/--> kg | 1.02 kg |
+| Mass | 1.46 kg / 1.77 kg | <!--=rail.mass_kg-->1.40<!--/--> kg | <!--=link.mass_kg-->1.29<!--/--> kg | 1.02 kg |
 
-<!-- source: mechanical/design/SHARED_CORE.md (planes -76.7 to 26.5), mechanical/design/DECISION.md (seat 96 and 152, plus the 62 mm finger), mechanical/design/arm_study/robotiq_lessons.md for the 2F-140 without its coupling -->
+<!-- source: the study with the block outside: planes -76.7 to 26.5, seat 96 and 152 plus the 62 mm finger. 2F-140 from its data sheet, without its coupling -->
 
 The shape is inspired by the Robotiq 2F-140. OLGA is not affiliated with Robotiq.
 
@@ -183,7 +184,7 @@ The shells are PET-CF, a stiff printing plastic with short carbon fibers. They a
 | Short load | 16 MPa | 8 MPa |
 | Held for a long time | 10 MPa | 5 MPa |
 
-<!-- source: mechanical/design/drive_study/assumptions.md, section 7 -->
+<!-- source: docs/studies/assumptions.md, section 7 -->
 
 Where the calculation went over the limit, or where heat or wear is high, the part became metal:
 
@@ -198,11 +199,11 @@ Where the calculation went over the limit, or where heat or wear is high, the pa
 | Cam Disc | Link | a small roller presses on a thin line |
 | Lever Plates | Link | hold the roller pin and the arm pin, only 4 mm thick |
 
-<!-- source: Foot Strips: mechanical/common/olga_shared.py STRIP and mechanical/rail/fem_local.py, 211 N on one screw = 100 N sideways at one fingertip of OLGA Rail. Jaw: mechanical/design/one_shape/R3, study -->
+<!-- source: Foot Strips: mechanical/common/olga_shared.py STRIP and mechanical/rail/fem_local.py, 211 N on one screw = 100 N sideways at one fingertip of OLGA Rail. Jaw: docs/studies/bodies.md, R3 -->
 
 The Foot Strips came last. They are small aluminum pieces, glued flush into the foot around the side screws. The calculation showed that a knock from the side overloads the foot first.
 
-**What it costs.** The metal parts for one hand are about C$<!--=link.metal_cad-->252<!--/--> for OLGA Link and C$<!--=rail.metal_cad-->286<!--/--> for OLGA Rail. These prices are guesses. See [how to order the metal](../mechanical/ORDER_METAL.md).
+**What it costs.** The metal parts for one hand are about C$<!--=link.metal_cad-->266<!--/--> for OLGA Link and C$<!--=rail.metal_cad-->286<!--/--> for OLGA Rail. These prices are guesses. See [how to order the metal](../mechanical/ORDER_METAL.md).
 
 **What would change our mind.** Printed bars that break earlier across the layers than we assume, or a shell that bends for good near the motor. Then more metal goes in.
 
@@ -219,7 +220,7 @@ The Foot Strips came last. They are small aluminum pieces, glued flush into the 
 | Self-locking screw | as before | slow, and the motor current says little about the grip |
 | Motor wires shorted | none, the jaws creep | only good for slowing down |
 
-<!-- source: mechanical/design/drive_study/hold.md -->
+<!-- source: docs/studies/hold.md -->
 
 **What won.** Plain steel springs. They keep a grip without power, and they hide the play as well.
 
@@ -288,7 +289,7 @@ Adding a spring to our arms does not do it. The finger needs one more joint, a k
 | Width closed | 151 mm | 209 mm |
 | Extra price | none | C$115 to C$170 |
 
-<!-- source: mechanical/design/arm_study/adaptive.md, arms of the study, US$80 to 120 times usd_cad -->
+<!-- source: docs/studies/scripts/adaptive_calc.py, arms of the study, US$80 to 120 times usd_cad -->
 
 There are also patents. We read the claims of US 8,973,958 and CA 2,856,622 (both Robotiq, listed until November 2032) and US 8,720,964 (Polyvalor, listed until April 2032). In our reading they cover the useful forms of such a finger. This is an engineer's reading, not legal advice. We did not search design patents or patents in Asia.
 
@@ -296,7 +297,7 @@ There are also patents. We read the claims of US 8,973,958 and CA 2,856,622 (bot
 
 **What it costs.** Large, smooth or oily parts are hard to hold. In the study, 100 N per finger held about 2.7 kg dry, but only 1.4 kg oily.
 
-<!-- source: mechanical/design/arm_study/adaptive.md, friction 0.4 and 0.2, robot at 5 m/s2, factor 2 -->
+<!-- source: docs/studies/scripts/adaptive_calc.py, friction 0.4 and 0.2, robot at 5 m/s2, factor 2 -->
 
 **What would change our mind.** Many smooth parts wider than about 90 mm, and patents that have ended.
 
@@ -311,7 +312,7 @@ There are also patents. We read the claims of US 8,973,958 and CA 2,856,622 (bot
 | Two MGN7C blocks per jaw | 3.7, but only 1.1 from the side | 0.04 mm | 97 g | rail 130 mm long |
 | Two shared 10 mm rods | 4.5 | 0.19 mm | 591 g | about 290 mm wide |
 
-<!-- source: mechanical/design/drive_study/guides.md, grip 100 N, blocks 40 mm apart -->
+<!-- source: docs/studies/guides.md, grip 100 N, blocks 40 mm apart -->
 
 **What won.** Two small blocks, 40 mm apart, on one rail per jaw. The distance between the blocks matters more than their size. The rails are screwed straight into the printed shells.
 
@@ -367,10 +368,10 @@ We used two rules from industry. Design for manufacturing (DFM): every single pa
 
 | Rule | What it means here |
 |---|---|
-| Few metal parts made to order | <!--=link.metal_kinds-->5<!--/--> drawings for OLGA Link, <!--=rail.metal_kinds-->6<!--/--> for OLGA Rail. Most are flat plates. Only the cam disc, the hub and the jaws are real milling or turning work |
+| Few metal parts made to order | <!--=link.metal_kinds-->6<!--/--> drawings for OLGA Link, <!--=rail.metal_kinds-->6<!--/--> for OLGA Rail. Most are flat plates. Only the cam disc, the hub and the jaws are real milling or turning work |
 | Prints without cleaning up | No printed part needs supports. One nozzle, 0.4 mm. Each part lies so that the layers run along the force |
 | One part does several jobs | The shells are frame, cover and cooling at the same time. Pads, USB flap and cable grommet just push in, without screws or glue |
-| Use the same part twice | <!--=both.same_kinds-->21<!--/--> kinds of parts are the same in both hands: motor, board, cable, foot, plate, fingers. Both jaws are one drawing, both lever plates too |
+| Use the same part twice | <!--=both.same_kinds-->21<!--/--> kinds of parts are the same in both hands: motor, board, cable, foot, plate, fingers. Both jaws are one drawing. The two lever plates have the same outline and are a mirror pair |
 | Few tools | Four hex keys for the whole hand: 1.5, 2, 2.5 and 4 mm |
 | It fits, or you know it early | Small [test prints](../mechanical/print_coupon/README.md) show if the holes come out right on your printer, before you print a shell for hours. Printed jigs hold the parts where a ruler is not enough |
 | It cannot go in wrong | The two plugs of the board have 4 and 6 pins. A cross key sets every finger. Where a part does fit two ways, the step says so |
@@ -381,7 +382,7 @@ We used two rules from industry. Design for manufacturing (DFM): every single pa
 | | OLGA Link | OLGA Rail |
 |---|---|---|
 | All pieces | <!--=link.all_pieces-->138<!--/--> | <!--=rail.all_pieces-->181<!--/--> |
-| Different parts | <!--=link.all_kinds-->51<!--/--> | <!--=rail.all_kinds-->47<!--/--> |
+| Different parts | <!--=link.all_kinds-->52<!--/--> | <!--=rail.all_kinds-->47<!--/--> |
 | Screws, and sizes of screws | <!--=link.screws-->31<!--/-->, <!--=link.screw_kinds-->7<!--/--> sizes | <!--=rail.screws-->74<!--/-->, <!--=rail.screw_kinds-->11<!--/--> sizes |
 | Steps in the build guide | <!--=link.steps-->15<!--/--> | <!--=rail.steps-->15<!--/--> |
 
@@ -393,6 +394,20 @@ We used two rules from industry. Design for manufacturing (DFM): every single pa
 **What would change our mind.** A first builder who gets stuck. If that is you, please open an issue and say at which step.
 
 <!-- source: mechanical/link/table.py, mechanical/rail/table.py, steps.json of both hands, print/parts.csv of both hands -->
+
+## 13. The last changes before the first hand
+
+**Stronger arms and shells on OLGA Link.** The last strength run of the whole hand showed the inner arms over our limit in a grip of 70 N that lasts for hours: 14.9 MPa along the layers, 10 allowed. The arms and both shells got more material, and the same place now sees 9.2 MPa. One place stayed over the limit, the plastic round the glued pins of the outer arms. There is no room for thicker pins, so the page says 50 N at most for grips of many hours. The tables before and after: [strength of OLGA Link](../simulation/fea/olga/results/link.md#before-and-after-the-last-change-of-the-cad).
+
+**A steel nut for each finger.** On OLGA Link the finger screw first went into a brass insert, melted into the printed knuckle. A whole finger then hangs on one brass thread in warm plastic, and an insert that turns ruins the knuckle. Now the M5 screw goes into a steel nut, pressed into a pocket of the knuckle from the front. The screw pulls the nut against the plastic, and you can replace it. OLGA Rail needs no nut: its screw goes into a thread in the aluminum jaw.
+
+**No second round of picking runs.** The final picking runs, 40 per bin, use the hands from before these two changes, and we have not repeated them. A better picking program that lets the hand lean away from the wall exists, but it was only tried in short runs. It is in the repository as a [patch](../simulation/mujoco/improved/README.md), and its numbers do not count as results.
+
+**One address.** The website is [olga.hronk.ca](https://olga.hronk.ca). The files, and the place for questions, are the repository on GitHub.
+
+**What would change our mind.** The first real hand. From here on a measurement is worth more than one more calculation.
+
+<!-- source: simulation/fea/olga/results/link.md, table before and after, grip_70N_held, Inner Arm along the layers. Picking: simulation/mujoco/README.md -->
 
 ## What is still a guess
 

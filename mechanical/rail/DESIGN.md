@@ -45,7 +45,7 @@ All numbers of the drive, and how they were found: `calc.py`, `motion.json`.
 ## Safety
 
 - **Keep fingers and hands out when power is on.** The springs pull all the time.
-- **Robot power gone, hand open:** the board brakes the motor, the jaws close in about 1 s with 0.05 to 0.08 m/s. This is a simulation of the board team, not a test.
+- **Robot power gone, hand open:** the board brakes the motor, the jaws close in about 1 s with 0.05 to 0.08 m/s. This is a simulation of the board, not a test.
 - **Robot power still there, but the motor driver stops:** nothing brakes. An open hand snaps shut in about 0.25 s with 0.3 m/s per finger. So the firmware never switches the motor off with an open hand.
 - **More than 2.43 N m only when both fingers touch.** 4.4 N m on one finger alone leaves only 1.1 against yield in the metal jaw, 2.43 N m leave 1.7.
 - **The printed fingers** keep a factor of 2 up to 100 N for a short time and 80 N for a long time (`common/FINGERS.md`). The motor can do more: 150 N short, 95 N for ever with a wide open hand. At 150 N the finger sees 12 of the 16 MPa we allow. One finger alone reaches 16 MPa at about 208 N. When only one finger is blocked it gets the motor and **both** springs: the spring of the free jaw pushes on it through the gear. So the firmware uses `torque_limit_one_printed_finger` in `motion.json`: 2.07 N m closed, 1.23 wide open. A normal grip of 100 N with both fingers needs only 2.01 and 1.17 N m, so this limit can always be on.

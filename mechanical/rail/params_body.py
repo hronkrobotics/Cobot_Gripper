@@ -1,6 +1,6 @@
-"""OLGA Rail, owner RAIL BODY: all sizes of the two printed shells. Pure Python (math only). World frame, closed hand: flange face z = 0, +Z tips, X opening, +Y front.
+"""OLGA Rail: all sizes of the two printed shells. Pure Python (math only). World frame, closed hand: flange face z = 0, +Z tips, X opening, +Y front.
 Both shells are the same thing: the front one (y > 0) holds the right jaw, the back one (y < 0) is the front one turned half a turn about Z. "Local" below means: as in the front shell.
-Drive, jaws, springs and deck come from params.py (owner RAIL DRIVE), foot, board, cable and USB window from common/olga_shared.py (owner SHARED)."""
+Drive, jaws, springs and deck come from params.py, foot, board, cable and USB window from common/olga_shared.py."""
 import math
 
 import params as D
@@ -84,7 +84,7 @@ LIP_END = (69.5, 4.0, 4.0)              # beside the window the lip ends square 
 END_WALL = 1.65                         # least wall round the far end of the jaw, in the shoulder
 WIN_IN = 1.0                            # and it reaches 1 mm into the other shell
 STOP = dict(x=D.STOP_OPEN['x1'], y=(D.STOP_OPEN['y'][0] - .1, D.STOP_OPEN['y'][1] + .1), z=(D.STOP_OPEN['z'][0] - .1, D.STOP_OPEN['z'][1] + .1), r=.8)     # pocket for the rubber stop behind the rack
-DECK = dict(z=D.DECK_Z, c=0.1)          # deck of RAIL DRIVE, it lies on the closed end walls
+DECK = dict(z=D.DECK_Z, c=0.1)          # deck of params.py, it lies on the closed end walls
 CLICK = (D.DECK_CLICK['x'], abs(D.DECK_CLICK['y']), D.DECK_CLICK['r'] + .3)      # notch for the tongue of the deck in the closed end wall: x, distance from the middle, radius
 SPRING = (D.SPR_Y, D.SPR_Z)             # y, z of the countersunk M3 that holds the springs
 PAD_Z, PAD_Y, PAD_ROOM = 85.0, 23.2, 6.9             # thicker closed end wall: from this height up, 0.7 above the racks; up to this y, 0.5 before the rail; room round the springs (they are 6.35), open to the parting line

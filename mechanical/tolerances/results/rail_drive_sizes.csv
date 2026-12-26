@@ -643,13 +643,13 @@ as printed,Middle of the fingers to the axis of the robot,"jaw: threads to the g
 as printed,Middle of the fingers to the axis of the robot,motor plate on its screws,0.0,mm,-0.3,0.3,uniform,1.0,,48.21,,"notch 3.6 on M3, not set"
 as printed,Middle of the fingers to the axis of the robot,"finger and pad, right",0.0,mm,-0.3,0.3,normal,0.5,,4.02,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 as printed,Middle of the fingers to the axis of the robot,"finger and pad, left",0.0,mm,-0.3,0.3,normal,-0.5,,4.02,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-as printed,Middle of the fingers to the axis of the robot,foot on the robot plate,0.0,mm,-0.2,0.2,uniform,1.0,,21.43,,OLGA_SPEC.md: skirt with 0.2 of play
+as printed,Middle of the fingers to the axis of the robot,foot on the robot plate,0.0,mm,-0.2,0.2,uniform,1.0,,21.43,,common/olga_shared.py: skirt with 0.2 of play
 as printed,Middle of the fingers to the axis of the robot,robot plate on the robot,0.0,mm,-0.1,0.1,normal,1.0,,1.79,flange_circle,UR5e manual page 101
 our pages today,Middle of the fingers to the axis of the robot,"set with a caliper, left and right equal",0.0,mm,-0.15,0.15,normal,1.0,,11.21,,"our estimate: read to 0.1 on two printed ends, half of the difference counts"
 our pages today,Middle of the fingers to the axis of the robot,ends of the head,0.0,mm,-0.08,0.08,normal,0.707,,1.59,print_face_tuned,half of print_xy_tuned
 our pages today,Middle of the fingers to the axis of the robot,"finger and pad, right",0.0,mm,-0.3,0.3,normal,0.5,,11.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 our pages today,Middle of the fingers to the axis of the robot,"finger and pad, left",0.0,mm,-0.3,0.3,normal,-0.5,,11.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-our pages today,Middle of the fingers to the axis of the robot,foot on the robot plate,0.0,mm,-0.2,0.2,uniform,1.0,,59.79,,OLGA_SPEC.md: skirt with 0.2 of play
+our pages today,Middle of the fingers to the axis of the robot,foot on the robot plate,0.0,mm,-0.2,0.2,uniform,1.0,,59.79,,common/olga_shared.py: skirt with 0.2 of play
 our pages today,Middle of the fingers to the axis of the robot,robot plate on the robot,0.0,mm,-0.1,0.1,normal,1.0,,4.98,flange_circle,UR5e manual page 101
 our pages today,"Opening at 140 against the angle of the motor, zero set closed","rack, all pitches, right",0.0,mm,-0.11,0.11,normal,1.0,,27.96,rack_pitch,"KHK page 219, grade 5 (about DIN 9), up to 1000 long"
 our pages today,"Opening at 140 against the angle of the motor, zero set closed","gear, all pitches, right",0.0,mm,-0.05,0.05,normal,1.0,,5.78,,"our estimate: class 9 for 24 teeth, as `gear_runout`"

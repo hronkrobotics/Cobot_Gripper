@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{40mm}
+\subsection{Does the simulated hand behave like the calculated one?}\label{rec:hand_model_checks}
+
+\textbf{Answer:} OLGA Link 11 of 13 checks and OLGA Rail 13 of 13 checks. \hfill\mbox{}\quad \stateolder
+
+2 checks failed. Read them before you use the numbers above:
+
+\begin{itemize}
+\item \textbf{OLGA Link:} Holds 0.7~kg without power, shaken with 0.5~g (part moves 1.99~mm at most); Load on the robot with 0.7~kg, held level (2.47 of 2.35~N m).
+\end{itemize}
+
+\textit{How far to trust it.} This compares two calculations of ours. It shows that both say the same, not that a real hand does it.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Stroke, force, tilt and springs of the simulated hand, compared with the calculation in motion.json. \textit{Settings:} Each check has its own limit, written down in the program. \textit{Note on the state:} OLGA Link: The result is older than the last change of: parts of OLGA Link. OLGA Rail: The result is older than the last change of: parts of OLGA Rail. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:hand_model_checks_0}.}

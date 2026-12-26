@@ -105,5 +105,5 @@ The script also says what 19 of 20 parts will stand. Compare **that** number wit
 
 | Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
-| Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h | mm | 0.03 +/-0.02 | 0.03 +/-0.02 | above 0.1 | Our guess. Rail: mechanical/design/arm_study/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage. The Rail has no such seat. Link: mechanical/design/arm_study/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage |
+| Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h | mm | 0.03 +/-0.02 | 0.03 +/-0.02 | above 0.1 | Our guess. Rail: docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage. The Rail has no such seat. Link: docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage |
 <!-- end -->

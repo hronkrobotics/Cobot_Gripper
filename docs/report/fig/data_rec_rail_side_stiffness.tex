@@ -1,0 +1,35 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{122mm}
+\subsection{What makes OLGA Rail stiffer and stronger?}\label{rec:rail_side_stiffness}
+
+\textbf{Answer:} Only a deeper body, 78~mm, not 72: 0.98~mm, as designed: 1.20~mm at 50~N from the side. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_rail_side_stiffness}\captionof{figure}{Only a deeper body makes the hand much stiffer. \statefinal}\label{fig:rail_side_stiffness}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_rail_body_depth}\captionof{figure}{A deeper body is stiffer. With the 62~mm finger the tip moves 1.20~mm at 72~mm of depth and 0.94~mm at 80~mm, with the 80~mm finger 1.74 and 1.37~mm. \statefinal}\label{fig:rail_body_depth}\end{minipage}
+\par\vspace{6pt}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_rail_jaw_plate}\captionof{figure}{One finger alone is too much for the jaw. \statefinal}\label{fig:rail_jaw_plate}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+\captionof{table}{Movement of every variant, 62~mm finger. \statefinal}\label{tab:rail_side_stiffness_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{42.8mm}L{12.2mm}L{11.0mm}@{}}
+\toprule
+\textbf{What} & \textbf{Movement} & \textbf{Change}\\
+\midrule
+Bigger rail, hand also deeper & 0.96~mm & \textminus{}0.24~mm\\
+Only a deeper body, 78~mm, not 72 & 0.98~mm & \textminus{}0.21~mm\\
+Rail blocks with more preload & 1.15~mm & \textminus{}0.04~mm\\
+Jaw plate 5.8~mm, not 5.2 & 1.17~mm & \textminus{}0.03~mm\\
+Thicker front and rear wall & 1.19~mm & \textminus{}0.01~mm\\
+Rounder corner of the side window & 1.19~mm & 0.00~mm\\
+As designed & 1.20~mm & \\
+\bottomrule\end{tabular}}
+\end{minipage}
+\par\vspace{6pt}
+
+Take the short finger when you push from the side, and make the body deeper if you ever draw a new version: at 76~mm instead of 72~mm the fingertip moves 1.04 instead of 1.20~mm. The bigger rail helps mostly because the hand gets deeper with it. With the 80~mm finger the tip moves 1.74~mm.
+
+The weak point is the jaw beside the rack screw, when one finger alone takes all the force: 147~MPa with the 62~mm finger (margin 0.88) and 167~MPa with the 80~mm finger (margin 0.77). Our limit is reached at about 180~N and 160~N. A lower torque limit in the firmware solves it without a new part.
+
+\textit{How far to trust it.} The movement is the better number: with smaller blocks in the model it changed by 0.1~\%. Small holes and nut slots of the body are left out. The bigger rail was drawn only as far as this comparison needs it. The strength page counts the movement 5~mm below the fingertip, so its number is a little smaller. For the jaw with one finger alone it finds 151~MPa, here it is 147~MPa.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} 50~N on one fingertip from the side. Then one finger alone with all the force that the torque limit allows. \textit{Settings:} Hand 140~mm open for the body, closed for the jaw. One thing changed at a time. \textit{Runs:} 7 variants, 6 depths of the body, 4 jaws. \textit{Note on the state:} After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:rail_side_stiffness_0,tab:rail_side_stiffness_1,tab:rail_side_stiffness_2}.}

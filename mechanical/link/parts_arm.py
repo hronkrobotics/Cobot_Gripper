@@ -1,4 +1,4 @@
-"""Printed parts of the two arms of OLGA Link, owner DRIVE. Designed, not built.
+"""Printed parts of the two arms of OLGA Link. Designed, not built.
 Arms, Lever Cover: frame of the arm, link upright. x = across (outside + on the right arm), y = front, z = along the link, origin in the lower pivot.
 Knuckle Seat: frame of the finger seat. Spring Post, Spring Tube: origin in their seat on the arm, +z into the spring.
 

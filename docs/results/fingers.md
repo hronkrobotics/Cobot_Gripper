@@ -79,8 +79,8 @@ Tighten the screw with 0.55 N m, not more: the plastic under the washer is near 
 | **What we loaded or changed** | Grip and side loads on the finger of 62 mm and of 80 mm, 5 mm below the tip. The hard shell behind the soft finger. The screw joint in the seat |
 | **Settings** | Printed PET-CF: 16 MPa along the layers and 8 across them for a short time, 10 and 5 for hours |
 | **Number of runs** | 6 loads. The grip of 80 N for hours comes from the run with 100 N, made smaller in proportion |
-| **State** | Final. The file of the finger was saved again after the run. mechanical/common/FINGERS.md describes the finger of today and has the same stresses. |
-| **Result of** | 2026-12-25, check number of the parts `0f5df236` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-25, check number of the parts `f796dffb` |
 | **Program** | [hard_final.py](../../simulation/finray/hard_final.py) |
 | **Raw data** | [hard_final.csv](../../simulation/finray/results/hard_final.csv), [hard_final_joint.csv](../../simulation/finray/results/hard_final_joint.csv) |
 | **Make it again** | `python simulation/finray/hard_final.py 62`<br>`python simulation/finray/hard_final.py 80`<br>`python simulation/finray/hard_final.py shell`<br>`python simulation/finray/hard_final.py joint` |
@@ -180,8 +180,8 @@ State: **final.**
 |---|---|
 | **What we loaded or changed** | Round bars of 20 to 80 mm near the tip, pulled out toward the tip. And a push near the tip and in the middle |
 | **Settings** | Grip 20 N on each finger, friction 0.3. Plastic PEBA 90A |
-| **State** | Final. The file of the finger was saved again after the run. Its soft finger has the same sizes as the candidate C62 fins, key hole, of this result. |
-| **Result of** | 2026-12-25, check number of the parts `0f5df236` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-25, check number of the parts `f796dffb` |
 | **Program** | [compare_final.py](../../simulation/finray/compare_final.py) |
 | **Raw data** | [compare_final_whole.csv](../../simulation/finray/results/compare_final_whole.csv), [compare_final.csv](../../simulation/finray/results/compare_final.csv), [compare_final_foot.csv](../../simulation/finray/results/compare_final_foot.csv), [compare_final_solid.csv](../../simulation/finray/results/compare_final_solid.csv) |
 | **Make it again** | `python simulation/finray/compare_final.py run`<br>`python simulation/finray/compare_final.py whole`<br>`python simulation/finray/compare_final.py foot`<br>`python simulation/finray/compare_final.py solid` |
@@ -250,7 +250,7 @@ State: **final.**
 | **What we loaded or changed** | Round bars at different heights, pulled out toward the tip |
 | **Settings** | Grip 20 N on each finger, friction 0.3. Plastic PEBA 90A. The hand does not move |
 | **Number of runs** | 30 grips |
-| **State** | Final. Does not depend on the parts. |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25 |
 | **Program** | [compare_final.py](../../simulation/finray/compare_final.py) |
 | **Raw data** | [compare_final_heights.csv](../../simulation/finray/results/compare_final_heights.csv) |
@@ -305,7 +305,7 @@ State: **final.**
 | **What we loaded or changed** | The chosen shape with softer and harder plastic, with TPU 95A and with other friction. The soft finger of today has the same sizes |
 | **Settings** | Grip 20 N, bar of 20 mm. As planned: PEBA 90A with a stiffness of 75 MPa, friction 0.3 |
 | **Number of runs** | 8 cases |
-| **State** | Final. Does not depend on the parts. |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25 |
 | **Program** | [compare_final.py](../../simulation/finray/compare_final.py) |
 | **Raw data** | [compare_final_robust.csv](../../simulation/finray/results/compare_final_robust.csv) |
@@ -547,4 +547,4 @@ These checks failed:
 
 More: [the study](../../simulation/finray/README.md).
 
-<!-- text 030e87519418 -->
+<!-- text c8ed00577c87 -->

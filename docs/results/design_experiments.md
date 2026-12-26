@@ -25,9 +25,9 @@ Before you run an experiment again, delete its folder `data`. A finished row is 
 <!-- made from link_sizes=e00d15b68674:older_parts -->
 ## Which size decides what on OLGA Link?
 
-State: **made with older parts, final run still to do.**
+State: **made with older parts.**
 
-> **This is a study on older parts.** It explains a decision. It does not describe the hand of today.
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
 **For a builder:** Change the right size. This decides:
 
@@ -36,7 +36,7 @@ State: **made with older parts, final run still to do.**
 - **Stress in the arms:** the arm width and the arm walls
 - **Give from the side:** the finger length
 
-With 100 N near the fingertips the arms saw 20.8 MPa, and our limit is 16 MPa. That is too much, so the arms are being made stronger. A stiffer spring also loads its seat in the arm all the time: 14.3 MPa, with a limit of 10 MPa for such a load.
+With 100 N near the fingertips the arms saw 20.8 MPa, and our limit is 16 MPa. That is too much, so the arms were made stronger after this. A stiffer spring also loads its seat in the arm all the time: 14.3 MPa, with a limit of 10 MPa for such a load.
 
 In 14 of the 16 runs the wall between the two cam grooves gets thinner than 1.25 mm. Such a cam cannot be made. These runs only show the direction.
 
@@ -88,7 +88,7 @@ In 14 of the 16 runs the wall between the two cam grooves gets thinner than 1.25
 | **What we loaded or changed** | 7 sizes, each at a low and a high value: roller lever, lever plate, arm walls, arm width, spring, slope of the cam, finger length |
 | **Settings** | Only a few of all combinations, chosen so that the effect of one size is never mixed with another size or with a pair of sizes (a plan of the type 2^(7-3), resolution IV) |
 | **Number of runs** | 16 planned runs and the hand as designed. All combinations would be 128 |
-| **State** | Older parts. Final run still to do. The result is older than the last change of: parts of OLGA Link. |
+| **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
 | **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
 | **Raw data** | [effects.csv](../../simulation/experiments/link/data/effects.csv), [all_runs.csv](../../simulation/experiments/link/data/all_runs.csv) |
@@ -101,9 +101,9 @@ More: [the whole study](../../simulation/experiments/link/README.md).
 <!-- made from link_spring_and_cam=d51132f33130:older_parts -->
 ## Did we choose the best spring and cam for OLGA Link?
 
-State: **made with older parts, final run still to do.**
+State: **made with older parts.**
 
-> **This is a study on older parts.** It explains a decision. It does not describe the hand of today.
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
 **For a builder:** Keep the cam and the spring: of all cams that can be made, none holds more than the 68 N for hours of the chosen one. A flatter cam would grip more, but then the wall between its two grooves gets thinner than 1.25 mm.
 
@@ -181,7 +181,7 @@ You already have the cam? Another spring works too. A spring that is 30 % softer
 | **What we loaded or changed** | Spring rate and slope of the cam in fine steps, every run with its own new cam. Then other springs in the finished cam |
 | **Settings** | Everything else as designed. The motor holds 1.25 N m for hours. A cam can be made when the wall between its grooves has at least 1.25 mm and the groove never bends tighter than 6.55 mm |
 | **Number of runs** | 35 combinations, and 7 springs in the finished cam |
-| **State** | Older parts. Final run still to do. The result is older than the last change of: parts of OLGA Link. |
+| **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
 | **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
 | **Raw data** | [fine_drive.csv](../../simulation/experiments/link/data/fine_drive.csv), [spring_swap.csv](../../simulation/experiments/link/data/spring_swap.csv) |
@@ -194,9 +194,9 @@ More: [the whole study](../../simulation/experiments/link/README.md).
 <!-- made from link_arm_walls=b354bc5f476b:older_parts -->
 ## How thick must the arms of OLGA Link be?
 
-State: **made with older parts, final run still to do.**
+State: **made with older parts.**
 
-> **This is a study on older parts.** It explains a decision. It does not describe the hand of today.
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
 **For a builder:** Make the walls thicker and print the arms lying on their side: 5 mm instead of 4.2 mm takes the stress from 20.8 to 18.3 MPa, but that alone is not enough, because our limit is 16 MPa. The plastic begins to bend for good at about 40 MPa, so such an arm does not break at once. Wider arms would help too, but at 16.9 mm the inner and the outer arm touch when the hand is open.
 
@@ -243,7 +243,7 @@ State: **made with older parts, final run still to do.**
 | **What we loaded or changed** | Wall and width of both arms, 100 N on each finger near the fingertip. Then the print direction |
 | **Settings** | Hand 0, 100, 134 mm open, the worst one counts. Printed PET-CF: 16 MPa along the layers and 8 MPa across them |
 | **Number of runs** | 15 pairs of arms, 7 more for print direction, block size and other plates |
-| **State** | Older parts. Final run still to do. The result is older than the last change of: parts of OLGA Link. |
+| **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
 | **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
 | **Raw data** | [fine_arms.csv](../../simulation/experiments/link/data/fine_arms.csv), [side_arms.csv](../../simulation/experiments/link/data/side_arms.csv) |
@@ -256,9 +256,9 @@ More: [the whole study](../../simulation/experiments/link/README.md).
 <!-- made from link_shells=5bf0244abbad:older_parts -->
 ## What makes the shells of OLGA Link strong enough?
 
-State: **made with older parts, final run still to do.**
+State: **made with older parts.**
 
-> **This is a study on older parts.** It explains a decision. It does not describe the hand of today.
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
 **For a builder:** Glue the steel rings in, and let both fingers touch the part: then the shells stay at 7.1 MPa. With 100 N on one finger alone they see up to 20.7 MPa, our limit is 16 MPa. The pull that splits the layers is over its limit too: up to 8.5 MPa, 8 MPa allowed. Keep one finger alone under 75 N. Thicker shells help little: the best try takes 9 % off.
 
@@ -324,7 +324,7 @@ State: **made with older parts, final run still to do.**
 | **What we loaded or changed** | 100 N on both fingers or on one finger alone, at several openings. Then thicker walls, and the bearing seats with and without steel rings |
 | **Settings** | Printed PET-CF: 16 MPa along the layers for a short time, 10 MPa for hours |
 | **Number of runs** | 30 loads and openings, 3 thicknesses, 3 bearing seats |
-| **State** | Older parts. Final run still to do. The result is older than the last change of: parts of OLGA Link. |
+| **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
 | **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
 | **Raw data** | [shell_openings.csv](../../simulation/experiments/link/data/shell_openings.csv), [shell_seat.csv](../../simulation/experiments/link/data/shell_seat.csv), [shell_walls.csv](../../simulation/experiments/link/data/shell_walls.csv), [shells.csv](../../simulation/experiments/link/data/shells.csv) |
@@ -394,8 +394,8 @@ A bigger rail makes the hand stiffer, but it also adds 245 g. The springs have t
 | **What we loaded or changed** | 7 sizes, each at a low and a high value: jaw plate, distance of the blocks, size of the rail, finger length, depth of the body, gear, springs |
 | **Settings** | Only a few of all combinations, chosen so that the effect of one size is never mixed with another size or with a pair of sizes (a plan of the type 2^(7-3), resolution IV). The strength of jaw and body and the drive were calculated in separate models |
 | **Number of runs** | 16 planned runs and the hand as designed. All combinations would be 128 |
-| **State** | Final. Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result. |
-| **Result of** | 2026-12-25, check number of the parts `88e248ba` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
 | **Program** | [experiments.py](../../simulation/experiments/rail/experiments.py) |
 | **Raw data** | [effects.csv](../../simulation/experiments/rail/data/effects.csv), [drive.csv](../../simulation/experiments/rail/data/drive.csv), [body.csv](../../simulation/experiments/rail/data/body.csv), [jaw.csv](../../simulation/experiments/rail/data/jaw.csv) |
 | **Make it again** | `python simulation/experiments/rail/experiments.py jaw body drive report` |
@@ -481,8 +481,8 @@ The weak point is the jaw beside the rack screw, when one finger alone takes all
 | **What we loaded or changed** | 50 N on one fingertip from the side. Then one finger alone with all the force that the torque limit allows |
 | **Settings** | Hand 140 mm open for the body, closed for the jaw. One thing changed at a time |
 | **Number of runs** | 7 variants, 6 depths of the body, 4 jaws |
-| **State** | Final. Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result. |
-| **Result of** | 2026-12-25, check number of the parts `88e248ba` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
 | **Program** | [experiments.py](../../simulation/experiments/rail/experiments.py) |
 | **Raw data** | [side_jaw.csv](../../simulation/experiments/rail/data/side_jaw.csv), [side_body.csv](../../simulation/experiments/rail/data/side_body.csv), [close_jaw.csv](../../simulation/experiments/rail/data/close_jaw.csv), [close_body.csv](../../simulation/experiments/rail/data/close_body.csv)<br>Shared with another record: [body.csv](../../simulation/experiments/rail/data/body.csv), [jaw.csv](../../simulation/experiments/rail/data/jaw.csv) |
 | **Make it again** | `python simulation/experiments/rail/experiments.py jaw fine side close` |
@@ -563,8 +563,8 @@ A gear with 20 teeth would hold 70 N for hours instead of 62 N, and the hand cou
 | **What we loaded or changed** | Teeth of the gear and coils of the thick spring in fine steps. The thin spring changes in the same proportion |
 | **Settings** | Everything else as designed. A spring lasts when its margin against wear and against setting is 1 or more |
 | **Number of runs** | 40 combinations |
-| **State** | Final. Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result. |
-| **Result of** | 2026-12-25, check number of the parts `88e248ba` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
 | **Program** | [experiments.py](../../simulation/experiments/rail/experiments.py) |
 | **Raw data** | [fine_drive.csv](../../simulation/experiments/rail/data/fine_drive.csv) |
 | **Make it again** | `python simulation/experiments/rail/experiments.py drive` |
@@ -694,8 +694,8 @@ State: **final.**
 | **What we loaded or changed** | A hand without fingers closes until the jaws hit the rubber |
 | **Settings** | The real control program runs against a calculated drive. Speed 20 and 125 mm/s, asked force 20 and 100 N, softness of the rubber 260, 400 and 600 N m/rad and of the teeth 300 and 3000 N m/rad, play of the gearbox 0 and 18 arcmin (60 arcmin are 1°) |
 | **Number of runs** | 48 runs of the control program, 72 calculated hits |
-| **State** | Final. Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result. |
-| **Result of** | 2026-12-25, check number of the parts `88e248ba` |
+| **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
+| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
 | **Program** | [closed_stop.cpp](../../simulation/experiments/rail/closed_stop.cpp), [experiments.py](../../simulation/experiments/rail/experiments.py) |
 | **Raw data** | [closed_stop.csv](../../simulation/experiments/rail/data/closed_stop.csv), [stops.csv](../../simulation/experiments/rail/data/stops.csv) |
 | **Make it again** | `python simulation/experiments/rail/experiments.py drive stop` |
@@ -704,4 +704,4 @@ State: **final.**
 
 More: [the whole study](../../simulation/experiments/rail/README.md).
 
-<!-- text b5e939363eb3 -->
+<!-- text 8c788c39e2fa -->

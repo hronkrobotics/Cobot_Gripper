@@ -1,28 +1,20 @@
 # Electronics
 
-**Build the board in [olga_board](olga_board/README.md).** It is one small controller board that fits both grippers, OLGA Rail and OLGA Link: 70 x 50 mm, through-hole parts only, one copper layer. You can order it as a PCB or solder the same layout on a 5 x 7 cm perfboard. Every part sits in the same hole in both versions.
+The controller board that sits inside the hand. You need this folder to build a hand.
 
-**Status: designed, not built.** Voltages, currents and times are calculated or come from datasheets.
+> **Status: designed, not built, not tested.** Voltages, currents and times are calculated or come from datasheets.
 
 ![The OLGA board from above](olga_board/docs/board_top.png)
 
+One small board fits both hands. All parts have legs that go through holes, so you can solder it at home. Every part sits in the same hole on the PCB and on perfboard.
+
 | I want to | Go to |
 |---|---|
-| order the bare board | [olga_board/jlcpcb/ORDER.md](olga_board/jlcpcb/ORDER.md) |
-| solder the board, step by step | [as a PCB](olga_board/BUILD_PCB.md) or [on perfboard](olga_board/BUILD_PERFBOARD.md) |
-| understand it, or connect it for the first time | [olga_board/README.md](olga_board/README.md) |
-| buy the parts | [bill of materials](../bom/README.md#controller-board) |
-| see the wiring as a table | [olga_board/docs/wiring_table.csv](olga_board/docs/wiring_table.csv) |
-| change the board | `olga_board/design/board.py`, then `make.py` and `check.py` beside it. KiCad files are in `olga_board/kicad` |
-| see it in 3D | [olga_board/3d](olga_board/3d/README.md) |
-| run a NEMA 17 stepper motor instead | [stepper_board](stepper_board/README.md), the board of the first design |
+| **solder the board** | [on a PCB](olga_board/BUILD_PCB.md) or [on perfboard](olga_board/BUILD_PERFBOARD.md) |
+| order the bare PCB | [order page, field by field](olga_board/jlcpcb/ORDER.md) |
+| buy the parts | [parts for the board](../bom/BOARD.md) |
+| know the plugs, or connect it for the first time | [the board](olga_board/README.md) |
 
-```mermaid
-flowchart LR
-  R["Robot tool plug<br/>24 V and RS485"] --> B["OLGA board<br/>XIAO ESP32-S3"]
-  B -- "24 V and CAN" --> M["Motor AK45-10<br/>driver inside"]
-  U["USB, for set-up"] --- B
-  M -. "pushes back when<br/>the power goes" .-> Q["Brake on the board"]
-```
+For people who change the board: `olga_board/design/board.py`, then `make.py` and `check.py` beside it. KiCad files are in `olga_board/kicad`, the wiring is also a [table](olga_board/docs/wiring_table.csv), and there is a [3D model](olga_board/3d/README.md).
 
-The two boards share the method, the holes of the 5 x 7 cm perfboard, the four screw holes and the robot plug. Only the OLGA board has the CAN port and the brake that the AK45-10 and the closing springs need.
+`stepper_board` is the [board of the first design](stepper_board/README.md) with a NEMA 17 motor. It does not fit these two hands: it has no CAN port and no brake.

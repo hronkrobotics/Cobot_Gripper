@@ -1,4 +1,4 @@
-"""Bought parts only the body of OLGA Rail uses, owner RAIL BODY. Run once: writes step/plug_rail.step step/m3x40_csk.step and step/tie_stop.step"""
+"""Bought parts only the body of OLGA Rail uses. Run once: writes step/plug_rail.step step/m3x40_csk.step and step/tie_stop.step"""
 import os
 import sys
 HERE = os.path.dirname(os.path.abspath(__file__))

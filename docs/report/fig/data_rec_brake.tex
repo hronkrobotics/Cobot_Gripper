@@ -1,0 +1,19 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{112mm}
+\subsection{What does the brake on the board do when the power goes away?}\label{rec:brake}
+
+\textbf{Answer:} It slows the fingers from 969 to 63~mm/s. \hfill\mbox{}\quad \stateolder
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_brake_speed}\captionof{figure}{Speed of a finger at the end: No brake, no clamp diode 969~mm/s. \stateolder}\label{fig:brake_speed}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_brake_voltage}\captionof{figure}{Highest voltage on the board: No brake, no clamp diode 101~V. \stateolder}\label{fig:brake_voltage}\end{minipage}
+\par\vspace{6pt}
+
+With the brake an open hand closes in 1.0 to 1.4~s. That is slower, but it can still pinch you. Without it the hand shuts in 0.13~s.
+
+\textbf{The weak point:} when the robot power stays on and only the motor driver is dead, the brake does not work. The fingers then still reach 289~mm/s, and the hand is closed after 0.25~s. Never put a finger into an open hand that has power.
+
+This study uses springs of 60~N open and 25~N closed. The springs of today push with 49~N (OLGA Link) and 55~N (OLGA Rail) when the hand is wide open. So take the times of this chart only as a rough guide. The numbers for each hand are on the page grip and motion.
+
+\textit{How far to trust it.} Weak until somebody has tested it. We guess that the dead motor feeds its own plug like a simple rectifier. If it does not, there is no brake at all. A multimeter shows it in some minutes.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Hand wide open, strong springs, motor driver without power. Then the springs turn the motor, and the motor makes current. \textit{Settings:} Round numbers for the springs, not the parts of today:  60~N open and 25~N closed for each finger. Brake resistor 1 ohm. The switch of the brake starts at 2~V (early) or 4~V (late), as its data sheet says. \textit{Runs:} 5 cases. \textit{Note on the state:} The springs in this study are round numbers, 60~N open and 25~N closed, not the springs of today. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:brake_0,tab:brake_1}.}

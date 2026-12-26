@@ -1,4 +1,4 @@
-"""Owner DRIVE: small mathematics for the part scripts of the drive. Pure Python: outlines and the room that moving parts need"""
+"""Small mathematics for the part scripts of the drive. Pure Python: outlines and the room that moving parts need"""
 import math
 
 import params as P

@@ -6,7 +6,7 @@
     python make_3d.py check      overlaps, gaps, seats, plugs, light model against full model, reads the written files back
     python make_3d.py views      writes the pictures into img/, two of them exactly from above and from below
 Options: --board FOLDER   another board folder, for example a copy with changes (its files then go into FOLDER/3d, and nothing goes to mechanical/ unless you add --cad-files)
-         --cad FOLDER     folder with the maker's STEP model of the XIAO (default _media_in/cad in the repository), see README.md
+         --cad FOLDER     folder with the maker's STEP model of the XIAO, see README.md
 
 Every part is read from the PARTS table when the script runs, so run it again after a change of the board.
 Frame: millimetres, origin in the middle of the board outline, upper face of the board z = 0, component side +z, x along the 70 mm side (USB at +x).

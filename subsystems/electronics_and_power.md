@@ -126,7 +126,7 @@ The whole brake rests on one thing that nobody has measured: a dead motor must f
 | Motor data cable breaks | the board asks the motor to brake. **An open hand can snap shut** | hands away, support the part, repair the cable |
 | Motor driver dies with 24 V on | the springs take over. **An open hand snaps shut** | hands away, 24 V off |
 | Brake stuck on | R11 or Q1 gets very hot. The board reports fault 12, detail 15, or goes dark and silent. The thermal fuse on R11 should cut the 24 V, nobody has tested that yet | **24 V off at once**, replace Q1, R11 and the thermal fuse |
-| Brake never opens | you see nothing in normal use, but the hand snaps at the next power cut | repeat the brake check on the [board page](../electrical/olga_board/README.md#first-power-on-in-safe-steps) after every hard knock. Do stage 2 of [T06](../tests/protocols/2_brake_and_size.md#t06-closing-without-power) every 10,000 cycles and before the first use after a repair |
+| Brake never opens | you see nothing in normal use, but the hand snaps at the next power cut | repeat the brake check on the [board page](../electrical/olga_board/README.md#first-power-on-step-by-step) after every hard knock. Do stage 2 of [T06](../tests/protocols/2_brake_and_size.md#t06-closing-without-power) every 10,000 cycles and before the first use after a repair |
 | USB cable plugged in while the hand is open | the processor can restart. **The fingers can snap shut** | park or close first |
 
 <!-- source: software/registers/README.md section 6, software/firmware_ak/README.md section 5, electrical/olga_board/README.md -->
@@ -160,4 +160,4 @@ The motor plug, the jumpers and the sensor pads are on the [board page](../elect
 
 1. Do line A1 of [T02](../tests/protocols/1_before_power.md#t02-motor-alone) with the bare motor.
 2. Build the board: [PCB](../electrical/olga_board/BUILD_PCB.md) if you order one, [perfboard](../electrical/olga_board/BUILD_PERFBOARD.md) if you want to start today.
-3. Follow the [first power-on in safe steps](../electrical/olga_board/README.md#first-power-on-in-safe-steps). Use a supply with a current limit.
+3. Follow the [first power-on step by step](../electrical/olga_board/README.md#first-power-on-step-by-step). Use a supply with a current limit.

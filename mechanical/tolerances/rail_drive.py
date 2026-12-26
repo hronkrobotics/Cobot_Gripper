@@ -279,7 +279,7 @@ def middle(F):
             s.add('ends of the head', 0, 'print_face_tuned', gain=.707)
         for a, g in (('right', .5), ('left', -.5)):
             s.add(f'finger and pad, {a}', 0, 'tpu_all', gain=g)
-        s.add('foot on the robot plate', 0, u_(.2, 'OLGA_SPEC.md: skirt with 0.2 of play'))
+        s.add('foot on the robot plate', 0, u_(.2, 'common/olga_shared.py: skirt with 0.2 of play'))
         s.add('robot plate on the robot', 0, 'flange_circle')
         keep(s, st, note='the tool point is measured on the robot, so this is a check only')
 

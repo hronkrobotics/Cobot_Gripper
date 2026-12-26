@@ -1,0 +1,237 @@
+% OLGA data book. The text here is written by hand, every table, chart and number comes from tools/report.py.
+%   python tools/results.py     brings the records to the state of the data
+%   python tools/report.py      writes numbers.tex, the tables and charts in fig/, and both PDF files
+\documentclass[10pt,a4paper]{article}
+\usepackage{olga}
+\usepackage{multicol}
+\geometry{left=20mm,right=20mm,top=22mm,bottom=21mm}
+\setlength{\headwidth}{\textwidth}
+\input{numbers}
+\renewcommand{\olgashort}{OLGA data book}
+\newcommand{\rec}[1]{\input{fig/data_rec_#1}}
+\newcommand{\num}[2]{\par\Needspace{60mm}\subsection{#2}\input{fig/data_num_#1}}
+\newcommand{\tab}[1]{\input{fig/data_tab_#1}}
+\newcommand{\pic}[3][.485]{\begin{minipage}[t]{#1\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{#2}\captionof{figure}{#3}\label{fig:#2}\end{minipage}}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+\olgatitle{OLGA data book}{All calculations, simulations and software tests of OLGA Link and OLGA Rail}{Data book}
+
+\begin{status}
+\textbf{Designed, not built.} Every force, play, strength, time and picking figure in this book is calculated or simulated. Nothing was measured on a real hand. The bench tests in \cref{sec:bench} are a plan.
+\end{status}
+
+\section*{Abstract}
+OLGA (Open Low-cost Gripper for Arms) is a pair of open source grippers for small robot arms. \Link{} moves its fingers with four-bar arms and a flat disc with two spiral grooves. \Rail{} moves its jaws on linear rails with a gear and two racks. This book holds the results behind both designs in one place: strength by finite elements, design experiments, grip and motion, play and tolerances, the fit of the joints, picking in simulation, the fingers, the electronics and the software tests. There are \val{records.all} records. \val{records.final} of them belong to the parts of today. The other \val{records.open} were made with older parts or are short trials, and each of them says so. Each record gives the answer first, then the chart, what it means and how far to trust it. All numbers stand in \cref{sec:numbers}. The other chapters give the plan for the bench tests with the expected values, the command that makes each result again, and the list of the data files.
+
+\section*{Contents}
+{\footnotesize\setlength{\columnsep}{8mm}\makeatletter\begin{multicols}{2}\setlength{\parskip}{0pt}\@starttoc{toc}\end{multicols}\makeatother}
+
+\par\Needspace{60mm}\section{How to read this book}
+
+\subsection{The state of a result}
+The parts of both hands changed many times. A program compares each result with the part files it was made from. So every record, chart and table carries one of these marks:
+
+\begin{tabular}{@{}ll@{}}
+\statefinal & made with the parts of today\\
+\stateolder & a part has changed since the run. Read it as a guide, not as the hand of today\\
+\stateearlier & picking runs of 25 December 2026, before the last changes\\
+\statetrial & a small sample. Good for an idea, not for a decision\\
+\statetested & a check of a program or of a drawing, not of a part\\
+\stateplanned & there is no result\\
+\end{tabular}
+
+\subsection{Words}
+\begin{description}[leftmargin=0pt,itemsep=1pt,font=\normalfont\itshape]
+\item[Margin] Allowed stress divided by the calculated stress. Above 1 is inside our limit. Margins are always rounded down.
+\item[Stress, MPa] How hard the material is loaded. 1\,MPa is 1\,N on each square millimeter.
+\item[Across the layers] The direction in which a print splits easily. It carries about half as much.
+\item[Creep] Plastic gives way slowly under a load that stays for hours. So long loads have a lower limit.
+\item[Random hands] The computer builds a hand many times, each time with other small errors in its parts.
+\item[Seed] The number that decides how the parts fall into the bin in one picking run.
+\end{description}
+
+\subsection{The two hands}
+Both hands have the same motor (CubeMars AK45-10 V3.0), control board, fingers and robot plate. Only the drive is different.
+
+\noindent\pic[.32]{both_hero}{\Link{} (left) and \Rail{} (right). Rendered from the CAD.}\hfill
+\pic[.32]{front_link_inside}{\Link{} without its front shell. The cam disc sits between the four arms.}\hfill
+\pic[.32]{front_rail_inside}{\Rail{} without its front shell. Rail, blocks and spring run across the body.}\par\vspace{6pt}
+
+\tab{key}
+
+\subsection{All answers}
+\Cref{tab:overview} lists every record. The chapters below give the details in the same order.
+
+\tab{overview}
+
+\par\Needspace{60mm}\section{Strength}
+\subsection{Method}
+\input{fig/data_intro_strength}
+
+The program is our own (\file{simulation/fea}). It uses linear statics with 10-node tetrahedra. The parts touch each other through springs that can push but not pull, where the real joint cannot pull either. Loads stand at the worst opening, and several openings are calculated for each case. Screws, glue and bearings are checked by formula with the forces from the model.
+
+Sharp inner corners have no true stress in such a model: a finer mesh always gives a higher value there. The tables use the value beside the corner, and a second table for each hand lists the corners on their own.
+
+\textbf{What is left out:} the pull of the tightened screws, friction in the joints, heat, wear, fatigue, and a hit by a fast robot. The strength of printed PET-CF is a guess from data sheets until the bending bars of test T22 are broken.
+
+On \Link{} the screw of each finger (M5 x 16) goes into a steel M5 nut in a slot of the printed knuckle. The slot is open at the front of the hand, and the screw clamps finger and knuckle between two pieces of metal. On \Rail{} it goes into a thread in the machined aluminum jaw. No finger hangs on a heat-set insert. The table of \Link{} has a load case for the screw and its nut.
+
+\rec{fea_check}
+
+\rec{strength_link}
+
+\noindent\pic[.32]{link_1_one_finger_back_shell}{\Link, back shell, load on one finger. \stateof{strength_link}}\hfill
+\pic[.32]{link_2_one_finger_foot}{\Link, front shell at the foot, load on one finger. \stateof{strength_link}}\hfill
+\pic[.32]{link_3_side_inner_arm}{\Link, inner arm, load from the side. \stateof{strength_link}}\par\vspace{6pt}
+
+\noindent\pic[.32]{link_4_side_outer_arm}{\Link, outer arm, load from the side. \stateof{strength_link}}\hfill
+\pic[.32]{link_5_side_front_shell}{\Link, front shell beside the shoulder screw, load from the side. \stateof{strength_link}}\hfill
+\pic[.32]{link_6_one_finger_lever}{\Link, lever plate, load on one finger. \stateof{strength_link}}\par\vspace{6pt}
+
+\noindent\pic[.32]{link_7_hours_outer_arm}{\Link, outer arm at its glued pins, grip for hours. This is the weakest place of the hand at work. \stateof{strength_link}}\par\vspace{6pt}
+
+\rec{strength_rail}
+
+\noindent\pic[.32]{rail_side_100N_body}{\Rail, body, 100\,N from the side. \stateof{strength_rail}}\hfill
+\pic[.32]{rail_side_100N_jaw}{\Rail, jaw, 100\,N from the side. \stateof{strength_rail}}\hfill
+\pic[.32]{rail_grip_100N_jaw}{\Rail, jaw, grip 100\,N. \stateof{strength_rail}}\par\vspace{6pt}
+
+\noindent\pic[.32]{rail_one_finger_limit_finger62}{\Rail, hard finger alone at the full force of the drive. \stateof{strength_rail}}\hfill
+\pic[.32]{rail_stop_fast_closed}{\Rail, closed end wall, stop at full speed. \stateof{strength_rail}}\hfill
+\pic[.32]{rail_springs_held_end_wall}{\Rail, end wall, springs for hours. \stateof{strength_rail}}\par\vspace{6pt}
+
+\rec{fingertip_give}
+
+\par\Needspace{60mm}\section{Design experiments}
+\input{fig/data_intro_design_experiments}
+\rec{link_sizes}
+\rec{link_spring_and_cam}
+\rec{link_arm_walls}
+\rec{link_shells}
+\rec{rail_sizes}
+\rec{rail_side_stiffness}
+\rec{rail_gear_and_springs}
+\rec{rail_closed_stop}
+
+\par\Needspace{60mm}\section{Grip and motion}
+\input{fig/data_intro_grip_and_motion}
+\rec{grip_over_opening}
+\rec{wait_open}
+\rec{speed}
+\rec{power_cut}
+\rec{heat}
+
+\par\Needspace{60mm}\section{Play and tolerances}
+\input{fig/data_intro_play_and_tolerances}
+\rec{play}
+\rec{link_fits}
+\rec{rail_fits}
+\rec{both_fits}
+\rec{made_parts}
+
+\subsection{Geometric tolerances of the metal parts}\label{sec:gdt}
+The metal parts have drawings with geometric tolerances after ASME Y14.5-2018 (\file{mechanical/link/drawings}, \file{mechanical/rail/drawings}). Each value is what the function of the part allows, checked against the published figures of a shop. The printed parts have inspection sheets in the same folders. \Cref{tab:gdt} sums up the frames, \cref{tab:datums} the datums and a way to set them up without a measuring machine.
+
+\tab{gdt}
+\tab{datums}
+
+\par\Needspace{60mm}\section{Fit check}
+The fit check looks at every joint of both hands, step by step in the order of the build guide. It compares the real sizes of bought parts, from their data sheets, with the drawn sizes of ours.
+\rec{joint_fit}
+
+\par\Needspace{60mm}\section{Picking simulation}
+\input{fig/data_intro_picking}
+
+\begin{itemize}
+\item \textbf{Runs of 25 December}, seeds 360 to 399, 40 runs for each hand and bin. The hand always comes straight from above. The parts of the hands and the picking program are earlier ones.
+\item \textbf{Short trial}, seeds 400 to 415, 16 runs for each line. The hand may lean by up to 35\textdegree. The program was tuned on the first eight piles, so only the other eight are a fair look, and two faults of the program were found on those. The tables show both groups.
+\end{itemize}
+
+\begin{note}{Not run yet}
+\begin{itemize}
+\item The full run with the final parts and the leaning hand: 40 fresh piles for each hand and container, seeds 420 to 459.
+\item The tray with the final parts of \Rail.
+\item Any run with the camera on the hand, or with a cable along the arm.
+\end{itemize}
+The program that leans the hand is a patch in \file{simulation/mujoco/improved}. It is not part of the main program, and nobody has repeated the short trial with it yet.
+\end{note}
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{.485\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{../../simulation/mujoco/results/link/media/overview.jpg}\captionof{figure}{The simulated cell: a CR3 arm with \Link{} between two bins. \stateearlier}\label{fig:cell}\end{minipage}\hfill
+\begin{minipage}[t]{.485\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{../../simulation/mujoco/results/rail/media/tray.jpg}\captionof{figure}{\Rail{} picks small parts from a flat tray. \stateearlier}\label{fig:tray}\end{minipage}
+\par\vspace{0pt}
+\end{figure}
+
+\rec{bins}
+\rec{lean_trial}
+\rec{long_fingers}
+\rec{bin_shallow}
+\rec{bin_deep}
+\rec{left_over}
+\rec{grips}
+\rec{pick_time}
+\rec{flange_load}
+\rec{tray}
+\rec{other_fingers}
+\rec{hand_model_checks}
+
+\par\Needspace{60mm}\section{Fingers}
+\input{fig/data_intro_fingers}
+\rec{hard_finger}
+\rec{hard_finger_search}
+\rec{soft_finger_grip}
+\rec{soft_finger_depth}
+\rec{soft_finger_robust}
+\rec{soft_finger_search}
+\rec{soft_finger_62}
+\rec{finger_model_check}
+
+\par\Needspace{60mm}\section{Control and electronics}
+\input{fig/data_intro_control_and_electronics}
+\rec{contact_peak}
+\rec{force_asked}
+\rec{brake}
+\rec{board_checks}
+\rec{robot_models}
+
+\par\Needspace{60mm}\section{Software tests}
+The programs were tested on a computer against a calculated hand: \val{tests.firmware} tests of the control program and \val{tests.programs} tests of the register table, the PC program and the two robot programs. No motor, cable or robot was connected.
+\rec{firmware_tests}
+\rec{working_day}
+
+\par\Needspace{60mm}\section{Bench test plan}\label{sec:bench}
+\textbf{Nothing in this chapter was measured.} The plan has 24 tests, T01 to T24. The instructions stand in \file{tests/protocols}, the empty sheets in \file{tests/sheets}. The expected values were worked out before any test. They must not be changed after a measurement, or they are no check any more.
+
+\tab{tests}
+
+\Cref{tab:expected} gives the expected value for every quantity that is measured more than once. ``Stop'' means: switch off, find the reason, then go on. \Cref{tab:checks} lists the checks with a fixed good range. They come first.
+
+\tab{expected}
+\tab{checks}
+
+\par\Needspace{60mm}\section{All numbers}\label{sec:numbers}
+The tables behind the charts, in the order of the chapters. Where a table shows only a part of its rows, the data file has the rest.
+\num{strength}{Strength}
+\num{design_experiments}{Design experiments}
+\num{grip_and_motion}{Grip and motion}
+\num{play_and_tolerances}{Play, tolerances and fit check}
+\num{picking}{Picking simulation}
+\num{fingers}{Fingers}
+\num{control_and_electronics}{Control, electronics and software tests}
+
+\par\Needspace{60mm}\section{How to repeat each result}
+All commands start in the main folder of the repository and need Python 3. The strength runs, the picking runs and the CAD tools need more packages, which are named in the README of their folder.
+
+\tab{commands}
+
+These two lines write the result pages and this book again from the data that is there. They start no simulation.
+\begin{lstlisting}
+python tools/results.py
+python tools/report.py
+\end{lstlisting}
+
+\par\Needspace{60mm}\section{Data files}
+\tab{files}
+
+\end{document}

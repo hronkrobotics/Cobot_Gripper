@@ -1,0 +1,15 @@
+% written by python tools/report.py, do not edit by hand
+\par\Needspace{120mm}
+\subsection{How far open may a hand wait for hours?}\label{rec:wait_open}
+
+\textbf{Answer:} OLGA Link up to about 60~mm, or parked at 140~mm, OLGA Rail up to about 90~mm. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_wait_open}\captionof{figure}{OLGA Link: the springs ask for 68 percent of the torque for ever when it is closed and 123 percent at most. \statefinal}\label{fig:wait_open}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+Between two jobs do not let a hand wait wider open than this: OLGA Link up to about 60~mm, or parked at 140~mm, OLGA Rail up to about 90~mm. OLGA Link asks for the most torque near 125~mm. Parked it needs none. The dot of OLGA Link lies a little above the line (102~\%), because the limit in the table is rounded down. So take a few millimeters less for many hours. OLGA Rail cannot park. Fully open the springs ask for 126~\% of what the motor can hold for ever, so the motor gets too warm after some time.
+
+\textit{How far to trust it.} The springs are known well. The limit comes from a simple heat model of a motor in a closed plastic body, and nobody has measured it. The motor reports its own temperature, so look at that first.
+\end{minipage}
+\par\vspace{6pt}
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The opening. The springs push, the motor holds against them. \textit{Settings:} Limit: the torque that the motor can hold for ever without getting too hot, OLGA Link 1.25~N m, OLGA Rail 1.05~N m. Friction would help, it is not counted. \textit{Runs:} One calculation for each opening. \textit{Note on the state:} OLGA Link: Calculated again on 26 December with the parts of today, the steel nut included: every number is the same OLGA Rail: After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25, 2026-12-26. \textit{All numbers:} \cref{tab:wait_open_0}.}

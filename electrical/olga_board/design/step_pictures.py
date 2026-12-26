@@ -7,7 +7,7 @@
 
 It does not write any file of the board itself. Run it after make.py and check.py when the board has changed.
 The meter readings are worked out from the netlist: the script joins the tracks, wires and resistors that are there after a step and compares.
-Order numbers come from bom/olga.json, the tests from "First power-on, in safe steps" in README.md.
+Order numbers come from bom/olga.json, the tests from "First power-on, step by step" in README.md.
 Needs: numpy, scipy, shapely, matplotlib, gerbonara, pillow
 """
 import json
@@ -238,9 +238,9 @@ def parts_table(kind):
 
 
 def readme_tests():
-    """{number: text} of the steps of 'First power-on, in safe steps' in README.md"""
+    """{number: text} of the steps of 'First power-on, step by step' in README.md"""
     t = open(os.path.join(ROOT, "README.md"), encoding="utf8").read()
-    t = t.split("## First power-on, in safe steps", 1)[1].split("\n## ", 1)[0]
+    t = t.split("## First power-on, step by step", 1)[1].split("\n## ", 1)[0]
     p = re.split(r"\*\*Step (\d), ", t)
     return {int(a): b.strip() for a, b in zip(p[1::2], p[2::2])}
 

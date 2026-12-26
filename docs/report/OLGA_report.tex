@@ -1,0 +1,499 @@
+% OLGA, final report of the project. Look: olga.sty. Numbers: numbers.tex and fig/report_numbers.tex, never typed by hand where a key exists.
+%   python docs/report/fig/report_figures.py
+%   cd docs/report  &&  latexmk -pdf -interaction=nonstopmode OLGA_report.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{olga}
+\IfFileExists{numbers.tex}{\input{numbers}}{}
+\input{fig/report_numbers}
+\graphicspath{{fig/}{../img/}{../../simulation/fea/olga/results/}{../../simulation/mujoco/results/link/media/}{../../electrical/olga_board/docs/}{../../mechanical/link/drawings/}{../../mechanical/link/guide/}}
+\renewcommand{\olgashort}{OLGA, final project report}
+\newcommand{\cad}{C\$}
+\newcommand{\N}{\,N}
+\newcommand{\mm}{\,mm}
+\newcommand{\pc}{\,\%}
+\makeatletter\providecommand{\val}[1]{\csname olga@#1\endcsname}\@ifundefined{olga@doc.date}{\@namedef{olga@doc.date}{December 2026}}{}\makeatother
+
+\begin{document}
+\olgatitle{OLGA: two open robot grippers}{Two hands for small robot arms: design, analysis and state of the project at the end of 2026}{Final project report}
+
+\begin{status}
+\textbf{Designed, not built.} No hand exists yet. Every force, play, strength, time and picking figure in this report is calculated or simulated. Prices were read on 25 December 2026, and the prices of the metal parts are estimates.
+\end{status}
+
+\section*{Abstract}
+Ready-made two-finger grippers with a wide stroke cost several thousand dollars. OLGA (Open Low-cost Gripper for Arms) is a pair of open source robot hands that a person with a 3D printer can build from printed parts, a few machined aluminum parts and bought hardware. Both hands open \val{link.opening_mm}\mm, share one geared CAN motor, one single-layer control board, one firmware and one set of fingers, and keep their grip with springs when the power goes away. \Link{} moves its fingers on parallel arms that are driven by a flat disc with two spiral grooves. It is meant for bins. \Rail{} moves two jaws on steel rails with a gear and two racks. It is meant for precise and wide grips. By calculation the motor can hold \val{link.grip_always_low_N} to \val{link.grip_always_high_N}\N{} per finger on \Link{} and \val{rail.grip_always_low_N} to \val{rail.grip_always_high_N}\N{} on \Rail{} for hours, and the parts for one hand cost about \cad\val{link.cost_all_cad} and \cad\val{rail.cost_all_cad}. This report describes the requirements, the design path, the analysis and its results. Three things are not met. The plastic of \Link{} should not see the full long-time force. In simulation, when they come straight from above, the new hands pick fewer parts from a shallow bin than our first design did. And the last large picking run was not done. The report ends with the open questions, the hazards that remain, and an ordered list of the work that is left.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\textwidth]{both_hero}
+\caption{The two hands, rendered from the CAD. Left: \Link{} with parallel arms. Right: \Rail{} with two jaws on rails. The motor, the board and the springs sit inside the printed body.}
+\label{fig:hero}
+\end{figure}
+
+\needspace{8\baselineskip}
+\section{Why this project exists}
+
+A robot arm needs a hand. A two-finger gripper with a stroke of 140\mm{} from a known maker, the Robotiq 2F-140, was listed at \cad\val{robotiq.price_cad} as a kit for Universal Robots arms on 25 December 2026~\cite{robotiq}. A comparable linkage gripper from DH-Robotics was listed at \cad4,600~\cite{dh}. The cheapest bought gripper in our comparison cost \cad1,293, but it opens only 70\mm{} and grips with 20\N{} at most~\cite{inspire}. For a home workshop, a school or a small lab that is a lot of money for one tool.
+
+The goal of OLGA is a gripper that anyone with a printer and basic tools can build, repair and change. That goal sets three limits on the design. The parts must be printable on a common 220\mm{} printer without support material, or simple enough for an online machine shop. The electronics must be possible to solder by hand. And every file, number and decision must be open, so that a builder can check it. All of it is in one public repository~\cite{olga}. The cell in the simulation is a sister project~\cite{cell}.
+
+A comparison of prices is not a comparison of products. A bought gripper is assembled, tested and has a warranty. OLGA has none of that today.
+
+\needspace{8\baselineskip}
+\section{Requirements}
+
+\Cref{tab:req} lists what we asked of the hands at the start and what the finished design reaches by calculation. Most lines are met. The lines that are not met are marked, and \cref{sec:straight} comes back to them.
+
+\begin{table}[ht]
+\caption{Requirements and the calculated result of the finished design. Force is per finger. An empty mark means met.}
+\label{tab:req}
+\centering\tablefont
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}L{2.5cm}L{3.55cm}L{3.55cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+What & Asked & \Link & \Rail & Not met \\
+\midrule
+Opening & 140\mm & \val{link.opening_mm}\mm & \val{rail.opening_mm}\mm & \\
+Grip that lasts for hours & 70\N{} at least, 100\N{} wanted & motor \val{link.grip_always_low_N} to \val{link.grip_always_high_N}\N, plastic \val{fea.link_grip_held_max_134_N} to \val{fea.link_grip_held_max_0_N}\N & \val{rail.grip_always_low_N}\N{} closed, \val{rail.grip_always_high_N}\N{} from 80\mm{} on & both \\
+Play at a fingertip & 0.3\mm{} at most & \val{link.play_mm} to \val{link.play_high_mm}\mm{} & \val{rail.play_mm} to \val{rail.play_high_mm}\mm{} & \\
+\quad without the springs & & \val{link.play_no_springs_mm}\mm & \val{rail.play_no_springs_mm}\mm & Link \\
+Full stroke & about 1\,s & \val{link.open_time_s}\,s open, \val{link.close_time_s}\,s close & \val{rail.open_time_s}\,s open, \val{rail.close_time_s}\,s close & Rail, closing \\
+Grip without power & 25\N & \val{link.springs_closed_N} to \val{link.springs_open_N}\N & \val{rail.springs_closed_N} to \val{rail.springs_open_N}\N & Rail, nearly closed \\
+Mass with fingers & 1.3\,kg at most & \val{link.mass_kg}\,kg & \val{rail.mass_kg}\,kg & Rail \\
+Depth of the body & 72\mm{} at most & \val{link.depth_mm}\mm & \val{rail.depth_mm}\mm & \\
+Width closed & 140 / 168\mm{} at most & \val{link.width_closed_mm}\mm & \val{rail.width_closed_mm}\mm & \\
+Flange to fingertip & 250 / 195\mm{} at most & \val{link.tip_closed_mm}\mm & \val{rail.tip_closed_mm}\mm & \\
+Everything in one body & yes & yes & yes & \\
+Robot side & \multicolumn{3}{l}{flange ISO 9409-1-50-4-M6~\cite{iso9409}, 24\,V and RS485 through the plug at the wrist} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\needspace{8\baselineskip}
+\section{How the design went}
+
+\subsection{The first design and its problem}
+
+The first design used a NEMA~17 stepper motor. The motor turned a screw, and the screw moved printed gear pieces with only a few teeth on the arms (\cref{fig:first}a). It pressed with 35 to 49\N, and one fingertip had about 1.4\mm{} of calculated play. Loose bolts as pivots added to it.
+
+We first blamed the stepper. A side by side study of one body with either motor showed that this was wrong: with hardened steel gears both motors gave the same 0.09\mm{} of play. The few printed teeth were the problem. The geared CubeMars AK45-10 V3.0~\cite{motor} won for other reasons. It feels the part through its current, it knows its angle at power on within one turn, it is faster (0.5 against 1.0\,s per stroke in the study) and the hand is lighter (1.45 against 1.75\,kg). It costs about \cad270 more for the drive.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{.36\textwidth}\centering\includegraphics[width=\textwidth]{why_first_design}\caption{First design, cover off}\end{subfigure}\hfill
+\begin{subfigure}[b]{.60\textwidth}\centering\includegraphics[width=\textwidth]{why_block_outside}\\[6mm]\caption{Dropped layout with the motor and a box outside}\end{subfigure}
+\caption{Two steps on the way. (a)~A stepper, a screw and short toothed pieces on the arms gave about 1.4\mm{} of play at a fingertip. (b)~A later layout had a good drive, but the motor and the electronics stood out behind the hand and would hit the wall of a bin.}
+\label{fig:first}
+\end{figure}
+
+\subsection{One motor, two hands}
+
+No single hand is best at everything. Jaws on rails move straight and stay low, but the body is wide. Swinging arms are slim, but the fingertips move on an arc. So OLGA became a family of two hands around the same motor.
+
+For the rail hand we compared 13 drives with the same assumptions for friction, power and price. \Cref{tab:drives} shows five of them. When we changed the weights and inputs of the score at random, a gear between two racks came first in 56\pc{} of the runs, and the next drive in 11\pc. The steel band had the least play, but it is easy to damage in a workshop.
+
+\begin{table}[ht]
+\caption{Five of the 13 drives in the study for the rail hand. Early study values, good enough to choose with.}
+\label{tab:drives}
+\centering\tablefont
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Drive & Play, mm & Force per finger, N & Stroke, s & Drive price, \cad & Hand, kg \\
+\midrule
+\textbf{Gear and two racks (chosen)} & 0.10 & 120 & 0.6 & 660 & 1.46 \\
+Ball screw and rack & 0.06 & 107 & 1.0 & 630 & 1.85 \\
+Steel bands & 0.03 & 100 & 0.5 & 710 & 1.45 \\
+Stepper, belt and steel bands & 0.22 & 68 & 0.8 & 310 & 1.41 \\
+Worm gear & 0.07 & 72 & 2.3 & 740 & 2.04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the arm hand, a rack with long levers won the first comparison. That layout put the motor behind a plate and the board into a box (\cref{fig:first}b). In a bin, everything that stands out behind the hand hits the wall first. So we made a rule that everything must fit into one closed shell, and compared again. Of four complete drawings the cam disc was the narrowest (123\mm{} closed in the study) and had no teeth, no belt and no rail. Its weak point is that it needs one precise metal part.
+
+\subsection{Printed shells, metal where it counts}
+
+The two shells of each hand are printed in PET-CF~\cite{petcf}, a stiff plastic with short carbon fibers. They are the frame. There is no metal skeleton inside. Where the calculation went over our limits, or where heat or wear is high, the part became metal: the plate on the robot, the motor plate, the cam disc and its lever plates, the jaws, the hub, a thin deck and four small strips around the side screws of the foot (\cref{fig:parts}).
+
+The mount of the fingers changed last. Each finger is held by one M5\,x\,16 screw and a cross key. In \Link{} this screw first went into a heat-set insert. A whole finger should not hang on a ring that is melted into plastic, so the insert is gone. The screw now goes into a \emph{steel M5 nut} in a slot of the printed knuckle. The slot is open at the front of the hand, and 2.2\mm{} of plastic lie between nut and finger. So the screw clamps finger and knuckle together between two pieces of metal. In \Rail{} the screw goes into a thread in the machined aluminum jaw, as before.
+
+% exploded views when they exist, the metal parts of each hand otherwise
+\begin{figure}[ht]
+\centering
+\IfFileExists{fig/render_link_exploded.png}{\includegraphics[width=.49\textwidth,height=.46\textwidth,keepaspectratio]{render_link_exploded}}{\includegraphics[width=.49\textwidth]{build_link_metal}}\hfill
+\IfFileExists{fig/render_rail_exploded.png}{\includegraphics[width=.49\textwidth,height=.46\textwidth,keepaspectratio]{render_rail_exploded}}{\includegraphics[width=.49\textwidth]{build_rail_metal}}
+\caption{\IfFileExists{fig/render_link_exploded.png}{The parts of both hands pulled apart. Left: \Link. Right: \Rail.}{The metal parts that are made to order. Left: \Link. Right: \Rail. Everything else is printed or bought.}}
+\label{fig:parts}
+\end{figure}
+
+\subsection{The order of the revisions}
+
+The public record starts on 25 December 2026. \Cref{tab:order} shows what followed. The order matters for the results: the picking runs in this report were made before the revision of the CAD, and nearly all other final results after it.
+
+\begin{table}[ht]
+\caption{Order of the revisions, from the history of the public repository.}
+\label{tab:order}
+\centering\tablefont
+\begin{tabularx}{\textwidth}{@{}rL{4.6cm}X@{}}
+\toprule
+ & Step & What it changed \\
+\midrule
+1 & First public version & CAD of both hands, board, firmware, parts list, test plan, simulation \\
+2 & Hazard review & Springs stay locked until the brake is connected, thermal fuse in the robot lead, lower stated forces \\
+3 & Second check of the strength & Loads of \Link{} corrected, design experiments repeated with bearings that can tilt \\
+4 & Picking runs & 40 runs per hand and bin, with the CAD of that moment \\
+5 & Tolerance analysis & Every mechanism, assembly and made part \\
+6 & CAD revision of both hands & New sizes from the tolerance work, thicker end wall and stronger spring parts, right and left lever plate \\
+7 & Drawings with GD\&T, second fit check & 33 new rows in the fit check \\
+8 & Final strength run of \Rail & On the revised CAD. The stop angle follows a thinner rubber \\
+9 & Final arms and shells of \Link & After its last strength run \\
+10 & Steel nut for the finger screw of \Link & Replaces the heat-set insert. The strength of \Link{} was calculated again with it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\needspace{8\baselineskip}
+\section{The two hands}
+
+\subsection{OLGA Link}
+
+A flat aluminum disc sits straight on the motor (\cref{fig:link}). It has two spiral grooves, one for each finger. A small ball bearing on a lever plate runs in each groove. When the disc turns \val{link.motor_turn_deg} degrees, the grooves push both rollers, the levers turn the inner arms, and the hand opens to \val{link.opening_mm}\mm. An outer arm with the same length keeps each finger upright. One compression spring between the two arms of each finger closes the hand and presses the roller against one wall of its groove, which takes out the play.
+
+The groove is shaped to fit the spring. The motor never has to fight a peak, and in the last 5 degrees the groove is round. There the hand should stay open without power. This is called parking, and only a bench test can confirm it. The price of the arms is the arc: the fingertip drops from \val{link.tip_closed_mm} to \val{link.tip_open_mm}\mm{} above the flange while the hand opens, and the robot program must follow. The motor grips parts up to \val{link.grip_wide_mm}\mm. On wider parts only the springs press.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{.49\textwidth}\centering\includegraphics[width=\textwidth]{link_drive_cut}\caption{Front shell off: cam disc and arms}\end{subfigure}\hfill
+\begin{subfigure}[b]{.49\textwidth}\centering\includegraphics[width=\textwidth]{link_springs_cut}\caption{Cut in the middle: springs, motor and board}\end{subfigure}
+\caption{\Link. One turning disc moves both fingers by the same amount, so they always meet in the middle.}
+\label{fig:link}
+\end{figure}
+
+\subsection{OLGA Rail}
+
+A steel gear with 24 teeth sits on the motor between two hardened racks (\cref{fig:rail}). Each rack is screwed to an aluminum jaw, and each jaw hangs on two ball bearing blocks on its own MGN9 rail~\cite{hiwin}. When the motor turns \val{rail.motor_turn_deg} degrees, both jaws move out by 70\mm. The fingertips stay at one height, \val{rail.tip_closed_mm}\mm{} above the flange. Two tension springs per jaw, one inside the other, close the hand. The two halves of the drive are the same parts turned by half a turn.
+
+The hand is \val{rail.width_closed_mm}\mm{} wide even when it is closed, which makes narrow or deep bins hard. It cannot park: without power it closes.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{.49\textwidth}\centering\includegraphics[width=\textwidth]{rail_inside}\caption{Shells off: rails, motor and board}\end{subfigure}\hfill
+\begin{subfigure}[b]{.49\textwidth}\centering\includegraphics[width=\textwidth]{rail_pinion}\caption{The gear between the two racks}\end{subfigure}
+\caption{\Rail. The jaws run on steel rails that are screwed to the inside of the printed shells.}
+\label{fig:rail}
+\end{figure}
+
+\begin{table}[ht]
+\caption{Main numbers of both hands. All calculated from the CAD and the drive model.}
+\label{tab:key}
+\centering\tablefont
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
+\toprule
+ & \Link & \Rail \\
+\midrule
+Grip per finger that the motor holds for hours, N & \val{link.grip_always_low_N} to \val{link.grip_always_high_N} & \val{rail.grip_always_low_N} to \val{rail.grip_always_high_N} \\
+Short grip per finger, N & \val{link.grip_short_low_N} to \val{link.grip_short_high_N} & \val{rail.grip_short_low_N} to \val{rail.grip_short_high_N} \\
+Time at full torque with a warm motor before the force goes down, s & \val{link.torque_short_s} & \val{rail.torque_short_s} \\
+Width at 0 / 60 / 140\mm{} opening, mm & \val{link.width_closed_mm} / \val{link.width_60_mm} / \val{link.width_open_mm} & \val{rail.width_closed_mm} / \val{rail.width_60_mm} / \val{rail.width_open_mm} \\
+Mass with fingers, board, plug and cable, kg & \val{link.mass_kg} & \val{rail.mass_kg} \\
+Heaviest part on a Dobot CR3, by bending moment, kg & \val{link.part_moment_kg} & \val{rail.part_moment_kg} \\
+Pieces in all, and different parts & \val{link.all_pieces}, \val{link.all_kinds} & \val{rail.all_pieces}, \val{rail.all_kinds} \\
+Printed pieces, metal pieces made to order, bought pieces & \val{link.printed_pieces}, \val{link.metal_pieces}, \val{link.bought_pieces} & \val{rail.printed_pieces}, \val{rail.metal_pieces}, \val{rail.bought_pieces} \\
+Printing time, h & \val{link.print_h} & \val{rail.print_h} \\
+Build time by the guide, h & \val{link.build_h} & \val{rail.build_h} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What both hands share}
+
+\val{both.same_kinds} kinds of parts are the same in both hands: the motor, the board, the robot cable, the robot plate, the foot strips and the fingers among them. The robot plate stays on the arm. A hand slides over it and is held by four side screws, so changing from one hand to the other takes four screws and one plug. Universal Robots models with the larger flange need an adapter disc.
+
+There are three fingers. The hard fingers of 62 and 80\mm{} have a rubber-like pad. The soft finger has ribs inside and bends around a part. All of them have the same foot (\cref{fig:finger}).
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{.49\textwidth}\centering\includegraphics[width=\textwidth]{finger_nut_cut}\caption{Hard fingers of \Link, cut through screw and nut}\end{subfigure}\hfill
+\begin{subfigure}[b]{.49\textwidth}\centering\includegraphics[width=\textwidth]{finger_soft}\caption{Soft finger with three ribs}\end{subfigure}
+\caption{The fingers. One M5 screw holds each finger. On \Link{} it goes into a steel nut in the printed knuckle, on \Rail{} into the aluminum jaw.}
+\label{fig:finger}
+\end{figure}
+
+\needspace{8\baselineskip}
+\section{Electronics and software}
+
+One board of 70\,x\,50\mm{} serves both hands (\cref{fig:board}). It has 31 parts with legs, 114 solder joints and one copper layer with eight wire bridges. The same layout works as an ordered circuit board or on a perfboard, so a builder needs only a normal soldering iron. A Seeed XIAO ESP32-S3 talks RS485 to the robot and CAN to the motor, which has its own driver.
+
+The springs always pull the hand closed. When the 24\,V go away, an open hand would snap shut. A transistor on the board senses this and turns the motor into a brake. It needs no program and no robot power. In the simulation the hand then takes \val{link.shut_time_s}\,s (\Link) and \val{rail.shut_time_s}\,s (\Rail) to close, against \val{link.snap_time_s} and \val{rail.snap_time_s}\,s without a brake. All of this rests on one assumption that nobody has checked: a motor without power must feed its own plug when it is turned. If the brake transistor fails and its resistor gets hot, a thermal fuse~\cite{setfuse} in the robot lead should cut the 24\,V.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{.40\textwidth}\centering\includegraphics[width=\textwidth]{board_top}\caption{Parts side, drawn from the board files}\end{subfigure}\hfill
+\begin{subfigure}[b]{.46\textwidth}\centering\includegraphics[width=\textwidth]{system_board_in_foot}\caption{Place in the foot of \Link}\end{subfigure}
+\caption{The shared board. It lies between the robot plate and the motor.}
+\label{fig:board}
+\end{figure}
+
+The robot talks to the board with Modbus RTU over RS485. The first registers have the same places and meanings as on the common 2F grippers, so drivers for those should work. OLGA is not affiliated with Robotiq. Further registers give openings in 0.1\mm{} and forces in 0.1\N. The firmware finds a part without a force sensor: it knows the torque that a move should need and reports a contact when the motor needs more. It holds the asked force with a table that is made from the CAD, keeps an account of the motor heat, and slows down near the ends of the stroke. The repository also has a Python package with a simulated gripper, programs for the Dobot CR3 and for Universal Robots, and a ROS~2 driver.
+
+\needspace{8\baselineskip}
+\section{Analysis and results}
+
+The repository keeps a record for every calculation, with its settings, data and command. At the time of this report there are \val{records.all} records. \val{records.final} of them were made with the parts of today, and \val{records.open} are open: they used earlier parts or an earlier picking program, or were only a short trial.
+
+\subsection{Grip, heat and play}
+
+\Cref{fig:grip} shows the force over the opening. On \Link{} the motor could hold up to \val{link.grip_always_high_N}\N{} for hours, but the printed arms should not (\cref{sec:strength}). A short grip reaches \val{link.grip_short_high_N}\N{} on \Link{} and \val{rail.grip_short_high_N}\N{} on \Rail. The firmware stops at 100\N{} because the printed fingers are made for that.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\textwidth]{report_grip}
+\caption{Calculated force of each finger over the opening. On \Link{} the black line is our own limit for the plastic around the glued pins of the outer arms, for a grip that lasts for hours. The dotted line marks the widest part that the motor can grip.}
+\label{fig:grip}
+\end{figure}
+
+While the springs press, a fingertip has \val{link.play_mm}\mm{} (\Link) and \val{rail.play_mm}\mm{} (\Rail) of play. Without the springs it is \val{link.play_no_springs_mm} and \val{rail.play_no_springs_mm}\mm. The rest appears once when the grip passes the spring force, near \val{link.springs_closed_N}\N{} on a closed \Link. Exact work should stay away from that force.
+
+Play is not stiffness. Under 50\N{} of grip the fingertip of \Rail{} gives \val{fea.rail_give_grip_50N_mm}\mm. For \Link{} we have two numbers. In the middle of the pad, without the tilt of the bearings, the formula gives \val{link.give_grip_50N_mm}\mm. The finite element model of the whole hand gives \val{fea.link_give_grip_50N_mm}\mm{} at the very tip, and about two thirds of that come from bearings that tilt a little in the plastic, for which we only have an estimate. Until somebody measures it, plan with the larger number. From the side, 50\N{} move a fingertip by \val{fea.link_give_side_50N_mm}\mm{} on \Link{} and \val{fea.rail_give_side_50N_mm}\mm{} on \Rail.
+
+The plastic around the motor may reach 60\,°C. A simple heat model turns this into the torque that may last for ever: \val{link.torque_always_Nm}\,N\,m for \Link{} and \val{rail.torque_always_Nm}\,N\,m for \Rail. It is the same motor, and the two models do not agree. We kept both numbers and will let the first motor decide.
+
+\subsection{Strength}
+\label{sec:strength}
+
+Every loaded part of both hands was calculated with finite elements. A print is weaker between its layers than along them. So we allow 16\,MPa along and 8\,MPa across the layers for a short load, and 10 and 5\,MPa for a load that lasts. These limits are data sheet values with reserve. Nobody has broken a test bar of our own yet. The number to look at is the margin, the allowed stress divided by the highest calculated stress. \Cref{tab:fea} gives it for the main loads.
+
+\begin{table}[ht]
+\caption{Smallest margin of all parts, above 1 is inside our limit. The stress is read beside sharp edges, because it has no true value right at an edge: 2\mm{} away on \Link{} and 1\mm{} away on \Rail. So do not compare the two hands. The last \Link{} column uses the stricter distance. The table counts stress in the parts. Ball bearings, screws and the plastic right around the brass inserts are not in it, the text below names them.}
+\label{tab:fea}
+\centering\tablefont
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Load & \Rail, 1\mm & \Link, 2\mm & \Link, 1\mm \\
+\midrule
+100\N{} grip with both fingers & \val{fea.rail_grip_100N_margin} & \val{fea.link_grip_100N_margin} & \val{fea.link_grip_100N_margin_1mm} \\
+70\N{} grip for hours & \val{fea.rail_grip_70N_held_margin} & \textbf{\val{fea.link_grip_70N_held_margin}} & \val{fea.link_grip_70N_held_margin_1mm} \\
+50\N{} from the side at one fingertip & \val{fea.rail_side_50N_margin} & \val{fea.link_side_50N_margin} & \val{fea.link_side_50N_margin_1mm} \\
+100\N{} on one finger alone & \val{fea.rail_one_finger_100N_margin} & \val{fea.link_one_finger_100N_margin} & \val{fea.link_one_finger_100N_margin_1mm} \\
+100\N{} from the side, an accident, against bending for good & \val{fea.rail_side_100N_margin} & \val{fea.link_side_100N_margin} & \val{fea.link_side_100N_margin_1mm} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The runs changed the design. The first full run of \Link{} found the inner arms, the outer arms and both shells over the limit. \Cref{fig:strength} shows the places before and after the arms and shells were made stronger. On \Rail{} the end walls that hold the springs became thicker, the jaws stronger, and in both hands aluminum strips now carry the side screws of the foot.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.50\textwidth}\centering\includegraphics[width=\textwidth]{report_strength}\end{minipage}\hfill
+\begin{minipage}[c]{.48\textwidth}\centering\includegraphics[width=\textwidth]{link_7_hours_outer_arm}\end{minipage}
+\caption{Left: every place of \Link{} that was or is over our limit, before (open) and after (filled) the last change of arms and shells. L is along, X is across the layers. The black dot is the one that stays over. Its part did not get weaker, the mesh is finer there now. Right: that place, the plastic around the glued pins of the outer arm, at 70\N{} for hours.}
+\label{fig:strength}
+\end{figure}
+
+One place in this table stays over. When \Link{} grips with 70\N{} for hours, the plastic around the glued pins of the outer arms sees 5.9\,MPa across the layers, and we allow 5. Inside the limit are about \val{fea.link_grip_held_max_0_N}\N{} closed, \val{fea.link_grip_held_max_70_N}\N{} at 70\mm{} and \val{fea.link_grip_held_max_134_N}\N{} at 134\mm. There is no room for a longer or thicker pin. So the advice for grips of many hours is 50\N, or 35\N{} for parts wider than 70\mm. The firmware warns, but it does not enforce this.
+
+A second limit of \Link{} is a bearing. At 100\N{} one ball of the front 688 bearing of each inner arm carries about \val{strength.ball_N}\N{} by our estimate, and its static rating is \val{strength.ball_rating_N}\N. Expect more play there after many hard grips.
+
+Two more limits matter for a robot program. From the side a fingertip should see 50\N{} at most. A printed shell starts to bend for good at about \val{fea.link_yield_side_N}\N{} on \Link{} and \val{fea.rail_yield_side_N}\N{} on \Rail, which is less than some robots push at their collision limit. And one finger alone on \Link{} should not see more than about \val{fea.link_one_finger_max_on_inserts_N}\N, because the motor plate stands on three brass inserts.
+
+\subsection{Tolerances, drawings and fit}
+
+No printer or mill hits a size exactly. We added up the errors along \val{tolerance.rows} chains of sizes and built up to 200,000 hands in the computer, each with other random errors. As first drawn, \val{tolerance.shown} joints missed what they need in more than 30\pc{} of the hands (\cref{fig:tol}). The worst was the end play of the outer arms of \Link, wrong in 93\pc{} of the arms. After new sizes and a few steps by hand most joints fit, but six still need fitting on the bench: the seats of the 688 bearings, the length of one pin and the end play of the outer arms on \Link, the run of the gear and the dowels between the shells on \Rail, and the angle of either hand on the robot flange.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.46\textwidth}\centering\includegraphics[width=\textwidth]{report_tolerance}\end{minipage}\hfill
+\begin{minipage}[c]{.52\textwidth}\centering\fbox{\includegraphics[page=1,width=.97\textwidth]{cam_disc}}\end{minipage}
+\caption{Left: share of hands or parts that miss what a joint needs, as first drawn (open) and after the changes and the steps of the build guide (filled). Orange is \Link, blue \Rail, gray both. Right: drawing of the cam disc with its geometric tolerances.}
+\label{fig:tol}
+\end{figure}
+
+The metal parts have shop drawings with geometric tolerances after ASME Y14.5~\cite{y145}, and the printed parts have inspection sheets that say what to measure. The tolerances follow what a machine shop publishes~\cite{jlccnc} and what the guideway maker asks for~\cite{hiwin}. For printed PET-CF there are few published errors, so many of those limits are our own estimate.
+
+A separate fit check went through the assembly joint by joint, with the worst case of every bought part. It covers \val{fit.all} joints of both hands, the board and the robot side: \val{fit.all_good} fit, \val{fit.all_tight} are tight and \val{fit.all_wrong} are wrong. Each wrong joint has a way out in the build guide, for example a shorter screw for one older robot flange.
+
+\subsection{Picking from a bin}
+
+A simulated CR3 arm in MuJoCo~\cite{mujoco} took 12 mixed parts from a bin and put them into a second one (\cref{fig:pick}). Each bar in \cref{fig:pickchart} stands for 40 runs and 480 parts. These runs used the CAD of 25 December, before the last revision, and the planner of that time. The robot knows the exact place of every part. A real camera makes errors, so real picking will be worse.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{.49\textwidth}\centering\includegraphics[width=\textwidth]{grip}\caption{Closing on a part in the shallow bin}\end{subfigure}\hfill
+\begin{subfigure}[b]{.441\textwidth}\centering\includegraphics[width=\textwidth]{deep}\caption{In the deep bin}\end{subfigure}
+\caption{The picking simulation with \Link.}
+\label{fig:pick}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.49\textwidth}\centering\includegraphics[width=\textwidth]{report_picking}\end{minipage}\hfill
+\begin{minipage}[c]{.47\textwidth}
+\caption{Share of parts that were moved, with the 95\pc{} interval. 40 runs with 12 parts each, the same seeds for all hands. CAD and planner before the last revision. The first design still moves the most parts in the shallow bin.}
+\label{fig:pickchart}
+\end{minipage}
+\end{figure}
+
+The grip itself is not the problem. In the shallow bin \Link{} gripped every part that it tried, and \Rail{} missed on 3 of 383 tries. Parts stay behind because no finger fits beside them. For 60 of the 103 parts that \Link{} left in the shallow bin, the wall alone was in the way. No hand emptied the deep bin, and \Rail{} can hardly get in. On a flat tray \Rail{} moved all 480 small parts.
+
+The picking planner was improved after these runs. A hand may now lean by up to 35 degrees when it cannot reach a part straight from above. A short trial shows that this helps \Link{} a lot (\cref{tab:trial}). It is a small sample, half of the piles were also used to tune the program, and the camera is not in the model. In the deep bin \Rail{} stays weak.
+
+\begin{table}[ht]
+\caption{Short trial of the leaning hand: share of parts moved, in percent. 16 runs for each value, 62\mm{} fingers, parts of 25 December before the last revision. Not the same piles as in \cref{fig:pickchart}, so do not compare the two.}
+\label{tab:trial}
+\centering\tablefont
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\Link} & \multicolumn{2}{c}{\Rail} \\
+Container & straight only & may lean & straight only & may lean \\
+\midrule
+Bin, 55\mm{} high & \val{trial.link_shallow_off} & \val{trial.link_shallow_on} & \val{trial.rail_shallow_off} & \val{trial.rail_shallow_on} \\
+Bin, 120\mm{} high & \val{trial.link_deep_off} & \val{trial.link_deep_on} & \val{trial.rail_deep_off} & \val{trial.rail_deep_on} \\
+Box, 300\,x\,200\,x\,120\mm & \val{trial.link_box300_off} & \val{trial.link_box300_on} & \val{trial.rail_box300_off} & \val{trial.rail_box300_on} \\
+Box, 400\,x\,300\,x\,120\mm & \val{trial.link_box400_off} & \val{trial.link_box400_on} & \val{trial.rail_box400_off} & \val{trial.rail_box400_on} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The plan was a full run with the final parts, 40 fresh piles for each hand and container. \textbf{This run was not done.} So this report gives no final picking result for the finished hands.
+
+With the heaviest part of 0.7\,kg held level, \Link{} loads the flange with about 2.5\,N\,m. The CR3 allows 2.35. In the picking runs the part sat further out in the fingers, and the same part gave 2.8\,N\,m.
+
+\subsection{Software}
+
+The real control program ran against a simulated motor, gearbox, springs and fingers. In this setup a grip of 10\N{} came out about 0.5\N{} too strong, and the first touch at 100\mm/s peaked at 21\N{} on \Link{} and 24\N{} on \Rail. A second test plays a whole working day: the firmware, the PC program, the robot programs and the ROS node talk to each other while parts slip, cables break and the power goes off and on. The short version of this day, firmware against PC program, ended without a difference on the final parts. The \val{software.passed} quick tests of firmware, PC and robot programs passed as well. The long tests, with every robot program, still have to run on the final parts. The firmware compiles for two processor boards. It has never run on a real board or moved a real motor.
+
+\subsection{How far the tools can be trusted}
+
+We checked the tools against known answers. The strength program was compared with formulas and published examples in 70 checks, and the largest difference was 1.45\pc. This shows that it solves the task correctly. It does not show that our loads and our plastic are right. The program for the soft finger passed 83 of 91 checks. It is good for comparing shapes and weaker for exact values.
+
+\needspace{8\baselineskip}
+\section{Cost}
+
+\Cref{tab:cost} gives the cost of the parts. The metal parts are the least certain line. No shop has given a quote. If they are cheap or expensive, one \Link{} costs \cad\val{link.cost_all_low_cad} to \cad\val{link.cost_all_high_cad}, and one \Rail{} \cad\val{rail.cost_all_low_cad} to \cad\val{rail.cost_all_high_cad}. Sales tax, some delivery, tools and the hours of the builder are not included.
+
+\begin{table}[ht]
+\caption{Cost of the parts in Canadian dollars, December 2026. US\$1 was \cad\val{usd_cad}.}
+\label{tab:cost}
+\centering\tablefont
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+ & \Link & \Rail & One of each \\
+\midrule
+Everything bought, first choice of every part & \val{link.cost_all_cad} & \val{rail.cost_all_cad} & \val{both.cost_all_cad} \\
+Everything bought, cheapest way & \val{link.cost_cheap_cad} & \val{rail.cost_cheap_cad} & \val{both.cost_cheap_cad} \\
+With a motor, a processor module and filament at hand & \val{link.cost_owner_cad} & \val{rail.cost_owner_cad} & \val{both.cost_owner_cad} \\
+Metal parts made to order, estimate, part of the sums above & \val{link.metal_cad} & \val{rail.metal_cad} & \val{both.metal_cad} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+By parts alone an OLGA hand is about \val{link.part_of_robotiq_percent} to \val{rail.part_of_robotiq_percent}\pc{} of the price of the 2F-140 kit. That is the price of parts against the price of a finished product.
+
+\needspace{8\baselineskip}
+\section{What went well, and what did not}
+\label{sec:straight}
+
+\textbf{What went well.}
+\begin{itemize}
+\item The question of the play was solved at its root. Springs that are needed anyway, bought steel gears or a cam, and bearings in the arms take it from about 1.4\mm{} to a few hundredths while the springs press.
+\item Two very different hands share \val{both.same_kinds} kinds of parts, the board and the firmware.
+\item Everything fits into one closed shell, and no printed part needs support material.
+\item The numbers come from the CAD by script. After a change the firmware tables, the robot models and the pages follow, which kept two hands consistent.
+\item Strength, tolerance and fit checks found real mistakes while they cost only computer time.
+\end{itemize}
+
+\needspace{7\baselineskip}
+\textbf{What did not go well.}
+\begin{itemize}
+\item \textbf{Weak places were found late.} The strength of the whole \Link{} was calculated after its parts had been drawn in detail. Then the arms and both shells had to change, and with them the print files, drawings and pictures. A rough run on the whole hand should come before the details.
+\item \textbf{The long-time grip of \Link{} is not met.} The motor can hold 70\N, the plastic around the pins of the outer arms should not. At wide openings our limit for hours is about \val{fea.link_grip_held_max_134_N}\N, half of what we asked.
+\item \textbf{The new hands pick worse from a shallow bin than the first design}, 78 and 79 against 98\pc{} in simulation, when all hands come straight from above. Beside the part, at the height of the rim, both need 40\mm{} of room and the first design needed 23. A part of the difference can come from the planner, which was made with the first design. Older fingers with a slimmer foot also moved a few more parts, but that is not proven. A hand that may lean seems to win most of it back (\cref{tab:trial}). The first design was not in that trial.
+\item \textbf{The last picking run was not done.} \val{records.open} of \val{records.all} records are open, most of them because a part has changed since. The design experiments on the cam and arms of \Link{} are among them. They explain decisions and do not describe the hand of today.
+\item \textbf{Some of our own models disagree.} The two heat models give \val{link.torque_always_Nm} and \val{rail.torque_always_Nm}\,N\,m for one motor. The two numbers for the give of \Link{} are a factor of three apart. For its play, the formula gives \val{link.play_no_springs_mm}\mm{} and the random hands 0.40\mm.
+\item \textbf{The hands are heavier and have more metal than we wanted.} We asked for 1.3\,kg at most. \Link{} just meets that with \val{link.mass_kg}\,kg, \Rail{} does not with \val{rail.mass_kg}\,kg. Each hand needs \val{link.metal_kinds} kinds of metal parts made to order, and the cam disc is a demanding one.
+\item \textbf{The finger mount was decided late.} The heat-set insert was in the first public version and should not have been.
+\end{itemize}
+
+\needspace{8\baselineskip}
+\section{What nobody knows yet}
+
+Nothing is built, so the most important answers are missing. Only a printer, a bench and a shop can give them.
+
+\begin{itemize}
+\item \textbf{Does the brake work?} A motor without power must feed its own plug when the springs turn it. If it does not, an open hand snaps shut at every power cut.
+\item \textbf{Which contact of the motor plug is plus?} The maker does not publish it. Swapped wires kill the motor.
+\item \textbf{How deep are the threads} in the front ring of the motor? In the maker's drawing~\cite{motordrawing} the first 3\mm{} of the holes are plain, so the screws would get only about 1.6\mm{} of thread.
+\item \textbf{How strong is printed PET-CF across its layers} on a given printer? Our limits come from data sheets.
+\item \textbf{Do printed seats, pins and bearings fit?} The coupon will tell.
+\item \textbf{What do the metal parts cost?}
+\item \textbf{How warm does the motor get,} and how much torque does it give for each ampere? All forces depend on the second answer.
+\item \textbf{How much side load may the output of the motor take?} The rollers of \Link{} push the disc sideways.
+\item \textbf{Does a parked \Link{} stay open} without power, also after a bump?
+\item \textbf{Does the steel nut stay in its pocket} when a finger is changed many times?
+\end{itemize}
+
+\needspace{8\baselineskip}
+\section{Hazards that remain}
+
+OLGA is not a safety device, has no certificate, and is not rated for work near people. The full list is in the file \file{SAFETY.md} of the repository. These hazards stay in the design:
+
+\begin{itemize}
+\item \textbf{The springs always want to close the hand}, with and without power. The worst pinch point of \Link{} is between an inner arm and the middle post of the body, where the force is about three times the force at the pads.
+\item \textbf{An open powered hand can snap shut in about 0.2\,s} when the motor driver dies or the board restarts while the 24\,V stay on. Nothing on the board stops this. Never reach between the fingers.
+\item \textbf{A held part can fall at an emergency stop.} Then only the springs hold it while the arm brakes. By calculation \Link{} keeps 0.5 to 0.9\,kg and \Rail{} 0.3 to 0.7\,kg, without reserve, depending on size and surface. Plan with half.
+\item \textbf{A loaded spring stores energy.} A locked spring cartridge of \Link{} pushes with about 140\N.
+\item \textbf{The foot is printed.} If it breaks, nothing catches the hand.
+\item \textbf{Heat.} The plastic near the motor can reach 60\,°C, and the brake transistor about 100\,°C.
+\end{itemize}
+
+\needspace{8\baselineskip}
+\section{What is left to do}
+
+\Cref{tab:todo} lists the work in the order in which it makes sense. The first three steps cost little and decide the most. The numbers T01 to T24 belong to the test plan in the repository. Its times are estimates.
+
+{\tablefont
+\begin{longtable}{@{}rL{4.2cm}L{6.4cm}L{2.0cm}L{2.05cm}@{}}
+\caption{Work that is left, in order.}\label{tab:todo}\\
+\toprule
+ & Step & What it decides or needs & Who & How long \\
+\midrule
+\endfirsthead
+\toprule
+ & Step & What it decides or needs & Who & How long \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Print the fit coupon, measure it, correct the printer & If bearings, pins and inserts fit. Without it no 688 bearing fits its seat & builder & 1 to 1.5 h of printing for each hand \\
+2 & Motor on the bench: T01 part A, T02 & T02 line A1 shows with a multimeter if the brake can work at all. Polarity, thread depth, limits, silent data line & builder & 10 min for A1, 2 h for both \\
+3 & Quotes for the metal parts & The real price. Drawings and STEP files are ready & machine shop & not known \\
+4 & Order the bought parts and the metal parts, without the cam disc & Thread depth and polarity first. The cam disc comes after a printed trial cam has run freely & builder & 2 to 4 weeks of delivery \\
+5 & Print the parts, build the board, T05 & Two processor boards are possible. T05 checks the board without and then with the motor & builder & \val{link.print_h} h (Link), \val{rail.print_h} h (Rail) of printing, 2 h for T05 \\
+6 & Samples: T22, T23, T24 & Strength across the layers, pull of inserts, bearing seats. Replaces our estimates & builder & about a day, with 24 h under load \\
+7 & First assembly, trial without springs, then T06 stage 1 with weak springs & The hand must creep shut, not snap. After the trial order the cam disc & builder & \val{link.build_h} h (Link), \val{rail.build_h} h (Rail) \\
+8 & First real motor tests: T01 part B, T03, T04, T07, T06 stages 2 and 3 & Homing, parking, heat, voltage peaks, torque for each ampere & builder & about 7 h \\
+9 & Decide on a switch in the 24\,V line of the board & Only after T02 has shown that a dead motor feeds its plug. A switch that opens when the processor or the motor goes silent would let the brake work in that case too & author & new board revision \\
+10 & Measure the hand: T08 to T18 & Play, stiffness, force, speed, slip, power cut, heat. Then correct the force scale and the heat model & builder & about 2 days, some of it waiting \\
+11 & Final picking run with the improved planner & Four containers, 40 new piles each, the final CAD. The leaning program is stored as a patch and must first be merged & author & one hour or more for each hand \\
+12 & Repeat the records with older parts & \val{records.open} records are open, for example the arm and shell experiments of \Link{} & author & some hours of computer time \\
+13 & On the robot: T19, T20, then wear: T21 & Bump against a bin wall, real bin picking, up to 100,000 cycles & builder & 1.5 days, then 3.5 days running \\
+14 & Next revision & A longer grip for \Link{} at wide openings, a slimmer outline beside the part, less metal & author & open \\
+15 & Small batch & Several hands by other builders, to find what the guide does not say & community & open \\
+16 & Fingers with a sense of touch & The board has four free pads for a sensor. The sensor and the way of its cable are not designed & open & future work \\
+\end{longtable}}
+
+\needspace{8\baselineskip}
+\section{Conclusion}
+
+OLGA set out to make a wide two-finger gripper that people can print and build. At the end of 2026 there are two complete designs with CAD, print files, shop drawings, a board, firmware, robot programs, a build guide, a parts list with prices, and a test plan. By calculation both hands open \val{link.opening_mm}\mm, grip with 60 to 100\N{} and have very little play while their springs press, for about \cad\val{link.cost_all_cad} to \cad\val{rail.cost_all_cad} in parts.
+
+It is not a finished gripper. Nothing is built, the long-time grip of \Link{} is lower than we wanted, both hands leave parts beside the walls of a bin, and the brake rests on an assumption about the motor. A printed coupon, a multimeter and one honest quote from a machine shop are the next steps. They cost little, and they will tell more than another round of simulation.
+
+If you build a hand and a number in this report turns out to be wrong, please open an issue in the repository.
+
+\section*{Thanks and notes}
+North Print 3D sponsored the PET-CF filament. The shape of \Link{} is inspired by the Robotiq 2F-140. This project is not affiliated with Robotiq, CubeMars, Dobot, Universal Robots, Seeed or any other maker named here. All names belong to their owners.
+
+{\small\let\oldbib\thebibliography\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{1pt plus 1pt}\setlength{\parskip}{1pt}\raggedright}
+\bibliographystyle{unsrturl}
+\bibliography{references}}
+\end{document}

@@ -187,7 +187,7 @@ def build(old):
     value('motor_friction', 'T04', 'Friction inside the motor', 'N m', 'above', lambda g: (F.AK45['backdrive'], .05, .25, 'maker', 'back-drive torque on the product page'), 'low')
     one = F.ak45_hold(1.0)['amp']
     value('supply_1Nm', 'T04', 'Current from the 24 V supply at 1 N m, standing still', 'A', 'above',
-          lambda g: (one, .05, round(2.3 * one, 2), 'calculated', 'winding loss from the motor constant + 1.5 W (drive_study/common.py). 1.5 times as much if the maker counts the winding for each phase'), 'low')
+          lambda g: (one, .05, round(2.3 * one, 2), 'calculated', 'winding loss from the motor constant + 1.5 W (mechanical/common/hand_calc.py). 1.5 times as much if the maker counts the winding for each phase'), 'low')
 
     # ------------------------------------------------ T06: closing without power
     thin = [a / H['rail'].spring(o) for a, o in zip(C['rail']['thin_spring_N'], (0, 70, 140))]
@@ -289,7 +289,7 @@ def build(old):
     mu = json.load(open(os.path.join(ROOT, 'simulation/mujoco/config/parts.json'), encoding='utf8'))['materials']
     for key, name, m in (('mu_steel', 'dry steel', 'metal'), ('mu_plastic', 'hard plastic', 'plastic'), ('mu_card', 'cardboard', 'cardboard')):
         value(key, 'T15', f'Friction of the plain TPU pad on {name}', '', 'below', lambda g, m=m: (mu[m]['mu'], .1, .1, 'maker', 'simulation/mujoco/config/parts.json: published tests, not our pads'), 'high')
-    value('mu_oil', 'T15', 'Friction of the plain TPU pad on oily steel', '', 'below', lambda g: (.2, .1, .1, 'estimate', 'half of dry steel, as in mechanical/design/arm_study/adaptive.md'), 'high')
+    value('mu_oil', 'T15', 'Friction of the plain TPU pad on oily steel', '', 'below', lambda g: (.2, .1, .1, 'estimate', 'half of dry steel, as in docs/studies/scripts/adaptive_calc.py'), 'high')
 
     def side(g):
         s, f = H[g].spring(40), H[g].friction(40, H[g].spring(40))
@@ -347,7 +347,7 @@ def build(old):
     fact('T22', 'So a bar 10 x 4 breaks at about: flat / upright', 'N', lambda g: ' / '.join(f"{2 * 10 * 4 ** 2 * 3.1 * short[n] / 3 / 64:.0f}" for n in ('along', 'across')), 'calculated', 'force = 2 x width x thickness^2 x strength / 3 / span')
     pull = math.pi * 4.7 * 4.3 * 10
     value('insert_pull', 'T23', 'M3 insert pulls out at', 'N', 'below', lambda g: (round(pull, -1), 200, 300, 'estimate', 'the plastic round an insert of 4.7 x 4.3 mm shears at 10 MPa (careful guess)'), 'high')
-    value('seat_sink', 'T24', 'Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h', 'mm', 'above', lambda g: (.03, .02, .1, 'estimate', 'mechanical/design/arm_study/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage' + ('. The Rail has no such seat' if g == 'rail' else '')), 'low')
+    value('seat_sink', 'T24', 'Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h', 'mm', 'above', lambda g: (.03, .02, .1, 'estimate', 'docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage' + ('. The Rail has no such seat' if g == 'rail' else '')), 'low')
 
     # ================================================================ the lists to tick off
     low24, high24 = grab(BOARD, r'pin 1 to pin 2 \| \*\*(\d+) to ([\d.]+) V\*\*', [23, 26.5])
