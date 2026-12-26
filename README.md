@@ -5,6 +5,8 @@ Two robot grippers for small robot arms that you can print and build at home, bo
 ![OLGA Link on the left, OLGA Rail on the right](docs/img/both_hero.jpg)
 
 > **Status: designed, not built, not tested.** The pictures come from the CAD. Every force, play, strength, time and simulation number in this repository is calculated. Prices are from December 2026, and the metal parts are an estimate.
+>
+> **Work in progress, December 2026.** Do not order or print yet. Two inner arms and two shells of OLGA Link just got stronger, and their last strength check is still running. The print files (STL) and the Fusion files are not in here yet, so those links do not work. A **?** means: not calculated yet.
 
 | | OLGA Link | OLGA Rail |
 | --- | --- | --- |
