@@ -37,7 +37,7 @@ def text(p):
 
 
 def save(fig, name):
-    fig.savefig(os.path.join(HERE, name), bbox_inches='tight', pad_inches=.02, metadata={'CreationDate': None, 'Author': 'Haroon Khalid, HRONK Robotics'})
+    fig.savefig(os.path.join(HERE, name), bbox_inches='tight', pad_inches=.02, metadata={'CreationDate': None, 'Author': 'Haroon Khalid'})
     plt.close(fig)
 
 
