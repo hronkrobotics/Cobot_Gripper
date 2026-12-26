@@ -7,9 +7,11 @@ Extra entries in table.py for Fusion:
     DRIVE    (joint name, function opening -> joint value in mm or degrees)
 Use from Fusion:
     import sys; sys.path.insert(0, r'...\\mechanical\\cadkit')
-    import asm_fusion as f; f.open_table('rail'); f.parts('Spine Plate', ...); f.build(); f.joints(); f.pose(70)
+    import asm_fusion as f; f.open_table('rail'); f.parts('Spine Plate', ...); f.build(); f.joints(); f.moving(); f.pose(70)
+moving() makes the hand move as a whole when somebody drags it: springs of many small pieces, the cam, end stops. Its numbers come from springs.py.
 """
 import importlib
+import math
 import os
 import sys
 import time
@@ -19,7 +21,8 @@ MECH = os.path.dirname(HERE)
 T = None
 fx = None
 GRIP = None
-SP, ST = None, set()
+SP, ST, PIECE = None, set(), {}
+HELP = 'hidden cam helper'
 
 # name: density kg/m3, E MPa, nu, yield MPa, tensile MPa (printed: maker data or typical, see mechanical/README.md)
 PLASTIC = {'petcf': ('PET-CF, North Print 3D', 1310, 3500, 0.35, 40, 50), 'asagf': ('ASA-GF, North Print 3D', 1150, 2900, 0.36, 35, 42),
@@ -48,12 +51,15 @@ def open_table(name):
     fx.DOC_NAME = T.DOC
     global SP, ST
     SP = importlib.import_module('springs')
-    ST = SP.stretched(T)                           # groups with a spring: one spring for every opening in SP.SHOW, only the right one is visible
-    for part in {c[1] for c in T.CH if c[0] in ST}:
-        for o in SP.SHOW:
-            d = T.PARTS[SP.name(part, o)] = dict(T.PARTS[part], step=f'{part}_at_{o}.step')
-            if d.get('g'):                         # Fusion weighs hidden parts too: every one carries its share, so the hand has the right mass
-                d['g'] /= len(SP.SHOW)
+    ST = SP.stretched(T)                           # groups with a spring: many small pieces that slide along the spring, see moving()
+    PIECE.clear()
+    for s in (SP.data(GRIP) or {'springs': []})['springs']:
+        vol = sum(s['volume'][k] for k, _, _ in s['pieces'])
+        for k in s['volume']:
+            d = T.PARTS[SP.piece(s['part'], k)] = dict(T.PARTS[s['part']], step=f"{s['part']}_{k}.step")
+            PIECE[SP.piece(s['part'], k)] = s['part']
+            if d.get('g'):                         # all pieces together weigh what the spring weighs
+                d['g'] *= s['volume'][k] / vol
     return T
 
 
@@ -116,14 +122,6 @@ def _weighed(comp, part, base):
     """the same material with another density, so that the part weighs what the table says (bought parts: data sheet, printed parts: with infill)"""
     g = T.PARTS[part].get('g')
     if not g:
-        if SP and ' at ' in part:                  # a spring without a weight in the table: its copies share the weight
-            name = f'{base.name}, one of {len(SP.SHOW)} drawings of a spring'
-            m = fx.design().materials.itemByName(name)
-            if not m:
-                m = fx.design().materials.addByCopy(base, name)
-                q = m.materialProperties.itemById('structural_Density')
-                q.value = q.value / len(SP.SHOW)
-            return m
         return base
     vol = sum(b.volume for q in [comp] + [comp.allOccurrences.item(i) for i in range(comp.allOccurrences.count)] for b in q.bRepBodies)      # cm3
     name = f'{base.name}, {part} {g:g} g'
@@ -159,7 +157,7 @@ def parts(*names):
         print(f'   {n} {time.time() - t:.1f} s')
 
 
-# The makers' own CAD files, for the owner's private Fusion file (never publish them). Same origin and axes as our own model of that part.
+# The makers' own CAD files, for a private Fusion file (never publish them). Same origin and axes as our own model of that part.
 # Set USE_MAKER = False before building a file that goes into the public repo: then our own redrawn model with the same dimensions is used.
 USE_MAKER = True
 MAKER = {'ak45_10': os.path.join(os.path.dirname(MECH), '_media_in', 'cad', 'cubemars_ak45_10', 'ak45_10_solid.step')}
@@ -247,7 +245,7 @@ def _local(part, f):
 
 def bought():
     n = 0
-    for p in dict.fromkeys(q for g, p, _, _ in T.CH for q in ([SP.name(p, o) for o in SP.SHOW] if g in ST else [p])):
+    for p in dict.fromkeys(q for g, p, _, _ in T.CH for q in ([n for n, w in PIECE.items() if w == p] if g in ST else [p])):
         if 'step' in T.PARTS[p] and not comp_named(p):
             t = time.time()
             bring(p)
@@ -260,7 +258,7 @@ def build():
     """groups at the origin, parts at their place for the first opening (every placement is read back)"""
     from frames import I, mul
     root = fx.design().rootComponent
-    gf, gocc = T.groups(T.OPENINGS[0]), {}
+    gf, gocc = {g: f for g, f in T.groups(T.OPENINGS[0]).items() if g not in ST}, {}              # the springs follow in moving()
     for i in reversed(range(root.occurrences.count)):
         if root.occurrences.item(i).component.name in gf:
             raise RuntimeError('assembly is already there, call unbuild() first')
@@ -270,12 +268,6 @@ def build():
         gocc[g] = o
     for grp, part, f, _ in T.CH:
         if grp in ST:
-            for o in SP.SHOW:
-                w = SP.square(mul(T.groups(o)[grp], f))
-                q = gocc[grp].component.occurrences.addExistingComponent(bring(SP.name(part, o)), fx.matrix(*w))
-                if _off(q.transform2, w) > 1e-3:
-                    raise RuntimeError('cannot place ' + part)
-                q.isLightBulbOn = o == SP.SHOW[0]
             continue
         c = bring(part) if 'step' in T.PARTS[part] else comp_named(part)
         if c is None:
@@ -291,7 +283,7 @@ def build():
             root.features.removeFeatures.add(o)
     if root.occurrences.count != len(gf):
         raise RuntimeError(f'{root.occurrences.count} groups instead of {len(gf)}')
-    print('placed', len(T.CH), 'parts in', len(gf), 'groups')
+    print('placed', sum(c[0] in gf for c in T.CH), 'parts in', len(gf), 'groups')
 
 
 def unbuild():
@@ -401,7 +393,7 @@ def lock_parts():
     n = 0
     for i in range(d.allComponents.count):
         c = d.allComponents.item(i)
-        if c == d.rootComponent:
+        if c == d.rootComponent or c.name in ST or c.name == HELP:         # their pieces have to slide
             continue
         while True:                                            # the list reorders itself while we change it
             todo = [c.occurrences.item(k) for k in range(c.occurrences.count) if not c.occurrences.item(k).isGroundToParent]
@@ -425,8 +417,6 @@ def joints():
     g = _group_occ()
     first = next(iter(T.groups(T.OPENINGS[0])))
     g[first].isGrounded = True
-    for n in ST:
-        g[n].isGrounded = True
     JD = adsk.fusion.JointDirections
     ax = {'x': JD.XAxisJointDirection, 'y': JD.YAxisJointDirection, 'z': JD.ZAxisJointDirection}
     sk = root.sketches.add(root.xYConstructionPlane)
@@ -464,28 +454,192 @@ def joints():
     print('joints', len(out), 'links', len(T.LINKS))
 
 
+def _want(opening):
+    """frames of all groups at an opening. The cam stands where the hidden helper holds it, that is up to a degree beside the table (rollers 0.1 mm)"""
+    want, D = dict(T.groups(opening)), SP.data(GRIP) or {}
+    h = D.get('helper')
+    if h and fx.design().rootComponent.occurrences.itemByName(HELP + ':1'):
+        from frames import mul
+        from joints import turn_frame
+        _, _, a, _, pt, axis, _ = next(j for j in T.JOINTS if j[1] == h['cam'])
+        want[a] = mul(turn_frame({'x': (1, 0, 0), 'y': (0, 1, 0), 'z': (0, 0, 1)}[axis], SP.helper_cam(h, _slide_of(h['slide'], opening)), pt), T.groups(T.OPENINGS[0])[a])
+    return want
+
+
+def _slide_of(name, opening):
+    """how far a slide of the table has moved since the first opening, mm: from the length of the spring on it"""
+    D = SP.data(GRIP)
+    s = next(q for q in D['springs'] if q['slide'] == name)
+    return s['sign'] * (_length(s, opening) - s['lengths'][0])
+
+
+def _length(s, opening):
+    return s['lengths'][0] * SP.scales(T.groups(opening)[s['group']])[2] / SP.scales(T.groups(T.OPENINGS[0])[s['group']])[2]
+
+
+def _value(name, opening):
+    """how far a joint of the table has moved since the first opening, mm or degrees"""
+    from frames import inverse, mul
+    from joints import dot, rotvec
+    kind, _, a, b, _, axis, _ = next(j for j in T.JOINTS if j[1] == name)
+    g0, g1 = T.groups(T.OPENINGS[0]), T.groups(opening)
+    axis = {'x': (1, 0, 0), 'y': (0, 1, 0), 'z': (0, 0, 1)}.get(axis, axis) if isinstance(axis, str) else axis
+    m = mul(inverse(mul(g1[b], inverse(g0[b]))), mul(g1[a], inverse(g0[a])))
+    return dot(rotvec(m) if kind == 'turn' else m[0], axis)
+
+
+def _pieces(opening):
+    """places of all spring pieces and of the two hidden bars at an opening: {(group, number): frame}"""
+    from frames import at, inverse, mul
+    from joints import turn_frame
+    D, out, g0, g1 = SP.data(GRIP), {}, T.groups(T.OPENINGS[0]), T.groups(opening)
+    for s in D['springs']:
+        go = {k: mul(g1[s[k]], inverse(g0[s[k]])) for k in ('base', 'far')}
+        way = s['ratio'] * _value(s['follows'], opening)
+        for i, (k, w, share) in enumerate(s['pieces']):
+            end = share > 1 - 1e-6
+            d = 0 if end else share * way
+            out[s['group'], i] = mul(go['far' if end else 'base'], (tuple(a + d * b for a, b in zip(w[0], w[3])),) + tuple(map(tuple, w[1:])))
+    h = D.get('helper')
+    if h:
+        was, now = _bars(h, T.OPENINGS[0]), _bars(h, opening)
+        turn = lambda c, e: math.degrees(math.atan2(c[2][0] - c[e][0], c[2][2] - c[e][2]))
+        for e in (0, 1):
+            out[HELP, e] = mul(at(*(q - p for p, q in zip(was[e], now[e]))), turn_frame((0, 1, 0), turn(now, e) - turn(was, e), was[e]))          # turned about its end, then carried along
+    return out
+
+
+def _bars(h, opening):
+    """where the two hidden bars are: end on the tube, end on the post, corner between them"""
+    from frames import apply, inverse, mul
+    s = next(q for q in SP.data(GRIP)['springs'] if q['slide'] == h['slide'])
+    ends = [apply(mul(T.groups(opening)[a], inverse(T.groups(T.OPENINGS[0])[a])), next(j[4] for j in T.JOINTS if j[2] == a and j[0] == 'turn')) for a in (s['base'], s['far'])]
+    far, side = math.dist(*ends), h['length'] - _slide_of(h['slide'], opening)
+    u = [(b - a) / far for a, b in zip(*ends)]
+    S = tuple(a + (far - side) * k for a, k in zip(ends[0], u))
+    x = (h['short'] ** 2 - h['long'] ** 2 + side ** 2) / (2 * side)
+    y = math.sqrt(max(h['short'] ** 2 - x * x, 0))
+    return S, ends[1], tuple(a + x * k + y * m for a, k, m in zip(S, u, (u[2], 0, -u[0])))
+
+
 def place(opening):
     """puts every group exactly where the table says, without the joint solver. Also brings back an arm that flipped over"""
     from frames import inverse, mul
-    want, first, g = T.groups(opening), T.groups(T.OPENINGS[0]), _group_occ()
+    want, first, g, root = _want(opening), T.groups(T.OPENINGS[0]), _group_occ(), fx.design().rootComponent
     occ, mats = [], []
     for n, f in want.items():
         if n in g and n not in ST and not g[n].isGrounded:                     # the parts were placed at the first opening inside a group that sat at the origin
             occ.append(g[n])
             mats.append(fx.matrix(*mul(f, inverse(first[n]))))
-    if not fx.design().rootComponent.transformOccurrences(occ, mats, True):
+    if PIECE:
+        for (n, i), w in _pieces(opening).items():
+            if n in g and g[n].childOccurrences.count > i and not g[n].childOccurrences.item(0).component.name.startswith(tuple(f'{q} at ' for q in PIECE.values())):
+                occ.append(g[n].childOccurrences.item(i))
+                mats.append(fx.matrix(*w))
+    if not root.transformOccurrences(occ, mats, True):
         raise RuntimeError('cannot place the groups')
     _now[0] = opening
-    springs(opening)
     fx.adsk.doEvents()
 
 
-def springs(opening):
-    """shows the springs that belong to this opening. At an opening without springs of its own none is shown"""
-    for n, o in _group_occ().items():
-        if n in ST:
-            for c in (o.component.occurrences.item(i) for i in range(o.component.occurrences.count)):
-                c.isLightBulbOn = float(c.component.name.rsplit(' at ', 1)[1]) == float(opening)
+def moving(part=None, only=None):
+    """makes the hand move as a whole when somebody drags a finger. Works on a finished assembly, also on an older one with stiff springs. Hand closed first: place(first opening).
+    part: only 'springs', 'cam' or 'ties' (of the spring `only`), for a program that must answer in between"""
+    import adsk.core
+    import adsk.fusion
+    from frames import I
+    d, root, D = fx.design(), fx.design().rootComponent, SP.data(GRIP)
+    V, JD = adsk.core.ValueInput.createByString, adsk.fusion.JointDirections
+    if part in (None, 'springs'):
+        bought()
+        for s in D['springs']:
+            old = _group_occ().get(s['group'])
+            if old:
+                old.deleteMe()
+            o = root.occurrences.addNewComponent(fx.matrix(*I))
+            _name(o.component, s['group'])
+            for k, w, _ in s['pieces']:
+                o.component.occurrences.addExistingComponent(comp_named(SP.piece(s['part'], k)), fx.matrix(*w)).isGroundToParent = False      # Fusion pins the first one
+            o.isGrounded = True
+        keep = {root.occurrences.item(i).component.id for i in range(root.occurrences.count) if root.occurrences.item(i).component.name not in PIECE}
+        for i in reversed(range(root.occurrences.count)):
+            if root.occurrences.item(i).component.id not in keep:
+                root.features.removeFeatures.add(root.occurrences.item(i))
+        print('spring pieces', sum(len(s['pieces']) for s in D['springs']))
+    g = _group_occ()
+    js = {q.name: q for q in root.asBuiltJoints}
+
+    def line(sk, a, b):
+        q = sk.sketchCurves.sketchLines.addByTwoPoints(*(fx.P3(*[v / 10 for v in p]) for p in (a, b)))
+        return adsk.fusion.JointGeometry.createByCurve(q, adsk.fusion.JointKeyPointTypes.StartKeyPoint)
+
+    def tie(name, a, b, va, vb, turned):
+        i = root.motionLinks.createInput(a, b)
+        i.valueOne, i.valueTwo, i.isReversed = V(va), V(vb), turned
+        root.motionLinks.add(i).name = name
+    if part in (None, 'ties'):
+        sk = root.sketches.add(root.xZConstructionPlane)
+        sk.name = 'Spring lines'
+        for s in D['springs']:
+            w = s['pieces'][0][1]
+            gp = _along(sk, w)
+            if only and s['group'] != only:
+                continue
+            for n, (k, _, share) in enumerate(s['pieces']):
+                me, name = g[s['group']].childOccurrences.item(n), f"{s['group']} {n + 1}"
+                stiff = share < 1e-6 or share > 1 - 1e-6
+                i = root.asBuiltJoints.createInput(me, g[s['far'] if share > .5 and stiff else s['base']], None if stiff else gp)
+                if stiff:
+                    i.setAsRigidJointMotion()
+                else:
+                    i.setAsSliderJointMotion(JD.ZAxisJointDirection)
+                j = root.asBuiltJoints.add(i)
+                j.name = name
+                if not stiff:
+                    unit = 'deg' if 'Revolute' in js[s['follows']].jointMotion.objectType else 'mm'
+                    tie(name + ' follows', js[s['follows']], j, f'1 {unit}', f"{share * abs(s['ratio']):.6f} mm", s['ratio'] < 0)
+        sk.isVisible = False
+        print('spring pieces tied')
+    h = D.get('helper')
+    if h and part in (None, 'cam'):
+        o = root.occurrences.addNewComponent(fx.matrix(*I))
+        _name(o.component, HELP)
+        o.component.description = 'Holds no solids. It turns the cam by the true curve of the grooves when you drag a finger, see mechanical/cadkit/springs.py'
+        for n in ('bar on the tube', 'bar on the post'):
+            q = o.component.occurrences.addNewComponent(fx.matrix(*I))
+            q.component.name, q.isGroundToParent = n, False             # Fusion pins the first one in a group
+        o.isGrounded = True
+        s = next(q for q in D['springs'] if q['slide'] == h['slide'])
+        one, two = (o.childOccurrences.item(i) for i in range(2))
+        S, Q, C = _bars(h, T.OPENINGS[0])
+        sk = root.sketches.add(root.xYConstructionPlane)
+        sk.name = 'Cam helper points'
+        for name, a, b, pt in (('helper bar on the tube', one, g[s['base']], S), ('helper bar on the post', two, g[s['far']], Q), ('helper corner', one, two, C)):
+            i = root.asBuiltJoints.createInput(a, b, adsk.fusion.JointGeometry.createByPoint(sk.sketchPoints.add(fx.P3(*[v / 10 for v in pt]))))
+            i.setAsRevoluteJointMotion(JD.YAxisJointDirection)
+            corner = root.asBuiltJoints.add(i)
+            corner.name = name
+        sk.isVisible = False
+        tie('cam follows the arms', js[h['cam']], corner, f"{h['gear']:.5f} deg", '1 deg', False)
+        for n, high in ((h['arm'], h['arm_open']), (h['cam'], h['cam_open'] + 1)):
+            q = js[n].jointMotion.rotationLimits
+            q.minimumValue, q.maximumValue = math.radians(-.05), math.radians(high + .05)
+            q.isMinimumValueEnabled = q.isMaximumValueEnabled = True
+            if not (q.isMinimumValueEnabled and q.isMaximumValueEnabled):
+                print('   no end stop at', n)
+        print('cam tied to the arms')
+
+
+def _along(sk, w):
+    """joint geometry on the axis of a frame, drawn in the sketch"""
+    import adsk.fusion
+    a, b = (sk.modelToSketchSpace(fx.P3(*[(p + k * q) / 10 for p, q in zip(w[0], w[3])])) for k in (0, 20))
+    q = sk.sketchCurves.sketchLines.addByTwoPoints(a, b)
+    gp = adsk.fusion.JointGeometry.createByCurve(q, adsk.fusion.JointKeyPointTypes.StartKeyPoint)
+    z = gp.primaryAxisVector
+    if z.x * w[3][0] + z.y * w[3][1] + z.z * w[3][2] < 1 - 1e-6:
+        raise RuntimeError('the joint does not lie along the spring')
+    return gp
 
 
 _now = [None]                                                  # opening of the last pose
@@ -499,7 +653,6 @@ def _own_values():
 
 
 def _set(j, v):
-    import math
     if j.jointMotion.objectType.endswith('SliderJointMotion'):
         j.jointMotion.slideValue = v / 10
     else:
@@ -509,11 +662,13 @@ def _set(j, v):
 def pose(opening, quiet=False, step=10.0):
     """drives the assembly through its joints to an opening, in small steps (closed loops can flip over in a big step),
     and compares every part with the table; returns the worst error in mm (loops: the solver is good to about 0.1 mm)"""
-    import math
     root = fx.design().rootComponent
     name, fn = T.DRIVE
     js = {q.name: q for q in root.asBuiltJoints}
     also = _own_values()
+    if HELP in _group_occ():                                                   # the arms turn the cam here, and Fusion only takes this arm (or the cam) as the drive
+        name, also = SP.data(GRIP)['helper']['arm'], []
+        fn = lambda o: _value(name, o)
     a = T.OPENINGS[0] if _now[0] is None else _now[0]
     n = max(1, math.ceil(abs(opening - a) / step))
     for k in range(1, n + 1):
@@ -521,7 +676,6 @@ def pose(opening, quiet=False, step=10.0):
         for m, fm in [(name, fn)] + also:
             _set(js[m], fm(o))
     _now[0] = opening
-    springs(opening)
     fx.adsk.doEvents()
     return errors(opening, quiet)
 
@@ -529,8 +683,12 @@ def pose(opening, quiet=False, step=10.0):
 def errors(opening, quiet=False):
     """worst distance of any part from the table, per group, for the pose the assembly is in"""
     from frames import mul
-    want = T.groups(opening)
+    want = _want(opening)
     err = {}
+    if PIECE:
+        for (n, i), w in _pieces(opening).items():
+            if n in _group_occ():
+                err[n] = max(err.get(n, 0), round(_off(_group_occ()[n].childOccurrences.item(i).transform2, w), 3))
     for gname, o in _group_occ().items():
         if gname not in want or gname in ST:
             continue
@@ -560,12 +718,11 @@ def clashes(limit=0.5):
     col = adsk.core.ObjectCollection.create()
     top = [root.occurrences.item(i) for i in range(root.occurrences.count)]
     for o in top if len(top) > 1 else top[0].childOccurrences:                     # one group only (nothing moves): Fusion wants at least two things to compare
-        if o.component.name not in ST:
+        if o.component.name not in ST and o.component.name != HELP:
             col.add(o)
     for o in top:
-        for c in o.childOccurrences if o.component.name in ST else ():             # of the springs only the visible one
-            if c.isLightBulbOn:
-                col.add(c)
+        for c in o.childOccurrences if o.component.name in ST else ():
+            col.add(c)
     inp = d.createInterferenceInput(col)
     inp.areCoincidentFacesIncluded = False
     res = d.analyzeInterference(inp)
@@ -578,7 +735,8 @@ def clashes(limit=0.5):
 
     def owner(ent):
         o, c = ent.assemblyContext, ent.parentComponent
-        return ((part_of(o) if o else inside.get(c.id)) or c.name).split(' at ')[0]
+        n = (part_of(o) if o else inside.get(c.id)) or c.name
+        return PIECE.get(n, n)
     why = lambda a, b: next((w for x, y, w in T.FITS if (fnmatch.fnmatch(a, x) and fnmatch.fnmatch(b, y)) or (fnmatch.fnmatch(b, x) and fnmatch.fnmatch(a, y))), None)
     out = {}
     for i in range(res.count):

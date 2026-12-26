@@ -37,7 +37,7 @@ from frames import inverse, matrix4, mul                                  # noqa
 
 CREDIT = 'Design: Haroon Khalid, HRONK Robotics'
 STATUS = 'CALCULATED DESIGN, NOT BUILT YET'
-# drawing notes of the shared parts of common/core_parts.py. DRAW in table.py goes over this
+# drawing notes for parts with these names. DRAW in table.py goes over this
 DRAW = {
     'Robot Plate': dict(notes=['The edges with the threaded holes: flat, and square to the back face, within 0.05.']),
     'Motor Plate': dict(notes=['Front and back face parallel within 0.03.']),

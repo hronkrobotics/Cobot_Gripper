@@ -13,7 +13,7 @@ Python scripts that draw every own part of the grippers. The same script builds
 | `asm.py` | one table per gripper: overlap check, mass, pictures, STEP, GLB, part count |
 | `asm_fusion.py` | the same table becomes a Fusion assembly with joints |
 | `joints.py` | finds the joints of a gripper from the places of its groups: `python joints.py link` lists them |
-| `springs.py` | one STEP file per spring length: `python springs.py link` |
+| `springs.py` | cuts the springs into short pieces, so that they get shorter in Fusion when you drag a finger: `python springs.py link` |
 | `export_fusion.py` | writes STEP and STL of every part and STEP and f3d of the whole gripper, run inside Fusion |
 | `clean_f3d.py` | takes your Windows user name out of an exported f3d file, run it before you pass the file on |
 | `export_robot.py` | MuJoCo and URDF models, see `simulation/robots/README.md` |
@@ -81,8 +81,11 @@ Built parts are cached by the content of their scripts, a second run takes secon
 - Supplier files bring components with names like "body". Fusion then calls ours "body (1)" without a word. `_name()` renames the other one.
 - An interference check needs at least two things to compare. An assembly with one group is checked part by part.
 - A script that stops with an error is rolled back completely, also the parts that were already built. Build in several calls.
-- Fusion cannot stretch a part. A spring that changes its length is drawn once for 0, 70 and 140 mm of opening by `springs.py`, and `pose()` or `place()` shows the drawing that belongs to the opening. Run `springs.py` again when a spring or its seat changes. Each of the three drawings weighs a third, because Fusion counts hidden parts too.
-- Two joints can only be tied by a fixed ratio. A cam has none, so `pose(opening)` gives the cam its own angle. Everything else follows the motor through motion links.
+- Fusion cannot stretch a part. `springs.py` therefore cuts every spring into short pieces, and `moving('springs')` and `moving('ties')` let each piece slide a fixed share of the way. Together they look like a coil that gets shorter. Run `springs.py` again when a spring or its seat changes.
+- Two joints can only be tied by a fixed ratio. The cam of OLGA Link has none, so `moving('cam')` adds two hidden bars. The angle between them changes like the angle of the cam, only slower. The rollers stay within 0.1 mm of the middle of their groove, until the last few degrees where the hand is parked.
+- To move OLGA Link by a number, set `inR turn` or `cam turn`. Fusion ignores the value of some other joints, `outR turn` for example, as long as the cam is tied.
+- The joint solver takes many ties on one joint of an arm and one tie on a joint inside a closed loop. Two ties on joints inside loops lock the whole hand, without a message.
+- Fusion pins the first part of every new group to the group. Set `isGroundToParent = False`, or that part never moves.
 - A sliding joint with a free direction stays fixed in space when its parent turns. The kit therefore draws a short line on the parent and lets the joint slide along it.
 - `combine` works on one target body at a time. The kit does several one after the other.
 - Colors darker than about 30 % look like black holes in the Fusion window, `colour()` makes them a little lighter.

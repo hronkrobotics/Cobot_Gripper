@@ -17,16 +17,29 @@ Entries of steps.json that only this tool reads (all optional, the other entries
     "pull": {"Cam Disc": [0, 40, 0]}    a new part stands off by so many mm. Screws, inserts, pins and bearings do that by themselves, "m3x8*": 0 stops it
     "check": "The arm turns freely"     how the builder sees that it is right
     "minutes": 20                       time for the step, a guess of the author
+    "wait": "then 24 h for the glue"    said behind the minutes. "wait_h": 24 are the hours of glue in it, their sum is {glue_days} in guide_start.md
     "more": [{"text": "The spring in its lock", "open": 78, "only": ["Spring*"], "photo": [30, 20]}]
                                         more pictures of the same step. Each takes its own open, show, only, hide, half, photo, focus and pull
+    "part": "b"                         in a picture: it belongs to this part of the step (see "text"), without it to the first part
+    "drawing": "lock"                   in "more": no photo, a drawing from the function drawing_lock below
+    "also": [{"part": "Thermal fuse", "pieces": 1, "id": "E105"}]
+                                        rows for the parts table that the CAD does not have in this step. "id" finds the shop in bom/olga.json, "from": "step 8" says where it lies
+    "again": ["Cam Disc"]               parts of an earlier step that get a number and the blue color once more
+    "say": {"plug_link": {"part": "Motor lead", "pieces": "1", "from": "step 2"}}      other words for a row of the table
+    "stand_in": {"Cam Disc": {"make": "tools.cam_trial", "part": "Cam Trial", "folder": "bench", "name": "Trial cam"}}
+                                        this bench tool takes the place of the part, in the pictures and in the table, until a step has the part in "again"
+    "links": {"test T02": "../../tests/..."}       these words of the text become a link in BUILD.md
+"text": one line for each action. A line "Part a, metal cam in:" starts a part of the step with its own list and pictures. "Careful, " starts a warning. The
+website shows the same lines, so every line begins with a capital letter and ends with a full stop.
 A new part that no picture of the step shows is reported as HIDDEN. Change photo, show, hide or pull until every part can be seen.
-BUILD.md = guide_start.md + the steps + guide_end.md, both written by hand, both in the folder of the gripper.
+BUILD.md = guide_start.md + the steps + guide_end.md, both written by hand, both in the folder of the gripper. {steps}, {hours} and {glue_days} in them are filled in.
 
 Tables that nobody types. A line in guide_start.md or guide_end.md that is only one of these words is replaced:
     {printed_parts}   pieces, material, nozzle, time, grams, plate        from table.py, print/parts.csv, print/PLATES.md
     {metal_parts}     pieces, material, finish, size, files, price guess   from table.py, drawings/machining.csv, bom/olga.json
     {bench_tools}     the printed tools of the bench, time and grams       from bench/print/parts.csv
-    {print_plates}    the plates with printer, parts, time and grams       from print/PLATES.md
+    {print_plates}    the plates with a link to each file, time and grams  from print/PLATES.md
+    {bench_plates}    the same for the bench tools                         from bench/print/PLATES.md
 The three pages named above hold the same tables between <!-- table link printed_parts --> and <!-- /table -->.
 What a file does not know stays "-" with a sentence below the table. So run printing.py and drawing.py first, this script after them.
 """
@@ -152,9 +165,9 @@ class Tables:
     def command(self, script):
         return f'`python mechanical/cadkit/{script} {self.A.name}`'
 
-    def plates(self):
-        """from PLATES.md: {part: "1, 2"}, the two sentences about the time, and the rows of the table"""
-        f, where, total, lines = os.path.join(self.dir, 'print', 'PLATES.md'), {}, [], []
+    def plates(self, sub='print'):
+        """from PLATES.md: {part: "1, 2"}, the sentences about the time, and the rows of the table"""
+        f, where, total, lines = os.path.join(self.dir, sub, 'PLATES.md'), {}, [], []
         for line in open(f, encoding='utf8').read().splitlines() if os.path.exists(f) else ():
             c = [q.strip() for q in line.strip('|').split('|')]
             if len(c) == 8 and c[0].isdigit():
@@ -162,16 +175,27 @@ class Tables:
                 for m in re.finditer(r'\d+ x (.+?)(?=, \d+ x |$)', c[2]):
                     where.setdefault(m[1], []).append(c[0])
             elif len(c) == 8 and c[2] == 'all plates':
-                total.append(f'All plates together: {c[5]}, {c[6]} g.')
-            elif line.startswith('With all printers'):
-                total.append(line.strip())
+                total.append(f'All plates one after the other: {c[5]}, {c[6]} g.')
         return {k: ', '.join(v) for k, v in where.items()}, total, lines
 
-    def print_plates(self):
-        _, total, lines = self.plates()
+    def plate_table(self, sub):
+        _, total, lines = self.plates(sub)
         if not lines:
             return [f"Not sliced yet. {self.command('printing.py')} makes the plates and writes this table."]
-        return ['| Plate | Printer | Parts | Nozzle | Material | Time | Grams |', '|---|---|---|---|---|---|---|'] + ['| ' + ' | '.join(c[:7]) + ' |' for c in lines] + ['', ' '.join(total)]
+        d = os.path.join(self.dir, sub, 'plates')
+        out = ['| Open this file | Parts on it | Plastic | Time | Filament |', '|---|---|---|---|---|']
+        for c in lines:
+            f = next((q for q in sorted(os.listdir(d)) if q.startswith(f'plate_{c[0]}_')), None) if os.path.isdir(d) else None
+            name = f'[Plate {c[0]}]({self.link(sub + "/plates/" + f)})' if f else f'Plate {c[0]}'
+            parts = re.sub(r'\b1 x ', '', c[2])
+            out.append(f'| {name} | {parts} | {c[4]} | {c[5]} | {c[6]} g |')
+        return out + ['', ' '.join(total)]
+
+    def print_plates(self):
+        return self.plate_table('print')
+
+    def bench_plates(self):
+        return self.plate_table('bench/print')
 
     def printed_parts(self):
         rows, (where, total, _) = rows_of(os.path.join(self.dir, 'print', 'parts.csv')), self.plates()
@@ -207,19 +231,16 @@ class Tables:
         return ['| Tool | Pieces | Material | Time each | Grams each |', '|---|---|---|---|---|'] + out
 
     def metal_parts(self):
-        rows, buy = rows_of(os.path.join(self.dir, 'drawings', 'machining.csv')), buy_list(self.dir)
-        out = ['| Part | Pieces | Material | Finish | Size, mm | Files | Price guess, all pieces |', '|---|---|---|---|---|---|---|']
+        rows = rows_of(os.path.join(self.dir, 'drawings', 'machining.csv'))
+        out = ['| Part | Upload | Quantity | Material | Finish | When to order |', '|---|---|---|---|---|---|']
         missing = False
         draw = {**getattr(sys.modules.get('olga_shared'), 'DRAW', {}), **getattr(self.T, 'DRAW', {})}   # shared parts: common/olga_shared.py
         for part, n in sorted(self.of('machined'), key=lambda q: -self.A.grams(q[0])):
-            r, d, it = rows.get(part, {}), draw.get(part, {}), buy.get(part)
-            size = r.get('size mm') or ' x '.join(f'{q:.4g}' for q in sorted(np.ptp(self.A.mesh(part)[0], axis=0), reverse=True))
+            r, d = rows.get(part, {}), draw.get(part, {})
             files = [(q, file_of(self.dir, 'drawings', part, '.' + q.lower())) for q in ('STEP', 'PDF', 'DXF')]
             missing = missing or not files[0][1] or not files[1][1]
-            pr = (it or {}).get('primary') or {}
-            price = f"US${pr['price'] * n:.0f} ({pr['price_low'] * n:.0f} to {pr['price_high'] * n:.0f})" if pr.get('price_low') else '-'
-            out.append(f"| {part} | {n} | {us(r.get('material') or d.get('material', '-'))} | {us(r.get('finish') or d.get('finish') or getattr(self.T, 'FINISH', '-'))} | {size} | "
-                       f"{', '.join(f'[{q}]({self.link(f)})' for q, f in files if f) or '-'} | {price}{', list no. ' + it['id'] if it else ''} |")
+            out.append(f"| {part} | {', '.join(f'[{q}]({self.link(f)})' for q, f in files if f) or '-'} | {f'{n + 1}, one for the test coupon' if part == 'Foot Strip' else n} | {us(r.get('material') or d.get('material', '-'))} | "
+                       f"{us(r.get('finish') or d.get('finish') or getattr(self.T, 'FINISH', '-'))} | {'**Last,** after step 11 of the build' if part == 'Cam Disc' else 'after the test coupon'} |")
         if missing:
             out += ['', f"A part without files has no drawing yet. {self.command('drawing.py')} makes it."]
         return out
@@ -257,15 +278,29 @@ class Guide:
                         self.num[i] = s['step']
         self.names = names()
         self.buy = buy_list(self.dir)
+        with open(os.path.join(REPO, 'bom', 'olga.json'), encoding='utf8') as h:
+            self.shop = {it['id']: it for it in json.load(h)['items']}
         self.out = os.path.join(self.dir, 'guide')
+        self.stand = {}                                                # step number: {part: entry of "stand_in"}
+        now = {}
+        for s in self.steps:
+            now = {k: v for k, v in {**now, **s.get('stand_in', {})}.items() if not match(k, '', s.get('again'))}
+            self.stand[s['step']] = now
 
     def new(self, n):
         """[(part, count), ...] of step n, own parts first, then bought ones, small things last"""
-        c = {}
+        c, old = {}, next((s.get('again') for s in self.steps if s['step'] == n), None)
         for i, p in enumerate(self.place):
-            if self.num[i] == n:
+            if self.num[i] == n or self.num[i] < n and match(p[2], p[1], old):
                 c[p[2]] = c.get(p[2], 0) + 1
         return sorted(c.items(), key=lambda q: (bool(SMALL.match(q[0])), -self.A.grams(q[0])))
+
+    def world(self, n, part, f):
+        """mesh in the world, of the part or of what stands in for it in step n"""
+        q = self.stand[n].get(part)
+        if q:
+            self.A.T.PARTS.setdefault(q['part'], dict(make=q['make'], kind='printed', mat='petcf'))
+        return self.A.world_mesh(q['part'] if q else part, f)
 
     # ------------------------------------------------------------ pictures
     def shots(self, s):
@@ -273,7 +308,7 @@ class Guide:
         n = s['step']
         out = [(f'step_{n:02d}.jpg', s)]
         for k, m in enumerate(s.get('more', [])):
-            out.append((f'step_{n:02d}{chr(98 + k)}.jpg', {**{q: s[q] for q in ('step', 'view', 'open') if q in s}, **m}))
+            out.append((f'step_{n:02d}{chr(98 + k)}.jpg', {**{q: s[q] for q in ('step', 'view', 'open', 'again') if q in s}, **m}))
         return out
 
     def job(self, name, s, folder):
@@ -281,11 +316,11 @@ class Guide:
         order = [q[0] for q in self.new(n)]
         arr, items = {}, []
         for (i, g, part, f, _), num in zip(A.place(float(s.get('open', 0))), self.num):
-            fresh = num == n
+            fresh = num == n or num < n and match(part, g, s.get('again'))
             keep = s.get('only' if fresh else 'show')
             if num > n or match(part, g, s.get('hide')) or (keep is not None and not match(part, g, keep)):
                 continue
-            v, t = A.world_mesh(part, f)
+            v, t = self.world(n, part, f)
             if s.get('half') and dict(front=1, rear=-1)[s['half']] * (v[:, 1].min() + v[:, 1].max()) / 2 < -5:
                 continue
             it = dict(name=part, mat='', own=True, fit=not s.get('focus') or match(part, g, s['focus']))
@@ -300,7 +335,7 @@ class Guide:
                 elif off:
                     it['pull'] = dict(shift=[float(q) for q in off])
             else:
-                it['col'] = (.40, .41, .43) if part.startswith('ak45') else GUIDE.get(d.get('mat'), (.6, .6, .62))
+                it['col'] = (.40, .41, .43) if part.startswith('ak45') else GUIDE['petcf'] if part in self.stand[n] else GUIDE.get(d.get('mat'), (.6, .6, .62))
             arr[f'v{len(items)}'], arr[f't{len(items)}'] = v.astype(np.float32), t.astype(np.int32)
             items.append(it)
         az, el = (s.get('photo') or s.get('view') or [60, 25])[:2]
@@ -316,6 +351,10 @@ class Guide:
             sys.exit('Set BPY_PYTHON to the Python that has bpy (see photo.py).')
         todo = [q for s in self.steps if not only or s['step'] in only for q in self.shots(s)]
         os.makedirs(self.out, exist_ok=True)
+        for name, s in [q for q in todo if q[1].get('drawing')]:
+            globals()['drawing_' + s['drawing']](os.path.join(self.out, name), self.A.name)
+            print(f'guide/{name}  drawing {s["drawing"]}')
+        todo = [q for q in todo if not q[1].get('drawing')]
         with tempfile.TemporaryDirectory() as tmp:
             jobs = [self.job(name, s, tmp) for name, s in todo]
             cfg = os.path.join(tmp, 'jobs.json')
@@ -339,90 +378,229 @@ class Guide:
                     print(f'step {n} HIDDEN: {", ".join(miss)}')
 
     # ------------------------------------------------------------ text
-    def source(self, part):
-        """where the part comes from, with a link"""
-        d, it = self.A.T.PARTS[part], self.buy.get(part)
+    def row(self, s, part, count):
+        """name with a link to its file or shop, pieces, where it comes from"""
+        say = next((v for k, v in s.get('say', {}).items() if match(part, '', [k])), {})
+        d, it, q = self.A.T.PARTS[part], self.buy.get(part), self.stand[s['step']].get(part)
+        name, f, kind = plain(part, self.names), None, 'bought'
+        if q:
+            name, kind = q['name'], 'printed'
+            f = file_of(self.dir, q['folder'] + '/print/stl', q['part'], '.stl')
+        elif d['kind'] == 'printed':
+            kind, f = 'printed', file_of(self.dir, 'print/stl', part, '.stl')
+        elif d['kind'] == 'machined':
+            kind, f = 'metal', file_of(self.dir, 'drawings', part, '.pdf')
+        elif it and it.get('primary'):
+            f = it['primary']['link']
+        name = say.get('part', name)
+        return f"{f'[{name}]({f})' if f and 'from' not in say else name} | {say.get('pieces', count)} | {say.get('from', kind)}"
 
-        def file(folders, ends):                                       # exact spelling of the file: GitHub knows capital letters, Windows does not
-            want = part.lower().replace(' ', '_') + ends
-            for sub in folders:
-                p = os.path.join(self.dir, sub)
-                for f in sorted(os.listdir(p)) if os.path.isdir(p) else ():
-                    if f.lower() == want:
-                        return f'{sub}/{f}'
-
-        if d['kind'] == 'printed':
-            f = file(('print/stl', '../common/print/stl'), '.stl')
-            mat = dict(petcf='PET-CF', tpu='TPU 95A', peba='PEBA 90A', asagf='ASA-GF').get(d['mat'], d['mat'])
-            return f'printed, {mat}' + (f', [file]({f})' if f else '')
-        if d['kind'] == 'machined':
-            f = file(('drawings', '../common/drawings'), '.pdf')
-            return 'made to order' + (f', [drawing]({f})' if f else '') + (f', list no. {it["id"]}' if it else '')
-        if it and it.get('primary'):
-            p = it['primary']
-            return f'[{p["supplier"].replace(".ca", "")} {p["part_number"]}]({p["link"]}), list no. {it["id"]}'
-        return d.get('bom', '')
+    def more_row(self, q):
+        it = self.shop.get(q.get('id')) or {}
+        f = (it.get('primary') or {}).get('link')
+        name = q['part']
+        return f"{f'[{name}]({f})' if f else name} | {q.get('pieces', 1)} | {q.get('from', 'bought')}"
 
     def text(self):
         made = Tables(self.A, os.path.join(self.dir, 'BUILD.md'))
-        auto = {k: getattr(made, k) for k in ('printed_parts', 'print_plates', 'metal_parts', 'bench_tools')}
+        auto = {k: getattr(made, k) for k in ('printed_parts', 'print_plates', 'metal_parts', 'bench_tools', 'bench_plates')}
+        word = dict(steps=len(self.steps), hours=f"{sum(s.get('minutes', 0) for s in self.steps) / 60:.0f}", glue_days=f"{sum(s.get('wait_h', 0) for s in self.steps) / 24:.0f}")
 
         def read(n):
             p = os.path.join(self.dir, n)
             t = open(p, encoding='utf8').read().strip() + '\n' if os.path.exists(p) else ''
             t = re.sub(r'^\{(\w+)\}$', lambda m: '\n'.join(auto[m[1]]()) if m[1] in auto else m[0], t, flags=re.M)
+            t = re.sub(r'\{(\w+)\}', lambda m: str(word.get(m[1], m[0])), t)
             return re.sub(r'\n{3,}', '\n\n', t)
-        T = self.A.T
-        out = [read('guide_start.md') or f'# Build {T.NAME}\n']
+        out = [read('guide_start.md') or f'# Build {self.A.T.NAME}\n']
         for k, s in enumerate(self.steps):
-            n = s['step']
+            links = dict(s.get('links', {}))
+
+            def linked(t):
+                """each phrase of "links" becomes a link where it stands first"""
+                for w in sorted(links, key=len, reverse=True):
+                    if w in t:
+                        t = t.replace(w, f'[{w}]({links.pop(w)})', 1)
+                return t
             out.append(f'\n## Step {k + 1}: {s["title"]}\n')
             if s.get('minutes'):
-                out.append(f'About {s["minutes"]} minutes.\n')
-            for name, q in self.shots(s):
-                if q is not s and q.get('text'):
-                    out.append(q['text'].rstrip('.') + ':\n')
-                out.append(f'![Step {k + 1}](guide/{name})\n')
-            new = self.new(n)
-            if new:
-                out.append('| No. | Part | Pieces | From |\n|---|---|---|---|')
-                for i, (part, c) in enumerate(new):
-                    out.append(f'| {i + 1} | {plain(part, self.names)} | {c} | {self.source(part)} |')
-                out.append('')
-            tools = s.get('tools')
-            if tools:
-                out.append('**Tools:** ' + ', '.join(tools) + '.\n')
+                out.append(f'**{s["minutes"]} min{", " + s["wait"] if s.get("wait") else ""}**\n')
             if s.get('warn'):
-                out.append('> [!WARNING]\n> ' + s['warn'] + '\n')
-            for i, q in enumerate(re.split(r'(?<=[.!?:])\s+(?=[A-Z])', s['text'].strip())):
-                out.append(f'{i + 1}. {q}')
-            if s.get('torque'):
-                out.append(f'\n**Torque:** {s["torque"].rstrip(".")}.')
+                out.append('> [!WARNING]\n> ' + linked(s['warn']) + '\n')
+            new = [self.row(s, part, c) for part, c in self.new(s['step'])]
+            also = [self.more_row(q) for q in s.get('also', [])]
+            parts, name = [('', '', [])], None                         # (letter, title, actions)
+            for q in s['text'].strip().split('\n'):
+                m = re.match(r'^Part ([a-z]), (.+):$', q)
+                if m:
+                    parts.append((m[1], m[2], []))
+                else:
+                    parts[-1][2].append(q)
+            parts = [q for q in parts if q[0] or q[2]]
+            shots = self.shots(s)
+            for i, (letter, title, do) in enumerate(parts):
+                mine = [(f, q) for f, q in shots if q.get('part', parts[0][0]) == letter]
+                if not i and not letter:
+                    out += self.show(mine, s, k)
+                if not i and (new or also):
+                    out.append('| No. | Part | Pieces | From |\n|---|---|---|---|')
+                    out += [f'| {j + 1} | {q} |' for j, q in enumerate(new)] + [f'| | {q} |' for q in also] + ['']
+                if not i and s.get('tools'):
+                    out.append('**Tools:** ' + ' · '.join(s['tools']) + '\n')
+                if not i and s.get('torque'):
+                    out.append(f'**How tight:** {s["torque"].rstrip(".")}.\n')
+                if letter:
+                    out.append(f'### {k + 1}{letter}. {title[:1].upper() + title[1:]}\n')
+                    out += self.show(mine, s, k)
+                j = 0
+                for q in do:
+                    if q.startswith('Careful, '):
+                        out.append(f'{"   " if j else ""}**Careful:** {linked(q[9:10].upper() + q[10:])}')
+                        out[-1] = out[-1] if j else out[-1] + '\n'
+                    else:
+                        j += 1
+                        out.append(f'{j}. {linked(q)}')
+                out.append('')
             if s.get('check'):
-                out.append(f'\n**Check:** {s["check"].rstrip(".")}.')
+                out.append(f'**Good when:** {linked(s["check"]).rstrip(".")}.')
+            if links:
+                sys.exit(f'step {s["step"]}: these words of "links" are not in the text: {", ".join(links)}')
         end = read('guide_end.md')
         if end:
             out.append('\n' + end)
         p = os.path.join(self.dir, 'BUILD.md')
         with open(p, 'w', encoding='utf8', newline='\n') as h:
-            h.write('\n'.join(out).rstrip() + '\n')
+            h.write(re.sub(r'\n{3,}', '\n\n', '\n'.join(out)).rstrip() + '\n')
         print(p)
+
+    @staticmethod
+    def show(shots, s, k):
+        """the pictures with their words"""
+        out = []
+        for name, q in shots:
+            t = q.get('text', '') if q is not s else s.get('caption', '')
+            out.append(f'![Step {k + 1}: {t.split(". ")[0].rstrip(".") if t else s["title"]}](guide/{name})\n')
+            if t:
+                out.append(f'*{t.rstrip(".")}.*\n')
+        return out
+
+
+INK, PAPER = (20, 28, 44), (246, 247, 249)
+
+
+def font(size, bold=True):
+    from PIL import ImageFont
+    for f in (('C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf') if bold else
+              ('C:/Windows/Fonts/arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/System/Library/Fonts/Supplemental/Arial.ttf')):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    return ImageFont.load_default(size)
+
+
+def sheet(h):
+    """empty drawing, twice as big as the file"""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGB', (W * 2, h * 2), PAPER)
+    return im, ImageDraw.Draw(im)
+
+
+def drawing_lock(path, hand):
+    """the edges of the two flanges of the spring cartridge, unrolled, seen from outside with the tube below: put together, LOCK, WORK. Places from _marks in parts_arm.py:
+    ONE line at 60 degrees, arrow at 90, TWO lines at 120, way in at 180. A notch every 30 degrees"""
+    im, dr = sheet(620)
+    from PIL import Image
+    post, tube, dark = (70, 118, 214), (150, 186, 244), (12, 34, 92)
+    per = 5.2 * 2                                                      # pixels for one degree
+    for k, (head, say, at) in enumerate((('1. Put together', 'two notches beyond the TWO lines', 180), ('2. LOCK', 'over the TWO lines', 120), ('3. WORK', 'over the ONE line', 60))):
+        x0 = (20 + k * 490) * 2
+        X = lambda deg: x0 + (deg - 42) * per * .58 + 30
+        dr.rounded_rectangle([x0, 40, x0 + 940, 1200], 28, fill=(255, 255, 255), outline=(214, 220, 230), width=3)
+        dr.text((x0 + 470, 110), head, font=font(72), fill=INK, anchor='mm')
+        dr.text((x0 + 470, 200), 'Line of the post stands', font=font(42, False), fill=INK, anchor='mm')
+        dr.text((x0 + 470, 254), say, font=font(42), fill=INK, anchor='mm')
+        for y, col, name in ((360, post, 'Post'), (760, tube, 'Tube')):
+            dr.rectangle([x0 + 30, y, x0 + 910, y + 200], fill=col)
+            for deg in range(45, 170, 30):                             # notches of the flange, for the screwdriver
+                dr.rectangle([X(deg) - 26, y + (0 if y < 500 else 140), X(deg) + 26, y + (60 if y < 500 else 200)], fill=(255, 255, 255))
+            dr.text((x0 + 44, y + (-34 if y < 500 else 234)), name + ' flange', font=font(38, False), fill=INK, anchor='lm')
+        for deg in (60, 120 - 5, 120 + 5):
+            dr.rectangle([X(deg) - 7, 760, X(deg) + 7, 900], fill=dark)
+        dr.polygon([(X(76), 830), (X(103), 790), (X(103), 870)], fill=dark)
+        dr.text((X(60), 1040), 'ONE', font=font(40), fill=INK, anchor='mm')
+        dr.text((X(120), 1040), 'TWO', font=font(40), fill=INK, anchor='mm')
+        dr.text((X(60), 1088), 'WORK', font=font(36, False), fill=INK, anchor='mm')
+        dr.text((X(120), 1088), 'LOCK', font=font(36, False), fill=INK, anchor='mm')
+        dr.rectangle([X(at) - 9, 420, X(at) + 9, 560], fill=(200, 30, 30))
+        dr.line([(X(at), 575), (X(at), 745)], fill=(200, 30, 30), width=5)
+        if k:
+            dr.line([(X(at + 52), 655), (X(at + 14), 655)], fill=(200, 30, 30), width=8)
+            dr.polygon([(X(at + 6), 655), (X(at + 16), 632), (X(at + 16), 678)], fill=(200, 30, 30))
+    im.resize((W, 620), Image.LANCZOS).save(path, quality=88, optimize=True)
+
+
+def drawing_leads(path, hand):
+    """the two leads with their lengths. Pins from electrical/olga_board/README.md, lengths from the step"""
+    im, dr = sheet(900)
+    from PIL import Image
+    long = {'link': '105 mm from the back of the motor plug to the top of the board plug', 'rail': '50 mm from the motor plug to the board plug, 55 mm at most'}[hand]
+    red, black, yellow, green, gray, white, brown = (196, 40, 40), (40, 40, 44), (226, 176, 30), (40, 140, 80), (140, 146, 156), (255, 255, 255), (134, 84, 44)
+
+    def plug(x, y, n, name, side):
+        dr.rounded_rectangle([x, y, x + 200, y + n * 110], 18, fill=(255, 255, 255), outline=INK, width=5)
+        for i in range(n):
+            dr.text((x + 100, y + 55 + i * 110), str(i + 1), font=font(48), fill=INK, anchor='mm')
+        dr.text((x + 100, y - 40), name, font=font(40), fill=INK, anchor='mm')
+
+    def wire(pts, col):
+        dr.line(pts, fill=INK, width=20, joint='curve')
+        dr.line(pts, fill=col, width=13, joint='curve')
+
+    dr.text((60, 60), 'Motor lead', font=font(60), fill=INK, anchor='lm')
+    dr.text((420, 64), long, font=font(42, False), fill=INK, anchor='lm')
+    plug(2300, 180, 6, 'Board plug, 6 pins', 1)
+    cups = (('CAN H, small cup', 235, 70), ('CAN L, small cup', 345, 70), ('GND, big cup', 510, 150), ('24 V, big cup', 730, 150))
+    dr.text((420, 140), 'Motor plug, seen on its cups', font=font(40), fill=INK, anchor='mm')
+    dr.rounded_rectangle([180, 180, 660, 840], 24, fill=(255, 255, 255), outline=INK, width=5)
+    for name, y, d in cups:
+        dr.ellipse([600 - d / 2, y - d / 2, 600 + d / 2, y + d / 2], fill=(236, 206, 120), outline=INK, width=4)
+        dr.text((510, y), name, font=font(35), fill=INK, anchor='rm')
+    for i, (y, col) in enumerate(((235, green), (345, yellow), (485, black), (540, black), (705, red), (760, red))):
+        wire([(610, y), (1200, y), (1700, 235 + i * 110), (2298, 235 + i * 110)], col)
+    dr.text((1330, 890), 'Which big cup is plus? Step ' + {'link': '3b', 'rail': '6c'}[hand] + ' finds it out, before the lead goes onto the motor. The wire colors here are an example.', font=font(40, False), fill=(170, 24, 24), anchor='mm')
+
+    y0 = 1060
+    dr.text((60, y0 - 60), 'Robot lead', font=font(60), fill=INK, anchor='lm')
+    plug(2300, y0 + 100, 4, 'Board plug, 4 pins', 1)
+    rows = (('Gray, +24 V, round plug pin 5', gray), ('RED, GND, round plug pin 8', red), ('White, RS485 A, pin 1', white), ('Brown, RS485 B, pin 2', brown))
+    for i, (name, col) in enumerate(rows):
+        y = y0 + 155 + i * 110
+        dr.text((60, y), name, font=font(40), fill=INK, anchor='lm')
+        wire([(760, y), (2298, y)], col)
+        if i:
+            dr.ellipse([1866, y - 24, 1914, y + 24], fill=(190, 196, 206), outline=INK, width=4)
+            dr.text((2100, y - 34), '40 mm', font=font(36), fill=INK, anchor='mm')
+    y = y0 + 155
+    dr.rounded_rectangle([1420, y - 46, 1760, y + 46], 22, fill=(250, 226, 150), outline=INK, width=5)
+    dr.text((1590, y), 'Thermal fuse', font=font(40), fill=INK, anchor='mm')
+    for x in (1190, 1880):
+        dr.ellipse([x - 24, y - 24, x + 24, y + 24], fill=(190, 196, 206), outline=INK, width=4)
+    dr.ellipse([826, y - 24, 874, y + 24], fill=(190, 196, 206), outline=INK, width=4)
+    dr.text((1030, y - 44), '80 mm', font=font(40), fill=INK, anchor='mm')
+    dr.text((2100, y - 34), '40 mm', font=font(36), fill=INK, anchor='mm')
+    dr.text((1590, y - 80), 'both leads cut to 30 mm, one folded back', font=font(36, False), fill=INK, anchor='mm')
+    dr.text((60, y0 + 640), 'Gray dots are solder joints, each under a shrink sleeve. Insulate the other four robot wires one by one.', font=font(40, False), fill=INK, anchor='lm')
+    im.resize((W, 900), Image.LANCZOS).save(path, quality=88, optimize=True)
 
 
 def draw(png, marks, path):
     """numbers in circles left and right of the gripper, a thin line to a dot on the part"""
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
     S = 2
     im = Image.open(png).convert('RGBA')
     back = Image.new('RGBA', im.size, (246, 247, 249, 255))
     im = Image.alpha_composite(back, im).convert('RGB').resize((W * S, H * S), Image.LANCZOS)
     dr = ImageDraw.Draw(im)
-    for f in ('C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf'):
-        if os.path.exists(f):
-            font = ImageFont.truetype(f, 30 * S)
-            break
-    else:
-        font = ImageFont.load_default(30 * S)
+    big = font(30 * S)
     r = 27 * S
     mid = sorted(m['x'] for m in marks.values())[len(marks) // 2] if marks else 0
     sides = {0: [], 1: []}
@@ -447,7 +625,7 @@ def draw(png, marks, path):
             q = 5 * S
             dr.ellipse([px - q, py - q, px + q, py + q], fill=(38, 48, 66), outline=(255, 255, 255), width=S)
             dr.ellipse([x - r, v - r, x + r, v + r], fill=(255, 255, 255), outline=(26, 92, 219), width=3 * S)
-            dr.text((x, v), str(k), font=font, fill=(20, 28, 44), anchor='mm')
+            dr.text((x, v), str(k), font=big, fill=INK, anchor='mm')
     im.resize((W, H), Image.LANCZOS).save(path, quality=86, optimize=True)
 
 

@@ -45,7 +45,7 @@ The tool sees shapes only. It does not know which face is a tight fit. Heights a
 First the table is asked, then the words in the part script, then the tool tries all six sides.
 
 ```python
-'Box Lid': dict(make='core_parts.box_lid', kind='printed', mat='petcf', up='-z')      # -z of the drawn part points up on the printer
+'Front Shell': dict(make='parts_body.front_shell', kind='printed', mat='petcf', up='-z')      # -z of the drawn part points up on the printer
 ```
 Words that are understood: `y = -13.5 on the bed`, `rear face (w = 45.2)`, `printed on its front face` (front = +Y).
 Other optional fields: `load`, `nozzle`, `walls`, `fill`, `brim`, `support`. They are described at the top of `printing.py`.
