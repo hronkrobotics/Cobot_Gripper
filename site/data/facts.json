@@ -1,5 +1,5 @@
 {
-  "about": "Every number and short text of the page. Numbers with \"from\" are filled by tools/text_numbers.py, the cost rows and \"drop\" of the force chart by site/tools/stamp.py from bom/olga.json and tools/numbers.json. Typed by hand, with source: grip_max (software/registers/registers.json, force_n), close (tests/expected.json, stroke_close and stroke_open), the 134 mm (mechanical/link/motion.json, grip), the 20 mm of the fingertips (mechanical/link/DESIGN.md). Texts may use {link.name}, {title}, {mass.link} and so on.",
+  "about": "Every number and short text of the page. Numbers with \"from\" are filled by tools/text_numbers.py, the cost rows by site/tools/stamp.py from bom/olga.json. The charts of the tests are not here, they stand in results.json. Typed by hand, with source: grip_max (software/registers/registers.json, force_n), close (tests/expected.json, stroke_close and stroke_open), the 134 mm (mechanical/link/motion.json, grip), the 20 mm of the fingertips (mechanical/link/DESIGN.md). Texts may use {link.name}, {title}, {mass.link} and so on.",
   "draft": true,
   "numbers": {
     "opening": {
@@ -327,99 +327,6 @@
       "link": "software/ros2"
     }
   ],
-  "charts": [
-    {
-      "id": "force",
-      "type": "lines",
-      "title": "Grip force without a time limit",
-      "text": "Per finger, motor and springs together. Wider than 134 mm only the springs of {link.name} grip, so its line drops there.",
-      "unit": "N",
-      "xlabel": "Opening in mm",
-      "x": [
-        0,
-        40,
-        70,
-        100,
-        140
-      ],
-      "from": "grip_always_curve_N",
-      "link": [
-        68.0,
-        69.0,
-        70.0,
-        70.0,
-        49.0
-      ],
-      "rail": [
-        62.0,
-        71.0,
-        78.0,
-        80.0,
-        80.0
-      ],
-      "source": "Calculated, calc.py of each hand and the PC program",
-      "drop": {
-        "link": [
-          134.0,
-          84.0
-        ]
-      }
-    },
-    {
-      "id": "springs",
-      "type": "bars",
-      "title": "Grip left without power",
-      "text": "Per finger, from the springs alone.",
-      "names": [
-        "Closed"
-      ],
-      "numbers": [
-        "hold",
-        "hold_half",
-        "hold_open"
-      ],
-      "source": "Calculated, motion.json of each hand"
-    },
-    {
-      "id": "give",
-      "type": "bars",
-      "title": "How much a fingertip gives",
-      "text": "Both in the grip direction. The play comes first, the rest when the hand pushes with 50 N.",
-      "names": [
-        "Play",
-        "Gives at 50 N"
-      ],
-      "numbers": [
-        "play",
-        "give"
-      ],
-      "source": "Calculated, calc.py of each hand"
-    },
-    {
-      "id": "cost",
-      "type": "bars",
-      "title": "Three ways to buy one hand",
-      "text": "In Canadian dollars, before tax.",
-      "numbers": [
-        "cost_all",
-        "cost_cheap",
-        "cost_have"
-      ],
-      "source": "Parts list, bom/olga.json. The metal parts are an estimate"
-    },
-    {
-      "id": "pick",
-      "type": "empty",
-      "title": "Picking from bins, simulated",
-      "text": "How many mixed parts each hand moves out of a bin. The runs are made again with the final CAD."
-    },
-    {
-      "id": "strength",
-      "type": "empty",
-      "title": "Strength of the printed and metal parts",
-      "text": "Stress and reserve of each part under grip, side force and a crash. The last runs use the final CAD."
-    }
-  ],
   "cost": {
     "currency": "C$",
     "title": "What one hand costs",
@@ -485,7 +392,17 @@
         "link": 79,
         "rail": 82
       }
-    ]
+    ],
+    "chart": {
+      "title": "Three ways to buy one hand",
+      "text": "In Canadian dollars, before tax.",
+      "numbers": [
+        "cost_all",
+        "cost_cheap",
+        "cost_have"
+      ],
+      "source": "Parts list, bom/olga.json. The metal parts are an estimate"
+    }
   },
   "files": [
     {

@@ -29,7 +29,7 @@ Two robot grippers for small robot arms that you can print and build at home, bo
 
 <!-- source: 100 N short, 80 N long: mechanical/common/FINGERS.md. Adapter: mechanical/common/OLGA_SHARED.md -->
 
-**Build this: [START_HERE.md](START_HERE.md)** · **Read first:** [SAFETY.md](SAFETY.md) · **Shopping:** [parts and prices](bom/README.md) · **How it works:** [subsystems](subsystems/README.md) · **Why it is like this:** [decisions](docs/decisions.md) · **Project page, in 3D:** [hronkrobotics.github.io/Cobot_Gripper](https://hronkrobotics.github.io/Cobot_Gripper/)
+**Build this: [START_HERE.md](START_HERE.md)** · **Read first:** [SAFETY.md](SAFETY.md) · **Shopping:** [parts and prices](bom/README.md) · **How it works:** [subsystems](subsystems/README.md) · **All results in charts:** [tests and results](docs/results/README.md) · **Why it is like this:** [decisions](docs/decisions.md) · **Project page, in 3D:** [hronkrobotics.github.io/Cobot_Gripper](https://hronkrobotics.github.io/Cobot_Gripper/)
 
 ---
 

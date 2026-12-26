@@ -17,8 +17,9 @@ Useful addresses: `/?g=rail&step=4#model` opens step 4 of OLGA Rail. `g` is `rai
 | To change | Edit |
 |---|---|
 | Title, names of the two grippers, address of the repository and the page, author, license | `data/config.json`, nowhere else |
-| Short texts, table, charts, link list, safety notes | `data/facts.json` |
-| Numbers and costs | not by hand, see [Numbers and charts](#numbers-and-charts) |
+| Short texts, table, link list, safety notes | `data/facts.json` |
+| Charts and records under "Tests and results" | not by hand, see [Tests and results](#tests-and-results) |
+| Numbers and costs | not by hand, see [Numbers](#numbers) |
 | Longer texts and the order of the sections | `index.html` |
 | Texts of the build steps | `mechanical/rail/steps.json` and `mechanical/link/steps.json`, format below |
 | Plain names of parts | `content/part_names.json` |
@@ -35,6 +36,7 @@ Needs the Python of the CAD kit (numpy, scipy, build123d, Pillow), Node 22 or ne
 python tools/text_numbers.py               numbers of the CAD, the calculations and the parts list into facts.json
 python site/tools/export_site_data.py      3D models and part lists from mechanical/rail and mechanical/link
 node site/tools/stills.mjs                 pictures: top of the page, link preview, every build step
+python tools/results.py                    charts and records of the section "Tests and results"
 python site/tools/stamp.py                 cost rows, sizes of the line drawings, texts into index.html, web pictures, checks
 ```
 
@@ -43,7 +45,7 @@ python site/tools/stamp.py                 cost rows, sizes of the line drawings
 - `stamp.py --check` changes nothing and lists what is still open, also when mass or opening on the page differ from the CAD. Set `"draft": false` in `facts.json` when numbers and 3D models are final. Until then both hands are marked as an older model.
 - The model stays under 3 MB: if needed, the exporter thins round shapes a bit more. `--max-mb 2` for less.
 
-`data/rail.json`, `data/link.json`, `data/mechanisms.json`, `models/` and the pictures `img/still_*` are written by these tools. Do not edit them.
+`data/rail.json`, `data/link.json`, `data/mechanisms.json`, `data/results.json`, `models/` and the pictures `img/still_*` are written by these tools. Do not edit them.
 
 ## Build steps
 
@@ -81,7 +83,7 @@ python site/tools/stamp.py                 cost rows, sizes of the line drawings
 
 A step without a text shows the names of its new parts. The exporter prints a list of missing texts.
 
-## Numbers and charts
+## Numbers
 
 `numbers` in `facts.json`: every entry has `label`, `unit`, `link`, `rail` and, if wanted, `text` and `digits`. `hero` and `table` say which ones appear at the top and in the table, and in which order.
 
@@ -89,16 +91,20 @@ With `"from": "mass_kg"` you never type the value: `tools/text_numbers.py` looks
 
 `cost.rows`: every row names the groups or single items of `bom/olga.json` that belong to it. `stamp.py` adds them up in C$ and checks that no item is left out.
 
-`charts` has four types:
-
-| Type | Needs |
-|---|---|
-| `bars` | `numbers`, a list of entries of `numbers`. If wanted `names`, shorter names for the bars |
-| `lines` | `x`, `xlabel`, `unit`, and `link` and `rail` with as many values as `x`, or `from` with the key of such a list. `drop` marks where the motor of OLGA Link stops to help, `stamp.py` fills it |
-| `image` | `src`, `alt`, `width`, `height` |
-| `empty` | nothing. Title and text go into the list "Still to come" below the charts |
+`cost.chart` names the entries of `numbers` that stand as bars below the cost table.
 
 Pictures: put them into `site/img`, or give `from` (a file in the repository) and `stamp.py` makes a small web copy at `src`. A picture that does not exist yet leaves no hole in the page. The two pictures under the line drawings come from the list `docs/img/pictures_web.json`, `tools/pictures.py` renders them.
+
+## Tests and results
+
+`python tools/results.py` writes `data/results.json` together with the pages in `docs/results`. `results.js` draws it. No number is typed by hand, and a new result appears after you run the command again.
+
+- Each chart is one campaign of `docs/results`, with the same question as its title. The list `CHARTS` in [website.py](../tools/results/website.py) says which campaigns have a chart here, and in which order.
+- A chart has one of three forms: `dots` against a limit, `bars` (also below zero), or `lines` over an axis. The head of `website.py` describes them.
+- A result that belongs to older parts or to an older run shows no number. Its question stands under "Runs that are not final yet", with the reason. If only one of the two hands is final, the chart shows this hand and says that the other one still waits.
+- All other campaigns stand in the list "All records", with their answer and a link.
+- Mouse, finger and keyboard show the same values. Every chart also has a table under "Numbers".
+- `python tools/results.py --check` says when `data/results.json` is older than its data. `stamp.py --check` lists the final runs that are still to do.
 
 ## How the 3D model works
 

@@ -1,0 +1,295 @@
+{
+ "both_fits": {
+  "data": "0b5ddaf3745f",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029",
+   "rail": "f9e5b790470c"
+  },
+  "why": "The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD."
+ },
+ "brake": {
+  "data": "2ea55fd82980",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "contact_peak": {
+  "data": "6d63b0d79ceb",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: motion.json of OLGA Link, motion.json of OLGA Rail, firmware."
+ },
+ "fea_check": {
+  "data": "5c1fd9ded326",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "finger_model_check": {
+  "data": "ea679987394e",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "fingertip_give.link": {
+  "data": "f8ccc5fb9603",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "fingertip_give.rail": {
+  "data": "c2fac232b873",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "force_asked": {
+  "data": "6d63b0d79ceb",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: motion.json of OLGA Link, motion.json of OLGA Rail, firmware."
+ },
+ "grip_over_opening.link": {
+  "data": "f43c0af5cbad",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "grip_over_opening.rail": {
+  "data": "b2cd2b50bd48",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": ""
+ },
+ "hand_model_checks.link": {
+  "data": "07a4ffc5ed7c",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "hand_model_checks.rail": {
+  "data": "beed6013fba5",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Rail."
+ },
+ "hard_finger": {
+  "data": "56df4c73beb9",
+  "date": "2026-12-25",
+  "parts": {
+   "fingers": "acdd5ed75267"
+  },
+  "why": "The file of the finger was saved again after the run. mechanical/common/FINGERS.md describes the finger of today and has the same stresses."
+ },
+ "hard_finger_search": {
+  "data": "6171638b093c",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "heat": {
+  "data": "6d63b0d79ceb",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: motion.json of OLGA Link, motion.json of OLGA Rail, firmware."
+ },
+ "joint_fit": {
+  "data": "786da860f44b",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029",
+   "rail": "f9e5b790470c"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "link_arm_walls": {
+  "data": "b354bc5f476b",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "link_fits": {
+  "data": "326e64975172",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029"
+  },
+  "why": "The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD."
+ },
+ "link_shells": {
+  "data": "5bf0244abbad",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "link_sizes": {
+  "data": "e00d15b68674",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "link_spring_and_cam": {
+  "data": "d51132f33130",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "made_parts": {
+  "data": "d5dfaf5d345e",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029",
+   "rail": "f9e5b790470c"
+  },
+  "why": "The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD."
+ },
+ "play.link": {
+  "data": "f43c0af5cbad",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "play.rail": {
+  "data": "b2cd2b50bd48",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": ""
+ },
+ "power_cut": {
+  "data": "6d63b0d79ceb",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: motion.json of OLGA Link, motion.json of OLGA Rail, firmware."
+ },
+ "rail_closed_stop": {
+  "data": "7a1631460e74",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "rail_fits": {
+  "data": "28d0d31abdea",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": "The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD."
+ },
+ "rail_gear_and_springs": {
+  "data": "e2088ceb570b",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "rail_side_stiffness": {
+  "data": "543488a2d2ff",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "rail_sizes": {
+  "data": "b0db1a0b38e5",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "robot_models.link": {
+  "data": "e97bafbef782",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "robot_models.rail": {
+  "data": "59c41b0bf96c",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Rail."
+ },
+ "soft_finger_62": {
+  "data": "43bc6c31776a",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "soft_finger_depth": {
+  "data": "e0047bda7b3d",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "soft_finger_grip": {
+  "data": "6f5317cb830a",
+  "date": "2026-12-25",
+  "parts": {
+   "fingers": "acdd5ed75267"
+  },
+  "why": "The file of the finger was saved again after the run. Its soft finger has the same sizes as the candidate C62 fins, key hole, of this result."
+ },
+ "soft_finger_robust": {
+  "data": "01d5e8cf573a",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "soft_finger_search": {
+  "data": "f216779a4c4f",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "speed": {
+  "data": "6d63b0d79ceb",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: motion.json of OLGA Link, motion.json of OLGA Rail, firmware."
+ },
+ "strength_link": {
+  "data": "1d88592a0ad1",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "strength_rail": {
+  "data": "8245c320afd2",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "wait_open.link": {
+  "data": "f43c0af5cbad",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029"
+  },
+  "why": "Checked in the history: after this run only the place of the bought 6 x 12 dowel in the robot plate changed. It does not change this result."
+ },
+ "wait_open.rail": {
+  "data": "b2cd2b50bd48",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "f9e5b790470c"
+  },
+  "why": ""
+ }
+}

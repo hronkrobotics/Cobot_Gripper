@@ -1,0 +1,1014 @@
+{
+ "about": "Written by python tools/results.py. Everything is calculated or simulated, nothing was measured.",
+ "groups": {
+  "strength": {
+   "title": "Strength",
+   "records": [
+    {
+     "key": "strength_rail",
+     "group": "strength",
+     "page": "docs/results/strength.md",
+     "anchor": "do-the-parts-of-olga-rail-hold",
+     "question": "Do the parts of OLGA Rail hold?",
+     "state": "final",
+     "states": {
+      "rail": "final"
+     },
+     "answer": "smallest margin at work: 1.0. Too much: 7 loads from stops, mounting and accidents",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/strength_rail_daily_light.svg",
+       "dark": "docs/results/img/strength_rail_daily_dark.svg",
+       "alt": "OLGA Rail. Work: no part is over our limit. Smallest margins: Only the springs, always: thick spring 1.0, 50 N side, long finger: rail inserts 1.1, Grip 70 N for hours: front shell 1.2, 50 N from the side: back shell 1.3, 100 N onto the table: rail inserts 1.5, Grip 100 N, long finger: jaw 1.6, Grip 100 N: jaw 1.8, 100 N on one finger: jaw 1.8."
+      },
+      {
+       "light": "docs/results/img/strength_rail_special_light.svg",
+       "dark": "docs/results/img/strength_rail_special_dark.svg",
+       "alt": "OLGA Rail. Stops, screws and handling: 5 of 7 loads are over our limit. Smallest margins: Side screw, after weeks: front shell 0.6, Side screw, first day: front shell 0.7, Deck clicks in: deck 0.8, Slow stop, motor pushes on: front shell 0.8, One finger, full force: jaw 0.8, Thumb on the lip: front shell 1.0, Spring seats, always: nose 2.4."
+      },
+      {
+       "light": "docs/results/img/strength_rail_accident_light.svg",
+       "dark": "docs/results/img/strength_rail_accident_dark.svg",
+       "alt": "OLGA Rail. Accidents: 2 of 5 are too much for a part. Smallest margins: Motor 7 N m, one finger: jaw 0.5, Stop at full speed: front shell 0.6, Motor 7 N m, both fingers: jaw 1.1, 100 N from the side: rail inserts 1.3, Motor 7 N m, stop: front shell 1.9."
+      },
+      {
+       "light": "docs/results/img/strength_rail_body_light.svg",
+       "dark": "docs/results/img/strength_rail_body_dark.svg",
+       "alt": "Body of OLGA Rail with 100 N from the side. The stress is highest at the lower corner of the window for the jaw."
+      },
+      {
+       "light": "docs/results/img/strength_rail_finger_light.svg",
+       "dark": "docs/results/img/strength_rail_finger_dark.svg",
+       "alt": "Hard finger that takes all the force alone. The stress is highest in the thin blade over the foot."
+      }
+     ]
+    },
+    {
+     "key": "strength_link",
+     "group": "strength",
+     "page": "docs/results/strength.md",
+     "anchor": "do-the-parts-of-olga-link-hold",
+     "question": "Do the parts of OLGA Link hold?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "fingertip_give",
+     "group": "strength",
+     "page": "docs/results/strength.md",
+     "anchor": "how-far-does-a-fingertip-give-way",
+     "question": "How far does a fingertip give way?",
+     "state": "Rail: final, Link: older parts",
+     "states": {
+      "rail": "final",
+      "link": "older parts"
+     },
+     "answer": "OLGA Rail 0.21 mm in the grip and 1.1 mm from the side, at 50 N",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingertip_give_light.svg",
+       "dark": "docs/results/img/fingertip_give_dark.svg",
+       "alt": "Grip, 50 N on each finger: OLGA Rail 0.21 mm; 50 N from the side, one finger: OLGA Rail 1.1 mm."
+      }
+     ]
+    },
+    {
+     "key": "fea_check",
+     "group": "strength",
+     "page": "docs/results/strength.md",
+     "anchor": "does-our-strength-program-calculate-correctly",
+     "question": "Does our strength program calculate correctly?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "70 of 70 checks passed",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fea_check_light.svg",
+       "dark": "docs/results/img/fea_check_dark.svg",
+       "alt": "All 70 checks passed. The worst check uses 62 percent of the allowed difference."
+      }
+     ]
+    }
+   ]
+  },
+  "design_experiments": {
+   "title": "Design experiments",
+   "records": [
+    {
+     "key": "link_sizes",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "which-size-decides-what-on-olga-link",
+     "question": "Which size decides what on OLGA Link?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts"
+     },
+     "answer": "grip for hours: the slope of the cam; grip without power: the spring; stress in the arms: the arm width and the arm walls; give from the side: the finger length",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/link_sizes_light.svg",
+       "dark": "docs/results/img/link_sizes_dark.svg",
+       "alt": "Each size has its own job. Grip for hours: the slope of the cam decides. Grip without power: the spring decides. Stress in the arms: the arm width and the arm walls matter most. Give from the side: the finger length decides. Hardly any effect: the lever plate."
+      }
+     ]
+    },
+    {
+     "key": "link_spring_and_cam",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "did-we-choose-the-best-spring-and-cam-for-olga-link",
+     "question": "Did we choose the best spring and cam for OLGA Link?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts"
+     },
+     "answer": "no other cam that can be made grips more: 68 N for hours",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/link_spring_and_cam_light.svg",
+       "dark": "docs/results/img/link_spring_and_cam_dark.svg",
+       "alt": "No other cam that can be made grips more. The chosen spring and cam hold 68 N for hours. 8 of 35 cams can be made."
+      }
+     ]
+    },
+    {
+     "key": "link_arm_walls",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "how-thick-must-the-arms-of-olga-link-be",
+     "question": "How thick must the arms of OLGA Link be?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts"
+     },
+     "answer": "thicker and wider arms help, but not enough: 18.3 MPa with the thickest wall, our limit is 16 MPa",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/link_arm_walls_light.svg",
+       "dark": "docs/results/img/link_arm_walls_dark.svg",
+       "alt": "Thicker and wider arms help, but not enough. As calculated: 20.8 MPa, our limit is 16 MPa. wall 3.4 mm at the same width: 24.3 MPa, wall 4.2 mm at the same width: 20.8 MPa, wall 5 mm at the same width: 18.3 MPa."
+      },
+      {
+       "light": "docs/results/img/link_arm_layers_light.svg",
+       "dark": "docs/results/img/link_arm_layers_dark.svg",
+       "alt": "Print the arms lying down, other ways are too weak. Arm lies on its side, as we say: 6.2 MPa, Layers from front to rear: 13.1 MPa, Arm stands up: 17.7 MPa. Our limit is 8 MPa."
+      }
+     ]
+    },
+    {
+     "key": "link_shells",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "what-makes-the-shells-of-olga-link-strong-enough",
+     "question": "What makes the shells of OLGA Link strong enough?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts"
+     },
+     "answer": "both fingers 7.1 MPa, one finger alone 20.7 MPa, our limit is 16 MPa",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/link_shells_light.svg",
+       "dark": "docs/results/img/link_shells_dark.svg",
+       "alt": "One finger alone is too much for the shells. Both fingers grip, wide open: 7.1 MPa, One finger alone, wide open: 19.0 MPa, One finger alone, closed: worst: 20.7 MPa, One finger, side walls 3.2 mm, not 2.6: 17.3 MPa, One finger, front and rear 3.4 mm, not 2.6: 19.4 MPa. Our limit is 16 MPa."
+      },
+      {
+       "light": "docs/results/img/link_shells_seat_light.svg",
+       "dark": "docs/results/img/link_shells_seat_dark.svg",
+       "alt": "Glue the steel rings in. Steel rings, glued in, as we say: 6.2 MPa, Steel rings, not glued: 9.9 MPa, No rings, bearing in the plastic: 17.9 MPa. Our limit is 16 MPa."
+      }
+     ]
+    },
+    {
+     "key": "rail_sizes",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "which-size-decides-what-on-olga-rail",
+     "question": "Which size decides what on OLGA Rail?",
+     "state": "final",
+     "states": {
+      "rail": "final"
+     },
+     "answer": "give from the side: the finger length and the size of the rail; grip for hours: the springs and the gear; margin of the jaw: the size of the rail",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/rail_sizes_light.svg",
+       "dark": "docs/results/img/rail_sizes_dark.svg",
+       "alt": "Each size has its own job. Give from the side: the finger length and the size of the rail matter most. Grip for hours: the springs and the gear matter most. Margin of the jaw: the size of the rail decides."
+      }
+     ]
+    },
+    {
+     "key": "rail_side_stiffness",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "what-makes-olga-rail-stiffer-and-stronger",
+     "question": "What makes OLGA Rail stiffer and stronger?",
+     "state": "final",
+     "states": {
+      "rail": "final"
+     },
+     "answer": "only a deeper body, 78 mm, not 72: 0.98 mm, as designed: 1.20 mm at 50 N from the side",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/rail_side_stiffness_light.svg",
+       "dark": "docs/results/img/rail_side_stiffness_dark.svg",
+       "alt": "Only a deeper body makes the hand much stiffer. Bigger rail, hand also deeper: 0.96 mm, Only a deeper body, 78 mm, not 72: 0.98 mm, Rail blocks with more preload: 1.15 mm, Jaw plate 5.8 mm, not 5.2: 1.17 mm, Thicker front and rear wall: 1.19 mm, Rounder corner of the side window: 1.19 mm, As designed: 1.20 mm."
+      },
+      {
+       "light": "docs/results/img/rail_body_depth_light.svg",
+       "dark": "docs/results/img/rail_body_depth_dark.svg",
+       "alt": "A deeper body is stiffer. With the 62 mm finger the tip moves 1.20 mm at 72 mm of depth and 0.94 mm at 80 mm, with the 80 mm finger 1.74 and 1.37 mm."
+      },
+      {
+       "light": "docs/results/img/rail_jaw_plate_light.svg",
+       "dark": "docs/results/img/rail_jaw_plate_dark.svg",
+       "alt": "One finger alone is too much for the jaw. Plate 4.6 mm: 184 MPa, Plate 5.2 mm, as designed: 147 MPa, Plate 5.8 mm: 126 MPa, Plate 5.2 mm, bigger rail: 100 MPa. Our limit is 130 MPa."
+      }
+     ]
+    },
+    {
+     "key": "rail_gear_and_springs",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "did-we-choose-the-best-gear-and-springs-for-olga-rail",
+     "question": "Did we choose the best gear and springs for OLGA Rail?",
+     "state": "final",
+     "states": {
+      "rail": "final"
+     },
+     "answer": "no spring that lasts grips more with this gear: 62 N for hours",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/rail_gear_and_springs_light.svg",
+       "dark": "docs/results/img/rail_gear_and_springs_dark.svg",
+       "alt": "No spring that lasts grips more with this gear. The chosen gear has 24 teeth, the thick spring 54 coils, together they hold 62 N for hours. Fewer teeth would grip more, but with any other gear the racks must move, so it does not fit into this hand. Fewer coils grip more too, but such springs wear out."
+      }
+     ]
+    },
+    {
+     "key": "rail_closed_stop",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "how-hard-does-olga-rail-hit-its-closed-stop",
+     "question": "How hard does OLGA Rail hit its closed stop?",
+     "state": "final",
+     "states": {
+      "rail": "final"
+     },
+     "answer": "116 N at most with our firmware, the wall takes about 235 N",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/rail_closed_stop_light.svg",
+       "dark": "docs/results/img/rail_closed_stop_dark.svg",
+       "alt": "Our firmware stays far below the limit. Our firmware, worst of 48 runs: 116 N, No torque, only the springs: 116 N, Another program, 1 N m: 176 N, Another program, 1.5 N m: 211 N, Another program, 1.8 N m: 233 N, Another program, 2.4 N m: 280 N. The wall behind the stop takes about 235 N inside our limit."
+      }
+     ]
+    }
+   ]
+  },
+  "grip_and_motion": {
+   "title": "Grip and motion",
+   "records": [
+    {
+     "key": "grip_over_opening",
+     "group": "grip_and_motion",
+     "page": "docs/results/grip_and_motion.md",
+     "anchor": "how-hard-do-the-hands-grip",
+     "question": "How hard do the hands grip?",
+     "state": "final",
+     "states": {
+      "link": "final",
+      "rail": "final"
+     },
+     "answer": "for hours: OLGA Link 65 to 70 N, OLGA Rail 62 to 80 N on each finger",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/grip_over_opening_link_light.svg",
+       "dark": "docs/results/img/grip_over_opening_link_dark.svg",
+       "alt": "OLGA Link, force of each finger over the opening. For hours 65 to 70 N, for a short time 83 to 99 N (parts up to 134 mm). Without power the springs push with 29 N closed and 49 N open, and friction takes about 4 N of it."
+      },
+      {
+       "light": "docs/results/img/grip_over_opening_rail_light.svg",
+       "dark": "docs/results/img/grip_over_opening_rail_dark.svg",
+       "alt": "OLGA Rail, force of each finger over the opening. For hours 62 to 80 N, for a short time 96 to 97 N. Without power the springs push with 22 N closed and 55 N open, and friction takes about 6 N of it."
+      }
+     ]
+    },
+    {
+     "key": "wait_open",
+     "group": "grip_and_motion",
+     "page": "docs/results/grip_and_motion.md",
+     "anchor": "how-far-open-may-a-hand-wait-for-hours",
+     "question": "How far open may a hand wait for hours?",
+     "state": "final",
+     "states": {
+      "link": "final",
+      "rail": "final"
+     },
+     "answer": "OLGA Link up to about 60 mm, or parked at 140 mm, OLGA Rail up to about 90 mm",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/wait_open_light.svg",
+       "dark": "docs/results/img/wait_open_dark.svg",
+       "alt": "OLGA Link: the springs ask for 68 percent of the torque for ever when it is closed and 123 percent at most. It may wait up to 60 mm. OLGA Rail: the springs ask for 50 percent of the torque for ever when it is closed and 126 percent at most. It may wait up to 90 mm."
+      }
+     ]
+    },
+    {
+     "key": "speed",
+     "group": "grip_and_motion",
+     "page": "docs/results/grip_and_motion.md",
+     "anchor": "how-fast-do-the-hands-open-and-close",
+     "question": "How fast do the hands open and close?",
+     "state": "older parts",
+     "states": {
+      "both": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "power_cut",
+     "group": "grip_and_motion",
+     "page": "docs/results/grip_and_motion.md",
+     "anchor": "what-happens-when-the-power-goes-away",
+     "question": "What happens when the power goes away?",
+     "state": "older parts",
+     "states": {
+      "both": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "heat",
+     "group": "grip_and_motion",
+     "page": "docs/results/grip_and_motion.md",
+     "anchor": "how-warm-does-a-hand-get",
+     "question": "How warm does a hand get?",
+     "state": "older parts",
+     "states": {
+      "both": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    }
+   ]
+  },
+  "play_and_tolerances": {
+   "title": "Play and tolerances",
+   "records": [
+    {
+     "key": "play",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "how-much-play-does-a-fingertip-have",
+     "question": "How much play does a fingertip have?",
+     "state": "final",
+     "states": {
+      "link": "final",
+      "rail": "final"
+     },
+     "answer": "with the springs OLGA Link 0.05 mm, OLGA Rail 0.02 mm. Without them 0.53 mm, 0.27 mm",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/play_light.svg",
+       "dark": "docs/results/img/play_dark.svg",
+       "alt": "While the springs press: OLGA Link 0.05 mm, OLGA Rail 0.02 mm; Springs do not press: OLGA Link 0.53 mm, OLGA Rail 0.27 mm."
+      },
+      {
+       "light": "docs/results/img/play_range_light.svg",
+       "dark": "docs/results/img/play_range_dark.svg",
+       "alt": "Play without the springs in random hands. OLGA Link, closed: 0.21 to 0.52 mm, middle 0.36, goal 0.6 or less, <0.01 % outside; OLGA Link, 70 mm open: 0.20 to 0.49 mm, middle 0.34, goal 0.6 or less, <0.01 % outside; OLGA Link, 130 mm open: 0.23 to 0.57 mm, middle 0.40, goal 0.6 or less, 0.014 % outside; OLGA Rail, one shim: 0.08 to 0.51 mm, middle 0.29, goal 0.3 or less, 43 % outside."
+      }
+     ]
+    },
+    {
+     "key": "link_fits",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "does-olga-link-go-together-when-no-size-is-exact",
+     "question": "Does OLGA Link go together when no size is exact?",
+     "state": "final",
+     "states": {
+      "link": "final"
+     },
+     "answer": "11 of 14 places are right in 95 of 100 hands or more. Work by hand: Bearing 688 goes into its seat, Pin 8 x 12 free of the front shell and End play of an outer arm",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/link_fits_light.svg",
+       "dark": "docs/results/img/link_fits_dark.svg",
+       "alt": "OLGA Link: 9 of 14 places missed too often, now 3. Bearing 688 goes into its seat: before 18%, now 18%; Pin 8 x 12 free of the front shell: before 42%, now 11%; End play of an outer arm: before 93%, now 8.1%; Pin 8 x 12 free of the cam: before 77%, now 4.3%; Roller rolls and is not loose: before 1%, now 1%; Rear pin free of the rear door: before 54%, now 0.062%; Lever plate free of the cam: before 12%, now 0.014%; Knuckles turn freely: before 8%, now <0.01%; Pin 5 x 10 free of the groove: before 88%, now <0.01%; Pads touch all along: before 16%, now <0.01%. 4 other places miss in less than 1 of 100."
+      }
+     ]
+    },
+    {
+     "key": "rail_fits",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "does-olga-rail-go-together-when-no-size-is-exact",
+     "question": "Does OLGA Rail go together when no size is exact?",
+     "state": "final",
+     "states": {
+      "rail": "final"
+     },
+     "answer": "11 of 12 places are right in 95 of 100 hands or more. Work by hand: Gear runs true",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/rail_fits_light.svg",
+       "dark": "docs/results/img/rail_fits_dark.svg",
+       "alt": "OLGA Rail: 5 of 12 places missed too often, now 1. Gear runs true: before 49%, now 5.1%; Jaw slides, rail with preload: before 17%, now 4.7%; Teeth never press on each other: before 37%, now 4.2%; Opens 140 mm or more: before 45%, now 3%; Closed stop leaves room to grip: before 11%, now 0.37%. 7 other places miss in less than 1 of 100."
+      }
+     ]
+    },
+    {
+     "key": "both_fits",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "do-body-foot-and-robot-plate-fit",
+     "question": "Do body, foot and robot plate fit?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "7 of 9 places are right in 95 of 100 hands or more. Work by hand: Hand stands straight on the robot and Rail: four dowels go in",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/both_fits_light.svg",
+       "dark": "docs/results/img/both_fits_dark.svg",
+       "alt": "Body and foot: 5 of 9 places missed too often, now 2. Hand stands straight on the robot: before 28%, now 28%; Rail: four dowels go in: before 31%, now 7.5%; Foot strips do not stand out: before 39%, now 3.8%; Side screws meet their threads: before 76%, now <0.01%; Link: USB-C plug fits through: before 6.6%, now <0.01%. 4 other places miss in less than 1 of 100."
+      }
+     ]
+    },
+    {
+     "key": "made_parts",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "can-a-shop-make-the-parts-within-the-drawing",
+     "question": "Can a shop make the parts within the drawing?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "65 of 75 sizes come out right in 95 of 100 parts or more",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/made_parts_light.svg",
+       "dark": "docs/results/img/made_parts_dark.svg",
+       "alt": "65 of 75 sizes come out right, 10 need work by hand. The worst ones: Rack gauge, a tool: thickness: before 71%, now 71%; Shells: flat seat of the rail: before 94%, now 59%; Shells: seat of bearing 688: before 99%, now 18%; Arms: seat of bearing 695: before 35%, now 16%; Knuckle: slot for the finger: before 79%, now 16%; Arms: hole for the 8 mm pins: before 54%, now 12%; Arm: depth of the sleeve pocket: before 5.9%, now 11%; Knuckle: holes for 5 mm pins: before 100%, now 7.8%; Foot strip does not stand out: before 34%, now 7.1%; Finger: key in the jaw: before 20%, now 6.9%; Pin gauge, a tool: notch: before 42%, now 4.5%; Rear door: hole for the insert: before 20%, now 3.9%."
+      }
+     ]
+    },
+    {
+     "key": "joint_fit",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "does-every-joint-go-together",
+     "question": "Does every joint go together?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "269 fit, 139 are tight, 5 are wrong",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/joint_fit_light.svg",
+       "dark": "docs/results/img/joint_fit_dark.svg",
+       "alt": "269 of 413 joints fit, 139 are tight, 5 are wrong. OLGA Link: 79 fit, 38 tight, 1 wrong; OLGA Rail: 96 fit, 32 tight, 1 wrong; Board, cables, robot side: 94 fit, 69 tight, 3 wrong."
+      }
+     ]
+    }
+   ]
+  },
+  "picking": {
+   "title": "Picking parts",
+   "records": [
+    {
+     "key": "bins",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-many-parts-do-the-hands-take-out-of-a-container",
+     "question": "How many parts do the hands take out of a container?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "bin_shallow",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-many-parts-come-out-of-the-low-bin",
+     "question": "How many parts come out of the low bin?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts",
+      "rail": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "bin_deep",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-many-parts-come-out-of-the-deep-bin",
+     "question": "How many parts come out of the deep bin?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts",
+      "rail": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "bin_box300",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-many-parts-come-out-of-the-small-box",
+     "question": "How many parts come out of the small box?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "bin_box400",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-many-parts-come-out-of-the-large-box",
+     "question": "How many parts come out of the large box?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "left_over",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "why-do-parts-stay-behind",
+     "question": "Why do parts stay behind?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "grips",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-many-grips-fail-and-why",
+     "question": "How many grips fail, and why?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "pick_time",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-long-does-one-pick-take",
+     "question": "How long does one pick take?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "flange_load",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "does-the-hand-overload-the-robot-flange",
+     "question": "Does the hand overload the robot flange?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "tray",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "how-well-does-olga-rail-pick-small-parts-from-a-tray",
+     "question": "How well does OLGA Rail pick small parts from a tray?",
+     "state": "older parts",
+     "states": {
+      "rail": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "long_fingers",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "do-longer-fingers-pick-more",
+     "question": "Do longer fingers pick more?",
+     "state": "still to do",
+     "states": {
+      "link": "still to do",
+      "rail": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "hand_model_checks",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "does-the-simulated-hand-behave-like-the-calculated-one",
+     "question": "Does the simulated hand behave like the calculated one?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts",
+      "rail": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "other_fingers",
+     "group": "picking",
+     "page": "docs/results/picking.md",
+     "anchor": "would-other-finger-shapes-pick-more",
+     "question": "Would other finger shapes pick more?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts",
+      "rail": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    }
+   ]
+  },
+  "fingers": {
+   "title": "Fingers",
+   "records": [
+    {
+     "key": "hard_finger",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "does-the-hard-finger-hold",
+     "question": "Does the hard finger hold?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "smallest margin 1.6, bends 0.22 mm at 100 N. The foot of the 80 mm finger lifts at 100 N",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_hard_light.svg",
+       "dark": "docs/results/img/fingers_hard_dark.svg",
+       "alt": "Hard finger: every load is inside our limit. Grip 80 N for hours, 80 mm: margin 1.6; Grip 80 N for hours, 62 mm: margin 1.6; Grip 100 N, 80 mm: margin 2.0; Grip 100 N, 62 mm: margin 2.0; 60 N from behind, shell: margin 2.2; 50 N from the side, 62 mm: margin 2.3; 50 N from the side, 80 mm: margin 3.4; 20 N from the side, shell: margin 7.1."
+      },
+      {
+       "light": "docs/results/img/fingers_hard_bend_light.svg",
+       "dark": "docs/results/img/fingers_hard_bend_dark.svg",
+       "alt": "At 100 N the hard finger gives way 0.22 mm. Grip 100 N, 62 mm: 0.16 mm; Grip 100 N, 80 mm: 0.22 mm; 50 N from the side, 62 mm: 0.05 mm; 50 N from the side, 80 mm: 0.08 mm."
+      }
+     ]
+    },
+    {
+     "key": "hard_finger_search",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "how-thick-must-the-hard-finger-be",
+     "question": "How thick must the hard finger be?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "6.5 mm where the foot begins, 6.4 MPa at 50 N",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_hard_sizes_light.svg",
+       "dark": "docs/results/img/fingers_hard_sizes_dark.svg",
+       "alt": "For 50 N for hours 6.5 mm is enough, 5 mm is too thin. The pick has 6.4 MPa at 50 N, the limit for hours is 10 MPa. A foot that begins lower gives more stress."
+      }
+     ]
+    },
+    {
+     "key": "soft_finger_grip",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "how-well-does-the-soft-finger-hold-a-part",
+     "question": "How well does the soft finger hold a part?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "near the tip, bars up to 40 mm hold at least 10 N of pull. Lower on the finger much less",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_soft_bend_light.svg",
+       "dark": "docs/results/img/fingers_soft_bend_dark.svg",
+       "alt": "The soft finger bends 1.9 to 2.4 mm at 20 N. At 40 N it is 4.0 mm near the tip and 4.9 mm in the middle. The version before: 3.5 and 6.6 mm."
+      },
+      {
+       "light": "docs/results/img/fingers_soft_hold_light.svg",
+       "dark": "docs/results/img/fingers_soft_hold_dark.svg",
+       "alt": "Near the tip: good for bars up to 40 mm. Pull at the start of sliding: bar 20 mm: 13.2 N; bar 40 mm: 11.5 N; bar 50 mm: 9.1 N; bar 60 mm: 6.9 N; bar 70 mm: 0.0 N; bar 80 mm: 0.0 N."
+      }
+     ]
+    },
+    {
+     "key": "soft_finger_depth",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "how-deep-may-a-part-sit-in-the-soft-finger",
+     "question": "How deep may a part sit in the soft finger?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "its middle no more than about 22 mm below the tip. From 38 mm on it holds only 3 N at most",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_soft_depth_light.svg",
+       "dark": "docs/results/img/fingers_soft_depth_dark.svg",
+       "alt": "Hold it near the tip: lower down the hold falls to 2 N. Down to 22 mm below the tip every bar holds at least 9 N, from 38 mm on 3 N at most."
+      }
+     ]
+    },
+    {
+     "key": "soft_finger_robust",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "what-if-the-plastic-or-the-friction-is-different",
+     "question": "What if the plastic or the friction is different?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "a bar of 20 mm holds 12 to 16 N, friction matters most",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_soft_other_hold_light.svg",
+       "dark": "docs/results/img/fingers_soft_other_hold_dark.svg",
+       "alt": "Friction matters most: 12 N when slippery, not 14 N. As planned: 13.6 N; Softer plastic: 13.6 N; Harder plastic: 14.1 N; Gets softer when stretched: 13.5 N; TPU 95A, cheaper: 13.6 N; Slippery, friction 0.2: 11.5 N; Better grip, friction 0.4: 16.0 N; Stiffer because it is wide: 13.7 N."
+      },
+      {
+       "light": "docs/results/img/fingers_soft_other_bend_light.svg",
+       "dark": "docs/results/img/fingers_soft_other_bend_dark.svg",
+       "alt": "Softer plastic: it bends 2.9 mm, not 1.9 mm. As planned: 1.9 mm; Softer plastic: 2.9 mm; Harder plastic: 1.4 mm; Gets softer when stretched: 2.1 mm; TPU 95A, cheaper: 2.3 mm; Slippery, friction 0.2: 2.0 mm; Better grip, friction 0.4: 1.9 mm; Stiffer because it is wide: 2.0 mm."
+      }
+     ]
+    },
+    {
+     "key": "soft_finger_search",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "which-shape-of-the-soft-finger-is-best",
+     "question": "Which shape of the soft finger is best?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "2,814 shapes tried, the best one takes 19 N of largest pull, a different measure than in the other records",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_soft_search_light.svg",
+       "dark": "docs/results/img/fingers_soft_search_dark.svg",
+       "alt": "Largest pull: 19 N for the best shape, most first shapes reach less than 7 N. The best shape is stretched by 8 percent at 40 N."
+      },
+      {
+       "light": "docs/results/img/fingers_soft_sizes_light.svg",
+       "dark": "docs/results/img/fingers_soft_sizes_dark.svg",
+       "alt": "Back wall thicker: this helps the hold most. Back wall thicker: +0.43; Longer finger: −0.30; Higher shell: +0.25; Wider at the foot: +0.19; More fins: +0.16; More hollow: +0.05; Fins steeper: +0.03; Wider at the tip: −0.02; Front wall thicker: −0.01; Fins thicker: +0.01."
+      }
+     ]
+    },
+    {
+     "key": "soft_finger_62",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "which-soft-finger-has-the-height-of-the-hard-one",
+     "question": "Which soft finger has the height of the hard one?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "three fins, 2.52 mm walls: 13 N near the tip",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_soft_62_light.svg",
+       "dark": "docs/results/img/fingers_soft_62_dark.svg",
+       "alt": "The chosen shape has the best mark of 550. It holds 12.6 N near the tip and is stretched by 12 percent at 40 N."
+      }
+     ]
+    },
+    {
+     "key": "finger_model_check",
+     "group": "fingers",
+     "page": "docs/results/fingers.md",
+     "anchor": "does-the-finger-program-calculate-correctly",
+     "question": "Does the finger program calculate correctly?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "83 of 91 checks passed",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/fingers_model_check_light.svg",
+       "dark": "docs/results/img/fingers_model_check_dark.svg",
+       "alt": "8 of 91 checks failed. Published paper: 4 checks 417%; Width of the finger: 2 checks 177%; Pull-out, solid blocks: 25 checks 174%; Bending, solid blocks: 20 checks 159%; Sliding, solid blocks: 11 checks 61%; Finer model: 4 checks 27%; Known formulas: 25 checks 17%."
+      }
+     ]
+    }
+   ]
+  },
+  "control_and_electronics": {
+   "title": "Control and electronics",
+   "records": [
+    {
+     "key": "contact_peak",
+     "group": "control_and_electronics",
+     "page": "docs/results/control_and_electronics.md",
+     "anchor": "how-hard-is-the-first-touch",
+     "question": "How hard is the first touch?",
+     "state": "older parts",
+     "states": {
+      "both": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "force_asked",
+     "group": "control_and_electronics",
+     "page": "docs/results/control_and_electronics.md",
+     "anchor": "does-the-hand-grip-as-hard-as-we-ask",
+     "question": "Does the hand grip as hard as we ask?",
+     "state": "older parts",
+     "states": {
+      "both": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "brake",
+     "group": "control_and_electronics",
+     "page": "docs/results/control_and_electronics.md",
+     "anchor": "what-does-the-brake-on-the-board-do-when-the-power-goes-away",
+     "question": "What does the brake on the board do when the power goes away?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "it slows the fingers from 969 to 63 mm/s",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/brake_speed_light.svg",
+       "dark": "docs/results/img/brake_speed_dark.svg",
+       "alt": "Speed of a finger at the end: No brake, no clamp diode 969 mm/s; Only the clamp diode helps 307 mm/s; Brake works, switches early 44 mm/s; Brake works, switches late 63 mm/s; 24 V stay on, motor driver dead 289 mm/s."
+      },
+      {
+       "light": "docs/results/img/brake_voltage_light.svg",
+       "dark": "docs/results/img/brake_voltage_dark.svg",
+       "alt": "Highest voltage on the board: No brake, no clamp diode 101 V; Only the clamp diode helps 31 V; Brake works, switches early 3 V; Brake works, switches late 5 V; 24 V stay on, motor driver dead 29 V."
+      }
+     ]
+    },
+    {
+     "key": "board_checks",
+     "group": "control_and_electronics",
+     "page": "docs/results/control_and_electronics.md",
+     "anchor": "is-the-board-drawn-without-a-mistake",
+     "question": "Is the board drawn without a mistake?",
+     "state": "still to do",
+     "states": {
+      "both": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "firmware_tests",
+     "group": "control_and_electronics",
+     "page": "docs/results/control_and_electronics.md",
+     "anchor": "does-the-control-program-do-what-it-should",
+     "question": "Does the control program do what it should?",
+     "state": "still to do",
+     "states": {
+      "both": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "working_day",
+     "group": "control_and_electronics",
+     "page": "docs/results/control_and_electronics.md",
+     "anchor": "does-the-software-get-through-a-whole-day",
+     "question": "Does the software get through a whole day?",
+     "state": "still to do",
+     "states": {
+      "both": "still to do"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    },
+    {
+     "key": "robot_models",
+     "group": "control_and_electronics",
+     "page": "docs/results/control_and_electronics.md",
+     "anchor": "do-the-models-for-robot-programs-move-like-the-hands",
+     "question": "Do the models for robot programs move like the hands?",
+     "state": "older parts",
+     "states": {
+      "link": "older parts",
+      "rail": "older parts"
+     },
+     "answer": "final run still to do",
+     "older": false,
+     "charts": []
+    }
+   ]
+  }
+ }
+}

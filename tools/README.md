@@ -43,6 +43,7 @@ Run the commands in the main folder of the repository, from top to bottom. Where
 | 12 | `python mechanical/cadkit/build_guide.py link` | not measured, plan 5 to 10 min | `BUILD.md`, its pictures, and the tables in the print and metal pages |
 | 13 | `python tools/text_numbers.py` | 2 min | Puts the new numbers into all pages and into the website data |
 | 14 | `python tools/pictures.py` | 15 s per picture | The pictures in `docs/img` |
+| after each new result | `python tools/results.py` | under 1 min | All pages and charts in [Results](../docs/results/README.md), from the result files. It starts no simulation and needs only numpy and matplotlib. With `--check` it changes nothing and says which page is older than its data |
 | 15 | `python site/tools/export_site_data.py`<br>`node site/tools/stills.mjs`<br>`python site/tools/stamp.py` | 3 min together | 3D models, pictures and texts of the website |
 | 16 | `python tools/check_repo.py` | 40 s | Says whether you can publish |
 

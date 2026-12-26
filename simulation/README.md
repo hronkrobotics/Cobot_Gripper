@@ -4,7 +4,7 @@
 
 We calculated how strong the hands are, how the soft finger bends, and how well both hands pick parts out of a bin. The strength of both hands is calculated with the finished CAD. Other final runs are still to do. A **?** in a table means: not calculated yet.
 
-[Front page](../README.md) · [How the hands work](../subsystems/README.md) · [What to measure on a real hand](../subsystems/simulation_and_tests.md) · [Test plan](../tests/README.md)
+[Front page](../README.md) · [How the hands work](../subsystems/README.md) · [What to measure on a real hand](../subsystems/simulation_and_tests.md) · [All results in charts](../docs/results/README.md) · [Test plan](../tests/README.md)
 
 ## What was calculated with what
 

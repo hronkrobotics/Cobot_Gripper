@@ -16,13 +16,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site/style.css">
-<link rel="modulepreload" href="site/page.js">
-<link rel="preload" href="site/data/config.json" as="fetch" crossorigin><link rel="preload" href="site/data/facts.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="site/page.js"><link rel="modulepreload" href="site/results.js">
+<link rel="preload" href="site/data/config.json" as="fetch" crossorigin><link rel="preload" href="site/data/facts.json" as="fetch" crossorigin><link rel="preload" href="site/data/results.json" as="fetch" crossorigin>
 </head>
 <body>
 <!-- data-t fills in a text or number from config.json or facts.json. data-to makes a link into the repository. See site/README.md -->
 <a class="skip" href="#main">Skip to the text</a>
-<header class="top wrap"><a data-to="author" href="https://haroon.hronk.ca"><span data-t="author.name">Haroon Khalid</span></a><nav aria-label="Page"><a href="#model">3D model</a><a href="#how">How it works</a><a href="#cost">Cost</a><a href="#files">Files</a><a data-to="repo" href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a></nav></header>
+<header class="top wrap"><a data-to="author" href="https://haroon.hronk.ca"><span data-t="author.name">Haroon Khalid</span></a><nav aria-label="Page"><a href="#model">3D model</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#cost">Cost</a><a href="#files">Files</a><a data-to="repo" href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a></nav></header>
 <main id="main">
 <section class="hero wrap">
   <h1 data-t="title">OLGA</h1>
@@ -126,9 +126,12 @@
 </section>
 
 <section id="results" class="wrap ruled">
-  <h2>What the calculations say</h2>
+  <h2>Tests and results</h2>
+  <p>Before anybody builds a hand, we tried it in the computer: strength, grip, play, picking parts. Every chart here is calculated or simulated, nothing was measured. Point at a chart or tap it to see the values. <a data-to="docs/results/README.md" href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/docs/results/README.md">All records with settings, raw data and commands</a>.</p>
+  <p id="results-count"></p>
   <div class="two charts" id="charts"></div>
-  <div id="later"></div>
+  <div id="waiting"></div>
+  <div id="records"></div>
 </section>
 
 <section id="cost" class="wrap split ruled">
@@ -140,6 +143,7 @@
     <p><a data-to="bom/README.md" href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/bom/README.md">Full parts list, with exchange rate and dates</a></p>
   </div>
   <table class="cost" id="cost-table"></table>
+  <figure id="cost-chart"></figure>
 </section>
 
 <section id="files" class="wrap ruled">

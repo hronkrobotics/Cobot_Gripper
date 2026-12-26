@@ -122,16 +122,6 @@ def sizes(g):
     return {k: short(v) for k, v in d.items()}
 
 
-def drops():
-    """the point of the force chart where the motor of OLGA Link stops to help, from tools/numbers.json. True if it is new"""
-    K, new = json.load(open(os.path.join(ROOT, 'tools', 'numbers.json'), encoding='utf8')), False
-    for c in F['charts']:
-        for g in c.get('drop', {}):
-            v = [K[f'{g}.{k}']['value'] for k in ('grip_wide_mm', 'grip_always_wide_N')]
-            new, c['drop'][g] = new or v != c['drop'][g], v
-    return new
-
-
 def drawings():
     """text of data/mechanisms.json, or the old text when the CAD cannot be read right now"""
     f = os.path.join(SITE, 'data', 'mechanisms.json')
@@ -164,10 +154,9 @@ def main(check):
     f = os.path.join(ROOT, 'index.html')
     s = old = open(f, encoding='utf8').read()
     e = lambda t: html.escape(t, quote=True)
-    new, (df, dold, dnew) = [costs(), drops()], drawings()
-    new = any(new)
+    new, (df, dold, dnew) = costs(), drawings()
     if new and check:
-        bad.append('facts.json: the cost rows or the force chart are older than bom/olga.json and tools/numbers.json, run stamp.py')
+        bad.append('facts.json: the cost rows are older than bom/olga.json, run stamp.py')
     if dnew != dold and check:
         bad.append('data/mechanisms.json is older than the CAD, run stamp.py')
     if not check:
@@ -190,7 +179,7 @@ def main(check):
     elif s != old:
         bad.append('index.html is older than config.json or facts.json, run stamp.py')
     # ---- checks
-    for name in ('config.json', 'facts.json', 'mechanisms.json', 'rail.json', 'link.json'):
+    for name in ('config.json', 'facts.json', 'results.json', 'mechanisms.json', 'rail.json', 'link.json'):
         q = os.path.join(SITE, 'data', name)
         if not os.path.exists(q):
             bad.append(f'{name} is missing'); continue
@@ -203,9 +192,9 @@ def main(check):
         bad.append('index.html: long dash')
     for k in ('hero', 'table'):
         bad.extend(f'facts.json, {k}: no number called {n}' for n in F[k] if n not in F['numbers'])
-    bad.extend(f'facts.json, chart {c["id"]}: no number called {n}' for c in F['charts'] for n in c.get('numbers', []) if n not in F['numbers'])
+    bad.extend(f'facts.json, cost.chart: no number called {n}' for n in F['cost']['chart']['numbers'] if n not in F['numbers'])
     bad.extend(f'facts.json, picture {k}: {p["from"]} is not there yet, the page leaves it out' for k, p in F['pictures'].items() if not os.path.exists(os.path.join(ROOT, p['src'])))
-    want = [c['src'] for c in F['charts'] if c.get('src')] + ['site/img/still_rail.webp', 'site/img/still_link.webp', 'site/img/share.jpg'] + [q.get('path') or q.get('link') for k in ('files', 'software') for q in F[k] if not q.get('href')]
+    want = ['site/img/still_rail.webp', 'site/img/still_link.webp', 'site/img/share.jpg'] + [q.get('path') or q.get('link') for k in ('files', 'software') for q in F[k] if not q.get('href')]
     bad.extend(f'not in the repository: {w}' for w in want if not os.path.exists(os.path.join(ROOT, w)))
     bad.extend(f'not in the repository: {w}' for w in re.findall(r'data-to="([^"]+)"', s) if w not in ('repo', 'author') and not os.path.exists(os.path.join(ROOT, w)))
     for g in ('rail', 'link'):
@@ -219,6 +208,10 @@ def main(check):
             bad.append(f"facts.json, mass.{g}: the page says {m} kg, the parts of the CAD add up to {d['mass'] / 1000:.2f} kg")
         if abs(d['open'][-1] - o) > 0.5:
             bad.append(f"facts.json, opening.{g}: the page says {o} mm, the CAD opens to {d['open'][-1]} mm")
+    q = os.path.join(SITE, 'data', 'results.json')                         # written by tools/results.py, which also has a check mode
+    T = json.load(open(q, encoding='utf8')) if os.path.exists(q) else {'charts': [], 'waiting': [], 'groups': []}
+    bad.extend(f'results: final run still to do: {c["question"]}' for c in T['waiting'] + [c for c in T['charts'] if c['missing']])
+    bad.extend(f'results.json, page {p} is not in the repository' for p in sorted({g['page'] for g in T['groups']}) if not os.path.exists(os.path.join(ROOT, p)))
     if F.get('draft'):
         bad.append('facts.json: "draft" is still true, set it to false when the numbers are final')
     print('\n'.join('TO DO  ' + b for b in dict.fromkeys(bad)) or 'all fine')
