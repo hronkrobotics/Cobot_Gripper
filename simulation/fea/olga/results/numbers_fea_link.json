@@ -1,18 +1,18 @@
 {
  "fea.link_grip_100N_margin": [
-  0.8,
-  1
- ],
- "fea.link_side_50N_margin": [
   0.7,
   1
  ],
+ "fea.link_side_50N_margin": [
+  0.5,
+  1
+ ],
  "fea.link_side_100N_margin": [
-  1.2,
+  0.9,
   1
  ],
  "fea.link_one_finger_100N_margin": [
-  0.5,
+  0.6,
   1
  ],
  "fea.link_grip_70N_held_margin": [
@@ -20,15 +20,15 @@
   1
  ],
  "fea.link_give_grip_50N_mm": [
-  1.16,
+  2.4,
   2
  ],
  "fea.link_give_side_50N_mm": [
-  1.53,
+  1.85,
   2
  ],
  "fea.link_yield_side_N": [
-  125.0,
+  90.0,
   0
  ]
 }

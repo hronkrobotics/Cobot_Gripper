@@ -43,11 +43,11 @@ The number is the margin: allowed stress divided by the highest stress. Above 1 
 | 100 N sideways at one fingertip | <!--=fea.link_side_100N_margin-->?<!--/--> | <!--=fea.rail_side_100N_margin-->?<!--/--> |
 | 100 N on one finger alone | <!--=fea.link_one_finger_100N_margin-->?<!--/--> | <!--=fea.rail_one_finger_100N_margin-->?<!--/--> |
 
-**Link** is calculated with the finished CAD. No part reaches the point where it bends for good in these four loads, but some printed parts are above our own limit. The weak place is a small corner in the inner arm, below the spring. The spring pushes there all the time, so it can creep or crack after weeks. With 100 N on one finger alone the back shell is far above our limit, in the corner beside the screws of the motor plate. The whole list, with all parts and pictures, is on the page [strength of OLGA Link](fea/olga/results/link.md).
+**Link** is calculated with the finished CAD. Several printed parts are above our own limit. The weak place in daily use is a small corner in the inner arm, below the spring. The spring pushes there all the time, so it can creep or crack after weeks. From the side the front shell is the weak part when the hand is wide open, beside its shoulder screw: 100 N from the side can bend it for good. With 100 N on one finger alone the back shell is far above our limit, in the corner beside the screws of the motor plate. The arm results depend on how far a small ball bearing can tilt, and that is our estimate. The whole list, with all parts and pictures, is on the page [strength of OLGA Link](fea/olga/results/link.md).
 
-**Rail** is calculated with the finished CAD, too. These four loads stay inside the limits, but there is little to spare. With the hand wide open the springs alone bring the end walls close to our limit, whatever the grip does. If they pull there for hours, the plastic can creep: hold a part for hours only up to about 60 mm of opening. 100 N sideways is above our limit for normal work, at the lower corner of the side window. The plastic there bends for good at about <!--=fea.rail_yield_side_N-->150<!--/--> N. The inserts behind the rails may give way a little earlier. The whole list is on the page [strength of OLGA Rail](fea/olga/results/rail.md).
+**Rail** is calculated with the finished CAD, too. These four loads stay inside the limits, but there is little to spare. With the hand wide open the springs alone bring the end walls close to our limit, whatever the grip does. If they pull there for hours, the plastic can creep: hold a part for hours only up to about 75 mm of opening. 100 N sideways is above our limit for normal work, at the lower corner of the side window. The plastic there bends for good at about <!--=fea.rail_yield_side_N-->150<!--/--> N. The inserts behind the rails may give way a little earlier. The whole list is on the page [strength of OLGA Rail](fea/olga/results/rail.md).
 
-From the side we say 50 N at most, for both hands.
+From the side we say 50 N at most, for both hands. OLGA Link takes that only up to about 70 mm of opening. Wider open stay at 25 N.
 
 <!-- source: simulation/fea/olga/results/link.json and rail.json -->
 
@@ -82,7 +82,7 @@ You need Python 3.12. Each folder has its own page with the setup. Start with th
 |---|---|---|
 | Forces, play, heat | `python mechanical/link/calc.py` | seconds |
 | Check the strength program itself | `python simulation/fea/validate.py` | 3 minutes |
-| Strength of every part of Link | `python simulation/fea/olga/link.py` | about an hour, needs 4 GB of memory |
+| Strength of every part of Link | `python simulation/fea/olga/link.py` | about two hours, needs 4 GB of memory |
 | Strength of every part of Rail | `python simulation/fea/olga/rail.py` | about half an hour, needs 4 GB of memory |
 | Strength of a body | `python mechanical/link/fem_body.py body` or `python mechanical/rail/fem_body.py side 140` | some minutes |
 | Hard finger | `python simulation/finray/hard_final.py 62` | some minutes |

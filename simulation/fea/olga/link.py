@@ -8,8 +8,9 @@
 How it works. All forces are found by statics first, then the parts are solved once for unit forces (1 N at every bearing, at the motor, at every contact patch).
 Every load case at every opening is then a sum of these unit results. This is exact, because the calculation is linear.
   statics   both arms, the lever plate and the finger seat of one finger as one system: the outer arm and the inner arm share a push from the side by their stiffness
+  bearings  a 688 lets its pin tilt freely by its play, then it pushes back. The arms can slide 0.1 mm along their pins
   contact   foot on the robot plate, front shell on back shell: only push, never pull. Solved for every load case
-  fine      the whole body is too coarse for the thin places. It is solved four more times, each time with a fine mesh round other places, and read only there
+  fine      the whole body is too coarse for the thin places. It is solved five more times, each time with a fine mesh round other places, and read only there
 Slow results are kept in a cache folder outside the repo (OLGA_FEA_CACHE, or olga_link_fea in the temp folder). They are made new when the CAD changes.
 Units mm, N, MPa. World frame of the hand: X opening, +Y front, +Z to the fingertips, z = 0 on the robot flange."""
 import ast
@@ -475,17 +476,18 @@ def spring_lock(n, patch=None):
 
 
 # finer round the stressed places of the coarse models, the rest stays coarse. (x, y, z), radius, size
-FINE = {'body_seat': [((26.7, 31.0, 81.7), 10.5, 1.5), ((46.7, 31.0, 78.5), 10.5, 1.8), ((-49.4, 17.0, 60.0), 6.0, 1.5)],
+FINE = {'body_seat': [((26.7, 31.0, 81.7), 10.5, 1.5), ((46.7, 31.0, 78.5), 10.5, 1.8), ((-49.4, 17.0, 60.0), 6.0, 1.5), ((17.4, 29.8, 82.7), 5.0, 1.3), ((51.6, 28.9, 70.3), 4.5, 1.4)],
         'body_foot': [((36.8, 20.0, 9.0), 8.5, 1.3), ((-36.8, 20.0, 9.0), 8.5, 1.6), ((36.8, -20.0, 9.0), 6.0, 1.6)],
         'body_back': [((-57.0, 17.5, 57.5), 6.0, 1.3), ((-49.4, 12.5, 52.5), 6.0, 1.3), ((42.0, 11.4, 43.5), 7.0, 1.4)],
         'body_rear': [((26.7, -31.5, 81.7), 9.8, 1.4), ((46.7, -31.5, 78.5), 9.8, 1.6)],
+        'body_side': [((45.8, 27.5, 67.8), 5.5, 1.1), ((-33.2, -31.2, 45.8), 5.0, 1.3)],
         'inner_shelf': [((7.0, 13.8, 62.4), 4.0, .4), ((7.0, -13.8, 62.4), 4.0, .4), ((7.0, -24.4, 43.0), 5.0, .8)]}
 FINE['inner_shelf_wide'] = FINE['inner_shelf']
 FINE['inner_shelf_wall'], FINE['inner_shelf_line'], FINE['body_back_lug'] = FINE['inner_shelf'], FINE['inner_shelf'], FINE['body_back']
-THIRD = {'body_back_third': [((-49.4, 11.4, 51.9), 3.2, .65), ((41.6, 10.8, 41.2), 3.2, .65)], 'inner_shelf_third': [((6.7, 14.0, 61.8), 2.6, .22), ((-4.0, 13.4, 24.0), 3.0, .45)]}          # still finer at the worst places, only to see how much the stress still grows
+THIRD = {'body_foot_third': [((36.9, 24.4, 4.0), 4.6, .75)], 'body_back_third': [((-49.4, 11.4, 51.9), 3.2, .65), ((41.6, 10.8, 41.2), 3.2, .65)], 'inner_shelf_third': [((6.7, 14.0, 61.8), 2.6, .22), ((-4.0, 13.4, 24.0), 3.0, .45)]}          # still finer at the worst places, only to see how much the stress still grows
 
 
-VERSION = {'knuckle': 2} | dict.fromkeys(('inner', 'inner_shelf', 'inner_shelf_wide', 'inner_shelf_wall', 'inner_shelf_line', 'inner_shelf_third'), 4) | {'outer': 3} | dict.fromkeys(('body', 'body_seat', 'body_foot', 'body_back', 'body_rear', 'body_back_lug', 'body_back_third'), 2)          # raise the number when a model above is changed
+VERSION = {'knuckle': 2} | dict.fromkeys(('inner', 'inner_shelf', 'inner_shelf_wide', 'inner_shelf_wall', 'inner_shelf_line', 'inner_shelf_third'), 4) | {'outer': 3, 'body_seat': 3} | dict.fromkeys(('body', 'body_foot', 'body_back', 'body_rear', 'body_side', 'body_back_lug', 'body_back_third', 'body_foot_third'), 2)          # raise the number when a model above is changed
 _f = lambda k, d: dict(refine=FINE[k], **d)
 _cam = lambda h: [((c[0], D.ROLL_Y, c[1] + D.MZ), 3.5, h) for _, c, _, _ in cam_spots()]
 MODELS = {'body': (body, (dict(size=7.0, smallest=2.4, curvature=5, max_dof=215000), dict(size=5.2, smallest=1.8, curvature=5, max_dof=290000))),
@@ -503,12 +505,13 @@ for _n in ('post', 'tube'):
     MODELS[_n + '_lock'] = (spring_lock(_n), (dict(size=2.2, smallest=.4, max_dof=150000, refine=_r(.5)), dict(size=1.8, smallest=.25, max_dof=290000, refine=_r(.3))))
 BORE = [('parts_arm', '(n, 11.0), (5, 13.0), (5, POST_L + 1)', '(n, 11.0), (n, 13.0), (n, POST_L + 1)')]                      # what if the post were solid round its lugs, bore 6 instead of 10
 MODELS['post_lock_solid'] = (spring_lock('post', BORE), (dict(size=2.2, smallest=.4, max_dof=150000, refine=[((_s * 7.3, 0, 37.5), 2.6, .5) for _s in (1, -1)]), dict(size=1.8, smallest=.25, max_dof=290000, refine=[((_s * 7.3, 0, 37.5), 2.6, .3) for _s in (1, -1)])))
-for _k in ('seat', 'foot', 'back', 'rear'):
+for _k in ('seat', 'foot', 'back', 'rear', 'side'):
     MODELS['body_' + _k] = (body, 2 * (_f('body_' + _k, dict(size=9.0, smallest=1.2, curvature=0, max_dof=298000, like='body')),))
 MODELS['inner_shelf'] = (inner, 2 * (_f('inner_shelf', dict(size=5.5, smallest=.35, curvature=5, max_dof=298000)),))
 WIDE = [('parts_arm', '(-8, -17), (5.4, -17), (8.2, -13.2, 2.5)', '(-8, -17), (7.4, -17), (10.0, -13.2, 1.5)'), ('parts_arm', '(8.2, 13.2, 2.5), (5.4, 17)', '(10.0, 13.2, 1.5), (7.4, 17)')]     # what if the spring shelf ran into the walls up to their free edge
 LUG = [('parts_body', 'hull([(x, z, 5.2), (s * 46.5, z - 6, 1), (s * 52.0, z + 5, 1)])', 'hull([(x, z, 5.2), (s * 44.5, z - 10, 1), (s * 54.5, z + 9.5, 1)])')]                                            # what if the lugs of the motor plate were 8 mm longer along the wall
-MODELS['body_back_third'] = (body, 2 * (dict(refine=THIRD['body_back_third'], size=9.0, smallest=.6, curvature=0, max_dof=298000, like='body'),))
+for _k in ('body_back_third', 'body_foot_third'):
+    MODELS[_k] = (body, 2 * (dict(refine=THIRD[_k], size=9.0, smallest=.6, curvature=0, max_dof=298000, like='body'),))
 MODELS['inner_shelf_third'] = (inner, 2 * (dict(refine=THIRD['inner_shelf_third'], size=5.5, smallest=.2, curvature=5, max_dof=298000),))
 MODELS['body_back_lug'] = (lambda: body(LUG), MODELS['body_back'][1])
 MODELS['inner_shelf_line'] = (lambda: inner(line=True), MODELS['inner_shelf'][1])
@@ -521,16 +524,40 @@ MODELS['inner_shelf_wide'] = (lambda: inner(WIDE), MODELS['inner_shelf'][1])
 KB = 1 / (1 / 20000.0 + 1 / 25000.0)                                   # N/mm: seat of a 695 bearing in plastic, and its balls (Palmgren at 250 N)
 SAME = {'f': 1, 'r': -1}
 # Bearing 688: 9 balls 2.381 on a circle of 12.2 mm, static rating 710 N (bought_motion.py). It lets the pin tilt freely by its play, about 5.5 mrad to each side (0.3 degrees, for 8 um of radial play),
-# then 1 N m tilts it 3.9 mrad more, 2 N m 6.2 mrad: ball load Q = 4.37 M / (9 x 12.2 mm x sin 20 degrees), Palmgren. Our estimate, no maker gives it
-TILT_FREE, TILT_1NM = float(os.environ.get('OLGA_TILT_FREE', 5.5e-3)), 3.9e-3
+# then 1 N m tilts it 3.9 mrad more, 2 N m 6.2 mrad: ball load Q = 4.37 M / (9 x 12.2 mm x sin 20 degrees), Palmgren. Our estimate, no maker gives it.
+# The printed seat round the bearing turns, too: 4 (about z) to 6 (about x) mrad per N m in the model 'body', we take 5
+TILT_FREE, TILT_1NM, TILT_SEAT = float(os.environ.get('OLGA_TILT_FREE', 5.5e-3)), 3.9e-3, 5.0e-3
 
 
 def tilt_stiffness(w):
-    """moment of a 688 bearing divided by its tilt w (rad), N mm per rad"""
-    return 1000 * ((w - TILT_FREE) / TILT_1NM) ** 1.5 / w if w > TILT_FREE else 0.0
+    """moment of a 688 bearing in its seat divided by the tilt w (rad) of its pin, N mm per rad"""
+    lo, hi = 0.0, 100.0                                                   # N m
+    for _ in range(50):
+        M = (lo + hi) / 2
+        lo, hi = (M, hi) if TILT_FREE + TILT_1NM * M ** (2 / 3) + TILT_SEAT * M < w else (lo, M)
+    return 1000 * lo / w
 
 
-def finger(o, F=(0.0, 0.0, 0.0), h=TIP, mesh=1, spring=True, stop=0.0, end='closed', side=1):
+GAP_Y = float(os.environ.get('OLGA_GAP_Y', .1))                         # mm: each arm can slide this far to the front or to the rear before its collar touches a bearing (params.py COLLAR)
+SOFT_Y = {'i': .0040, 'o': .0027}                                       # mm per N: a cheek of the shells bends when an arm pushes it along the pins (model 'body', between 2.6 and 4.2 um/N)
+
+
+def finger(o, F=(0.0, 0.0, 0.0), h=TIP, mesh=1, **k):
+    """one_finger with the play of the arms along their pins. A push from the side slides an arm until its collar touches the front (+1) or the rear (-1) bearing, or it floats between them (0). Only one combination fits"""
+    if not F[1]:
+        return one_finger(o, F, h, mesh, touch=(1, 0), **k)
+    s, best = int(np.sign(F[1])), None
+    for a, b in ((1, 0), (1, -1), (1, 1), (0, 1), (-1, 1)):
+        q = one_finger(o, F, h, mesh, touch=(a * s, b * s), **k)
+        bad = max(max(0.0, -c * p) / 100 if c else max(0.0, abs(d) - GAP_Y) for c, p, d in zip((a * s, b * s), q['py'], q['slide']))
+        if best is None or bad < best[0]:
+            best = bad, q
+        if bad < 1e-6:
+            break
+    return best[1]
+
+
+def one_finger(o, F=(0.0, 0.0, 0.0), h=TIP, mesh=1, spring=True, stop=0.0, end='closed', side=1, touch=(1, 0)):
     """right finger (side = 1), or the left one (side = -1) seen in a mirror, at the opening o with the force F = (outward, front, up) on the pad, h above the seat. Arms elastic (unit results), knuckle stiff, 695 bearings as springs.
     The two grooves are not mirror images: the cam turns the same way for both, so the push on the left roller has another direction than on the right one.
     stop: the end of the groove presses on the roller with this force. Returns the loads of every part"""
@@ -549,8 +576,8 @@ def finger(o, F=(0.0, 0.0, 0.0), h=TIP, mesh=1, spring=True, stop=0.0, end='clos
     lean = D.CROWN * a / ln                                                  # the flat flanges roll on the round seats: the push goes from one line of contact to the other
     a = D.CROWN_IN - D.CROWN_OUT - 2 * lean - D.perp(th)
     fs = (D.spring_force(th) if spring else 0.0) * np.array([a, b]) / math.hypot(a, b)
-    ey = 'f' if F[1] >= 0 else 'r'
-    con = [(k, q, d) for k in 'io' for q in 'fr' for d in 'xz'] + [('i', ey, 'y'), ('o', ey, 'y')]
+    ey = ['f' if c >= 0 else 'r' for c in touch]
+    con = [(k, q, d) for k in 'io' for q in 'fr' for d in 'xz'] + [('i', ey[0], 'y'), ('o', ey[1], 'y')]
     W = lambda d: np.array([u[0], 0, u[1]]) if d == 'x' else np.array([v[0], 0, v[1]]) if d == 'z' else np.array([0, 1.0, 0])
     at = {(k, q): np.array([KP[k][0], SAME[q] * YT, KP[k][1]]) for k in 'io' for q in 'fr'}
 
@@ -568,10 +595,11 @@ def finger(o, F=(0.0, 0.0, 0.0), h=TIP, mesh=1, spring=True, stop=0.0, end='clos
         U, T = x[13:16] / 1000, x[16:19] / 1e6
         eq = np.concatenate([F, np.cross((0, 0, h), F)])
         for (k, q, d), p in zip(con, x):
-            if d == 'y' and k == 'o' and not F[1]:                              # no push from the side: the play along the pins leaves the outer arm free
+            c = touch['io'.index(k)]
+            if d == 'y' and not c:                                              # floats in its play along the pins
                 g.append(p)
-                continue
-            g.append((W(d) @ (U + np.cross(T, at[k, q])) - m[k][f'eye {q}{d}'] - (f[k] * D.R if d == 'x' else 0) - p / KB) * 1000)
+            else:
+                g.append((W(d) @ (U + np.cross(T, at[k, q])) - m[k][f'eye {q}{d}'] - (f[k] * D.R if d == 'x' else 0) - (c * GAP_Y * bool(F[1]) if d == 'y' else 0) - (p * SOFT_Y[k] if d == 'y' else 0) - p / KB) * 1000)
             eq -= np.concatenate([p * W(d), np.cross(at[k, q], p * W(d))])
         g.append((m['i']['roll x'] * n[0] + m['i']['roll z'] * n[1] + f['i'] * (e[1] * n[0] - e[0] * n[1]) + x[10] / KB) * 1000)
         for k, (sx, sz) in (('i', (D.CROWN_IN, D.SPR_IN[1])), ('o', (D.CROWN_OUT, D.SPR_OUT[1]))):
@@ -591,6 +619,8 @@ def finger(o, F=(0.0, 0.0, 0.0), h=TIP, mesh=1, spring=True, stop=0.0, end='clos
         w = math.hypot(w['tilt x'], w['tilt z'])
         lo, hi = (k, hi) if tilt_stiffness(w) > k else (lo, k)
     L = arms(x)
+    m = {'i': I.moves(L['i']), 'o': Q.moves(L['o'])}
+    slide = [(x[13:16] / 1000 + np.cross(x[16:19] / 1e6, at[k, q]))[1] - m[k][f'eye {q}y'] for k, q in zip('io', ey)]                    # with the bending of the cheek
     piv = {}
     for k, B in (('A', (I, L['i'])), ('B', (Q, L['o']))):
         for s, q in zip(B[0].info['sup'][:2], 'fr'):
@@ -606,7 +636,7 @@ def finger(o, F=(0.0, 0.0, 0.0), h=TIP, mesh=1, spring=True, stop=0.0, end='clos
         for j, c in zip('xyz', W(d)):
             K[f'{k}{q}{j}'] = K.get(f'{k}{q}{j}', 0.0) - c * p
     pad = x[13:16] / 1000 + np.cross(x[16:19] / 1e6, (0, 0, h))
-    return dict(i=L['i'], o=L['o'], k=K, piv=piv, cam=-(fr[0] * u + fr[1] * v), roller=float(np.hypot(*fr)), at=np.array(D.roller(th)), pad=pad, twist=x[16:19] / 1e6, N=x[10], n=x[10] * (n[0] * u + n[1] * v), t=stop * (t[0] * u + t[1] * v), open=o, end=end, tilt=w, M688=float(np.hypot(*b)))
+    return dict(i=L['i'], o=L['o'], k=K, piv=piv, cam=-(fr[0] * u + fr[1] * v), roller=float(np.hypot(*fr)), at=np.array(D.roller(th)), pad=pad, twist=x[16:19] / 1e6, N=x[10], n=x[10] * (n[0] * u + n[1] * v), t=stop * (t[0] * u + t[1] * v), open=o, end=end, tilt=w, M688=float(np.hypot(*b)), py=x[8:10], slide=slide, touch=touch)
 
 
 def hand(o, right, left, hr=TIP, hl=TIP, mesh=1, **k):
@@ -787,7 +817,7 @@ def cam_load(q):
     return out
 
 
-HAND = ('body', 'body_seat', 'body_foot', 'body_back', 'body_rear', 'inner', 'inner_shelf', 'outer', 'knuckle', 'plate', 'cam')
+HAND = ('body', 'body_seat', 'body_foot', 'body_back', 'body_rear', 'body_side', 'inner', 'inner_shelf', 'outer', 'knuckle', 'plate', 'cam')
 COARSER = lambda n: (n.split('_')[0], 1) if n in FINE else (n, 0)
 
 
@@ -996,7 +1026,7 @@ def give(o, F, both, h=TIP, side=1):
     B, K = basis_('body', 1), basis_('knuckle', 1)
     p, q = presses(B, a['body']), presses(B, b['body'])
     e = {k: p.get(k, 0) - q.get(k, 0) for k in {*p, *q}}
-    d['shells, motor plate, foot'] = sum(v * B.moves(e)[k] for k, v in e.items() if not k.startswith(('foot', 'seam'))) / n / (2 if both else 1)
+    d['shells, motor plate, foot'] = sum(v * B.moves(e)[k] for k, v in e.items() if not k.startswith(('foot', 'seam')) and k[4:5] not in ('m', 'y')) / n / (2 if both else 1)
     e = {k: a[k_]['k'][k] - b[k_]['k'].get(k, 0) for k in a[k_]['k']}
     m = K.moves(e)
     d['knuckle'] = sum(v * m[k] for k, v in e.items()) / n
@@ -1073,7 +1103,7 @@ def tries():
 def third():
     """[{place, case, stress in the three meshes}]: highest stress within 2.5 mm of the worst places, more than 1 mm and more than 2 mm from sharp edges, the same loads in every mesh"""
     out, B1 = [], basis_('body', 1)
-    for case, part, names_, at in (('one_finger_100N', 'Back Shell', (('body', 0), ('body_back', 1), ('body_back_third', 1)), (-49.4, 11.4, 51.9)), ('stop_fast', 'Back Shell', (('body', 0), ('body_back', 1), ('body_back_third', 1)), (41.6, 10.8, 41.2)),
+    for case, part, names_, at in (('one_finger_100N', 'Back Shell', (('body', 0), ('body_back', 1), ('body_back_third', 1)), (-49.4, 11.4, 51.9)), ('stop_fast', 'Back Shell', (('body', 0), ('body_back', 1), ('body_back_third', 1)), (41.6, 10.8, 41.2)), ('one_finger_100N', 'Front Shell', (('body', 1), ('body_foot', 1), ('body_foot_third', 1)), (35.8, 24.8, 1.4)), ('one_finger_100N', 'Front Shell', (('body', 1), ('body_foot', 1), ('body_foot_third', 1)), (38.0, 24.0, 6.7)),
                                    ('springs_held', 'Inner Arm', (('inner', 1), ('inner_shelf', 1), ('inner_shelf_third', 1)), (6.7, 14.0, 61.8)), ('grip_100N', 'Inner Arm', (('inner', 0), ('inner', 1), ('inner_shelf_third', 1)), (-4.0, 13.4, 24.0))):
         e = {}
         for q in lines(case, 1):
@@ -1103,7 +1133,20 @@ def hand_checks():
     press = [(v, sum(LEDGE[int(k[4:])][0]) / 2) for k, v in q['body'].items() if k.startswith('foot')]
     x = sum(v * a for v, a in press) / sum(v for v, _ in press)
     right = -sum(sum(v * s['F'][B.ix[k]][2] for k, v in q['body'].items()) for s in B.info['sup'] if s['name'].startswith('M4') and s['name'].endswith('right'))
-    out.append(('Lift on the two left side screws, 100 N at one fingertip, closed', (100 * h - right * (38.5 - x)) / (38.5 + x), up, f'balance about the line where the foot presses (x = {x:.0f} mm): (100 N x {h:.0f} mm {-right:+.0f} N at the right screws x {38.5 - x:.0f} mm) / {38.5 + x:.0f} mm'))
+    out.append(('Lift on the two left side screws, 100 N at one fingertip, closed', (100 * h + right * (38.5 - x)) / (38.5 + x), up, f'balance about the line where the foot presses (x = {x:.0f} mm): (100 N x {h:.0f} mm {right:+.0f} N at the right screws x {38.5 - x:.0f} mm) / {38.5 + x:.0f} mm'))
+    q, c = hand(70.0, (100, 0, 0), (100, 0, 0), 31.0, 31.0), np.array(json.load(open(os.path.join(LINK, 'motion.json')))['curve'])
+    rate, spring = np.interp(70.0, c[:, 1], c[:, 2]) / 2, np.interp(70.0, c[:, 1], c[:, 3])
+    out.append(('Torque of the cam on the body, N m, grip 100 N, opening 70', 2 * (100 - spring) * rate / 1000, q['body']['MT'], f'work: 2 fingers x (100 - {spring:.1f} N of the springs) x {rate:.1f} mm per radian of the cam'))
+    f = finger(0.0, (100, 0, 0), TIP)['o']                                                       # force through a cut of the outer arm at z = 25, tetrahedra 3 mm thick
+    O = basis_('outer', 1)
+    b, z = O.names.index('Outer Arm'), 25.0
+    at = np.full(len(O.X), -1)
+    at[O.rn[O.rb == b]] = np.flatnonzero(O.rb == b)
+    T = O.T[O.B == b][:, :4]
+    X = O.X[T]
+    k = np.abs(X.mean(1)[:, 2] - z) < 1.5
+    V = np.abs(np.einsum('ij,ij->i', np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0]), X[:, 3] - X[:, 0])) / 6
+    out.append(('Push along the outer arm at half height, N, grip 100 N at the tips, closed', f['eye fz'] + f['eye rz'], float((O.mix('s', f)[at[T[k]]][..., 2].mean(1) * V[k]).sum() / 3), 'balance: sum of the two forces at the tip bearings of the arm'))
     f = finger(70.0, (100, 0, 0), 31.0)
     a = D.LEV_Y[0] - D.ROLL_Y
     v = f['roller'] * a * 32 / (math.pi * 5 ** 3)
@@ -1189,11 +1232,11 @@ def picture(file, title, case, model, parts, pick=None, eye=(1, -1, .5), zoom=No
 
 
 SHOTS = {
-    'link_1_one_finger_back_shell': dict(title='100 N at the tip of one finger, back shell from the front, above the left lug of the motor plate', case='one_finger_100N', model='body_back', parts=('Back Shell',), eye=(.55, 1, .55)),
+    'link_1_one_finger_back_shell': dict(title='100 N at the tip of one finger, back shell from the front, beside the left lug of the motor plate', case='one_finger_100N', model='body_back', parts=('Back Shell',), eye=(.55, 1, .55)),
     'link_2_one_finger_foot': dict(title='100 N at the tip of one finger, front shell at the foot', case='one_finger_100N', model='body_foot', parts=('Front Shell',), eye=(-1, -.8, .1)),
     'link_3_side_inner_arm': dict(title='50 N across the grip at one fingertip, inner arm', case='side_50N', model='inner_shelf', parts=('Inner Arm',), eye=(1, -.6, -.35)),
-    'link_4_side_outer_arm': dict(title='50 N across the grip at one fingertip, outer arm', case='side_50N', model='outer', parts=('Outer Arm',), eye=(-1, -.6, .3)),
-    'link_5_grip_front_shell': dict(title='Grip 100 N at both fingers, front shell round the bearings', case='grip_100N', model='body_seat', parts=('Front Shell',), eye=(.5, -1, .5)),
+    'link_4_side_outer_arm': dict(title='50 N across the grip at one fingertip, outer arm', case='side_50N', model='outer', parts=('Outer Arm',), eye=(1, .9, .4)),
+    'link_5_side_front_shell': dict(title='50 N across the grip at one fingertip, front shell from inside, beside the shoulder screw', case='side_50N', model='body_side', parts=('Front Shell',), eye=(-.6, -1, -.1)),
     'link_6_one_finger_lever': dict(title='100 N at the tip of one finger, lever plate', case='one_finger_100N', model='inner', parts=('Lever Plate',), eye=(.6, 1, .2), zoom=9.0)}
 
 
@@ -1229,7 +1272,7 @@ def numbers(data):
 def page(data):
     """link.md and numbers_fea_link.json, as soon as every case is there"""
     R = data['rows']
-    miss = [n for n in [*CASES, *SINGLE, 'formulas'] if not any(r['from'] == n for r in R)] + [n for k, n in (('first_yield', 'yield'), ('give', 'give'), ('by_hand', 'checks'), ('tries', 'tries')) if k not in data]
+    miss = [n for n in [*CASES, *SINGLE, 'formulas'] if not any(r['from'] == n for r in R)] + [n for k, n in (('first_yield', 'yield'), ('give', 'give'), ('by_hand', 'checks'), ('tries', 'tries'), ('limits', 'limits'), ('third', 'third')) if k not in data]
     if miss:
         return say('no link.md yet, still missing:', *miss)
     d = numbers(data)
@@ -1237,6 +1280,11 @@ def page(data):
 
     def worst(case, part, what='', k='stress_MPa'):
         return max((r for r in R if r['case'] == case and r['part'].startswith(part) and r['kind_of_stress'].startswith(what)), key=lambda r: r['stress_MPa'] / r['allowed_MPa'])[k]
+    lim = lambda k: math.floor(data['limits']['one_finger_100N ' + k]['Back Shell']['N'])
+
+    def grow(part, case, what, k):
+        q = next(q for q in data['third'] if (q['part'], q['case'], q['stress']) == (part, case, what))[k]
+        return 100 * (q[2] / q[1] - 1)
     fy = data['first_yield']
     T = data['tries']
     t = {(q['part'], q['case'], q['stress']): q for q in T}
@@ -1244,7 +1292,9 @@ def page(data):
              lug=worst('one_finger_100N', 'Back Shell', 'along'), lug2=worst('one_finger_100N', 'Back Shell', 'along', 'two_mm_from_edges_MPa'), long=t['Back Shell', 'one_finger_100N', 'along']['after_1mm'], long2=t['Back Shell', 'one_finger_100N', 'along']['after_2mm'],
              lock=worst('spring_lock', 'Spring Post', 'across'), lock2=worst('spring_lock', 'Spring Post', 'across', 'two_mm_from_edges_MPa'), solid=t['Spring Post', 'spring_lock', 'across']['after_1mm'], solid2=t['Spring Post', 'spring_lock', 'across']['after_2mm'],
              one=5 * math.floor(fy['one_finger_100N'][0]['N'] / 5), grip=10 * math.floor(fy['grip_100N'][0]['N'] / 10), fast=worst('stop_fast', 'Back Shell', 'along'), fast2=worst('stop_fast', 'Back Shell', 'along', 'two_mm_from_edges_MPa'), glued=GLUED,
-             front=worst('grip_100N', 'Front Shell', 'along'), side_part=fy['side_100N'][0]['part'].lower(), cap=worst('one_finger_cap', 'Back Shell', 'along'), cap2=worst('one_finger_cap', 'Back Shell', 'along', 'two_mm_from_edges_MPa'), n_rows=len(R))
+             fs=worst('side_50N', 'Front Shell', 'across'), ia=worst('side_50N', 'Inner Arm', 'along'), l_short=lim('short'), l_held=lim('held'), m7=worst('motor_7Nm', 'Back Shell', 'along'), ball=worst('grip_100N', 'Bearing 688'), grip_part='steel sleeves of the lever plate' if fy['grip_100N'][0]['part'] == 'Sleeves' else fy['grip_100N'][0]['part'].lower(),
+             g_shelf=grow('Inner Arm', 'springs_held', 'along', 'one_mm'), g_shelf2=grow('Inner Arm', 'springs_held', 'along', 'two_mm'), g_back=grow('Back Shell', 'one_finger_100N', 'along', 'one_mm'), g_back2=grow('Back Shell', 'one_finger_100N', 'along', 'two_mm'),
+             g_foot=grow('Front Shell', 'one_finger_100N', 'across', 'one_mm'), g_foot2=grow('Front Shell', 'one_finger_100N', 'across', 'two_mm'), side_part=fy['side_100N'][0]['part'].lower(), cap=worst('one_finger_cap', 'Back Shell', 'along'), cap2=worst('one_finger_cap', 'Back Shell', 'along', 'two_mm_from_edges_MPa'), n_rows=len(R))
     L = []
     for c in dict.fromkeys(r['case'] for r in R):
         seen = {}
@@ -1267,26 +1317,30 @@ TEXT = """# Strength of OLGA Link
 
 The number to look at is the margin: allowed stress divided by the highest stress more than 1 mm away from sharp edges. Above 1 is inside our limit. Accidents are compared with the yield point, where the part bends for good. All {n_rows} rows are in [link.csv](link.csv), the largest value of every part in every case.
 
-**Nothing breaks in normal use, but several printed parts are above our own limit.** Smallest margins: grip 100 N {grip_100N_margin}, grip 70 N for hours {grip_70N_held_margin}, 50 N from the side {side_50N_margin}, 100 N on one finger alone {one_finger_100N_margin}, 100 N from the side against yield {side_100N_margin}.
+**Nothing breaks in normal use, but several printed parts are above our own limit.** Smallest margins with the hard finger 62: grip 100 N {grip_100N_margin}, grip 70 N for hours {grip_70N_held_margin}, 50 N from the side {side_50N_margin}, 100 N on one finger alone {one_finger_100N_margin}, 100 N from the side against yield {side_100N_margin}. The hard finger 80 is longer and gives up to 20 % more stress in the arms and the front shell.
 
-- **The spring shelf of the inner arm is the weak place.** The spring pushes all the time, also when the hand rests. In the corner where the shelf meets the front wall the plastic sees {shelf:.0f} MPa along the layers (allowed for a long time: 10) and {shelfx:.0f} MPa across (allowed: 5). The place is only about 3 mm large and 2 mm from the edge it is still {shelf2:.0f} MPa. It will not break at once. It can creep or crack after weeks. It decides the margin for the grip of 70 N held.
-- **One finger alone** pulls hard at the back shell, in the corner where the lug of the motor plate meets the side wall: {lug:.0f} MPa at 100 N, {lug2:.0f} MPa 2 mm from the edge, 16 allowed. Up to about 50 N for a short time and 30 N for hours it stays near the limit. If one finger ever gets all that the torque limit allows, 180 to 210 N, it is {cap:.0f} MPa, and {cap2:.0f} MPa 2 mm from the edge. The plastic bends for good at 40.
+- **The spring shelf of the inner arm** is loaded all the time, also when the hand rests. In the corner where the shelf meets the wall the plastic sees {shelf:.0f} MPa along the layers (allowed for a long time: 10) and {shelfx:.0f} MPa across (allowed: 5). The place is only about 3 mm large, 2 mm from the edge it is still {shelf2:.0f} MPa along. It will not break at once. It can creep or crack after weeks. It decides the margin for the grip of 70 N held.
+- **A push from the side with the hand wide open** goes into the front shell, into the corner between the seat of the outer arm and the post of the shoulder screw. 50 N give {fs:.0f} MPa across the layers, 8 allowed. This plastic breaks at 20 to 25 across the layers, that is reached at about {yield_side_N:.0f} N. Up to 70 mm of opening the same push stays at our limit there. The inner arm sees {ia:.0f} MPa along the layers, 16 allowed.
+- **One finger alone** pulls hard at the back shell, in the corner where the lug of the motor plate meets the side wall: {lug:.0f} MPa at 100 N, {lug2:.0f} MPa 2 mm from the edge, 16 allowed. That limit is reached at about {l_short:.0f} N, and at only {l_held:.0f} N when it stays for hours with the hand wide open. If one finger ever gets all that the torque limit allows, 180 to 280 N, it is {cap:.0f} MPa. The plastic bends for good at 40.
 - **A locked spring** pulls at two small lugs of the post, {lock:.0f} MPa across the layers and {lock2:.0f} MPa 2 mm from the edge. This plastic breaks at 20 to 25. Keep the cable tie on and your eyes protected.
-- **Full speed into the end of a groove** is above yield at the same lugs of the back shell: {fast:.0f} MPa, {fast2:.0f} MPa 2 mm from the edge, yield is 40. The motor program must stay away from the ends.
+- **Full speed into the end of a groove** is above yield at the same lugs of the back shell: {fast:.0f} MPa, {fast2:.0f} MPa 2 mm from the edge, yield is 40. 7 N m of the motor against the open end gives {m7:.0f} MPa. The motor program must stay away from the ends.
+- **The front bearing of each inner arm** (688) gets tilted by the arm. At 100 N one of its balls carries about {ball:.0f} N by our estimate, its rating is 394 N. Expect a little more play there after many hard grips.
 
-**What yields first when the load grows** (straight line, so only a guide): from the side the {side_part} at about {yield_side_N:.0f} N, one finger alone the back shell at about {one} N, both fingers together the steel sleeves of the lever plate at about {grip} N. The hand never grips harder than 100 N.
+**What yields first when the load grows** (straight line, so only a guide): from the side the {side_part} at about {yield_side_N:.0f} N, one finger alone the back shell at about {one} N, both fingers together the {grip_part} at about {grip} N. The hand never grips harder than 100 N.
 
-**How far the fingertip gives way:** {give_grip_50N_mm} mm at 50 N of grip, {give_side_50N_mm} mm at 50 N from the side, at the worst opening. All parts together, without play.
+**How far the fingertip gives way:** {give_grip_50N_mm} mm at 50 N of grip, {give_side_50N_mm} mm at 50 N from the side, at the worst opening. All parts together. Most of it is the bending of the two arms round their pins. The small tilt that the 688 bearings allow is in it. The play of the rollers in their grooves is not.
 
 ## What is not covered
 
+- **The weakest guess is the 688 bearing.** Nobody gives its stiffness against tilting. We let it tilt 0.3 degrees to each side freely, then it pushes back. With 0.17 or 0.46 degrees instead, the stress in arms, sleeves and lever plate changes by up to 7 %. With bearings that do not tilt at all the fingertip would give only about half as much, and the arms would see up to a third less stress.
 - Contact is simple. These joints count as glued although they are only pressed:
 {glued}
-- The foot on the robot plate and the front shell on the back shell can only push, never pull. That is calculated for every load.
+- The steel sleeves see their highest stress right at such a joint, so read their margin as a warning, not as a value.
+- The foot on the robot plate and the front shell on the back shell can only push, never pull. That is calculated for every load. The arms can slide 0.1 mm along their pins, that is in it, too.
 - Left out: the small lip between the shells, the rear door as a stiffener, the pull of the tightened screws, friction at the four M4 screws, soldered inserts, heat, wear, fatigue, a hit by a fast robot.
 - Sharp corners and edges have no true stress in such a model. The table has the value beside them, the csv file has both.
 - Print quality. Values across the layers depend on it most.
-- In thin places the finer mesh still gave more stress than the coarse one: 12 to 32 % at the spring shelf, about 30 % at the back shell, up to 66 % at the foot, 40 to 52 % at the spring tube (last columns of the csv file). A third, finer mesh was not calculated. Read those margins as "about".
+- A third, still finer mesh was made for the worst places. 1 mm from the edge the stress still grew by {g_shelf:.0f} % at the spring shelf, {g_back:.0f} % at the back shell and {g_foot:.0f} % at the foot. 2 mm from the edge it grew by {g_shelf2:.0f} %, {g_back2:.0f} % and {g_foot2:.0f} %. Read margins at these places as "about". The spring tube was only done with two meshes, there the finer one gave 40 to 52 % more.
 
 ## Pictures
 
@@ -1294,12 +1348,12 @@ The number to look at is the margin: allowed stress divided by the highest stres
 ![Front shell at the foot](link_2_one_finger_foot.jpg)
 ![Inner arm](link_3_side_inner_arm.jpg)
 ![Outer arm](link_4_side_outer_arm.jpg)
-![Front shell at the bearings](link_5_grip_front_shell.jpg)
+![Front shell beside the shoulder screw](link_5_side_front_shell.jpg)
 ![Lever plate](link_6_one_finger_lever.jpg)
 
 ## Table
 
-The five parts with the smallest margin in every case, without those above 10. Accidents (side_100N, stop_fast, motor_7Nm, one_finger_cap) are compared with yield.
+The five parts with the smallest margin in every case, without those above 10. Accidents (side_100N, stop_fast, motor_7Nm, one_finger_cap, finger80_side_100N) are compared with yield. Names that start with finger80 are the same loads with the hard finger 80.
 
 | Load case | Part | Stress | Calculated | Allowed | Margin |
 |---|---|---|---|---|---|
@@ -1330,10 +1384,10 @@ def run(which):
             data['first_yield'] = {c: [dict(N=round(q[0], 1), part=q[1], stress=q[2], opening_mm=q[3], direction=q[4], at=q[5]) for q in first_yield(c)[:12]] for c in ('side_100N', 'one_finger_100N', 'grip_100N')}
         elif n == 'limits':                                                                          # tip force at which each part reaches our own limit
             data['limits'] = {}
-            for c, lim in (('one_finger_100N', 'short'), ('one_finger_100N', 'held'), ('side_100N', 'short')):
+            for c, lim, a_, b_ in (('one_finger_100N', 'short', 40.0, 80.0), ('one_finger_100N', 'held', 15.0, 35.0), ('side_100N', 'short', 30.0, 60.0)):
                 e = {}
-                for q in first_yield(c, 30.0, 60.0, lim):
-                    e.setdefault(q[1], dict(N=round(q[0], 1), stress=q[2], opening_mm=q[3], at=q[5]))
+                for q in first_yield(c, a_, b_, lim):                                       # 0 N: the springs alone are already above the limit there
+                    e.setdefault(q[1], dict(N=round(max(q[0], 0.0), 1), stress=q[2], opening_mm=q[3], at=q[5]))
                 data['limits'][f'{c} {lim}'] = e
         elif n == 'third':
             data['third'] = third()

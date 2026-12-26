@@ -113,9 +113,9 @@ The motor measures its own temperature and the firmware listens to that first. T
 
 ## Limits, and what breaks first
 
-The bodies of both hands stay inside our limit with 100 N of grip. With 50 N from the side at one fingertip the body of Link is about 7 % above it at one place of the front shell, the body of Rail stays inside. With 100 N from the side both are over it, but they do not bend for good. The stresses are on the page [simulation](../simulation/README.md#strength).
+The bodies of both hands stay inside our limit with 100 N of grip. For Link that holds except for a small ring round one bearing seat in the front shell, about 17 % above it. With 50 N from the side at one fingertip the body of Rail stays inside. The body of Link stays at the limit up to about 70 mm of opening. Wide open its front shell is about 70 % above it, so stay at 25 N there. With 100 N from the side both are over the limit. Rail does not bend for good, but the front shell of Link can. The stresses are on the page [simulation](../simulation/README.md#strength).
 
-- **Look at the foot round the side screws** after every crash. White marks or a crack mean: print a new shell. In the calculation for Link other places go first in a crash from the side: the front shell beside its shoulder screw and the upper ends of the outer arms. Look there, too.
+- **Look at the foot round the side screws** after every crash. White marks or a crack mean: print a new shell. In the calculation for Link other places go first in a crash from the side: the front shell inside, in the corner between its shoulder screw and the bearing beside it, then the back shell beside the screws of the motor plate and the inner arms. Look there, too.
 - **The back shell of Link beside the screws of the motor plate** goes first when one finger alone gets the whole force, or when the hand runs into its end stops at full speed.
 - **The shells of Rail behind the rubber stops** come next, when both jaws hit the stops at full speed. The firmware slows down before the ends.
 - **Heat** makes everything weaker. Do not leave the hand in a hot car or on a heated bed.

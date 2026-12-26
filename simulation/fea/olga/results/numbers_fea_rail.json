@@ -1,22 +1,22 @@
 {
  "fea.rail_grip_100N_margin": [
-  1.0,
-  1
- ],
- "fea.rail_side_50N_margin": [
-  1.0,
-  1
- ],
- "fea.rail_side_100N_margin": [
   1.1,
   1
  ],
+ "fea.rail_side_50N_margin": [
+  1.1,
+  1
+ ],
+ "fea.rail_side_100N_margin": [
+  1.3,
+  1
+ ],
  "fea.rail_one_finger_100N_margin": [
-  1.0,
+  1.1,
   1
  ],
  "fea.rail_grip_70N_held_margin": [
-  0.6,
+  0.7,
   1
  ],
  "fea.rail_give_grip_50N_mm": [
