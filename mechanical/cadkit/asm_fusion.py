@@ -312,10 +312,11 @@ def unbuild():
     print('timeline', tl.count, 'top-level parts', d.rootComponent.occurrences.count)
 
 
-def swap(*names, show=70, old=None):
+def swap(*names, show=70, old=None, check=True):
     """puts the newest version of own parts into the finished assembly: builds the part, places it in its groups, takes the old one out.
     Joints and camera stay. Rolling the timeline closes the hand, so it is opened to `show` again at the end. For small changes while somebody looks at the model; a big change is better built fresh.
-    old: {new name: old name} when a part gets another name, also when one part becomes two"""
+    old: {new name: old name} when a part gets another name, also when one part becomes two.
+    check=False: when more parts follow, the last call checks"""
     import adsk.fusion
     from frames import mul
     root, tl = fx.design().rootComponent, fx.design().timeline
@@ -360,8 +361,39 @@ def swap(*names, show=70, old=None):
             raise RuntimeError(f'{n}: {put} new ones for {out} old ones')
         print('   swapped', n, put)
     place(show)
-    if errors(show, True) > 0.1:
+    if check and errors(show, True) > 0.1:
         raise RuntimeError('parts are not where the table says')
+
+
+def resettle():
+    """moves every part that stands elsewhere than the table says (after a change of the table, mostly bought parts) to its new place"""
+    from frames import mul
+    gf, n = T.groups(T.OPENINGS[0]), 0
+    for gname, o in _group_occ().items():
+        if gname not in gf or gname in ST:
+            continue
+        q = o.component.occurrences
+        have = [q.item(i) for i in range(q.count)]
+        want = [(p, mul(gf[gname], _local(p, f))) for g, p, f, _ in T.CH if g == gname]
+        for c in list(have):                                                  # those that are right first
+            i = next((i for i, (p, w) in enumerate(want) if p == c.component.name and _off(c.transform2, w) < 1e-3), None)
+            if i is not None:
+                want.pop(i)
+                have.remove(c)
+        for c in have:                                                        # the rest: a new one at the new place, the old one out
+            i = next((i for i, (p, w) in enumerate(want) if p == c.component.name), None)
+            if i is None:
+                raise RuntimeError(f'{c.component.name} is not in the table for {gname}')
+            comp, w = c.component, want.pop(i)[1]
+            new = q.addExistingComponent(comp, fx.matrix(*w))
+            if _off(new.transform2, w) > 1e-3:
+                raise RuntimeError('cannot place ' + comp.name)
+            new.isGroundToParent = True
+            c.deleteMe()
+            n += 1
+        if want:
+            raise RuntimeError('missing parts %s' % [p for p, _ in want])
+    print('   moved to a new place:', n)
 
 
 def lock_parts():
