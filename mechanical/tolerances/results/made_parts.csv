@@ -98,8 +98,8 @@ Rail,Spring Plug: thick core in the spring,as printed,-0.3 to 0.4,0.01,-0.56,0.3
 Rail,Spring Plug: thick core in the spring,after coupon,-0.3 to 0.4,0.01,-0.34,0.36,0.01,-0.243,0.257,0.019,0.0,0.019,4,0.08,"spring inside, 12.70 less two wires 64 %, thick core in the spring 36 %"
 Rail,Spring Plug: thin core in the spring,as printed,-0.3 to 0.4,-0.03,-0.6,0.34,-0.111,-0.431,0.205,4.66,0.0,4.66,4,17.38,"thin core in the spring 65 %, spring inside, 7.95 less two wires 35 %"
 Rail,Spring Plug: thin core in the spring,after coupon,-0.3 to 0.4,-0.03,-0.38,0.32,-0.03,-0.276,0.223,0.057,0.0,0.057,4,0.23,"spring inside, 7.95 less two wires 64 %, thin core in the spring 36 %"
-Rail,Stop Closed: thickness,as printed,4.15 to 4.45,4.4,4.25,4.55,4.4,4.248,4.551,0.0,15.836,15.836,1,15.84,thickness 100 %
-Rail,Stop Closed: thickness,after coupon,4.15 to 4.45,4.4,4.25,4.55,4.4,4.248,4.551,0.0,15.836,15.836,1,15.84,thickness 100 %
+Rail,Stop Closed: thickness,as printed,1.85 to 2.15,2.0,1.85,2.15,2.0,1.848,2.151,0.152,0.145,0.297,1,0.3,thickness 100 %
+Rail,Stop Closed: thickness,after coupon,1.85 to 2.15,2.0,1.85,2.15,2.0,1.848,2.151,0.152,0.145,0.297,1,0.3,thickness 100 %
 Rail,Stop Open: thickness,as printed,1.3 to 1.9,1.6,1.45,1.75,1.6,1.448,1.751,0.0,0.0,0.0,1,0.0,thickness 100 %
 Rail,Stop Open: thickness,after coupon,1.3 to 1.9,1.6,1.45,1.75,1.6,1.448,1.751,0.0,0.0,0.0,1,0.0,thickness 100 %
 Link,Cam Trial (tool): boss in the motor recess 15.0,as printed,0 to 0.25,0.1,-0.47,0.47,0.02,-0.298,0.33,42.965,1.663,44.628,1,44.63,"boss in the motor recess 15.0 65 %, recess of the motor 35 %"

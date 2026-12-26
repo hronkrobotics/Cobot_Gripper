@@ -12,7 +12,7 @@ shims,Drag of one jaw from errors and wipers,0.685,0.44,1.50 to 9.79,1.50 to 9.1
 shims,"Drag of one jaw from errors and wipers, rail with preload",17.295,10.48,2.75 to 15.60,2.69 to 14.82
 stop,"Closed stop, room left when the pads touch",0.019,0.0,0.08 to 0.95,0.28 to 1.15
 stop,"Closed stop, room for the full grip of 80 N",10.598,0.451,0.08 to 0.95,0.28 to 1.15
-stop,The same with a block of 29.9,0.128,6.601,0.00 to 0.80,-0.20 to 0.60
+stop,The same with a block of 29.9,0.128,0.577,0.00 to 0.80,-0.06 to 0.72
 fixed,"Closed stop, room left when the pads touch",0.019,5.098,0.08 to 0.95,-0.31 to 0.88
 fixed,"Closed stop, room for the full grip of 80 N",10.598,45.628,0.08 to 0.95,-0.31 to 0.88
 fixed,Middle of the closed fingers against the body,0.006,2.957,-0.39 to 0.39,-0.65 to 0.65

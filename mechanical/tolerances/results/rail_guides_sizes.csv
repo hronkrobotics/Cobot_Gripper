@@ -539,7 +539,7 @@
 "Most loaded corner of a block, rail with preload, with the changes",shim 2d,0.0,mm,-0.01,0.01,normal,0.0,,0.0,,our estimate: change: the four shims of one block show the same thickness on a caliper
 "Most loaded corner of a block, rail with preload, with the changes",play of the blocks,0.0,mm,0.0,0.0,uniform,0.0,,0.0,,preload: no play
 "Most loaded corner of a block, rail with preload, with the changes","play of the M3 threads, to each side",0.0,mm,0.01,0.097,uniform,0.0,,0.32,,"ISO 965, 6H 2.675 to 2.775 and 6g 2.580 to 2.655, from memory"
-"Closed stop, CAD before the small revision, our pages today",layers of the stop,0.05000000000000515,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Closed stop, CAD before the small revision, our pages today",layers of the stop,0.05000000000000515,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Closed stop, CAD before the small revision, our pages today",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,1.0,scale,9.44,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Closed stop, CAD before the small revision, our pages today",gear off its place,0.0,mm,-0.1,0.1,normal,0.0,,1.55,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Closed stop, CAD before the small revision, our pages today",end wall R,0.0,mm,-0.08,0.08,normal,-0.5,,0.77,print_face_tuned,half of print_xy_tuned
@@ -566,7 +566,7 @@
 "Closed stop, CAD before the small revision, our pages today","finger L, key to pad face",0.0,mm,-0.15,0.15,normal,0.5,,2.88,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13)
 "Closed stop, CAD before the small revision, our pages today",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.3,,5.9 in 6.05
 "Closed stop, CAD before the small revision, our pages today","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,12.33,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Closed stop, room left when the pads touch, as printed",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Closed stop, room left when the pads touch, as printed",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Closed stop, room left when the pads touch, as printed",shrinkage of the shells,0.0,mm,-0.302,0.0,skewed,1.0,scale,10.19,print_scale_raw,"our estimate from Polymaker PET-CF17 (-0.15 % on 40 mm, one part) and the 0.4 % limit of bom/fit"
 "Closed stop, room left when the pads touch, as printed",gear off its place,0.0,mm,-0.1,0.1,normal,0.0,,1.28,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Closed stop, room left when the pads touch, as printed",end wall R,0.0,mm,-0.09,0.19,skewed,-0.5,,2.05,print_face_raw,half of print_xy_raw
@@ -593,7 +593,7 @@
 "Closed stop, room left when the pads touch, as printed","finger L, key to pad face",0.0,mm,-0.17,0.37,skewed,0.5,,7.92,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)"
 "Closed stop, room left when the pads touch, as printed",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,1.89,,5.9 in 6.05
 "Closed stop, room left when the pads touch, as printed","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,10.32,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Closed stop, room left when the pads touch, our pages today",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Closed stop, room left when the pads touch, our pages today",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Closed stop, room left when the pads touch, our pages today",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,1.0,scale,9.44,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Closed stop, room left when the pads touch, our pages today",gear off its place,0.0,mm,-0.1,0.1,normal,0.0,,1.55,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Closed stop, room left when the pads touch, our pages today",end wall R,0.0,mm,-0.08,0.08,normal,-0.5,,0.77,print_face_tuned,half of print_xy_tuned
@@ -620,7 +620,7 @@
 "Closed stop, room left when the pads touch, our pages today","finger L, key to pad face",0.0,mm,-0.15,0.15,normal,0.5,,2.88,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13)
 "Closed stop, room left when the pads touch, our pages today",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.3,,5.9 in 6.05
 "Closed stop, room left when the pads touch, our pages today","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,12.33,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Closed stop, room left when the pads touch, with the changes",layers of the stop,2.6645352591003757e-15,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Closed stop, room left when the pads touch, with the changes",layers of the stop,0.0,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Closed stop, room left when the pads touch, with the changes",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,1.0,scale,9.62,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Closed stop, room left when the pads touch, with the changes",gear off its place,0.0,mm,-0.1,0.1,normal,0.0,,1.82,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Closed stop, room left when the pads touch, with the changes",end wall R,0.0,mm,-0.08,0.08,normal,-0.5,,0.8,print_face_tuned,half of print_xy_tuned
@@ -647,7 +647,7 @@
 "Closed stop, room left when the pads touch, with the changes","finger L, key to pad face",0.0,mm,-0.15,0.15,normal,0.5,,2.91,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13)
 "Closed stop, room left when the pads touch, with the changes",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.36,,5.9 in 6.05
 "Closed stop, room left when the pads touch, with the changes","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,12.51,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Closed stop, room for the full grip of 80 N, as printed",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Closed stop, room for the full grip of 80 N, as printed",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Closed stop, room for the full grip of 80 N, as printed",shrinkage of the shells,0.0,mm,-0.302,0.0,skewed,1.0,scale,10.19,print_scale_raw,"our estimate from Polymaker PET-CF17 (-0.15 % on 40 mm, one part) and the 0.4 % limit of bom/fit"
 "Closed stop, room for the full grip of 80 N, as printed",gear off its place,0.0,mm,-0.1,0.1,normal,0.0,,1.28,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Closed stop, room for the full grip of 80 N, as printed",end wall R,0.0,mm,-0.09,0.19,skewed,-0.5,,2.05,print_face_raw,half of print_xy_raw
@@ -674,7 +674,7 @@
 "Closed stop, room for the full grip of 80 N, as printed","finger L, key to pad face",0.0,mm,-0.17,0.37,skewed,0.5,,7.92,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)"
 "Closed stop, room for the full grip of 80 N, as printed",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,1.89,,5.9 in 6.05
 "Closed stop, room for the full grip of 80 N, as printed","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,10.32,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Closed stop, room for the full grip of 80 N, our pages today",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Closed stop, room for the full grip of 80 N, our pages today",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Closed stop, room for the full grip of 80 N, our pages today",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,1.0,scale,9.44,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Closed stop, room for the full grip of 80 N, our pages today",gear off its place,0.0,mm,-0.1,0.1,normal,0.0,,1.55,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Closed stop, room for the full grip of 80 N, our pages today",end wall R,0.0,mm,-0.08,0.08,normal,-0.5,,0.77,print_face_tuned,half of print_xy_tuned
@@ -701,7 +701,7 @@
 "Closed stop, room for the full grip of 80 N, our pages today","finger L, key to pad face",0.0,mm,-0.15,0.15,normal,0.5,,2.88,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13)
 "Closed stop, room for the full grip of 80 N, our pages today",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.3,,5.9 in 6.05
 "Closed stop, room for the full grip of 80 N, our pages today","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,12.33,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Closed stop, room for the full grip of 80 N, with the changes",layers of the stop,2.6645352591003757e-15,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Closed stop, room for the full grip of 80 N, with the changes",layers of the stop,0.0,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Closed stop, room for the full grip of 80 N, with the changes",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,1.0,scale,9.62,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Closed stop, room for the full grip of 80 N, with the changes",gear off its place,0.0,mm,-0.1,0.1,normal,0.0,,1.82,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Closed stop, room for the full grip of 80 N, with the changes",end wall R,0.0,mm,-0.08,0.08,normal,-0.5,,0.8,print_face_tuned,half of print_xy_tuned
@@ -728,7 +728,7 @@
 "Closed stop, room for the full grip of 80 N, with the changes","finger L, key to pad face",0.0,mm,-0.15,0.15,normal,0.5,,2.91,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13)
 "Closed stop, room for the full grip of 80 N, with the changes",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.36,,5.9 in 6.05
 "Closed stop, room for the full grip of 80 N, with the changes","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,12.51,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Middle of the closed fingers against the body, as printed",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,0.0,,0.01,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Middle of the closed fingers against the body, as printed",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,0.0,,0.01,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Middle of the closed fingers against the body, as printed",shrinkage of the shells,0.0,mm,-0.302,0.0,skewed,0.0,scale,0.0,print_scale_raw,"our estimate from Polymaker PET-CF17 (-0.15 % on 40 mm, one part) and the 0.4 % limit of bom/fit"
 "Middle of the closed fingers against the body, as printed",gear off its place,0.0,mm,-0.1,0.1,normal,1.0,,4.31,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Middle of the closed fingers against the body, as printed",end wall R,0.0,mm,-0.09,0.19,skewed,0.5,,2.24,print_face_raw,half of print_xy_raw
@@ -755,7 +755,7 @@
 "Middle of the closed fingers against the body, as printed","finger L, key to pad face",0.0,mm,-0.17,0.37,skewed,0.5,,9.79,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)"
 "Middle of the closed fingers against the body, as printed",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.24,,5.9 in 6.05
 "Middle of the closed fingers against the body, as printed","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,11.86,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Middle of the closed fingers against the body, our pages today",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,0.0,,0.01,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Middle of the closed fingers against the body, our pages today",layers of the stop,-0.09999999999998899,mm,-0.001,0.001,uniform,0.0,,0.01,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Middle of the closed fingers against the body, our pages today",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,0.0,scale,0.0,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Middle of the closed fingers against the body, our pages today",gear off its place,0.0,mm,-0.1,0.1,normal,1.0,,5.15,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Middle of the closed fingers against the body, our pages today",end wall R,0.0,mm,-0.08,0.08,normal,0.5,,0.89,print_face_tuned,half of print_xy_tuned
@@ -782,7 +782,7 @@
 "Middle of the closed fingers against the body, our pages today","finger L, key to pad face",0.0,mm,-0.15,0.15,normal,0.5,,3.58,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13)
 "Middle of the closed fingers against the body, our pages today",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.67,,5.9 in 6.05
 "Middle of the closed fingers against the body, our pages today","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,14.16,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Middle of the closed fingers against the body, with the changes",layers of the stop,2.6645352591003757e-15,mm,-0.001,0.001,uniform,0.0,,0.01,,"whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md"
+"Middle of the closed fingers against the body, with the changes",layers of the stop,0.0,mm,-0.001,0.001,uniform,0.0,,0.01,,"whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0"
 "Middle of the closed fingers against the body, with the changes",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,0.0,scale,0.0,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Middle of the closed fingers against the body, with the changes",gear off its place,0.0,mm,-0.1,0.1,normal,1.0,,5.65,,"our estimate: friction of the loose plate, rubber not squeezed alike"
 "Middle of the closed fingers against the body, with the changes",end wall R,0.0,mm,-0.08,0.08,normal,0.5,,0.97,print_face_tuned,half of print_xy_tuned
@@ -810,7 +810,7 @@
 "Middle of the closed fingers against the body, with the changes",key L in its groove,0.0,mm,-0.075,0.075,uniform,0.5,,2.56,,5.9 in 6.05
 "Middle of the closed fingers against the body, with the changes","pad L, thickness",0.0,mm,-0.3,0.3,normal,0.5,,13.45,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "Block to the closed corner, no fingers, as printed",block to the thick corner at the stop,1.0500000000000114,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py, params_body.py CORNER_X"
-"Block to the closed corner, no fingers, as printed",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 comes out as 4.4"
+"Block to the closed corner, no fingers, as printed",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 came out as 4.4"
 "Block to the closed corner, no fingers, as printed",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,4.68,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
 "Block to the closed corner, no fingers, as printed",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,56.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "Block to the closed corner, no fingers, as printed",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.25,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
@@ -818,7 +818,7 @@
 "Block to the closed corner, no fingers, as printed",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.62,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
 "Block to the closed corner, no fingers, as printed",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.25,,our estimate: plastic caps
 "Block to the closed corner, no fingers, our pages today",block to the thick corner at the stop,1.0500000000000114,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py, params_body.py CORNER_X"
-"Block to the closed corner, no fingers, our pages today",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 comes out as 4.4"
+"Block to the closed corner, no fingers, our pages today",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 came out as 4.4"
 "Block to the closed corner, no fingers, our pages today",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,4.68,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
 "Block to the closed corner, no fingers, our pages today",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,56.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "Block to the closed corner, no fingers, our pages today",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.25,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
@@ -826,15 +826,15 @@
 "Block to the closed corner, no fingers, our pages today",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.62,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
 "Block to the closed corner, no fingers, our pages today",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.25,,our estimate: plastic caps
 "Block to the closed corner, no fingers, with the changes",block to the thick corner at the stop,1.5499999999999972,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py, params_body.py CORNER_X"
-"Block to the closed corner, no fingers, with the changes",layers of the stop,-2.6645352591003757e-15,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 comes out as 4.4"
-"Block to the closed corner, no fingers, with the changes",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,4.68,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
-"Block to the closed corner, no fingers, with the changes",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,56.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Block to the closed corner, no fingers, with the changes",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.25,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
-"Block to the closed corner, no fingers, with the changes","jaw, far end to the holes of the block",0.0,mm,-0.2,0.2,normal,-1.0,,24.98,cnc_m_30,JLCCNC default: ISO 2768 class m
-"Block to the closed corner, no fingers, with the changes",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.62,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
-"Block to the closed corner, no fingers, with the changes",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.25,,our estimate: plastic caps
+"Block to the closed corner, no fingers, with the changes",layers of the stop,0.0,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 came out as 4.4"
+"Block to the closed corner, no fingers, with the changes",rubber squeezed,-0.12,mm,-0.03,0.03,uniform,1.0,,1.74,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
+"Block to the closed corner, no fingers, with the changes",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,57.95,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
+"Block to the closed corner, no fingers, with the changes",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.44,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
+"Block to the closed corner, no fingers, with the changes","jaw, far end to the holes of the block",0.0,mm,-0.2,0.2,normal,-1.0,,25.76,cnc_m_30,JLCCNC default: ISO 2768 class m
+"Block to the closed corner, no fingers, with the changes",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.67,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
+"Block to the closed corner, no fingers, with the changes",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.44,,our estimate: plastic caps
 "The same with a block of 29.9, as printed",block to the thick corner at the stop,0.5500000000000114,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py, params_body.py CORNER_X"
-"The same with a block of 29.9, as printed",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 comes out as 4.4"
+"The same with a block of 29.9, as printed",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 came out as 4.4"
 "The same with a block of 29.9, as printed",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,4.68,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
 "The same with a block of 29.9, as printed",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,56.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "The same with a block of 29.9, as printed",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.25,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
@@ -842,7 +842,7 @@
 "The same with a block of 29.9, as printed",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.62,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
 "The same with a block of 29.9, as printed",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.25,,our estimate: plastic caps
 "The same with a block of 29.9, our pages today",block to the thick corner at the stop,0.5500000000000114,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py, params_body.py CORNER_X"
-"The same with a block of 29.9, our pages today",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 comes out as 4.4"
+"The same with a block of 29.9, our pages today",layers of the stop,0.09999999999998899,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 came out as 4.4"
 "The same with a block of 29.9, our pages today",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,4.68,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
 "The same with a block of 29.9, our pages today",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,56.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "The same with a block of 29.9, our pages today",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.25,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
@@ -850,34 +850,34 @@
 "The same with a block of 29.9, our pages today",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.62,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
 "The same with a block of 29.9, our pages today",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.25,,our estimate: plastic caps
 "The same with a block of 29.9, with the changes",block to the thick corner at the stop,1.0499999999999972,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py, params_body.py CORNER_X"
-"The same with a block of 29.9, with the changes",layers of the stop,-2.6645352591003757e-15,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 comes out as 4.4"
-"The same with a block of 29.9, with the changes",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,4.68,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
-"The same with a block of 29.9, with the changes",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,56.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"The same with a block of 29.9, with the changes",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.25,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
-"The same with a block of 29.9, with the changes","jaw, far end to the holes of the block",0.0,mm,-0.2,0.2,normal,-1.0,,24.98,cnc_m_30,JLCCNC default: ISO 2768 class m
-"The same with a block of 29.9, with the changes",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.62,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
-"The same with a block of 29.9, with the changes",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.25,,our estimate: plastic caps
+"The same with a block of 29.9, with the changes",layers of the stop,0.0,mm,-0.001,0.001,uniform,1.0,,0.0,,"whole layers, 4.3 came out as 4.4"
+"The same with a block of 29.9, with the changes",rubber squeezed,-0.12,mm,-0.03,0.03,uniform,1.0,,1.74,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
+"The same with a block of 29.9, with the changes",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,57.95,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
+"The same with a block of 29.9, with the changes",corner against the end wall,0.0,mm,-0.1,0.1,normal,1.0,,6.44,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
+"The same with a block of 29.9, with the changes","jaw, far end to the holes of the block",0.0,mm,-0.2,0.2,normal,-1.0,,25.76,cnc_m_30,JLCCNC default: ISO 2768 class m
+"The same with a block of 29.9, with the changes",jaw on the block,0.0,mm,-0.051,0.051,normal,1.0,,1.67,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none
+"The same with a block of 29.9, with the changes",length of the block,0.0,mm,-0.2,0.2,normal,0.5,,6.44,,our estimate: plastic caps
 "Far end of the rack to the closed end wall, no fingers, as printed",rack to the wall at the stop,1.3424808105122796,mm,-0.001,0.001,uniform,1.0,,0.0,,params.py
-"Far end of the rack to the closed end wall, no fingers, as printed",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,1.62,,our estimate: see the block
+"Far end of the rack to the closed end wall, no fingers, as printed",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,1.62,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
 "Far end of the rack to the closed end wall, no fingers, as printed",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,19.47,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "Far end of the rack to the closed end wall, no fingers, as printed",wall beside the rubber,0.0,mm,-0.1,0.1,normal,1.0,,2.16,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
 "Far end of the rack to the closed end wall, no fingers, as printed","jaw, far end to the threads of the rack",0.0,mm,-0.2,0.2,normal,1.0,,8.65,cnc_m_30,JLCCNC default: ISO 2768 class m
 "Far end of the rack to the closed end wall, no fingers, as printed",rack on its screws,0.0,mm,-0.29,0.29,uniform,-1.0,,54.57,,hole 3.5 on M3 2.92
 "Far end of the rack to the closed end wall, no fingers, as printed","rack, holes to its end",0.0,mm,-0.25,0.25,normal,1.0,,13.52,,our estimate: JLCMC states nothing
 "Far end of the rack to the closed end wall, no fingers, our pages today",rack to the wall at the stop,1.3424808105122796,mm,-0.001,0.001,uniform,1.0,,0.0,,params.py
-"Far end of the rack to the closed end wall, no fingers, our pages today",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,1.62,,our estimate: see the block
+"Far end of the rack to the closed end wall, no fingers, our pages today",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,1.62,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
 "Far end of the rack to the closed end wall, no fingers, our pages today",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,19.47,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "Far end of the rack to the closed end wall, no fingers, our pages today",wall beside the rubber,0.0,mm,-0.1,0.1,normal,1.0,,2.16,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
 "Far end of the rack to the closed end wall, no fingers, our pages today","jaw, far end to the threads of the rack",0.0,mm,-0.2,0.2,normal,1.0,,8.65,cnc_m_30,JLCCNC default: ISO 2768 class m
 "Far end of the rack to the closed end wall, no fingers, our pages today",rack on its screws,0.0,mm,-0.29,0.29,uniform,-1.0,,54.57,,hole 3.5 on M3 2.92
 "Far end of the rack to the closed end wall, no fingers, our pages today","rack, holes to its end",0.0,mm,-0.25,0.25,normal,1.0,,13.52,,our estimate: JLCMC states nothing
-"Far end of the rack to the closed end wall, no fingers, with the changes",rack to the wall at the stop,1.1424808105122795,mm,-0.001,0.001,uniform,1.0,,0.0,,params.py
-"Far end of the rack to the closed end wall, no fingers, with the changes",rubber squeezed,-0.25,mm,-0.05,0.05,uniform,1.0,,3.45,,our estimate: see the block
-"Far end of the rack to the closed end wall, no fingers, with the changes",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,41.38,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
-"Far end of the rack to the closed end wall, no fingers, with the changes",wall beside the rubber,0.0,mm,-0.1,0.1,normal,1.0,,4.6,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
-"Far end of the rack to the closed end wall, no fingers, with the changes","jaw, far end to the threads of the rack",0.0,mm,-0.2,0.2,normal,1.0,,18.39,cnc_m_30,JLCCNC default: ISO 2768 class m
-"Far end of the rack to the closed end wall, no fingers, with the changes",rack on its screws,0.24,mm,-0.05,0.05,uniform,-1.0,,3.45,,"rack pushed against its screws, hole 3.5 on M3 2.92"
-"Far end of the rack to the closed end wall, no fingers, with the changes","rack, holes to its end",0.0,mm,-0.25,0.25,normal,1.0,,28.74,,our estimate: JLCMC states nothing
+"Far end of the rack to the closed end wall, no fingers, with the changes",rack to the wall at the stop,1.1424808105122821,mm,-0.001,0.001,uniform,1.0,,0.0,,params.py
+"Far end of the rack to the closed end wall, no fingers, with the changes",rubber squeezed,-0.12,mm,-0.03,0.03,uniform,1.0,,1.27,,"our estimate: 95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()"
+"Far end of the rack to the closed end wall, no fingers, with the changes",rubber stop,0.0,mm,-0.3,0.3,normal,1.0,,42.31,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
+"Far end of the rack to the closed end wall, no fingers, with the changes",wall beside the rubber,0.0,mm,-0.1,0.1,normal,1.0,,4.7,print_pos,our estimate from X1-Carbon (sizes 94 to 186 mm within about +/-0.1) and Onyx (distances 2.5 to 12.5: 0.065 mean absolute error). No published hole position for a desktop printer found
+"Far end of the rack to the closed end wall, no fingers, with the changes","jaw, far end to the threads of the rack",0.0,mm,-0.2,0.2,normal,1.0,,18.81,cnc_m_30,JLCCNC default: ISO 2768 class m
+"Far end of the rack to the closed end wall, no fingers, with the changes",rack on its screws,0.24,mm,-0.05,0.05,uniform,-1.0,,3.53,,"rack pushed against its screws, hole 3.5 on M3 2.92"
+"Far end of the rack to the closed end wall, no fingers, with the changes","rack, holes to its end",0.0,mm,-0.25,0.25,normal,1.0,,29.38,,our estimate: JLCMC states nothing
 "Opening at the open stop, as printed","drawn room at 140, rubber in whole layers",0.25751918948772357,mm,-0.001,0.001,uniform,2.0,,0.02,,params.py
 "Opening at the open stop, as printed",shrinkage of the shells,0.0,mm,-0.3052,0.0,skewed,2.0,scale,5.52,print_scale_raw,"our estimate from Polymaker PET-CF17 (-0.15 % on 40 mm, one part) and the 0.4 % limit of bom/fit"
 "Opening at the open stop, as printed",gear off its place,0.0,mm,-0.24,0.24,normal,0.0,,0.63,,"friction 0.10 and the two closed stops: rubber 0.3, wall 0.08, jaw length 0.3 on each side, half of the difference, as squares, cut at the play of 0.3"
@@ -1358,7 +1358,7 @@
 "Finger seat beside the screw heads of the other jaw, with the changes",jaw plate,0.0,mm,-0.05,0.05,normal,-1.0,,0.91,,drawing: 5.2 +/-0.05
 "Finger seat beside the screw heads of the other jaw, with the changes",countersink too small or too large,0.0,mm,-0.3,0.3,normal,0.5,,8.2,csk_width,PCBWay +/-0.3. JLCCNC gives none
 "Finger seat beside the screw heads of the other jaw, with the changes",rail seat bent,0.0,mm,-0.1,0.1,normal,1.0,,3.64,,"print_flat_150, both signs"
-"Metal finger seats apart on the closed stops, no fingers, as printed",gap in the CAD,1.3000000000000007,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py SEAT_X0, rubber squeezed by 0.25"
+"Metal finger seats apart on the closed stops, no fingers, as printed",gap in the CAD,1.3000000000000007,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py SEAT_X0, rubber squeezed"
 "Metal finger seats apart on the closed stops, no fingers, as printed",shrinkage of the shells,0.0,mm,-0.302,0.0,skewed,-2.0,scale,18.24,print_scale_raw,"our estimate from Polymaker PET-CF17 (-0.15 % on 40 mm, one part) and the 0.4 % limit of bom/fit"
 "Metal finger seats apart on the closed stops, no fingers, as printed",end wall R,0.0,mm,-0.09,0.19,skewed,1.0,,3.92,print_face_raw,half of print_xy_raw
 "Metal finger seats apart on the closed stops, no fingers, as printed",rubber stop R,0.0,mm,-0.3,0.3,normal,1.0,,18.0,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
@@ -1368,7 +1368,7 @@
 "Metal finger seats apart on the closed stops, no fingers, as printed",rubber stop L,0.0,mm,-0.3,0.3,normal,1.0,,18.0,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "Metal finger seats apart on the closed stops, no fingers, as printed",glue under stop L,0.0,mm,-0.08,0.0,uniform,1.0,,0.96,,"glue_film 0.02 to 0.10, drawn 0.10"
 "Metal finger seats apart on the closed stops, no fingers, as printed","jaw L, far end to the edge of the seat",0.0,mm,-0.3,0.3,normal,1.0,,18.0,cnc_m_120,JLCCNC default: ISO 2768 class m
-"Metal finger seats apart on the closed stops, no fingers, our pages today",gap in the CAD,1.3000000000000007,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py SEAT_X0, rubber squeezed by 0.25"
+"Metal finger seats apart on the closed stops, no fingers, our pages today",gap in the CAD,1.3000000000000007,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py SEAT_X0, rubber squeezed"
 "Metal finger seats apart on the closed stops, no fingers, our pages today",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,-2.0,scale,15.44,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Metal finger seats apart on the closed stops, no fingers, our pages today",end wall R,0.0,mm,-0.08,0.08,normal,1.0,,1.42,print_face_tuned,half of print_xy_tuned
 "Metal finger seats apart on the closed stops, no fingers, our pages today",rubber stop R,0.0,mm,-0.3,0.3,normal,1.0,,19.9,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
@@ -1378,7 +1378,7 @@
 "Metal finger seats apart on the closed stops, no fingers, our pages today",rubber stop L,0.0,mm,-0.3,0.3,normal,1.0,,19.9,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
 "Metal finger seats apart on the closed stops, no fingers, our pages today",glue under stop L,0.0,mm,-0.08,0.0,uniform,1.0,,1.06,,"glue_film 0.02 to 0.10, drawn 0.10"
 "Metal finger seats apart on the closed stops, no fingers, our pages today","jaw L, far end to the edge of the seat",0.0,mm,-0.3,0.3,normal,1.0,,19.9,cnc_m_120,JLCCNC default: ISO 2768 class m
-"Metal finger seats apart on the closed stops, no fingers, with the changes",gap in the CAD,0.9000000000000004,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py SEAT_X0, rubber squeezed by 0.25"
+"Metal finger seats apart on the closed stops, no fingers, with the changes",gap in the CAD,1.1600000000000057,mm,-0.001,0.001,uniform,1.0,,0.0,,"params.py SEAT_X0, rubber squeezed"
 "Metal finger seats apart on the closed stops, no fingers, with the changes",shrinkage of the shells,0.0,mm,-0.2265,0.03775,skewed,-2.0,scale,15.44,print_scale_tuned,our estimate from PRINT.md line 167 (scale only when more than 0.3 mm short on 100) and the Length Bar rule 139.75
 "Metal finger seats apart on the closed stops, no fingers, with the changes",end wall R,0.0,mm,-0.08,0.08,normal,1.0,,1.42,print_face_tuned,half of print_xy_tuned
 "Metal finger seats apart on the closed stops, no fingers, with the changes",rubber stop R,0.0,mm,-0.3,0.3,normal,1.0,,19.9,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)
@@ -1423,7 +1423,7 @@
 "Far end of the jaw to the shoulder, our pages today","jaw, corner cut",0.0,mm,-0.1,0.1,normal,-1.0,,11.71,cnc_m_6,JLCCNC default: ISO 2768 class m
 "Far end of the jaw to the shoulder, our pages today","jaw, hole rows to the top",0.0,mm,-0.2,0.2,normal,-0.70711,,23.42,cnc_m_30,JLCCNC default: ISO 2768 class m
 "Far end of the jaw to the shoulder, our pages today",side size of the block,0.0,mm,-0.04,0.04,normal,-0.70711,,0.94,rail_side,"HIWIN table 3.87, class C"
-"Far end of the jaw to the shoulder, with the changes",gap in the CAD at this travel,0.6055456351737014,mm,-0.001,0.001,uniform,1.0,,0.0,,params_body.py HAUNCH: 0.8 at 0.9 of travel past closed
+"Far end of the jaw to the shoulder, with the changes",gap in the CAD at this travel,0.6974695167279528,mm,-0.001,0.001,uniform,1.0,,0.0,,params_body.py HAUNCH: 0.8 at 0.9 of travel past closed
 "Far end of the jaw to the shoulder, with the changes",filled corner,0.0,mm,-0.08,0.08,normal,-1.0,,7.49,print_face_tuned,half of print_xy_tuned
 "Far end of the jaw to the shoulder, with the changes",groove wall,0.0,mm,-0.08,0.08,normal,0.70711,,3.75,print_face_tuned,half of print_xy_tuned
 "Far end of the jaw to the shoulder, with the changes",rubber stop,0.0,mm,-0.3,0.3,normal,0.70711,,52.69,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %)

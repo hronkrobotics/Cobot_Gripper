@@ -29,9 +29,9 @@ Need and results are in mm, drag in N, load in percent of the static load of the
 | Closed stop, room left when the pads touch | 0 or more | 0.60 | 0.06 to 1.01 (0.03) | 0.08 to 0.95 (0.02) | 0.30 to 1.16 (under 0.01) | -1.31 to 1.97 | pad L, thickness 12 %, pad R, thickness 12 % | Fits |
 | Closed stop, room for the full grip of 80 N | 0.34 or more | 0.60 | 0.06 to 1.01 (11) | 0.08 to 0.95 (11) | 0.30 to 1.16 (0.37) | -1.31 to 1.97 | pad L, thickness 12 %, pad R, thickness 12 % | Tight, check it |
 | Middle of the closed fingers against the body | -0.5 to 0.5 | 0.00 | -0.43 to 0.43 (0.04) | -0.39 to 0.39 (under 0.01) | -0.40 to 0.40 (0.01) | -1.40 to 1.40 | pad L, thickness 14 %, pad R, thickness 14 % | Fits |
-| Block to the closed corner, no fingers | 0 or more | 0.90 | 0.50 to 1.30 (under 0.01) | 0.50 to 1.30 (under 0.01) | 0.90 to 1.70 (under 0.01) | 0.10 to 1.70 | rubber stop 56 %, jaw, far end to the holes of the block 25 % | Fits |
-| The same with a block of 29.9 | 0 or more | 0.40 | 0.00 to 0.80 (0.13) | 0.00 to 0.80 (0.13) | 0.40 to 1.20 (under 0.01) | -0.40 to 1.20 | rubber stop 56 %, jaw, far end to the holes of the block 25 % | Fits |
-| Far end of the rack to the closed end wall, no fingers | 0 or more | 1.09 | 0.47 to 1.72 (under 0.01) | 0.47 to 1.72 (under 0.01) | 0.18 to 1.12 (under 0.01) | -0.10 to 2.28 | rack on its screws 55 %, rubber stop 19 % | Fits |
+| Block to the closed corner, no fingers | 0 or more | 0.90 | 0.50 to 1.30 (under 0.01) | 0.50 to 1.30 (under 0.01) | 1.04 to 1.82 (under 0.01) | 0.10 to 1.70 | rubber stop 56 %, jaw, far end to the holes of the block 25 % | Fits |
+| The same with a block of 29.9 | 0 or more | 0.40 | 0.00 to 0.80 (0.13) | 0.00 to 0.80 (0.13) | 0.54 to 1.32 (under 0.01) | -0.40 to 1.20 | rubber stop 56 %, jaw, far end to the holes of the block 25 % | Fits |
+| Far end of the rack to the closed end wall, no fingers | 0 or more | 1.09 | 0.47 to 1.72 (under 0.01) | 0.47 to 1.72 (under 0.01) | 0.32 to 1.24 (under 0.01) | -0.10 to 2.28 | rack on its screws 55 %, rubber stop 19 % | Fits |
 | Opening at the open stop | 140 or more | 140.52 | 138.50 to 141.02 (70) | 138.87 to 141.24 (45) | 139.60 to 141.50 (3) | 136.54 to 143.63 | rack L on its screws 17 %, rack R on its screws 17 % | Tight, check it |
 | Pads parallel, air at the tips | -0.5 to 0.5 | 0.00 | -0.50 to 0.50 (0.26) | -0.43 to 0.43 (0.05) | -0.39 to 0.39 (0.01) | -1.41 to 1.41 | printer not square 36 %, jaw R, hole rows of the two blocks 13 % | Fits |
 | Pads parallel across their width of 27 | -0.3 to 0.3 | 0.00 | -0.30 to 0.30 (0.34) | -0.30 to 0.30 (0.31) | -0.30 to 0.30 (0.31) | -0.43 to 0.43 | key R loose in the groove 48 %, key L loose in the groove 48 % | Tight, check it |
@@ -49,9 +49,9 @@ Need and results are in mm, drag in N, load in percent of the static load of the
 | Top of the nose below the deck | 0 or more | 0.47 | 0.09 to 1.18 (0.03) | -0.10 to 0.75 (1) | -0.02 to 0.77 (0.21) | -0.68 to 1.33 | deck not flat 34 %, jaw, hole rows to the nose screws 20 % | Fits |
 | Round corner of the jaw beside the edge of the deck | 0.1 or more | 0.53 | 0.08 to 0.96 (0.25) | 0.22 to 1.08 (under 0.01) | 0.22 to 1.04 (under 0.01) | -0.26 to 1.60 | deck to one side in its slot 60 %, shell, seat to the parting line 16 % | Fits |
 | Finger seat beside the screw heads of the other jaw | 0.1 or more | 1.20 | 0.58 to 2.01 (under 0.01) | 0.78 to 1.83 (under 0.01) | 0.78 to 1.83 (under 0.01) | -0.08 to 2.78 | jaw, back of the plate to the edge of the seat 33 %, shell R, parting line to the bed 18 % | Fits |
-| Metal finger seats apart on the closed stops, no fingers | 0 or more | 1.30 | 0.84 to 2.24 (under 0.01) | 0.73 to 2.07 (under 0.01) | 0.33 to 1.67 (under 0.01) | -0.30 to 3.11 | rubber stop R 20 %, jaw R, far end to the edge of the seat 20 % | Fits |
+| Metal finger seats apart on the closed stops, no fingers | 0 or more | 1.30 | 0.84 to 2.24 (under 0.01) | 0.73 to 2.07 (under 0.01) | 0.59 to 1.93 (under 0.01) | -0.30 to 3.11 | rubber stop R 20 %, jaw R, far end to the edge of the seat 20 % | Fits |
 | Block of 29.9 to the corner at the open stop | 0 or more | 1.44 | 0.88 to 2.00 (under 0.01) | 0.88 to 2.00 (under 0.01) | 0.81 to 1.59 (under 0.01) | 0.35 to 2.53 | rack on its screws 64 %, rack length and place 16 % | Fits |
-| Far end of the jaw to the shoulder | 0.1 or more | 0.68 | 0.43 to 1.08 (under 0.01) | 0.38 to 0.97 (under 0.01) | 0.31 to 0.90 (under 0.01) | 0.06 to 1.30 | rubber stop 53 %, jaw, hole rows to the top 23 % | Fits |
+| Far end of the jaw to the shoulder | 0.1 or more | 0.68 | 0.43 to 1.08 (under 0.01) | 0.38 to 0.97 (under 0.01) | 0.41 to 0.99 (under 0.01) | 0.06 to 1.30 | rubber stop 53 %, jaw, hole rows to the top 23 % | Fits |
 | Three rack screws start | 0 or more | 0.29 | 0.10 to 0.29 (under 0.01) | 0.10 to 0.29 (under 0.01) | 0.19 to 0.29 (under 0.01) | -0.02 to 0.29 | thread 1 in the jaw 14 %, thread 2 in the jaw 13 % | Fits |
 | Four countersunk heads of one block seat | 0 or more | 0.10 | -0.03 to 0.17 (1) | -0.03 to 0.17 (1) | 0.03 to 0.18 (under 0.01) | -0.29 to 0.20 | play of the M3 threads 51 %, cone 2 z 3 % | Fits |
 
@@ -91,8 +91,8 @@ After the ruler check the seat is no longer the main cause. The countersunk hole
 
 | Change | Alone it brings | Where |
 |---|---|---|
-| Closed stop at -71.20, rubber 4.2 thick | Full grip: 11 to 0.45 of 100 outside. 4.3 is half a layer off and prints as 4.4 | rail/params.py |
-| Thick corner of the closed end wall 0.6 farther out | Block of 29.9: 0.13 to under 0.01 of 100 outside. With the thinner stop alone it would be 7 | rail/params_body.py |
+| Closed stop at -71.20. The wall behind it is 2.2 thicker now, so the rubber is 2.0 thick, 10 full layers | Full grip: 11 to 0.45 of 100 outside. The old 4.3 was half a layer off and printed as 4.4 | rail/params.py |
+| Thick corner of the closed end wall 0.6 farther out | Block of 29.9: 0.13 to under 0.01 of 100 outside. With the thinner stop alone it would be 0.58 | rail/params_body.py |
 | Rail groove 0.8 longer, only at the end with the window | Rail end: 0.42 to 0.11 of 100 outside, and all rails inside the HIWIN limits fit. The wall behind the closed stop stays as it is | rail/params_body.py, parts_body.py |
 | Note on the Jaw drawing: the four holes of one block +/-0.1 to each other, their middle 11.1 +/-0.1 below the finger seat | Blocks whose heads do not seat: 1 to under 0.01 of 100 outside. Drag with preload: 17 to 11 of 100 outside. Height of the fingertips: 3 to 0.78 of 100 outside | rail/table.py |
 | Four shims of the same thickness under each block, picked with a caliper | Drag with preload: 17 to 10 of 100 outside | build steps |
@@ -112,7 +112,7 @@ Not needed: a tighter mark on the three rack threads. All three screws start in 
 6. Before the gear goes in, pull each jaw along its rail with a luggage scale. Up to 5 N is good (our estimate, 7.9 is the limit of the trial). More: loosen the eight screws, look for the seat, the shims or a head that does not seat.
 7. Bend the deck until its middle hangs 0 to 0.2 low, never more and never high.
 8. Tighten the motor plate only while the springs hold both jaws on their rubber stops. Push it toward front or rear if you like, but not along the opening. A difference of 3 mm between left and right is a wrong tooth.
-9. Close the pads on a strip of paper. If it slips, sand the rubber stops, not below 4.1.
+9. Close the pads on a strip of paper. If it slips, sand the rubber stops, not below 1.9. They are 2.0 thick. What counts is the air between rubber and jaw when the pads touch: 0.8 as drawn.
 10. Hold a steel ruler against the front sides of both fingers while you tighten the second one. If the tips still differ in height, sand the longer finger at its top.
 
 ## How sure is this
@@ -121,4 +121,4 @@ Not needed: a tighter mark on the three rack threads. All three screws start in 
 - The drag uses the stiffness of the blocks from the older HIWIN catalog (59 N/µm, with preload 110), 0.004 as friction and 1.5 N for the wipers, which is assumed. A cheap block can be worse inside, no calculation shows that.
 - The sellers of the rails state no class. We use class C of HIWIN.
 - That the gear rolls to the right place in step 9 is our reading of the build steps. The springs push with about 20 N and the loose plate holds back with a few N, we allow 0.10 mm for that. Nobody has tried it.
-- The plastic wall at the longer groove is 1.8 mm or more in the CAD. Its strength was not calculated again. The older calculation allows 168 N on the closed stop, and it gets about 120.
+- The plastic wall at the longer groove is 1.8 mm or more in the CAD. The new strength calculation has the longer groove and the thicker end wall in it: the closed stop may get about 235 N. When an empty hand holds shut with the full motor it gets about 120.

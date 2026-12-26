@@ -124,7 +124,7 @@ The values use printed PETG with glass (S16) as a stand-in. With the 45 degree v
 | `bom/fit/link.csv` row 85 | key and slot +/-0.1 | +/-0.15 each when tuned. The slot is open, so the hole value does not help it | gap -0.15 to +0.45. The text "File the key" stays |
 | `bom/fit/link.csv` row 84, `rail.csv` row 127 | soft pad +/-0.1 (Link) or +/-0.15 (Rail) | S15 +/-0.5, our estimate +/-0.3 | gap -0.33 to +0.57, verdict tight in both hands. The coupon has this fit |
 | `bom/fit/link.csv` row 39, 72, 83, `rail.csv` row 38, 86, 120, `electronics.csv` rows 90, 91, 123, 124 | TPU +/-0.15 | the same | TPU +/-0.3. Soft parts can be cut, so no change of the CAD |
-| `bom/fit/rail.csv` row 70 and 85 | rubber stops 4.65 and 1.56 | whole layers give 4.6 and 1.6 (calculated) | draw them 4.6 and 1.6. The sanding text says 4.3, that stays |
+| `bom/fit/rail.csv` row 70 and 85 | rubber stops 4.65 and 1.56 | whole layers give 4.6 and 1.6 (calculated) | draw them 4.6 and 1.6. Done since then: the wall behind the closed stop is 2.2 thicker, so that rubber is 2.0 thick now, 10 full layers |
 | `bom/fit/rail.csv` row 150 and 151 | ring 31.4 +/-0.15 less 0.1, height +/-0.1 | S2: 30 mm is +0.11 to +0.37 when not tuned | "up to 31.77 when not tuned". Sanding is already in the text |
 | `bom/fit/rail.csv` row 5 and 10 | depth of the insert holes +/-0.1 | S5 height 3: -0.19 to +0.09 | +/-0.15. The cold bar corrects it |
 | `_media_in/research/materials.md` line 33 | softening 190 °C | 76 °C when not baked | add "not baked: 76 °C (UltiMaker)". Our design limit of 45 to 50 °C stays right |

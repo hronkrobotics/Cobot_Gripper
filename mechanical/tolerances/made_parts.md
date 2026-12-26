@@ -4,7 +4,7 @@
 
 This page looks at each part that we print or order, feature by feature. Can the way it is made give the size that the fit needs? The limits come from [process.json](process.json), the dimensions from the CAD scripts. The page is written by [made_parts.py](made_parts.py), so every number in it comes from that calculation. The table with all sizes is [made_parts.csv](made_parts.csv). What we decided from all pages: [README.md](README.md).
 
-75 features: 26 are fine, 38 are fine with a check while building, 5 need a mark on a metal drawing, 6 need a small change of the CAD.
+75 features: 27 are fine, 37 are fine with a check while building, 5 need a mark on a metal drawing, 6 need a small change of the CAD.
 
 ## What matters most
 
@@ -22,7 +22,7 @@ This page looks at each part that we print or order, feature by feature. Can the
 
 ## How the prints lie
 
-- **Heights are whole layers of 0.2.** We sliced eight parts with our own settings and read the heights in the machine file. A height exactly in the middle of a layer went up (Knuckle 26.5 to 26.6, Stop Closed 4.3 to 4.4, cheek of the shells 6.5 to 6.6), only the Rear Door went down (2.7 to 2.6). So avoid such heights where a fit depends on them.
+- **Heights are whole layers of 0.2.** We sliced eight parts with our own settings and read the heights in the machine file. A height exactly in the middle of a layer went up (Knuckle 26.5 to 26.6, cheek of the shells 6.5 to 6.6), only the Rear Door went down (2.7 to 2.6). So avoid such heights where a fit depends on them.
 - **Upright holes** come out about 0.2 too small. The coupon and the slicer repair that. Do not add it in the CAD as well.
 - **Lying holes** come out between 0.40 smaller and 0.16 larger, the roof sags. No setting repairs that. The figure comes from round holes. A flat roof lies on a whole layer, its side walls are as good as other walls. The lying holes are those of the arms, the lugs of the rear door, the USB side and the board posts of OLGA Rail. Drill, file or sand them.
 - **Elephant foot.** Three fits open on the bed: the insert hole of the Spring Plug (the insert melts the edge away), and the pin holes and the key slot of the Knuckle Seat. Drill the pin holes and cut the ridge of the first layer out of the slot with a knife. Ring, door and shells have a chamfer there.
@@ -91,7 +91,7 @@ Gap in mm unless the text says otherwise, minus = press. "Usual" holds 99.73 of 
 | Spring Plug | hole for the insert, open on the bed | 0.5 to 0.95 | 0.70 | 0.57 to 0.95 | 0.80 to 1.10 | 0.63 to 0.90 | 50 | under 0.003 | hole for the insert, open on the bed 89 % | fine with a check while building |
 | Spring Plug | thick core in the spring | -0.3 to 0.4 | 0.01 | -0.34 to 0.36 | -0.39 to 0.24 | -0.24 to 0.26 | 1.9 | 0.02 | spring inside, 12.70 less two wires 64 % | fine with a check while building |
 | Spring Plug | thin core in the spring | -0.3 to 0.4 | -0.03 | -0.38 to 0.32 | -0.43 to 0.21 | -0.28 to 0.22 | 4.7 | 0.06 | spring inside, 7.95 less two wires 64 % | fine with a check while building |
-| Stop Closed | thickness | 4.15 to 4.45 | 4.40 | 4.25 to 4.55 | 4.25 to 4.55 | 4.25 to 4.55 | 16 | 16 | thickness 100 % | fine with a check while building |
+| Stop Closed | thickness | 1.85 to 2.15 | 2.00 | 1.85 to 2.15 | 1.85 to 2.15 | 1.85 to 2.15 | 0.30 | 0.30 | thickness 100 % | fine |
 | Stop Open | thickness | 1.3 to 1.9 | 1.60 | 1.45 to 1.75 | 1.45 to 1.75 | 1.45 to 1.75 | under 0.003 | under 0.003 | thickness 100 % | fine |
 | Rack Gauge (tool) | thickness | 2.92 to 2.98 | 3.00 | 2.85 to 3.15 | 2.85 to 3.15 | 2.85 to 3.15 | 71 | 71 | thickness 100 % | fine with a check while building |
 | Hub | three countersunk holes 2.8 on circle 27, place | 0.1 or less | 0.00 | -0.10 to 0.28 | -0.07 to 0.21 | -0.08 to 0.10 | 13 | 0.16 | play of the thread 54 % | mark on the drawing: position dia 0.1 to the boss |
@@ -160,7 +160,7 @@ Gap in mm unless the text says otherwise, minus = press. "Usual" holds 99.73 of 
 - **Nose, holes for the two inserts.** Slowly, 240 °C. Print one spare Nose.
 - **Spring Plug, hole for the insert, open on the bed.** Cut the ring of the first layer out with a knife.
 - **Spring Plug, thick core in the spring.** Clean the ridge with a file until the spring turns on by hand.
-- **Stop Closed, thickness.** It comes out 4.4. Sand it to 4.3 with a caliper beside you.
+- **Stop Closed, thickness.** Measure it. If the closed pads do not hold a strip of paper, sand it, not below 1.9.
 - **Cam Trial (tool), boss in the motor recess 15.0.** Sand the boss until it drops in without force.
 - **Cam Trial (tool), groove for the roller.** Sand the walls where the roller sticks.
 - **Arm Jig (tool), depth of the holes for the rear pins.** Measure the two holes with the depth rod of a caliper, they should be 5.85. Too deep: foil into the hole. Too shallow: foil under the arm.

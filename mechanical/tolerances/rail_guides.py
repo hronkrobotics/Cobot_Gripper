@@ -35,8 +35,11 @@ KEY = 5.9                               # key of the finger, common/fingers.py K
 PAD_T, FOOT = 2.0, 34.0                 # pad, length of the finger foot (x 2 to 36), common/fingers.py
 TIP, MID = 62.0, 31.0                   # height of the tip and of the middle of the pad above the seat
 STOP_X = {'old': -70.75, 'B': -71.10}   # face of the closed stop: until now, and after the small revision (rail/params.py line 105)
-STOP_C = D.JAW_X[0] - 0.80              # rubber 4.2 thick = 21 whole layers
+STOP_C = D.JAW_X[0] - 0.80              # what counts is this distance: 0.80 of air between rubber and jaw when the pads touch
 stop_x = lambda k: STOP_C if on(k, 'stop') else STOP_X['B']
+wall_x = lambda k: D.END_IN - .10 - (D.END_PAD if on(k, 'stop') else 0)      # the rubber is glued on here, 0.10 of glue. The wall is 2.2 thicker now, so the rubber is 2.0 thick: 10 whole layers. Before: 4.3
+SQUEEZED = {True: (-.12, .03), False: (-.25, .05)}                         # how far 95 N of the motor and 22 N of the springs press the rubber (41 mm2 of TPU, rail/calc.py motion()): 2.0 thick, 4.3 thick
+squeezed = lambda k: (SQUEEZED[on(k, 'stop')][0], (-SQUEEZED[on(k, 'stop')][1], SQUEEZED[on(k, 'stop')][1], 'uniform', EST + '95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()'))
 CORNER_B = -72.2                        # rail/params_body.py CORNER_X before the change
 CORNER_C = -72.8                        # thick corner of the closed end wall, 0.6 farther out
 DROP = 0.21 / 50                        # mm per N: how far a jaw runs on after the pads touch, rail/calc.py line "50 N grip"
@@ -63,7 +66,7 @@ PICK = {}                               # name -> {state: Stack}
 
 
 def whole(t, layer=.2):
-    """height in whole layers. Exactly half a layer goes up in our slicer (made_parts.md: Stop Closed 4.3 to 4.4)"""
+    """height in whole layers. Exactly half a layer goes up in our slicer (a stop of 4.3 came out as 4.4)"""
     return math.floor(t / layer + .5 + 1e-6) * layer
 
 
@@ -220,9 +223,9 @@ def closed(k, stop=None, name=None, need=0.0, what='gap'):
     The errors of both sides move the gear before the plate is tightened, see the top of this file"""
     stop = stop if stop is not None else stop_x(k)
     how = 'level' if on(k, 'level') else 'fixed' if on(k, 'fixed') else 'springs'
-    thick = 75.4 + stop
+    thick = wall_x(k) + stop
     s = stack(name or 'Closed stop, room left when the pads touch', k, (need, None) if what == 'gap' else (-.5, .5))
-    s.add('layers of the stop', thick - whole(thick), (-.001, .001, 'uniform', 'whole layers. Our slicer prints 4.3 as 4.4, see made_parts.md'))
+    s.add('layers of the stop', thick - whole(thick), (-.001, .001, 'uniform', 'whole layers. Our slicer printed 4.3 as 4.4, 2.0 stays 2.0'))
     s.add('shrinkage of the shells', 0, scale(k), length=D.END_IN, share='scale')
     s.add('gear off its place', 0, dict(fixed=u_(PLAY_G, 'rail/DESIGN.md: 0.3 of play round the screws of the motor plate'), level=n_(.15, EST + 'both sides measured with a caliper, the plate pushed until they are equal'),
                                         springs=n_(.10, EST + 'friction of the loose plate, rubber not squeezed alike'))[how])
@@ -260,13 +263,13 @@ def closed(k, stop=None, name=None, need=0.0, what='gap'):
 
 
 def block_closed(k, length, name):
-    """hand without fingers: the jaws stand on the rubber stops, squeezed by 0.25. Is there air between block and the thick corner of the wall?"""
+    """hand without fingers: the jaws stand on the rubber stops, squeezed a little. Is there air between block and the thick corner of the wall?"""
     stop = stop_x(k)
     s = stack(name, k, (0, None))
     nominal = -(D.BLK_X[0] - length / 2 - (D.JAW_X[0] - stop)) * -1 - (CORNER_C if on(k, 'corner') else CORNER_B)
     s.add('block to the thick corner at the stop', nominal, (-.001, .001, 'uniform', 'params.py, params_body.py CORNER_X'))
-    s.add('layers of the stop', whole(75.4 + stop) - (75.4 + stop), (-.001, .001, 'uniform', 'whole layers, 4.3 comes out as 4.4'))
-    s.add('rubber squeezed', -.25, (-.05, .05, 'uniform', EST + '95 N of the motor and 22 N of the springs on 41 mm2 of TPU, rail/calc.py motion()'))
+    s.add('layers of the stop', whole(wall_x(k) + stop) - (wall_x(k) + stop), (-.001, .001, 'uniform', 'whole layers, 4.3 came out as 4.4'))
+    s.add('rubber squeezed', *squeezed(k))
     s.add('rubber stop', 0, 'tpu_all')
     s.add('corner against the end wall', 0, 'print_pos')
     s.add('jaw, far end to the holes of the block', 0, 'cnc_m_30', gain=-1)
@@ -278,8 +281,8 @@ def rack_far(k):
     """hand without fingers on its closed stop: far end of the rack to the end wall. Pushing the racks toward this end takes some of the room"""
     stop = stop_x(k)
     s = stack('Far end of the rack to the closed end wall, no fingers', k, (0, None))
-    s.add('rack to the wall at the stop', D.END_IN - (D.RACK_L / 2 - D.RACK_X + D.JAW_X[0] - stop) - (whole(75.4 + stop) - (75.4 + stop)) * -1, (-.001, .001, 'uniform', 'params.py'))
-    s.add('rubber squeezed', -.25, (-.05, .05, 'uniform', EST + 'see the block'))
+    s.add('rack to the wall at the stop', D.END_IN - (D.RACK_L / 2 - D.RACK_X + D.JAW_X[0] - stop) - (whole(wall_x(k) + stop) - (wall_x(k) + stop)) * -1, (-.001, .001, 'uniform', 'params.py'))
+    s.add('rubber squeezed', *squeezed(k))
     s.add('rubber stop', 0, 'tpu_all')
     s.add('wall beside the rubber', 0, 'print_pos')
     s.add('jaw, far end to the threads of the rack', 0, 'cnc_m_30')
@@ -450,7 +453,7 @@ def gaps(k):
     # hand without fingers on both squeezed rubber stops: the two metal seats must not hit each other
     stop = stop_x(k)
     s = stack('Metal finger seats apart on the closed stops, no fingers', k, (0, None))
-    s.add('gap in the CAD', 2 * (D.SEAT_X0 - (D.JAW_X[0] - stop) + (whole(75.4 + stop) - (75.4 + stop)) - .25), (-.001, .001, 'uniform', 'params.py SEAT_X0, rubber squeezed by 0.25'))
+    s.add('gap in the CAD', 2 * (D.SEAT_X0 - (D.JAW_X[0] - stop) + (whole(wall_x(k) + stop) - (wall_x(k) + stop)) + squeezed(k)[0]), (-.001, .001, 'uniform', 'params.py SEAT_X0, rubber squeezed'))
     s.add('shrinkage of the shells', 0, scale(k), length=D.END_IN, share='scale', gain=-2)
     for a in 'RL':
         s.add(f'end wall {a}', 0, row('print_face', k)).add(f'rubber stop {a}', 0, 'tpu_all').add(f'glue under stop {a}', 0, (-.08, 0, 'uniform', 'glue_film 0.02 to 0.10, drawn 0.10')).add(f'jaw {a}, far end to the edge of the seat', 0, LONG)
@@ -461,7 +464,7 @@ def gaps(k):
 
     # corner cut of the jaw against the filled corner of the closed end wall, on the stop with squeezed rubber
     stop = stop_x(k)
-    over = D.JAW_X[0] - stop + .25
+    over = D.JAW_X[0] - stop - squeezed(k)[0]
     s = stack('Far end of the jaw to the shoulder', k, (.1, None))
     s.add('gap in the CAD at this travel', .8 + (.9 - over) / math.sqrt(2) - up / math.sqrt(2), (-.001, .001, 'uniform', 'params_body.py HAUNCH: 0.8 at 0.9 of travel past closed'))
     r = 1 / math.sqrt(2)
@@ -640,7 +643,7 @@ After the ruler check the seat is no longer the main cause. The countersunk hole
 
 | Change | Alone it brings | Where |
 |---|---|---|
-| Closed stop at -71.20, rubber 4.2 thick | Full grip: {a1('stop', FULL)}. 4.3 is half a layer off and prints as 4.4 | rail/params.py |
+| Closed stop at -71.20. The wall behind it is 2.2 thicker now, so the rubber is {wall_x('C') + STOP_C:.1f} thick, 10 full layers | Full grip: {a1('stop', FULL)}. The old 4.3 was half a layer off and printed as 4.4 | rail/params.py |
 | Thick corner of the closed end wall 0.6 farther out | Block of 29.9: {a1('corner', CLONE)}. With the thinner stop alone it would be {pc(A1['stop', CLONE]['outside_after'])} | rail/params_body.py |
 | Rail groove 0.8 longer, only at the end with the window | Rail end: {a1('groove', END)}, and all rails inside the HIWIN limits fit. The wall behind the closed stop stays as it is | rail/params_body.py, parts_body.py |
 | Note on the Jaw drawing: the four holes of one block +/-0.1 to each other, their middle 11.1 +/-0.1 below the finger seat | Blocks whose heads do not seat: {a1('holes', HEADS)}. Drag with preload: {a1('holes', DP)}. Height of the fingertips: {a1('holes', 'Height difference of the fingertips')} | rail/table.py |
@@ -661,7 +664,7 @@ Not needed: a tighter mark on the three rack threads. All three screws start in 
 6. Before the gear goes in, pull each jaw along its rail with a luggage scale. Up to 5 N is good (our estimate, 7.9 is the limit of the trial). More: loosen the eight screws, look for the seat, the shims or a head that does not seat.
 7. Bend the deck until its middle hangs 0 to 0.2 low, never more and never high.
 8. Tighten the motor plate only while the springs hold both jaws on their rubber stops. Push it toward front or rear if you like, but not along the opening. A difference of 3 mm between left and right is a wrong tooth.
-9. Close the pads on a strip of paper. If it slips, sand the rubber stops, not below 4.1.
+9. Close the pads on a strip of paper. If it slips, sand the rubber stops, not below 1.9. They are 2.0 thick. What counts is the air between rubber and jaw when the pads touch: 0.8 as drawn.
 10. Hold a steel ruler against the front sides of both fingers while you tighten the second one. If the tips still differ in height, sand the longer finger at its top.
 
 ## How sure is this
@@ -670,7 +673,7 @@ Not needed: a tighter mark on the three rack threads. All three screws start in 
 - The drag uses the stiffness of the blocks from the older HIWIN catalog (59 N/µm, with preload 110), 0.004 as friction and 1.5 N for the wipers, which is assumed. A cheap block can be worse inside, no calculation shows that.
 - The sellers of the rails state no class. We use class C of HIWIN.
 - That the gear rolls to the right place in step 9 is our reading of the build steps. The springs push with about 20 N and the loose plate holds back with a few N, we allow 0.10 mm for that. Nobody has tried it.
-- The plastic wall at the longer groove is 1.8 mm or more in the CAD. Its strength was not calculated again. The older calculation allows 168 N on the closed stop, and it gets about 120.
+- The plastic wall at the longer groove is 1.8 mm or more in the CAD. The new strength calculation has the longer groove and the thicker end wall in it: the closed stop may get about 235 N. When an empty hand holds shut with the full motor it gets about 120.
 """)
     open(os.path.join(HERE, 'rail_guides.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out))
     PICK[FULL]['B'].picture(os.path.join(OUT, 'rail_guides_stop_today.png'))

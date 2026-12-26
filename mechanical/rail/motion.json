@@ -72,7 +72,7 @@
  ],
  "park": null,
  "stops": {
-  "closed_deg": -1.67,
+  "closed_deg": -3.82,
   "open_deg": 335.66
  },
  "opens_with_positive_motor": true,
@@ -97,7 +97,7 @@
   [120.0, 1.35],
   [140.0, 1.23]
  ],
- "torque_limit_one_printed_finger_why": "one printed finger alone may see about 208 N (16 MPa, PET-CF, short). A finger that is blocked alone gets the motor and both springs: the spring of the free jaw pushes on it through pinion and racks. 100 N with both fingers need only 2.01 N m closed and 1.17 open, so this limit can always be used",
+ "torque_limit_one_printed_finger_why": "one printed finger alone may see about 208 N (16 MPa, PET-CF, short). A finger that is blocked alone gets the motor and both springs: the spring of the free jaw pushes on it through pinion and racks. The firmware always uses this limit, it can not know if one finger is alone. 100 N with both fingers need 2.01 N m closed and 1.17 open, so a closed hand stops a little below 100 N",
  "grip": {
   "max_N": 100.0,
   "long_N": [
@@ -128,10 +128,17 @@
   "rpm": 30,
   "Nm": 2.4,
   "homing_rpm": 10,
-  "why": "calculated: at full speed and full torque a jaw hits the rubber stop with 681 N, the plastic behind it stays inside our own limits up to about 168 N. With this rule it gets 158 N"
+  "why": "calculated: at full speed and full torque a jaw hits the rubber stop with 681 N, the plastic behind it stays inside our own limits up to about 168 N. With this rule the open stop gets 158 N. The closed stop has 2.0 rubber and the springs push along: up to 280 N from a jaw without fingers, about 235 N are inside our limits (simulation/fea/olga). So a hand without fingers gets 80 N of grip or less"
  },
  "give_side_50N_mm": 1.24,
  "give_side_note": "hand open, 50 N across, jaw + body + printed finger, calculated; add up to 0.2 mm of play",
+ "play_mm": 0.27,
+ "play_note": "one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is 0.02",
+ "stiffness_N_mm": [
+  [0.0, 235.0],
+  [140.0, 235.0]
+ ],
+ "stiffness_note": "one fingertip against the motor that holds, printed finger included, calculated for 50 N",
  "moving_mass_g": {
   "each_finger_side": 213
  },

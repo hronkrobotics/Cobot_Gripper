@@ -9,7 +9,7 @@
 How it works. The slow models are solved once for unit forces (1 N at every place where something pushes). Every load case is then a sum of these results. That is exact, because the calculation is linear.
   hand      finger, jaw, both blocks, rail and body work together: the share of the two blocks comes from the stiffness of all parts
   contact   foot on the robot plate, front shell on back shell: only push, never pull. Found anew for every load case
-  fine      where the whole body is too coarse (side window, end walls, foot), the whole body is solved again with a fine mesh at this place (body_window, body_end, body_foot ...)
+  fine      where the whole body is too coarse (side window, end walls, foot), the whole body is solved again with a fine mesh at this place (body_window, body_end, body_pocket, body_rail, body_foot ...)
   pieces    wall behind the open stop, lip and the wall round a side screw also as a small piece with all holes. A piece is clamped at its cut, so its stress is on the high side
 Slow results are kept in a cache folder outside the repo (OLGA_FEA_CACHE, or olga_rail_fea in the temp folder). They are made new when the CAD changes.
 Units mm, N, MPa. World frame of the hand: X opening, +Y front, +Z to the fingertips, z = 0 on the robot flange. "Local" = frame of the right jaw; the left jaw is the same thing turned half a turn."""
@@ -48,18 +48,21 @@ S0 = np.array([14.3, 0.0, D.SEAT_Z])                                   # loads o
 K_BLOCK = 37e3                                                         # N/mm, one MGN9C with light preload (HIWIN), as in fem_jaw.py
 KROLL, KTURN = K_BLOCK * 4.6 ** 2, K_BLOCK * 18.8 ** 2 / 12            # N mm per rad: two rows of balls 9.2 apart, 18.8 long
 K_GEAR = 25 / .0026                                                    # N/mm at one rack: teeth and gearbox, from calc.py moves()
-STOP_AT = {'open': (P.STOP['x'], sum(D.STOP_OPEN['y']) / 2, sum(D.STOP_OPEN['z']) / 2), 'closed': (-P.XI, sum(D.STOP_CLOSED['y']) / 2, sum(D.STOP_CLOSED['z']) / 2)}      # middle of the rubber, local
+WALL_IN = P.XI - D.END_PAD                                             # inside of the closed end wall above the racks, where it is thicker: the rubber is glued on there
+RUBBER = {'open': D.STOP_OPEN['x1'] - D.STOP_OPEN_X, 'closed': WALL_IN - .1 + D.STOP_CLOSED_X}       # thickness of the rubber, 0.1 of glue behind the closed one
+STOP_AT = {'open': (P.STOP['x'], sum(D.STOP_OPEN['y']) / 2, sum(D.STOP_OPEN['z']) / 2), 'closed': (-WALL_IN, sum(D.STOP_CLOSED['y']) / 2, sum(D.STOP_CLOSED['z']) / 2)}      # middle of the rubber, local
 T20 = math.tan(math.radians(20))
 say = lambda *a: print(*a, flush=True)
 
 
 # ================================================================ unit results of one mesh, kept on disk
 def stamp(*extra):
-    """changes when a part changes. Comments and the texts of the parts do not count"""
+    """changes when a part changes. Comments, the texts of the parts and the notes for the drawings (DRAW) do not count"""
     import ast
     h = hashlib.sha256(repr(extra).encode())
     for f in sorted(glob.glob(os.path.join(RAIL, 'par*.py')) + glob.glob(os.path.join(COMMON, 'olga_shared*.py')) + [os.path.join(COMMON, 'fingers.py')]):
         tree = ast.parse(open(f, encoding='utf8').read())
+        tree.body = [n for n in tree.body if not (isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'DRAW' or isinstance(n, ast.Import) and n.names[0].name.startswith('gdt'))]
         for n in ast.walk(tree):
             if isinstance(n, (ast.Module, ast.FunctionDef)) and ast.get_docstring(n, False) is not None:
                 n.body = n.body[1:] or [ast.Pass()]
@@ -292,19 +295,20 @@ def six(m, sel, point, name, only='xyzABC', s=1):
 
 
 # ================================================================ the models
-SHELL = {'params_body.WORD_H': 0, 'olga_shared.STRIP.gap': 0.0, 'olga_shared.STRIP.glue': 0.0}
+SHELL = {'params_body.WORD_H': 0}
 # the whole body: screw holes, nut slots and one small outside round are left out, they are far from the stressed places or have steel in them. The pieces have them all
 PLAIN = [('parts_body', q, '        pass' if q[4] == ' ' else '    pass') for q in (
     "    t.fillet(t.rim(yo), P.EDGE_r, 'Outside edge, small round', must=False)",
     "        self.p.hole(pts, _FLIP[into] if self.b else into, d, depth, name=name, **k)",
     "        p.hole([(x, -P.YO, z) for x, z in pos], '+y', 3.4, 40, head=6.6, name='M3 countersunk, long screws')",
-    "        p.hole([(x, 0, z) for x, z in pos], '+y', 4.0, 4.2, name='M3 insert, long screws')",
+    "        p.hole([(x, 0, z) for x, z in pos], '+y', 4.0, 4.7, name='M3 insert, long screws')",
     "    t.cut('xz', [circle(x, P.RAIL_Z, P.MOUTH[0]) for x in P.RAIL_X], P.RAIL_Y - 1, P.RAIL_Y + P.MOUTH[1], name='Room for melted plastic at the mouth')")]
 PLAIN += [('parts_body', "          *k['z'], name='Slot for the M3 nut, small ribs hold it')", "          60.0, 60.1, name='Slot for the M3 nut, small ribs hold it')")]
 LEDGE = [(y, x) for y in ((25.4, 33.0), (-33.0, -25.4)) for x in ((-36.0, -18.0), (-18.0, 0.0), (0.0, 18.0), (18.0, 36.0))]
 SEAM = [(s, z) for s in (1, -1) for z in ((0.0, 14.0), (14.0, 28.0), (28.0, 40.0), (40.0, 52.0), (52.0, 64.0), (64.0, 82.0))]
 SCREWS = [(s * x, z) for x, z in P.COLS for s in (1, -1)]
-DOWELS = [(s * x, z) for x, z in P.PINS for s in (1, -1)]
+DOWELS = [(s * x, z) for x, z in P.PINS[:1] for s in (1, -1)]           # the lower two. The upper two have 0.1 of air in the rear shell, they carry nothing until the shells have moved that far
+UPPER = [(s * x, z) for x, z in P.PINS[1:] for s in (1, -1)]
 
 
 def cone_of(x, y, z):
@@ -327,6 +331,17 @@ def on_cone(x, y, z):
     return Head()
 
 
+def epoxy(m, strip, shell, s, t, swap=False):
+    """the strip follows the walls of its pocket behind it, above it and at its end, over the gap that the epoxy fills. s = right or left, t = front or rear.
+    swap: the walls follow the strip, for a strip that is held at the edge of its back face"""
+    from fea import Plane
+    k, z, e = S.STRIP, S.SIDE_Z + S.SIDE_UP, abs(S.SIDE_Y[0]) + S.STRIP['l'] / 2
+    near_ = near(turned(s, 36.0, 40.5), turned(t, -1, 25), (-1, 11))
+    for a, b, n in ((Plane(x=s * (S.FOOT_X - k['t'])), Plane(x=s * (S.FOOT_X - k['t'] - k['glue'])), 'behind'), (Plane(z=z + k['h'] / 2), Plane(z=z + k['h'] / 2 + k['gap']), 'above'), (Plane(y=t * e), Plane(y=t * (e + k['gap'])), 'end')):
+        a, b = a.of(strip), b.of(shell) & near_
+        m.tie(*((b, a) if swap else (a, b)), gap=.22, name=f'epoxy {n}, {strip}')
+
+
 def strips(m, hold=True, cone=False):
     """cone: with the real countersink, held at the cone by the tight screw. Without: a plain hole, held like a pin"""
     from build123d import Cylinder, Pos, Rot
@@ -336,6 +351,7 @@ def strips(m, hold=True, cone=False):
         for y in S.SIDE_Y:
             n = f'Foot Strip {"right" if s > 0 else "left"} {"front" if y > 0 else "rear"}'
             m.add(n, bx(s * (S.FOOT_X - k['t']), s * S.FOOT_X, 0, math.copysign(abs(y) + k['l'] / 2, y), z - k['h'] / 2, z + k['h'] / 2) - (cone_of(s * S.FOOT_X, y, z) if cone else Pos(s * 38, y, z) * Rot(0, 90, 0) * Cylinder(S.SIDE_D / 2, 9)), '6061', **AL5)
+            epoxy(m, n, 'Front Shell' if y > 0 else 'Back Shell', s, 1 if y > 0 else -1, swap=True)
             if cone:
                 m.fix(on_cone(s * S.FOOT_X, y, z).of(n), name='M4 ' + n[11:])
             elif hold:
@@ -343,7 +359,7 @@ def strips(m, hold=True, cone=False):
 
 
 def body(cone=False):
-    """both shells, foot strips, rails, motor plate and a stiff motor. Rails and strips are glued to the plastic, the shells hold together only at the four long screws and the four dowels"""
+    """both shells, foot strips, rails, motor plate and a stiff motor. Rails and strips are glued to the plastic, the shells hold together only at the four long screws and the two lower dowels"""
     from build123d import Cylinder, Pos
     from fea import Model, Plane, Ring
     m = Model('Body of OLGA Rail')
@@ -369,7 +385,7 @@ def body(cone=False):
         m.remote(Plane(x=-s * P.XI) & near(None, turned(s, D.SPR_Y - 6, D.SPR_Y + 6), (D.SPR_Z - 6, D.SPR_Z + 6)), point=(-s * P.XI, s * D.SPR_Y, D.SPR_Z), F=(s, 0, 0), case='spring' + r)
         m.remote(Plane(x=s * P.STOP['x']) & near(None, turned(s, 12, 23), (74, 79.5)), point=s * np.array(STOP_AT['open']) * (1, 1, s), F=(s, 0, 0), case='open' + r)
         y, z = D.STOP_CLOSED['y'], D.STOP_CLOSED['z']
-        m.remote(Plane(x=-s * P.XI) & near(None, turned(s, y[0] - 1, y[1] + 1), (z[0], z[1])), point=s * np.array(STOP_AT['closed']) * (1, 1, s), F=(-s, 0, 0), case='closed' + r)
+        m.remote(Plane(x=-s * WALL_IN) & near(None, turned(s, y[0] - .1, y[1] + .1), (z[0], z[1])), point=s * np.array(STOP_AT['closed']) * (1, 1, s), F=(-s, 0, 0), case='closed' + r)
     six(m, Plane(z=58.0).of('Motor'), (0, 0, ZR), 'motor')
     for i, (y, x) in enumerate(LEDGE):
         m.force(Plane(z=S.LEDGE_Z, side=-1).of('Front Shell' if y[0] > 0 else 'Back Shell') & near(x, y), (0, 0, 1), case=f'foot{i}')
@@ -566,7 +582,7 @@ def closed_end():
     m.add('Front Shell', _piece('Front Shell', (-81, -48, 0, 37, 58, 110)), 'petcf', layers='y')
     m.fix(Plane(x=-48), name='cut')
     y, z = D.STOP_CLOSED['y'], D.STOP_CLOSED['z']
-    m.remote(Plane(x=-P.XI) & near(None, y, z), point=STOP_AT['closed'], F=(-1, 0, 0), case='stop')
+    m.remote(Plane(x=-WALL_IN) & near(None, y, z), point=STOP_AT['closed'], F=(-1, 0, 0), case='stop')
     m.force(near((-79.95, -78.2), (D.SPR_Y - 3.4, D.SPR_Y + 3.4), (D.SPR_Z - 3.4, D.SPR_Z + 3.4), up=(0, -.95, -.2)), (1, 0, 0), case='spring')
     return m
 
@@ -586,16 +602,16 @@ PRESS = [(y, z) for y in ((0.5, 6.0), (6.0, 9.5), (9.5, 14.5), (14.5, 18.0), (18
 
 
 def foot(which, load='short'):
-    """the wall round one side screw with its Foot Strip and countersink, right side, held at the cuts. The strip is glued with its back, its top and its end.
+    """the wall round one side screw with its Foot Strip and countersink, right side, held at the cuts. The strip is glued with its back, its top and its end, over the real gap of its pocket.
     One screw pulls on the cone, the robot plate can push back at ten places of the inside"""
     from fea import Model, Plane
     t = 1 if which == 'front' else -1
-    k = {q: v for q, v in SHELL.items() if 'WORD' not in q}
     m = Model(f'Foot round one side screw, {which}')
     n = 'Front Shell' if t > 0 else 'Back Shell'
-    m.add(n, _piece(n, (28, 41, 0, t * 37, 0, 34), **k), 'petcf', layers='y', load=load)
+    m.add(n, _piece(n, (28, 41, 0, t * 37, 0, 34)), 'petcf', layers='y', load=load)
     y, z, q = t * abs(S.SIDE_Y[0]), S.SIDE_Z + S.SIDE_UP, S.STRIP
     m.add('Foot Strip', bx(40 - q['t'], 40, 0, t * (abs(y) + q['l'] / 2), z - q['h'] / 2, z + q['h'] / 2) - cone_of(40.0, y, z), '6061', **AL5)
+    epoxy(m, 'Foot Strip', n, 1, t)
     m.fix(Plane(z=34).of(n), name='cut above')
     m.fix(Plane(x=28).of(n), name='cut beside')
     m.remote(on_cone(40.0, y, z).of('Foot Strip'), point=(38.5, y, z), F=(-1, 0, 0), case='screw')
@@ -605,11 +621,13 @@ def foot(which, load='short'):
     return m
 
 
-VERSION = {'jaw': 3, 'foot_front': 3, 'foot_rear': 3, 'foot_front_held': 3, 'foot_rear_held': 3, 'deck': 2, 'body_foot': 1}
+VERSION = {'jaw': 3, 'foot_front': 4, 'foot_rear': 4, 'foot_front_held': 4, 'foot_rear_held': 4, 'deck': 2, 'closed_end': 2} | {n: 5 for n in ('body', 'body_window', 'body_end', 'body_pocket', 'body_stop', 'body_rail', 'body_seat', 'body_foot', 'body_seam')}
 _two = lambda *b: [(tuple(m * c for m, c in zip((s, s, 1), p)), r, h) for p, r, h in b for s in (1, -1)]
 FINE = {'body_window': _two(((77.0, 22.9, 83.0), 6.0, .9)),                                    # lower corner of the side window
-        'body_end': _two(((-77.0, 15.3, 98.5), 5.5, .85)),                                      # closed end wall at the slot of the deck
-        'body_stop': _two(((-66.4, 15.7, 107.0), 5.0, 1.1), ((-79.9, 16.8, 92.5), 5.0, 1.1)),   # closed end wall: other end of the slot, outside behind the stop
+        'body_end': _two(((-75.5, 15.5, 100.5), 7.0, 1.0)),                                     # closed end wall at the slot of the deck, with the pocket for the springs
+        'body_pocket': _two(((-76.2, 9.4, 97.6), 4.5, .7)),                                    # closed end wall: ceiling of the pocket for the springs
+        'body_stop': _two(((-66.0, 16.5, 107.0), 5.0, 1.1), ((-79.8, 15.6, 94.0), 5.0, 1.1)),   # closed end wall: other end of the slot, outside behind the stop
+        'body_rail': _two(((-73.8, 26.3, 90.2), 4.5, 1.0), ((-73.5, 27.4, 100.0), 4.0, 1.0)),   # closed end wall: corners where the groove of the rail ends beside the thicker wall
         'body_seat': _two(((45.0, 24.0, 75.0), 8.0, 1.4)),                                      # pocket in the solid cheek behind the racks
         'body_foot': [((38.5, 5.5 * s, 20.5), 6.0, 1.1) for s in (1, -1)] + [((38.5, 12.5 * s, 5.5), 6.5, 1.1) for s in (1, -1)],       # beside the USB window and round the side screws, right wall
         'body_seam': _two(((71.0, -.5, 71.5), 5.0, 1.2), ((-74.0, 1.5, 73.5), 5.0, 1.2))}       # lower corner of the end walls at the joint of the shells. Places where the coarse body shows its highest values: (middle, radius, size)
@@ -630,7 +648,7 @@ MODELS = {
     'deck': (deck, (dict(size=2.4, smallest=.5, curvature=8, max_dof=120000), dict(size=1.5, smallest=.3, curvature=12, max_dof=280000))),
     **{n: (f, (dict(size=2.8, smallest=.7, curvature=6, max_dof=150000), dict(size=1.9, smallest=.45, curvature=8, max_dof=290000))) for n, f in (('open_end', open_end), ('lip', lip), ('foot_rear', lambda: foot('rear')), ('foot_front', lambda: foot('front')), ('foot_rear_held', lambda: foot('rear', 'held')), ('foot_front_held', lambda: foot('front', 'held')))},
 }
-_slot = [((-77.0, 15.3, 98.5), 5.0)]                                    # end of the slot for the deck
+_slot = [((-75.5, 15.5, 100.5), 7.0)]                                    # end of the slot for the deck
 MODELS['closed_end'] = (closed_end, (dict(size=2.6, smallest=.7, curvature=6, max_dof=180000, refine=[(*_slot[0], 1.1)]), dict(size=2.0, smallest=.45, curvature=8, max_dof=290000, refine=[(*_slot[0], .7)])))
 for _k, _v in FINE.items():
     MODELS[_k] = ((lambda: body(True)) if _k == 'body_foot' else body, (None, dict(size=10.0, smallest=2.6, curvature=5, max_dof=290000, portion=40, refine=_v)))
@@ -654,7 +672,7 @@ def one_finger(o):
 
 def hit(end, rpm, Nm):
     """force on a rubber stop (N) when a jaw arrives with this speed and the motor keeps pushing, as in calc.py. At the closed end the spring pushes too"""
-    q, t = (D.STOP_OPEN, D.STOP_OPEN['x1'] - D.STOP_OPEN_X) if end == 'open' else (D.STOP_CLOSED, D.END_IN + D.STOP_CLOSED_X)
+    q, t = (D.STOP_OPEN if end == 'open' else D.STOP_CLOSED), RUBBER[end]
     A = (q['y'][1] - q['y'][0]) * (q['z'][1] - q['z'][0])
     m = _calc.J / (D.RP / 1000) ** 2 / 2 + _calc.M_JAW
     E = .5 * m * (2 * math.pi * D.RP * rpm / 60 / 1000) ** 2
@@ -1387,15 +1405,20 @@ def report():
     soft = hit('closed', 30, 1.0)
     s = closed_stop(soft)
     say('closed stop with 1.0 N m at 30 rpm:', round(soft), 'N', s)
+    F0, F1 = 100.0, hit('closed', SOON['rpm'], SOON['Nm'])
+    a, b = closed_stop(F0), closed_stop(F1)
+    ok = min(F0 + (LIMITS['short'][i] - a[w]) * (F1 - F0) / (b[w] - a[w]) for i, w in enumerate(('along', 'across')))      # force on the closed stop that the wall takes
     held = dict(held_across=top('springs_held', shells, 'across'), held_along=top('springs_held', shells, 'along'))
     o = np.linspace(0, 140, 141)
     f1 = one_finger(0.0)
-    more = held | dict(hold_to=5 * (np.interp(F_spr(140) * min(5 / held['held_across'], 10 / held['held_along'], 1), F_spr(o), o) // 5), stop_along=top('stop_slow', shells, 'along'), soft=soft, soft_along=s['along'],
+    more = held | dict(hold_to=float(5 * (np.interp(F_spr(140) * min(5 / held['held_across'], 10 / held['held_along'], 1), F_spr(o), o) // 5)), stop_along=top('stop_slow', shells, 'along'), stop_across=top('stop_slow', shells, 'across'), soft=soft, soft_along=s['along'], closed_slow=F1, open_slow=hit('open', SOON['rpm'], SOON['Nm']), closed_fast=hit('closed', RPM_MAX, 2.43), rubber=RUBBER['closed'], soon_rpm=SOON['rpm'], soon_Nm=SOON['Nm'],
+                       stop_ok=5 * (ok // 5), stop_ok_Nm=math.floor(10 * max(T for T in np.arange(.02, 4, .02) if hit('closed', SOON['rpm'], T) <= ok) + 1e-6) / 10,
                        jaw_limit=top('one_finger_limit', ('Jaw',)), one_ok=5 * (f1 * min(1, 130 / top('one_finger_limit', ('Jaw',))) // 5), jaw_7=top('motor_7Nm_grip', ('Jaw',)), one_7=max(q[1][0][0] for q in CASES['motor_7Nm_one_finger'][2]),
                        jaw_yield=10 * (276 / top('one_finger_limit', ('Jaw',)) * f1 // 10), tight=top('foot_tightened', shells, 'along'), tight_held=top('foot_tightened_held', shells, 'along'),
                        insert=top('side_100N', ('M3 inserts behind the rails',)), insert_side=5 * (100 * 500 / top('side_100N', ('M3 inserts behind the rails',)) // 5), window_ok=5 * (100 * 8 / top('side_100N', shells, 'across') // 5))
     say({k: round(float(v), 1) for k, v in more.items()})
-    t = TEXT.format(**n, **more, thumb=thumb()) + '\n## Table\n\nThe five parts with the smallest margin of every load case. Margin = allowed divided by calculated, above 1 is inside our limit. All parts: [rail.csv](rail.csv).\n\n| Load case | Part | Stress | Calculated | Allowed | Margin |\n|---|---|---|---|---|---|\n' + '\n'.join(L)
+    words = 'So it is inside our limit at every opening.' if more['hold_to'] >= 140 else f'It is inside this limit up to an opening of about {more["hold_to"]:.0f} mm.'
+    t = TEXT.format(**n, **more, hold_words=words, thumb=thumb()) + '\n## Table\n\nThe five parts with the smallest margin of every load case. Margin = allowed divided by calculated, above 1 is inside our limit. All parts: [rail.csv](rail.csv).\n\n| Load case | Part | Stress | Calculated | Allowed | Margin |\n|---|---|---|---|---|---|\n' + '\n'.join(L)
     t += '\n\nAccident cases (side_100N, motor_7Nm, motor_7Nm_grip, motor_7Nm_one_finger, stop_fast) are compared with yield, all others with our own limits.\n\n## Checked by hand\n\n| What | By hand | Model |\n|---|---|---|\n' + '\n'.join(f'| {a} | {b} | {c} |' for a, b, c in checks()) + '\n'
     open(os.path.join(OUT, 'rail.md'), 'w', encoding='utf8', newline='\n').write(t)
     pictures()
@@ -1410,8 +1433,8 @@ The number to look at is the margin: allowed stress divided by the highest stres
 
 **Nothing breaks in normal use.** Smallest margins: grip 100 N {grip_100N_margin}, grip 70 N for hours {grip_70N_held_margin}, 50 N from the side {side_50N_margin}, 100 N on one finger alone {one_finger_100N_margin}, 100 N from the side against yield {side_100N_margin}. Five places need care:
 
-- **The end walls that hold the springs.** The springs pull with 55 N on each wall when the hand is wide open. At the end of the slot for the deck the plastic then sees {held_across:.1f} MPa across the layers and {held_along:.0f} along. That is fine for a short time (8 and 16). For hours we allow 5 and 10, so the wall may creep. Up to an opening of about {hold_to:.0f} mm it stays inside that limit. This place, not the grip, sets the margin of nearly every case with an open hand.
-- **The closed stop.** With 30 rpm and 2.4 N m a jaw without fingers hits it with 261 N, because the springs push too. That gives {stop_along:.0f} MPa along the layers, 16 allowed, 40 is yield. With 1.0 N m at the same speed it is {soft:.0f} N and {soft_along:.0f} MPa, inside the limit. The open stop gets 158 N and is fine. Full speed is above yield at both ends.
+- **The closed stop.** With {soon_rpm:.0f} rpm and {soon_Nm:.1f} N m a jaw without fingers hits it with {closed_slow:.0f} N, because the springs push too and the rubber is only {rubber:.1f} mm thick. That gives {stop_along:.0f} MPa along the layers (16 allowed, 40 is yield) and {stop_across:.1f} across (8 allowed, 20 is yield). Up to about {stop_ok:.0f} N the wall is inside our limit, that is {stop_ok_Nm:.1f} N m at {soon_rpm:.0f} rpm. With 1.0 N m it is {soft:.0f} N and {soft_along:.0f} MPa. The open stop gets {open_slow:.0f} N and is fine. Full speed gives {closed_fast:.0f} N at both ends and is above yield.
+- **The end walls that hold the springs.** The springs pull with 55 N on each wall when the hand is wide open. The wall then sees {held_across:.1f} MPa across the layers and {held_along:.1f} along. For hours we allow 5 and 10. {hold_words} The reserve is small, and warm plastic creeps faster: look at these walls now and then. The thick spring itself is at our limit for the wire when the hand is wide open.
 - **One finger alone.** With all that the torque limit allows (208 N) the jaw sees {jaw_limit:.0f} MPa beside a screw of the rack, 130 allowed, 276 is yield. Up to about {one_ok:.0f} N every part is inside its limit. The printed finger is exactly at its limit with 208 N.
 - **The torque limit itself.** The motor can give 7 N m. On a part between both fingers nothing yields, but the jaw is close: {jaw_7:.0f} of 276 MPa. On one finger alone it would be {one_7:.0f} N: the jaw bends for good from about {jaw_yield:.0f} N, the printed finger from about 500 N. So the limit in the firmware protects the hand and must be tested.
 - **The side screws of the foot.** The wall has 0.2 mm of air to the robot plate. A tight screw closes it and bends the wall as long as the hand is mounted: {tight:.0f} MPa along the layers on the first day (16 allowed), and {tight_held:.0f} after the plastic has crept (10 allowed). It is far from yield, and most of the screw force goes straight into the robot plate.
@@ -1425,15 +1448,16 @@ The number to look at is the margin: allowed stress divided by the highest stres
 - Contact is simple. These joints count as glued although they are only pressed:
   - rails on the shells over their whole length
   - ears of the motor plate on the shells, motor on three rings round its screws
-  - the shells to each other in rings round the four long screws and the four dowels
+  - the shells to each other in rings round the four long screws and the two lower dowels. The two upper dowels have 0.1 mm of air and carry nothing here
   - jaw to blocks and rack in rings round the screws
 - The foot on the robot plate and one shell on the other can only push, never pull. That is calculated for every load.
 - Left out: the pull of the tightened screws (only the side screws of the foot have a case), friction at the foot, soldered inserts, the small screw holes in the model of the whole body, heat, wear, fatigue, a hit by a fast robot.
 - The deck is calculated until it lies on the springs. What a thumb pushes above {thumb:.0f} N goes into the springs.
-- Screws, inserts and glue are calculated by formula with forces from the model. The limits for inserts in plastic (250 N for hours, 500 N short) are not measured. A rail screw with 0.4 N m pulls with about 670 N on its insert, more than any load of the hand. Pull some in a test print, and tighten one until it gives way.
+- Screws, inserts and glue are calculated by formula with forces from the model. The limits for inserts in plastic (250 N for hours, 500 N short) are not measured. A rail screw with 0.3 N m pulls with about 500 N on its insert. That is more than any load of the hand, and as much as we guess an insert can hold. Pull some in a test print, and tighten one until it gives way.
 - Sharp corners and edges have no true stress in such a model. The table has the value beside them, the csv file has both.
 - The thin edge of a foot strip under the screw head is not judged. It is squeezed there and may yield a little.
-- In some places the fine mesh gives 10 to 70 % more than the coarse one (column other_mesh_percent). The table uses the fine one. A still finer mesh was only tried at the end wall and the jaw, there it changed less than 12 %.
+- In some places the fine mesh gives 10 to 70 % more than the coarse one (column other_mesh_percent). The table uses the fine one. A still finer mesh was tried at the closed end wall and at the corner of the side window. The highest values there changed by less than 6 %.
+- The foot strips are glued to their pockets over 0.2 mm. The model joins them stiffly over this gap.
 
 ## Pictures
 

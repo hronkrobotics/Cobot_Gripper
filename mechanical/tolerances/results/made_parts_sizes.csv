@@ -217,8 +217,8 @@ Spring Plug: thin core in the spring,thin core in the spring,6.2,mm,-0.17,0.37,s
 Spring Plug: thin core in the spring,"spring inside, 7.95 less two wires",6.17,mm,-0.2,0.2,normal,1.0,,35.43,spring_ext_od,CompressionSpring.com stock springs,as printed
 Spring Plug: thin core in the spring,thin core in the spring,6.2,mm,-0.15,0.15,normal,-1.0,,36.0,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13),after coupon
 Spring Plug: thin core in the spring,"spring inside, 7.95 less two wires",6.17,mm,-0.2,0.2,normal,1.0,,64.0,spring_ext_od,CompressionSpring.com stock springs,after coupon
-Stop Closed: thickness,thickness,4.4,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",as printed
-Stop Closed: thickness,thickness,4.4,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",after coupon
+Stop Closed: thickness,thickness,2.0,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",as printed
+Stop Closed: thickness,thickness,2.0,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",after coupon
 Stop Open: thickness,thickness,1.6,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",as printed
 Stop Open: thickness,thickness,1.6,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",after coupon
 Cam Trial (tool): boss in the motor recess 15.0,boss in the motor recess 15.0,14.9,mm,-0.17,0.37,skewed,-1.0,,64.57,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)",as printed

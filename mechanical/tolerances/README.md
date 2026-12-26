@@ -90,7 +90,7 @@ Six pages made proposals. We took a change only when it helps clearly in numbers
 | Room behind the inner rear bearings | 0.20 | 0.55 | The pin ends stay free of the door |
 | Pocket of the hex sleeves, wall beside the lever plate, insert holes of the door | 7.25, 7.25, 4.0 | 7.35, 7.40, 4.1 | These places lie on their side in the print and come out small |
 | Front of the soft rim guard | 22.5 | 22.1 | No rubbing on the lever plates |
-| **Rail:** closed rubber stop | 0.7 behind the closed jaw | 0.8 | The rubber is 4.2, 21 full layers. The pads grip before the jaw meets it |
+| **Rail:** closed rubber stop | 0.7 behind the closed jaw | 0.8 | The wall behind it is 2.2 thicker now, so the rubber is 2.0, 10 full layers. The pads grip before the jaw meets it |
 | Groove of the rail, end at the window | level with the end wall | 0.8 into it | Rails up to 150.5 fit, with the first hole 4.0 to 5.5 from the end |
 | Thick corner of the closed end wall | -72.2 | -72.8 | Blocks of 29.9 fit |
 | Upper two dowel holes, rear shell | 3.0 | 3.2 | Four tight dowels are too many |

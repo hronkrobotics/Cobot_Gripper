@@ -163,6 +163,14 @@
   ],
   "why": "motor skin 60 C at 25 C room, simple calculated model"
  },
+ "play_mm": 0.53,
+ "play_note": "one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is 0.05",
+ "stiffness_N_mm": [
+  [0.0, 71.0],
+  [70.0, 73.0],
+  [134.0, 75.0]
+ ],
+ "stiffness_note": "one fingertip against the motor that holds, printed finger included, calculated for 50 N",
  "moving_mass_g": {
   "each_finger_side": 120.0
  },
