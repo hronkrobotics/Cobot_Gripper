@@ -158,7 +158,8 @@ def deck():
 
 
 def stop_closed():
-    """Stop Closed: rubber, glued on the inside of the left end wall. The end of the jaw plate meets it 0.8 mm after the pads have met."""
+    """Stop Closed: rubber, 2.0 thick (10 layers), glued on the inside of the left end wall where it is thicker (END_PAD). The end of the jaw plate meets it 0.8 mm after the pads have met.
+    When it is sanded: not below 1.9."""
     p = Part('Stop Closed')
     q = P.STOP_CLOSED
     p.ext('yz', _b(q['y'][0], q['z'][0], q['y'][1], q['z'][1], 0.8), -P.END_IN + P.END_PAD + .1, P.STOP_CLOSED_X, NEW, name='Rubber')

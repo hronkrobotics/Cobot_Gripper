@@ -4,6 +4,7 @@ import os
 import sys
 
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import gdt_link_printed                                                # noqa: E402
 from frames import I, at, frame                                        # noqa: E402
 
 NAME, DOC = 'bench', 'OLGA Link bench tools'
@@ -15,6 +16,7 @@ PARTS = {'Cam Trial': _t('cam_trial', up='y', support=True), 'Spring Block': _t(
 CH = [('body', 'Cam Trial', ((0.0, 58.8, 30.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0)), 1), ('body', 'Spring Block', at(-170, -20, 0), 1), ('body', 'Hold Block', at(-40, -80, 0), 1),
       ('body', 'Arm Jig', at(80, -40, 0), 1), ('body', 'Pin Gauge', at(-90, 20, 0), 1)]
 FITS = []
+DRAW = dict(gdt_link_printed.GDT_BENCH)                                # inspection sheets
 
 
 def groups(o):

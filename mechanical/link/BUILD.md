@@ -81,15 +81,15 @@ Plates, settings and printing order are on the page [Print the parts](../PRINT.m
 |---|---|---|---|---|---|---|
 | [Back Shell](print/stl/Back_Shell.stl) | 1 | PET-CF | 0.4 | 5 h 46 | 89 | 1 |
 | [Front Shell](print/stl/Front_Shell.stl) | 1 | PET-CF | 0.4 | 4 h 42 | 80 | 2 |
-| [Outer Arm Left](print/stl/Outer_Arm_Left.stl) | 1 | PET-CF | 0.4 | 2 h 36 | 42 | 4 |
-| [Outer Arm Right](print/stl/Outer_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 36 | 43 | 3 |
 | [Inner Arm Right](print/stl/Inner_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 30 | 42 | 3 |
 | [Inner Arm Left](print/stl/Inner_Arm_Left.stl) | 1 | PET-CF | 0.4 | 2 h 30 | 42 | 4 |
+| [Outer Arm Right](print/stl/Outer_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 36 | 43 | 3 |
+| [Outer Arm Left](print/stl/Outer_Arm_Left.stl) | 1 | PET-CF | 0.4 | 2 h 36 | 42 | 4 |
 | [Hard Finger 62](print/stl/Hard_Finger_62.stl) | 2 | PET-CF | 0.4 | 2 h 06 | 38 | 2, 4 |
 | [Rear Door](print/stl/Rear_Door.stl) | 1 | PET-CF | 0.4 | 1 h 14 | 20 | 3 |
 | [Knuckle Seat](print/stl/Knuckle_Seat.stl) | 2 | PET-CF | 0.4 | 1 h 04 | 17 | 1, 3 |
-| [Spring Tube](print/stl/Spring_Tube.stl) | 2 | PET-CF | 0.4 | 44 min | 5.8 | 1, 2 |
 | [Spring Post](print/stl/Spring_Post.stl) | 2 | PET-CF | 0.4 | 41 min | 5.4 | 3, 4 |
+| [Spring Tube](print/stl/Spring_Tube.stl) | 2 | PET-CF | 0.4 | 44 min | 5.8 | 1, 2 |
 | [Centring Ring](print/stl/Centring_Ring.stl) | 1 | PET-CF | 0.4 | 8 min | 2.5 | 2 |
 | [Lever Cover Right](print/stl/Lever_Cover_Right.stl) | 1 | PET-CF | 0.4 | 17 min | 1.9 | 2 |
 | [Lever Cover Left](print/stl/Lever_Cover_Left.stl) | 1 | PET-CF | 0.4 | 17 min | 1.9 | 1 |
@@ -107,10 +107,11 @@ How to order and measure them is on the page [Order the metal parts](../ORDER_ME
 
 | Part | Pieces | Material | Finish | Size, mm | Files | Price guess, all pieces |
 |---|---|---|---|---|---|---|
-| Cam Disc | 1 | Aluminum 7075-T6 | Hard anodized black, layer 0.05 (0.025 per side grows outward) | 89.4 x 89.4 x 11.4 | [STEP](drawings/cam_disc.step), [PDF](drawings/cam_disc.pdf), [DXF](drawings/cam_disc.dxf) | US$80 (40 to 200), list no. CU04 |
+| Cam Disc | 1 | Aluminum 7075-T6 | Hard anodized black, layer 0.05 +/-20 %, half of it grows outward | 89.4 x 89.4 x 11.2 | [STEP](drawings/cam_disc.step), [PDF](drawings/cam_disc.pdf), [DXF](drawings/cam_disc.dxf) | US$80 (40 to 200), list no. CU04 |
 | Robot Plate | 1 | Aluminum 6061-T6 | As machined, no coating | 70.4 x 58 x 8 | [STEP](drawings/robot_plate.step), [PDF](drawings/robot_plate.pdf), [DXF](drawings/robot_plate.dxf) | US$35 (18 to 80), list no. CU01 |
 | Motor Plate | 1 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | As cut, edges broken | 90.4 x 70.6 x 3 | [STEP](drawings/motor_plate.step), [PDF](drawings/motor_plate.pdf), [DXF](drawings/motor_plate.dxf) | US$14 (5 to 35), list no. CU06 |
-| Lever Plate | 2 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | 91.24 x 18.72 x 4 | [STEP](drawings/lever_plate.step), [PDF](drawings/lever_plate.pdf), [DXF](drawings/lever_plate.dxf) | US$34 (18 to 64), list no. CU05 |
+| Lever Plate Left | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | 91.24 x 18.72 x 4 | [STEP](drawings/lever_plate_left.step), [PDF](drawings/lever_plate_left.pdf), [DXF](drawings/lever_plate_left.dxf) | - |
+| Lever Plate Right | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | 91.24 x 18.72 x 4 | [STEP](drawings/lever_plate_right.step), [PDF](drawings/lever_plate_right.pdf), [DXF](drawings/lever_plate_right.dxf) | - |
 | Foot Strip | 4 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | Anodized black, or as cut | 23.8 x 9.4 x 3 | [STEP](drawings/foot_strip.step), [PDF](drawings/foot_strip.pdf), [DXF](drawings/foot_strip.dxf) | US$10 (4 to 24), list no. CU10 |
 
 ## Print these bench tools first
@@ -143,7 +144,7 @@ To make the print files:
 - Hex keys 1.5, 2, 2.5 and 4 mm. The 4 mm key must be long.
 - A small torque screwdriver, 0.2 to 1.2 N m. Two kinds of screws need more: 1.5 N m (M4 of the lever plates) is a push of 15 N, 100 mm away from the screw, 5 N m (M6 of the robot plate) is a push of 50 N there. A luggage scale shows you these forces.
 - Soldering iron at 250 °C or less, with tips for M3 and M5 inserts. An insert is a brass thread that you melt into the plastic.
-- Drills 5 and 8 mm. A drill press with a drill vise and a 90 degree countersink only when the lever plates come plain. Order them with the countersinks cut, as one LEFT and one RIGHT plate, then you do not need it.
+- Drills 5 and 8 mm. The countersinks in the foot strips and in the motor plate need a 90 degree countersink and a slow drill, or order the parts with the countersinks cut.
 - A straight rod of 8 mm and two of 5 mm, about 70 mm long.
 - Vise that opens at least 115 mm, two small flat screwdrivers with blade and shaft 2 mm thick, steel ruler, side cutter, wire stripper, caliper, luggage scale, multimeter.
 - Slow two-part epoxy, Loctite 638, 243 and 222, super glue, grease, clear varnish.
@@ -188,21 +189,32 @@ About 40 minutes.
 | No. | Part | Pieces | From |
 |---|---|---|---|
 | 1 | Back Shell | 1 | printed, PET-CF, [file](print/stl/Back_Shell.stl) |
-| 2 | Foot Strip | 2 | made to order, [drawing](drawings/foot_strip.pdf), list no. CU10 |
+| 2 | Foot Strip | 4 | made to order, [drawing](drawings/foot_strip.pdf), list no. CU10 |
 | 3 | Ball bearing 688, 8 x 16 x 5 | 4 | [AliExpress 1005008537901204](https://www.aliexpress.com/item/1005008537901204.html), list no. SP01 |
 | 4 | M3 heat-set insert | 3 | [McMaster-Carr 94459A130](https://www.mcmaster.com/94459A130/), list no. S26 |
 
-**Tools:** soldering iron, 250 °C or less, with an M3 insert tip, tip and barrel at most 10 mm thick, sandpaper 120, slow two-part epoxy, black marker, steel ruler, nitrile gloves.
+**Tools:** soldering iron, 250 °C or less, with an M3 insert tip, tip and barrel at most 10 mm thick, sandpaper 120, slow two-part epoxy, robot plate, four M4 x 10 and grease, black marker, steel ruler, nitrile gloves, flat steel bar, cold.
 
 > [!WARNING]
 > Glue inside a bearing ruins it. Turn every bearing with a finger after one minute.
 
-1. Roughen two foot strips and their pockets with sandpaper and glue them in at the bottom of the narrow sides, countersink outside, flush or 0.1 mm below the surface.
-2. Melt three M3 inserts into the lugs for the motor plate, flush and never deeper.
-3. Check each one with a ruler.
-4. Blacken the outer rings of two bearings with a marker, they go into the two inner seats behind the door.
-5. Glue four 688-2RS bearings into the rear seats, glue only on the outer ring.
-6. Then wait 24 hours, full load comes after 72 hours.
+1. Glue in all four foot strips first, two in each shell.
+2. Stand both empty shells, closed and dry, on the robot plate: if one ledge does not touch, file the other one.
+3. Put a little grease on the edges of the plate and on the four M4 x 10.
+4. Roughen the strips and their pockets with sandpaper and glue the strips in at the bottom of the narrow sides, countersink outside.
+5. Keep the glue 3 mm away from the parting line, so the shells do not stick together.
+6. Close the two shells again on the robot plate, press them down and put in the four M4 x 10 lightly.
+7. A strip must be flush or up to 0.3 mm below the surface.
+8. Wait 24 hours, then open the shells again.
+9. Melt three M3 inserts into the lugs for the motor plate: stop 0.2 mm before they are flush and push the rest with a cold flat bar.
+10. The motor plate must rest on the brass, so they end exactly flush, not proud and not deeper.
+11. The steel ruler touches brass and plastic at the same time.
+12. One went in deeper: lay thin foil on it when the motor plate goes on.
+13. Blacken the outer rings of two bearings with a marker, they go into the two inner seats behind the door.
+14. Try every 688 bearing dry in its seat, these four and the four of the front shell: it drops in by its own weight.
+15. Sand a tight seat.
+16. Then glue four 688-2RS bearings into the rear seats, glue only on the outer ring.
+17. Then wait 24 hours, full load comes after 72 hours.
 
 **Check:** Every bearing turns by hand with a light, even drag. The rubber seals cause it, that is normal.
 
@@ -235,14 +247,11 @@ About 90 minutes.
 10. Solder the folded lead to one more wire of 40 mm, and this wire to the gray one.
 11. Touch each joint of the fuse for 3 seconds at most, else it opens.
 12. The page electrical/olga_board/README.md shows every move.
-13. Between pin 1 and the gray wire goes the one-time thermal fuse, made ready and soldered as electrical/olga_board/README.md says.
-14. On the plug side it has 40 mm of wire, on the gray side 80 mm.
-15. Touch each joint of the fuse for 3 seconds at most, too much heat opens it.
-16. Beep through it at the end.
-17. Robot plug, 4 pins: 1 is gray (24 V), 2 is RED (GND), 3 is white (A), 4 is brown (B).
-18. Motor plug, 6 pins: 1 is CAN H, 2 is CAN L, 3 and 4 are GND, 5 and 6 are 24 V.
-19. Insulate the four other robot wires one by one.
-20. Pull the cable back until its jacket ends 28 mm inside the wall, press the grommet in, and tie the cable to its saddle with two cable ties.
+13. Beep through the fuse at the end.
+14. Robot plug, 4 pins: 1 is gray (24 V), 2 is RED (GND), 3 is white (A), 4 is brown (B).
+15. Motor plug, 6 pins: 1 is CAN H, 2 is CAN L, 3 and 4 are GND, 5 and 6 are 24 V.
+16. Insulate the four other robot wires one by one.
+17. Pull the cable back until its jacket ends 28 mm inside the wall, press the grommet in, and tie the cable to its saddle with two cable ties.
 
 **Check:** The meter beeps from each contact to the right wire and to no other, and from pin 1 through the thermal fuse to the gray wire. Pull the cable with 50 N on a luggage scale, it does not move in its ties.
 
@@ -265,29 +274,31 @@ The same from the rear: the plug goes straight onto the motor, the tie holds its
 | 5 | M3 x 8 countersunk screw | 3 | [McMaster-Carr 91294A128](https://www.mcmaster.com/91294A128/), list no. S05 |
 | 6 | M2.5 x 8 countersunk screw | 3 | [McMaster-Carr 91294A035](https://www.mcmaster.com/91294A035/), list no. S03 |
 
-**Tools:** 1.5 mm hex key, 2 mm hex key, Loctite 243, CubeMars PC adapter, 24 V bench supply with a current limit, USB cable with its 5 V wire cut, meter, side cutter.
+**Tools:** 1.5 mm hex key, 2 mm hex key, Loctite 243, CubeMars PC adapter, 24 V bench supply with a current limit, USB cable with its 5 V wire cut, meter, side cutter, caliper, sandpaper 120.
 
 > [!WARNING]
 > Never longer screws than M2.5 x 8 here: the holes in the motor are 5 mm deep, the screws go in about 4.75. Only the last 1.7 mm have a thread, so do not tighten more. Put each screw through the plate first: what stands out must be 0.1 mm less than the depth of its hole, else grind the tip. A screw that stands on the bottom feels tight and holds nothing. Then count the turns by hand: 3.5 or more.
 
 1. First set the motor in the PC tool of its maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz, timeout about 100 ms (see software/firmware_ak/README.md, part 2, A).
-2. Screw the motor plate to the front ring of the motor with three M2.5 x 8.
-3. Slide both into the back shell from the front, the socket of the motor low on the side of the USB window.
-4. Look from the rear: when the gap between motor and round opening is the same all round, about 0.7 mm, fix the plate with three M3 x 8.
-5. The metal must rest on the brass of the inserts before you tighten them.
-6. Do test 6 of electrical/olga_board/README.md with the motor lead now, it tells which contact is plus.
-7. Switch the 24 V off and wait 10 seconds.
-8. Only then push the lead straight onto the motor, later nobody can reach the plug.
-9. Do part G of test T05 now (tests/protocols/1_before_power.md), with the tested board beside the shell.
-10. In its line G2 the board gets no power, and the motor must feel clearly heavier when you turn it fast by hand.
-11. If it does not, the brake does not work, and no spring may go into this hand.
-12. In its line G6 turn the motor disc counterclockwise, seen from the front: the angle must grow.
-13. If it falls, stop and do part 2, B5 of software/firmware_ak/README.md first.
-14. Then switch the 24 V off, wait 10 seconds and take the board off the lead.
-15. Leave the other end of the lead in the board beside the shell, and do part B, only listen, of the first start in software/firmware_ak/README.md.
-16. It shows that the angle grows in the right direction.
-17. Switch the 24 V off, wait 10 seconds and pull the lead out of the board.
-18. Tie its wires to the small wedge on the side wall, head of the tie to the rear, and lead them under the motor to the other side.
+2. Measure the length of the motor: 45.3 mm or less is good.
+3. If it is longer, sand the inside of the rear door later, until the door closes.
+4. Screw the motor plate to the front ring of the motor with three M2.5 x 8.
+5. Slide both into the back shell from the front, the socket of the motor low on the side of the USB window.
+6. Look from the rear: when the gap between motor and round opening is the same all round, about 0.7 mm, fix the plate with three M3 x 8.
+7. The metal must rest on the brass of the inserts before you tighten them.
+8. Do test 6 of electrical/olga_board/README.md with the motor lead now, it tells which contact is plus.
+9. Switch the 24 V off and wait 10 seconds.
+10. Only then push the lead straight onto the motor, later nobody can reach the plug.
+11. Do part G of test T05 now (tests/protocols/1_before_power.md), with the tested board beside the shell.
+12. In its line G2 the board gets no power, and the motor must feel clearly heavier when you turn it fast by hand.
+13. If it does not, the brake does not work, and no spring may go into this hand.
+14. In its line G6 turn the motor disc counterclockwise, seen from the front: the angle must grow.
+15. If it falls, stop and do part 2, B5 of software/firmware_ak/README.md first.
+16. Then switch the 24 V off, wait 10 seconds and take the board off the lead.
+17. Leave the other end of the lead in the board beside the shell, and do part B, only listen, of the first start in software/firmware_ak/README.md.
+18. It shows that the angle grows in the right direction.
+19. Switch the 24 V off, wait 10 seconds and pull the lead out of the board.
+20. Tie its wires to the small wedge on the side wall, head of the tie to the rear, and lead them under the motor to the other side.
 
 **Torque:** M2.5 in the motor: only 0.25 N m. M3 of the motor plate: 0.4 N m, only when the metal rests on the brass.
 
@@ -305,37 +316,39 @@ The outer arm of the same side: two pins, two bearings. The other side is its mi
 
 | No. | Part | Pieces | From |
 |---|---|---|---|
-| 1 | Outer Arm Left | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Left.stl) |
-| 2 | Outer Arm Right | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Right.stl) |
-| 3 | Inner Arm Right | 1 | printed, PET-CF, [file](print/stl/Inner_Arm_Right.stl) |
-| 4 | Inner Arm Left | 1 | printed, PET-CF, [file](print/stl/Inner_Arm_Left.stl) |
-| 5 | Lever Plate | 2 | made to order, [drawing](drawings/lever_plate.pdf), list no. CU05 |
-| 6 | Pin 8 x 24 | 6 | [JLCMC BACA-M1G1-D8-L24](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP03 |
-| 7 | Pin 8 x 12 | 2 | [JLCMC BACA-M1G1-D8-L12](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP04 |
-| 8 | Ball bearing 695, 5 x 13 x 4 | 8 | [AliExpress 1005008537901204](https://www.aliexpress.com/item/1005008537901204.html), list no. SP25 |
-| 9 | Hex sleeve M4 x 8 | 6 | [DigiKey 732-10534-ND](https://www.digikey.ca/en/products/detail/w%C3%BCrth-elektronik/970080471/6174754), list no. SP10 |
-| 10 | Pin 5 x 10 | 2 | [JLCMC BACA-M1G1-D5-L10](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP06 |
+| 1 | Inner Arm Right | 1 | printed, PET-CF, [file](print/stl/Inner_Arm_Right.stl) |
+| 2 | Inner Arm Left | 1 | printed, PET-CF, [file](print/stl/Inner_Arm_Left.stl) |
+| 3 | Outer Arm Right | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Right.stl) |
+| 4 | Outer Arm Left | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Left.stl) |
+| 5 | Lever Plate Left | 1 | made to order, [drawing](drawings/lever_plate_left.pdf) |
+| 6 | Lever Plate Right | 1 | made to order, [drawing](drawings/lever_plate_right.pdf) |
+| 7 | Pin 8 x 24 | 6 | [JLCMC BACA-M1G1-D8-L24](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP03 |
+| 8 | Pin 8 x 12 | 2 | [JLCMC BACA-M1G1-D8-L12](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP04 |
+| 9 | Ball bearing 695, 5 x 13 x 4 | 8 | [AliExpress 1005008537901204](https://www.aliexpress.com/item/1005008537901204.html), list no. SP25 |
+| 10 | Hex sleeve M4 x 8 | 6 | [DigiKey 732-10534-ND](https://www.digikey.ca/en/products/detail/w%C3%BCrth-elektronik/970080471/6174754), list no. SP10 |
+| 11 | Pin 5 x 10 | 2 | [JLCMC BACA-M1G1-D5-L10](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP06 |
 
-**Tools:** arm jig and pin gauge (print them, folder link/bench), only for plain plates: drill press at its slowest speed, 90 degree countersink, drill vise, safety glasses, 8 mm drill, 8 mm rod, 70 mm long, two 5 mm rods, slow two-part epoxy, Loctite 638, 2.5 mm hex key, nitrile gloves for the glue.
+**Tools:** arm jig and pin gauge (print them, folder link/bench), 8 mm drill, 8 mm rod, 70 mm long, two 5 mm rods, slow two-part epoxy, Loctite 638, 2.5 mm hex key, nitrile gloves for the glue, caliper.
 
 > [!WARNING]
-> At the drill press wear glasses and no gloves, and never hold a plate by hand: the countersink grabs it and spins it. Give Loctite 638 a day before you go on. On aluminum it has about half of its best strength then, much more than these pins need. It opens only with heat, so check the pins with the gauge before it sets. Left and right arms are mirror images: the bed of the lever plate belongs to the front, the side of the cam.
+> Give Loctite 638 a day before you go on. On aluminum it has about half of its best strength then, much more than these pins need. It opens only with heat, so check the pins with the gauge before it sets. Left and right arms are mirror images: the bed of the lever plate belongs to the front, the side of the cam.
 
-1. Did the shop cut the countersinks, one LEFT and one RIGHT plate?
-2. Then go on with the arms.
-3. Only for two equal, plain plates, lay them down as a mirror pair, like a left and a right shoe, and mark the upper faces.
-4. Clamp one plate at a time in a drill vise.
-5. Cut three countersinks of 90 degrees, 8.8 mm wide, into the marked face.
-6. Cut a small one, 3.4 mm wide, into the M2.5 hole of the same face, else the screw of the cover gets tight on the metal and the cover stays loose.
-7. Run an 8 mm drill by hand through the front and the rear pin hole of every arm in one pass.
-8. Try the hex sleeves in their holes, they must slide in, else file the holes.
-9. Put on nitrile gloves.
-10. Glue three sleeves into each inner arm: screw the lever plate on lightly with its M4 screws, push an 8 mm rod through plate and rear pin hole, and let the epoxy set like this.
-11. Next day take the plates off and glue in their pins with Loctite 638: 8 x 12 stands 0.3 mm out at the rear, 5 x 10 stands 1.0 mm out in front, where the countersinks are.
+1. Lay the two lever plates down with the countersinks up.
+2. They are a mirror pair, like a left and a right shoe.
+3. Each one must lie flat in the bed of its arm with the countersinks in front, else the shop made two equal ones.
+4. Run an 8 mm drill by hand through the front and the rear pin hole of every arm in one pass.
+5. Try the hex sleeves in their holes, they must slide in, else file the holes.
+6. Put on nitrile gloves.
+7. Glue three sleeves into each inner arm: screw the lever plate on lightly with its M4 screws, push an 8 mm rod through plate and rear pin hole, and let the epoxy set like this.
+8. Next day take the plates off and glue in their pins with Loctite 638: 8 x 12 stands 0.3 mm out at the rear, 5 x 10 stands 4.6 mm out at the rear, the side of the roller.
+9. In front it may stand 0.9 to 1.9 mm out.
+10. Hold the gauge across the plate.
+11. Measure the two 8 x 12 pins first: 12.1 long or less is good, else grind one end.
 12. Glue the 8 x 24 pins into the arms on the arm jig: one into each inner arm, 5.85 mm out over the flat face of the arm (5.15 mm over the small collar), two into each outer arm down to the stop.
-13. Try the knuckle with one shim dry between the two bearings of every arm tip, it goes in by hand, else sand its flat side.
-14. Then glue two 695-2RS bearings into each arm tip and push a 5 mm rod through both.
-15. Leave both arms of one side on the jig for 24 hours.
+13. While the glue sets, push the pins of all four arms to the same side of the jig holes.
+14. Try the knuckle with one shim dry between the two bearings of every arm tip, it goes in by hand, else sand its flat side.
+15. Then glue two 695-2RS bearings into each arm tip and push a 5 mm rod through both.
+16. Leave both arms of one side on the jig for 24 hours.
 
 **Check:** The gauge touches pin and face at the same time. Every bearing turns by hand, no glue on the seals.
 
@@ -361,16 +374,16 @@ Both sets go in from the front, without springs:
 | 4 | M5 heat-set insert | 2 | [McMaster-Carr 94459A775](https://www.mcmaster.com/94459A775/), list no. S27 |
 | 5 | Shim 5 x 7 x 0.5 | 4 | [AliExpress 1005001878233881](https://www.aliexpress.com/item/1005001878233881.html), list no. SP11 |
 
-**Tools:** hold block (print it, folder link/bench), soldering iron with an M5 insert tip, slow two-part epoxy, grease, 5 mm drill, rubber bands, super glue, steel ruler, nitrile gloves.
+**Tools:** hold block (print it, folder link/bench), soldering iron with an M5 insert tip, slow two-part epoxy, grease, 5 mm drill, rubber bands, super glue, steel ruler, nitrile gloves, caliper.
 
 > [!WARNING]
 > Leave springs, spring posts and spring tubes in their box until step 12. The board must be plugged into the motor before the first spring comes into the hand.
 
 1. This step has no springs, so nothing is under tension.
-2. Melt the M5 insert into each knuckle, flush and never deeper.
+2. Melt the M5 insert into each knuckle, flush or up to 0.1 mm below, never proud.
 3. When it is cold, turn a 5 mm drill by hand through both pin holes: only 0.3 mm of plastic lies between the insert and a pin hole, it can bulge.
 4. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear.
-5. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then home.
+5. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper.
 6. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours.
 7. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle.
 8. Push both sets from the front into the rear bearings.
@@ -451,7 +464,7 @@ The roller, seen from the rear: plate, two shims, bearing:
 
 **Torque:** M4: 1.5 N m. M2.5 of the cover: only until the cover does not move, about 0.1 N m, with thread lock. In this first round everything comes apart again, so leave the thread lock out until step 12.
 
-**Check:** Turn the cam: both knuckles stay equally far from the middle, within 1 mm. If one runs ahead, the cam sits half a turn wrong. With the hand closed the dot stands at the top. Push each arm to the rear: 0.5 mm of air or more between lever plate and cam. Less: take one of the two shims off this roller pin.
+**Check:** Turn the cam until the hand is about half open. Measure from the middle of the shell to both knuckles: the two distances differ by 2 mm at most. If one runs ahead, the cam sits half a turn wrong. With the hand closed the dot stands at the top. Push each arm to the rear: 0.5 mm of air or more between lever plate and cam. Less: take one of the two shims off this roller pin. Does the lever plate itself have less than about 0.4 mm of air to the cam? Lay one paper ring, 0.1 mm, over the rear pin between arm and rear bearing.
 
 ## Step 8: Front shell
 
@@ -466,26 +479,26 @@ The front shell from inside: four bearings, two inserts:
 | No. | Part | Pieces | From |
 |---|---|---|---|
 | 1 | Front Shell | 1 | printed, PET-CF, [file](print/stl/Front_Shell.stl) |
-| 2 | Foot Strip | 2 | made to order, [drawing](drawings/foot_strip.pdf), list no. CU10 |
-| 3 | Ball bearing 688, 8 x 16 x 5 | 4 | [AliExpress 1005008537901204](https://www.aliexpress.com/item/1005008537901204.html), list no. SP01 |
-| 4 | M3 x 50 countersunk screw | 2 | [McMaster-Carr 92125A151](https://www.mcmaster.com/92125A151/), list no. S10 |
-| 5 | M3 heat-set insert | 2 | [McMaster-Carr 94459A130](https://www.mcmaster.com/94459A130/), list no. S26 |
+| 2 | Ball bearing 688, 8 x 16 x 5 | 4 | [AliExpress 1005008537901204](https://www.aliexpress.com/item/1005008537901204.html), list no. SP01 |
+| 3 | M3 x 50 countersunk screw | 2 | [McMaster-Carr 92125A151](https://www.mcmaster.com/92125A151/), list no. S10 |
+| 4 | M3 heat-set insert | 2 | [McMaster-Carr 94459A130](https://www.mcmaster.com/94459A130/), list no. S26 |
 
 **Tools:** 2 mm hex key, sandpaper 120, soldering iron with an M3 insert tip, slow two-part epoxy, feeler gauge, steel ruler, nitrile gloves.
 
 > [!WARNING]
-> Do this without springs, they would push the bearings out of place while the glue is soft. Do not pull a gap closed with the screws. If it does not close by hand, one bearing sits crooked.
+> Do this without springs, they would push the bearings out of place while the glue is soft. Do not pull a gap closed with the screws. If it does not close by hand, a bearing sits crooked, or the three thin ribs in the socket of a post are too thick: scrape them.
 
-1. The day before: roughen and glue the two other foot strips into its lower ends, flush, countersink outside, and melt two M3 inserts into its posts, flush and never deeper.
+1. The day before: melt two M3 inserts into its posts, flush or up to 0.1 mm below, never proud.
 2. Try everything dry first, bearings and shell on: each arm may move 0.1 to 0.6 mm to front and rear.
 3. More than 0.6: lay paper rings, 12.5 mm inside and 15.8 mm outside, into the front bearing seats, one sheet is 0.1 mm.
 4. No steel shims there, they rub on the seal.
-5. Put on nitrile gloves.
-6. Then glue the four 688-2RS bearings in, glue only on the outer ring, and push the shell on at once: the four pins go into the bearings, the posts into their sockets.
-7. Put in the two M3 x 50 from the rear.
-8. Press the arms gently to the front and move the hand slowly over its whole way for the first minutes, so the bearings find their place.
-9. No spring is in, so nothing pulls on the soft glue.
-10. Then wait 24 hours, full load comes after 72 hours.
+5. Less than 0.1: sand the small round collar of this arm a little.
+6. Put on nitrile gloves.
+7. Then glue the four 688-2RS bearings in, glue only on the outer ring, and push the shell on at once: the four pins go into the bearings, the posts into their sockets.
+8. Put in the two M3 x 50 from the rear.
+9. Press the arms gently to the front and move the hand slowly over its whole way for the first minutes, so the bearings find their place.
+10. No spring is in, so nothing pulls on the soft glue.
+11. Then wait 24 hours, full load comes after 72 hours.
 
 **Torque:** M3 x 50: only 0.2 N m, the printed posts carry their pull.
 
@@ -508,21 +521,29 @@ Drop the washer and the screw in from the tip side:
 | 3 | M5 x 16 socket head screw | 2 | [McMaster-Carr 95263A374](https://www.mcmaster.com/95263A374/), list no. S18 |
 | 4 | M5 washer | 2 | [DigiKey H769-ND](https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-005/274980), list no. S24 |
 
-**Tools:** 4 mm hex key, long, caliper, steel ruler.
+**Tools:** 4 mm hex key, long, caliper, steel ruler, needle file, sandpaper 120, kitchen foil.
 
 > [!WARNING]
 > Find every hard spot now. With springs in you cannot feel it any more, and the hand can hurt you.
 
 1. Slide a soft pad into the grooves of each finger from its open side until it clicks.
 2. Put each finger on its knuckle with the key in the groove.
-3. One M5 x 16 with washer, from the tip side through the finger.
-4. Now move the hand by hand from closed to open and back, there is still no spring in it.
-5. Measure the opening between the pads when the hand is closed, about half open and fully open.
-6. Look at rim guard, lever plates and shell on the way, nothing may touch the moving parts.
+3. If the key is tight, file it until it goes in without force.
+4. One M5 x 16 with washer, from the tip side through the finger.
+5. Close the hand until the pads touch lightly, press them together, and only then tighten the two M5.
+6. Is one end of the closed pads open more than 0.5 mm?
+7. Lay kitchen foil, folded to 0.1 mm, under one end of a finger foot.
+8. Tips apart: under the outer end.
+9. Lower ends apart: under the inner end. 0.1 mm moves the tip about 0.2 mm.
+10. Does one closed finger stand more than 0.5 mm higher than the other?
+11. Sand its top.
+12. Now move the hand by hand from closed to open and back, there is still no spring in it.
+13. Measure the opening between the pads when the hand is closed, about half open and fully open.
+14. Look at rim guard, lever plates and shell on the way, nothing may touch the moving parts.
 
 **Torque:** M5: 0.55 N m, not more, again after one day.
 
-**Check:** The two pads meet in the middle over their full length. Fully open the hand measures 139 to 142 mm. Both fingers always stand equally far from the middle, within 1 mm.
+**Check:** The two pads meet in the middle over their full length. Fully open the hand measures 138 to 142 mm. The distances of both fingers from the middle always differ by 2 mm at most.
 
 ## Step 10: Board
 
@@ -534,7 +555,7 @@ About 40 minutes.
 |---|---|---|---|
 | 1 | Board | 1 | [JLCPCB own Gerber file](https://cart.jlcpcb.com/quote), list no. E03 |
 
-**Tools:** clear varnish, polyimide tape, 10 mm, tape, polyimide tape, cut to strips of 5 mm, tweezers, meter, 24 V bench supply with a current limit.
+**Tools:** clear varnish, polyimide tape, 10 mm, tape, polyimide tape, cut to strips of 5 mm, feeler gauge, tweezers, meter, 24 V bench supply with a current limit, needle file.
 
 > [!WARNING]
 > First test the board on the bench, in the order of electrical/olga_board/README.md. Never push a plug in or pull it out while the 24 V are on. From now on the motor stays plugged into the board: the brake works only like this.
@@ -547,10 +568,11 @@ About 40 minutes.
 6. Now push both plugs into the board: the 4 pin robot plug at the rear, the 6 pin motor plug in front of it.
 7. Bind the thermal fuse onto the resistor R11 with polyimide tape, as electrical/olga_board/README.md says.
 8. Its bent lead must not reach the middle of the holes in row 18, because the cam disc turns there.
-9. Slide the board into its rails.
-10. Lay the spare wire flat above the plugs, away from the motor plate.
+9. Slide the board into its rails and hold the robot cable aside, so that it does not get under the board.
+10. If the board is tight, take it out again and file the thin ribs of the rails.
+11. Lay the spare wire flat above the plugs, away from the motor plate.
 
-**Check:** A USB-C plug goes in through the side window. Both plugs sit home, and the thermal fuse lies firmly on R11. Its bent lead does not reach the middle of the holes in row 18.
+**Check:** A USB-C plug goes in through the side window. Both plugs sit home, and the thermal fuse lies firmly on R11. Its bent lead does not reach the middle of the holes in row 18. Turn the cam by hand: a 0.3 mm feeler gauge passes between board and cam over the whole way. If not, the board is bent or not pushed to the rear.
 
 ## Step 11: Rear door, USB flap, trial run
 
@@ -569,24 +591,28 @@ The door from inside, with its two inserts and the tongue at the top:
 | 3 | M3 x 8 countersunk screw | 2 | [McMaster-Carr 91294A128](https://www.mcmaster.com/91294A128/), list no. S05 |
 | 4 | M3 heat-set insert | 2 | [McMaster-Carr 94459A130](https://www.mcmaster.com/94459A130/), list no. S26 |
 
-**Tools:** 2 mm hex key, soldering iron with an M3 insert tip, steel ruler, 24 V bench supply with a current limit, USB cable with its 5 V wire cut.
+**Tools:** 2 mm hex key, soldering iron with an M3 insert tip, steel ruler, 24 V bench supply with a current limit, USB cable with its 5 V wire cut, sandpaper 120, knife.
 
 > [!WARNING]
 > No wire may lie between door and motor. The command trial link is only for a hand without springs. Type silent only in this trial, or when test T07 asks for it.
 
-1. Melt two M3 inserts into the lugs of the door, flush and never deeper.
-2. Hook its tongue in at the top, swing the door shut and fix it from the two narrow sides with M3 x 8.
-3. Its ribs hold the board.
-4. Now the motor moves the hand for the first time, still without springs and with the trial cam.
-5. Lay the hand on the table and keep your hands away from the arms.
-6. Do part C of the first start in software/firmware_ak/README.md, part B comes from step 3.
-7. With the 24 V off, move the hand by hand to about half open.
-8. Limit the 24 V to 1 A, switch them on, and type the command trial link.
-9. The hand closes first, then it opens.
-10. If it opens first, type off and do part B again.
-11. Then switch the 24 V off, wait 10 seconds, and take the robot cable off the supply and the USB cable out.
-12. Press the USB flap into its window.
-13. Order the metal cam only when the board has said good.
+1. Melt two M3 inserts into the lugs of the door, flush or up to 0.1 mm below, never proud.
+2. Do it slowly, the wall beside them is thin.
+3. If it bulges, sand it flat.
+4. Try the door: if it does not drop in, sand its edge.
+5. Hook its tongue in at the top, swing the door shut and fix it from the two narrow sides with M3 x 8.
+6. Its ribs hold the board.
+7. Now the motor moves the hand for the first time, still without springs and with the trial cam.
+8. Lay the hand on the table and keep your hands away from the arms.
+9. Do part C of the first start in software/firmware_ak/README.md, part B comes from step 3.
+10. With the 24 V off, move the hand by hand to about half open.
+11. Limit the 24 V to 1 A, switch them on, and type the command trial link.
+12. The hand closes first, then it opens.
+13. If it opens first, type off and do part B again.
+14. Then switch the 24 V off, wait 10 seconds, and take the robot cable off the supply and the USB cable out.
+15. Press the USB flap into its window.
+16. If it is too big, trim it with a knife.
+17. Order the metal cam only when the board has said good.
 
 **Torque:** M3 of the rear door: 0.2 N m.
 
@@ -613,8 +639,8 @@ The gap between the two arms. Through it both screwdrivers reach the flanges, fr
 | No. | Part | Pieces | From |
 |---|---|---|---|
 | 1 | Closing spring | 2 | [McMaster-Carr 9657K517](https://www.mcmaster.com/9657K517/), list no. SP13 |
-| 2 | Spring Tube | 2 | printed, PET-CF, [file](print/stl/Spring_Tube.stl) |
-| 3 | Spring Post | 2 | printed, PET-CF, [file](print/stl/Spring_Post.stl) |
+| 2 | Spring Post | 2 | printed, PET-CF, [file](print/stl/Spring_Post.stl) |
+| 3 | Spring Tube | 2 | printed, PET-CF, [file](print/stl/Spring_Tube.stl) |
 
 **Tools:** safety glasses, vise and cloth, spring block and hold block (print them, folder link/bench), two small flat screwdrivers, blade and shaft 2 mm thick, long cable ties, 292 x 4.8 mm, side cutter, strong rubber bands, two wood blocks, 50 mm high or more, hex keys 1.5, 2 and 2.5 mm, Loctite 243, super glue, 24 V bench supply with a current limit, USB cable with its 5 V wire cut.
 
@@ -627,60 +653,62 @@ The gap between the two arms. Through it both screwdrivers reach the flanges, fr
 4. Unscrew the two M3 x 50 and pull the front shell off to the front, its glued bearings slide off the pins.
 5. Put the hold block between the knuckles.
 6. Take off the lever covers, the lever plates, the rim guard and the trial cam.
-7. Put the metal cam on as in step 6, with four new rubber strips and still without Loctite, then rim guard, lever plates, covers and front shell.
-8. Take the hold block out, move the hand by hand over its whole way, leave it about half open, take the USB flap out, and do the trial run of step 11 once more.
-9. It must close first again.
-10. Go on only when the board says good.
-11. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in.
-12. Take off front shell, covers, lever plates, rim guard and cam as before.
-13. Now lock ONE spring, glasses on.
-14. Look at the edges of the two flanges first.
-15. The tube has an arrow between ONE line and TWO lines, the post has only a single line.
-16. The line of the post shows how the lock stands.
-17. Over the TWO lines it is on LOCK, over the ONE line it is on WORK.
-18. Put spring post, spring and spring tube together.
-19. Turn the post until its line stands two notches beyond the TWO lines, on the side away from the arrow.
-20. Only like this its two lugs find the open slots of the tube.
-21. Set the parts into the vise, so that about 8 mm of both flanges stand above the jaws.
-22. Close the vise slowly.
-23. If it gets hard at once when the jaws are 80 mm apart, the lugs stand on the edge of the tube, so open the vise and turn the post a little.
-24. Close the vise until the parts stop, the jaws are then about 53 mm apart.
-25. Put the two small screwdrivers into notches above the jaws and turn the post along the arrow, two notches, until its line stands over the TWO lines (LOCK).
-26. There it stops.
-27. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws.
-28. Close the tie, but leave about 12 mm of slack in the loop.
-29. The spring gets nearly 6 mm longer until the lock holds it, and the tie runs along it twice.
-30. A tie that is too short stops the spring in the one place where the lock can still turn open.
-31. Only now open the vise slowly, until the lock holds and the jaws let go.
-32. The tie must still hang loose then, else close the vise again and take a longer loop.
-33. Pull the tie tight before you take the spring out of the vise.
-34. Pull the arm set on the side of the USB window out of the shell to the front.
-35. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away.
-36. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand.
-37. Put a second long cable tie loosely round both arms, a little above half their length.
-38. Swing the outer arm back until its lower end is still 20 mm away.
-39. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring.
-40. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight, until the spring sits firmly on both studs.
-41. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles.
-42. Put the metal cam on, this time with Loctite 243, then the rim guard.
-43. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short.
-44. Put the lever plates and covers on, with Loctite 243.
-45. Leave the front shell off, it would hide the lower flange of the spring.
-46. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them.
-47. Take the rubber bands and the hold block away.
-48. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms.
-49. It gets harder until the wide part lies between the arms.
-50. Now the hand stands 78 mm open, and the spring block holds it by friction.
-51. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm.
-52. Turn both flanges together until the arrow stands in front and a notch of the lower flange shows in the gap.
-53. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until its line stands over the ONE line (WORK).
-54. There it stops.
-55. From now on the spring pushes with its full force, and only the spring block holds the hand open.
-56. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block.
-57. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m.
-58. Clamp the foot softly in the vise, with cloth in the jaws.
-59. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper.
-60. The spring closes the hand, and the motor should brake it.
+7. Roll one of the two rollers through both grooves of the metal cam.
+8. If it sticks anywhere, send the cam back.
+9. Put the metal cam on as in step 6, with four new rubber strips and still without Loctite, then rim guard, lever plates, covers and front shell.
+10. Take the hold block out, move the hand by hand over its whole way, leave it about half open, take the USB flap out, and do the trial run of step 11 once more.
+11. It must close first again.
+12. Go on only when the board says good.
+13. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in.
+14. Take off front shell, covers, lever plates, rim guard and cam as before.
+15. Now lock ONE spring, glasses on.
+16. Look at the edges of the two flanges first.
+17. The tube has an arrow between ONE line and TWO lines, the post has only a single line.
+18. The line of the post shows how the lock stands.
+19. Over the TWO lines it is on LOCK, over the ONE line it is on WORK.
+20. Put spring post, spring and spring tube together.
+21. Turn the post until its line stands two notches beyond the TWO lines, on the side away from the arrow.
+22. Only like this its two lugs find the open slots of the tube.
+23. Set the parts into the vise, so that about 8 mm of both flanges stand above the jaws.
+24. Close the vise slowly.
+25. If it gets hard at once when the jaws are 80 mm apart, the lugs stand on the edge of the tube, so open the vise and turn the post a little.
+26. Close the vise until the parts stop, the jaws are then about 53 mm apart.
+27. Put the two small screwdrivers into notches above the jaws and turn the post along the arrow, two notches, until its line stands over the TWO lines (LOCK).
+28. There it stops.
+29. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws.
+30. Close the tie, but leave about 12 mm of slack in the loop.
+31. The spring gets nearly 6 mm longer until the lock holds it, and the tie runs along it twice.
+32. A tie that is too short stops the spring in the one place where the lock can still turn open.
+33. Only now open the vise slowly, until the lock holds and the jaws let go.
+34. The tie must still hang loose then, else close the vise again and take a longer loop.
+35. Pull the tie tight before you take the spring out of the vise.
+36. Pull the arm set on the side of the USB window out of the shell to the front.
+37. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away.
+38. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand.
+39. Put a second long cable tie loosely round both arms, a little above half their length.
+40. Swing the outer arm back until its lower end is still 20 mm away.
+41. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring.
+42. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight, until the spring sits firmly on both studs.
+43. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles.
+44. Put the metal cam on, this time with Loctite 243, then the rim guard.
+45. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short.
+46. Put the lever plates and covers on, with Loctite 243.
+47. Leave the front shell off, it would hide the lower flange of the spring.
+48. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them.
+49. Take the rubber bands and the hold block away.
+50. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms.
+51. It gets harder until the wide part lies between the arms.
+52. Now the hand stands 78 mm open, and the spring block holds it by friction.
+53. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm.
+54. Turn both flanges together until the arrow stands in front and a notch of the lower flange shows in the gap.
+55. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until its line stands over the ONE line (WORK).
+56. There it stops.
+57. From now on the spring pushes with its full force, and only the spring block holds the hand open.
+58. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block.
+59. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m.
+60. Clamp the foot softly in the vise, with cloth in the jaws.
+61. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper.
+62. The spring closes the hand, and the motor should brake it.
 
 **Torque:** Cam M2.5: 0.45 N m. Lever plates M4: 1.5 N m. Covers M2.5: about 0.1 N m. M3 x 50: 0.2 N m.
 
@@ -775,12 +803,14 @@ About 10 minutes.
 
 1. Put the foot over the plate, cable to the rear.
 2. It must sit flat without force.
-3. Four M4 x 10 from the two narrow sides, with a small drop of low strength thread lock.
-4. Plug the cable in.
-5. The plug on the robot turns with the hand, so the cable needs no loop: lay the rest in a flat coil beside the foot and tie it there.
-6. Never tie it to the arm behind the last joint, it would wind up and tear.
-7. To change to OLGA Rail take out only these four screws and the robot plug.
-8. Tighten again after one day and after one week: these four, the two M3 x 8 of the door and the two M5 of the fingers, each at the value of its step.
+3. Look past each side screw: is there a gap between shell and plate?
+4. Slide in strips of aluminum foil until it is filled, else the screw bends the wall for as long as the hand is mounted.
+5. Four M4 x 10 from the two narrow sides, with a small drop of low strength thread lock.
+6. Plug the cable in.
+7. The plug on the robot turns with the hand, so the cable needs no loop: lay the rest in a flat coil beside the foot and tie it there.
+8. Never tie it to the arm behind the last joint, it would wind up and tear.
+9. To change to OLGA Rail take out only these four screws and the robot plug.
+10. Tighten again after one day and after one week: these four, the two M3 x 8 of the door and the two M5 of the fingers, each at the value of its step.
 
 **Torque:** M4: 1.0 N m, crosswise.
 

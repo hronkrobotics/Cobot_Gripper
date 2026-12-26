@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for _d in (HERE, os.path.join(os.path.dirname(HERE), 'cadkit')):
     if _d not in sys.path:
         sys.path.append(_d)
+import gdt_shared as G                                                    # noqa: E402
 from frames import I, XM, XP, YM, YP, ZM, ZP, at, frame, mul               # noqa: E402
 from shapes2d import circle, hull, rect, rounded                        # noqa: E402
 
@@ -301,12 +302,12 @@ def foot_strips(front=1, rear=1):
 
 
 # workshop drawings of the shared metal parts, for DRAW in table.py. One plate, one drawing: both grippers take this entry
-DRAW = {
-    'Robot Plate': dict(material='Aluminium 6061-T6', finish='As machined, no coating', threads={3.3: 'M4'}, tol={6.0: 'H7', 31.6: '+0.1/0'},
-                        notes=['Outline 70.4 x 58 +/-0.1. The edges with the threaded holes: flat, and square to the back face, within 0.05. Their holes: 3.0 +/-0.05 below the front face, 24.0 +/-0.05 apart.', 'Dowel hole dia 6: 25.00 +/-0.05 from the middle of dia 31.6.', 'Break all sharp edges 0.2 to 0.4.']),
-    'UR Adapter': dict(material='Aluminium 6061-T6', finish='As machined, no coating', threads={5.0: 'M6'}, tol={6.0: 'H7', 8.08: '+0.05/0', 50.1: '+0.1/0', 31.6: '+0.1/0'},
-                       notes=['Front and back face parallel within 0.05.', 'The six M8 heads must sit fully below the front face.', 'Break all sharp edges 0.2 to 0.4.']),
-    'Foot Strip': dict(material='Aluminium 5052-H32 or 6061-T6, 3.0 sheet', finish='Anodised black, or as cut', notes=['Four equal pieces. Laser cut, countersink M4 90 deg from one side, may be made by hand after cutting.', 'Can also be sawn from a flat bar 10 x 3.', 'Break all sharp edges 0.2.']),
+DRAW = {                                                               # their GD&T: gdt_shared.py
+    'Robot Plate': dict(material='Aluminium 6061-T6', finish='As machined, no coating', threads={3.3: 'M4'}, section='y=-17.68', tol={6.0: 'H7', 31.6: '+0.1/0', 11.0: '+0.2/0'},
+                        notes=['Fits the robot flange ISO 9409-1-50-4-M6.', 'If you cannot hold 6 H7: drill 5.8 +0.05/0 at the same place and tell us, the buyer reams it.', 'No coating: the plate is the ground of the hand.'], gdt=G.GDT['Robot Plate']),
+    'UR Adapter': dict(material='Aluminium 6061-T6', finish='As machined, no coating', threads={5.0: 'M6'}, tol={6.0: 'H7', 8.08: '+0.05/0', 50.1: '+0.1/0', 31.6: '+0.1/0', 9.0: '+0.2/0'},
+                       notes=['Fits the robot flange ISO 9409-1-80-6-M8 on the back and the Robot Plate of OLGA on the front.', 'The six M8 heads must sit fully below the front face.', 'If you cannot hold 6 H7: drill 5.8 +0.05/0 at the same place and tell us, the buyer reams it.'], gdt=G.GDT['UR Adapter']),
+    'Foot Strip': dict(material='Aluminium 5052-H32 or 6061-T6, 3.0 sheet', finish='Anodised black, or as cut', notes=['Four equal pieces. Laser cut, countersink M4 90 deg, 8.8 +/-0.3, from one side, may be made by hand after cutting.', 'Can also be sawn from a flat bar 10 x 3 and filed to 9.4 x 23.8.'], gdt=G.GDT['Foot Strip']),
 }
 
 

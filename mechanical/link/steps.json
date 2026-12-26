@@ -3,7 +3,7 @@
   {
    "step": 1,
    "title": "Get the back shell ready",
-   "text": "Glue in all four foot strips first, two in each shell. Stand both empty shells, closed and dry, on the robot plate: if one ledge does not touch, file the other one. Put a little grease on the edges of the plate and on the four M4 x 10. Roughen the strips and their pockets with sandpaper and glue the strips in at the bottom of the narrow sides, countersink outside. Keep the glue 3 mm away from the parting line, so the shells do not stick together. Close the two shells again on the robot plate, press them down and put in the four M4 x 10 lightly. A strip must be flush or up to 0.3 mm below the surface. Wait 24 hours, then open the shells again. Melt three M3 inserts into the lugs for the motor plate, flush and never deeper. Check each one with a ruler. Blacken the outer rings of two bearings with a marker, they go into the two inner seats behind the door. Glue four 688-2RS bearings into the rear seats, glue only on the outer ring. Then wait 24 hours, full load comes after 72 hours.",
+   "text": "Glue in all four foot strips first, two in each shell. Stand both empty shells, closed and dry, on the robot plate: if one ledge does not touch, file the other one. Put a little grease on the edges of the plate and on the four M4 x 10. Roughen the strips and their pockets with sandpaper and glue the strips in at the bottom of the narrow sides, countersink outside. Keep the glue 3 mm away from the parting line, so the shells do not stick together. Close the two shells again on the robot plate, press them down and put in the four M4 x 10 lightly. A strip must be flush or up to 0.3 mm below the surface. Wait 24 hours, then open the shells again. Melt three M3 inserts into the lugs for the motor plate: stop 0.2 mm before they are flush and push the rest with a cold flat bar. The motor plate must rest on the brass, so they end exactly flush, not proud and not deeper. The steel ruler touches brass and plastic at the same time. One went in deeper: lay thin foil on it when the motor plate goes on. Blacken the outer rings of two bearings with a marker, they go into the two inner seats behind the door. Try every 688 bearing dry in its seat, these four and the four of the front shell: it drops in by its own weight. Sand a tight seat. Then glue four 688-2RS bearings into the rear seats, glue only on the outer ring. Then wait 24 hours, full load comes after 72 hours.",
    "tools": [
     "soldering iron, 250 °C or less, with an M3 insert tip, tip and barrel at most 10 mm thick",
     "sandpaper 120",
@@ -11,7 +11,8 @@
     "robot plate, four M4 x 10 and grease",
     "black marker",
     "steel ruler",
-    "nitrile gloves"
+    "nitrile gloves",
+    "flat steel bar, cold"
    ],
    "warn": "Glue inside a bearing ruins it. Turn every bearing with a finger after one minute.",
    "check": "Every bearing turns by hand with a light, even drag. The rubber seals cause it, that is normal",
@@ -31,7 +32,7 @@
   {
    "step": 2,
    "title": "Make the two leads, robot cable into the shell",
-   "text": "Cut the crimped wires in half, each half has one ready end for a board plug. Motor lead: solder the cut ends straight into the cups of the bare motor plug: two 24 V wires into one big cup, two GND wires into the other, one CAN wire into each small cup, with shrink sleeves of only 5 mm. It is 105 mm long, from the back of the motor plug to the top of the white board plug. Robot cable: cut it to about 450 mm from its round plug, then take 45 mm of the jacket off the bare end. Push this end from outside through the rear wall, put the grommet on, and pull 200 mm through so that you can work beside the shell. Solder a crimped plug wire, cut to 40 mm, to the red, the white and the brown wire and put a shrink sleeve over each joint. The gray wire is different, the one-time thermal fuse goes in between. Cut both leads of the fuse to 30 mm and fold one of them back along its body. Solder the straight lead to the crimped wire of pin 1, also 40 mm long. Solder the folded lead to one more wire of 40 mm, and this wire to the gray one. Touch each joint of the fuse for 3 seconds at most, else it opens. The page electrical/olga_board/README.md shows every move. Between pin 1 and the gray wire goes the one-time thermal fuse, made ready and soldered as electrical/olga_board/README.md says. On the plug side it has 40 mm of wire, on the gray side 80 mm. Touch each joint of the fuse for 3 seconds at most, too much heat opens it. Beep through it at the end. Robot plug, 4 pins: 1 is gray (24 V), 2 is RED (GND), 3 is white (A), 4 is brown (B). Motor plug, 6 pins: 1 is CAN H, 2 is CAN L, 3 and 4 are GND, 5 and 6 are 24 V. Insulate the four other robot wires one by one. Pull the cable back until its jacket ends 28 mm inside the wall, press the grommet in, and tie the cable to its saddle with two cable ties.",
+   "text": "Cut the crimped wires in half, each half has one ready end for a board plug. Motor lead: solder the cut ends straight into the cups of the bare motor plug: two 24 V wires into one big cup, two GND wires into the other, one CAN wire into each small cup, with shrink sleeves of only 5 mm. It is 105 mm long, from the back of the motor plug to the top of the white board plug. Robot cable: cut it to about 450 mm from its round plug, then take 45 mm of the jacket off the bare end. Push this end from outside through the rear wall, put the grommet on, and pull 200 mm through so that you can work beside the shell. Solder a crimped plug wire, cut to 40 mm, to the red, the white and the brown wire and put a shrink sleeve over each joint. The gray wire is different, the one-time thermal fuse goes in between. Cut both leads of the fuse to 30 mm and fold one of them back along its body. Solder the straight lead to the crimped wire of pin 1, also 40 mm long. Solder the folded lead to one more wire of 40 mm, and this wire to the gray one. Touch each joint of the fuse for 3 seconds at most, else it opens. The page electrical/olga_board/README.md shows every move. Beep through the fuse at the end. Robot plug, 4 pins: 1 is gray (24 V), 2 is RED (GND), 3 is white (A), 4 is brown (B). Motor plug, 6 pins: 1 is CAN H, 2 is CAN L, 3 and 4 are GND, 5 and 6 are 24 V. Insulate the four other robot wires one by one. Pull the cable back until its jacket ends 28 mm inside the wall, press the grommet in, and tie the cable to its saddle with two cable ties.",
    "tools": [
     "soldering iron",
     "shrink sleeve",
@@ -64,7 +65,7 @@
   {
    "step": 3,
    "title": "Motor, motor plate, motor plug",
-   "text": "First set the motor in the PC tool of its maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz, timeout about 100 ms (see software/firmware_ak/README.md, part 2, A). Screw the motor plate to the front ring of the motor with three M2.5 x 8. Slide both into the back shell from the front, the socket of the motor low on the side of the USB window. Look from the rear: when the gap between motor and round opening is the same all round, about 0.7 mm, fix the plate with three M3 x 8. The metal must rest on the brass of the inserts before you tighten them. Do test 6 of electrical/olga_board/README.md with the motor lead now, it tells which contact is plus. Switch the 24 V off and wait 10 seconds. Only then push the lead straight onto the motor, later nobody can reach the plug. Do part G of test T05 now (tests/protocols/1_before_power.md), with the tested board beside the shell. In its line G2 the board gets no power, and the motor must feel clearly heavier when you turn it fast by hand. If it does not, the brake does not work, and no spring may go into this hand. In its line G6 turn the motor disc counterclockwise, seen from the front: the angle must grow. If it falls, stop and do part 2, B5 of software/firmware_ak/README.md first. Then switch the 24 V off, wait 10 seconds and take the board off the lead. Leave the other end of the lead in the board beside the shell, and do part B, only listen, of the first start in software/firmware_ak/README.md. It shows that the angle grows in the right direction. Switch the 24 V off, wait 10 seconds and pull the lead out of the board. Tie its wires to the small wedge on the side wall, head of the tie to the rear, and lead them under the motor to the other side.",
+   "text": "First set the motor in the PC tool of its maker: phase current 2.3 A, bus current 1.5 A, feedback 500 Hz, timeout about 100 ms (see software/firmware_ak/README.md, part 2, A). Measure the length of the motor: 45.3 mm or less is good. If it is longer, sand the inside of the rear door later, until the door closes. Screw the motor plate to the front ring of the motor with three M2.5 x 8. Slide both into the back shell from the front, the socket of the motor low on the side of the USB window. Look from the rear: when the gap between motor and round opening is the same all round, about 0.7 mm, fix the plate with three M3 x 8. The metal must rest on the brass of the inserts before you tighten them. Do test 6 of electrical/olga_board/README.md with the motor lead now, it tells which contact is plus. Switch the 24 V off and wait 10 seconds. Only then push the lead straight onto the motor, later nobody can reach the plug. Do part G of test T05 now (tests/protocols/1_before_power.md), with the tested board beside the shell. In its line G2 the board gets no power, and the motor must feel clearly heavier when you turn it fast by hand. If it does not, the brake does not work, and no spring may go into this hand. In its line G6 turn the motor disc counterclockwise, seen from the front: the angle must grow. If it falls, stop and do part 2, B5 of software/firmware_ak/README.md first. Then switch the 24 V off, wait 10 seconds and take the board off the lead. Leave the other end of the lead in the board beside the shell, and do part B, only listen, of the first start in software/firmware_ak/README.md. It shows that the angle grows in the right direction. Switch the 24 V off, wait 10 seconds and pull the lead out of the board. Tie its wires to the small wedge on the side wall, head of the tie to the rear, and lead them under the motor to the other side.",
    "tools": [
     "1.5 mm hex key",
     "2 mm hex key",
@@ -73,7 +74,9 @@
     "24 V bench supply with a current limit",
     "USB cable with its 5 V wire cut",
     "meter",
-    "side cutter"
+    "side cutter",
+    "caliper",
+    "sandpaper 120"
    ],
    "torque": "M2.5 in the motor: only 0.25 N m. M3 of the motor plate: 0.4 N m, only when the metal rests on the brass",
    "warn": "Never longer screws than M2.5 x 8 here: the holes in the motor are 5 mm deep, the screws go in about 4.75. Only the last 1.7 mm have a thread, so do not tighten more. Put each screw through the plate first: what stands out must be 0.1 mm less than the depth of its hole, else grind the tip. A screw that stands on the bottom feels tight and holds nothing. Then count the turns by hand: 3.5 or more.",
@@ -150,7 +153,8 @@
     "slow two-part epoxy",
     "Loctite 638",
     "2.5 mm hex key",
-    "nitrile gloves for the glue"
+    "nitrile gloves for the glue",
+    "caliper"
    ],
    "warn": "Give Loctite 638 a day before you go on. On aluminum it has about half of its best strength then, much more than these pins need. It opens only with heat, so check the pins with the gauge before it sets. Left and right arms are mirror images: the bed of the lever plate belongs to the front, the side of the cam.",
    "check": "The gauge touches pin and face at the same time. Every bearing turns by hand, no glue on the seals",
@@ -204,7 +208,7 @@
   {
    "step": 5,
    "title": "Knuckles, arm sets into the shell",
-   "text": "This step has no springs, so nothing is under tension. Melt the M5 insert into each knuckle, flush and never deeper. When it is cold, turn a 5 mm drill by hand through both pin holes: only 0.3 mm of plastic lies between the insert and a pin hole, it can bulge. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle. Push both sets from the front into the rear bearings. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles. The hand now stands 50 mm open, that is the right place for the next two steps.",
+   "text": "This step has no springs, so nothing is under tension. Melt the M5 insert into each knuckle, flush or up to 0.1 mm below, never proud. When it is cold, turn a 5 mm drill by hand through both pin holes: only 0.3 mm of plastic lies between the insert and a pin hole, it can bulge. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle. Push both sets from the front into the rear bearings. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles. The hand now stands 50 mm open, that is the right place for the next two steps.",
    "tools": [
     "hold block (print it, folder link/bench)",
     "soldering iron with an M5 insert tip",
@@ -214,7 +218,8 @@
     "rubber bands",
     "super glue",
     "steel ruler",
-    "nitrile gloves"
+    "nitrile gloves",
+    "caliper"
    ],
    "warn": "Leave springs, spring posts and spring tubes in their box until step 12. The board must be plugged into the motor before the first spring comes into the hand.",
    "check": "Each knuckle turns freely between its arms, and the hold block sits between them without force",
@@ -486,7 +491,7 @@
   {
    "step": 8,
    "title": "Front shell",
-   "text": "The day before: melt two M3 inserts into its posts, flush and never deeper. Try everything dry first, bearings and shell on: each arm may move 0.1 to 0.6 mm to front and rear. More than 0.6: lay paper rings, 12.5 mm inside and 15.8 mm outside, into the front bearing seats, one sheet is 0.1 mm. No steel shims there, they rub on the seal. Put on nitrile gloves. Then glue the four 688-2RS bearings in, glue only on the outer ring, and push the shell on at once: the four pins go into the bearings, the posts into their sockets. Put in the two M3 x 50 from the rear. Press the arms gently to the front and move the hand slowly over its whole way for the first minutes, so the bearings find their place. No spring is in, so nothing pulls on the soft glue. Then wait 24 hours, full load comes after 72 hours.",
+   "text": "The day before: melt two M3 inserts into its posts, flush or up to 0.1 mm below, never proud. Try everything dry first, bearings and shell on: each arm may move 0.1 to 0.6 mm to front and rear. More than 0.6: lay paper rings, 12.5 mm inside and 15.8 mm outside, into the front bearing seats, one sheet is 0.1 mm. No steel shims there, they rub on the seal. Less than 0.1: sand the small round collar of this arm a little. Put on nitrile gloves. Then glue the four 688-2RS bearings in, glue only on the outer ring, and push the shell on at once: the four pins go into the bearings, the posts into their sockets. Put in the two M3 x 50 from the rear. Press the arms gently to the front and move the hand slowly over its whole way for the first minutes, so the bearings find their place. No spring is in, so nothing pulls on the soft glue. Then wait 24 hours, full load comes after 72 hours.",
    "tools": [
     "2 mm hex key",
     "sandpaper 120",
@@ -497,7 +502,7 @@
     "nitrile gloves"
    ],
    "torque": "M3 x 50: only 0.2 N m, the printed posts carry their pull",
-   "warn": "Do this without springs, they would push the bearings out of place while the glue is soft. Do not pull a gap closed with the screws. If it does not close by hand, one bearing sits crooked.",
+   "warn": "Do this without springs, they would push the bearings out of place while the glue is soft. Do not pull a gap closed with the screws. If it does not close by hand, a bearing sits crooked, or the three thin ribs in the socket of a post are too thick: scrape them.",
    "check": "The hand moves over its whole way with an even drag, and each arm has 0.1 to 0.6 mm of play to front and rear",
    "minutes": 40,
    "view": [
@@ -532,11 +537,14 @@
   {
    "step": 9,
    "title": "Fingers, first check by hand",
-   "text": "Slide a soft pad into the grooves of each finger from its open side until it clicks. Put each finger on its knuckle with the key in the groove. One M5 x 16 with washer, from the tip side through the finger. Close the hand until the pads touch lightly, press them together, and only then tighten the two M5. Is one end of the closed pads open more than 0.5 mm? Lay kitchen foil, folded to 0.1 mm, under one end of a finger foot. Tips apart: under the outer end. Lower ends apart: under the inner end. 0.1 mm moves the tip about 0.2 mm. Now move the hand by hand from closed to open and back, there is still no spring in it. Measure the opening between the pads when the hand is closed, about half open and fully open. Look at rim guard, lever plates and shell on the way, nothing may touch the moving parts.",
+   "text": "Slide a soft pad into the grooves of each finger from its open side until it clicks. Put each finger on its knuckle with the key in the groove. If the key is tight, file it until it goes in without force. One M5 x 16 with washer, from the tip side through the finger. Close the hand until the pads touch lightly, press them together, and only then tighten the two M5. Is one end of the closed pads open more than 0.5 mm? Lay kitchen foil, folded to 0.1 mm, under one end of a finger foot. Tips apart: under the outer end. Lower ends apart: under the inner end. 0.1 mm moves the tip about 0.2 mm. Does one closed finger stand more than 0.5 mm higher than the other? Sand its top. Now move the hand by hand from closed to open and back, there is still no spring in it. Measure the opening between the pads when the hand is closed, about half open and fully open. Look at rim guard, lever plates and shell on the way, nothing may touch the moving parts.",
    "tools": [
     "4 mm hex key, long",
     "caliper",
-    "steel ruler"
+    "steel ruler",
+    "needle file",
+    "sandpaper 120",
+    "kitchen foil"
    ],
    "torque": "M5: 0.55 N m, not more, again after one day",
    "warn": "Find every hard spot now. With springs in you cannot feel it any more, and the hand can hurt you.",
@@ -602,7 +610,7 @@
   {
    "step": 10,
    "title": "Board",
-   "text": "Spray a strip of 10 mm along the front edge of the tested board with clear varnish, plugs and sockets covered with tape, and let it dry. Hold the board behind the shell, USB socket on the side of the USB window. Connect the robot cable to the bench supply and switch the 24 V on. Measure in the robot plug, +24 V must stand between pin 1 and pin 2. Switch the 24 V off and wait 10 seconds. Now push both plugs into the board: the 4 pin robot plug at the rear, the 6 pin motor plug in front of it. Bind the thermal fuse onto the resistor R11 with polyimide tape, as electrical/olga_board/README.md says. Its bent lead must not reach the middle of the holes in row 18, because the cam disc turns there. Slide the board into its rails. Lay the spare wire flat above the plugs, away from the motor plate.",
+   "text": "Spray a strip of 10 mm along the front edge of the tested board with clear varnish, plugs and sockets covered with tape, and let it dry. Hold the board behind the shell, USB socket on the side of the USB window. Connect the robot cable to the bench supply and switch the 24 V on. Measure in the robot plug, +24 V must stand between pin 1 and pin 2. Switch the 24 V off and wait 10 seconds. Now push both plugs into the board: the 4 pin robot plug at the rear, the 6 pin motor plug in front of it. Bind the thermal fuse onto the resistor R11 with polyimide tape, as electrical/olga_board/README.md says. Its bent lead must not reach the middle of the holes in row 18, because the cam disc turns there. Slide the board into its rails and hold the robot cable aside, so that it does not get under the board. If the board is tight, take it out again and file the thin ribs of the rails. Lay the spare wire flat above the plugs, away from the motor plate.",
    "tools": [
     "clear varnish",
     "polyimide tape, 10 mm",
@@ -611,7 +619,8 @@
     "feeler gauge",
     "tweezers",
     "meter",
-    "24 V bench supply with a current limit"
+    "24 V bench supply with a current limit",
+    "needle file"
    ],
    "warn": "First test the board on the bench, in the order of electrical/olga_board/README.md. Never push a plug in or pull it out while the 24 V are on. From now on the motor stays plugged into the board: the brake works only like this.",
    "check": "A USB-C plug goes in through the side window. Both plugs sit home, and the thermal fuse lies firmly on R11. Its bent lead does not reach the middle of the holes in row 18. Turn the cam by hand: a 0.3 mm feeler gauge passes between board and cam over the whole way. If not, the board is bent or not pushed to the rear",
@@ -637,13 +646,15 @@
   {
    "step": 11,
    "title": "Rear door, USB flap, trial run",
-   "text": "Melt two M3 inserts into the lugs of the door, flush and never deeper. Hook its tongue in at the top, swing the door shut and fix it from the two narrow sides with M3 x 8. Its ribs hold the board. Now the motor moves the hand for the first time, still without springs and with the trial cam. Lay the hand on the table and keep your hands away from the arms. Do part C of the first start in software/firmware_ak/README.md, part B comes from step 3. With the 24 V off, move the hand by hand to about half open. Limit the 24 V to 1 A, switch them on, and type the command trial link. The hand closes first, then it opens. If it opens first, type off and do part B again. Then switch the 24 V off, wait 10 seconds, and take the robot cable off the supply and the USB cable out. Press the USB flap into its window. Order the metal cam only when the board has said good.",
+   "text": "Melt two M3 inserts into the lugs of the door, flush or up to 0.1 mm below, never proud. Do it slowly, the wall beside them is thin. If it bulges, sand it flat. Try the door: if it does not drop in, sand its edge. Hook its tongue in at the top, swing the door shut and fix it from the two narrow sides with M3 x 8. Its ribs hold the board. Now the motor moves the hand for the first time, still without springs and with the trial cam. Lay the hand on the table and keep your hands away from the arms. Do part C of the first start in software/firmware_ak/README.md, part B comes from step 3. With the 24 V off, move the hand by hand to about half open. Limit the 24 V to 1 A, switch them on, and type the command trial link. The hand closes first, then it opens. If it opens first, type off and do part B again. Then switch the 24 V off, wait 10 seconds, and take the robot cable off the supply and the USB cable out. Press the USB flap into its window. If it is too big, trim it with a knife. Order the metal cam only when the board has said good.",
    "tools": [
     "2 mm hex key",
     "soldering iron with an M3 insert tip",
     "steel ruler",
     "24 V bench supply with a current limit",
-    "USB cable with its 5 V wire cut"
+    "USB cable with its 5 V wire cut",
+    "sandpaper 120",
+    "knife"
    ],
    "torque": "M3 of the rear door: 0.2 N m",
    "warn": "No wire may lie between door and motor. The command trial link is only for a hand without springs. Type silent only in this trial, or when test T07 asks for it.",

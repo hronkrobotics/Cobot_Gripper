@@ -74,7 +74,7 @@ Plates, settings and printing order are on the page [Print the parts](../PRINT.m
 | [TPU Pad 62](print/stl/TPU_Pad_62.stl) | 2 | TPU 95A | 0.4 | - | 3.8* | 5 |
 | [USB Flap](print/stl/USB_Flap.stl) | 1 | TPU 95A | 0.4 | - | 0.6* | 5 |
 | [Cable Grommet](print/stl/Cable_Grommet.stl) | 1 | TPU 95A | 0.4 | - | 0.3* | 5 |
-| [Stop Closed](print/stl/Stop_Closed.stl) | 2 | TPU 95A | 0.4 | - | 0.2* | 5 |
+| [Stop Closed](print/stl/Stop_Closed.stl) | 2 | TPU 95A | 0.4 | - | 0.1* | 5 |
 | [Stop Open](print/stl/Stop_Open.stl) | 2 | TPU 95A | 0.4 | - | 0.1* | 5 |
 
 All plates together: 25 h 03, 402 g. With all printers running, everything takes about 9 h 46, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
@@ -182,25 +182,33 @@ The rear shell from outside: a strip goes flush into the foot, round each side s
 | 2 | Front Shell | 1 | printed, PET-CF, [file](print/stl/Front_Shell.stl) |
 | 3 | Foot Strip | 4 | made to order, [drawing](drawings/foot_strip.pdf), list no. CU10 |
 | 4 | Nut m3 | 4 | [McMaster-Carr 90592A085](https://www.mcmaster.com/90592A085/), list no. S29 |
-| 5 | M3 heat-set insert | 28 | [McMaster-Carr 94459A130](https://www.mcmaster.com/94459A130/), list no. S26 |
+| 5 | Pin 3 x 12 | 4 | [McMaster-Carr 91595A112](https://www.mcmaster.com/91595A112/), list no. SP08 |
+| 6 | M3 heat-set insert | 28 | [McMaster-Carr 94459A130](https://www.mcmaster.com/94459A130/), list no. S26 |
 
-**Tools:** Coupon Rail (print it, folder print_coupon), soldering iron, 240 °C, with an M3 insert tip, flat steel bar and thick metal plate, both cold, slow two-part epoxy, sandpaper 240, 2.5 mm hex key, steel ruler, nitrile gloves, dust mask.
+**Tools:** Coupon Rail (print it, folder print_coupon), soldering iron, 240 °C, with an M3 insert tip, flat steel bar and thick metal plate, both cold, slow two-part epoxy, robot plate, four M4 x 10 and grease, drills 3.0 and 3.2 mm, sandpaper 240, 2.5 mm hex key, steel ruler, nitrile gloves, dust mask, slim or pointed iron tip for the two inserts at the end wall.
 
 > [!WARNING]
-> An insert that stands proud under a rail bends the rail. The two rail inserts beside the closed end wall are close to it: the barrel of the insert tip may be 10 mm thick at most there, else it burns the wall. Cut the ring of melted plastic off with a blade, away from your fingers. The iron and a fresh insert burn your skin. Print one spare nose.
+> An insert that stands proud under a rail bends the rail. The two rail inserts beside the closed end wall are close to it: the wall stands 3.3 mm beside the middle of the insert. Only a tip that is 5.7 mm thick or less over its first 20 mm fits there. A thicker one burns the wall. Without such a tip, set these two with a thin pointed tip until they stand out 1 mm, then push them in with the cold flat bar. Cut the ring of melted plastic off with a blade, away from your fingers. The iron and a fresh insert burn your skin. Print one spare nose.
 
-1. Buy the rails first and measure them BEFORE you print the shells: 150 long, 8 holes, first hole 5.0 from the end.
-2. Practice on the test coupon.
-3. Then lay a shell with its flat outside on a cold, thick metal plate and melt eight M3 inserts into the rail seat: stop 0.2 before they are flush, push the rest with a cold flat bar.
-4. Every insert of this step ends flush with its face, never deeper and never proud.
-5. Check each one with the steel ruler.
-6. The front shell gets four more for the long screws.
-7. Each nose gets two, slowly, the plastic beside them is thin.
-8. Each spring plug gets one.
-9. That is 28.
-10. Push an M3 nut into each of the four slots, points up, until it sits behind the two small ribs.
-11. Put on nitrile gloves.
-12. Glue the four metal strips into the foot, countersink outside: roughen both sides, wet or with a dust mask on, thin film of epoxy, screw the shell to the robot plate with the M4 x 10 while the glue sets, wipe the rest off.
+1. Buy the rails first and measure them BEFORE you print the shells: 150 long, up to 150.5 is good, 8 holes, first hole 4.0 to 5.5 from the end.
+2. The blocks are 29.9 long at most.
+3. Practice on the test coupon.
+4. Then lay a shell with its flat outside on a cold, thick metal plate and melt eight M3 inserts into the rail seat: stop 0.2 before they are flush, push the rest with a cold flat bar.
+5. Every insert of this step ends flush or up to 0.1 mm below, never proud.
+6. Check each one with the steel ruler.
+7. The front shell gets four more for the long screws.
+8. Each nose gets two, slowly, the plastic beside them is thin.
+9. Each spring plug gets one.
+10. That is 28.
+11. Push an M3 nut into each of the four slots, points up, until it sits behind the two small ribs.
+12. Put on nitrile gloves.
+13. Glue the four metal strips into the foot, countersink outside: roughen both sides, wet or with a dust mask on, thin film of epoxy, but none within 3 mm of the parting line.
+14. Turn a 3.0 mm drill by hand through the dowel holes, 6 deep, and a 3.2 mm drill through the two upper ones of the rear shell.
+15. Press the four dowels into the front shell and close both shells on them.
+16. Grease the edges of the robot plate and the four M4 x 10 a little.
+17. Stand the closed body on the plate, press it down and put the four M4 x 10 in lightly while the glue sets.
+18. Wipe the rest off.
+19. Open the shells again after 24 hours, the dowels stay in the front shell.
 
 **Check:** A steel ruler lies on all eight inserts without rocking. No nut falls out when you shake the shell. No edge of a strip can be felt.
 
@@ -225,10 +233,11 @@ About 25 minutes.
 2. Sand high spots wet or with a dust mask on, before the rail comes out of its bag.
 3. Wipe the dust off, then put strips of kitchen foil under low spots.
 4. Push two blocks on each rail before it goes in.
-5. Push the rail against the wall of its groove toward the fingertips and hold it there while you tighten the eight M3 x 6, from the middle outward, a little at a time.
-6. This gives the racks their air above the motor plate and both fingers the same height.
+5. If one end of the rail is longer, it points to the side with the window.
+6. Push the rail against the wall of its groove toward the fingertips and hold it there while you tighten the eight M3 x 6, from the middle outward, a little at a time.
+7. This gives the racks their air above the motor plate and both fingers the same height.
 
-**Torque:** M3 in plastic inserts: 0.4 N m, middle first.
+**Torque:** M3 in plastic inserts: 0.3 N m, middle first.
 
 **Check:** Both blocks run over the whole rail with the same light drag.
 
@@ -261,13 +270,16 @@ The jaw goes onto its two blocks from the inside. A shim lies on every screw, be
 2. Later the jaws cover most of them.
 3. Lay a jaw on its back on a glass plate, the Rack Gauge under the far end of the thin plate (the print comes out 3.0, rub it on wet sandpaper to 2.95).
 4. Neck and rack both lie on the glass now.
-5. Start all three M3 x 12 of the rack by hand, push the rack down on the glass, then tighten them.
-6. Screw the nose on from behind with two M3 x 12 countersunk.
-7. Slide both blocks to the middle of the rail, 40 mm apart, only there the jaw can go in.
-8. One shim 0.1 on every screw between jaw and block, then the eight M3 x 8, still without thread lock.
-9. Both jaws are the same part and are built the same way.
+5. Start all three M3 x 12 of the rack by hand.
+6. Push the rack toward the thin end of the jaw, away from the finger, as far as the screws let it, and down on the glass, then tighten them.
+7. Do the same on the other jaw.
+8. Screw the nose on from behind with two M3 x 12 countersunk.
+9. Slide both blocks to the middle of the rail, 40 mm apart, only there the jaw can go in.
+10. Pick four shims of the same thickness for each block with the caliper.
+11. One shim 0.1 on every screw between jaw and block, then the eight M3 x 8, still without thread lock.
+12. Both jaws are the same part and are built the same way.
 
-**Torque:** Rail screws: 0.4 N m. M3 in metal: 0.8 N m. M3 in the nose: 0.4 N m.
+**Torque:** Rail screws: 0.3 N m. M3 in metal: 0.8 N m. M3 in the nose: 0.4 N m.
 
 **Check:** The gauge reads 2.95 with a caliper, 0.03 more or less, and the jaw slides over the whole rail as light as the blocks did. Try a finger now: with washer and M5 x 16 on the bare jaw the tip of the screw stands 0.6 mm out at most below the finger seat, else grind it. Take the finger off again. Later it runs above the deck.
 
@@ -309,7 +321,7 @@ Where the notch is: the motor plug stands on this side. Later nobody can turn th
 
 **Torque:** M2.5 in the motor ring: 0.25 N m, not more. M2.5 in the disc: 0.45 N m.
 
-**Check:** Turn the gear one full turn: seen against a pointer its teeth run true within 0.05. The three heads in the motor plate stand 0.1 to 0.25 mm proud, meant. One that stands higher has hit the bottom of its hole.
+**Check:** Turn the gear one full turn: seen against a pointer its teeth swing 0.10 at most. More than that: loosen the three hub screws all the way, turn the hub by one third, try all three places and keep the best one. Push the hub to the middle while you tighten. The three heads in the motor plate stand 0.1 to 0.25 mm proud, meant. One that stands higher has hit the bottom of its hole.
 
 ## Step 5: Make the two leads
 
@@ -354,57 +366,61 @@ How the gear stands between the racks with 70 mm opening. The rear shell is take
 
 ![Step 6](guide/step_06b.jpg)
 
-| No. | Part | Pieces | From |
-|---|---|---|---|
-| 1 | Pin 3 x 12 | 4 | [McMaster-Carr 91595A112](https://www.mcmaster.com/91595A112/), list no. SP08 |
-
-**Tools:** 2.5 mm hex key, long, 2 mm hex key, bench supply, 24 V, limit 1 A, Loctite 243, feeler gauge, tape, USB cable with cut 5 V wire, sandpaper 240, folded towel, dry cardboard, meter.
+**Tools:** 2.5 mm hex key, long, 2 mm hex key, caliper, luggage scale, bench supply, 24 V, limit 1 A, Loctite 243, feeler gauge, tape, USB cable with cut 5 V wire, sandpaper 240, folded towel, dry cardboard, meter.
 
 > [!WARNING]
 > Do not skip this. Later the springs press the teeth together and you cannot feel them. The motor pushes gently in this trial, but a finger between a rack and the gear still gets hurt.
 
 1. Stick the two tall rubber stops of step 7 to the closed end walls with tape.
 2. Put the two fingers of step 12 on, each with its pad, screws only by hand.
-3. Press the four dowels into the front shell and put both halves together, without the long screws.
-4. Push the motor unit in from below, still without its lead, and set the four M3 x 12 with washers by hand (step 9).
-5. No spring is in and nothing is plugged in, so your hands may move the jaws now.
-6. Push one jaw by hand over the whole stroke, the gear takes the other one along.
-7. Keep your fingers off the teeth.
-8. Find the tightest place.
-9. Heavy there: take the shims of both jaws out.
-10. Rattles there: one more shim on every screw.
-11. Push a 0.1 mm feeler between the screw heads in the motor plate and the racks, and between nose and gear: it passes at every opening.
-12. Close the hand: the pads must hold a strip of paper.
-13. If not, a jaw meets its rubber stop first: sand both stops thinner, wet, but never below 4.1 mm.
-14. Now the electrics, tested board beside the hand.
-15. Take the motor unit out again, because its plug only goes on outside the body.
-16. When a test needs 24 V, clip the supply to the bare ends of the robot lead while the supply is off, plus to the wire of pin 1, minus to the wire of pin 2.
-17. The other two wires touch nothing.
-18. First do step 6 of the first power-on in electrical/olga_board/README.md with the motor lead: it tells which contact is plus.
-19. Switch the 24 V off and wait 10 seconds.
-20. Then plug the lead onto the motor.
-21. It is short, so put motor and board close together, and nothing may pull on it.
-22. Do part G of test T05 (tests/protocols/1_before_power.md).
-23. For its line G2 take the supply off the robot lead, the board gets no power there.
-24. Hold the motor plate and turn the gear fast by hand: it must feel clearly heavier than without the board.
-25. If it does not, the brake does not work, and no spring may go into this hand.
-26. Switch the 24 V off again, wait 10 seconds and take the board off the lead.
-27. Push the motor unit back in, its four screws by hand.
-28. Lay the hand on its front on a folded towel.
-29. The lead reaches only about 25 mm out of the foot, so lay the board flat right beside the foot, parts up, on dry cardboard, and plug it in again.
-30. No spring is in yet, so push the jaws by hand to about half open now.
-31. Then take your hands out and keep them away.
-32. With the supply still off, clip it to the robot lead as before.
-33. Plug in the USB cable with the cut 5 V wire.
-34. Switch on 24 V with a limit of 1 A.
-35. Do part C of the first start (software/firmware_ak/README.md, part 2).
-36. The command trial rail closes the hand first, then opens it, with 0.3 N m at most.
-37. If it opens first, type off: the direction of the motor is wrong, and the board does not notice it.
-38. When the board says good, type trial rail once more, and silent 1000 while it moves.
-39. Write the answer into the sheet of T07, line C5.
-40. When all is well, switch the 24 V off, wait 10 seconds and take the supply, the USB cable and the board off.
-41. Take the fingers off, the motor unit out and the halves apart.
-42. Put a drop of Loctite 243 on each of the sixteen M3 x 8 and tighten them again, one at a time.
+3. Pull each jaw along its rail with a luggage scale: up to 5 N is good, 7.9 N is the limit.
+4. Heavier: loosen its eight screws, then check seat, shims and screw heads.
+5. Put both halves together on the four dowels, without the long screws.
+6. Push the motor unit in from below, still without its lead, and set the four M3 x 12 with washers by hand (step 9).
+7. No spring is in and nothing is plugged in, so your hands may move the jaws now.
+8. Push one jaw by hand over the whole stroke, the gear takes the other one along.
+9. Keep your fingers off the teeth.
+10. Find the tightest place.
+11. Now measure the play of the teeth.
+12. Leave the four screws one turn loose, open and close the hand five times, then tighten them: on a loose plate the gear rolls along and the reading is wrong.
+13. Hold one jaw still.
+14. Push the other one to and fro with about 1.5 kg, so that the gear turns along, and read its free way with the caliper.
+15. Do it nearly closed, half open and nearly open and take the smallest value. 0.10 to 0.50 is good.
+16. Under 0.10, or heavy: take the eight shims of one jaw out and measure again.
+17. Over 0.50: one more shim on the eight screws of one jaw, over 0.57 of both jaws, never more than two on a screw, and measure again.
+18. Push a 0.1 mm feeler between the screw heads in the motor plate and the racks, and between nose and gear: it passes at every opening.
+19. Close the hand: the pads must hold a strip of paper.
+20. If not, a jaw meets its rubber stop first: sand both stops thinner, wet.
+21. They are 2.0 mm thick, never go below 1.9 mm.
+22. Now the electrics, tested board beside the hand.
+23. Take the motor unit out again, because its plug only goes on outside the body.
+24. When a test needs 24 V, clip the supply to the bare ends of the robot lead while the supply is off, plus to the wire of pin 1, minus to the wire of pin 2.
+25. The other two wires touch nothing.
+26. First do step 6 of the first power-on in electrical/olga_board/README.md with the motor lead: it tells which contact is plus.
+27. Switch the 24 V off and wait 10 seconds.
+28. Then plug the lead onto the motor.
+29. It is short, so put motor and board close together, and nothing may pull on it.
+30. Do part G of test T05 (tests/protocols/1_before_power.md).
+31. For its line G2 take the supply off the robot lead, the board gets no power there.
+32. Hold the motor plate and turn the gear fast by hand: it must feel clearly heavier than without the board.
+33. If it does not, the brake does not work, and no spring may go into this hand.
+34. Switch the 24 V off again, wait 10 seconds and take the board off the lead.
+35. Push the motor unit back in, its four screws by hand.
+36. Lay the hand on its front on a folded towel.
+37. The lead reaches only about 25 mm out of the foot, so lay the board flat right beside the foot, parts up, on dry cardboard, and plug it in again.
+38. No spring is in yet, so push the jaws by hand to about half open now.
+39. Then take your hands out and keep them away.
+40. With the supply still off, clip it to the robot lead as before.
+41. Plug in the USB cable with the cut 5 V wire.
+42. Switch on 24 V with a limit of 1 A.
+43. Do part C of the first start (software/firmware_ak/README.md, part 2).
+44. The command trial rail closes the hand first, then opens it, with 0.3 N m at most.
+45. If it opens first, type off: the direction of the motor is wrong, and the board does not notice it.
+46. When the board says good, type trial rail once more, and silent 1000 while it moves.
+47. Write the answer into the sheet of T07, line C5.
+48. When all is well, switch the 24 V off, wait 10 seconds and take the supply, the USB cable and the board off.
+49. Take the fingers off, the motor unit out and the halves apart.
+50. Put a drop of Loctite 243 on each of the sixteen M3 x 8 and tighten them again, one at a time.
 
 **Torque:** M3 x 8: 0.8 N m.
 
@@ -434,47 +450,49 @@ Where the two rubber stops of a half go: the flat one into its pocket under the 
 | 6 | M3 x 20 countersunk screw | 2 | [McMaster-Carr 91294A136](https://www.mcmaster.com/91294A136/), list no. S08 |
 | 7 | M3 x 12 countersunk screw | 2 | [McMaster-Carr 91294A132](https://www.mcmaster.com/91294A132/), list no. S07 |
 
-**Tools:** safety glasses, small cut-off wheel, Spring Stretcher (print it, folder rail/bench), 2 mm hex key, 2.5 mm hex key, long, super glue, luggage scale, two loops of strong string, stick 100 mm on a string, long pliers, folded towel.
+**Tools:** safety glasses, small cut-off wheel, Spring Stretcher (print it, folder rail/bench), 2 mm hex key, 2.5 mm hex key, long, super glue, luggage scale, two loops of strong string, stick 100 mm on a string, long pliers, folded towel, needle file.
 
 > [!WARNING]
 > A spring that slips off its plug flies. Never pull the thick spring with more than 40 N, the thin one with more than 22, the pair with more than 60: they would stay long. The brake only works while the motor lead is plugged into the board, and until this test nobody knows if it works. So keep hands and face away from the jaws, and never reach between them.
 
-1. Glasses on for the whole step.
-2. Cut two pieces of 54 coils (64 mm) from the thick spring and two of 94 coils (83 mm) from the thin one, ends smooth.
-3. Pull every bare spring plug once with 80 N on a screw.
-4. Glue two rubber stops into each half: the tall one, as thick as you found it in step 6, where the wall is closed, the flat one into its pocket under the window.
-5. Let the glue dry.
-6. First fit only the two thin springs.
-7. Push the jaw of each half against its tall rubber stop.
-8. Turn a plug into each end of the thin spring.
-9. Screw the moving plug into the nose, reach through the end wall with the M3 x 20 and pull the fixed plug to the wall.
-10. Hold the plug, it must not turn with the screw.
-11. The spring now holds the jaw closed.
-12. From here on never pull a jaw open with your fingers.
-13. Without motor and board do not open it at all.
-14. Put the halves together with the jaws closed, this time with the four long M3 x 40 of step 8.
-15. Push the motor unit in with its lead on and set its four M3 x 12 with washers by hand, as in step 6.
-16. Lay the hand on its front on a folded towel.
-17. Plug the tested board into the motor lead and lay it beside the foot as in step 6.
-18. The robot plug of the board stays connected to nothing, and no USB cable is in.
-19. The turning motor now feeds the brake on the board.
-20. Turn an M5 x 16 of step 12 with its washer six turns into each metal finger seat, from the tip side, not more than seven.
-21. Hang a loop of strong string round each screw, under the washer.
-22. Do stage 1 of the brake test (tests/protocols/2_brake_and_size.md).
-23. One person pulls the two strings slowly apart, until a little more than 100 mm stand between the two metal finger seats.
-24. The other one puts the stick between the seats with pliers, no fingers are on yet.
-25. Pull the stick out by its string from 2 m away: the jaws must creep shut, five times.
-26. One snap is enough to stop.
-27. Then keep the jaws closed.
-28. Take strings and M5 screws out, unplug the board, take the motor unit out, then the four long screws, then take the two halves apart.
-29. Now fit the pairs, one half after the other.
-30. Undo the M3 x 20 slowly, the thin spring still pulls with about 6 N.
-31. Take the screw out of the nose and lift the thin spring out with its two plugs.
-32. Take one plug off.
-33. Turn the other one, the moving plug, into both springs until the ends touch the shoulders.
-34. Lay the thick spring into the Spring Stretcher, five coils outside each lip: now it is as long as the thin one.
-35. Turn the fixed plug into both at once, take the stretcher off.
-36. Screw the pair in like the thin spring before.
+1. Try the black deck first: slide it once through the two empty shells, until its tongues click at both ends.
+2. If a tongue does not click, make its notch 0.3 mm wider with a needle file.
+3. Glasses on for the rest of the step.
+4. Cut two pieces of 54 coils (64 mm) from the thick spring and two of 94 coils (83 mm) from the thin one, ends smooth.
+5. Pull every bare spring plug once with 80 N on a screw.
+6. Glue two rubber stops into each half: the tall narrow one (3.4 x 12, 2.0 mm thick or as thick as you found it in step 6) on the thick wall beside the springs, where the wall is closed, the flat one into its pocket under the window.
+7. Let the glue dry.
+8. First fit only the two thin springs.
+9. Push the jaw of each half against its tall rubber stop.
+10. Turn a plug into each end of the thin spring.
+11. Screw the moving plug into the nose, reach through the end wall with the M3 x 20 and pull the fixed plug to the wall.
+12. Hold the plug, it must not turn with the screw.
+13. The spring now holds the jaw closed.
+14. From here on never pull a jaw open with your fingers.
+15. Without motor and board do not open it at all.
+16. Put the halves together with the jaws closed, this time with the four long M3 x 40 of step 8.
+17. Push the motor unit in with its lead on and set its four M3 x 12 with washers by hand, as in step 6.
+18. Lay the hand on its front on a folded towel.
+19. Plug the tested board into the motor lead and lay it beside the foot as in step 6.
+20. The robot plug of the board stays connected to nothing, and no USB cable is in.
+21. The turning motor now feeds the brake on the board.
+22. Turn an M5 x 16 of step 12 with its washer six turns into each metal finger seat, from the tip side, not more than seven.
+23. Hang a loop of strong string round each screw, under the washer.
+24. Do stage 1 of the brake test (tests/protocols/2_brake_and_size.md).
+25. One person pulls the two strings slowly apart, until a little more than 100 mm stand between the two metal finger seats.
+26. The other one puts the stick between the seats with pliers, no fingers are on yet.
+27. Pull the stick out by its string from 2 m away: the jaws must creep shut, five times.
+28. One snap is enough to stop.
+29. Then keep the jaws closed.
+30. Take strings and M5 screws out, unplug the board, take the motor unit out, then the four long screws, then take the two halves apart.
+31. Now fit the pairs, one half after the other.
+32. Undo the M3 x 20 slowly, the thin spring still pulls with about 6 N.
+33. Take the screw out of the nose and lift the thin spring out with its two plugs.
+34. Take one plug off.
+35. Turn the other one, the moving plug, into both springs until the ends touch the shoulders.
+36. Lay the thick spring into the Spring Stretcher, five coils outside each lip: now it is as long as the thin one.
+37. Turn the fixed plug into both at once, take the stretcher off.
+38. Screw the pair in like the thin spring before.
 
 **Torque:** M3 in the plugs: 0.4 N m. Long M3: 0.2 N m.
 
@@ -507,9 +525,10 @@ Inside of the rear shell: this tie must be in its tunnel now, later you cannot r
 4. Put the rear shell on the four dowels, it only fits one way.
 5. Hold both shells from outside.
 6. Four long M3 x 40 from the rear, without threadlocker: they go into inserts in plastic.
-7. Bend the deck so that its middle hangs a little low, never high: the finger screws run above it.
-8. Slide the black deck in from the side, between the two lips, until its tongues click at both ends.
-9. It passes under the closed jaws.
+7. Bend the deck so that its middle hangs 0 to 0.2 mm low, never high: the finger screws run above it.
+8. Two sheets of paper fit under a steel ruler at most.
+9. Slide the black deck in from the side, between the two lips, until its tongues click at both ends.
+10. It passes under the closed jaws.
 
 **Torque:** Long M3: 0.2 N m, crosswise.
 
@@ -556,9 +575,11 @@ The four screws and their nuts. The front left one stands nearer to the middle:
 19. Do this five times, so the gear finds the middle between the racks.
 20. Close the jaws and take strings and M5 screws out.
 21. Now you may unplug the board to reach the four M3 x 12.
-22. Tighten them.
-23. If a screw is tight and the motor plate still moves, the screw stands on the end of its hole: give it a second washer.
-24. Nobody moves a jaw until the board is plugged in again.
+22. The hand lies on its front, so the weight of the motor pulls the gear onto the front rack.
+23. Push the motor plate to the rear and let it back, feel its whole way, about half a millimeter.
+24. Hold it half way, do not push it along the opening, and tighten the four screws while the springs hold both jaws on their stops.
+25. If a screw is tight and the motor plate still moves, the screw stands on the end of its hole: give it a second washer.
+26. Nobody moves a jaw until the board is plugged in again.
 
 **Torque:** M3 into the nuts: 0.3 N m, crosswise.
 
@@ -582,7 +603,7 @@ The cable inside, front shell and motor taken away in the picture: grommet, tie 
 | 4 | Tie stop | 1 | [DigiKey 298-1040-ND](https://www.digikey.ca/en/products/detail/panduit-corp/PLT1M-C0/280053), list no. E38 |
 | 5 | M2 x 6 thread-forming screw | 4 | [McMaster-Carr 99461A915](https://www.mcmaster.com/99461A915/), list no. S22 |
 
-**Tools:** soldering iron, shrink tube, long pliers, small screwdriver for the M2, polyimide tape, 10 mm, polyimide tape, cut to strips of 5 mm, tweezers, side cutter, luggage scale, meter.
+**Tools:** soldering iron, shrink tube, long pliers, small screwdriver for the M2, polyimide tape, cut to strips of 5 mm, tweezers, side cutter, luggage scale, meter.
 
 > [!WARNING]
 > In the robot cable RED IS GROUND and gray is +24 V. The wrong way round may destroy the board, so do the check with the beeper before the plug goes into the board. Never plug in a normal USB cable while the 24 V are on.
@@ -639,7 +660,7 @@ About 25 minutes.
 | 3 | M5 x 16 socket head screw | 2 | [McMaster-Carr 95263A374](https://www.mcmaster.com/95263A374/), list no. S18 |
 | 4 | M5 washer | 2 | [DigiKey H769-ND](https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-005/274980), list no. S24 |
 
-**Tools:** 4 mm hex key, long, flat piece of wood, 40 x 20 mm, 5 to 6 mm thick, with a string, two loops of strong string, long pliers, steel ruler, safety glasses, a second person.
+**Tools:** 4 mm hex key, long, flat piece of wood, 40 x 20 mm, 5 to 6 mm thick, with a string, two loops of strong string, long pliers, steel ruler, safety glasses, a second person, needle file, sandpaper 120.
 
 > [!WARNING]
 > Never put your own fingers between the seats or the pads, also not when the wood is in. The wood must be flat: over 7 mm thick it stands in the way of the pads, they reach 1.5 mm further in than the seats. Never leave the washers out: the screws would press on the deck and jam the hand. Do not pull the hand wider than 50 mm with the strings.
@@ -656,12 +677,14 @@ About 25 minutes.
 10. Let the strings back slowly, the wood now holds the jaws.
 11. Take the screw and the string out of one seat.
 12. Hold a finger at its back and put it on this jaw, with the key in the groove.
-13. Put the same M5 x 16 with its washer in from the tip side and tighten it.
-14. Then do the same with the other finger.
-15. Lay a loop of string round each finger, close to the body.
-16. Pull the two strings slowly apart until about 45 mm stand between the pads.
-17. The second person lifts the wood out by its string.
-18. Let the strings back slowly, the hand closes.
+13. If the key is tight, file it first until it goes in without force.
+14. Put the same M5 x 16 with its washer in from the tip side and tighten it.
+15. Then do the same with the other finger, and hold the steel ruler against the front sides of both fingers while you tighten it.
+16. If one finger stands more than 0.3 mm higher, sand its top.
+17. Lay a loop of string round each finger, close to the body.
+18. Pull the two strings slowly apart until about 45 mm stand between the pads.
+19. The second person lifts the wood out by its string.
+20. Let the strings back slowly, the hand closes.
 
 **Torque:** M5: 0.55 N m.
 
@@ -746,17 +769,19 @@ About 5 minutes.
 1. The hand is closed, nothing is in the fingers, the stop button of the robot is pressed and its tool power is off.
 2. Put the foot over the plate, cable to the rear.
 3. It must sit flat without force.
-4. Four M4 x 10 through the metal strips in the two narrow sides, with a small drop of low strength thread lock.
-5. Line A6 of test T01 must have shown +24 V on pin 5 and GND on pin 8 of the port of this robot.
-6. If you did not measure it, do not plug in.
-7. Wait 10 seconds after the tool power went off, then plug the cable in.
-8. The plug on the robot turns with the hand, so the cable needs no loop: lay the rest in a flat coil beside the foot and tie it there.
-9. Never tie it to the arm behind the last joint, it would wind up and tear.
-10. Switch the tool power on only when everybody's hands are away from the hand.
-11. Nothing moves then, and the hand never homes by itself.
-12. If it asks for homing, somebody has to give the command, again with all hands away.
-13. To change to OLGA Link close the hand, switch the tool power off and wait 10 seconds.
-14. Then take out only the robot plug and these four screws.
+4. Look past each side screw: is there a gap between shell and plate?
+5. Slide in strips of aluminum foil until it is filled, else the screw bends the wall for as long as the hand is mounted.
+6. Four M4 x 10 through the metal strips in the two narrow sides, with a small drop of low strength thread lock.
+7. Line A6 of test T01 must have shown +24 V on pin 5 and GND on pin 8 of the port of this robot.
+8. If you did not measure it, do not plug in.
+9. Wait 10 seconds after the tool power went off, then plug the cable in.
+10. The plug on the robot turns with the hand, so the cable needs no loop: lay the rest in a flat coil beside the foot and tie it there.
+11. Never tie it to the arm behind the last joint, it would wind up and tear.
+12. Switch the tool power on only when everybody's hands are away from the hand.
+13. Nothing moves then, and the hand never homes by itself.
+14. If it asks for homing, somebody has to give the command, again with all hands away.
+15. To change to OLGA Link close the hand, switch the tool power off and wait 10 seconds.
+16. Then take out only the robot plug and these four screws.
 
 **Torque:** M4: 1.0 N m, crosswise, by hand key only.
 

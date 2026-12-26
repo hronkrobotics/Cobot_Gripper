@@ -55,7 +55,7 @@ def camera_bracket():
         for y in S.SIDE_Y:
             r = S.SIDE_HEAD / 2 - 0.1                            # 0.1 inside the countersink of the body, so the cone touches before the leg does
             p.spin(fx.rounded([(0, 0), (r + .3, 0), (r + .3, x0 - S.FOOT_X + .05), (r, x0 - S.FOOT_X + .15), (r - 1.45, x0 - S.FOOT_X + 1.6), (0, x0 - S.FOOT_X + 1.6)]), (s * (x0 + .15), y, z), '-x' if s > 0 else '+x', fx.JOIN, 'Cone in the countersink')
-        p.hole([(s * x1, y, z) for y in S.SIDE_Y], '-x' if s > 0 else '+x', S.SIDE_D, 7.0, head=8.4, sink=0.1, name='M4 countersunk, ' + ('right' if s > 0 else 'left'))
+        p.hole([(s * x1, y, z) for y in S.SIDE_Y], '-x' if s > 0 else '+x', S.SIDE_D + .2, 7.0, head=8.4, sink=0.1, name='M4 countersunk, ' + ('right' if s > 0 else 'left'))
         for y in (0.0, 25.0):                                    # a tie goes round the leg and holds the camera cable
             p.cut('xy', fx.rect(min(s * (x0 - 1), s * (x0 + 1.2)), y - 1.8, max(s * (x0 - 1), s * (x0 + 1.2)), y + 1.8), z0 - 1, hi + 1, name='Room for a cable tie')
     return p.done()

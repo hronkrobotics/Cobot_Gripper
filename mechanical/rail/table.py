@@ -1,4 +1,6 @@
 """OLGA Rail: the whole gripper. Drive half: table_drive.py, body half: table_body.py, fingers: common/fingers.py.   python ../cadkit/asm.py rail check"""
+import gdt_rail_printed
+import gdt_metal
 import olga_shared as S
 import table_body as TB
 import table_drive as TD
@@ -18,13 +20,17 @@ for _n, _b in (('m5_washer', 'DigiKey H769-ND'), ('m5x16_cap', 'McMaster 95263A3
     PARTS[_n] = PARTS[_n] | {'bom': _b}
 DRAW = {
     'Robot Plate': S.DRAW['Robot Plate'], 'Foot Strip': S.DRAW['Foot Strip'],
-    'Jaw': dict(finish='Bead blasted, anodised black', qty=2, notes=['Please quote 2 and 4 pieces. All pieces are equal.', 'All sizes are sizes after anodising. Tap the threads again after anodising.', 'Cross groove for the key of the finger: 6.05 +0.05/0 wide.',
-                'Plate with the eight countersunk holes: 5.2 +/-0.05 thick. Its back is flat within 0.05 in each of the two areas with four holes, within 0.1 over all.',
-                'Step between the two back faces, plate and neck: 2.95 +/-0.05.', 'Height from the finger seat to the face that carries the rack: 22.2 +/-0.05.', 'The eight countersinks are 6.0 at the face, not deeper: the heads stand 0.2 proud, meant.', 'The four countersunk holes A of each rail block: +/-0.1 to each other in both directions. Their middle lies 11.1 +/-0.1 below the finger seat.']),
-    'Hub': dict(finish='As machined, no coating', tol={11.965: '+/-0.02', 14.94: '+/-0.02'}, notes=['Stem for the pinion: 11.94 to 11.98. It is glued.', 'Three countersunk holes 2.8 on circle 27: position dia 0.1 to the boss.', 'Boss at the lower end: 14.94 +/-0.02. For the buyer: measure the round recess in the motor disc before you order, the boss must be 0.04 to 0.08 smaller.', 'Stem and boss run true to each other within 0.03.']),
-    'Motor Plate': dict(finish='As cut, edges broken', plain=[2.5], material='Aluminium 5052-H32 or 6061-T6, 3.0 sheet', notes=['OLGA Rail.', 'Laser cut, countersinks afterwards. One hole dia 2.5 is a spare, no thread.', 'The small round notch in one long edge is a mark for the motor plug.', 'Flat within 0.1.']),
-    'Deck': dict(finish='Anodised black', material='Aluminium 5052, 1.5 sheet', notes=['Laser cut. The two tongues must stay springy: no burr in the slits.', 'Flat within 0.3.']),
+    'Jaw': dict(finish='Bead blasted, anodised black', qty=2, notes=['Please quote 2 and 4 pieces. All pieces are equal.', 'All sizes and frames count after anodising, layer 0.010 to 0.025. Tap the threads again after anodising.',
+                'Plate with the eight countersunk holes: 5.2 +/-0.05 thick.', 'Its eight countersinks are 6.0 +/-0.1 at the face, not deeper: the heads stand 0.2 proud, meant. The two at the neck: 6.2 +0.2/0.', 'Cross groove for the key: 2.2 +0.1/-0.1 deep.', 'No blasting marks on A, B, the neck and the finger seat.']),
+    'Hub': dict(finish='As machined, no coating', tol={11.965: '+/-0.02', 14.94: '+/-0.02'}, notes=['The pinion is glued on the stem.', 'For the buyer: measure the round recess in the motor disc before you order, the boss must be 0.04 to 0.08 smaller.',
+                'Turn boss, datum A and stem in one clamping if you can.', 'Countersinks 5.5 +/-0.2.']),
+    'Motor Plate': dict(finish='As cut, edges broken', plain=[2.5], material='Aluminium 5052-H32 or 6061-T6, 3.0 sheet', notes=['OLGA Rail. This plate is not the same as the Motor Plate of OLGA Link.', 'Laser cut, countersinks 5.0 +/-0.2 afterwards. One hole dia 2.5 is a spare, no thread.', 'The small round notch in one long edge is a mark for the motor plug.',
+                'The shop need not straighten the sheet: 0.35 out of flat as cut is accepted. The buyer presses it flat to 0.1.', 'Cut walls may slope about 2 degrees, hole sizes count on the narrow side.']),
+    'Deck': dict(finish='Anodised black', material='Aluminium 5052, 1.5 sheet', notes=['Laser cut. The two tongues must stay springy: no burr in the slits.', 'The shop need not straighten the sheet: 1.1 out of flat as cut is accepted. The buyer bends it to 0.3.', 'Flatness counts free, not pressed down.']),
 } | dict(TD.DRAW)
+for _n, _g in gdt_metal.GDT.items():                                  # GD&T: gdt_metal.py, common/gdt_shared.py
+    DRAW[_n] = {**DRAW[_n], 'gdt': _g}
+DRAW |= gdt_rail_printed.GDT                                           # GD&T of the printed parts
 
 # The springs get longer and shorter, so they are no rigid bodies: in Fusion each one is fixed to the group that holds its origin, at its first length
 _SPR = [k for k in groups(0) if k.startswith('spr')]

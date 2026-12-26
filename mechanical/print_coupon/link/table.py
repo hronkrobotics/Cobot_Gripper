@@ -10,6 +10,7 @@ NAME, DOC = 'Coupon Link', 'Coupon Link'
 OPENINGS = (0,)
 JOINTS, LINKS, DRIVE = [], [], None
 PARTS, CH = coupon.table('link')
+from gdt_shared_printed import COUPON_LINK as DRAW                           # noqa: E402,F401  inspection sheet of the piece Key 1
 FITS = []
 
 

@@ -103,7 +103,7 @@ DECK_X = 77.7
 DECK_CLICK = dict(x=76.7, y=-13.8, r=1.2, arm=32.0, t=2.0, slit=1.5)  # round bump on the tongue, right end rear and left end front: it stands out to 15.0. Notch in the closed end walls: circle r 1.5 round the same point, z of the deck + 0.1
 
 # ================================================================ stops (rubber)
-STOP_CLOSED_X = JAW_X[0] - 0.80         # -71.20: face of the rubber on the LEFT end wall, meets the end of the jaw plate at opening -1.6. The rubber is 4.2 thick, 21 full layers. The pads must meet first, in 99 of 100 hands they do when the shells have the right length (bom/fit/rail.md)
+STOP_CLOSED_X = JAW_X[0] - 0.80         # -71.20: face of the rubber on the LEFT end wall, meets the end of the jaw plate at opening -1.6. What counts is this distance. The rubber fills the rest up to the thicker wall (END_PAD) and 0.1 of glue: 2.0 thick, 10 full layers. The pads must meet first, in 99 of 100 hands they do when the shells have the right length (bom/fit/rail.md)
 STOP_OPEN_X = RACK_X + RACK_L / 2 + STROKE / 2 + 0.3      # 74.74: face of the rubber on the RIGHT end wall, meets the end of the rack at opening 140.6
 STOP_CLOSED = dict(y=(16.2, 19.6), z=(87.0, 99.0))         # size of the rubber blocks
 STOP_OPEN = dict(y=(12.4, 22.4), z=(74.4, 79.0), x1=76.3)  # it lies in a pocket low in the end wall, close to the solid floor: higher up the wall bends and gets twice the stress

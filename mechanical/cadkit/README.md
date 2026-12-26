@@ -18,7 +18,7 @@ Python scripts that draw every own part of the grippers. The same script builds
 | `clean_f3d.py` | takes your Windows user name out of an exported f3d file, run it before you pass the file on |
 | `export_robot.py` | MuJoCo and URDF models, see `simulation/robots/README.md` |
 | `printing.py` | print direction, thin places, overhangs, 3MF files, see [PRINTING.md](PRINTING.md) |
-| `drawing.py` | workshop drawings of the metal parts, see [DRAWINGS.md](DRAWINGS.md) |
+| `drawing.py`, `gdt.py` | workshop drawings of the metal parts and inspection sheets of the printed parts, with GD&T, see [DRAWINGS.md](DRAWINGS.md). `test_gdt.py` tests the GD&T rules |
 | `photo.py` | photo-like pictures with Blender |
 
 ## A part script

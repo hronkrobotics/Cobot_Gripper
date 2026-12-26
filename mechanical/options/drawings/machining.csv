@@ -1,2 +1,2 @@
 ﻿part,name of the files,step,drawing,dxf,material,finish,size mm,quantity per gripper,threads,thread kinds,tight sizes,"price class (JLCCNC, from their web pages)",open thread questions
-UR Adapter,ur_adapter,ur_adapter.step,ur_adapter.pdf,ur_adapter.dxf,Aluminum 6061-T6,"As machined, no coating",100 x 100 x 12,1,4,4xM6,4,"standard order, work on both faces",0
+UR Adapter,ur_adapter,ur_adapter.step,ur_adapter.pdf,ur_adapter.dxf,Aluminum 6061-T6,"As machined, no coating",100 x 100 x 12,1,4,4xM6,10,"standard order, work on both faces",0

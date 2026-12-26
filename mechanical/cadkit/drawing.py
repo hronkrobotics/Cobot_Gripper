@@ -9,6 +9,10 @@ Optional extras for the drawing. All of them may be missing. Write them in table
     threads={2.5: 'M3', 4.2: ('M5', 14)}   thread per drill diameter, or (thread, depth of full thread).  plain=[5.0]  this diameter is not a tap drill
     tol={12: 'h6', 6.05: '+0.05/0'}        tolerance of a diameter, or of the width of a slot or pocket.   notes=['...']   finish='...'   material='...'   qty=2   rev='B'
     front='-y'                             side of the part that the main view looks at (its own axes).    section='x=12.5' or 'y=30' in drawing numbers, or None
+    gdt=dict(datums=[...], frames=[...])   GD&T per ASME Y14.5-2018, see DRAWINGS.md. A printed part with gdt gets an inspection sheet:
+    views=['+y', 'x=0']                    its views: seen from +y, cut at x = 0. Axes of the part script.    layer=0.2   layer height on that sheet
+    python drawing.py link inspect [part]   inspection sheets of the printed parts -> mechanical/link/drawings/inspect_<part>.pdf
+    python drawing.py link features "Part"  everything in the part that a gdt entry can name, with coordinates to copy
 Without them the tool reads: feature names with "M3 thread" in the part script, the words after "Tight:" in the docstring of the part ("dowel holes 3.0 +0.02/+0.06",
 "seat dia 12 h6"), and the screws of the table that sit in a hole and have "thread" in FITS.
 """
@@ -28,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import asm                                                                # noqa: E402
+import gdt                                                                # noqa: E402
 from frames import inverse, matrix4, mul                                  # noqa: E402
 
 CREDIT = 'Design: Haroon Khalid, HRONK Robotics'
@@ -40,7 +45,7 @@ DRAW = {
     'Hub Link': dict(notes=['The two outside diameters with a tolerance run true to each other within 0.02.']),
 }
 # thread: (pitch, tap drill)
-FIELDS = ('threads', 'plain', 'tol', 'notes', 'finish', 'material', 'qty', 'rev', 'front', 'section')
+FIELDS = ('threads', 'plain', 'tol', 'notes', 'finish', 'material', 'qty', 'rev', 'front', 'section', 'gdt', 'views', 'layer')
 TAP = {'M2': (.4, 1.6), 'M2.5': (.45, 2.05), 'M3': (.5, 2.5), 'M4': (.7, 3.3), 'M5': (.8, 4.2), 'M6': (1.0, 5.0), 'M8': (1.25, 6.8), 'M10': (1.5, 8.5)}
 MATERIAL = {'6061': 'Aluminium 6061-T6', 'steel': 'Steel C45 (45#)', 'stainless': 'Stainless steel SUS304', 'brass': 'Brass H59', 'pom': 'POM', 'petcf': 'PET-CF, printed', 'asagf': 'ASA-GF, printed'}
 SCALES = (10, 5, 2, 1, .5, .2, .1)
@@ -464,6 +469,7 @@ class Model:
                 self.zero = min((h for h in self.holes if abs(h.d[2]) > .999), key=lambda h: np.linalg.norm(h.p[:2]))
 
     def _measure(self, shape, U, V, W, o):
+        self.src = shape
         self.shape, self.m, self.b = to_frame(shape, U, V, W, o)
         b = self.shape.bounding_box()
         self.lo, self.hi = np.array([b.min.X, b.min.Y, b.min.Z]), np.array([b.max.X, b.max.Y, b.max.Z])
@@ -475,6 +481,12 @@ class Model:
         self._levels()
         self._loops()
         self._chamfers()
+
+    def move_zero(self, p):
+        """X0 Y0 goes to the hole whose axis is at p (drawing frame)"""
+        o = -self.m.T @ self.b + self.m[0] * p[0] + self.m[1] * p[1]
+        self._measure(self.src, *self.m, o)
+        self.zero = min((h for h in self.holes if abs(h.d[2]) > .999), key=lambda h: np.linalg.norm(h.p[:2]))
 
     def wide(self, q):
         """'20 x 6.05 +0.05/0'"""
@@ -684,7 +696,7 @@ def set_threads(A, part, M, opt):
     if 'make' in d:
         try:
             names, tol, rest = script_facts(d['make'])
-            said = ' '.join(opt.get('notes', ()))
+            said = ' '.join(opt.get('notes', ())) + opt.get('_said', '')
             rest = [c for c, v in rest if c and (not said or any(q not in said for q in v))]
             if rest:
                 M.warn.append('the docstring also asks for "' + ', '.join(rest) + '", this is NOT on the drawing or not completely. Write it as notes=[...] in DRAW, in words of the drawing (front, back, X, Y)')
@@ -774,7 +786,7 @@ def set_threads(A, part, M, opt):
     for k in {q.key() for q in M.holes if q.tol}:
         hs = [q for q in M.holes if q.key() == k]
         far = max(np.linalg.norm(q.p - hs[0].p) for q in hs)
-        if far > .1 and not re.search(r'(?i)distance|position|apart', ' '.join(opt.get('notes', ()))):
+        if far > .1 and not re.search(r'(?i)distance|position|apart', ' '.join(opt.get('notes', ()))) and not any(abs(k - 2 * hs[0].r) < .006 for k in opt.get('_placed', ())):
             M.warn.append(f'distance: the {len(hs)} x Ø{fmt(2 * hs[0].r)} {hs[0].tol} holes have a tight size, but their distance {fmt(far)} is only good to +/-{.1 if far <= 6 else .2 if far <= 30 else .3 if far <= 120 else .5} (ISO 2768-m). '
                           'If pins connect them to another part, add a note with the distance and its tolerance')
     for k in [k for k in list(field) + plain if not any(abs(k - 2 * h.r) < .03 for h in M.holes)]:
@@ -808,7 +820,9 @@ _W = {}
 
 
 def us(s):
-    """US spelling for everything on paper and in machining.csv, however the tables of a gripper spell it"""
+    """US spelling for everything on paper and in machining.csv, however the tables of a gripper spell it. File names stay as they are"""
+    if re.search(r'\.(step|pdf|dxf|stl|3mf)\b', s):
+        return ''.join(q if '.' in q[1:-1] or not q.strip() else us(q) for q in re.split(r'(\s+)', s))
     for a, b in (('luminium', 'luminum'), ('nodis', 'nodiz'), ('entring', 'entering'), ('centre', 'center'), ('Centre', 'Center'), ('colour', 'color'), ('Colour', 'Color'), ('grey', 'gray'), ('Grey', 'Gray')):
         s = s.replace(a, b)
     return s
@@ -827,6 +841,7 @@ def text_width(s, h):
 class Sheet:
     """collects lines and texts in paper millimetres, remembers what is covered"""
     G = .5
+    angles = 16                                                           # directions that label() tries
 
     def __init__(self, size):
         self.w, self.h = SHEETS[size]
@@ -899,8 +914,8 @@ class Sheet:
         best = None
         w = text_width(s, h) * 1.03
         for dist in ((4, 5.5, 7.5, 10, 14, 19, 26, 36) if force else (.8, 2, 3.5, 5.5, 8, 11, 15, 20, 27, 36)):
-            for k in range(16):
-                a = math.pi / 8 * k + math.pi / 4
+            for k in range(self.angles):
+                a = 2 * math.pi / self.angles * k + math.pi / 4
                 u = np.array([math.cos(a), math.sin(a)])
                 p = at + u * (r + dist)
                 x0 = p[0] - (w if u[0] < -.3 else w / 2 if abs(u[0]) <= .3 else 0)
@@ -1177,7 +1192,13 @@ class Drawing:
     def __init__(self, A, part, opt, qty):
         self.A, self.part, self.opt, self.qty = A, part, opt, qty
         self.M = M = Model(A.shape(part), opt)
+        self.sch = None
+        if opt.get('gdt'):
+            opt = self.opt = self._gdt(opt)
         set_threads(A, part, M, opt)
+        if opt.get('gdt'):
+            self.sch = gdt.Scheme(opt['gdt'], gdt.Finder(M.shape, M.m, M.b), self._tol, self._thread)
+            M.warn[:] = [w for w in M.warn if not ('NOT on the drawing' in w and any(b.text and b.feat.of_size and w.startswith(f'tolerance {fmt(b.feat.size)} ') for b in self.sch.blocks))] + self.sch.warn
         if M.plate:
             tight_corners(M)
         unsized(M)
@@ -1190,6 +1211,83 @@ class Drawing:
         self.need_back = any(not ring(e[0]) for e in self.b_loops) or any(s == 'back' and not (M.round and not q.contains(G.Point(0, 0)) and q.area > 0) for _, s, q in M.floors) or any(h.d[2] > .99 and (not h.through or len(h.segs) > 1) for h in M.holes)
         self._section_place()
 
+    STATUS = STATUS
+
+    def material(self):
+        d = self.A.T.PARTS[self.part]
+        return self.opt.get('material') or MATERIAL.get(d.get('mat'), d.get('mat', '?'))
+
+    def _gdt(self, opt):
+        """reads the entry once: zero point at a datum hole, limits of sizes into the hole table"""
+        M, g = self.M, opt['gdt']
+        F = gdt.Finder(M.shape, M.m, M.b)
+        s = gdt.Scheme(g, F)
+        z = g.get('zero', 'auto')
+        if z and z != 'auto' and any(q not in s.letters for q in z):
+            raise gdt.GdtError(f'zero={z!r} is not a datum letter')
+        wide = {l: f.members[0] for l, f, q in s.datums if z and z != 'auto' and l in z and f.kind == 'width'}
+        if wide and not M.round:                                          # middle planes: each one gives X0 or Y0, the other one stays at the edge
+            p, M.zero_wide = np.zeros(3), {}
+            for l, m in wide.items():
+                i = int(np.argmax(np.abs(m['d'])))
+                if i > 1 or abs(m['d'][i]) < .999:
+                    raise gdt.GdtError(f'zero={z!r}: datum {l} is not level or upright in the front view')
+                p[i], M.zero_wide[i] = m['p'][i], l
+            M.move_zero(p)
+            M.zero = None
+        elif z and not M.round:
+            can = [(l, f) for l, f, q in s.datums if (z == 'auto' or l == z) and f.kind == 'cyl' and f.members[0]['internal'] and abs(f.members[0]['d'][2]) > .999]
+            if can:
+                M.move_zero(can[0][1].point())
+                M.zero_datum = can[0][0]
+            elif z != 'auto':
+                raise gdt.GdtError(f'zero={z!r}: this datum is no hole that one looks into from the front')
+        tol = {**s.tols, **{float(k): v for k, v in opt.get('tol', {}).items()}}
+        for k, v in s.tols.items():
+            if tol[k] != v:
+                M.warn.append(f'GDT size {pos(k)}: gdt says {v}, tol says {tol[k]}')
+        return {**opt, 'tol': tol, '_said': ' ' + ' '.join(f'{q.zone:g}' for r in s.rows for q in [r] + r.lower) + ' ' + ' '.join(s.tols.values()),
+                '_placed': [b.feat.size for b in s.blocks if b.feat.of_size and any(r.char == 'position' for r in b.rows)]}
+
+    def _tol(self, d):
+        return next((v for k, v in self.M.tol.items() if abs(k - d) < .006), '')
+
+    def _hole_of(self, m):
+        """hole of the table that belongs to a round member of a feature"""
+        if m.get('d') is None or 'r' not in m:
+            return None
+        q = [h for h in self.M.holes if abs(h.d @ m['d']) > .9999 and np.linalg.norm(np.cross(h.p - m['o'], m['d'])) < .03 and any(abs(s[3] - m['r']) < .02 for s in h.segs)
+             and m['t0'] - .1 < (h.p + h.d * h.length / 2) @ m['d'] + (h.length / 2 + .1) and m['t1'] + .1 > (h.p + h.d * h.length / 2) @ m['d'] - (h.length / 2 + .1)]
+        return q[0] if q else None
+
+    def _thread(self, f):
+        if f.kind != 'cyl':
+            return None
+        h = self._hole_of(f.members[0])
+        return f'{h.thread[0]} x {TAP[h.thread[0]][0]:g} - 6H' if h and h.thread and abs(h.r - f.members[0]['r']) < .02 else None
+
+    def _basic_ids(self):
+        """names in the table of positions whose numbers are exact, because a frame or a datum gives the tolerance"""
+        out = set()
+        for b in self.sch.blocks if self.sch else ():
+            if not (b.letters or any(r.char == 'position' for r in b.rows)):
+                continue
+            for m in b.feat.members:
+                h = self._hole_of(m) if b.feat.kind == 'cyl' else None
+                if h:
+                    out.add(h.id)
+                for k, e, _, _ in self.slots:
+                    out |= {k if len(e) == 1 else f'{k}{i + 1}' for i, (c, _) in enumerate(e) if b.feat.kind == 'width' and np.linalg.norm(c - m['p'][:2]) < .1}
+        return out
+
+    def _z_datum(self):
+        """(letter, z) of the first datum when it is a flat face square to the main view, else None"""
+        if not self.sch or not self.sch.flags:
+            return None
+        l, f, _ = self.sch.flags[0]
+        n = f.members[0]['n']
+        return (l, float(f.members[0]['c'][2])) if l == self.sch.datums[0][0] and n is not None and abs(n[2]) > .999 else None
+
     def _letters(self):
         M = self.M
         g = {}
@@ -1201,7 +1299,8 @@ class Drawing:
         face = dict(front=0, back=1, top=2, bottom=3, right=4, left=5, tilted=6)
         rows = sorted(g.values(), key=lambda v: (face[M.side(v[0].d)], -v[0].rmax if len(v) == 1 else 0, -len(v)))
         self.groups = []                                                  # (letter, [holes], side, text)
-        abc = iter([c for c in 'ABCDEFGHJKLMNQRTUVWXYZ'] + ['A' + c for c in 'ABCDEFGHJKLMNQRTUVWXYZ'])         # no I, O, S (section) and P (points of the contour)
+        no = self.sch.letters if self.sch else ()                         # a hole and a datum must not have the same letter
+        abc = iter([c for c in 'ABCDEFGHJKLMNQRTUVWXYZ' if c not in no] + ['A' + c for c in 'ABCDEFGHJKLMNQRTUVWXYZ'])         # no I, O, S (section) and P (points of the contour)
         for v in rows:
             h = v[0]
             sd = M.side(h.d)
@@ -1300,6 +1399,7 @@ class Drawing:
             h = half(M.shape, ax, v, True)
             N = (0, 1, 0) if ax == 1 else (1, 0, 0)
             self.sec = View(M, 'section', h, (N, (0, 0, -1) if M.round else (1, 0, 0) if ax == 1 else (0, 1, 0)))
+            self.sec.solid = h
             fs = cut_faces(M.shape, ax, v)
             self.sec_polys = []
             to = np.array([self.sec.X, self.sec.Y]).T
@@ -1316,13 +1416,14 @@ class Drawing:
         aw, ah = area[2] - area[0], area[3] - area[1]
         V = self.V
         fw, fh = V['front'].wh
+        g = getattr(self, 'air', 0) if self.sch else 0                    # more room between the views for frames and datum letters
         for s in SCALES:
-            dr = 28 if self.M.round else 16
+            dr = (28 if self.M.round else 16) + g
             left = 34 + (V['left'].wh[0] * s + 14 if 'left' in V else 0)
             bot = 30 + (V['bottom'].wh[1] * s + 12 if 'bottom' in V else 0)
             w = left + fw * s + 8
             if 'right' in V:
-                w += dr + V['right'].wh[0] * s + 10
+                w += dr + V['right'].wh[0] * s + 10 + g / 2
             h = bot + fh * s + 12 + (V['top'].wh[1] * s + 14 if 'top' in V else 0)
             up = False
             if 'back' in V:                                               # beside the others, or above them
@@ -1336,7 +1437,7 @@ class Drawing:
             if n:
                 S.text(14, H - 14.5, f'DO NOT ORDER YET: {n} open thread question{"s" if n > 1 else ""}, see warnings.txt', 3, c='r', bold=True)
             x, y = area[0] + left, area[1] + bot
-            y += min(8, (ah - h) / 2)
+            y += min(8 + 1.5 * g, (ah - h) / 2)
             V['front'].place(x, y, s)
             if 'left' in V:
                 V['left'].place(x - 26 - V['left'].wh[0] * s, y, s)
@@ -1380,10 +1481,26 @@ class Drawing:
             self._ordinates(S, 'back', self.b_loops)
         self._side_dims(S)
         # section and picture go where there is room
+        self.why = ''
         if not self._section(S):
             return False
+        self.why = 'symbols'
+        if self.sch and not self._symbols(S):
+            return False
+        if self.sch and self.sec:
+            S.txt[self.sec_box] = 1
         self._labels(S)
+        self.why = ''
         return self._iso(S)
+
+    def _symbols(self, S):
+        """frames, datum letters and boxed sizes. Letters 2.5 high on A4, 3.5 on A3, so that they are 2.5 when A3 is printed on A4"""
+        vs = list(self.V.values()) + ([self.sec] if self.sec else [])
+        if not hasattr(self, 'places'):
+            self.places = gdt.Places(vs, self.M.inside)
+        S.txt[S._cells((0, 0, self.area[0] - 1, S.h))] = 1
+        S.angles = 40
+        return gdt.place(S, self.sch, vs, self.M.inside, self.area, 2.5 if S.size == 'A4' else 3.5, self.places) < 1e9
 
     def _iso(self, S):
         w, h = self.iso.wh
@@ -1469,13 +1586,21 @@ class Drawing:
             w = max(text_width(pos(k), small) for k in ys) + 1.5
             S.dim(a[1], a[3], xl - w - 3.2, fmt(M.size[1]), True, ext=xl - w - .5)
             c = np.array([X(0), Y(0)])                                    # datum corner
+            wide = getattr(M, 'zero_wide', None)
             for d in ((-7, 0), (0, -7)):
-                if not M.zero:
+                if not M.zero and not wide:
                     S.line([c, c + d], .35)
             if M.zero:
                 S.label('X0 Y0', c, M.zero.rmax * v.s + 2, 2.0, bold=True)
                 return
+            on = [h for h in M.holes if abs(h.d[2]) > .999 and np.linalg.norm(h.p[:2]) < .02]
+            if wide and on:                                               # a circle in a hole would look like one more hole
+                S.label('X0 Y0', c, max(h.rmax for h in on) * v.s + 2, 2.0, bold=True)
+                return
             S.line(c + 1.6 * np.c_[np.cos(np.linspace(0, 6.3, 30)), np.sin(np.linspace(0, 6.3, 30))], .25)
+            if wide:
+                S.label('X0 Y0', c, 2.2, 2.0, bold=True)
+                return
             S.text(c[0] - 3, c[1] - 6.3, 'X0 Y0', 2.0, 'right', bold=True)
 
     def _side_dims(self, S):
@@ -1497,7 +1622,10 @@ class Drawing:
         S.dim(a[0], a[2], a[1] - k - 6, fmt(T), ext=a[1] - k)
         if M.round:
             rows = sorted(M.shaft.items(), key=lambda q: -q[0])
+            said = [b.feat.size for b in self.sch.blocks if b.feat.kind == 'cyl' and not b.feat.members[0]['internal'] and b.text] if self.sch else []
             for d, (t, t0, t1) in rows:
+                if any(abs(d - q) < .02 for q in said):
+                    continue                                              # the text over the frame says it
                 z = (t0 + t1) / 2
                 S.label(f'Ø{fmt(d)} {t}'.strip(), v.at((0, d / 2, z)), 0, 2.5, force=True)
 
@@ -1507,7 +1635,7 @@ class Drawing:
         ax, c = self.cut
         w, h = self.sec.wh
         A = self.area
-        big = [q for q in SCALES if q >= self.s / 5 and w * q < A[2] - A[0] - 6 and h * q < 60 and q <= max(4 * self.s, 2)]
+        big = [q for q in SCALES if q >= self.s / 5 and w * q < A[2] - A[0] - 6 and h * q < (105 if self.sch and self.M.round else 60) and q <= max(4 * self.s, 2)]
         for m in big:
             W = max(w * m + 8, 46)
             q = S.free(W, h * m + 15, A, corner=(0, 1))
@@ -1530,7 +1658,9 @@ class Drawing:
                     p, e = v.at(hh.p), v.at(hh.p + hh.d * hh.length)
                     u = (e - p) / np.linalg.norm(e - p)
                     S.line([p - u * 2, e + u * 2], .13, '.2', (3, .6, .6, .6), mark=False)
-        S.txt[S._cells((a[0] - 3, a[1] - 8, a[2] + 3, a[3] + 5))] = 1
+        self.sec_box = S._cells((a[0] - 3, a[1] - 8, a[2] + 3, a[3] + 5))
+        if not self.sch:                                                  # with GD&T the frames come first, their leaders may go in
+            S.txt[self.sec_box] = 1
         t = 'SECTION S-S  ' + scale_text(m)
         S.text((a[0] + a[2]) / 2, a[1] - 7, t, 2.5, 'center', bold=True)
         S.text(a[0], a[3] + 2, ('front face on the left' if self.M.round else 'front face up' if ax == 0 else 'back face up'), 2.0, c='.25')
@@ -1596,7 +1726,14 @@ class Drawing:
             if not L.outer and a > M.hi[2] - .13 and b < M.lo[2] + .13 and not L.circle and not L.slot():
                 c = pg_point(L.pts)
                 S.label((M.wide(q) + ' ' if q else '') + 'through', V['front'].at((*c, 0)), 0, 2.5, arrow=False)
+        same = {}                                                         # with GD&T: equal pockets get one text, "4X 6.5 x 8.5, 5 deep"
+        for (z, sd, pg), q in zip(M.floors, M.floor_size) if self.sch else ():
+            if q and not any(np.linalg.norm(np.array(pg.centroid.coords[0]) - c) < .1 for _, e, _, _ in self.slots for c, _ in e):
+                same.setdefault((round(z, 2), sd, round(q[0], 2), round(q[1], 2)), []).append(pg)
         for (z, sd, pg), q in zip(M.floors, M.floor_size):
+            eq = same.get((round(z, 2), sd, round(q[0], 2), round(q[1], 2)), []) if q else []
+            if len(eq) > 1 and pg is not eq[-1]:
+                continue
             if M.round and pg.distance(__import__('shapely').geometry.Point(0, 0)) < M.size[0]:
                 continue
             if any(np.linalg.norm(np.array(pg.centroid.coords[0]) - c) < .1 for _, e, _, _ in self.slots for c, _ in e):
@@ -1605,13 +1742,18 @@ class Drawing:
             if v.N[2] * (1 if sd == 'front' else -1) < 0:
                 continue
             p = pg.representative_point()
-            S.label((M.wide(q) + ', ' if q else '') + f'{fmt(M.hi[2] - z if sd == "front" else z - M.lo[2])} deep', v.at((p.x, p.y, 0)), 0, 2.5, arrow=False)
+            S.label((f'{len(eq)}X ' if len(eq) > 1 else '') + (M.wide(q) + ', ' if q else '') + f'{fmt(M.hi[2] - z if sd == "front" else z - M.lo[2])} deep', v.at((p.x, p.y, 0)), 0, 2.5, arrow=False)
+        rnd = lambda k, sd: sum(c[3] for c in M.chamf if c[0] == k and c[1] == sd) > .9 * max((e[0].len for e in M.loops if e[0].outer), default=1e9)
         for k, sd in sorted({(c[0], c[1]) for c in M.chamf}):
+            both = bool(self.sch) and 'back' in V and rnd(k, 'front') and rnd(k, 'back')         # with GD&T: one text for both faces
+            if both and sd == 'front':
+                continue
             q = [c for c in M.chamf if c[0] == k and c[1] == sd and c[2]]
             if sd in V and q:
-                L = max(q, key=lambda c: c[3])
+                hid = lambda c: any(np.linalg.norm(p.mean(0) - V[sd].at((*c[2], 0))) < 4 for p, _ in S.fills)
+                L = max(q, key=lambda c: (not hid(c), c[3]))                  # not under a datum triangle or another arrow
                 rim = max((e[0].len for e in M.loops if e[0].outer), default=1e9)
-                S.label(f'{fmt(k)} x 45°' + (' all round' if sum(c[3] for c in M.chamf if c[0] == k and c[1] == sd) > .9 * rim else ''), V[sd].at((*L[2], 0)), 0, 2.5, force=True)
+                S.label(f'{fmt(k)} x 45°' + (' all round' if sum(c[3] for c in M.chamf if c[0] == k and c[1] == sd) > .9 * rim else '') + (', both faces' if both else ''), V[sd].at((*L[2], 0)), 0, 2.5, force=True)
         if M.round:                                                       # edges and hollow radii in the side view
             v = V['right']
             for c in M.chamf:
@@ -1659,7 +1801,7 @@ class Drawing:
         S.line([(cx + 9, cy - 2), (cx + 19, cy - 4), (cx + 19, cy + 4), (cx + 9, cy + 2), (cx + 9, cy - 2)], .3)
         S.line([(cx + 7, cy), (cx + 21, cy)], .13, '.2', (2, .5, .5, .5))
         S.text(x0 + 2, y + 6.8, STATUS, 2.4 if R > 100 else 2.0, bold=True)
-        S.text(x0 + 2, y + 2.2, 'Third angle views', 2.2)
+        S.text(x0 + 2, y + 2.2, 'Third angle views' + (f'. {gdt.STANDARD}' if self.sch else ''), 2.2 if R > 100 or not self.sch else 1.8)
         y += 12
         S.line([(x0, 10), (x0, H - 10)], .35)
         return y
@@ -1670,7 +1812,10 @@ class Drawing:
                'General tolerance ISO 2768-m. Only the sizes with their own tolerance are tighter.',
                'Outer edges broken 0.3 at most, no burrs. Ra 3.2.']
         if M.zero:
-            out.insert(1, f'X0 Y0 is the middle of hole {M.zero.id}. Numbers without arrows are distances from there.')
+            out.insert(1, f'X0 Y0 is the middle of hole {M.zero.id}' + (f', datum {M.zero_datum}' if getattr(M, 'zero_datum', None) else '') + '. Numbers without arrows are distances from there.')
+        elif getattr(M, 'zero_wide', None):
+            w = M.zero_wide
+            out.insert(1, ', '.join(f'{a} is ' + (f'the middle plane, datum {w[i]}' if i in w else e) for i, a, e in ((0, 'X0', 'the left edge'), (1, 'Y0', 'the lower edge of the front view'))) + '. Numbers without arrows are distances from there.')
         elif M.round:
             out.insert(1, 'X0 Y0 is the centre line. Depths are measured from the front face.')
         else:
@@ -1681,6 +1826,14 @@ class Drawing:
             out.append('P = corner of the contour before the radius.')
         if self.hidden_off:
             out.append('Hidden lines are left out in some views, the hole table and the section show the depths.')
+        if self.sch:
+            out[out.index('General tolerance ISO 2768-m. Only the sizes with their own tolerance are tighter.')] = 'ISO 2768-1 m only for sizes without any other tolerance.'
+            if any(r.char.startswith('profile') for r in self.sch.rows):
+                out[0] += ' Numbers that place or shape a surface with a profile frame are basic too, also without a box.'
+            out.insert(0, f'{gdt.STANDARD}. Units mm.')
+            out.insert(1, 'A number in a box is basic: it is exact, the frame gives the tolerance.' + (' A number in a circle: see HOW TO CHECK THIS PART.' if self.sch.measure else ''))
+            if self.sch.general and self.sch.general[0] is None:
+                out.append(self.sch.general[1])
         return out + [n for n in self.opt.get('notes', ())]
 
     def tables(self):
@@ -1690,10 +1843,11 @@ class Drawing:
         for k, e, t, sd in self.slots:
             kinds.append((k, len(e), t))
         pos = []
+        zd = self._z_datum()
         for k, v, sd, _ in self.groups:
             for h in v:
                 p = [fmt(q) for q in h.p]
-                z = fmt(-h.p[2])
+                z = fmt(-h.p[2]) if zd is None else fmt(abs(h.p[2] - zd[1]))
                 pos.append((h.id, *({'right': ('-', p[1], z), 'left': ('-', p[1], z), 'top': (p[0], '-', z), 'bottom': (p[0], '-', z)}.get(sd, (p[0], p[1], '')))))
         for k, e, t, sd in self.slots:
             for i, (c, _) in enumerate(e):
@@ -1713,7 +1867,7 @@ class Drawing:
         ytop = y + 1.5
         for n, q in ls:
             y -= 3.7
-            S.text(x0 + 2, y, n, h); S.text(x0 + 6.5, y, q, h)
+            S.text(x0 + (1 if len(n) > 2 else 2), y, n, h); S.text(x0 + 6.5, y, q, h)
         S.line([(x0, ytop), (x0 + R, ytop)], .25)
         kinds, pos = self.tables()
         y = S.h - 10
@@ -1741,18 +1895,19 @@ class Drawing:
         if not pos:
             return
         z = any(p[3] for p in pos)
+        zd, exact = self._z_datum(), self._basic_ids()
         cols = 2 if z else 3
         if R > 150:
             cols = int(R / (R / 6 if not z else R / 4))
         w = R / cols
-        rh = 3.7
+        rh = 4.3 if exact else 3.7
         can = max(0, int((y - 6 - ybot) / rh)) * cols
         if can < len(pos):
             self.rest = pos
             S.text(x0 + 2, y - 3, 'Hole positions: see sheet 2', 2.4, bold=True)
             return
         S.line([(x0, y + 4), (x0 + R, y + 4)], .35)
-        S.text(x0 + 2, y + .3, 'POSITIONS from X0 Y0' + (', Z below the front face' if any(p[2] == '-' or p[1] == '-' for p in pos) else ''), 2.5, bold=True)
+        S.text(x0 + 2, y + .3, 'POSITIONS from X0 Y0' + ((', Z below the front face' if zd is None else f', Z from datum {zd[0]}') if any(p[2] == '-' or p[1] == '-' for p in pos) else ''), 2.5, bold=True)
         n = math.ceil(len(pos) / cols)
         S.line([(x0, y - 1), (x0 + R, y - 1)], .25)
         for c in range(cols):
@@ -1771,6 +1926,9 @@ class Drawing:
                         S.text(x + cx[2] * w + 1, yy, t.replace('centre of ', 'ctr '), 1.8)
                     elif t:
                         S.text(x + k * w - 1, yy, t, h, 'right')
+                        if p[0] in exact and t != '-':                    # basic
+                            tw = text_width(t, h)
+                            S.line([(x + k * w - .3, yy - .7), (x + k * w - 1.9 - tw, yy - .7), (x + k * w - 1.9 - tw, yy + h + .7), (x + k * w - .3, yy + h + .7), (x + k * w - .3, yy - .7)], .15)
             if c:
                 S.line([(x, y - 1), (x, y - 5 - n * rh)], .13)
 
@@ -1779,8 +1937,11 @@ class Drawing:
         self.make_views()
         S = None
         for size in sizes:
-            self.facts, self.points = {}, []
-            S = self.layout(size)
+            for self.air in (14, 26, 0) if self.sch else (0,):
+                self.facts, self.points = {}, []
+                S = self.layout(size)
+                if S is not None:
+                    break
             if S is None:
                 continue
             if size == 'A4' and size != sizes[-1] and self.s < min(1, max(SCALES)):
@@ -1797,7 +1958,7 @@ class Drawing:
                 continue
             break
         if S is None:
-            raise RuntimeError('the drawing does not fit on ' + sizes[-1])
+            raise RuntimeError('the drawing does not fit on ' + sizes[-1] + (f'. GD&T found no room for {gdt.place.why}. Leave out its view=, or take fewer frames' if self.sch and self.why == 'symbols' else ''))
         pages = [S]
         if rest:                                                          # second sheet with the positions
             S.texts = [t if t[2] != '1 of 1' else (*t[:2], '1 of 2', *t[3:]) for t in S.texts]
@@ -1806,9 +1967,13 @@ class Drawing:
             q.text(q.w - 10 - self.R + 2, y + 4, 'Letters: see sheet 1', 2.5)
             self._positions(q, rest, 10, q.h - 16, q.w - 20 - self.R, 12, 2.4)
             pages.append(q)
-        for q in pages:
-            for t in q.overlaps():
-                self.warn.append('text on text in the drawing, look at it: ' + t)
+        if self.sch and (self.sch.measure or self.sch.datums):
+            pages += gdt.pages(self, self.sch, 'A4')
+            gdt.finish(pages, self.warn)
+        else:
+            for q in pages:
+                for t in q.overlaps():
+                    self.warn.append('text on text in the drawing, look at it: ' + t)
         with PdfPages(path, metadata=dict(Title=self.part, Author=CREDIT, Subject=STATUS)) as pdf:
             for p in pages:
                 p.page(pdf)
@@ -1903,7 +2068,7 @@ def price_class(D):
     s = 'monthly offer size, with side holes' if side else 'monthly offer size, flat'
     if len(M.holes) + len(D.slots) < 8 and not M.floors and not any(h.thread for h in M.holes):
         s += ', may be refused as too simple'
-    return s + (f', but {tight} tight size(s): standard order, or finish them at home' if tight else '')
+    return s + (f', but {tight} tight size(s): standard order, or finish them at home' if tight else '') + (f', {len(D.sch.rows)} GD&T frame(s): the offer reads only the STEP file, order standard and ask for them' if D.sch and D.sch.rows else '')
 
 
 def tight_count(D):
@@ -1920,25 +2085,98 @@ def check_options(T):
         for k, ok, say in (('front', r'[+-]?[xyz]', "'-y'"), ('section', r'\s*[xy]\s*=\s*-?\d+(\.\d+)?\s*', "'y=30'")):
             if o.get(k) and not re.fullmatch(ok, str(o[k])):
                 out.append(f'{n}: DRAW {k}={o[k]!r} is not understood, write it like {say}')
-        for k, t, say in (('notes', (list, tuple), "['...']"), ('plain', (list, tuple), '[5.0]'), ('threads', dict, "{2.5: 'M3'}"), ('tol', dict, "{12: 'h6'}")):
+        for k, t, say in (('notes', (list, tuple), "['...']"), ('plain', (list, tuple), '[5.0]'), ('threads', dict, "{2.5: 'M3'}"), ('tol', dict, "{12: 'h6'}"), ('gdt', dict, "dict(datums=[...], frames=[...])"), ('views', (list, tuple), "['+y', 'x=0']")):
             if k in o and not isinstance(o[k], t):
                 out.append(f'{n}: DRAW {k} must look like {say}')
+        if isinstance(o.get('gdt'), dict):
+            out += [f'{n}: gdt has an unknown field "{k}". Known: {", ".join(gdt.KEYS["gdt"])}' for k in o['gdt'] if k not in gdt.KEYS['gdt']]
+            if o['gdt'].get('mirror') and o['gdt']['mirror'] not in T.PARTS:
+                out.append(f'{n}: gdt mirror names a part "{o["gdt"]["mirror"]}" that is not in PARTS')
     return out
+
+
+def shared():
+    """GD&T of the printed parts that more than one table uses. area = the folder that gets the sheet"""
+    from gdt_shared_printed import GDT
+    return GDT
+
+
+def options(A, n):
+    """all drawing options of a part. gdt=dict(mirror='Other Part') takes the scheme of its mirror image, with x turned round"""
+    T = A.T
+    one = lambda n: {**DRAW.get(n, {}), **shared().get(n, {}), **getattr(T, 'DRAW', {}).get(n, {}), **T.PARTS[n].get('draw', {})}
+    o = one(n)
+    g = o.get('gdt')
+    if g and g.get('mirror'):
+        q = one(g['mirror'])
+        if not q.get('gdt'):
+            raise gdt.GdtError(f'gdt mirror: "{g["mirror"]}" has no gdt entry')
+        o = {**q, **o}
+        o['gdt'] = {**gdt.mirrored(q['gdt']), **{k: v for k, v in g.items() if k != 'mirror'}}
+        if q.get('views') and 'views' not in one(n):
+            o['views'] = [gdt.mirrored_view(v) for v in q['views']]
+    return o
 
 
 def slug(n):
     return re.sub(r'[^a-z0-9.]+', '_', n.lower()).strip('_')
 
 
-def main(a):
+def shape_file(A, n):
+    """file with the exact shape of a printed part, as the sheet names it. The hands have STEP files in cad/step, all other tables only their print files.
+    No STEP is written beside the sheets: together they would be about 30 MB"""
+    area, f = os.path.relpath(A.dir, asm.MECH).replace(os.sep, '/'), n.replace(' ', '_')
+    return f'mechanical/{area}/cad/step/{f}.step' if area in ('link', 'rail') else f'mechanical/{area}/print/3mf/{f}.3mf'
+
+
+def inspect_sheets(A, parts, out, all_of_them):
+    """inspection sheets of printed parts -> one PDF each, warnings.txt. Returns the names that failed.
+    out = one folder for all. None: drawings/ of the table, and for shared parts drawings/ of their area"""
+    warns, bad, done = [], [], []
+    for n in parts:
+        f = os.path.join(out or os.path.join(asm.MECH, shared().get(n, {}).get('area') or A.dir, 'drawings'), 'inspect_' + slug(n) + '.pdf')
+        try:
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            if os.path.exists(f):                                         # no old sheet may stay when something goes wrong
+                os.remove(f)
+            opt = options(A, n)
+            if not opt.get('gdt'):
+                warns.append(f'{n}: no gdt entry, no inspection sheet')
+                print(f'{n}: no gdt entry, no inspection sheet')
+                continue
+            shape = shape_file(A, n)
+            q = gdt.Inspect(A, n, {**opt, 'shape_file': shape}, opt.get('qty', sum(c[1] == n for c in A.T.CH)))
+            ps = q.write(f)
+            if not os.path.isfile(os.path.join(os.path.dirname(asm.MECH), shape)):
+                q.warn.append(f'the sheet names {shape}, that file is missing. Export it')
+            done.append(os.path.basename(f))
+            print(f'{n}: {os.path.basename(f)}, {len(ps)} sheets, {len(q.sch.rows)} frames, {len(q.sch.measure)} things to measure', flush=True)
+            for w in q.warn:
+                print('   WARNING', w)
+                warns.append(f'{n}: {w}')
+        except Exception as e:
+            bad.append(n)
+            why = f'{os.path.basename(e.filename or "a file")} is open in another program. Close it and run again' if isinstance(e, PermissionError) else f'{type(e).__name__}: {e}'
+            print(f'{n}: NOT DRAWN: {why}', flush=True)
+            warns.append(f'{n}: NOT DRAWN: {why}')
+            if os.environ.get('DEBUG'):
+                raise
+    out = out or os.path.join(A.dir, 'drawings')
+    if all_of_them:
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'inspect_warnings.txt'), 'w', encoding='utf8') as fo:
+            fo.write('\n'.join(warns) + '\n' if warns else 'no warnings\n')
+        old = sorted(q for q in os.listdir(out) if q.startswith('inspect_') and q.endswith('.pdf') and q not in done)
+        if old:
+            print('sheets of no printed part of this table (fine for bench tools, else delete them):', ', '.join(old))
+    print(f'{out}: {len(done)} inspection sheets, {len(warns)} warnings' + (f', NOT DRAWN: {", ".join(bad)}' if bad else ''))
+    return bad
+
+
+def setup():
+    """fonts and the local CAD version, once before anything is drawn"""
     global FONT
-    if not a:
-        print(__doc__)
-        return 2
-    t0 = time.time()
-    if not os.path.isfile(os.path.join(a[0] if os.path.isabs(a[0]) else os.path.join(asm.MECH, a[0]), 'table.py')):
-        print(f'no table.py in {a[0] if os.path.isabs(a[0]) else os.path.join(asm.MECH, a[0])}')
-        return 2
+    gdt.D = sys.modules[__name__]
     import matplotlib
     matplotlib.use('Agg')
     import warnings
@@ -1951,9 +2189,20 @@ def main(a):
     import cadkit_local                                                   # noqa: F401
     import fx_local
     fx_local.QUIET = True
+
+
+def main(a):
+    if not a:
+        print(__doc__)
+        return 2
+    t0 = time.time()
+    if not os.path.isfile(os.path.join(a[0] if os.path.isabs(a[0]) else os.path.join(asm.MECH, a[0]), 'table.py')):
+        print(f'no table.py in {a[0] if os.path.isabs(a[0]) else os.path.join(asm.MECH, a[0])}')
+        return 2
+    setup()
     A = asm.Asm(a[0])
-    out = next((q[4:] for q in a[1:] if q.startswith('out=')), os.path.join(A.dir, 'drawings'))
-    names = [q for q in a[1:] if not q.startswith('out=') and q != 'list']
+    out = next((q[4:] for q in a[1:] if q.startswith('out=')), None)
+    names = [q for q in a[1:] if not q.startswith('out=') and q not in ('list', 'inspect', 'features')]
     for n in names:
         if n not in A.T.PARTS:
             print(f'"{n}" is not in the table. Machined parts: ' + ', '.join(k for k, v in A.T.PARTS.items() if v.get('kind') == 'machined'))
@@ -1962,6 +2211,21 @@ def main(a):
     if wrong:
         print('\n'.join(wrong))
         return 2
+    if 'features' in a[1:]:
+        for n in names or [n for n, d in A.T.PARTS.items() if d.get('kind') != 'bought']:
+            print(f'{n}\n{gdt.Finder(A.shape(n)).listing()}')
+        return 0
+    printed = [n for n, d in A.T.PARTS.items() if d.get('kind') == 'printed']
+    todo = [n for n in names if n in printed and options(A, n).get('gdt')] if names else printed if 'inspect' in a[1:] else []
+    bad = inspect_sheets(A, todo, out, not names) if todo else []
+    if 'inspect' in a[1:] and not todo:
+        print('no printed part with a gdt entry')
+        return 2
+    names = [n for n in names if n not in todo]
+    if 'inspect' in a[1:] or todo and not names:
+        print(f'({time.time() - t0:.0f} s)')
+        return 1 if bad else 0
+    out = out or os.path.join(A.dir, 'drawings')
     parts = names or [n for n, d in A.T.PARTS.items() if d.get('kind') == 'machined']
     if not parts:
         print('no part with kind="machined" in this table')
@@ -1969,9 +2233,9 @@ def main(a):
     only_list = 'list' in a[1:]
     if not only_list:
         os.makedirs(out, exist_ok=True)
-    rows, warns, bad = [], [], []
+    rows, warns = [], []
     for n in parts:
-        opt = {**DRAW.get(n, {}), **getattr(A.T, 'DRAW', {}).get(n, {}), **A.T.PARTS[n].get('draw', {})}
+        opt = options(A, n)
         qty = opt.get('qty', sum(c[1] == n for c in A.T.CH))
         f = slug(n)
         try:
@@ -2018,7 +2282,7 @@ def main(a):
             print('machining.csv is open in another program (Excel?). Close it and run again, the old one is still there')
         with open(os.path.join(out, 'warnings.txt'), 'w', encoding='utf8') as fo:
             fo.write('\n'.join(warns) + '\n' if warns else 'no warnings\n')
-        old = sorted(q for q in os.listdir(out) if q.rsplit('.', 1)[-1] in ('pdf', 'step', 'dxf') and q.rsplit('.', 1)[0] not in {slug(n) for n in parts})
+        old = sorted(q for q in os.listdir(out) if q.rsplit('.', 1)[-1] in ('pdf', 'step', 'dxf') and not q.startswith('inspect_') and q.rsplit('.', 1)[0] not in {slug(n) for n in parts})
         if old:
             print('old files that belong to no machined part any more, please delete:', ', '.join(old))
         print(f'{out}: {len(rows)} drawings, machining.csv, {len(warns)} warnings' + (f', NOT DRAWN: {", ".join(bad)}' if bad else ''))
