@@ -4675,7 +4675,7 @@
     "supplier": "JLCCNC",
     "part_number": "own drawing",
     "description": "CNC turning",
-    "option": "Aluminum 6061, no finish on the 12 h6 stem",
+    "option": "Aluminum 6061, no finish, stem 11.965 +/-0.02 marked on the drawing",
     "link": "https://jlccnc.com/cnc-machining-quote",
     "price": 30,
     "currency": "USD",
@@ -4781,7 +4781,7 @@
    "cad": "Cam Disc",
    "group": "custom",
    "name": "Cam Disc",
-   "spec": "7075, 89.4 x 89.4 x 11.4 mm, 72.1 g",
+   "spec": "7075, 89.4 x 89.4 x 11.2 mm, 68.2 g",
    "use": "Link: moves both arms",
    "qty_link": 1,
    "qty_rail": 0,
@@ -4836,10 +4836,10 @@
   },
   {
    "id": "CU05",
-   "cad": "Lever Plate",
+   "cad": "Lever Plate Right, Lever Plate Left",
    "group": "custom",
-   "name": "Lever Plate, two equal pieces",
-   "spec": "7075, 91.24 x 18.72 x 4 mm, 11.8 g",
+   "name": "Lever Plate, one right and one left",
+   "spec": "7075, 91.24 x 18.72 x 4 mm, 11.4 g each",
    "use": "Link: the two swinging arms",
    "qty_link": 2,
    "qty_rail": 0,
@@ -4853,7 +4853,7 @@
     "description": "CNC milling",
     "option": "Aluminum 7075, anodize black",
     "link": "https://jlccnc.com/cnc-machining-quote",
-    "price": 17,
+    "price": 22,
     "currency": "USD",
     "pack": 1,
     "packs_to_buy": {
@@ -4862,12 +4862,12 @@
      "both": 2
     },
     "line_cost": {
-     "link": 34,
+     "link": 44,
      "rail": 0,
-     "both": 34
+     "both": 44
     },
-    "price_low": 9,
-    "price_high": 32,
+    "price_low": 12,
+    "price_high": 40,
     "price_kind": "estimate, no quote",
     "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
     "stock_text": "made to order, Standard is 6 days on the quote page, Expedited 3 days costs more",
@@ -4889,9 +4889,9 @@
      "guideline": "https://jlccnc.com/help/article/special-deal-design-guidelines"
     }
    ],
-   "drawing": "mechanical/link/drawings/lever_plate.pdf",
+   "drawing": "mechanical/link/drawings/lever_plate_right.pdf, mechanical/link/drawings/lever_plate_left.pdf",
    "notes": [
-    "JLC sheet metal has no 7075, so they are milled. Two equal pieces with plain 4.4 holes are cheaper than a left and a right one. You cut the three M4 countersinks yourself, on opposite sides of the two plates, with a 90 degree countersink."
+    "JLC sheet metal has no 7075, so they are milled. A mirror pair: order one right and one left plate, with the countersinks made by the shop. Two equal plates do not work."
    ]
   },
   {
@@ -6325,7 +6325,7 @@
    "group": "options",
    "name": "M8 x 12 low head screw",
    "spec": "DIN 7984, class 8.8, head 13 x 5, 5 mm key",
-   "use": "UR20 / UR30 adapter to the robot, 6.6 mm into the flange. UR allows 7",
+   "use": "UR20 / UR30 adapter to the robot, 6.4 mm into the flange. UR allows 7",
    "qty_link": 6,
    "qty_rail": 6,
    "qty_both": 12,
@@ -10987,7 +10987,7 @@
    "group": "tools",
    "name": "Countersink, 90 degrees, 10.4 mm",
    "spec": "for M4 and M5, makes 8.8 mm wide",
-   "use": "Link step 4: three countersinks 8.8 mm wide in each lever plate",
+   "use": "Both hands: the M4 countersinks in the foot strips, if you cut them yourself",
    "qty_link": 1,
    "qty_rail": 0,
    "qty_both": 1,
@@ -11046,7 +11046,7 @@
    "other_options": [],
    "drawing": null,
    "notes": [
-    "It must say 90 degrees. The common 82 degree tools are for inch screws and do not fit. It wants a slow drill press, line E102. If you have none, order the plates with the countersinks made."
+    "It must say 90 degrees. The common 82 degree tools are for inch screws and do not fit. It wants a slow drill, line E102. If you have none, order the strips with the countersinks made. The motor plates have smaller ones, 6 mm wide: this tool makes them, too, just stop earlier."
    ]
   },
   {
@@ -12265,8 +12265,8 @@
    "group": "tools",
    "name": "Drills 3 mm",
    "spec": "HSS, straight shank",
-   "use": "Print coupon: only if the dowel holes of the Rail shells or the small holes come out too tight",
-   "qty_link": 1,
+   "use": "Rail step 1: turned BY HAND through the dowel holes of the shells. Print coupon: only if the small holes come out too tight",
+   "qty_link": 0,
    "qty_rail": 1,
    "qty_both": 1,
    "unit": "pc",
@@ -12282,12 +12282,12 @@
     "currency": "CAD",
     "pack": 10,
     "packs_to_buy": {
-     "link": 1,
+     "link": 0,
      "rail": 1,
      "both": 1
     },
     "line_cost": {
-     "link": 6.02,
+     "link": 0.0,
      "rail": 6.02,
      "both": 6.02
     },
@@ -12306,12 +12306,12 @@
     "currency": "CAD",
     "pack": 2,
     "packs_to_buy": {
-     "link": 1,
+     "link": 0,
      "rail": 1,
      "both": 1
     },
     "line_cost": {
-     "link": 7.79,
+     "link": 0.0,
      "rail": 7.79,
      "both": 7.79
     },
@@ -12325,6 +12325,74 @@
    "drawing": null,
    "notes": [
     "Turn by hand. The first page also has 3.5 mm (C$6.25 for 10) for the hole of the USB flap."
+   ]
+  },
+  {
+   "id": "E107",
+   "cad": "",
+   "group": "tools",
+   "name": "Drill 3.2 mm",
+   "spec": "HSS, straight shank",
+   "use": "Rail step 1: turned BY HAND through the two upper dowel holes of the rear shell",
+   "qty_link": 0,
+   "qty_rail": 1,
+   "qty_both": 1,
+   "unit": "pc",
+   "status": "tool",
+   "owner_has": false,
+   "primary": {
+    "supplier": "McMaster-Carr",
+    "part_number": "2958A63",
+    "description": "HSS drill 3.2 mm, 65 mm long, one piece",
+    "option": null,
+    "link": "https://www.mcmaster.com/2958A63/",
+    "price": 2.8,
+    "currency": "USD",
+    "pack": 1,
+    "packs_to_buy": {
+     "link": 0,
+     "rail": 1,
+     "both": 1
+    },
+    "line_cost": {
+     "link": 0.0,
+     "rail": 2.8,
+     "both": 2.8
+    },
+    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
+    "stock_text": "In stock",
+    "date": "2026-12-25",
+    "seen": true
+   },
+   "alternative": {
+    "supplier": "AliExpress",
+    "part_number": "1005004869114716",
+    "description": "HSS twist drills 3.2 mm, 10 pieces",
+    "option": "10Pcs 3.2mm",
+    "link": "https://www.aliexpress.com/item/1005004869114716.html",
+    "price": 6.72,
+    "currency": "CAD",
+    "pack": 10,
+    "packs_to_buy": {
+     "link": 0,
+     "rail": 1,
+     "both": 1
+    },
+    "line_cost": {
+     "link": 0.0,
+     "rail": 6.72,
+     "both": 6.72
+    },
+    "shipping_text": "free over C$10",
+    "stock_text": "Only 1 left",
+    "date": "2026-12-25",
+    "seen": true
+   },
+   "alternative_note": "",
+   "other_options": [],
+   "drawing": null,
+   "notes": [
+    "Turn by hand. The second choice is a pack of 10."
    ]
   },
   {
@@ -12566,7 +12634,7 @@
    "group": "tools",
    "name": "Feeler gauge 0.02 to 1 mm",
    "spec": "17 blades",
-   "use": "Link steps 7 and 8, Rail step 6, tests T07 and T10: look for the small gaps in the drive",
+   "use": "Link steps 7, 8 and 10, Rail step 6, tests T07 and T10: look for the small gaps in the drive",
    "qty_link": 1,
    "qty_rail": 1,
    "qty_both": 1,
@@ -13055,7 +13123,7 @@
    "group": "tools",
    "name": "Drill press, small, 120 V",
    "spec": "bench type, 5 speeds, chuck to 1/2 in (13 mm)",
-   "use": "Link step 4 and the metal order page: countersinks 8.8 mm wide in aluminum 3 mm thick, with E73, at the slowest speed",
+   "use": "The metal order page: countersinks in the foot strips and motor plates, with E73, at the slowest speed",
    "qty_link": 1,
    "qty_rail": 1,
    "qty_both": 1,
@@ -13145,7 +13213,7 @@
    ],
    "drawing": null,
    "notes": [
-    "Buy it only if you have none and can not borrow one. About 600 rpm or less is right for this countersink. The page of the drill press gives only the top speed, 3,070 rpm. A press with the same figures from another shop (Palmgren 80110: 10 in, 1/3 hp, 5 speeds) starts at 570 rpm, so this one will very likely be slow enough. Ask before you order. A hand drill does the job too: clamp the plate on wood, impact off, pull the trigger only a little, hold it upright, and look at the width after each short cut. Try it in scrap first. The cheap green drill presses on AliExpress are for 220 V, or their page gives no speed. You can also order the plates with the countersinks made."
+    "Buy it only if you have none and can not borrow one. About 600 rpm or less is right for this countersink. The page of the drill press gives only the top speed, 3,070 rpm. A press with the same figures from another shop (Palmgren 80110: 10 in, 1/3 hp, 5 speeds) starts at 570 rpm, so this one will very likely be slow enough. Ask before you order. A hand drill does the job too: clamp the part on wood, impact off, pull the trigger only a little, hold it upright, and look at the width after each short cut. Try it in scrap first. The cheap green drill presses on AliExpress are for 220 V, or their page gives no speed. You can also order the parts with the countersinks made."
    ]
   },
   {
@@ -13248,98 +13316,15 @@
    ]
   },
   {
-   "id": "E104",
-   "cad": "",
-   "group": "tools",
-   "name": "Drill 4 mm",
-   "spec": "HSS, straight shank",
-   "use": "Rail step 1: only if an insert for the long screws stands out. Makes its hole 4.7 mm deep",
-   "qty_link": 0,
-   "qty_rail": 1,
-   "qty_both": 1,
-   "unit": "pc",
-   "status": "tool",
-   "owner_has": false,
-   "primary": {
-    "supplier": "McMaster-Carr",
-    "part_number": "2958A72",
-    "description": "HSS drill 4.0 mm, 75 mm long, one piece",
-    "option": null,
-    "link": "https://www.mcmaster.com/2958A72/",
-    "price": 3.04,
-    "currency": "USD",
-    "pack": 1,
-    "packs_to_buy": {
-     "link": 0,
-     "rail": 1,
-     "both": 1
-    },
-    "line_cost": {
-     "link": 0.0,
-     "rail": 3.04,
-     "both": 3.04
-    },
-    "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
-    "stock_text": "In stock",
-    "date": "2026-12-25",
-    "seen": true
-   },
-   "alternative": {
-    "supplier": "AliExpress",
-    "part_number": "1005004869114716",
-    "description": "HSS twist drills 4 mm, 10 pieces",
-    "option": "10Pcs 4mm",
-    "link": "https://www.aliexpress.com/item/1005004869114716.html",
-    "price": 7.0,
-    "currency": "CAD",
-    "pack": 10,
-    "packs_to_buy": {
-     "link": 0,
-     "rail": 1,
-     "both": 1
-    },
-    "line_cost": {
-     "link": 0.0,
-     "rail": 7.0,
-     "both": 7.0
-    },
-    "shipping_text": "free over C$10",
-    "stock_text": "18 available",
-    "date": "2026-12-25",
-    "seen": true
-   },
-   "alternative_note": "",
-   "other_options": [
-    {
-     "supplier": "AliExpress",
-     "part_number": "1005006989823193",
-     "description": "HSS twist drills 4.0 mm, 10 pieces",
-     "option": "4.0mm + 10PCS",
-     "link": "https://www.aliexpress.com/item/1005006989823193.html",
-     "price": 13.99,
-     "currency": "CAD",
-     "pack": 10,
-     "stock_text": "199 available",
-     "shipping_text": "free shipping",
-     "date": "2026-12-25",
-     "seen": true
-    }
-   ],
-   "drawing": null,
-   "notes": [
-    "Turn by hand and measure the depth often. Row 10 of bom/fit/rail.md."
-   ]
-  },
-  {
    "id": "K01",
    "cad": "",
    "group": "filament",
    "name": "PET-CF, 1.75 mm",
    "spec": "structural parts",
    "use": "printed parts",
-   "qty_link": 546,
+   "qty_link": 556,
    "qty_rail": 431,
-   "qty_both": 977,
+   "qty_both": 987,
    "unit": "g",
    "status": "filament",
    "owner_has": true,
@@ -13406,8 +13391,8 @@
    "spec": "soft parts and covers",
    "use": "printed parts",
    "qty_link": 12,
-   "qty_rail": 11,
-   "qty_both": 23,
+   "qty_rail": 10,
+   "qty_both": 22,
    "unit": "g",
    "status": "filament",
    "owner_has": true,
@@ -13473,9 +13458,9 @@
     "part": "Back Shell",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 88.6,
-    "grams": 88.6,
-    "grams_from": "slicer"
+    "grams_each": 92.3,
+    "grams": 92.3,
+    "grams_from": "CAD, solid"
    },
    {
     "part": "Cable Grommet",
@@ -13593,17 +13578,17 @@
     "part": "Spring Post",
     "material": "PET-CF",
     "pieces": 2,
-    "grams_each": 5.4,
-    "grams": 10.8,
-    "grams_from": "slicer"
+    "grams_each": 7.6,
+    "grams": 15.2,
+    "grams_from": "CAD, solid"
    },
    {
     "part": "Spring Tube",
     "material": "PET-CF",
     "pieces": 2,
-    "grams_each": 5.8,
-    "grams": 11.6,
-    "grams_from": "slicer"
+    "grams_each": 6.2,
+    "grams": 12.4,
+    "grams_from": "CAD, solid"
    },
    {
     "part": "TPU Pad 62",
@@ -13627,8 +13612,8 @@
     "part": "Back Shell",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 154.5,
-    "grams": 154.5,
+    "grams_each": 154.4,
+    "grams": 154.4,
     "grams_from": "CAD, solid"
    },
    {
@@ -13683,8 +13668,8 @@
     "part": "Stop Closed",
     "material": "TPU 95A",
     "pieces": 2,
-    "grams_each": 0.2,
-    "grams": 0.5,
+    "grams_each": 0.1,
+    "grams": 0.2,
     "grams_from": "CAD, solid"
    },
    {
@@ -13745,7 +13730,7 @@
      "delivery_text": "US$20"
     },
     "JLCCNC": {
-     "goods": 251.65,
+     "goods": 265.99,
      "delivery": 36.82,
      "delivery_text": "UPS, US$25.68"
     },
@@ -13765,10 +13750,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1077.33,
-   "total_usd": 751.33,
-   "total_cad_metal_low": 924.48,
-   "total_cad_metal_high": 1412.15,
+   "total_cad": 1091.67,
+   "total_usd": 761.33,
+   "total_cad_metal_low": 933.08,
+   "total_cad_metal_high": 1435.09,
    "second_choice_used": [],
    "lines": [
     {
@@ -14128,7 +14113,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {
@@ -14447,7 +14432,7 @@
      "delivery_text": "free from C$10"
     },
     "JLCCNC": {
-     "goods": 251.65,
+     "goods": 265.99,
      "delivery": 36.82,
      "delivery_text": "UPS, US$25.68"
     },
@@ -14462,10 +14447,10 @@
      "delivery_text": "about US$8 for one parcel"
     }
    },
-   "total_cad": 716.27,
-   "total_usd": 499.53,
-   "total_cad_metal_low": 563.42,
-   "total_cad_metal_high": 1051.09,
+   "total_cad": 730.61,
+   "total_usd": 509.53,
+   "total_cad_metal_low": 572.02,
+   "total_cad_metal_high": 1074.03,
    "second_choice_used": [],
    "lines": [
     {
@@ -14807,7 +14792,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {
@@ -15113,7 +15098,7 @@
      "delivery_text": "US$20"
     },
     "JLCCNC": {
-     "goods": 251.65,
+     "goods": 265.99,
      "delivery": 15.51,
      "delivery_text": "2 parcels below US$99, US$10.82"
     },
@@ -15133,10 +15118,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 967.29,
-   "total_usd": 674.59,
-   "total_cad_metal_low": 835.75,
-   "total_cad_metal_high": 1323.42,
+   "total_cad": 981.63,
+   "total_usd": 684.59,
+   "total_cad_metal_low": 844.35,
+   "total_cad_metal_high": 1346.36,
    "second_choice_used": [
     "E08",
     "E36",
@@ -15512,7 +15497,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {
@@ -15831,7 +15816,7 @@
      "delivery_text": "shown only at checkout, can travel with the JLCPCB boards"
     },
     "JLCCNC": {
-     "goods": 251.65,
+     "goods": 265.99,
      "delivery": 15.51,
      "delivery_text": "2 parcels below US$99, US$10.82"
     },
@@ -15846,10 +15831,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 591.23,
-   "total_usd": 412.32,
-   "total_cad_metal_low": 459.69,
-   "total_cad_metal_high": 947.36,
+   "total_cad": 605.57,
+   "total_usd": 422.32,
+   "total_cad_metal_low": 468.29,
+   "total_cad_metal_high": 970.3,
    "second_choice_used": [
     "E08",
     "E36",
@@ -16207,7 +16192,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {
@@ -19399,7 +19384,7 @@
      "delivery_text": "about US$8 for one parcel"
     },
     "JLCCNC": {
-     "goods": 537.71,
+     "goods": 552.05,
      "delivery": 36.82,
      "delivery_text": "UPS, US$25.68"
     },
@@ -19414,10 +19399,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1894.69,
-   "total_usd": 1321.35,
-   "total_cad_metal_low": 1622.25,
-   "total_cad_metal_high": 2581.53,
+   "total_cad": 1909.03,
+   "total_usd": 1331.36,
+   "total_cad_metal_low": 1630.85,
+   "total_cad_metal_high": 2604.47,
    "second_choice_used": [],
    "lines": [
     {
@@ -19822,7 +19807,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {
@@ -20282,7 +20267,7 @@
      "delivery_text": "about US$8 for one parcel"
     },
     "JLCCNC": {
-     "goods": 537.71,
+     "goods": 552.05,
      "delivery": 36.82,
      "delivery_text": "UPS, US$25.68"
     },
@@ -20292,10 +20277,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1565.26,
-   "total_usd": 1091.61,
-   "total_cad_metal_low": 1292.82,
-   "total_cad_metal_high": 2252.1,
+   "total_cad": 1579.6,
+   "total_usd": 1101.61,
+   "total_cad_metal_low": 1301.42,
+   "total_cad_metal_high": 2275.04,
    "second_choice_used": [],
    "lines": [
     {
@@ -20691,7 +20676,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {
@@ -21128,7 +21113,7 @@
      "delivery_text": "about US$8 for one parcel"
     },
     "JLCCNC": {
-     "goods": 537.71,
+     "goods": 552.05,
      "delivery": 36.82,
      "delivery_text": "UPS, US$25.68"
     },
@@ -21143,10 +21128,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1660.58,
-   "total_usd": 1158.09,
-   "total_cad_metal_low": 1375.93,
-   "total_cad_metal_high": 2347.42,
+   "total_cad": 1674.92,
+   "total_usd": 1168.09,
+   "total_cad_metal_low": 1384.53,
+   "total_cad_metal_high": 2370.36,
    "second_choice_used": [
     "E08",
     "E36",
@@ -21585,7 +21570,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {
@@ -22040,7 +22025,7 @@
      "delivery_text": "about US$8 for one parcel"
     },
     "JLCCNC": {
-     "goods": 537.71,
+     "goods": 552.05,
      "delivery": 36.82,
      "delivery_text": "UPS, US$25.68"
     },
@@ -22050,10 +22035,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1346.15,
-   "total_usd": 938.8,
-   "total_cad_metal_low": 1061.5,
-   "total_cad_metal_high": 2032.99,
+   "total_cad": 1360.49,
+   "total_usd": 948.8,
+   "total_cad_metal_low": 1070.1,
+   "total_cad_metal_high": 2055.93,
    "second_choice_used": [
     "E08",
     "E36",
@@ -22483,7 +22468,7 @@
      "part_number": "own drawing",
      "packs": 2,
      "pieces": 2,
-     "cost": 34,
+     "cost": 44,
      "currency": "USD"
     },
     {

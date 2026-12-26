@@ -1409,7 +1409,7 @@
   "other": [],
   "drawing": null,
   "notes": "Turn by hand. The first page also has 3.5 mm (C$6.25 for 10) for the hole of the USB flap.",
-  "qty_link": 1,
+  "qty_link": 0,
   "qty_rail": 1
  },
  {
@@ -2114,67 +2114,6 @@
   "drawing": null,
   "notes": "Expensive, so look first for a small oven with moving air that you already have. Usual filament dryers stop at 65 to 85 °C: enough for TPU and PEBA, not for PET-CF. With an oven: put a thermometer beside the spool and let it run empty for an hour first, it must stay between 90 and 100 °C. Do not use this oven for food afterwards.",
   "qty_link": 1,
-  "qty_rail": 1
- },
- {
-  "cad": "",
-  "id": "E104",
-  "group": "tools",
-  "name": "Drill 4 mm",
-  "spec": "HSS, straight shank",
-  "unit": "pc",
-  "status": "tool",
-  "owner_has": false,
-  "use": "Rail step 1: only if an insert for the long screws stands out. Makes its hole 4.7 mm deep",
-  "first": {
-   "supplier": "McMaster-Carr",
-   "part_number": "2958A72",
-   "description": "HSS drill 4.0 mm, 75 mm long, one piece",
-   "option": null,
-   "link": "https://www.mcmaster.com/2958A72/",
-   "price": 3.04,
-   "currency": "USD",
-   "pack": 1,
-   "stock_text": "In stock",
-   "shipping_text": "ships from the US to Canada, price of shipping only at checkout; standard delivery to Canada includes customs clearance",
-   "date": "2026-12-25",
-   "seen": true,
-   "checked": "opened again by the checker today"
-  },
-  "second": {
-   "supplier": "AliExpress",
-   "part_number": "1005004869114716",
-   "description": "HSS twist drills 4 mm, 10 pieces",
-   "option": "10Pcs 4mm",
-   "link": "https://www.aliexpress.com/item/1005004869114716.html",
-   "price": 7.0,
-   "currency": "CAD",
-   "pack": 10,
-   "stock_text": "18 available",
-   "shipping_text": "free over C$10",
-   "date": "2026-12-25",
-   "seen": true,
-   "checked": "opened again by the checker today, option clicked"
-  },
-  "other": [
-   {
-    "supplier": "AliExpress",
-    "part_number": "1005006989823193",
-    "description": "HSS twist drills 4.0 mm, 10 pieces",
-    "option": "4.0mm + 10PCS",
-    "link": "https://www.aliexpress.com/item/1005006989823193.html",
-    "price": 13.99,
-    "currency": "CAD",
-    "pack": 10,
-    "stock_text": "199 available",
-    "shipping_text": "free shipping",
-    "date": "2026-12-25",
-    "seen": true
-   }
-  ],
-  "drawing": null,
-  "notes": "Turn by hand and measure the depth often. Row 10 of bom/fit/rail.md.",
-  "qty_link": 0,
   "qty_rail": 1
  }
 ]

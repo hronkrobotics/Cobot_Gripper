@@ -195,7 +195,7 @@ All 30 kinds of bought parts of the CAD have a line in the parts list, with the 
 - **Shims:** 16 in the CAD, 32 if both jaws get two. The pack has 50. Take 3 x 6, not 3 x 7.
 - **Rails:** four sets are ordered because each set has only one block. Two rails are left over. The first shop calls its preload "heavier than standard", the list asks for "not heavy". Ask the shop, or feel it: a block must run by its own weight or by a light push.
 - **Motor plug:** the bare plug is the right one. The ready cable does not fit.
-- **Drills:** 3.0 and 3.2 mm for the dowel holes are in the list. The 4.0 drill (line E104) is not needed any more, the holes of the long screw inserts are 4.7 deep now. Glass plate, kitchen foil, foam and wooden blocks are not in the list, most homes have them.
+- **Drills:** 3.0 and 3.2 mm for the dowel holes are in the list. Glass plate, kitchen foil, foam and wooden blocks are in the short list "From home" of the parts list.
 - **Rack from JLCMC:** its first tooth stands 1.57 from the end, the CAD has 1.30. Both racks are the same, so only the zero angle of the motor moves by 1.3 degrees. The fit does not change.
 - **Names:** the motor plate is called "Motor Plate" in the CAD of both hands, but the two plates are different. Write "Rail" or "Link" on the order.
 
