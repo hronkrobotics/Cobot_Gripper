@@ -38,7 +38,7 @@
 1. Measure width and thickness in the middle with a caliper. Thickness counts double.
 2. Bar flat over the two rods. Third rod across the middle, a loop of string from it down to the bucket.
 3. Hang on 2.04 kg in all (20 N, rod and bucket included), read how far the middle sinks: `sag_at_20N_mm`. For the upright bars too.
-4. Pour water in slowly, about 1 litre in 10 seconds, until it breaks. A flat bar takes about 9 litres, so use a 12 litre bucket. Weigh bucket, water and rod: `break_N = kg x 9.81`.
+4. Pour water in slowly, about 1 liter in 10 seconds, until it breaks. A flat bar takes about 9 liters, so use a 12 liter bucket. Weigh bucket, water and rod: `break_N = kg x 9.81`.
 5. The script calculates `strength = 3 x F x L / (2 x width x thickness^2)`.
 
 The script also says what 19 of 20 parts will stand. Compare **that** number with the allowed value, not the mean.

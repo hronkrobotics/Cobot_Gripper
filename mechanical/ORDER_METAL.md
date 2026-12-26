@@ -7,7 +7,7 @@ A few parts carry the load and are made of aluminum. A shop cuts them from our f
 | | OLGA Link | OLGA Rail | One of each |
 |---|---|---|---|
 | Metal pieces | <!--=link.metal_pieces-->9<!--/--> | <!--=rail.metal_pieces-->10<!--/--> | |
-| Price guess, without delivery and tax | C$<!--=link.metal_cad-->252<!--/--> | C$<!--=rail.metal_cad-->286<!--/--> | C$<!--=both.metal_cad-->538<!--/--> |
+| Price guess, without delivery and tax | C$<!--=link.metal_cad-->266<!--/--> | C$<!--=rail.metal_cad-->286<!--/--> | C$<!--=both.metal_cad-->552<!--/--> |
 
 **Read before:** [Print the parts](PRINT.md) · **Price guesses, low and high:** [parts list](../bom/README.md#metal-parts-made-to-order) · **How the drawings are made:** [DRAWINGS.md](cadkit/DRAWINGS.md)
 

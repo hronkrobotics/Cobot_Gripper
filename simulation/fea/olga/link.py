@@ -58,7 +58,7 @@ say = lambda *a: print(*a, flush=True)
 
 # ================================================================ unit results of one mesh, kept on disk
 ARMS, BODY = ('parts_arm',), ('parts_body', 'params_body', 'olga_shared')                    # files that belong to one side only
-UNUSED = {'body': ARMS, 'door': ARMS, 'plate': ARMS} | dict.fromkeys(('inner', 'outer', 'knuckle', 'post', 'tube', 'cam'), BODY)
+UNUSED = {'body': ARMS, 'door': ARMS, 'plate': ARMS} | dict.fromkeys(('inner', 'outer', 'knuckle', 'screwed', 'post', 'tube', 'cam'), BODY)
 
 
 def stamp(*extra):
@@ -372,8 +372,24 @@ def knuckle():
     for i, d in enumerate('xyz'):
         m.remote(top, point=(0, 0, 0), F=np.eye(3)[i], case='F' + d)
         m.remote(top, point=(0, 0, 0), M=100 * np.eye(3)[i], case='M' + d)
-    m.force(Cyl('z', at=(13.86, 0), r=3.2, span=(-7.95, -.1)).of('Knuckle Seat'), (0, 0, 1), case='bolt')      # the M5 pulls the insert up, the foot of the finger presses round it
-    m.force(top & spot((13.86, 0, 0), 9.5), (0, 0, -1), case='bolt')
+    return m
+
+
+def screwed():
+    """finger seat with the foot of the hard finger on it, pressed together by the M5 x 16 and its flange nut. The foot is 8.5 thick, it touches in a circle of 7.0 round the screw: the pressure of a screw spreads about that far"""
+    from build123d import Box, Cylinder, Pos
+    from fea import Cyl, Model, Plane
+    import arm_fem as AF
+    x, z = D.KN_NUT['x'], D.KN_NUT['z']
+    m = Model('Knuckle Seat of OLGA Link with the foot of the finger')
+    m.add('Knuckle Seat', 'link/parts_arm.py:Knuckle Seat', 'petcf', layers='y')
+    for a, (u, w) in KP.items():
+        m.add('Pin ' + a, AF.cyl(5.04, -18, 18, u, w), 'steel', **PIN)
+        for n, sg in (('f', 1), ('r', -1)):
+            m.spring(Cyl('y', at=(u, w), r=2.52, span=sorted((sg * 13.6, sg * 17.6))).of('Pin ' + a), (50, 50, 50), name=f'hold {a}{n}')
+    m.add('Foot of the finger', Pos(18.2, 0, 4.3) * Box(35.6, 27, 8.4) + Pos(x, 0, .05) * Cylinder(7.0, .1) - Pos(x, 0, 4) * Cylinder(2.75, 12), 'petcf', layers='x')
+    m.force(Plane(z=z).of('Knuckle Seat') & spot((x, 0, z), 5.2), (0, 0, 1), case='bolt')
+    m.force(Plane(z=8.5).of('Foot of the finger') & spot((x, 0, 8.5), 5.0), (0, 0, -1), case='bolt')
     return m
 
 
@@ -515,12 +531,13 @@ FINE = {'body_seat': [((26.7, 31.0, 81.7), 10.5, 1.5), ((46.7, 31.0, 78.5), 10.5
         'outer_eye': [((5.4, -12.0, 71.0), 6.0, .7), ((5.4, 12.0, 71.0), 6.0, .7), ((6.8, -12.5, 78.0), 3.0, .7), ((6.8, 12.5, 78.0), 3.0, .7), ((3.9, 26.7, 0.6), 4.0, .8), ((3.9, -26.7, 0.6), 4.0, .8)]}
 THIRD = {'body_side_third': [((45.8, 23.5, 68.6), 4.0, .6)], 'body_foot_third': [((36.2, 24.0, 5.0), 5.2, .75)], 'body_back_third': [((-41.8, 11.0, 48.0), 4.2, .7)],
          'inner_shelf_third': [((8.2, 13.4, 61.2), 2.8, .24), ((8.2, -13.4, 61.2), 2.8, .24)], 'outer_eye_third': [((5.0, -11.4, 70.5), 3.0, .35)]}          # still finer at the worst places, only to see how much the stress still grows
-VERSION = dict.fromkeys(('body', 'inner', 'outer', 'knuckle', 'cam'), 5)          # raise the number when a model above is changed
+VERSION = dict.fromkeys(('body', 'inner', 'outer', 'cam'), 5) | {'knuckle': 6}          # raise the number when a model above is changed
 _f = lambda k, d: dict(refine=(FINE | THIRD)[k], **d)
 _cam = lambda h: [((c[0], D.ROLL_Y, c[1] + D.MZ), 3.5, h) for _, c, _, _ in cam_spots()]
 MODELS = {'body': (body, (dict(size=10.0, smallest=3.4, curvature=4, max_dof=255000), dict(size=7.6, smallest=2.5, curvature=4, max_dof=298000))),
           'inner': (inner, (dict(size=5.0, smallest=1.5, max_dof=190000), dict(size=3.8, smallest=1.1, max_dof=290000))),
           'outer': (outer, (dict(size=5.0, smallest=1.5, max_dof=150000), dict(size=3.6, smallest=1.1, max_dof=280000))),
+          'screwed': (screwed, (dict(size=3.4, smallest=.8, max_dof=250000, refine=[((D.KN_NUT['x'], 0, -1.1), 6.5, 1.1)]), dict(size=2.6, smallest=.6, max_dof=300000, refine=[((D.KN_NUT['x'], 0, -1.1), 6.5, .8)]))),
           'knuckle': (knuckle, (dict(size=3.5, smallest=1.0, max_dof=130000), dict(size=2.4, smallest=.7, max_dof=250000))),
           'cam': (cam, (dict(size=5.0, smallest=1.2, max_dof=220000, refine=_cam(1.7)), dict(size=4.5, smallest=.8, max_dof=290000, refine=_cam(1.25)))),
           'plate': (plate, (dict(size=4.5, smallest=.8, max_dof=130000), dict(size=3.0, smallest=.6, max_dof=280000))),
@@ -956,7 +973,8 @@ def rear_door():
 
 
 def knuckle_screw():
-    return part_case('knuckle_screw', 'knuckle', {'bolt': 550.0}, 'held', 'M5 of the finger at 0.55 N m, 550 N for ever')
+    r = part_case('knuckle_screw', 'screwed', {'bolt': 550.0}, 'held', 'M5 of the finger at 0.55 N m, 550 N for ever')
+    return [q for q in r if not q['part'].startswith('Foot')]            # the finger is judged as a whole in fingers(), 2 mm away from its washer
 
 
 def fingers():
@@ -1060,6 +1078,7 @@ def by_hand():
     a = math.pi * 2.5 * (1.6 - .45) * .75
     add('screws_tight', 'M2.5 x 8 in the motor ring, 0.25 N m', 'shear of the thread', tight(.25, 2.5) / a, 75.0, 'held', 160.0, 'pull of the screw / thread area of 1.6 mm less one broken turn, counted like 6061')
     add('screws_tight', 'Lever Cover under its M2.5 head, 0.1 N m', 'pressure', tight(.1, 2.5) / (math.pi / 4 * (5.7 ** 2 - 2.8 ** 2)), 10.0, 'held', 40.0, 'pull of the screw / ring 5.7 to 2.8')
+    add('screws_tight', 'Flange nut M5 in the knuckle, 0.55 N m', 'pressure', tight(.55, 5.0) / (math.pi / 4 * (10.4 ** 2 - D.KN_NUT['screw'] ** 2)), 10.0, 'held', 40.0, 'pull of the screw / flat ring 10.4 to 5.6')
     add('screws_tight', 'M3 insert with 0.4 N m', 'pull, N', tight(.4, 3.0), 250.0, 'held', 500.0, 'torque / (0.2 x 3). Counts only when the insert is melted in deeper than the face, else the metal part rests on the insert')
     add('screws_tight', 'M3 insert with 0.2 N m (front posts)', 'pull, N', tight(.2, 3.0), 250.0, 'held', 500.0, 'torque / (0.2 x 3)')
     add('springs_held', 'Spring 9657K517', 'shear', tau, round(.45 * 2211 / d ** .145), 'held', round(.67 * 2211 / d ** .145), 'wire shear with the Wahl factor')
@@ -1462,7 +1481,7 @@ def page(data):
              shelf=worst('springs_held', 'Inner Arm', 'along', 'one_mm_from_edges_MPa'), shelf2=worst('springs_held', 'Inner Arm', 'along'), shelfx=worst('springs_held', 'Inner Arm', 'across', 'one_mm_from_edges_MPa'), shelfx2=worst('springs_held', 'Inner Arm', 'across'),
              foot=worst('one_finger_100N', 'Front Shell', 'across'), lug=worst('one_finger_100N', 'Back Shell', 'along'), lug1=worst('one_finger_100N', 'Back Shell', 'along', 'one_mm_from_edges_MPa'), cap=worst('one_finger_cap', 'Front Shell', 'across'),
              lock=worst('spring_lock', 'Spring Post', 'across'), lock1=worst('spring_lock', 'Spring Post', 'across', 'one_mm_from_edges_MPa'), fast=worst('stop_fast', 'Back Shell', 'along'), fast1=worst('stop_fast', 'Back Shell', 'along', 'one_mm_from_edges_MPa'),
-             m5=worst('knuckle_screw', 'Knuckle Seat', 'across'), m5_T=math.floor(.55 * 5 / worst('knuckle_screw', 'Knuckle Seat', 'across') * 20) / 20, ball=worst('grip_100N', 'Bearing 688, front pivot of the inner arm'), door=worst('rear_door', 'Rear Door', 'along'), cam=max(r['stress_MPa'] for r in fe if r['part'] == 'Cam Disc' and r['limits'] != 'accident'))
+             m5=worst('knuckle_screw', 'Knuckle Seat', 'across'), m5a=worst('knuckle_screw', 'Knuckle Seat', 'along'), ball=worst('grip_100N', 'Bearing 688, front pivot of the inner arm'), door=worst('rear_door', 'Rear Door', 'along'), cam=max(r['stress_MPa'] for r in fe if r['part'] == 'Cam Disc' and r['limits'] != 'accident'))
     x = TEXT.format(**v)
     open(os.path.join(OUT, 'link.md'), 'w', encoding='utf8', newline='\n').write(x)
     say(json.dumps(n))
@@ -1474,7 +1493,7 @@ TEXT = """# Strength of OLGA Link
 
 The number to look at is the margin: allowed stress divided by the highest stress. Above 1 is inside our limit. We judge the stress **2 mm away** from sharp inside corners, joints and supports, because right at such an edge the calculation has no true value. The tables also give the value 1 mm away. Accidents are compared with the yield point, where the part bends for good. Allowed for printed PET-CF: 16 MPa along the layers and 8 across for a short load, 10 and 5 for a load that stays for hours, yield about 40 and 20. All {n_rows} rows are in [link.csv](link.csv), the largest value of every part in every case.
 
-**With the hard finger 62 every part stays inside our limits in normal use, except three small places:** the skin of plastic on the glued pins of the outer arm when a grip of 70 N stays for hours, the skin round the brass inserts of the motor plate with 100 N on one finger alone, and the plastic round the M5 insert of each finger when its screw is tight for years. All three are explained below. Some hand formulas are above their limit as well: the ball load of the 688 bearings at 100 N, and the pull and pressure of three tightened screws, see the rows screws_tight.
+**With the hard finger 62 every part stays inside our limits in normal use, except two small places:** the skin of plastic on the glued pins of the outer arm when a grip of 70 N stays for hours, and the skin round the brass inserts of the motor plate with 100 N on one finger alone. Both are explained below. Some hand formulas are above their limit as well: the ball load of the 688 bearings at 100 N, and the pull and pressure of three tightened screws, see the rows screws_tight.
 
 | Load | Margin, 2 mm | Weakest place | Margin, 1 mm | Weakest place |
 |---|---|---|---|---|
@@ -1499,7 +1518,7 @@ The motor program asks for at most 100 N of grip. With the motor plate only on i
 - **The motor plate stands on three brass inserts.** The main results count the plate as glued to a ring round each screw, then the back shell sees {lug:.0f} MPa at 100 N on one finger alone ({lug1:.0f} at 1 mm). If only the inserts hold it, the skin of plastic round an insert sees {ins:.0f} MPa, 16 allowed. That limit is reached at about {ins_N:.0f} N. 50 N from the side give {ins_side:.0f} MPa.
 - **A locked spring** pulls at two small lugs of the post: {lock:.1f} MPa across the layers, {lock1:.0f} at 1 mm, 8 allowed. Keep the cable tie on and your eyes protected.
 - **Full speed into the end of a groove** gives {fast:.0f} MPa in the back shell, {fast1:.0f} at 1 mm, {ins_fast:.0f} at the inserts. Yield is about 40. The motor program must stay away from the ends.
-- **The M5 screw of a finger** pulls {m5:.1f} MPa across the layers into the knuckle when it is tightened to 0.55 N m, 5 allowed for years. {m5_T:.2f} N m would be inside the limit.
+- **The M5 screw of a finger** pulls {m5:.1f} MPa across the layers in the knuckle when it is tightened to 0.55 N m, 5 allowed for years. It goes into a steel flange nut in a slot, so the plastic between finger and nut is pressed together and nothing hangs on a melted-in thread. Along the layers it is {m5a:.1f} of 10 MPa, so do not tighten it more.
 - **The cam disc** with its 1.9 mm groove floor is far from any limit: at most {cam:.0f} MPa in normal use, 200 allowed.
 - **The front bearing of each inner arm** (688) gets tilted by the arm. At 100 N one of its balls carries about {ball:.0f} N by our estimate, its rating is 394 N. Expect a little more play there after many hard grips.
 

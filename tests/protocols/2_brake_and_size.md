@@ -65,7 +65,7 @@
 
 ## T07 First run, size and mass
 
-**Why:** the first moves show if homing, parking, waiting and the heat account do what the software page says. The robot program needs the mass, the centre of mass and the height of the fingertips.
+**Why:** the first moves show if homing, parking, waiting and the heat account do what the software page says. The robot program needs the mass, the center of mass and the height of the fingertips.
 
 **You need:** supply with the limit at 1 A (1.5 A for part C, full speed takes nearly 1 A), computer with USB (cable with cut 5 V wire), foam, Force Block, kitchen scale, caliper, steel rule, feeler gauge, thin temperature sensor, multimeter with peak hold or a scope, string.
 
@@ -75,7 +75,7 @@
 3. **Part B, waiting and heat.** Holding a hand open costs torque all the time, because the springs pull. Up to the opening in B1 it may stand for ever. The Link can also wait parked. The board counts the heat, warns first, then lets the force go down slowly. It must never let a part go.
 4. **Part C, voltages and brake.** Only after all stages of T06. When the fingers stop hard, the motor pushes power back into the board. Read the highest voltage. The thermal fuse on R11 may get 80 °C at most in normal work, else it can open without a fault. So do C3 once more with the sensor on the fuse. Put the sensor on Q1 and the two thin wires on before you close the body, and lead them out through the cable opening. Bare ends must not touch anything.
 5. C5, silent data line. The motor lead has one plug for power and data, so nothing is pulled here. The board does the test itself: after `silent 1000` it sends the motor no command for 1 s and then says what the motor did. Set the timeout of the motor to about 100 ms first (T02). Do the test twice. **Without springs,** in the trial of the build guide (Rail: step "Trial without springs", Link: step "Rear door, USB flap, trial run"): type `trial rail` or `trial link`, and `silent 1000` while it turns. The silence starts when the hand opens. `WENT ON` means that the motor goes on with its last command. **Then here, with springs:** `on`, `goto 100 20`, foam between the fingers with pliers, glasses on, `silent 1000`, read the question, `yes`. **If the motor lets go, the springs take the fingers, with the 24 V on.** The board brakes them after some ms, but do not count on it. `off` clears the fault. Only do it after T02 B9.
-6. **Part D, size and mass.** Centre of mass: hang the gripper on a thin string from two different points and take photos. The two string lines cross in the centre of mass. Compare with `python cad_values.py rail`. The robot program can take the numbers from `cobot-gripper load rail`.
+6. **Part D, size and mass.** Center of mass: hang the gripper on a thin string from two different points and take photos. The two string lines cross in the center of mass. Compare with `python cad_values.py rail`. The robot program can take the numbers from `cobot-gripper load rail`.
 
 **What gets hot:** Q1 (up to 100 C), R11, the motor. Do not touch the board after fast strokes.
 
@@ -115,8 +115,8 @@
 | D2. Center of mass over the robot face, closed (Rail only) | hang it on a string from two points, see step 6 | 67 to 75 mm | CAD, 70.9 mm. The other two are 0.1 and 0.4 from the middle |
 | D3. Fingertip above the robot face, closed (Rail only) | caliper or steel rule | 167 to 170 mm | CAD, 168.5 mm |
 | D4. Fingertip height over the stroke, highest minus lowest (Rail only) | indicator | 0 to 0.2 mm | CAD, 0.0 mm |
-| D1. Mass with hard fingers, board and cable end, without camera (Link only) | kitchen scale | 1210 to 1360 g | CAD (table.py through cad_values.py), 1285 g |
-| D2. Center of mass over the robot face, closed (Link only) | hang it on a string from two points, see step 6 | 80 to 88 mm | CAD, 83.7 mm. The other two are 0 and 0.9 from the middle |
+| D1. Mass with hard fingers, board and cable end, without camera (Link only) | kitchen scale | 1210 to 1360 g | CAD (table.py through cad_values.py), 1286 g |
+| D2. Center of mass over the robot face, closed (Link only) | hang it on a string from two points, see step 6 | 80 to 88 mm | CAD, 83.8 mm. The other two are 0 and 0.9 from the middle |
 | D3. Fingertip above the robot face, closed (Link only) | caliper or steel rule | 229.3 to 232.3 mm | CAD, 230.8 mm |
 | D4. Fingertip height over the stroke, highest minus lowest (Link only) | steel rule | 19.9 to 22.9 mm | CAD, 21.4 mm |
 | D5. Gap between the pads at the foot when the tips just touch | feeler gauge | 0 to 0.3 mm | pads parallel within 0.3 degrees |

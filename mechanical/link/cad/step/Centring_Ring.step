@@ -10,14 +10,14 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'Centring_Ring.step',
-/* time_stamp */ '2026-12-25T15:00:47-05:00',
+/* time_stamp */ '2026-12-26T02:27:26-05:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
 /* originating_system */ 'Autodesk Translation Framework v15.17.0.0',
 /* authorisation */ '');
 
-FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }','INTEGRATED_CNC_SCHEMA'));
+FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }'));
 ENDSEC;
 
 DATA;
@@ -232,7 +232,7 @@ SOLID_ANGLE_UNIT()
 #181=PRODUCT_DEFINITION_SHAPE('',$,#184);
 #182=SHAPE_REPRESENTATION('',(#106),#174);
 #183=PRODUCT_DEFINITION_CONTEXT('part definition',#188,'design');
-#184=PRODUCT_DEFINITION('2026-12-25-15-00-47-768','Centring Ring',#185,
+#184=PRODUCT_DEFINITION('2026-12-26-02-27-26-020','Centring Ring',#185,
 #183);
 #185=PRODUCT_DEFINITION_FORMATION('',$,#190);
 #186=PRODUCT_RELATED_PRODUCT_CATEGORY('Centring Ring','Centring Ring',(#190));
@@ -241,7 +241,7 @@ SOLID_ANGLE_UNIT()
 #188=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #189=PRODUCT_CONTEXT('part definition',#188,'mechanical');
-#190=PRODUCT('2026-12-25-15-00-47-768','Centring Ring',$,(#189));
+#190=PRODUCT('2026-12-26-02-27-26-020','Centring Ring',$,(#189));
 #191=PRESENTATION_STYLE_ASSIGNMENT((#193));
 #192=PRESENTATION_STYLE_ASSIGNMENT((#194));
 #193=SURFACE_STYLE_USAGE(.BOTH.,#195);

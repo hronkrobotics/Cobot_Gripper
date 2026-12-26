@@ -1,0 +1,998 @@
+{
+ "title": "Wall behind the open stop",
+ "note": "Calculated, not measured. Linear statics: small movement, no plastic flow, no contact.",
+ "units": "mm, N, MPa, g, mJ",
+ "bodies": {
+  "shell": {
+   "material": {
+    "name": "PET-CF, printed",
+    "E": 3500.0,
+    "nu": 0.35,
+    "rho_g_cm3": 1.3100000000000003,
+    "load": "short",
+    "allowed_MPa": 16.0,
+    "source": "E, Ez, along and across: mechanical/design/drive_study/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
+    "allowed_across_layers_MPa": 8.0,
+    "layers_across": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "E_across_layers": 2000.0,
+    "G_across_layers": 700.0,
+    "nu_across": 0.3
+   },
+   "mass_g": 23.85,
+   "volume_mm3": 18203.7,
+   "cad_volume_mm3": 18203.6
+  }
+ },
+ "supports": [
+  {
+   "name": "cut",
+   "kind": "fix",
+   "area_mm2": 420.2,
+   "where": "Plane(x=48)"
+  }
+ ],
+ "loads": [
+  {
+   "name": "force",
+   "case": "292 N",
+   "kind": "force",
+   "F_N": [
+    292.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    76.3,
+    17.163,
+    76.701
+   ],
+   "where": "Rect('x', on=76.3, y=(12.4, 22.4), z=(74.4, 79.0))"
+  }
+ ],
+ "near_mm": 2.2,
+ "meshes": [
+  {
+   "elements": 21094,
+   "unknowns": 109035,
+   "size_mm": 2.2,
+   "seconds": 7.21,
+   "straightened": 587
+  },
+  {
+   "elements": 65390,
+   "unknowns": 318396,
+   "size_mm": 2.2,
+   "seconds": 24.1,
+   "straightened": 889
+  }
+ ],
+ "contact": {},
+ "filled_holes": {},
+ "bonded_over_a_gap": {},
+ "cases": {
+  "292 N": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 15.78,
+      "at": [
+       79.18,
+       18.18,
+       75.88
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 12.62,
+      "at": [
+       77.55,
+       23.04,
+       83.26
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 9.176,
+      "at": [
+       75.5,
+       13.82,
+       82.6
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 8.791,
+      "at": [
+       50.37,
+       0.0,
+       70.7
+      ],
+      "body": "shell"
+     }
+    ],
+    "support": [
+     {
+      "value": 15.52,
+      "at": [
+       48.0,
+       0.0,
+       70.7
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 7.434,
+      "at": [
+       48.65,
+       9.57,
+       70.7
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 3.406,
+      "at": [
+       48.0,
+       18.81,
+       70.7
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 1.384,
+      "at": [
+       48.0,
+       24.73,
+       81.97
+      ],
+      "body": "shell"
+     }
+    ],
+    "corner": [
+     {
+      "value": 25.72,
+      "at": [
+       75.5,
+       14.28,
+       73.5
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 14.31,
+      "at": [
+       75.5,
+       24.0,
+       82.83
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 11.22,
+      "at": [
+       65.5,
+       0.0,
+       74.69
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 7.878,
+      "at": [
+       75.5,
+       23.22,
+       73.57
+      ],
+      "body": "shell"
+     }
+    ]
+   },
+   "used": {
+    "along layers": {
+     "free": [
+      {
+       "share": 1.093,
+       "MPa": 17.5,
+       "allowed_MPa": 16.0,
+       "at": [
+        79.16,
+        16.93,
+        75.78
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.5949,
+       "MPa": 9.518,
+       "allowed_MPa": 16.0,
+       "at": [
+        70.36,
+        24.38,
+        81.95
+       ],
+       "body": "shell",
+       "rim": true
+      },
+      {
+       "share": 0.5548,
+       "MPa": 8.877,
+       "allowed_MPa": 16.0,
+       "at": [
+        50.3,
+        0.97,
+        70.7
+       ],
+       "body": "shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 1.071,
+       "MPa": 17.13,
+       "allowed_MPa": 16.0,
+       "at": [
+        48.0,
+        0.0,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.5411,
+       "MPa": 8.657,
+       "allowed_MPa": 16.0,
+       "at": [
+        48.0,
+        9.36,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.2725,
+       "MPa": 4.359,
+       "allowed_MPa": 16.0,
+       "at": [
+        48.0,
+        18.28,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 1.845,
+       "MPa": 29.51,
+       "allowed_MPa": 16.0,
+       "at": [
+        75.5,
+        14.28,
+        73.5
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.8525,
+       "MPa": 13.64,
+       "allowed_MPa": 16.0,
+       "at": [
+        75.5,
+        24.0,
+        81.99
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.6892,
+       "MPa": 11.03,
+       "allowed_MPa": 16.0,
+       "at": [
+        65.5,
+        0.0,
+        74.69
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ]
+    },
+    "across layers": {
+     "free": [
+      {
+       "share": 1.556,
+       "MPa": 12.45,
+       "allowed_MPa": 8.0,
+       "at": [
+        77.03,
+        22.41,
+        82.84
+       ],
+       "body": "shell",
+       "rim": true
+      },
+      {
+       "share": 1.513,
+       "MPa": 12.11,
+       "allowed_MPa": 8.0,
+       "at": [
+        79.48,
+        15.94,
+        77.12
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.5974,
+       "MPa": 4.779,
+       "allowed_MPa": 8.0,
+       "at": [
+        78.0,
+        23.4,
+        72.5
+       ],
+       "body": "shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.623,
+       "MPa": 4.984,
+       "allowed_MPa": 8.0,
+       "at": [
+        48.0,
+        0.0,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.2825,
+       "MPa": 2.26,
+       "allowed_MPa": 8.0,
+       "at": [
+        48.0,
+        9.36,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.1411,
+       "MPa": 1.129,
+       "allowed_MPa": 8.0,
+       "at": [
+        48.0,
+        18.28,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 2.231,
+       "MPa": 17.85,
+       "allowed_MPa": 8.0,
+       "at": [
+        75.5,
+        24.0,
+        81.13
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 1.111,
+       "MPa": 8.886,
+       "allowed_MPa": 8.0,
+       "at": [
+        76.29,
+        12.51,
+        74.4
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.6036,
+       "MPa": 4.829,
+       "allowed_MPa": 8.0,
+       "at": [
+        77.82,
+        21.21,
+        72.92
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "shell": 15.78
+   },
+   "largest_displacement_mm": {
+    "value": 0.1382,
+    "at": [
+     80.0,
+     14.66,
+     82.6
+    ]
+   },
+   "strain_energy_mJ": 12.27,
+   "stiffness": {
+    "force": {
+     "force_N": 292.0,
+     "moves_mm": 0.08405,
+     "N_per_mm": 3474.0
+    }
+   },
+   "reactions": {
+    "supports": {
+     "cut": {
+      "F_N": [
+       -292.0,
+       0.0,
+       -0.0
+      ],
+      "M_Nmm": [
+       -0.0,
+       2552.84,
+       -3178.18
+      ],
+      "about": [
+       48.0,
+       28.05,
+       85.44
+      ]
+     }
+    },
+    "load_sum_N": [
+     292.0,
+     0.0,
+     0.0
+    ],
+    "support_sum_N": [
+     -292.0,
+     -0.0,
+     0.0
+    ],
+    "rest_N": 1e-11,
+    "rest_moment_Nmm": 1.3e-10
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 14.61,
+     "finer": 15.78,
+     "change_percent": 7.41
+    },
+    "von Mises max, support": {
+     "first": 12.23,
+     "finer": 15.52,
+     "change_percent": 21.2
+    },
+    "von Mises max, corner": {
+     "first": 23.99,
+     "finer": 25.72,
+     "change_percent": 6.73
+    },
+    "used strength, along layers": {
+     "first": 1.018,
+     "finer": 1.093,
+     "change_percent": 6.86
+    },
+    "used strength, across layers": {
+     "first": 1.463,
+     "finer": 1.556,
+     "change_percent": 5.98
+    },
+    "largest displacement": {
+     "first": 0.1349,
+     "finer": 0.1382,
+     "change_percent": 2.39
+    },
+    "strain energy": {
+     "first": 11.99,
+     "finer": 12.27,
+     "change_percent": 2.28
+    }
+   },
+   "verdict": {
+    "judged_by": "across layers",
+    "found_MPa": 12.45,
+    "allowed_MPa": 8.0,
+    "margin": 0.643,
+    "at": [
+     77.03,
+     22.41,
+     82.84
+    ],
+    "body": "shell",
+    "ok": false,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 2.53,
+    "look_at": "across layers reaches 17.85 MPa next to a sharp inside corner at [75.5, 24.0, 81.13]: this number depends on the mesh, add a radius or judge it by hand",
+    "mesh_change_percent": 5.98,
+    "mesh_ok": true
+   }
+  },
+  "118 N": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 6.375,
+      "at": [
+       79.18,
+       18.18,
+       75.88
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 5.1,
+      "at": [
+       77.55,
+       23.04,
+       83.26
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 3.708,
+      "at": [
+       75.5,
+       13.82,
+       82.6
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 3.553,
+      "at": [
+       50.37,
+       0.0,
+       70.7
+      ],
+      "body": "shell"
+     }
+    ],
+    "support": [
+     {
+      "value": 6.273,
+      "at": [
+       48.0,
+       0.0,
+       70.7
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 3.004,
+      "at": [
+       48.65,
+       9.57,
+       70.7
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 1.376,
+      "at": [
+       48.0,
+       18.81,
+       70.7
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 0.5593,
+      "at": [
+       48.0,
+       24.73,
+       81.97
+      ],
+      "body": "shell"
+     }
+    ],
+    "corner": [
+     {
+      "value": 10.39,
+      "at": [
+       75.5,
+       14.28,
+       73.5
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 5.782,
+      "at": [
+       75.5,
+       24.0,
+       82.83
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 4.533,
+      "at": [
+       65.5,
+       0.0,
+       74.69
+      ],
+      "body": "shell"
+     },
+     {
+      "value": 3.183,
+      "at": [
+       75.5,
+       23.22,
+       73.57
+      ],
+      "body": "shell"
+     }
+    ]
+   },
+   "used": {
+    "along layers": {
+     "free": [
+      {
+       "share": 0.4419,
+       "MPa": 7.07,
+       "allowed_MPa": 16.0,
+       "at": [
+        79.16,
+        16.93,
+        75.78
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.2404,
+       "MPa": 3.846,
+       "allowed_MPa": 16.0,
+       "at": [
+        70.36,
+        24.38,
+        81.95
+       ],
+       "body": "shell",
+       "rim": true
+      },
+      {
+       "share": 0.2242,
+       "MPa": 3.587,
+       "allowed_MPa": 16.0,
+       "at": [
+        50.3,
+        0.97,
+        70.7
+       ],
+       "body": "shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.4327,
+       "MPa": 6.923,
+       "allowed_MPa": 16.0,
+       "at": [
+        48.0,
+        0.0,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.2187,
+       "MPa": 3.499,
+       "allowed_MPa": 16.0,
+       "at": [
+        48.0,
+        9.36,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.1101,
+       "MPa": 1.762,
+       "allowed_MPa": 16.0,
+       "at": [
+        48.0,
+        18.28,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.7454,
+       "MPa": 11.93,
+       "allowed_MPa": 16.0,
+       "at": [
+        75.5,
+        14.28,
+        73.5
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.3445,
+       "MPa": 5.512,
+       "allowed_MPa": 16.0,
+       "at": [
+        75.5,
+        24.0,
+        81.99
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.2785,
+       "MPa": 4.456,
+       "allowed_MPa": 16.0,
+       "at": [
+        65.5,
+        0.0,
+        74.69
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ]
+    },
+    "across layers": {
+     "free": [
+      {
+       "share": 0.6289,
+       "MPa": 5.031,
+       "allowed_MPa": 8.0,
+       "at": [
+        77.03,
+        22.41,
+        82.84
+       ],
+       "body": "shell",
+       "rim": true
+      },
+      {
+       "share": 0.6115,
+       "MPa": 4.892,
+       "allowed_MPa": 8.0,
+       "at": [
+        79.48,
+        15.94,
+        77.12
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.2414,
+       "MPa": 1.931,
+       "allowed_MPa": 8.0,
+       "at": [
+        78.0,
+        23.4,
+        72.5
+       ],
+       "body": "shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.2517,
+       "MPa": 2.014,
+       "allowed_MPa": 8.0,
+       "at": [
+        48.0,
+        0.0,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.1141,
+       "MPa": 0.9132,
+       "allowed_MPa": 8.0,
+       "at": [
+        48.0,
+        9.36,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.057,
+       "MPa": 0.456,
+       "allowed_MPa": 8.0,
+       "at": [
+        48.0,
+        18.28,
+        70.7
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.9017,
+       "MPa": 7.214,
+       "allowed_MPa": 8.0,
+       "at": [
+        75.5,
+        24.0,
+        81.13
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.4489,
+       "MPa": 3.591,
+       "allowed_MPa": 8.0,
+       "at": [
+        76.29,
+        12.51,
+        74.4
+       ],
+       "body": "shell",
+       "rim": false
+      },
+      {
+       "share": 0.2439,
+       "MPa": 1.951,
+       "allowed_MPa": 8.0,
+       "at": [
+        77.82,
+        21.21,
+        72.92
+       ],
+       "body": "shell",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "shell": 6.375
+   },
+   "largest_displacement_mm": {
+    "value": 0.05585,
+    "at": [
+     80.0,
+     14.66,
+     82.6
+    ]
+   },
+   "strain_energy_mJ": 2.004,
+   "stiffness": {},
+   "reactions": {
+    "supports": {
+     "cut": {
+      "F_N": [
+       -118.0,
+       0.0,
+       -0.0
+      ],
+      "M_Nmm": [
+       0.0,
+       1031.63,
+       -1284.33
+      ],
+      "about": [
+       48.0,
+       28.05,
+       85.44
+      ]
+     }
+    },
+    "load_sum_N": [
+     118.0,
+     0.0,
+     0.0
+    ],
+    "support_sum_N": [
+     -118.0,
+     0.0,
+     0.0
+    ],
+    "rest_N": 8.5e-12,
+    "rest_moment_Nmm": 7e-11
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 5.905,
+     "finer": 6.375,
+     "change_percent": 7.37
+    },
+    "von Mises max, support": {
+     "first": 4.944,
+     "finer": 6.273,
+     "change_percent": 21.19
+    },
+    "von Mises max, corner": {
+     "first": 9.695,
+     "finer": 10.39,
+     "change_percent": 6.69
+    },
+    "used strength, along layers": {
+     "first": 0.4112,
+     "finer": 0.4419,
+     "change_percent": 6.95
+    },
+    "used strength, across layers": {
+     "first": 0.5914,
+     "finer": 0.6289,
+     "change_percent": 5.96
+    },
+    "largest displacement": {
+     "first": 0.05451,
+     "finer": 0.05585,
+     "change_percent": 2.4
+    },
+    "strain energy": {
+     "first": 1.958,
+     "finer": 2.004,
+     "change_percent": 2.3
+    }
+   },
+   "verdict": {
+    "judged_by": "across layers",
+    "found_MPa": 5.031,
+    "allowed_MPa": 8.0,
+    "margin": 1.59,
+    "at": [
+     77.03,
+     22.41,
+     82.84
+    ],
+    "body": "shell",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 6.27,
+    "look_at": "across layers reaches 7.214 MPa next to a sharp inside corner at [75.5, 24.0, 81.13]: this number depends on the mesh, add a radius or judge it by hand",
+    "mesh_change_percent": 5.96,
+    "mesh_ok": true
+   }
+  }
+ },
+ "warnings": []
+}

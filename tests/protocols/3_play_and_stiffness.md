@@ -62,7 +62,7 @@ The springs press the gears to one side with more than 5 N, so play between the 
 
 | Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
-| Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out | mm | 0.21 +/-0.07 | 0.75 +/-0.25 | Rail above 0.42, Link above 1.5 | Calculated. Rail: mechanical/rail/calc.py, jaw, rails, body, teeth and finger. Link: mechanical/link/calc.py 0.67 + hard finger 0.08 (common/FINGERS.md) |
+| Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out | mm | 0.21 +/-0.07 | 1.46 +/-0.71 | Rail above 0.42, Link above 4.3 | Calculated. Rail: mechanical/rail/calc.py, jaw, rails, body, teeth and finger. Link: from 0.75 (mechanical/link/calc.py 0.67 + hard finger 0.08) to 2.17 (whole hand with bearings that tilt, simulation/fea/olga/results/link.md) |
 
 | Good to know before you start | Unit | Rail | Link | Where from |
 |---|---|---|---|---|

@@ -42,7 +42,7 @@ Gap in mm unless the text says otherwise, minus = press. "Usual" holds 99.73 of 
 | Inner Arm | bed of the lever plate, wall beside the shank | 0 or more | 0.10 | -0.37 to 0.51 | -0.19 to 0.33 | -0.19 to 0.33 | 21 | 21 | shank of the lever plate, 7.1 from the pin 60 % | change needed: wall at 7.40 = 8 full layers from the bed, then 0.09 % |
 | Knuckle Seat | height, between the bearings of an arm tip | 0.02 to 0.6 | 0.10 | -0.59 to 0.79 | -0.34 to 0.28 | -0.18 to 0.39 | 64 | 18 | height, between the bearings of an arm tip 57 % | change needed: height 26.4 = 132 full layers, then 0.21 % |
 | Knuckle Seat | holes for the 5 mm pins | 0.01 to 0.15 | 0.00 | -0.05 to 0.16 | -0.28 to -0.03 | -0.04 to 0.16 | 100 | 7.8 | holes for the 5 mm pins 100 % | fine with a check while building |
-| Knuckle Seat | hole for the M5 insert | 0.5 to 1 | 0.71 | 0.50 to 1.16 | 0.55 to 1.12 | 0.55 to 1.12 | 3.6 | 3.6 | hole for the M5 insert 97 % | fine with a check while building |
+| Knuckle Seat | slot for the M5 flange nut | 0.05 to 0.6 | 0.31 | -0.00 to 0.52 | -0.05 to 0.34 | 0.08 to 0.44 | 7.9 | 0.01 | slot for the M5 flange nut 65 % | fine with a check while building |
 | Knuckle Seat | slot for the key of the finger | 0 to 0.2 | 0.15 | -0.20 to 0.40 | -0.39 to 0.19 | -0.10 to 0.31 | 79 | 16 | slot for the key of the finger 50 % | fine with a check while building |
 | Lever Cover | skin, upright wall | 1.2 or more | 1.40 | 1.25 to 1.55 | 1.26 to 1.71 | 1.25 to 1.55 | under 0.003 | 0.00 | skin, upright wall 100 % | fine |
 | Spring Post | lower face of the lugs, over the bed | 37.2 to 38 | 37.60 | 37.45 to 37.90 | 37.47 to 37.85 | 37.47 to 37.85 | under 0.003 | under 0.003 | lower face of the lugs, over the bed 100 % | fine |
@@ -133,8 +133,8 @@ Gap in mm unless the text says otherwise, minus = press. "Usual" holds 99.73 of 
 - **Inner Arm, depth of the sleeve pocket.** Lay the lever plate on its bed. If it rocks, file the sleeve that stands out.
 - **Inner Arm, bed of the lever plate, wall beside the shank.** Try the plate dry before the sleeves are glued. Sand the bed, not the plate.
 - **Knuckle Seat, height, between the bearings of an arm tip.** Try every knuckle with its shim dry between the bearings. Tight: sand the flat side. More than 0.6 of air: a ring of paper beside the shim. The parts list has no 5 x 7 x 0.1 shim.
-- **Knuckle Seat, holes for the 5 mm pins.** Drill after the M5 insert is cold: its melted plastic can bulge into the hole.
-- **Knuckle Seat, hole for the M5 insert.** Turn a 6.4 or 6.5 drill through by hand first, if there is one. Push the insert slowly.
+- **Knuckle Seat, holes for the 5 mm pins.** Turn the 5.0 drill through by hand, both holes in one go.
+- **Knuckle Seat, slot for the M5 flange nut.** Tight: file the sides of the slot. The nut must lie flat with its flange against the plastic.
 - **Knuckle Seat, slot for the key of the finger.** Cut the ridge of the first layer out of the slot with a knife. Then file the key until it goes in without force. Never file the slot.
 - **Spring Tube, outside, in the spring.** Try the spring on the tube before the first use. Sand the tube if it sticks.
 - **Pin Cap, disc in the pocket 8.0 of the arm.** Trim it with a knife if it is too large.

@@ -220,11 +220,11 @@
     "source": "mechanical/rail/calc.py, jaw, rails, body, teeth and finger"
    },
    "link": {
-    "value": 0.75,
-    "accept": 0.25,
-    "stop": 1.5,
+    "value": 1.46,
+    "accept": 0.71,
+    "stop": 4.3,
     "kind": "calculated",
-    "source": "mechanical/link/calc.py 0.67 + hard finger 0.08 (common/FINGERS.md)"
+    "source": "from 0.75 (mechanical/link/calc.py 0.67 + hard finger 0.08) to 2.17 (whole hand with bearings that tilt, simulation/fea/olga/results/link.md)"
    }
   },
   "repeat_3s": {
@@ -1842,7 +1842,7 @@
     "unit": "g",
     "low": 1210.0,
     "high": 1360.0,
-    "source": "CAD (table.py through cad_values.py), 1285 g",
+    "source": "CAD (table.py through cad_values.py), 1286 g",
     "only": "link"
    },
    {
@@ -1851,7 +1851,7 @@
     "unit": "mm",
     "low": 80,
     "high": 88,
-    "source": "CAD, 83.7 mm. The other two are 0 and 0.9 from the middle",
+    "source": "CAD, 83.8 mm. The other two are 0 and 0.9 from the middle",
     "only": "link"
    },
    {
@@ -2261,11 +2261,11 @@
   },
   "link": {
    "name": "link",
-   "mass": 1284.9125898755892,
+   "mass": 1285.984492682322,
    "centre": [
     -0.0,
     -0.9,
-    83.7
+    83.8
    ],
    "centre_open": [
     -0.0,

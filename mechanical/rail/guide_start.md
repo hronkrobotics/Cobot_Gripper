@@ -10,7 +10,7 @@ OLGA Rail is the hand with two jaws on steel rails, for a table and for parts th
 |---|---|
 | Parts | <!--=rail.printed_pieces-->19<!--/--> printed, <!--=rail.metal_pieces-->10<!--/--> made of metal, <!--=rail.bought_pieces-->152<!--/--> bought |
 | Finished hand | <!--=rail.mass_kg-->1.40<!--/--> kg, opens <!--=rail.opening_mm-->140<!--/--> mm |
-| Price of all parts, bought new | C$<!--=rail.cost_all_cad-->1,210<!--/--> |
+| Price of all parts, bought new | C$<!--=rail.cost_all_cad-->1,230<!--/--> |
 
 **Read first:** [SAFETY.md](../../SAFETY.md) · [Print the parts](../PRINT.md) · [Order the metal parts](../ORDER_METAL.md) · [Parts list](../../bom/README.md) · [How the drive works](../../subsystems/drive_rail.md)
 

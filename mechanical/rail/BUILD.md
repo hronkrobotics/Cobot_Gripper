@@ -10,7 +10,7 @@ OLGA Rail is the hand with two jaws on steel rails, for a table and for parts th
 |---|---|
 | Parts | <!--=rail.printed_pieces-->19<!--/--> printed, <!--=rail.metal_pieces-->10<!--/--> made of metal, <!--=rail.bought_pieces-->152<!--/--> bought |
 | Finished hand | <!--=rail.mass_kg-->1.40<!--/--> kg, opens <!--=rail.opening_mm-->140<!--/--> mm |
-| Price of all parts, bought new | C$<!--=rail.cost_all_cad-->1,210<!--/--> |
+| Price of all parts, bought new | C$<!--=rail.cost_all_cad-->1,230<!--/--> |
 
 **Read first:** [SAFETY.md](../../SAFETY.md) · [Print the parts](../PRINT.md) · [Order the metal parts](../ORDER_METAL.md) · [Parts list](../../bom/README.md) · [How the drive works](../../subsystems/drive_rail.md)
 
@@ -740,7 +740,7 @@ About 120 minutes.
 
 ![Step 13](guide/step_13.jpg)
 
-**Tools:** vise with soft jaws, bench supply, 24 V, limit 1 A, USB cable with cut 5 V wire, luggage scale, foam block, 60 mm, safety glasses, two loops of strong string, M8 cable with pins, E37 in the parts list, meter.
+**Tools:** vise with soft jaws, bench supply, 24 V, limit 1 A, USB cable with cut 5 V wire, luggage scale, foam block, 60 mm, safety glasses, two loops of strong string, M8 cable with pins, E37 in the parts list, an extra, meter.
 
 > [!WARNING]
 > Glasses on. Keep hands out when power is on. If only the motor driver stops while the 24 V stay on, an open hand snaps shut in about a quarter of a second. Nothing on the board stops that. Plugging in USB can restart the board, so close the hand first.
@@ -754,12 +754,13 @@ About 120 minutes.
 7. The bench supply feeds the round plug of the robot cable, plus to its pin 5, minus to its pin 8.
 8. Count the pins, because red is ground here.
 9. The easy way is a second M8 cable with pins, E37 in the parts list.
-10. Find its two wires with the beeper, never by color, and clip the supply to them while it is off.
-11. Take your hands away from the jaws before you switch on.
-12. Next T07 part A, the first run with homing, page tests/protocols/2_brake_and_size.md.
-13. Last T06, the brake test, stages 2 and 3, on the same page.
-14. Parts B and C of T07 come after that.
-15. Stop at the first "no".
+10. It is an extra and not in the totals there.
+11. Find its two wires with the beeper, never by color, and clip the supply to them while it is off.
+12. Take your hands away from the jaws before you switch on.
+13. Next T07 part A, the first run with homing, page tests/protocols/2_brake_and_size.md.
+14. Last T06, the brake test, stages 2 and 3, on the same page.
+15. Parts B and C of T07 come after that.
+16. Stop at the first "no".
 
 **Check:** The hand creeps shut every time the power goes. If it snaps shut even once, stop. Leave the hand closed, switch the 24 V off and take the springs out as in "Change a spring" in DESIGN.md.
 

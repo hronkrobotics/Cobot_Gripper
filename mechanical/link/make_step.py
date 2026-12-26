@@ -10,3 +10,4 @@ from build123d import Compound, export_step                                     
 for n in ('dowel_8x24', 'dowel_8x12', 'dowel_5x36', 'dowel_5x10', 'm2.5x5_csk', 'standoff_m4_8', 'shim_5x7x0.5'):
     export_step(Compound(label=n, children=list(bf.make(n))), os.path.join(HERE, 'step', n + '.step'))
     print(n)
+export_step(Compound(label='nut_m5_flange', children=bf.flange_nut(5)), os.path.join(HERE, 'step', 'nut_m5_flange.step'))

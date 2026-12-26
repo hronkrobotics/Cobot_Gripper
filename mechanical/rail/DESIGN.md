@@ -4,13 +4,11 @@ The rail gripper of the OLGA family (Open Low-cost Gripper for Arms). Two jaws s
 
 **Designed, not built, not tested.** Every number here is calculated, or it comes from a maker page. Build one slowly and tell us what was wrong.
 
-![closed](shots/closed.png)
+![OLGA Rail, half open](../../docs/img/rail_hero.jpg)
 
-| | | |
-|---|---|---|
-| ![half open](shots/half_open.png) | ![open](shots/open.png) | ![rear](shots/rear_iso.png) |
-
-![cut open, half open hand](shots/cut_front.png)
+| Without the body | Cut along one pair of springs |
+|---|---|
+| ![Two fingers on black metal jaws, steel rails with blocks, the motor below](../../docs/img/rail_inside.jpg) | ![A thin spring inside a thicker one across the head, below it gear, motor and board](../../docs/img/rail_springs_cut.jpg) |
 
 ## How it works
 
@@ -152,7 +150,7 @@ Drawings and STEP files: `python cadkit/drawing.py rail` writes `drawings/`. Rea
 | Robot Plate | 1 | Aluminum 6061-T6, milled, no coating | stays on the robot, same for OLGA Link | 57 | 14 |
 
 - **Jaw:** it needs four set-ups on the milling machine, that is most of its price. Four pieces cost much less each than two, so ask for both. The long pocket between the blocks only saves weight, it is milled in the same set-up as the countersinks.
-- **Hub:** the stem is 11.94 to 11.98 so that the gear slides on with room for the glue. Its lower boss is 14.94: measure the round recess in the disc of your motor first.
+- **Hub:** the stem is 11.965 +/-0.02 so that the gear slides on with room for the glue. Its lower boss is 14.94: measure the round recess in the disc of your motor first.
 - **Robot Plate:** no coating, the threads and the pin hole stay true. Both hands use the same drawing.
 - **Motor Plate:** measure before you order how deep the thread in the outer ring of your motor is. The maker model shows 3 mm of clear hole and then only about 2 mm of thread. The three M2.5 x 8 get about 1.6 mm of it, so tighten them with 0.25 N m only. The small round notch in one long edge shows where the motor plug goes. One hole of 2.5 is a spare for a brake resistor.
 

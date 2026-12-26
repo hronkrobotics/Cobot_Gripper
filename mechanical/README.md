@@ -22,7 +22,7 @@ Everything you can touch: the printed and the metal parts of both hands, their d
 
 | Folder | What is in it |
 |---|---|
-| [link](link), [rail](rail) | One hand each. The CAD scripts, `steps.json` with the text of the build steps, and these folders: `drawings` (STEP, PDF and DXF of the metal parts), `print` (STL files and finished plates), `cad` (the whole hand as STEP and as a Fusion archive), `guide` (pictures of the steps), `bench` (printed tools for building) |
+| [link](link), [rail](rail) | One hand each. The CAD scripts, `steps.json` with the text of the build steps, and these folders: `drawings` (STEP, PDF and DXF of the metal parts), `print` (STL files and finished plates), `cad` (the whole hand as STEP), `guide` (pictures of the steps), `bench` (printed tools for building) |
 | [common](common) | Parts that both hands share: foot, robot plate, fingers, camera bracket, screws |
 | [options](options/README.md) | Optional parts with their print files and drawing |
 | [tolerances](tolerances/README.md) | How much every size may vary, by material and way of making, and what that does to the fits |
@@ -30,9 +30,7 @@ Everything you can touch: the printed and the metal parts of both hands, their d
 | [print_settings](print_settings/README.md) | Settings for the slicers |
 | [cadkit](cadkit/README.md) | The scripts that turn the CAD into files: check, print, drawings, pictures, guide |
 | [bought](bought) | Shapes of parts that we buy, to check that all fits |
-| [design](design) | Early studies. Partly out of date, kept to show how we got here |
-
-The folders `fusion`, `core_demo`, `fingers_demo` and `shared_demo` are older trials. You do not need them.
+| [design](design/README.md) | Sizes of the first design, the comparison in the picking simulation still reads them. The studies are in [docs/studies](../docs/studies/README.md) |
 
 ## How the CAD works
 
@@ -55,8 +53,7 @@ If you only want to look at a hand or change it in your own CAD program, take th
 
 | File | What it is |
 |---|---|
-| [olga_link.step](link/cad/olga_link.step), [olga_rail.step](rail/cad/olga_rail.step) | The whole hand, every part in its place. Opens in nearly every CAD program |
-| [olga_link.f3d](link/cad/olga_link.f3d), [olga_rail.f3d](rail/cad/olga_rail.f3d) | The whole hand for Autodesk Fusion, with sketches, features and joints that you can change |
+| [olga_link.step](link/cad/olga_link.step), [olga_rail.step](rail/cad/olga_rail.step) | The whole hand, every part in its place. Opens in nearly every CAD program, Autodesk Fusion too |
 | `step` | One STEP file for each part that you print or order |
 
 Motor, board, rails and screws in these files are our own simple models, not the files of the makers. The motor maker gives its own CAD file on the [motor page](https://www.cubemars.com/product/ak45-10-v3-0-kv75-robotic-actuator.html).
@@ -72,7 +69,7 @@ Example: another width of the seat for the bearings. You need Python with the pa
 
 3. **Make everything else new.** All commands, in the right order and with their times, are on the page [Tools](../tools/README.md#the-order).
 
-A change of only a hole or a wall needs steps 1, 4, 5, 7, 8 and 12 to 16 of that page. A change of the drive, the springs or the length of an arm needs all of them. After that load the firmware again and home the hand.
+A change of only a hole or a wall needs steps 1, 4, 5, 7, 8, 12 to 16 and 18 to 20 of that page. A change of the drive, the springs or the length of an arm needs all of them. After that load the firmware again and home the hand.
 
 Shared parts live in `common`. When you change one, do the steps for **both** hands and for `options`.
 

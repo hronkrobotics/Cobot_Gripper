@@ -15,12 +15,12 @@ OPENINGS = (0, 35, 70, 105, 140)
 groups = TD.groups
 _f = finger_parts('hard', 62, step=12)
 PARTS = dict(_f[0]) | TD.PARTS | TB.PARTS
-_JOIN = ('Knuckle Seat', 'insert_m5', 'shim_5x7x0.5', 'dowel_5x36', 'Pin Cap', 'spring_9657k517', 'Spring Post', 'Spring Tube')      # step 4 fills the arms, step 5 joins them
+_JOIN = ('Knuckle Seat', 'nut_m5_flange', 'shim_5x7x0.5', 'dowel_5x36', 'Pin Cap', 'spring_9657k517', 'Spring Post', 'Spring Tube')      # step 4 fills the arms, step 5 joins them
 CH = list(TB.CH) + [(g, n, f, 5 if n in _JOIN and k == 4 else k) for g, n, f, k in TD.CH] + [(g, n, f, 12) for g, n, f, k in _f[1]]
 FITS = list(TB.FITS) + list(TD.FITS) + list(_f[2])
 # order numbers read on the maker pages 2026-12-25, used where a half of the table names none. Main pull of the arms for the print check
 _BOM = {'m2.5x5_csk': 'McMaster 91294A012', 'm2.5x8_csk': 'McMaster 91294A035', 'm4x10_csk': 'McMaster 91294A190',
-        'm5x16_cap': 'McMaster 91290A232', 'm5_washer': 'DigiKey H769-ND', 'insert_m5': 'McMaster 94459A775', 'standoff_m4_8': 'hex sleeve M4 x 8, 7 across flats, steel',
+        'm5x16_cap': 'McMaster 91290A232', 'm5_washer': 'DigiKey H769-ND', 'nut_m5_flange': 'McMaster 90374A111', 'standoff_m4_8': 'hex sleeve M4 x 8, 7 across flats, steel',
         'Hard Finger 62': 'print it: PETCF', 'TPU Pad 62': 'print it: TPU'}
 for _n, _b in _BOM.items():
     if _n in PARTS and PARTS[_n].get('bom') in (None, '', _n, _b.split()[-1]):

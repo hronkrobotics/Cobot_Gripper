@@ -538,10 +538,11 @@ def tip_pins(state):
     t.add('Screw M5', 4.9, (-.1, .1, 'uniform', OURS + 'thread 4.8 to 5.0 outside'))
     t.add('Key free in its slot, each way', .075, (-.05, .05, 'normal', 'key 5.90 in 6.05, filed until it goes in'))
     for c in 'xy':
-        t.add('M5 insert ' + c, 0, 'insert_pos')
+        t.add('Slot of the M5 nut ' + c, 0, 'print_pos')
         t.add('Hole of the finger beside its key ' + c, 0, 'print_pos')
-    t.add('Knuckle, slot to insert hole', 0, 'print_pos')
-    t.chain(lambda d: (d['Hole 5.5 in the finger'] - d['Screw M5']) / 2 - np.hypot(np.maximum(np.abs(d['M5 insert x'] + d['Hole of the finger beside its key x'] + d['Knuckle, slot to insert hole']) - np.maximum(d['Key free in its slot, each way'], 0), 0), d['M5 insert y'] + d['Hole of the finger beside its key y']))
+    t.add('Knuckle, key slot to nut slot', 0, 'print_pos')
+    t.add('M5 nut free in its slot, each way', .15, (.05, .22, 'uniform', 'nut 7.78 to 8.00 in 8.20'))
+    t.chain(lambda d: (d['Hole 5.5 in the finger'] - d['Screw M5']) / 2 - np.hypot(np.maximum(np.abs(d['Slot of the M5 nut x'] + d['Hole of the finger beside its key x'] + d['Knuckle, key slot to nut slot']) - np.maximum(d['Key free in its slot, each way'], 0) - d['M5 nut free in its slot, each way'], 0), np.maximum(np.abs(d['Slot of the M5 nut y'] + d['Hole of the finger beside its key y']) - d['M5 nut free in its slot, each way'], 0)))
     t.state, t.group = state, 'pin'
     return [s, t]
 
@@ -656,7 +657,7 @@ def play_picture(D, path):
 
 def family(k):
     for a, b in (('Arm, distance', 'arm, distance of the bearing floors'), ('Arm, wall', 'arm, wall to the bearing floor'), ('Arm, shrinkage', 'shrinkage of the arm'), ('Shoulder block', 'shoulder of the back shell'), ('Bearing floors', 'arms, distance of the bearing floors'), ('Knuckle L', 'height of the knuckles'), ('Knuckle R', 'height of the knuckles'),
-                 ('Pins 5 lean', 'pins 5 not square'), ('Shim', 'shims'), ('M5 insert', 'M5 insert'), ('Hole of the finger', 'finger, key to hole'), ('Knuckle, distance of the pin holes', 'pin holes of the knuckle'), ('Pin 5 in its glue', 'pins 5 in their glue'), ('Pin 8 in the jig', 'play of the pins in the arm jig'), ('Arm jig, hole', 'holes of the arm jig'), ('Pins 8, hole size', 'play of the pins in the arm jig'),
+                 ('Pins 5 lean', 'pins 5 not square'), ('Shim', 'shims'), ('Slot of the M5 nut', 'slot of the M5 nut'), ('M5 nut free', 'slot of the M5 nut'), ('Knuckle, key slot', 'slot of the M5 nut'), ('Hole of the finger', 'finger, key to hole'), ('Knuckle, distance of the pin holes', 'pin holes of the knuckle'), ('Pin 5 in its glue', 'pins 5 in their glue'), ('Pin 8 in the jig', 'play of the pins in the arm jig'), ('Arm jig, hole', 'holes of the arm jig'), ('Pins 8, hole size', 'play of the pins in the arm jig'),
                  ('Rods 5', 'play of the pins in the arm jig'), ('Arm, hole distance', 'hole distance of the arms'), ('Shrinkage arm', 'shrinkage of the arms'), ('scale', 'shrinkage'), ('688 in its glue', '688 bearings in their glue'), ('Hole of a 688', '688 bearings in their glue'),
                  ('Seat 688', 'places of the 688 seats'), ('Knuckle, seat', 'faces of knuckle and foot'), ('Finger, foot', 'faces of knuckle and foot'), ('Skew of the finger', 'finger or pad not square'), ('skew', 'printer not square'), ('Pad thicker', 'finger or pad not square'), ('Front pin 8', 'pins 8 in their glue'),
                  ('Hole 8', 'pins 8 in their glue'), ('Hole for the 695', '695 in their glue'), ('688 play', 'play of the bearings'), ('695 play', 'play of the bearings'), ('Drive', 'drive: motor, cam, lever plates'), ('Finger, length', 'length of the fingers'), ('Shrinkage finger', 'length of the fingers'),

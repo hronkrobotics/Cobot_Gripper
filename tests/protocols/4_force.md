@@ -6,7 +6,7 @@
 
 
 - The lever turns 3 N of the pads into 1 N on the scale. `force in N = grams / 1000 x 9.81 x 3`. The script does this. A 5 kg scale is good up to 147 N.
-- The lever is level when the scale plate is 39 mm above the table of the block. Put a board under the scale or under the block, then use the foot screw for the last millimetres. Set the scale to zero with the gripper open.
+- The lever is level when the scale plate is 39 mm above the table of the block. Put a board under the scale or under the block, then use the foot screw for the last millimeters. Set the scale to zero with the gripper open.
 - **Check the ratio once:** put a string with a knot through the small hole in the lever head and out through the hole in the wall, without a spacer. Pull level with the luggage scale at 20 N (2.04 kg) and compare. The hole is 30 mm above the axle, not 40 mm like the pads, so here the ratio is 4, not 3: the kitchen scale should show 510 g. If it differs by more than 5 %, look for rubbing.
 - The kitchen scale needs 2 to 3 seconds to settle. Some go to sleep: tap them.
 
@@ -85,7 +85,7 @@
 
 **Why:** the springs hold the part when the power goes. They give the same force, whatever the motor gave before. This must be true before the gripper carries something over a person's desk, and even then nobody stands under it.
 
-**You need:** Force Block and scale, later a smooth 1 kg part (a full 1 litre carton does it, write its width into the note), a box with foam under it.
+**You need:** Force Block and scale, later a smooth 1 kg part (a full 1 liter carton does it, write its width into the note), a box with foam under it.
 
 **Steps**
 1. Lines with "force block": grip with the force in the sheet, read the scale (`before_g`), pull the robot cable off the supply (the plug of the board is inside the body), read after 5 seconds (`after_g`) and after 10 minutes (`after_10min_g`).

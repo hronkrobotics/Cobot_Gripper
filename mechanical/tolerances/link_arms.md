@@ -50,7 +50,7 @@ Usual = 99.7 % of all hands, with parts tuned on the coupon. "Outside" = share o
 | Knuckle and shim between the bearings of one arm, with the change | 0.02 or more | 0.30 | 0.10 to 0.71 | -0.31 to 1.07 | under 0.01 % | under 0.01 % | fits |
 | Tightest of the four knuckle places of a hand, with the change | 0 or more | 0.30 | 0.07 to 0.54 | -0.31 to 1.07 | under 0.01 % | under 0.01 % | fits |
 | Pin 5 x 36 to the front wall of the arm, set 2.9 mm deep | 0.1 or more | 1.00 | 0.29 to 1.72 | -0.15 to 2.15 | under 0.01 % | under 0.01 % | fits, with a check while building |
-| M5 screw in the hole of the finger, key in its slot: air left | 0 or more | 0.30 | 0.05 to 0.35 | -0.24 to 0.35 | 0.63 % | under 0.01 % | fits |
+| M5 screw in the hole of the finger, key in its slot: air left | 0 or more | 0.30 | 0.19 to 0.37 | 0.10 to 0.40 | under 0.01 % | under 0.01 % | fits |
 | Front pin of the inner arm to the front shell, as drawn | 0 or more | 0.10 | -0.53 to 0.61 | -1.08 to 1.16 | 28 % | 42 % | change |
 | Pins of the outer arm to the shells, as drawn | 0 or more | 0.25 | -0.04 to 0.41 | -0.26 to 0.64 | 0.28 % | 0.58 % | fits, with a check while building |
 | Rear pin of the inner arm to the rear door, as drawn | 0 or more | 0.05 | -0.37 to 0.35 | -0.79 to 0.77 | 42 % | 54 % | change |

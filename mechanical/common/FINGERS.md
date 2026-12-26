@@ -32,7 +32,7 @@ The straight part of the key must reach 50 mm down from the tip (62 mm fingers) 
 | 50 N sideways needs a screw force of | 250 N | 280 N | 550 N |
 | Cross key alone takes 100 N: pressure / shear | 2.6 / 0.6 MPa | 2.6 / 0.6 MPa | 16 / 4.6 MPa |
 
-- Thread in the seat: 6.5 mm in the insert of the arm gripper, 6.0 mm in the 6 mm plate of the rail gripper. Both are enough for M5.
+- Thread in the seat: 4.3 mm in the steel flange nut of OLGA Link, 6.0 mm in the aluminum jaw of OLGA Rail. Both are enough for M5.
 - With a tight screw, friction carries the grip force together with the cross key. Sideways only the screw holds, the key runs that way.
 - At 100 N the foot of the 80 mm finger lifts a little at the front. The tip then moves up to 0.06 mm more (62: 0.03 mm). The stress in the blade stays the same.
 - The cross key has 0.15 mm play in its groove. A print can be 0.15 mm off, so it may be tight (file it) or have up to 0.45 mm play. Push the finger back against the groove before you tighten.

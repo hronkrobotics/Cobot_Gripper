@@ -366,7 +366,7 @@ def link_all():
     w = D.PIN_D / 2 + 3.4
     q['pin8'] = Piece(outer, '-x', (-w, D.EYE), (D.ARM_B, D.ARM_B + 8.0), (-w - 1.2, w - .8), what='hole of pin 8').face('-y')         # down to the real bed: the walls round the hole must be nearly as thick as in the arm
     x = importlib.import_module('fingers').SX
-    q['m5'] = Piece(kn, 'y', (x - 5.4, x + 5.4), (-5.4, 5.4), (-9.2, 0), what='M5 insert')          # 1.8 beside the brass, as round the other inserts.face('+z')
+    q['m5'] = Piece(kn, 'y', (x - 7.4, x + 7.4), (-7.6, 7.4), (-8.2, 0), what='slot of the M5 nut')          # with the two ribs that hold the nut
     q['pin5'] = Piece(kn, 'y', (D.T_PAD - 4.2, D.T_PAD + 4.2), (-D.KN_BED, -D.KN_BED + 6.0), (-D.H_SEAT - 4.2, -D.H_SEAT + 4.2), what='pin 5')
     x = importlib.import_module('fingers').KEY_X
     q['slot'] = Piece(kn, 'y', (x - 5.4, x + 6.1), (-D.KN_BED, -D.KN_BED + 5.0), (-4.6, 0), what='key slot').face('+z')      # stiff walls, else the slot opens like a spring
@@ -524,11 +524,11 @@ def bores(H, q):
     hook = (4, 'anchor of the USB flap, neck', q['usb'], (S.FOOT_X - S.FLAP['t'] - .3, P.BOARD_Y + S.USB_V + g * S.FLAP['anchor'], S.usb_z()), .3, '-x', 3.0, 3.0)
     ins3 = bought(H.name, 'insert_m3')
     if H.name == 'link':
-        ins5, b695, b688, d5, d8 = (bought('link', n) for n in ('insert_m5', 'b695', 'b688', 'dowel_5x36', 'dowel_8x24'))
+        b695, b688, d5, d8 = (bought('link', n) for n in ('b695', 'b688', 'dowel_5x36', 'dowel_8x24'))
         x, z = P.SHOULDER[0]
         s, y, zd = P.DOOR_SCREWS[0]
         return [hook, (5, 'bearing 695 in the tip of an arm', q['eye'], (0, -D.TIP_IN - .6, D.R), .6, '-y', *b695),
-                (6, 'M5 insert', q['m5'], (importlib.import_module('fingers').SX, 0, -.6), .6, '-z', *ins5), (7, 'M3 insert in the lug of the door', q['door'], (P.LUG_X[1] - .6, y, zd), .6, '-x', *ins3),
+                (6, 'screw M5 over the slot of the nut', q['m5'], (importlib.import_module('fingers').SX, 0, -.6), .6, '-z', 5.0, 1.2), (7, 'M3 insert in the lug of the door', q['door'], (P.LUG_X[1] - .6, y, zd), .6, '-x', *ins3),
                 (9, 'socket for the post', q['socket'], (x, P.POST_Y + 5, z), 5, '-y', 2 * P.POST_R, 5.0), (10, 'M3 insert in the post', q['post'], (x, P.POST_Y + .6, z), .6, '+y', *ins3),
                 (11, 'pin 5 in the knuckle', q['pin5'], (D.T_PAD, -D.KN_BED + .6, -D.H_SEAT), .6, '+y', d5[0], 0),
                 (12, 'bearing 688', q['seat'], (D.B[0], P.CF + .6, D.B[1]), .6, '+y', *b688), (13, 'pin 8', q['pin8'], (0, D.ARM_B + .7, 0), .7, '+y', d8[0], 0)]
@@ -566,7 +566,7 @@ def main(which):
 # ================================================================ the picture with the labels
 VIEW = (-.10, -1.0, 1.35)                                              # the camera looks from here
 # number: text, place of the label from its piece in thousandths of the picture width. Pieces without a number: name of the body
-LABEL = {'link': {'5': ('5  bearing 695\n(from behind)', -60, -95), '6': ('6  M5 insert\n(from behind)', -20, -100), '7': ('7  M3 insert\n(from behind)', 5, -60), '8': ('8  key slot', 60, -120),
+LABEL = {'link': {'5': ('5  bearing 695\n(from behind)', -60, -95), '6': ('6  slot for the\nM5 nut', -20, -100), '7': ('7  M3 insert\n(from behind)', 5, -60), '8': ('8  key slot', 60, -120),
                   '4': ('4  USB flap\n(from behind)', 60, -60), '9': ('9  socket for\nthe post', -40, 105), '11': ('11  pin 5', 5, 75), '2': ('2  pad groove', 35, 105), '0': ('row for pin 8', 45, 70),
                   '13': ('13  pin 8, glue test', 10, -95), '3': ('3  Foot Strip,\nglue test', 70, -60), '1': ('1  finger key', -10, 75), '10': ('10  post with\nM3 insert', 80, 30),
                   '12': ('12  bearing 688, glue test', 0, 110), 'Holes 16': ('rings for bearing 688', -60, 110), 'Pad End': ('end of the soft pad', 0, -75), 'USB Flap': ('USB Flap', 0, 115)},

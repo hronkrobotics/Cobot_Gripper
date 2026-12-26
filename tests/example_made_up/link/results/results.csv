@@ -13,10 +13,10 @@ T06,shut_weak,"Weak springs, no power, from 100 mm: time to close",s,0.636,0.617
 T06,shut_time,"All springs, plug pulled: time to close",s,0.632,0.5998603242926801,0.6641396757073199,5,0.73,0.17,below,0.32,as calculated,
 T06,shut_off,"All springs, plug stays in and the supply is switched off: time to close",s,0.454,0.44719912619341745,0.4608008738065826,5,0.49,0.23,below,0.22,as calculated,
 T07,,"Checklist: 24 good, 0 not good, 0 still to do",,24,,,24,,,,,all good,
-T08,play,"Play of one fingertip, worst place",mm,0.16372222222222213,0.15480333206637867,0.1726411123780656,6,0.07,0.04,above,0.3,differs,worst place: right finger at 70 mm
-T08,,"Play of one fingertip, mean of all places",mm,0.10758333333333335,0.048970954901774444,0.16619571176489226,6,,,,,measured,
-T08,,Give of one fingertip,um/N,11.555555555555559,11.033294131886857,12.077816979224261,36,,,,,measured,
-T09,flex_50,"Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out",mm,0.6202500000000001,0.6116998667551312,0.6288001332448689,4,0.75,0.25,above,1.5,as calculated,worst place: right finger at 130 mm
+T08,play,"Play of one fingertip, worst place",mm,0.16355555555555543,0.15473949545057644,0.1723716156605344,6,0.07,0.04,above,0.3,differs,worst place: right finger at 70 mm
+T08,,"Play of one fingertip, mean of all places",mm,0.1075833333333333,0.0493562874728362,0.1658103791938304,6,,,,,measured,
+T08,,Give of one fingertip,um/N,22.19444444444445,21.668110576380336,22.720778312508564,36,,,,,measured,
+T09,flex_50,"Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out",mm,1.206,1.1974570396869684,1.2145429603130315,4,1.46,0.71,above,4.3,as calculated,worst place: right finger at 130 mm
 T09,,The motor gives way under 50 N,mm,0.25,0.25,0.25,24,,,,,measured,"taken out of the bend above. Not a fault, the motor holds like a spring"
 T09,,Does not come back after 50 N,mm,0.011166666666666639,0.008652542773662026,0.013680790559671252,24,,,,,measured,friction and joints that slip
 T10,repeat_3s,"Repeatability of the opening, 3 x standard deviation",mm,0.055542776307995104,0.04675947645979016,0.06841995758102828,60,0.06,0.04,above,0.3,as calculated,inside one target and one direction

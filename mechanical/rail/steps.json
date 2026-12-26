@@ -1085,7 +1085,7 @@
   {
    "step": 13,
    "title": "First tests on the bench",
-   "text": "The hand is closed and not on the robot yet. A plug goes in or out only with the 24 V off, after a wait of 10 seconds, and with the hand closed, if the test page does not say otherwise. Three tests now, each has a sheet to fill in. First T01 part B, without power, page tests/protocols/1_before_power.md. The hand lies loose on the table for it, and the scale and strings pull it open, never your fingers. Then close the hand and clamp the foot in a vise with soft jaws, only as tight as it needs. The bench supply feeds the round plug of the robot cable, plus to its pin 5, minus to its pin 8. Count the pins, because red is ground here. The easy way is a second M8 cable with pins, E37 in the parts list. Find its two wires with the beeper, never by color, and clip the supply to them while it is off. Take your hands away from the jaws before you switch on. Next T07 part A, the first run with homing, page tests/protocols/2_brake_and_size.md. Last T06, the brake test, stages 2 and 3, on the same page. Parts B and C of T07 come after that. Stop at the first \"no\".",
+   "text": "The hand is closed and not on the robot yet. A plug goes in or out only with the 24 V off, after a wait of 10 seconds, and with the hand closed, if the test page does not say otherwise. Three tests now, each has a sheet to fill in. First T01 part B, without power, page tests/protocols/1_before_power.md. The hand lies loose on the table for it, and the scale and strings pull it open, never your fingers. Then close the hand and clamp the foot in a vise with soft jaws, only as tight as it needs. The bench supply feeds the round plug of the robot cable, plus to its pin 5, minus to its pin 8. Count the pins, because red is ground here. The easy way is a second M8 cable with pins, E37 in the parts list. It is an extra and not in the totals there. Find its two wires with the beeper, never by color, and clip the supply to them while it is off. Take your hands away from the jaws before you switch on. Next T07 part A, the first run with homing, page tests/protocols/2_brake_and_size.md. Last T06, the brake test, stages 2 and 3, on the same page. Parts B and C of T07 come after that. Stop at the first \"no\".",
    "tools": [
     "vise with soft jaws",
     "bench supply, 24 V, limit 1 A",
@@ -1094,7 +1094,7 @@
     "foam block, 60 mm",
     "safety glasses",
     "two loops of strong string",
-    "M8 cable with pins, E37 in the parts list",
+    "M8 cable with pins, E37 in the parts list, an extra",
     "meter"
    ],
    "warn": "Glasses on. Keep hands out when power is on. If only the motor driver stops while the 24 V stay on, an open hand snaps shut in about a quarter of a second. Nothing on the board stops that. Plugging in USB can restart the board, so close the hand first.",

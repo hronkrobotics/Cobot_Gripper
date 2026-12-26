@@ -131,7 +131,7 @@ The five parts with the smallest margin of every load case. Margin = allowed div
 | spring_seats | Nose | across the layers | 2.06 MPa | 5 MPa | 2.4 |
 | spring_seats | Spring Plug | across the layers | 1.43 MPa | 5 MPa | 3.5 |
 
-Accident cases (side_100N, motor_7Nm, motor_7Nm_grip, motor_7Nm_one_finger, stop_fast) are compared with yield, all others with our own limits.
+Accident cases (side_100N, motor_7Nm, motor_7Nm_grip, motor_7Nm_one_finger, stop_fast) are compared with yield, all others with our own limits. Screws, inserts and glue get twice our normal limit there.
 
 ## Checked by hand
 

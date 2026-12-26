@@ -16,8 +16,8 @@ Link,"Knuckle Seat: height, between the bearings of an arm tip",after coupon,0.0
 Link,"Knuckle Seat: height, between the bearings of an arm tip",after the change: height 26.4 = 132 full layers,0.02 to 0.6,0.3,-0.39,0.99,0.311,0.022,0.589,0.119,0.088,0.207,4,0.83,"height, between the bearings of an arm tip 57 %, floors of the two bearing seats 17 %, water, knuckle 5 %"
 Link,Knuckle Seat: holes for the 5 mm pins,not drilled,0.01 to 0.15,0.04,-0.316,0.002,-0.152,-0.284,-0.026,100.0,0.0,100.0,4,100.0,holes for the 5 mm pins 100 %
 Link,Knuckle Seat: holes for the 5 mm pins,drilled with 5.0,0.01 to 0.15,0.0,-0.046,0.162,0.058,-0.042,0.158,7.573,0.254,7.827,4,27.82,holes for the 5 mm pins 100 %
-Link,Knuckle Seat: hole for the M5 insert,as printed,0.5 to 1,0.71,0.5,1.16,0.83,0.547,1.116,0.021,3.623,3.644,2,7.16,hole for the M5 insert 97 %
-Link,Knuckle Seat: hole for the M5 insert,after coupon,0.5 to 1,0.71,0.5,1.16,0.83,0.547,1.116,0.021,3.623,3.644,2,7.16,hole for the M5 insert 97 %
+Link,Knuckle Seat: slot for the M5 flange nut,as printed,0.05 to 0.6,0.31,-0.15,0.42,0.15,-0.046,0.338,7.858,0.0,7.858,2,15.1,"slot for the M5 flange nut 72 %, nut, 7.78 to 8.00 28 %"
+Link,Knuckle Seat: slot for the M5 flange nut,after coupon,0.05 to 0.6,0.31,-0.0,0.52,0.26,0.085,0.436,0.012,0.0,0.012,2,0.02,"slot for the M5 flange nut 65 %, nut, 7.78 to 8.00 35 %"
 Link,Knuckle Seat: slot for the key of the finger,as printed,0 to 0.2,0.15,-0.57,0.32,-0.09,-0.389,0.194,79.201,0.101,79.302,2,95.72,"key 5.90, printed 70 %, slot for the key of the finger 30 %"
 Link,Knuckle Seat: slot for the key of the finger,after coupon,0 to 0.2,0.15,-0.2,0.4,0.1,-0.101,0.306,7.951,7.812,15.763,2,29.04,"slot for the key of the finger 50 %, key 5.90, printed 50 %"
 Link,"Lever Cover: skin, upright wall",as printed,1.2 or more,1.4,1.23,1.77,1.48,1.264,1.715,0.0,0.0,0.0,2,0.0,"skin, upright wall 100 %"

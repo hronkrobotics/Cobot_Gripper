@@ -9,8 +9,8 @@ OLGA Link is the hand with swinging arms and a cam disc, for bins and narrow pla
 | | |
 |---|---|
 | Parts | <!--=link.printed_pieces-->27<!--/--> printed, <!--=link.metal_pieces-->9<!--/--> made of metal, <!--=link.bought_pieces-->102<!--/--> bought |
-| Finished hand | <!--=link.mass_kg-->1.27<!--/--> kg, opens <!--=link.opening_mm-->140<!--/--> mm |
-| Price of all parts, bought new | C$<!--=link.cost_all_cad-->1,057<!--/--> |
+| Finished hand | <!--=link.mass_kg-->1.29<!--/--> kg, opens <!--=link.opening_mm-->140<!--/--> mm |
+| Price of all parts, bought new | C$<!--=link.cost_all_cad-->1,090<!--/--> |
 
 **Read first:** [SAFETY.md](../../SAFETY.md) · [Print the parts](../PRINT.md) · [Order the metal parts](../ORDER_METAL.md) · [Parts list](../../bom/README.md) · [How the drive works](../../subsystems/drive_link.md)
 
@@ -22,7 +22,7 @@ OLGA Link is the hand with swinging arms and a cam disc, for bins and narrow pla
 
 ## How long it takes
 
-About <!--=link.build_h-->10<!--/--> hours of work with your hands, the sum of the times in the steps below. It is a guess, nobody has built one yet.
+About <!--=link.build_h-->16<!--/--> hours of work with your hands, the sum of the times in the steps below. It is a guess, nobody has built one yet.
 
 The glue takes longer than you do. Epoxy needs 24 hours before you move a part, and 72 hours before full load. The strong metal glue (Loctite 638) needs 24 hours too, and no activator. So glue in the evening and plan about two weeks from the first step to the first run.
 
@@ -87,7 +87,7 @@ Plates, settings and printing order are on the page [Print the parts](../PRINT.m
 | [Outer Arm Right](print/stl/Outer_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 39 | 43 | 4 |
 | [Hard Finger 62](print/stl/Hard_Finger_62.stl) | 2 | PET-CF | 0.4 | 2 h 06 | 38 | 2 |
 | [Rear Door](print/stl/Rear_Door.stl) | 1 | PET-CF | 0.4 | 1 h 14 | 19 | 3 |
-| [Knuckle Seat](print/stl/Knuckle_Seat.stl) | 2 | PET-CF | 0.4 | 1 h 03 | 17 | 1, 4 |
+| [Knuckle Seat](print/stl/Knuckle_Seat.stl) | 2 | PET-CF | 0.4 | 1 h 04 | 16 | 1, 4 |
 | [Spring Post](print/stl/Spring_Post.stl) | 2 | PET-CF | 0.4 | 47 min | 7.5 | 3, 4 |
 | [Spring Tube](print/stl/Spring_Tube.stl) | 2 | PET-CF | 0.4 | 44 min | 6.1 | 1, 4 |
 | [Centring Ring](print/stl/Centring_Ring.stl) | 1 | PET-CF | 0.4 | 8 min | 2.5 | 1 |
@@ -99,7 +99,7 @@ Plates, settings and printing order are on the page [Print the parts](../PRINT.m
 | [Cable Grommet](print/stl/Cable_Grommet.stl) | 1 | TPU 95A | 0.4 | 11 min | 0.4 | 5 |
 | [Pin Cap](print/stl/Pin_Cap.stl) | 4 | TPU 95A | 0.4 | 9 min | 0.1 | 5 |
 
-All plates together: 32 h 40, 528 g. With all printers running, everything takes about 17 h 10, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
+All plates together: 32 h 42, 527 g. With all printers running, everything takes about 17 h 11, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
 
 ### Metal parts
 
@@ -144,7 +144,7 @@ To make the print files:
 
 - Hex keys 1.5, 2, 2.5 and 4 mm. The 4 mm key must be long.
 - A small torque screwdriver, 0.2 to 1.2 N m. Two kinds of screws need more: 1.5 N m (M4 of the lever plates) is a push of 15 N, 100 mm away from the screw, 5 N m (M6 of the robot plate) is a push of 50 N there. A luggage scale shows you these forces.
-- Soldering iron at 250 °C or less, with tips for M3 and M5 inserts. An insert is a brass thread that you melt into the plastic.
+- Soldering iron at 250 °C or less, with a tip for M3 inserts. An insert is a brass thread that you melt into the plastic.
 - Drills 5 and 8 mm. The countersinks in the foot strips and in the motor plate need a 90 degree countersink and a slow drill, or order the parts with the countersinks cut.
 - A straight rod of 8 mm and two of 5 mm, about 70 mm long.
 - Vise that opens at least 115 mm, two small flat screwdrivers with blade and shaft 2 mm thick, steel ruler, side cutter, wire stripper, caliper, luggage scale, multimeter.
@@ -359,37 +359,43 @@ About 70 minutes.
 
 ![Step 5](guide/step_05.jpg)
 
-The shims lie on the flat side of the knuckle, between knuckle and rear bearings:
+The steel flange nut goes in from the front, its flange toward the finger seat:
 
 ![Step 5](guide/step_05b.jpg)
 
-Both sets go in from the front, without springs:
+The shims lie on the flat side of the knuckle, between knuckle and rear bearings:
 
 ![Step 5](guide/step_05c.jpg)
+
+Both sets go in from the front, without springs:
+
+![Step 5](guide/step_05d.jpg)
 
 | No. | Part | Pieces | From |
 |---|---|---|---|
 | 1 | Knuckle Seat | 2 | printed, PET-CF, [file](print/stl/Knuckle_Seat.stl) |
-| 2 | Pin Cap | 4 | printed, TPU 95A, [file](print/stl/Pin_Cap.stl) |
-| 3 | Pin 5 x 36 | 4 | [JLCMC BACA-M1G1-D5-L36](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP05 |
-| 4 | M5 heat-set insert | 2 | [McMaster-Carr 94459A775](https://www.mcmaster.com/94459A775/), list no. S27 |
+| 2 | M5 flange nut, steel | 2 | [McMaster-Carr 90374A111](https://www.mcmaster.com/90374A111/), list no. S27 |
+| 3 | Pin Cap | 4 | printed, TPU 95A, [file](print/stl/Pin_Cap.stl) |
+| 4 | Pin 5 x 36 | 4 | [JLCMC BACA-M1G1-D5-L36](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP05 |
 | 5 | Shim 5 x 7 x 0.5 | 4 | [AliExpress 1005001878233881](https://www.aliexpress.com/item/1005001878233881.html), list no. SP11 |
 
-**Tools:** hold block (print it, folder link/bench), soldering iron with an M5 insert tip, slow two-part epoxy, grease, 5 mm drill, rubber bands, super glue, steel ruler, nitrile gloves, caliper.
+**Tools:** hold block (print it, folder link/bench), an M5 x 16 from step 9, for a test, slow two-part epoxy, grease, 5 mm drill, rubber bands, super glue, steel ruler, nitrile gloves, caliper.
 
 > [!WARNING]
 > Leave springs, spring posts and spring tubes in their box until step 12. The board must be plugged into the motor before the first spring comes into the hand.
 
 1. This step has no springs, so nothing is under tension.
-2. Melt the M5 insert into each knuckle, flush or up to 0.1 mm below, never proud.
-3. When it is cold, turn a 5 mm drill by hand through both pin holes: only 0.3 mm of plastic lies between the insert and a pin hole, it can bulge.
-4. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear.
-5. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper.
-6. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours.
-7. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle.
-8. Push both sets from the front into the rear bearings.
-9. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles.
-10. The hand now stands 50 mm open, that is the right place for the next two steps.
+2. Press a steel flange nut M5 into the slot of each knuckle, from the front, flange toward the seat of the finger, until it snaps behind the two small ribs.
+3. Turn an M5 x 16 in through the seat to test it: it must turn easily, take it out again.
+4. Later the arms cover the slot, so the nut cannot get lost.
+5. Turn a 5 mm drill by hand through both pin holes.
+6. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear.
+7. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper.
+8. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours.
+9. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle.
+10. Push both sets from the front into the rear bearings.
+11. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles.
+12. The hand now stands 50 mm open, that is the right place for the next two steps.
 
 **Check:** Each knuckle turns freely between its arms, and the hold block sits between them without force.
 
@@ -656,60 +662,61 @@ The gap between the two arms. Through it both screwdrivers reach the flanges, fr
 6. Take off the lever covers, the lever plates, the rim guard and the trial cam.
 7. Roll one of the two rollers through both grooves of the metal cam.
 8. If it sticks anywhere, send the cam back.
-9. Put the metal cam on as in step 6, with four new rubber strips and still without Loctite, then rim guard, lever plates, covers and front shell.
-10. Take the hold block out, move the hand by hand over its whole way, leave it about half open, take the USB flap out, and do the trial run of step 11 once more.
-11. It must close first again.
-12. Go on only when the board says good.
-13. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in.
-14. Take off front shell, covers, lever plates, rim guard and cam as before.
-15. Now lock ONE spring, glasses on.
-16. Look at the edges of the two flanges first.
-17. The tube has an arrow between ONE line and TWO lines, the post has only a single line.
-18. The line of the post shows how the lock stands.
-19. Over the TWO lines it is on LOCK, over the ONE line it is on WORK.
-20. Put spring post, spring and spring tube together.
-21. Turn the post until its line stands two notches beyond the TWO lines, on the side away from the arrow.
-22. Only like this its two lugs find the open slots of the tube.
-23. Set the parts into the vise, so that about 8 mm of both flanges stand above the jaws.
-24. Close the vise slowly.
-25. If it gets hard at once when the jaws are 80 mm apart, the lugs stand on the edge of the tube, so open the vise and turn the post a little.
-26. Close the vise until the parts stop, the jaws are then about 53 mm apart.
-27. Put the two small screwdrivers into notches above the jaws and turn the post along the arrow, two notches, until its line stands over the TWO lines (LOCK).
-28. There it stops.
-29. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws.
-30. Close the tie, but leave about 12 mm of slack in the loop.
-31. The spring gets nearly 6 mm longer until the lock holds it, and the tie runs along it twice.
-32. A tie that is too short stops the spring in the one place where the lock can still turn open.
-33. Only now open the vise slowly, until the lock holds and the jaws let go.
-34. The tie must still hang loose then, else close the vise again and take a longer loop.
-35. Pull the tie tight before you take the spring out of the vise.
-36. Pull the arm set on the side of the USB window out of the shell to the front.
-37. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away.
-38. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand.
-39. Put a second long cable tie loosely round both arms, a little above half their length.
-40. Swing the outer arm back until its lower end is still 20 mm away.
-41. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring.
-42. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight, until the spring sits firmly on both studs.
-43. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles.
-44. Put the metal cam on, this time with Loctite 243, then the rim guard.
-45. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short.
-46. Put the lever plates and covers on, with Loctite 243.
-47. Leave the front shell off, it would hide the lower flange of the spring.
-48. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them.
-49. Take the rubber bands and the hold block away.
-50. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms.
-51. It gets harder until the wide part lies between the arms.
-52. Now the hand stands 78 mm open, and the spring block holds it by friction.
-53. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm.
-54. Turn both flanges together until the arrow stands in front and a notch of the lower flange shows in the gap.
-55. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until its line stands over the ONE line (WORK).
-56. There it stops.
-57. From now on the spring pushes with its full force, and only the spring block holds the hand open.
-58. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block.
-59. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m.
-60. Clamp the foot softly in the vise, with cloth in the jaws.
-61. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper.
-62. The spring closes the hand, and the motor should brake it.
+9. Rub a thin film of bearing grease into both grooves with a finger and wipe off what stands proud: the rollers are ball bearings and roll, the grease only protects the surface.
+10. Put the metal cam on as in step 6, with four new rubber strips and still without Loctite, then rim guard, lever plates, covers and front shell.
+11. Take the hold block out, move the hand by hand over its whole way, leave it about half open, take the USB flap out, and do the trial run of step 11 once more.
+12. It must close first again.
+13. Go on only when the board says good.
+14. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in.
+15. Take off front shell, covers, lever plates, rim guard and cam as before.
+16. Now lock ONE spring, glasses on.
+17. Look at the edges of the two flanges first.
+18. The tube has an arrow between ONE line and TWO lines, the post has only a single line.
+19. The line of the post shows how the lock stands.
+20. Over the TWO lines it is on LOCK, over the ONE line it is on WORK.
+21. Put spring post, spring and spring tube together.
+22. Turn the post until its line stands two notches beyond the TWO lines, on the side away from the arrow.
+23. Only like this its two lugs find the open slots of the tube.
+24. Set the parts into the vise, so that about 8 mm of both flanges stand above the jaws.
+25. Close the vise slowly.
+26. If it gets hard at once when the jaws are 80 mm apart, the lugs stand on the edge of the tube, so open the vise and turn the post a little.
+27. Close the vise until the parts stop, the jaws are then about 53 mm apart.
+28. Put the two small screwdrivers into notches above the jaws and turn the post along the arrow, two notches, until its line stands over the TWO lines (LOCK).
+29. There it stops.
+30. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws.
+31. Close the tie, but leave about 12 mm of slack in the loop.
+32. The spring gets nearly 6 mm longer until the lock holds it, and the tie runs along it twice.
+33. A tie that is too short stops the spring in the one place where the lock can still turn open.
+34. Only now open the vise slowly, until the lock holds and the jaws let go.
+35. The tie must still hang loose then, else close the vise again and take a longer loop.
+36. Pull the tie tight before you take the spring out of the vise.
+37. Pull the arm set on the side of the USB window out of the shell to the front.
+38. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away.
+39. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand.
+40. Put a second long cable tie loosely round both arms, a little above half their length.
+41. Swing the outer arm back until its lower end is still 20 mm away.
+42. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring.
+43. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight, until the spring sits firmly on both studs.
+44. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles.
+45. Put the metal cam on, this time with Loctite 243, then the rim guard.
+46. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short.
+47. Put the lever plates and covers on, with Loctite 243.
+48. Leave the front shell off, it would hide the lower flange of the spring.
+49. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them.
+50. Take the rubber bands and the hold block away.
+51. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms.
+52. It gets harder until the wide part lies between the arms.
+53. Now the hand stands 78 mm open, and the spring block holds it by friction.
+54. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm.
+55. Turn both flanges together until the arrow stands in front and a notch of the lower flange shows in the gap.
+56. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until its line stands over the ONE line (WORK).
+57. There it stops.
+58. From now on the spring pushes with its full force, and only the spring block holds the hand open.
+59. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block.
+60. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m.
+61. Clamp the foot softly in the vise, with cloth in the jaws.
+62. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper.
+63. The spring closes the hand, and the motor should brake it.
 
 **Torque:** Cam M2.5: 0.45 N m. Lever plates M4: 1.5 N m. Covers M2.5: about 0.1 N m. M3 x 50: 0.2 N m.
 

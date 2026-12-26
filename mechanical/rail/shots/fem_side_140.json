@@ -1,0 +1,5804 @@
+{
+ "title": "OLGA Rail body, opening 140",
+ "note": "Calculated, not measured. Linear statics: small movement, no plastic flow, no contact.",
+ "units": "mm, N, MPa, g, mJ",
+ "bodies": {
+  "Front Shell": {
+   "material": {
+    "name": "PET-CF, printed",
+    "E": 3500.0,
+    "nu": 0.35,
+    "rho_g_cm3": 1.3100000000000003,
+    "load": "short",
+    "allowed_MPa": 16.0,
+    "source": "E, Ez, along and across: mechanical/design/drive_study/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
+    "allowed_across_layers_MPa": 8.0,
+    "layers_across": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "E_across_layers": 2000.0,
+    "G_across_layers": 700.0,
+    "nu_across": 0.3
+   },
+   "mass_g": 152.3,
+   "volume_mm3": 116245.0,
+   "cad_volume_mm3": 116192.0
+  },
+  "Back Shell": {
+   "material": {
+    "name": "PET-CF, printed",
+    "E": 3500.0,
+    "nu": 0.35,
+    "rho_g_cm3": 1.3100000000000003,
+    "load": "short",
+    "allowed_MPa": 16.0,
+    "source": "E, Ez, along and across: mechanical/design/drive_study/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
+    "allowed_across_layers_MPa": 8.0,
+    "layers_across": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "E_across_layers": 2000.0,
+    "G_across_layers": 700.0,
+    "nu_across": 0.3
+   },
+   "mass_g": 157.3,
+   "volume_mm3": 120085.0,
+   "cad_volume_mm3": 120136.0
+  },
+  "strip +1 +12": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 1.709,
+   "volume_mm3": 632.852,
+   "cad_volume_mm3": 630.414
+  },
+  "strip +1 -12": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 1.702,
+   "volume_mm3": 630.443,
+   "cad_volume_mm3": 630.414
+  },
+  "strip -1 +12": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 1.709,
+   "volume_mm3": 632.929,
+   "cad_volume_mm3": 630.414
+  },
+  "strip -1 -12": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 1.702,
+   "volume_mm3": 630.543,
+   "cad_volume_mm3": 630.414
+  },
+  "rail right": {
+   "material": {
+    "name": "Steel, plain",
+    "E": 205000.0,
+    "nu": 0.29,
+    "rho_g_cm3": 7.85,
+    "load": "short",
+    "allowed_MPa": 110.0,
+    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice"
+   },
+   "mass_g": 68.88,
+   "volume_mm3": 8775.0,
+   "cad_volume_mm3": 8775.0
+  },
+  "rail left": {
+   "material": {
+    "name": "Steel, plain",
+    "E": 205000.0,
+    "nu": 0.29,
+    "rho_g_cm3": 7.85,
+    "load": "short",
+    "allowed_MPa": 110.0,
+    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice"
+   },
+   "mass_g": 68.88,
+   "volume_mm3": 8775.0,
+   "cad_volume_mm3": 8775.0
+  },
+  "motor plate": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 18.08,
+   "volume_mm3": 6696.41,
+   "cad_volume_mm3": 6696.4
+  }
+ },
+ "supports": [
+  {
+   "name": "M4 y 12 right",
+   "kind": "cyl",
+   "area_mm2": 40.09,
+   "where": "Cyl('x', at=(12.0, 5.1), r=2.15, span=[37.0, 40.0]).of('strip +1 +12',)"
+  },
+  {
+   "name": "M4 y -12 right",
+   "kind": "cyl",
+   "area_mm2": 40.51,
+   "where": "Cyl('x', at=(-12.0, 5.1), r=2.15, span=[37.0, 40.0]).of('strip +1 -12',)"
+  },
+  {
+   "name": "M4 y 12 left",
+   "kind": "cyl",
+   "area_mm2": 40.07,
+   "where": "Cyl('x', at=(12.0, 5.1), r=2.15, span=[-40.0, -37.0]).of('strip -1 +12',)"
+  },
+  {
+   "name": "M4 y -12 left",
+   "kind": "cyl",
+   "area_mm2": 40.52,
+   "where": "Cyl('x', at=(-12.0, 5.1), r=2.15, span=[-40.0, -37.0]).of('strip -1 -12',)"
+  },
+  {
+   "name": "front ledge on the robot plate",
+   "kind": "slide",
+   "area_mm2": 80.94,
+   "where": "Rect('z', on=8, x=(-33, 33), y=(25.5, 28.9))"
+  }
+ ],
+ "loads": [
+  {
+   "name": "tip right",
+   "case": "50 N sideways",
+   "kind": "remote",
+   "F_N": [
+    0.0,
+    50.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    75.0,
+    0.0,
+    168.5
+   ],
+   "where": "(Rect('y', on=23.7, x=(4.6, 23.4), z=(91.10000000000001, 99.7)) | Rect('y', on=23.7, x=(44.6, 63.4), z=(91.10000000000001, 99.7)))"
+  },
+  {
+   "name": "pad right",
+   "case": "grip 100 N",
+   "kind": "remote",
+   "F_N": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    70.0,
+    0.0,
+    158.5
+   ],
+   "where": "(Rect('y', on=23.7, x=(4.6, 23.4), z=(91.10000000000001, 99.7)) | Rect('y', on=23.7, x=(44.6, 63.4), z=(91.10000000000001, 99.7)))"
+  },
+  {
+   "name": "rack right",
+   "case": "grip 100 N",
+   "kind": "remote",
+   "F_N": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    70.0,
+    12.0,
+    79.2
+   ],
+   "where": "(Rect('y', on=23.7, x=(4.6, 23.4), z=(91.10000000000001, 99.7)) | Rect('y', on=23.7, x=(44.6, 63.4), z=(91.10000000000001, 99.7)))"
+  },
+  {
+   "name": "pad left",
+   "case": "grip 100 N",
+   "kind": "remote",
+   "F_N": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    -70.0,
+    0.0,
+    158.5
+   ],
+   "where": "(Rect('y', on=-23.7, x=(-23.4, -4.6), z=(91.10000000000001, 99.7)) | Rect('y', on=-23.7, x=(-63.4, -44.6), z=(91.10000000000001, 99.7)))"
+  },
+  {
+   "name": "rack left",
+   "case": "grip 100 N",
+   "kind": "remote",
+   "F_N": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    -70.0,
+    -12.0,
+    79.2
+   ],
+   "where": "(Rect('y', on=-23.7, x=(-23.4, -4.6), z=(91.10000000000001, 99.7)) | Rect('y', on=-23.7, x=(-63.4, -44.6), z=(91.10000000000001, 99.7)))"
+  }
+ ],
+ "near_mm": 3.0,
+ "meshes": [
+  {
+   "elements": 94213,
+   "unknowns": 515775,
+   "size_mm": 5.242,
+   "seconds": 36.7,
+   "straightened": 6241
+  }
+ ],
+ "contact": {
+  "Front Shell + Back Shell": {
+   "touching_mm2": 1111.0,
+   "joined_mm2": 260.1
+  },
+  "Front Shell + strip -1 +12": {
+   "touching_mm2": 308.1,
+   "joined_mm2": 308.1
+  },
+  "Back Shell + strip -1 -12": {
+   "touching_mm2": 310.3,
+   "joined_mm2": 310.3
+  },
+  "Back Shell + motor plate": {
+   "touching_mm2": 75.6,
+   "joined_mm2": 75.6
+  },
+  "Front Shell + rail right": {
+   "touching_mm2": 1156.0,
+   "joined_mm2": 1156.0
+  },
+  "strip +1 +12 + strip +1 -12": {
+   "touching_mm2": 28.2,
+   "joined_mm2": 28.2
+  },
+  "Front Shell + strip +1 +12": {
+   "touching_mm2": 308.1,
+   "joined_mm2": 308.1
+  },
+  "strip -1 +12 + strip -1 -12": {
+   "touching_mm2": 28.2,
+   "joined_mm2": 28.2
+  },
+  "Back Shell + rail left": {
+   "touching_mm2": 1154.0,
+   "joined_mm2": 1154.0
+  },
+  "Front Shell + motor plate": {
+   "touching_mm2": 65.79,
+   "joined_mm2": 65.79
+  },
+  "Back Shell + strip +1 -12": {
+   "touching_mm2": 310.1,
+   "joined_mm2": 310.1
+  }
+ },
+ "filled_holes": {
+  "Front Shell": "0 holes up to 4.9 mm filled",
+  "Back Shell": "26 holes up to 4.9 mm filled"
+ },
+ "bonded_over_a_gap": {},
+ "cases": {
+  "50 N sideways": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 32.78,
+      "at": [
+       4.6,
+       23.7,
+       95.4
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 28.62,
+      "at": [
+       -15.5,
+       23.7,
+       95.39
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 23.42,
+      "at": [
+       -28.45,
+       23.7,
+       95.4
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 21.68,
+      "at": [
+       40.0,
+       -14.34,
+       9.8
+      ],
+      "body": "strip +1 -12"
+     }
+    ],
+    "support": [
+     {
+      "value": 35.35,
+      "at": [
+       -37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip -1 +12"
+     },
+     {
+      "value": 35.1,
+      "at": [
+       37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip +1 +12"
+     },
+     {
+      "value": 20.43,
+      "at": [
+       39.25,
+       -13.15,
+       9.8
+      ],
+      "body": "strip +1 -12"
+     },
+     {
+      "value": 18.58,
+      "at": [
+       -40.0,
+       -14.1,
+       5.58
+      ],
+      "body": "strip -1 -12"
+     }
+    ],
+    "corner": [
+     {
+      "value": 30.44,
+      "at": [
+       5.03,
+       30.2,
+       95.41
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 28.19,
+      "at": [
+       -14.43,
+       30.2,
+       95.64
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 27.67,
+      "at": [
+       26.5,
+       29.4,
+       73.5
+      ],
+      "body": "motor plate"
+     },
+     {
+      "value": 23.75,
+      "at": [
+       -75.0,
+       30.2,
+       99.9
+      ],
+      "body": "rail right"
+     }
+    ]
+   },
+   "used": {
+    "along layers": {
+     "free": [
+      {
+       "share": 0.3887,
+       "MPa": 6.22,
+       "allowed_MPa": 16.0,
+       "at": [
+        80.0,
+        23.85,
+        85.1
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.3101,
+       "MPa": 4.962,
+       "allowed_MPa": 16.0,
+       "at": [
+        39.6,
+        28.6,
+        85.6
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.3088,
+       "MPa": 4.94,
+       "allowed_MPa": 16.0,
+       "at": [
+        29.64,
+        24.0,
+        76.74
+       ],
+       "body": "Front Shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.4284,
+       "MPa": 6.854,
+       "allowed_MPa": 16.0,
+       "at": [
+        -4.8,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2203,
+       "MPa": 3.524,
+       "allowed_MPa": 16.0,
+       "at": [
+        33.0,
+        27.74,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1862,
+       "MPa": 2.98,
+       "allowed_MPa": 16.0,
+       "at": [
+        7.57,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.655,
+       "MPa": 10.48,
+       "allowed_MPa": 16.0,
+       "at": [
+        49.17,
+        24.0,
+        74.7
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.5722,
+       "MPa": 9.155,
+       "allowed_MPa": 16.0,
+       "at": [
+        39.64,
+        0.0,
+        58.92
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.4899,
+       "MPa": 7.838,
+       "allowed_MPa": 16.0,
+       "at": [
+        70.77,
+        -0.0,
+        70.7
+       ],
+       "body": "Back Shell",
+       "rim": false
+      }
+     ]
+    },
+    "across layers": {
+     "free": [
+      {
+       "share": 0.8728,
+       "MPa": 6.982,
+       "allowed_MPa": 8.0,
+       "at": [
+        78.45,
+        22.7,
+        83.0
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.4477,
+       "MPa": 3.582,
+       "allowed_MPa": 8.0,
+       "at": [
+        37.71,
+        28.27,
+        84.77
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.3751,
+       "MPa": 3.0,
+       "allowed_MPa": 8.0,
+       "at": [
+        51.53,
+        28.25,
+        84.75
+       ],
+       "body": "Front Shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.3096,
+       "MPa": 2.477,
+       "allowed_MPa": 8.0,
+       "at": [
+        -30.85,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2142,
+       "MPa": 1.713,
+       "allowed_MPa": 8.0,
+       "at": [
+        26.7,
+        29.62,
+        9.38
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1548,
+       "MPa": 1.239,
+       "allowed_MPa": 8.0,
+       "at": [
+        -4.8,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.9497,
+       "MPa": 7.598,
+       "allowed_MPa": 8.0,
+       "at": [
+        75.5,
+        23.12,
+        83.33
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.8586,
+       "MPa": 6.869,
+       "allowed_MPa": 8.0,
+       "at": [
+        37.75,
+        23.65,
+        73.85
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.7697,
+       "MPa": 6.158,
+       "allowed_MPa": 8.0,
+       "at": [
+        -75.0,
+        30.2,
+        90.9
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ]
+    },
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.298,
+       "MPa": 32.78,
+       "allowed_MPa": 110.0,
+       "at": [
+        4.6,
+        23.7,
+        95.4
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.2602,
+       "MPa": 28.62,
+       "allowed_MPa": 110.0,
+       "at": [
+        -15.5,
+        23.7,
+        95.39
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.2129,
+       "MPa": 23.42,
+       "allowed_MPa": 110.0,
+       "at": [
+        -28.45,
+        23.7,
+        95.4
+       ],
+       "body": "rail right",
+       "rim": false
+      }
+     ],
+     "support": [
+      {
+       "share": 0.2719,
+       "MPa": 35.35,
+       "allowed_MPa": 130.0,
+       "at": [
+        -37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip -1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.27,
+       "MPa": 35.1,
+       "allowed_MPa": 130.0,
+       "at": [
+        37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip +1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.1572,
+       "MPa": 20.43,
+       "allowed_MPa": 130.0,
+       "at": [
+        39.25,
+        -13.15,
+        9.8
+       ],
+       "body": "strip +1 -12",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.2767,
+       "MPa": 30.44,
+       "allowed_MPa": 110.0,
+       "at": [
+        5.03,
+        30.2,
+        95.41
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.2563,
+       "MPa": 28.19,
+       "allowed_MPa": 110.0,
+       "at": [
+        -14.43,
+        30.2,
+        95.64
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.2159,
+       "MPa": 23.75,
+       "allowed_MPa": 110.0,
+       "at": [
+        -75.0,
+        30.2,
+        99.9
+       ],
+       "body": "rail right",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {
+    "x 0 z 5": {
+     "at": [
+      0.0,
+      36.0,
+      5.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02241,
+      -0.03481,
+      -0.01445
+     ],
+     "u_total_mm": 0.04384,
+     "von_mises_MPa": 0.5763,
+     "stress_MPa": {
+      "xx": -0.5713,
+      "yy": -0.02723,
+      "zz": -0.008467,
+      "xy": 0.0757,
+      "yz": 0.01095,
+      "zx": -0.05177
+     }
+    },
+    "x 0 z 40": {
+     "at": [
+      0.0,
+      36.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02339,
+      0.00393,
+      -0.01498
+     ],
+     "u_total_mm": 0.02805,
+     "von_mises_MPa": 0.6035,
+     "stress_MPa": {
+      "xx": -0.4275,
+      "yy": 0.001336,
+      "zz": -0.6461,
+      "xy": -0.0008133,
+      "yz": -0.0005706,
+      "zx": -0.1137
+     }
+    },
+    "x 0 z 72": {
+     "at": [
+      0.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02233,
+      0.05061,
+      -0.02273
+     ],
+     "u_total_mm": 0.05981,
+     "von_mises_MPa": 1.469,
+     "stress_MPa": {
+      "xx": -0.7743,
+      "yy": 0.002514,
+      "zz": -1.656,
+      "xy": -0.01628,
+      "yz": -0.0148,
+      "zx": -0.1733
+     }
+    },
+    "x 0 z 84": {
+     "at": [
+      0.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02227,
+      0.09268,
+      -0.02729
+     ],
+     "u_total_mm": 0.09915,
+     "von_mises_MPa": 1.811,
+     "stress_MPa": {
+      "xx": -0.7272,
+      "yy": -0.003348,
+      "zz": -1.966,
+      "xy": 0.005891,
+      "yz": -0.06775,
+      "zx": -0.3229
+     }
+    },
+    "x 0 z 95": {
+     "at": [
+      0.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02307,
+      0.1493,
+      -0.03343
+     ],
+     "u_total_mm": 0.1547,
+     "von_mises_MPa": 1.405,
+     "stress_MPa": {
+      "xx": -0.3116,
+      "yy": -0.04151,
+      "zz": -1.129,
+      "xy": 0.0001081,
+      "yz": 0.3195,
+      "zx": -0.4844
+     }
+    },
+    "x 0 z 105": {
+     "at": [
+      0.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0233,
+      0.2091,
+      -0.03254
+     ],
+     "u_total_mm": 0.2129,
+     "von_mises_MPa": 0.3842,
+     "stress_MPa": {
+      "xx": 0.25,
+      "yy": 0.01375,
+      "zz": 0.0676,
+      "xy": 0.06176,
+      "yz": -0.03505,
+      "zx": -0.1698
+     },
+     "note": "point lies 0.27 mm outside the part, nearest point used"
+    },
+    "x 40 z 72": {
+     "at": [
+      40.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02404,
+      0.07935,
+      -0.02948
+     ],
+     "u_total_mm": 0.088,
+     "von_mises_MPa": 2.037,
+     "stress_MPa": {
+      "xx": -0.6576,
+      "yy": 0.01506,
+      "zz": -2.211,
+      "xy": -0.02483,
+      "yz": -0.003397,
+      "zx": -0.2814
+     }
+    },
+    "x 40 z 84": {
+     "at": [
+      40.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02298,
+      0.1232,
+      -0.03668
+     ],
+     "u_total_mm": 0.1306,
+     "von_mises_MPa": 2.44,
+     "stress_MPa": {
+      "xx": -0.9734,
+      "yy": 0.0005242,
+      "zz": -2.755,
+      "xy": 0.002503,
+      "yz": -0.04868,
+      "zx": -0.1708
+     }
+    },
+    "x 40 z 95": {
+     "at": [
+      40.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02166,
+      0.1901,
+      -0.04444
+     ],
+     "u_total_mm": 0.1964,
+     "von_mises_MPa": 1.223,
+     "stress_MPa": {
+      "xx": -0.2381,
+      "yy": -0.07042,
+      "zz": -1.202,
+      "xy": 0.00564,
+      "yz": 0.2383,
+      "zx": -0.2626
+     }
+    },
+    "x 40 z 105": {
+     "at": [
+      40.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01991,
+      0.259,
+      -0.04339
+     ],
+     "u_total_mm": 0.2634,
+     "von_mises_MPa": 0.4066,
+     "stress_MPa": {
+      "xx": 0.4238,
+      "yy": 0.01626,
+      "zz": 0.1414,
+      "xy": 0.02802,
+      "yz": -0.05248,
+      "zx": -0.08931
+     },
+     "note": "point lies 0.33 mm outside the part, nearest point used"
+    },
+    "x 70 z 76": {
+     "at": [
+      70.0,
+      36.0,
+      76.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02112,
+      0.1081,
+      -0.03979
+     ],
+     "u_total_mm": 0.1171,
+     "von_mises_MPa": 2.205,
+     "stress_MPa": {
+      "xx": 0.08028,
+      "yy": -0.001323,
+      "zz": -2.119,
+      "xy": 0.01484,
+      "yz": -0.008738,
+      "zx": -0.2569
+     }
+    },
+    "x 70 z 84": {
+     "at": [
+      70.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02037,
+      0.1436,
+      -0.04527
+     ],
+     "u_total_mm": 0.1519,
+     "von_mises_MPa": 2.642,
+     "stress_MPa": {
+      "xx": -0.08315,
+      "yy": -0.0017,
+      "zz": -2.62,
+      "xy": 0.007752,
+      "yz": -0.03836,
+      "zx": -0.3291
+     }
+    },
+    "x 70 z 95": {
+     "at": [
+      70.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01817,
+      0.2133,
+      -0.05322
+     ],
+     "u_total_mm": 0.2206,
+     "von_mises_MPa": 1.51,
+     "stress_MPa": {
+      "xx": 0.2416,
+      "yy": 0.03105,
+      "zz": -1.346,
+      "xy": -0.01469,
+      "yz": 0.1017,
+      "zx": -0.07364
+     }
+    },
+    "x 70 z 104": {
+     "at": [
+      70.0,
+      36.0,
+      104.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01594,
+      0.2772,
+      -0.05091
+     ],
+     "u_total_mm": 0.2823,
+     "von_mises_MPa": 0.5834,
+     "stress_MPa": {
+      "xx": 0.6114,
+      "yy": 0.06061,
+      "zz": 0.162,
+      "xy": -0.09415,
+      "yz": -0.07285,
+      "zx": -0.1155
+     },
+     "note": "point lies 0.55 mm outside the part, nearest point used"
+    },
+    "foot 0 36.0 20": {
+     "at": [
+      0.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02303,
+      -0.01245,
+      -0.01353
+     ],
+     "u_total_mm": 0.02947,
+     "von_mises_MPa": 0.4317,
+     "stress_MPa": {
+      "xx": -0.4536,
+      "yy": -0.003079,
+      "zz": -0.1424,
+      "xy": 0.01183,
+      "yz": -0.000217,
+      "zx": -0.09371
+     }
+    },
+    "foot 30 36.0 20": {
+     "at": [
+      30.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0241,
+      0.002115,
+      -0.01573
+     ],
+     "u_total_mm": 0.02885,
+     "von_mises_MPa": 0.6134,
+     "stress_MPa": {
+      "xx": -0.06864,
+      "yy": 0.0007895,
+      "zz": -0.6441,
+      "xy": -0.008393,
+      "yz": -0.004724,
+      "zx": -0.004553
+     }
+    },
+    "foot 0 27 8.2": {
+     "at": [
+      0.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02333,
+      -0.03687,
+      -0.001209
+     ],
+     "u_total_mm": 0.04364,
+     "von_mises_MPa": 0.5669,
+     "stress_MPa": {
+      "xx": 0.5808,
+      "yy": 0.01798,
+      "zz": 0.05376,
+      "xy": -0.02417,
+      "yz": -0.0513,
+      "zx": 0.06794
+     },
+     "note": "point lies 5.42 mm outside the part, nearest point used"
+    },
+    "foot 30 27 8.2": {
+     "at": [
+      30.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01069,
+      -0.009981,
+      2.945e-05
+     ],
+     "u_total_mm": 0.01462,
+     "von_mises_MPa": 0.902,
+     "stress_MPa": {
+      "xx": -0.5328,
+      "yy": -0.6776,
+      "zz": -0.07354,
+      "xy": -0.09894,
+      "yz": 0.3622,
+      "zx": 0.1754
+     }
+    },
+    "foot 40 12 10": {
+     "at": [
+      40.0,
+      12.0,
+      10.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -1.675e-05,
+      0.0007968,
+      -0.0001139
+     ],
+     "u_total_mm": 0.000805,
+     "von_mises_MPa": 0.7561,
+     "stress_MPa": {
+      "xx": 0.1299,
+      "yy": 0.4609,
+      "zz": 0.6365,
+      "xy": 0.006563,
+      "yz": 0.3502,
+      "zx": -0.04061
+     }
+    },
+    "foot 40 -12 10": {
+     "at": [
+      40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.0003272,
+      0.002269,
+      0.0001683
+     ],
+     "u_total_mm": 0.002299,
+     "von_mises_MPa": 0.8585,
+     "stress_MPa": {
+      "xx": 0.00124,
+      "yy": -0.6655,
+      "zz": -0.4757,
+      "xy": 0.008624,
+      "yz": 0.3517,
+      "zx": 0.06244
+     }
+    },
+    "foot 40 12 30": {
+     "at": [
+      40.0,
+      12.0,
+      30.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.003827,
+      0.02091,
+      0.001921
+     ],
+     "u_total_mm": 0.02135,
+     "von_mises_MPa": 0.5904,
+     "stress_MPa": {
+      "xx": 0.008795,
+      "yy": -0.2663,
+      "zz": 0.07264,
+      "xy": 0.04307,
+      "yz": 0.2861,
+      "zx": -0.007448
+     }
+    },
+    "foot 40 -12 30": {
+     "at": [
+      40.0,
+      -12.0,
+      30.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.01088,
+      0.02676,
+      0.006662
+     ],
+     "u_total_mm": 0.02965,
+     "von_mises_MPa": 0.8987,
+     "stress_MPa": {
+      "xx": -0.03607,
+      "yy": 0.3129,
+      "zz": 0.5532,
+      "xy": 0.05689,
+      "yz": 0.3904,
+      "zx": 0.1605
+     }
+    },
+    "foot 40 28 40": {
+     "at": [
+      40.0,
+      28.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01737,
+      0.02895,
+      -0.01101
+     ],
+     "u_total_mm": 0.03552,
+     "von_mises_MPa": 0.2353,
+     "stress_MPa": {
+      "xx": -0.03103,
+      "yy": -0.1742,
+      "zz": -0.2791,
+      "xy": -0.01947,
+      "yz": -0.02754,
+      "zx": -0.04259
+     },
+     "note": "point lies 0.74 mm outside the part, nearest point used"
+    },
+    "foot 40 -28 40": {
+     "at": [
+      40.0,
+      -28.0,
+      40.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.01481,
+      0.03594,
+      0.01921
+     ],
+     "u_total_mm": 0.04336,
+     "von_mises_MPa": 0.4079,
+     "stress_MPa": {
+      "xx": 0.01707,
+      "yy": 0.009244,
+      "zz": 0.408,
+      "xy": 0.05163,
+      "yz": 0.02817,
+      "zx": 0.00159
+     },
+     "note": "point lies 0.41 mm outside the part, nearest point used"
+    },
+    "foot 0 -36.0 20": {
+     "at": [
+      0.0,
+      -36.0,
+      20.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.01383,
+      0.01652,
+      0.02253
+     ],
+     "u_total_mm": 0.03118,
+     "von_mises_MPa": 0.382,
+     "stress_MPa": {
+      "xx": 0.04263,
+      "yy": 0.000722,
+      "zz": -0.06763,
+      "xy": -0.002302,
+      "yz": 0.001549,
+      "zx": 0.2134
+     }
+    },
+    "foot -40 -12 10": {
+     "at": [
+      -40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      -0.0002222,
+      0.001057,
+      0.0001165
+     ],
+     "u_total_mm": 0.001086,
+     "von_mises_MPa": 0.6221,
+     "stress_MPa": {
+      "xx": 0.2536,
+      "yy": -0.02746,
+      "zz": 0.627,
+      "xy": 0.02135,
+      "yz": 0.1407,
+      "zx": 0.03056
+     }
+    },
+    "rail x 15 z 91.2": {
+     "at": [
+      15.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01007,
+      0.1375,
+      0.04498
+     ],
+     "u_total_mm": 0.145,
+     "von_mises_MPa": 12.73,
+     "stress_MPa": {
+      "xx": -3.742,
+      "yy": 6.323,
+      "zz": 0.5565,
+      "xy": -2.937,
+      "yz": -1.026,
+      "zx": 4.339
+     }
+    },
+    "rail x 15 z 99.6": {
+     "at": [
+      15.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.009772,
+      0.198,
+      0.04498
+     ],
+     "u_total_mm": 0.2032,
+     "von_mises_MPa": 12.01,
+     "stress_MPa": {
+      "xx": 2.125,
+      "yy": -6.195,
+      "zz": -0.6596,
+      "xy": 3.027,
+      "yz": -1.052,
+      "zx": 4.46
+     }
+    },
+    "rail x 55 z 91.2": {
+     "at": [
+      55.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.0118,
+      0.1727,
+      0.04251
+     ],
+     "u_total_mm": 0.1783,
+     "von_mises_MPa": 14.68,
+     "stress_MPa": {
+      "xx": -10.59,
+      "yy": 5.701,
+      "zz": 0.3804,
+      "xy": -1.15,
+      "yz": -0.6659,
+      "zx": 0.9982
+     }
+    },
+    "rail x 55 z 99.6": {
+     "at": [
+      55.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.009807,
+      0.2398,
+      0.0426
+     ],
+     "u_total_mm": 0.2437,
+     "von_mises_MPa": 6.934,
+     "stress_MPa": {
+      "xx": -6.983,
+      "yy": -6.505,
+      "zz": -0.5682,
+      "xy": 1.239,
+      "yz": -0.9217,
+      "zx": 0.9341
+     }
+    },
+    "rail x 74 z 91.2": {
+     "at": [
+      74.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01252,
+      0.186,
+      0.03711
+     ],
+     "u_total_mm": 0.1901,
+     "von_mises_MPa": 0.5543,
+     "stress_MPa": {
+      "xx": -0.4731,
+      "yy": 0.01583,
+      "zz": -0.09836,
+      "xy": 0.09833,
+      "yz": 0.1364,
+      "zx": -0.0934
+     }
+    },
+    "rail x 74 z 99.6": {
+     "at": [
+      74.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01003,
+      0.2526,
+      0.03711
+     ],
+     "u_total_mm": 0.2555,
+     "von_mises_MPa": 0.4234,
+     "stress_MPa": {
+      "xx": 0.07939,
+      "yy": 0.1976,
+      "zz": 0.101,
+      "xy": -0.06648,
+      "yz": 0.04724,
+      "zx": -0.2217
+     }
+    }
+   },
+   "largest_free_MPa": {
+    "Front Shell": 7.368,
+    "Back Shell": 4.017,
+    "strip +1 +12": 14.6,
+    "strip +1 -12": 21.68,
+    "strip -1 +12": 12.73,
+    "strip -1 -12": 16.55,
+    "rail right": 32.78,
+    "rail left": 1.006,
+    "motor plate": 8.799
+   },
+   "largest_displacement_mm": {
+    "value": 0.3301,
+    "at": [
+     65.5,
+     14.55,
+     109.43
+    ]
+   },
+   "strain_energy_mJ": 19.42,
+   "stiffness": {
+    "tip right": {
+     "force_N": 50.0,
+     "moves_mm": 0.7769,
+     "N_per_mm": 64.35
+    }
+   },
+   "reactions": {
+    "supports": {
+     "M4 y 12 right": {
+      "F_N": [
+       12.655,
+       -23.362,
+       68.969
+      ],
+      "M_Nmm": [
+       0.23,
+       32.93,
+       -214.6
+      ],
+      "about": [
+       38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 right": {
+      "F_N": [
+       -17.718,
+       -30.626,
+       -148.003
+      ],
+      "M_Nmm": [
+       0.0,
+       -159.44,
+       -171.5
+      ],
+      "about": [
+       38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "M4 y 12 left": {
+      "F_N": [
+       17.391,
+       4.793,
+       53.343
+      ],
+      "M_Nmm": [
+       0.03,
+       56.67,
+       -221.39
+      ],
+      "about": [
+       -38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 left": {
+      "F_N": [
+       -12.328,
+       -0.805,
+       -101.834
+      ],
+      "M_Nmm": [
+       0.0,
+       43.17,
+       -189.12
+      ],
+      "about": [
+       -38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "front ledge on the robot plate": {
+      "F_N": [
+       0.0,
+       -0.0,
+       127.526
+      ],
+      "M_Nmm": [
+       208.86,
+       189.62,
+       -0.0
+      ],
+      "about": [
+       10.5,
+       27.41,
+       8.0
+      ]
+     }
+    },
+    "load_sum_N": [
+     0.0,
+     50.0,
+     0.0
+    ],
+    "support_sum_N": [
+     0.0,
+     -50.0,
+     0.0
+    ],
+    "rest_N": 3.1e-09,
+    "rest_moment_Nmm": 1.6e-07
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.01076,
+    "widest_gap_mm": 0.0252,
+    "share_that_overlaps": 0.55
+   },
+   "verdict": {
+    "judged_by": "across layers",
+    "found_MPa": 6.982,
+    "allowed_MPa": 8.0,
+    "margin": 1.15,
+    "at": [
+     78.45,
+     22.7,
+     83.0
+    ],
+    "body": "Front Shell",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 5.43,
+    "look_at": "across layers reaches 7.598 MPa next to a sharp inside corner at [75.5, 23.12, 83.33]: this number depends on the mesh, add a radius or judge it by hand"
+   }
+  },
+  "grip 100 N": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 19.94,
+      "at": [
+       -12.93,
+       -23.7,
+       99.9
+      ],
+      "body": "rail left"
+     },
+     {
+      "value": 18.8,
+      "at": [
+       12.93,
+       23.7,
+       99.9
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 18.02,
+      "at": [
+       40.0,
+       14.34,
+       9.8
+      ],
+      "body": "strip +1 +12"
+     },
+     {
+      "value": 16.84,
+      "at": [
+       40.0,
+       -14.34,
+       9.8
+      ],
+      "body": "strip +1 -12"
+     }
+    ],
+    "support": [
+     {
+      "value": 63.95,
+      "at": [
+       37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip +1 +12"
+     },
+     {
+      "value": 43.73,
+      "at": [
+       -37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip -1 +12"
+     },
+     {
+      "value": 29.92,
+      "at": [
+       -37.0,
+       -14.1,
+       5.58
+      ],
+      "body": "strip -1 -12"
+     },
+     {
+      "value": 29.76,
+      "at": [
+       37.0,
+       -14.1,
+       5.58
+      ],
+      "body": "strip +1 -12"
+     }
+    ],
+    "corner": [
+     {
+      "value": 35.22,
+      "at": [
+       -12.3,
+       24.0,
+       73.5
+      ],
+      "body": "motor plate"
+     },
+     {
+      "value": 26.71,
+      "at": [
+       26.5,
+       29.4,
+       73.5
+      ],
+      "body": "motor plate"
+     },
+     {
+      "value": 20.27,
+      "at": [
+       -26.5,
+       -29.4,
+       73.5
+      ],
+      "body": "motor plate"
+     },
+     {
+      "value": 19.29,
+      "at": [
+       -12.93,
+       -30.2,
+       90.9
+      ],
+      "body": "rail left"
+     }
+    ]
+   },
+   "used": {
+    "along layers": {
+     "free": [
+      {
+       "share": 0.1733,
+       "MPa": 2.773,
+       "allowed_MPa": 16.0,
+       "at": [
+        23.5,
+        31.7,
+        5.8
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1665,
+       "MPa": 2.663,
+       "allowed_MPa": 16.0,
+       "at": [
+        23.5,
+        -31.7,
+        3.0
+       ],
+       "body": "Back Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1537,
+       "MPa": 2.459,
+       "allowed_MPa": 16.0,
+       "at": [
+        -23.5,
+        -31.7,
+        0.2
+       ],
+       "body": "Back Shell",
+       "rim": false
+      }
+     ],
+     "support": [
+      {
+       "share": 0.1913,
+       "MPa": 3.06,
+       "allowed_MPa": 16.0,
+       "at": [
+        -4.8,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1798,
+       "MPa": 2.876,
+       "allowed_MPa": 16.0,
+       "at": [
+        34.86,
+        25.3,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.123,
+       "MPa": 1.967,
+       "allowed_MPa": 16.0,
+       "at": [
+        -33.33,
+        27.46,
+        6.2
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.2875,
+       "MPa": 4.6,
+       "allowed_MPa": 16.0,
+       "at": [
+        -11.9,
+        24.0,
+        73.5
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2166,
+       "MPa": 3.465,
+       "allowed_MPa": 16.0,
+       "at": [
+        70.77,
+        -0.0,
+        70.7
+       ],
+       "body": "Back Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1935,
+       "MPa": 3.095,
+       "allowed_MPa": 16.0,
+       "at": [
+        -54.67,
+        -30.2,
+        90.78
+       ],
+       "body": "Back Shell",
+       "rim": false
+      }
+     ]
+    },
+    "across layers": {
+     "free": [
+      {
+       "share": 0.2639,
+       "MPa": 2.111,
+       "allowed_MPa": 8.0,
+       "at": [
+        40.0,
+        23.9,
+        5.1
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2491,
+       "MPa": 1.993,
+       "allowed_MPa": 8.0,
+       "at": [
+        -35.4,
+        24.3,
+        3.12
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.2295,
+       "MPa": 1.836,
+       "allowed_MPa": 8.0,
+       "at": [
+        -40.0,
+        -23.9,
+        5.1
+       ],
+       "body": "Back Shell",
+       "rim": false
+      }
+     ],
+     "support": [
+      {
+       "share": 0.2311,
+       "MPa": 1.849,
+       "allowed_MPa": 8.0,
+       "at": [
+        -35.4,
+        24.3,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1614,
+       "MPa": 1.291,
+       "allowed_MPa": 8.0,
+       "at": [
+        34.92,
+        25.16,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.1278,
+       "MPa": 1.023,
+       "allowed_MPa": 8.0,
+       "at": [
+        -4.8,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.3894,
+       "MPa": 3.115,
+       "allowed_MPa": 8.0,
+       "at": [
+        -69.83,
+        -30.2,
+        90.9
+       ],
+       "body": "Back Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2722,
+       "MPa": 2.178,
+       "allowed_MPa": 8.0,
+       "at": [
+        -35.4,
+        24.3,
+        1.17
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.267,
+       "MPa": 2.136,
+       "allowed_MPa": 8.0,
+       "at": [
+        -37.2,
+        -22.8,
+        73.5
+       ],
+       "body": "Back Shell",
+       "rim": false
+      }
+     ]
+    },
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.1813,
+       "MPa": 19.94,
+       "allowed_MPa": 110.0,
+       "at": [
+        -12.93,
+        -23.7,
+        99.9
+       ],
+       "body": "rail left",
+       "rim": false
+      },
+      {
+       "share": 0.1709,
+       "MPa": 18.8,
+       "allowed_MPa": 110.0,
+       "at": [
+        12.93,
+        23.7,
+        99.9
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.1487,
+       "MPa": 16.35,
+       "allowed_MPa": 110.0,
+       "at": [
+        -20.69,
+        -26.95,
+        90.9
+       ],
+       "body": "rail left",
+       "rim": false
+      }
+     ],
+     "support": [
+      {
+       "share": 0.4919,
+       "MPa": 63.95,
+       "allowed_MPa": 130.0,
+       "at": [
+        37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip +1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.3364,
+       "MPa": 43.73,
+       "allowed_MPa": 130.0,
+       "at": [
+        -37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip -1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.2302,
+       "MPa": 29.92,
+       "allowed_MPa": 130.0,
+       "at": [
+        -37.0,
+        -14.1,
+        5.58
+       ],
+       "body": "strip -1 -12",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.2709,
+       "MPa": 35.22,
+       "allowed_MPa": 130.0,
+       "at": [
+        -12.3,
+        24.0,
+        73.5
+       ],
+       "body": "motor plate",
+       "rim": false
+      },
+      {
+       "share": 0.2055,
+       "MPa": 26.71,
+       "allowed_MPa": 130.0,
+       "at": [
+        26.5,
+        29.4,
+        73.5
+       ],
+       "body": "motor plate",
+       "rim": false
+      },
+      {
+       "share": 0.1754,
+       "MPa": 19.29,
+       "allowed_MPa": 110.0,
+       "at": [
+        -12.93,
+        -30.2,
+        90.9
+       ],
+       "body": "rail left",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {
+    "x 0 z 5": {
+     "at": [
+      0.0,
+      36.0,
+      5.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02954,
+      -0.01123,
+      2.759e-05
+     ],
+     "u_total_mm": 0.0316,
+     "von_mises_MPa": 0.4435,
+     "stress_MPa": {
+      "xx": -0.1818,
+      "yy": -0.01496,
+      "zz": 0.02405,
+      "xy": 0.02682,
+      "yz": -0.001704,
+      "zx": -0.23
+     }
+    },
+    "x 0 z 40": {
+     "at": [
+      0.0,
+      36.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02611,
+      -0.005017,
+      0.00124
+     ],
+     "u_total_mm": 0.02662,
+     "von_mises_MPa": 0.5853,
+     "stress_MPa": {
+      "xx": -0.4041,
+      "yy": -0.001998,
+      "zz": 0.1077,
+      "xy": -0.002999,
+      "yz": 0.002888,
+      "zx": -0.204
+     }
+    },
+    "x 0 z 72": {
+     "at": [
+      0.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01667,
+      -0.0006147,
+      0.004406
+     ],
+     "u_total_mm": 0.01725,
+     "von_mises_MPa": 0.4571,
+     "stress_MPa": {
+      "xx": -0.2262,
+      "yy": 0.006662,
+      "zz": 0.2932,
+      "xy": -0.0128,
+      "yz": -0.003815,
+      "zx": -0.04206
+     }
+    },
+    "x 0 z 84": {
+     "at": [
+      0.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01225,
+      -0.001106,
+      0.005349
+     ],
+     "u_total_mm": 0.01341,
+     "von_mises_MPa": 0.2373,
+     "stress_MPa": {
+      "xx": -0.2182,
+      "yy": 0.0002983,
+      "zz": 0.01061,
+      "xy": 0.0006043,
+      "yz": -0.01653,
+      "zx": -0.04234
+     }
+    },
+    "x 0 z 95": {
+     "at": [
+      0.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.008022,
+      0.0001862,
+      0.005176
+     ],
+     "u_total_mm": 0.009549,
+     "von_mises_MPa": 0.08801,
+     "stress_MPa": {
+      "xx": -0.02122,
+      "yy": -0.01234,
+      "zz": -0.07488,
+      "xy": 0.005007,
+      "yz": 0.03646,
+      "zx": 0.009098
+     }
+    },
+    "x 0 z 105": {
+     "at": [
+      0.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.004228,
+      0.00313,
+      0.005016
+     ],
+     "u_total_mm": 0.007269,
+     "von_mises_MPa": 0.3188,
+     "stress_MPa": {
+      "xx": 0.3176,
+      "yy": -0.001237,
+      "zz": -0.0008674,
+      "xy": 0.001887,
+      "yz": 0.002336,
+      "zx": -0.004303
+     },
+     "note": "point lies 0.27 mm outside the part, nearest point used"
+    },
+    "x 40 z 72": {
+     "at": [
+      40.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02011,
+      0.02553,
+      -0.01683
+     ],
+     "u_total_mm": 0.0366,
+     "von_mises_MPa": 0.6248,
+     "stress_MPa": {
+      "xx": 0.08348,
+      "yy": -0.003734,
+      "zz": -0.08232,
+      "xy": 0.002413,
+      "yz": -0.01398,
+      "zx": -0.3508
+     }
+    },
+    "x 40 z 84": {
+     "at": [
+      40.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01454,
+      0.03029,
+      -0.0171
+     ],
+     "u_total_mm": 0.0377,
+     "von_mises_MPa": 0.4542,
+     "stress_MPa": {
+      "xx": 0.1817,
+      "yy": 0.0001536,
+      "zz": 0.1444,
+      "xy": 0.002388,
+      "yz": 0.01103,
+      "zx": -0.2438
+     }
+    },
+    "x 40 z 95": {
+     "at": [
+      40.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.008039,
+      0.03187,
+      -0.01637
+     ],
+     "u_total_mm": 0.03671,
+     "von_mises_MPa": 0.1532,
+     "stress_MPa": {
+      "xx": 0.1243,
+      "yy": 0.008738,
+      "zz": 0.1435,
+      "xy": -0.004971,
+      "yz": -0.04114,
+      "zx": 0.02819
+     }
+    },
+    "x 40 z 105": {
+     "at": [
+      40.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.001044,
+      0.03155,
+      -0.01656
+     ],
+     "u_total_mm": 0.03564,
+     "von_mises_MPa": 0.1322,
+     "stress_MPa": {
+      "xx": 0.09524,
+      "yy": -0.002382,
+      "zz": -0.02597,
+      "xy": -0.0122,
+      "yz": 0.008706,
+      "zx": 0.03834
+     },
+     "note": "point lies 0.33 mm outside the part, nearest point used"
+    },
+    "x 70 z 76": {
+     "at": [
+      70.0,
+      36.0,
+      76.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01719,
+      0.04565,
+      -0.03829
+     ],
+     "u_total_mm": 0.06201,
+     "von_mises_MPa": 0.3557,
+     "stress_MPa": {
+      "xx": 0.007707,
+      "yy": -0.001712,
+      "zz": -0.1248,
+      "xy": -0.003134,
+      "yz": 0.01486,
+      "zx": -0.191
+     }
+    },
+    "x 70 z 84": {
+     "at": [
+      70.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01311,
+      0.05179,
+      -0.03822
+     ],
+     "u_total_mm": 0.06569,
+     "von_mises_MPa": 0.3878,
+     "stress_MPa": {
+      "xx": 0.2049,
+      "yy": -0.0006307,
+      "zz": 0.3059,
+      "xy": -0.004585,
+      "yz": 0.02756,
+      "zx": -0.158
+     }
+    },
+    "x 70 z 95": {
+     "at": [
+      70.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.007467,
+      0.05465,
+      -0.03645
+     ],
+     "u_total_mm": 0.06611,
+     "von_mises_MPa": 0.4307,
+     "stress_MPa": {
+      "xx": 0.1238,
+      "yy": -0.006618,
+      "zz": 0.425,
+      "xy": 0.009618,
+      "yz": -0.03563,
+      "zx": -0.1071
+     }
+    },
+    "x 70 z 104": {
+     "at": [
+      70.0,
+      36.0,
+      104.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.002083,
+      0.05251,
+      -0.03628
+     ],
+     "u_total_mm": 0.06386,
+     "von_mises_MPa": 0.1761,
+     "stress_MPa": {
+      "xx": -0.1898,
+      "yy": -0.02941,
+      "zz": -0.06542,
+      "xy": 0.04338,
+      "yz": 0.03667,
+      "zx": 0.004962
+     },
+     "note": "point lies 0.55 mm outside the part, nearest point used"
+    },
+    "foot 0 36.0 20": {
+     "at": [
+      0.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0286,
+      -0.009754,
+      0.0002995
+     ],
+     "u_total_mm": 0.03022,
+     "von_mises_MPa": 0.6501,
+     "stress_MPa": {
+      "xx": -0.3941,
+      "yy": -0.002162,
+      "zz": -0.06252,
+      "xy": 0.006287,
+      "yz": -0.002448,
+      "zx": -0.3103
+     }
+    },
+    "foot 30 36.0 20": {
+     "at": [
+      30.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0315,
+      -0.00523,
+      -0.008045
+     ],
+     "u_total_mm": 0.03293,
+     "von_mises_MPa": 0.4215,
+     "stress_MPa": {
+      "xx": -0.1894,
+      "yy": -0.0003308,
+      "zz": -0.4706,
+      "xy": 0.01751,
+      "yz": 0.01457,
+      "zx": -0.05205
+     }
+    },
+    "foot 0 27 8.2": {
+     "at": [
+      0.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03515,
+      -0.01371,
+      0.0003326
+     ],
+     "u_total_mm": 0.03773,
+     "von_mises_MPa": 0.4411,
+     "stress_MPa": {
+      "xx": 0.2576,
+      "yy": -0.002414,
+      "zz": -0.04609,
+      "xy": -0.02523,
+      "yz": 0.01874,
+      "zx": 0.1921
+     },
+     "note": "point lies 5.42 mm outside the part, nearest point used"
+    },
+    "foot 30 27 8.2": {
+     "at": [
+      30.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01705,
+      -0.01314,
+      1.019e-05
+     ],
+     "u_total_mm": 0.02153,
+     "von_mises_MPa": 0.5388,
+     "stress_MPa": {
+      "xx": -0.1432,
+      "yy": -0.2969,
+      "zz": -0.07701,
+      "xy": -0.1997,
+      "yz": 0.1747,
+      "zx": 0.1168
+     }
+    },
+    "foot 40 12 10": {
+     "at": [
+      40.0,
+      12.0,
+      10.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.000163,
+      0.0006023,
+      -1.053e-05
+     ],
+     "u_total_mm": 0.0006241,
+     "von_mises_MPa": 0.8305,
+     "stress_MPa": {
+      "xx": 0.2538,
+      "yy": 0.5924,
+      "zz": 1.121,
+      "xy": 0.01271,
+      "yz": 0.1012,
+      "zx": -0.1687
+     }
+    },
+    "foot 40 -12 10": {
+     "at": [
+      40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      8.794e-05,
+      0.0009676,
+      0.000131
+     ],
+     "u_total_mm": 0.0009804,
+     "von_mises_MPa": 0.3888,
+     "stress_MPa": {
+      "xx": -0.004513,
+      "yy": -0.4296,
+      "zz": -0.2927,
+      "xy": 0.01546,
+      "yz": 0.0215,
+      "zx": 0.05117
+     }
+    },
+    "foot 40 12 30": {
+     "at": [
+      40.0,
+      12.0,
+      30.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0171,
+      0.005887,
+      -0.0005896
+     ],
+     "u_total_mm": 0.0181,
+     "von_mises_MPa": 0.8491,
+     "stress_MPa": {
+      "xx": -0.02788,
+      "yy": -0.0782,
+      "zz": -0.8794,
+      "xy": -0.004845,
+      "yz": 0.04704,
+      "zx": -0.09919
+     }
+    },
+    "foot 40 -12 30": {
+     "at": [
+      40.0,
+      -12.0,
+      30.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.004411,
+      0.007034,
+      0.003861
+     ],
+     "u_total_mm": 0.009157,
+     "von_mises_MPa": 0.3371,
+     "stress_MPa": {
+      "xx": -0.01637,
+      "yy": 0.05663,
+      "zz": 0.2923,
+      "xy": 0.003982,
+      "yz": 0.04861,
+      "zx": 0.09727
+     }
+    },
+    "foot 40 28 40": {
+     "at": [
+      40.0,
+      28.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02885,
+      0.008804,
+      -0.008615
+     ],
+     "u_total_mm": 0.03137,
+     "von_mises_MPa": 0.6714,
+     "stress_MPa": {
+      "xx": -0.0554,
+      "yy": -0.1108,
+      "zz": -0.7363,
+      "xy": 0.04166,
+      "yz": -0.05593,
+      "zx": -0.04905
+     },
+     "note": "point lies 0.74 mm outside the part, nearest point used"
+    },
+    "foot 40 -28 40": {
+     "at": [
+      40.0,
+      -28.0,
+      40.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.01301,
+      0.01026,
+      0.01085
+     ],
+     "u_total_mm": 0.01981,
+     "von_mises_MPa": 0.4954,
+     "stress_MPa": {
+      "xx": -0.01398,
+      "yy": 0.03282,
+      "zz": 0.4851,
+      "xy": 0.00911,
+      "yz": -0.0739,
+      "zx": -0.01745
+     },
+     "note": "point lies 0.41 mm outside the part, nearest point used"
+    },
+    "foot 0 -36.0 20": {
+     "at": [
+      0.0,
+      -36.0,
+      20.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.02124,
+      0.001892,
+      0.001118
+     ],
+     "u_total_mm": 0.02135,
+     "von_mises_MPa": 0.7007,
+     "stress_MPa": {
+      "xx": -0.1337,
+      "yy": 0.000101,
+      "zz": -0.004666,
+      "xy": -0.0039,
+      "yz": 0.001061,
+      "zx": 0.3973
+     }
+    },
+    "foot -40 -12 10": {
+     "at": [
+      -40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.0001142,
+      -0.000897,
+      -0.0001282
+     ],
+     "u_total_mm": 0.0009133,
+     "von_mises_MPa": 0.423,
+     "stress_MPa": {
+      "xx": -0.04491,
+      "yy": 0.4022,
+      "zz": 0.1703,
+      "xy": 0.01784,
+      "yz": -0.04617,
+      "zx": 0.08487
+     }
+    },
+    "rail x 15 z 91.2": {
+     "at": [
+      15.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.0007624,
+      0.0105,
+      0.002426
+     ],
+     "u_total_mm": 0.0108,
+     "von_mises_MPa": 12.0,
+     "stress_MPa": {
+      "xx": -11.2,
+      "yy": 0.5127,
+      "zz": -0.1995,
+      "xy": 1.385,
+      "yz": -0.5415,
+      "zx": -1.622
+     }
+    },
+    "rail x 15 z 99.6": {
+     "at": [
+      15.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      0.003912,
+      0.01303,
+      0.002389
+     ],
+     "u_total_mm": 0.01381,
+     "von_mises_MPa": 17.19,
+     "stress_MPa": {
+      "xx": 16.72,
+      "yy": -0.2357,
+      "zz": 0.1387,
+      "xy": -1.325,
+      "yz": -0.5367,
+      "zx": -1.629
+     }
+    },
+    "rail x 55 z 91.2": {
+     "at": [
+      55.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.001429,
+      0.04502,
+      -0.02984
+     ],
+     "u_total_mm": 0.05403,
+     "von_mises_MPa": 6.516,
+     "stress_MPa": {
+      "xx": 4.655,
+      "yy": -0.5781,
+      "zz": 0.1368,
+      "xy": 1.844,
+      "yz": 0.4136,
+      "zx": -1.591
+     }
+    },
+    "rail x 55 z 99.6": {
+     "at": [
+      55.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      0.004657,
+      0.04205,
+      -0.02981
+     ],
+     "u_total_mm": 0.05176,
+     "von_mises_MPa": 9.789,
+     "stress_MPa": {
+      "xx": -8.696,
+      "yy": 0.2523,
+      "zz": -0.1552,
+      "xy": -1.975,
+      "yz": 0.4204,
+      "zx": -1.527
+     }
+    },
+    "rail x 74 z 91.2": {
+     "at": [
+      74.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.001152,
+      0.05897,
+      -0.04247
+     ],
+     "u_total_mm": 0.07268,
+     "von_mises_MPa": 0.4055,
+     "stress_MPa": {
+      "xx": -0.0713,
+      "yy": 0.0144,
+      "zz": 0.09301,
+      "xy": -0.08328,
+      "yz": -0.1971,
+      "zx": -0.04764
+     }
+    },
+    "rail x 74 z 99.6": {
+     "at": [
+      74.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      0.004151,
+      0.0556,
+      -0.04246
+     ],
+     "u_total_mm": 0.07009,
+     "von_mises_MPa": 0.2014,
+     "stress_MPa": {
+      "xx": -0.213,
+      "yy": -0.05836,
+      "zz": 0.003977,
+      "xy": 0.02525,
+      "yz": -0.01815,
+      "zx": -0.00888
+     }
+    }
+   },
+   "largest_free_MPa": {
+    "Front Shell": 2.755,
+    "Back Shell": 2.617,
+    "strip +1 +12": 18.02,
+    "strip +1 -12": 16.84,
+    "strip -1 +12": 13.51,
+    "strip -1 -12": 16.79,
+    "rail right": 18.8,
+    "rail left": 19.94,
+    "motor plate": 4.643
+   },
+   "largest_displacement_mm": {
+    "value": 0.07666,
+    "at": [
+     -79.86,
+     -23.85,
+     95.57
+    ]
+   },
+   "strain_energy_mJ": 7.319,
+   "stiffness": {
+    "pad right": {
+     "force_N": 100.0,
+     "moves_mm": 0.0695,
+     "N_per_mm": null
+    },
+    "rack right": {
+     "force_N": 100.0,
+     "moves_mm": 0.001784,
+     "N_per_mm": null
+    },
+    "pad left": {
+     "force_N": 100.0,
+     "moves_mm": 0.08183,
+     "N_per_mm": null
+    },
+    "rack left": {
+     "force_N": 100.0,
+     "moves_mm": -0.006745,
+     "N_per_mm": null
+    }
+   },
+   "reactions": {
+    "supports": {
+     "M4 y 12 right": {
+      "F_N": [
+       32.185,
+       -2.929,
+       57.636
+      ],
+      "M_Nmm": [
+       0.06,
+       132.19,
+       -382.72
+      ],
+      "about": [
+       38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 right": {
+      "F_N": [
+       -24.006,
+       3.473,
+       -78.632
+      ],
+      "M_Nmm": [
+       -0.0,
+       -94.26,
+       -299.92
+      ],
+      "about": [
+       38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "M4 y 12 left": {
+      "F_N": [
+       17.682,
+       -0.261,
+       -56.83
+      ],
+      "M_Nmm": [
+       -0.06,
+       60.48,
+       -257.33
+      ],
+      "about": [
+       -38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 left": {
+      "F_N": [
+       -25.861,
+       -0.283,
+       78.655
+      ],
+      "M_Nmm": [
+       0.0,
+       -107.23,
+       -305.12
+      ],
+      "about": [
+       -38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "front ledge on the robot plate": {
+      "F_N": [
+       0.0,
+       0.0,
+       -0.829
+      ],
+      "M_Nmm": [
+       13.33,
+       -1647.22,
+       -0.0
+      ],
+      "about": [
+       10.5,
+       27.41,
+       8.0
+      ]
+     }
+    },
+    "load_sum_N": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "support_sum_N": [
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "rest_N": 1.2e-09,
+    "rest_moment_Nmm": 2.5e-08
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.003015,
+    "widest_gap_mm": 0.006189,
+    "share_that_overlaps": 0.56
+   },
+   "verdict": {
+    "judged_by": "across layers",
+    "found_MPa": 2.111,
+    "allowed_MPa": 8.0,
+    "margin": 3.79,
+    "at": [
+     40.0,
+     23.9,
+     5.1
+    ],
+    "body": "Front Shell",
+    "ok": true,
+    "yield_margin": 14.5
+   }
+  },
+  "both": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 38.49,
+      "at": [
+       40.0,
+       -14.34,
+       9.8
+      ],
+      "body": "strip +1 -12"
+     },
+     {
+      "value": 37.79,
+      "at": [
+       4.6,
+       23.7,
+       95.4
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 33.79,
+      "at": [
+       -15.5,
+       23.7,
+       95.39
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 32.55,
+      "at": [
+       40.0,
+       14.34,
+       9.8
+      ],
+      "body": "strip +1 +12"
+     }
+    ],
+    "support": [
+     {
+      "value": 99.05,
+      "at": [
+       37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip +1 +12"
+     },
+     {
+      "value": 79.05,
+      "at": [
+       -37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip -1 +12"
+     },
+     {
+      "value": 48.93,
+      "at": [
+       37.0,
+       -14.1,
+       5.58
+      ],
+      "body": "strip +1 -12"
+     },
+     {
+      "value": 46.9,
+      "at": [
+       -40.0,
+       -14.1,
+       5.58
+      ],
+      "body": "strip -1 -12"
+     }
+    ],
+    "corner": [
+     {
+      "value": 51.57,
+      "at": [
+       26.5,
+       29.4,
+       73.5
+      ],
+      "body": "motor plate"
+     },
+     {
+      "value": 37.05,
+      "at": [
+       -12.3,
+       24.0,
+       73.5
+      ],
+      "body": "motor plate"
+     },
+     {
+      "value": 36.44,
+      "at": [
+       37.0,
+       -14.34,
+       0.4
+      ],
+      "body": "strip +1 -12"
+     },
+     {
+      "value": 31.95,
+      "at": [
+       6.47,
+       28.57,
+       90.9
+      ],
+      "body": "rail right"
+     }
+    ]
+   },
+   "used": {
+    "along layers": {
+     "free": [
+      {
+       "share": 0.3758,
+       "MPa": 6.013,
+       "allowed_MPa": 16.0,
+       "at": [
+        -29.64,
+        24.0,
+        76.74
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.3285,
+       "MPa": 5.257,
+       "allowed_MPa": 16.0,
+       "at": [
+        29.64,
+        24.0,
+        76.74
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.3153,
+       "MPa": 5.045,
+       "allowed_MPa": 16.0,
+       "at": [
+        78.81,
+        23.56,
+        83.93
+       ],
+       "body": "Front Shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.3625,
+       "MPa": 5.8,
+       "allowed_MPa": 16.0,
+       "at": [
+        33.0,
+        27.74,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2396,
+       "MPa": 3.834,
+       "allowed_MPa": 16.0,
+       "at": [
+        5.1,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2255,
+       "MPa": 3.609,
+       "allowed_MPa": 16.0,
+       "at": [
+        19.07,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.7014,
+       "MPa": 11.22,
+       "allowed_MPa": 16.0,
+       "at": [
+        39.64,
+        0.0,
+        58.92
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.6064,
+       "MPa": 9.703,
+       "allowed_MPa": 16.0,
+       "at": [
+        49.17,
+        24.0,
+        74.7
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.5389,
+       "MPa": 8.623,
+       "allowed_MPa": 16.0,
+       "at": [
+        -40.63,
+        24.0,
+        74.7
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ]
+    },
+    "across layers": {
+     "free": [
+      {
+       "share": 0.7769,
+       "MPa": 6.215,
+       "allowed_MPa": 8.0,
+       "at": [
+        78.45,
+        22.7,
+        83.0
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.4759,
+       "MPa": 3.807,
+       "allowed_MPa": 8.0,
+       "at": [
+        40.0,
+        23.9,
+        5.1
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.397,
+       "MPa": 3.176,
+       "allowed_MPa": 8.0,
+       "at": [
+        37.71,
+        28.27,
+        84.77
+       ],
+       "body": "Front Shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.3906,
+       "MPa": 3.125,
+       "allowed_MPa": 8.0,
+       "at": [
+        -35.4,
+        24.3,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.3478,
+       "MPa": 2.782,
+       "allowed_MPa": 8.0,
+       "at": [
+        33.0,
+        25.5,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.2269,
+       "MPa": 1.815,
+       "allowed_MPa": 8.0,
+       "at": [
+        18.2,
+        29.5,
+        10.5
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.9771,
+       "MPa": 7.817,
+       "allowed_MPa": 8.0,
+       "at": [
+        -75.0,
+        30.2,
+        90.9
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.7624,
+       "MPa": 6.099,
+       "allowed_MPa": 8.0,
+       "at": [
+        75.5,
+        23.12,
+        83.33
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.7027,
+       "MPa": 5.621,
+       "allowed_MPa": 8.0,
+       "at": [
+        37.75,
+        23.65,
+        73.85
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ]
+    },
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.3436,
+       "MPa": 37.79,
+       "allowed_MPa": 110.0,
+       "at": [
+        4.6,
+        23.7,
+        95.4
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.3072,
+       "MPa": 33.79,
+       "allowed_MPa": 110.0,
+       "at": [
+        -15.5,
+        23.7,
+        95.39
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.2961,
+       "MPa": 38.49,
+       "allowed_MPa": 130.0,
+       "at": [
+        40.0,
+        -14.34,
+        9.8
+       ],
+       "body": "strip +1 -12",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.7619,
+       "MPa": 99.05,
+       "allowed_MPa": 130.0,
+       "at": [
+        37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip +1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.6081,
+       "MPa": 79.05,
+       "allowed_MPa": 130.0,
+       "at": [
+        -37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip -1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.3764,
+       "MPa": 48.93,
+       "allowed_MPa": 130.0,
+       "at": [
+        37.0,
+        -14.1,
+        5.58
+       ],
+       "body": "strip +1 -12",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.3967,
+       "MPa": 51.57,
+       "allowed_MPa": 130.0,
+       "at": [
+        26.5,
+        29.4,
+        73.5
+       ],
+       "body": "motor plate",
+       "rim": false
+      },
+      {
+       "share": 0.2904,
+       "MPa": 31.95,
+       "allowed_MPa": 110.0,
+       "at": [
+        6.47,
+        28.57,
+        90.9
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.285,
+       "MPa": 37.05,
+       "allowed_MPa": 130.0,
+       "at": [
+        -12.3,
+        24.0,
+        73.5
+       ],
+       "body": "motor plate",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {
+    "x 0 z 5": {
+     "at": [
+      0.0,
+      36.0,
+      5.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.05195,
+      -0.04603,
+      -0.01442
+     ],
+     "u_total_mm": 0.07089,
+     "von_mises_MPa": 0.9054,
+     "stress_MPa": {
+      "xx": -0.7531,
+      "yy": -0.04219,
+      "zz": 0.01558,
+      "xy": 0.1025,
+      "yz": 0.00925,
+      "zx": -0.2817
+     }
+    },
+    "x 0 z 40": {
+     "at": [
+      0.0,
+      36.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0495,
+      -0.001087,
+      -0.01374
+     ],
+     "u_total_mm": 0.05139,
+     "von_mises_MPa": 0.9141,
+     "stress_MPa": {
+      "xx": -0.8315,
+      "yy": -0.000662,
+      "zz": -0.5384,
+      "xy": -0.003812,
+      "yz": 0.002318,
+      "zx": -0.3177
+     }
+    },
+    "x 0 z 72": {
+     "at": [
+      0.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.039,
+      0.05,
+      -0.01833
+     ],
+     "u_total_mm": 0.06601,
+     "von_mises_MPa": 1.288,
+     "stress_MPa": {
+      "xx": -1.001,
+      "yy": 0.009176,
+      "zz": -1.363,
+      "xy": -0.02907,
+      "yz": -0.01862,
+      "zx": -0.2154
+     }
+    },
+    "x 0 z 84": {
+     "at": [
+      0.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03453,
+      0.09157,
+      -0.02194
+     ],
+     "u_total_mm": 0.1003,
+     "von_mises_MPa": 1.811,
+     "stress_MPa": {
+      "xx": -0.9454,
+      "yy": -0.00305,
+      "zz": -1.955,
+      "xy": 0.006495,
+      "yz": -0.08427,
+      "zx": -0.3653
+     }
+    },
+    "x 0 z 95": {
+     "at": [
+      0.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0311,
+      0.1495,
+      -0.02825
+     ],
+     "u_total_mm": 0.1553,
+     "von_mises_MPa": 1.462,
+     "stress_MPa": {
+      "xx": -0.3328,
+      "yy": -0.05385,
+      "zz": -1.204,
+      "xy": 0.005115,
+      "yz": 0.356,
+      "zx": -0.4753
+     }
+    },
+    "x 0 z 105": {
+     "at": [
+      0.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02752,
+      0.2123,
+      -0.02752
+     ],
+     "u_total_mm": 0.2158,
+     "von_mises_MPa": 0.6223,
+     "stress_MPa": {
+      "xx": 0.5676,
+      "yy": 0.01251,
+      "zz": 0.06674,
+      "xy": 0.06365,
+      "yz": -0.03271,
+      "zx": -0.1741
+     },
+     "note": "point lies 0.27 mm outside the part, nearest point used"
+    },
+    "x 40 z 72": {
+     "at": [
+      40.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04415,
+      0.1049,
+      -0.04631
+     ],
+     "u_total_mm": 0.1229,
+     "von_mises_MPa": 2.346,
+     "stress_MPa": {
+      "xx": -0.5741,
+      "yy": 0.01133,
+      "zz": -2.293,
+      "xy": -0.02242,
+      "yz": -0.01738,
+      "zx": -0.6322
+     }
+    },
+    "x 40 z 84": {
+     "at": [
+      40.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03752,
+      0.1535,
+      -0.05378
+     ],
+     "u_total_mm": 0.1669,
+     "von_mises_MPa": 2.428,
+     "stress_MPa": {
+      "xx": -0.7917,
+      "yy": 0.0006778,
+      "zz": -2.61,
+      "xy": 0.004891,
+      "yz": -0.03765,
+      "zx": -0.4146
+     }
+    },
+    "x 40 z 95": {
+     "at": [
+      40.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0297,
+      0.222,
+      -0.06081
+     ],
+     "u_total_mm": 0.232,
+     "von_mises_MPa": 1.107,
+     "stress_MPa": {
+      "xx": -0.1138,
+      "yy": -0.06168,
+      "zz": -1.059,
+      "xy": 0.0006691,
+      "yz": 0.1971,
+      "zx": -0.2344
+     }
+    },
+    "x 40 z 105": {
+     "at": [
+      40.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02095,
+      0.2906,
+      -0.05994
+     ],
+     "u_total_mm": 0.2975,
+     "von_mises_MPa": 0.478,
+     "stress_MPa": {
+      "xx": 0.5191,
+      "yy": 0.01387,
+      "zz": 0.1155,
+      "xy": 0.01582,
+      "yz": -0.04377,
+      "zx": -0.05097
+     },
+     "note": "point lies 0.33 mm outside the part, nearest point used"
+    },
+    "x 70 z 76": {
+     "at": [
+      70.0,
+      36.0,
+      76.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03831,
+      0.1538,
+      -0.07807
+     ],
+     "u_total_mm": 0.1767,
+     "von_mises_MPa": 2.416,
+     "stress_MPa": {
+      "xx": 0.08798,
+      "yy": -0.003035,
+      "zz": -2.244,
+      "xy": 0.0117,
+      "yz": 0.006118,
+      "zx": -0.4479
+     }
+    },
+    "x 70 z 84": {
+     "at": [
+      70.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03348,
+      0.1953,
+      -0.08349
+     ],
+     "u_total_mm": 0.2151,
+     "von_mises_MPa": 2.522,
+     "stress_MPa": {
+      "xx": 0.1217,
+      "yy": -0.002331,
+      "zz": -2.315,
+      "xy": 0.003167,
+      "yz": -0.0108,
+      "zx": -0.4871
+     }
+    },
+    "x 70 z 95": {
+     "at": [
+      70.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02563,
+      0.268,
+      -0.08967
+     ],
+     "u_total_mm": 0.2837,
+     "von_mises_MPa": 1.202,
+     "stress_MPa": {
+      "xx": 0.3654,
+      "yy": 0.02443,
+      "zz": -0.9212,
+      "xy": -0.005071,
+      "yz": 0.06606,
+      "zx": -0.1808
+     }
+    },
+    "x 70 z 104": {
+     "at": [
+      70.0,
+      36.0,
+      104.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.01802,
+      0.3297,
+      -0.08719
+     ],
+     "u_total_mm": 0.3415,
+     "von_mises_MPa": 0.4237,
+     "stress_MPa": {
+      "xx": 0.4217,
+      "yy": 0.0312,
+      "zz": 0.09655,
+      "xy": -0.05077,
+      "yz": -0.03619,
+      "zx": -0.1105
+     },
+     "note": "point lies 0.55 mm outside the part, nearest point used"
+    },
+    "foot 0 36.0 20": {
+     "at": [
+      0.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.05163,
+      -0.0222,
+      -0.01323
+     ],
+     "u_total_mm": 0.05774,
+     "von_mises_MPa": 1.035,
+     "stress_MPa": {
+      "xx": -0.8477,
+      "yy": -0.005241,
+      "zz": -0.2049,
+      "xy": 0.01812,
+      "yz": -0.002665,
+      "zx": -0.404
+     }
+    },
+    "foot 30 36.0 20": {
+     "at": [
+      30.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0556,
+      -0.003115,
+      -0.02377
+     ],
+     "u_total_mm": 0.06055,
+     "von_mises_MPa": 1.016,
+     "stress_MPa": {
+      "xx": -0.258,
+      "yy": 0.0004586,
+      "zz": -1.115,
+      "xy": 0.009119,
+      "yz": 0.009851,
+      "zx": -0.0566
+     }
+    },
+    "foot 0 27 8.2": {
+     "at": [
+      0.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.05848,
+      -0.05058,
+      -0.0008764
+     ],
+     "u_total_mm": 0.07732,
+     "von_mises_MPa": 0.9472,
+     "stress_MPa": {
+      "xx": 0.8385,
+      "yy": 0.01556,
+      "zz": 0.007673,
+      "xy": -0.0494,
+      "yz": -0.03255,
+      "zx": 0.2601
+     },
+     "note": "point lies 5.42 mm outside the part, nearest point used"
+    },
+    "foot 30 27 8.2": {
+     "at": [
+      30.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02774,
+      -0.02312,
+      3.964e-05
+     ],
+     "u_total_mm": 0.03611,
+     "von_mises_MPa": 1.382,
+     "stress_MPa": {
+      "xx": -0.676,
+      "yy": -0.9745,
+      "zz": -0.1506,
+      "xy": -0.2987,
+      "yz": 0.5368,
+      "zx": 0.2923
+     }
+    },
+    "foot 40 12 10": {
+     "at": [
+      40.0,
+      12.0,
+      10.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0001798,
+      0.001399,
+      -0.0001244
+     ],
+     "u_total_mm": 0.001416,
+     "von_mises_MPa": 1.47,
+     "stress_MPa": {
+      "xx": 0.3837,
+      "yy": 1.053,
+      "zz": 1.758,
+      "xy": 0.01927,
+      "yz": 0.4515,
+      "zx": -0.2093
+     }
+    },
+    "foot 40 -12 10": {
+     "at": [
+      40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.0004151,
+      0.003237,
+      0.0002992
+     ],
+     "u_total_mm": 0.003277,
+     "von_mises_MPa": 1.183,
+     "stress_MPa": {
+      "xx": -0.003273,
+      "yy": -1.095,
+      "zz": -0.7684,
+      "xy": 0.02408,
+      "yz": 0.3732,
+      "zx": 0.1136
+     }
+    },
+    "foot 40 12 30": {
+     "at": [
+      40.0,
+      12.0,
+      30.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02093,
+      0.0268,
+      0.001332
+     ],
+     "u_total_mm": 0.03403,
+     "von_mises_MPa": 0.9173,
+     "stress_MPa": {
+      "xx": -0.01909,
+      "yy": -0.3445,
+      "zz": -0.8068,
+      "xy": 0.03823,
+      "yz": 0.3331,
+      "zx": -0.1066
+     }
+    },
+    "foot 40 -12 30": {
+     "at": [
+      40.0,
+      -12.0,
+      30.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.0153,
+      0.03379,
+      0.01052
+     ],
+     "u_total_mm": 0.03856,
+     "von_mises_MPa": 1.181,
+     "stress_MPa": {
+      "xx": -0.05244,
+      "yy": 0.3695,
+      "zz": 0.8455,
+      "xy": 0.06087,
+      "yz": 0.439,
+      "zx": 0.2578
+     }
+    },
+    "foot 40 28 40": {
+     "at": [
+      40.0,
+      28.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04622,
+      0.03776,
+      -0.01963
+     ],
+     "u_total_mm": 0.06283,
+     "von_mises_MPa": 0.8749,
+     "stress_MPa": {
+      "xx": -0.08643,
+      "yy": -0.285,
+      "zz": -1.015,
+      "xy": 0.02218,
+      "yz": -0.08347,
+      "zx": -0.09164
+     },
+     "note": "point lies 0.74 mm outside the part, nearest point used"
+    },
+    "foot 40 -28 40": {
+     "at": [
+      40.0,
+      -28.0,
+      40.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.02781,
+      0.0462,
+      0.03006
+     ],
+     "u_total_mm": 0.06174,
+     "von_mises_MPa": 0.8815,
+     "stress_MPa": {
+      "xx": 0.00309,
+      "yy": 0.04206,
+      "zz": 0.8931,
+      "xy": 0.06074,
+      "yz": -0.04573,
+      "zx": -0.01586
+     },
+     "note": "point lies 0.41 mm outside the part, nearest point used"
+    },
+    "foot 0 -36.0 20": {
+     "at": [
+      0.0,
+      -36.0,
+      20.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.03506,
+      0.01841,
+      0.02365
+     ],
+     "u_total_mm": 0.04613,
+     "von_mises_MPa": 1.061,
+     "stress_MPa": {
+      "xx": -0.09108,
+      "yy": 0.000823,
+      "zz": -0.0723,
+      "xy": -0.006202,
+      "yz": 0.00261,
+      "zx": 0.6107
+     }
+    },
+    "foot -40 -12 10": {
+     "at": [
+      -40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      -0.0001079,
+      0.0001597,
+      -1.175e-05
+     ],
+     "u_total_mm": 0.0001931,
+     "von_mises_MPa": 0.5897,
+     "stress_MPa": {
+      "xx": 0.2087,
+      "yy": 0.3747,
+      "zz": 0.7973,
+      "xy": 0.03919,
+      "yz": 0.09456,
+      "zx": 0.1154
+     }
+    },
+    "rail x 15 z 91.2": {
+     "at": [
+      15.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01084,
+      0.148,
+      0.0474
+     ],
+     "u_total_mm": 0.1558,
+     "von_mises_MPa": 20.3,
+     "stress_MPa": {
+      "xx": -14.95,
+      "yy": 6.836,
+      "zz": 0.357,
+      "xy": -1.552,
+      "yz": -1.567,
+      "zx": 2.717
+     }
+    },
+    "rail x 15 z 99.6": {
+     "at": [
+      15.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.005861,
+      0.211,
+      0.04737
+     ],
+     "u_total_mm": 0.2163,
+     "von_mises_MPa": 23.77,
+     "stress_MPa": {
+      "xx": 18.85,
+      "yy": -6.431,
+      "zz": -0.5209,
+      "xy": 1.703,
+      "yz": -1.588,
+      "zx": 2.831
+     }
+    },
+    "rail x 55 z 91.2": {
+     "at": [
+      55.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01323,
+      0.2178,
+      0.01267
+     ],
+     "u_total_mm": 0.2185,
+     "von_mises_MPa": 9.762,
+     "stress_MPa": {
+      "xx": -5.937,
+      "yy": 5.123,
+      "zz": 0.5171,
+      "xy": 0.6936,
+      "yz": -0.2523,
+      "zx": -0.5925
+     }
+    },
+    "rail x 55 z 99.6": {
+     "at": [
+      55.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.005149,
+      0.2818,
+      0.0128
+     ],
+     "u_total_mm": 0.2822,
+     "von_mises_MPa": 13.23,
+     "stress_MPa": {
+      "xx": -15.68,
+      "yy": -6.252,
+      "zz": -0.7234,
+      "xy": -0.736,
+      "yz": -0.5013,
+      "zx": -0.5934
+     }
+    },
+    "rail x 74 z 91.2": {
+     "at": [
+      74.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01367,
+      0.245,
+      -0.005358
+     ],
+     "u_total_mm": 0.2455,
+     "von_mises_MPa": 0.6184,
+     "stress_MPa": {
+      "xx": -0.5444,
+      "yy": 0.03023,
+      "zz": -0.005349,
+      "xy": 0.01505,
+      "yz": -0.06068,
+      "zx": -0.141
+     }
+    },
+    "rail x 74 z 99.6": {
+     "at": [
+      74.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.005875,
+      0.3082,
+      -0.005355
+     ],
+     "u_total_mm": 0.3083,
+     "von_mises_MPa": 0.4831,
+     "stress_MPa": {
+      "xx": -0.1336,
+      "yy": 0.1392,
+      "zz": 0.1049,
+      "xy": -0.04123,
+      "yz": 0.02909,
+      "zx": -0.2306
+     }
+    }
+   },
+   "largest_free_MPa": {
+    "Front Shell": 6.165,
+    "Back Shell": 5.027,
+    "strip +1 +12": 32.55,
+    "strip +1 -12": 38.49,
+    "strip -1 +12": 20.74,
+    "strip -1 -12": 19.46,
+    "rail right": 37.79,
+    "rail left": 19.5,
+    "motor plate": 11.34
+   },
+   "largest_displacement_mm": {
+    "value": 0.3694,
+    "at": [
+     67.05,
+     14.86,
+     109.21
+    ]
+   },
+   "strain_energy_mJ": 29.64,
+   "stiffness": {},
+   "reactions": {
+    "supports": {
+     "M4 y 12 right": {
+      "F_N": [
+       44.84,
+       -26.29,
+       126.605
+      ],
+      "M_Nmm": [
+       0.29,
+       165.12,
+       -597.32
+      ],
+      "about": [
+       38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 right": {
+      "F_N": [
+       -41.724,
+       -27.154,
+       -226.635
+      ],
+      "M_Nmm": [
+       0.0,
+       -253.7,
+       -471.42
+      ],
+      "about": [
+       38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "M4 y 12 left": {
+      "F_N": [
+       35.073,
+       4.531,
+       -3.487
+      ],
+      "M_Nmm": [
+       -0.03,
+       117.16,
+       -478.72
+      ],
+      "about": [
+       -38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 left": {
+      "F_N": [
+       -38.189,
+       -1.087,
+       -23.179
+      ],
+      "M_Nmm": [
+       0.0,
+       -64.06,
+       -494.24
+      ],
+      "about": [
+       -38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "front ledge on the robot plate": {
+      "F_N": [
+       -0.0,
+       -0.0,
+       126.696
+      ],
+      "M_Nmm": [
+       222.19,
+       -1457.61,
+       -0.0
+      ],
+      "about": [
+       10.5,
+       27.41,
+       8.0
+      ]
+     }
+    },
+    "load_sum_N": [
+     0.0,
+     50.0,
+     0.0
+    ],
+    "support_sum_N": [
+     -0.0,
+     -50.0,
+     0.0
+    ],
+    "rest_N": 2.1e-09,
+    "rest_moment_Nmm": 1.8e-08
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.01317,
+    "widest_gap_mm": 0.02988,
+    "share_that_overlaps": 0.55
+   },
+   "verdict": {
+    "judged_by": "across layers",
+    "found_MPa": 6.215,
+    "allowed_MPa": 8.0,
+    "margin": 1.29,
+    "at": [
+     78.45,
+     22.7,
+     83.0
+    ],
+    "body": "Front Shell",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 6.49,
+    "look_at": "across layers reaches 7.817 MPa next to a sharp inside corner at [-75.0, 30.2, 90.9]: this number depends on the mesh, add a radius or judge it by hand"
+   }
+  },
+  "100 N sideways": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 65.57,
+      "at": [
+       4.6,
+       23.7,
+       95.4
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 57.24,
+      "at": [
+       -15.5,
+       23.7,
+       95.39
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 46.85,
+      "at": [
+       -28.45,
+       23.7,
+       95.4
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 43.36,
+      "at": [
+       40.0,
+       -14.34,
+       9.8
+      ],
+      "body": "strip +1 -12"
+     }
+    ],
+    "support": [
+     {
+      "value": 70.69,
+      "at": [
+       -37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip -1 +12"
+     },
+     {
+      "value": 70.21,
+      "at": [
+       37.0,
+       14.1,
+       5.58
+      ],
+      "body": "strip +1 +12"
+     },
+     {
+      "value": 40.86,
+      "at": [
+       39.25,
+       -13.15,
+       9.8
+      ],
+      "body": "strip +1 -12"
+     },
+     {
+      "value": 37.16,
+      "at": [
+       -40.0,
+       -14.1,
+       5.58
+      ],
+      "body": "strip -1 -12"
+     }
+    ],
+    "corner": [
+     {
+      "value": 60.88,
+      "at": [
+       5.03,
+       30.2,
+       95.41
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 56.38,
+      "at": [
+       -14.43,
+       30.2,
+       95.64
+      ],
+      "body": "rail right"
+     },
+     {
+      "value": 55.34,
+      "at": [
+       26.5,
+       29.4,
+       73.5
+      ],
+      "body": "motor plate"
+     },
+     {
+      "value": 47.49,
+      "at": [
+       -75.0,
+       30.2,
+       99.9
+      ],
+      "body": "rail right"
+     }
+    ]
+   },
+   "used": {
+    "along layers": {
+     "free": [
+      {
+       "share": 0.7774,
+       "MPa": 12.44,
+       "allowed_MPa": 16.0,
+       "at": [
+        80.0,
+        23.85,
+        85.1
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.6203,
+       "MPa": 9.925,
+       "allowed_MPa": 16.0,
+       "at": [
+        39.6,
+        28.6,
+        85.6
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.6175,
+       "MPa": 9.88,
+       "allowed_MPa": 16.0,
+       "at": [
+        29.64,
+        24.0,
+        76.74
+       ],
+       "body": "Front Shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.8567,
+       "MPa": 13.71,
+       "allowed_MPa": 16.0,
+       "at": [
+        -4.8,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.4405,
+       "MPa": 7.049,
+       "allowed_MPa": 16.0,
+       "at": [
+        33.0,
+        27.74,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.3725,
+       "MPa": 5.96,
+       "allowed_MPa": 16.0,
+       "at": [
+        7.57,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 1.31,
+       "MPa": 20.96,
+       "allowed_MPa": 16.0,
+       "at": [
+        49.17,
+        24.0,
+        74.7
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 1.144,
+       "MPa": 18.31,
+       "allowed_MPa": 16.0,
+       "at": [
+        39.64,
+        0.0,
+        58.92
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.9798,
+       "MPa": 15.68,
+       "allowed_MPa": 16.0,
+       "at": [
+        70.77,
+        -0.0,
+        70.7
+       ],
+       "body": "Back Shell",
+       "rim": false
+      }
+     ]
+    },
+    "across layers": {
+     "free": [
+      {
+       "share": 1.746,
+       "MPa": 13.96,
+       "allowed_MPa": 8.0,
+       "at": [
+        78.45,
+        22.7,
+        83.0
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.8954,
+       "MPa": 7.163,
+       "allowed_MPa": 8.0,
+       "at": [
+        37.71,
+        28.27,
+        84.77
+       ],
+       "body": "Front Shell",
+       "rim": true
+      },
+      {
+       "share": 0.7501,
+       "MPa": 6.001,
+       "allowed_MPa": 8.0,
+       "at": [
+        51.53,
+        28.25,
+        84.75
+       ],
+       "body": "Front Shell",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.6193,
+       "MPa": 4.954,
+       "allowed_MPa": 8.0,
+       "at": [
+        -30.85,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.4283,
+       "MPa": 3.427,
+       "allowed_MPa": 8.0,
+       "at": [
+        26.7,
+        29.62,
+        9.38
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 0.3097,
+       "MPa": 2.478,
+       "allowed_MPa": 8.0,
+       "at": [
+        -4.8,
+        28.9,
+        8.0
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 1.899,
+       "MPa": 15.2,
+       "allowed_MPa": 8.0,
+       "at": [
+        75.5,
+        23.12,
+        83.33
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 1.717,
+       "MPa": 13.74,
+       "allowed_MPa": 8.0,
+       "at": [
+        37.75,
+        23.65,
+        73.85
+       ],
+       "body": "Front Shell",
+       "rim": false
+      },
+      {
+       "share": 1.539,
+       "MPa": 12.32,
+       "allowed_MPa": 8.0,
+       "at": [
+        -75.0,
+        30.2,
+        90.9
+       ],
+       "body": "Front Shell",
+       "rim": false
+      }
+     ]
+    },
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.5961,
+       "MPa": 65.57,
+       "allowed_MPa": 110.0,
+       "at": [
+        4.6,
+        23.7,
+        95.4
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.5203,
+       "MPa": 57.24,
+       "allowed_MPa": 110.0,
+       "at": [
+        -15.5,
+        23.7,
+        95.39
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.4259,
+       "MPa": 46.85,
+       "allowed_MPa": 110.0,
+       "at": [
+        -28.45,
+        23.7,
+        95.4
+       ],
+       "body": "rail right",
+       "rim": false
+      }
+     ],
+     "support": [
+      {
+       "share": 0.5438,
+       "MPa": 70.69,
+       "allowed_MPa": 130.0,
+       "at": [
+        -37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip -1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.54,
+       "MPa": 70.21,
+       "allowed_MPa": 130.0,
+       "at": [
+        37.0,
+        14.1,
+        5.58
+       ],
+       "body": "strip +1 +12",
+       "rim": false
+      },
+      {
+       "share": 0.3143,
+       "MPa": 40.86,
+       "allowed_MPa": 130.0,
+       "at": [
+        39.25,
+        -13.15,
+        9.8
+       ],
+       "body": "strip +1 -12",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.5534,
+       "MPa": 60.88,
+       "allowed_MPa": 110.0,
+       "at": [
+        5.03,
+        30.2,
+        95.41
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.5126,
+       "MPa": 56.38,
+       "allowed_MPa": 110.0,
+       "at": [
+        -14.43,
+        30.2,
+        95.64
+       ],
+       "body": "rail right",
+       "rim": false
+      },
+      {
+       "share": 0.4318,
+       "MPa": 47.49,
+       "allowed_MPa": 110.0,
+       "at": [
+        -75.0,
+        30.2,
+        99.9
+       ],
+       "body": "rail right",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {
+    "x 0 z 5": {
+     "at": [
+      0.0,
+      36.0,
+      5.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04482,
+      -0.06961,
+      -0.0289
+     ],
+     "u_total_mm": 0.08769,
+     "von_mises_MPa": 1.153,
+     "stress_MPa": {
+      "xx": -1.143,
+      "yy": -0.05446,
+      "zz": -0.01693,
+      "xy": 0.1514,
+      "yz": 0.02191,
+      "zx": -0.1035
+     }
+    },
+    "x 0 z 40": {
+     "at": [
+      0.0,
+      36.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04678,
+      0.00786,
+      -0.02995
+     ],
+     "u_total_mm": 0.0561,
+     "von_mises_MPa": 1.207,
+     "stress_MPa": {
+      "xx": -0.8549,
+      "yy": 0.002671,
+      "zz": -1.292,
+      "xy": -0.001627,
+      "yz": -0.001141,
+      "zx": -0.2274
+     }
+    },
+    "x 0 z 72": {
+     "at": [
+      0.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04467,
+      0.1012,
+      -0.04546
+     ],
+     "u_total_mm": 0.1196,
+     "von_mises_MPa": 2.938,
+     "stress_MPa": {
+      "xx": -1.549,
+      "yy": 0.005027,
+      "zz": -3.312,
+      "xy": -0.03255,
+      "yz": -0.0296,
+      "zx": -0.3467
+     }
+    },
+    "x 0 z 84": {
+     "at": [
+      0.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04455,
+      0.1854,
+      -0.05457
+     ],
+     "u_total_mm": 0.1983,
+     "von_mises_MPa": 3.623,
+     "stress_MPa": {
+      "xx": -1.454,
+      "yy": -0.006696,
+      "zz": -3.932,
+      "xy": 0.01178,
+      "yz": -0.1355,
+      "zx": -0.6458
+     }
+    },
+    "x 0 z 95": {
+     "at": [
+      0.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04615,
+      0.2986,
+      -0.06685
+     ],
+     "u_total_mm": 0.3095,
+     "von_mises_MPa": 2.809,
+     "stress_MPa": {
+      "xx": -0.6232,
+      "yy": -0.08303,
+      "zz": -2.259,
+      "xy": 0.0002163,
+      "yz": 0.6391,
+      "zx": -0.9689
+     }
+    },
+    "x 0 z 105": {
+     "at": [
+      0.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04659,
+      0.4183,
+      -0.06508
+     ],
+     "u_total_mm": 0.4259,
+     "von_mises_MPa": 0.7684,
+     "stress_MPa": {
+      "xx": 0.5,
+      "yy": 0.0275,
+      "zz": 0.1352,
+      "xy": 0.1235,
+      "yz": -0.0701,
+      "zx": -0.3396
+     },
+     "note": "point lies 0.27 mm outside the part, nearest point used"
+    },
+    "x 40 z 72": {
+     "at": [
+      40.0,
+      36.0,
+      72.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04808,
+      0.1587,
+      -0.05896
+     ],
+     "u_total_mm": 0.176,
+     "von_mises_MPa": 4.074,
+     "stress_MPa": {
+      "xx": -1.315,
+      "yy": 0.03012,
+      "zz": -4.422,
+      "xy": -0.04966,
+      "yz": -0.006794,
+      "zx": -0.5628
+     }
+    },
+    "x 40 z 84": {
+     "at": [
+      40.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04596,
+      0.2464,
+      -0.07336
+     ],
+     "u_total_mm": 0.2611,
+     "von_mises_MPa": 4.879,
+     "stress_MPa": {
+      "xx": -1.947,
+      "yy": 0.001048,
+      "zz": -5.51,
+      "xy": 0.005007,
+      "yz": -0.09736,
+      "zx": -0.3416
+     }
+    },
+    "x 40 z 95": {
+     "at": [
+      40.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04332,
+      0.3802,
+      -0.08889
+     ],
+     "u_total_mm": 0.3928,
+     "von_mises_MPa": 2.446,
+     "stress_MPa": {
+      "xx": -0.4761,
+      "yy": -0.1408,
+      "zz": -2.404,
+      "xy": 0.01128,
+      "yz": 0.4765,
+      "zx": -0.5252
+     }
+    },
+    "x 40 z 105": {
+     "at": [
+      40.0,
+      36.0,
+      105.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03981,
+      0.5181,
+      -0.08677
+     ],
+     "u_total_mm": 0.5268,
+     "von_mises_MPa": 0.8132,
+     "stress_MPa": {
+      "xx": 0.8476,
+      "yy": 0.03251,
+      "zz": 0.2828,
+      "xy": 0.05605,
+      "yz": -0.105,
+      "zx": -0.1786
+     },
+     "note": "point lies 0.33 mm outside the part, nearest point used"
+    },
+    "x 70 z 76": {
+     "at": [
+      70.0,
+      36.0,
+      76.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04224,
+      0.2162,
+      -0.07957
+     ],
+     "u_total_mm": 0.2343,
+     "von_mises_MPa": 4.41,
+     "stress_MPa": {
+      "xx": 0.1606,
+      "yy": -0.002646,
+      "zz": -4.238,
+      "xy": 0.02968,
+      "yz": -0.01748,
+      "zx": -0.5139
+     }
+    },
+    "x 70 z 84": {
+     "at": [
+      70.0,
+      36.0,
+      84.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04074,
+      0.2871,
+      -0.09054
+     ],
+     "u_total_mm": 0.3038,
+     "von_mises_MPa": 5.284,
+     "stress_MPa": {
+      "xx": -0.1663,
+      "yy": -0.003401,
+      "zz": -5.241,
+      "xy": 0.0155,
+      "yz": -0.07673,
+      "zx": -0.6581
+     }
+    },
+    "x 70 z 95": {
+     "at": [
+      70.0,
+      36.0,
+      95.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03633,
+      0.4266,
+      -0.1064
+     ],
+     "u_total_mm": 0.4412,
+     "von_mises_MPa": 3.019,
+     "stress_MPa": {
+      "xx": 0.4833,
+      "yy": 0.06209,
+      "zz": -2.692,
+      "xy": -0.02938,
+      "yz": 0.2034,
+      "zx": -0.1473
+     }
+    },
+    "x 70 z 104": {
+     "at": [
+      70.0,
+      36.0,
+      104.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03188,
+      0.5543,
+      -0.1018
+     ],
+     "u_total_mm": 0.5645,
+     "von_mises_MPa": 1.167,
+     "stress_MPa": {
+      "xx": 1.223,
+      "yy": 0.1212,
+      "zz": 0.3239,
+      "xy": -0.1883,
+      "yz": -0.1457,
+      "zx": -0.231
+     },
+     "note": "point lies 0.55 mm outside the part, nearest point used"
+    },
+    "foot 0 36.0 20": {
+     "at": [
+      0.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04606,
+      -0.0249,
+      -0.02707
+     ],
+     "u_total_mm": 0.05894,
+     "von_mises_MPa": 0.8634,
+     "stress_MPa": {
+      "xx": -0.9071,
+      "yy": -0.006158,
+      "zz": -0.2847,
+      "xy": 0.02366,
+      "yz": -0.000434,
+      "zx": -0.1874
+     }
+    },
+    "foot 30 36.0 20": {
+     "at": [
+      30.0,
+      36.0,
+      20.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.0482,
+      0.00423,
+      -0.03145
+     ],
+     "u_total_mm": 0.05771,
+     "von_mises_MPa": 1.227,
+     "stress_MPa": {
+      "xx": -0.1373,
+      "yy": 0.001579,
+      "zz": -1.288,
+      "xy": -0.01679,
+      "yz": -0.009449,
+      "zx": -0.009105
+     }
+    },
+    "foot 0 27 8.2": {
+     "at": [
+      0.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.04666,
+      -0.07373,
+      -0.002418
+     ],
+     "u_total_mm": 0.08729,
+     "von_mises_MPa": 1.134,
+     "stress_MPa": {
+      "xx": 1.162,
+      "yy": 0.03595,
+      "zz": 0.1075,
+      "xy": -0.04834,
+      "yz": -0.1026,
+      "zx": 0.1359
+     },
+     "note": "point lies 5.42 mm outside the part, nearest point used"
+    },
+    "foot 30 27 8.2": {
+     "at": [
+      30.0,
+      27.0,
+      8.2
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.02137,
+      -0.01996,
+      5.891e-05
+     ],
+     "u_total_mm": 0.02924,
+     "von_mises_MPa": 1.804,
+     "stress_MPa": {
+      "xx": -1.066,
+      "yy": -1.355,
+      "zz": -0.1471,
+      "xy": -0.1979,
+      "yz": 0.7243,
+      "zx": 0.3509
+     }
+    },
+    "foot 40 12 10": {
+     "at": [
+      40.0,
+      12.0,
+      10.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -3.349e-05,
+      0.001594,
+      -0.0002277
+     ],
+     "u_total_mm": 0.00161,
+     "von_mises_MPa": 1.512,
+     "stress_MPa": {
+      "xx": 0.2597,
+      "yy": 0.9219,
+      "zz": 1.273,
+      "xy": 0.01313,
+      "yz": 0.7005,
+      "zx": -0.08121
+     }
+    },
+    "foot 40 -12 10": {
+     "at": [
+      40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.0006544,
+      0.004539,
+      0.0003366
+     ],
+     "u_total_mm": 0.004598,
+     "von_mises_MPa": 1.717,
+     "stress_MPa": {
+      "xx": 0.00248,
+      "yy": -1.331,
+      "zz": -0.9514,
+      "xy": 0.01725,
+      "yz": 0.7034,
+      "zx": 0.1249
+     }
+    },
+    "foot 40 12 30": {
+     "at": [
+      40.0,
+      12.0,
+      30.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.007655,
+      0.04182,
+      0.003843
+     ],
+     "u_total_mm": 0.04269,
+     "von_mises_MPa": 1.181,
+     "stress_MPa": {
+      "xx": 0.01759,
+      "yy": -0.5326,
+      "zz": 0.1453,
+      "xy": 0.08614,
+      "yz": 0.5722,
+      "zx": -0.0149
+     }
+    },
+    "foot 40 -12 30": {
+     "at": [
+      40.0,
+      -12.0,
+      30.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.02177,
+      0.05352,
+      0.01332
+     ],
+     "u_total_mm": 0.05929,
+     "von_mises_MPa": 1.797,
+     "stress_MPa": {
+      "xx": -0.07213,
+      "yy": 0.6258,
+      "zz": 1.106,
+      "xy": 0.1138,
+      "yz": 0.7809,
+      "zx": 0.321
+     }
+    },
+    "foot 40 28 40": {
+     "at": [
+      40.0,
+      28.0,
+      40.0
+     ],
+     "body": "Front Shell",
+     "u_mm": [
+      -0.03474,
+      0.05791,
+      -0.02203
+     ],
+     "u_total_mm": 0.07103,
+     "von_mises_MPa": 0.4706,
+     "stress_MPa": {
+      "xx": -0.06206,
+      "yy": -0.3484,
+      "zz": -0.5582,
+      "xy": -0.03895,
+      "yz": -0.05508,
+      "zx": -0.08517
+     },
+     "note": "point lies 0.74 mm outside the part, nearest point used"
+    },
+    "foot 40 -28 40": {
+     "at": [
+      40.0,
+      -28.0,
+      40.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.02961,
+      0.07188,
+      0.03842
+     ],
+     "u_total_mm": 0.08671,
+     "von_mises_MPa": 0.8158,
+     "stress_MPa": {
+      "xx": 0.03414,
+      "yy": 0.01849,
+      "zz": 0.8161,
+      "xy": 0.1033,
+      "yz": 0.05634,
+      "zx": 0.003179
+     },
+     "note": "point lies 0.41 mm outside the part, nearest point used"
+    },
+    "foot 0 -36.0 20": {
+     "at": [
+      0.0,
+      -36.0,
+      20.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      0.02766,
+      0.03304,
+      0.04507
+     ],
+     "u_total_mm": 0.06235,
+     "von_mises_MPa": 0.7639,
+     "stress_MPa": {
+      "xx": 0.08526,
+      "yy": 0.001444,
+      "zz": -0.1353,
+      "xy": -0.004605,
+      "yz": 0.003097,
+      "zx": 0.4267
+     }
+    },
+    "foot -40 -12 10": {
+     "at": [
+      -40.0,
+      -12.0,
+      10.0
+     ],
+     "body": "Back Shell",
+     "u_mm": [
+      -0.0004443,
+      0.002113,
+      0.0002329
+     ],
+     "u_total_mm": 0.002172,
+     "von_mises_MPa": 1.244,
+     "stress_MPa": {
+      "xx": 0.5072,
+      "yy": -0.05492,
+      "zz": 1.254,
+      "xy": 0.0427,
+      "yz": 0.2815,
+      "zx": 0.06113
+     }
+    },
+    "rail x 15 z 91.2": {
+     "at": [
+      15.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.02015,
+      0.275,
+      0.08996
+     ],
+     "u_total_mm": 0.29,
+     "von_mises_MPa": 25.46,
+     "stress_MPa": {
+      "xx": -7.484,
+      "yy": 12.65,
+      "zz": 1.113,
+      "xy": -5.874,
+      "yz": -2.052,
+      "zx": 8.678
+     }
+    },
+    "rail x 15 z 99.6": {
+     "at": [
+      15.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01954,
+      0.3959,
+      0.08996
+     ],
+     "u_total_mm": 0.4065,
+     "von_mises_MPa": 24.02,
+     "stress_MPa": {
+      "xx": 4.25,
+      "yy": -12.39,
+      "zz": -1.319,
+      "xy": 6.055,
+      "yz": -2.104,
+      "zx": 8.919
+     }
+    },
+    "rail x 55 z 91.2": {
+     "at": [
+      55.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.0236,
+      0.3455,
+      0.08502
+     ],
+     "u_total_mm": 0.3566,
+     "von_mises_MPa": 29.35,
+     "stress_MPa": {
+      "xx": -21.19,
+      "yy": 11.4,
+      "zz": 0.7607,
+      "xy": -2.301,
+      "yz": -1.332,
+      "zx": 1.996
+     }
+    },
+    "rail x 55 z 99.6": {
+     "at": [
+      55.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.01961,
+      0.4796,
+      0.08521
+     ],
+     "u_total_mm": 0.4875,
+     "von_mises_MPa": 13.87,
+     "stress_MPa": {
+      "xx": -13.97,
+      "yy": -13.01,
+      "zz": -1.136,
+      "xy": 2.477,
+      "yz": -1.843,
+      "zx": 1.868
+     }
+    },
+    "rail x 74 z 91.2": {
+     "at": [
+      74.0,
+      23.7,
+      91.2
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.02504,
+      0.3721,
+      0.07422
+     ],
+     "u_total_mm": 0.3802,
+     "von_mises_MPa": 1.109,
+     "stress_MPa": {
+      "xx": -0.9463,
+      "yy": 0.03166,
+      "zz": -0.1967,
+      "xy": 0.1967,
+      "yz": 0.2728,
+      "zx": -0.1868
+     }
+    },
+    "rail x 74 z 99.6": {
+     "at": [
+      74.0,
+      23.7,
+      99.6
+     ],
+     "body": "rail right",
+     "u_mm": [
+      -0.02005,
+      0.5051,
+      0.07422
+     ],
+     "u_total_mm": 0.5109,
+     "von_mises_MPa": 0.8468,
+     "stress_MPa": {
+      "xx": 0.1588,
+      "yy": 0.3952,
+      "zz": 0.2019,
+      "xy": -0.133,
+      "yz": 0.09449,
+      "zx": -0.4434
+     }
+    }
+   },
+   "largest_free_MPa": {
+    "Front Shell": 14.74,
+    "Back Shell": 8.033,
+    "strip +1 +12": 29.21,
+    "strip +1 -12": 43.36,
+    "strip -1 +12": 25.47,
+    "strip -1 -12": 33.09,
+    "rail right": 65.57,
+    "rail left": 2.012,
+    "motor plate": 17.6
+   },
+   "largest_displacement_mm": {
+    "value": 0.6601,
+    "at": [
+     65.5,
+     14.55,
+     109.43
+    ]
+   },
+   "strain_energy_mJ": 77.69,
+   "stiffness": {},
+   "reactions": {
+    "supports": {
+     "M4 y 12 right": {
+      "F_N": [
+       25.311,
+       -46.723,
+       137.937
+      ],
+      "M_Nmm": [
+       0.45,
+       65.85,
+       -429.21
+      ],
+      "about": [
+       38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 right": {
+      "F_N": [
+       -35.436,
+       -61.253,
+       -296.006
+      ],
+      "M_Nmm": [
+       0.01,
+       -318.88,
+       -343.01
+      ],
+      "about": [
+       38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "M4 y 12 left": {
+      "F_N": [
+       34.781,
+       9.585,
+       106.686
+      ],
+      "M_Nmm": [
+       0.06,
+       113.34,
+       -442.78
+      ],
+      "about": [
+       -38.51,
+       12.0,
+       5.09
+      ]
+     },
+     "M4 y -12 left": {
+      "F_N": [
+       -24.656,
+       -1.61,
+       -203.668
+      ],
+      "M_Nmm": [
+       0.0,
+       86.35,
+       -378.24
+      ],
+      "about": [
+       -38.5,
+       -12.0,
+       5.1
+      ]
+     },
+     "front ledge on the robot plate": {
+      "F_N": [
+       0.0,
+       -0.0,
+       255.051
+      ],
+      "M_Nmm": [
+       417.72,
+       379.23,
+       -0.0
+      ],
+      "about": [
+       10.5,
+       27.41,
+       8.0
+      ]
+     }
+    },
+    "load_sum_N": [
+     0.0,
+     100.0,
+     0.0
+    ],
+    "support_sum_N": [
+     0.0,
+     -100.0,
+     0.0
+    ],
+    "rest_N": 6.2e-09,
+    "rest_moment_Nmm": 3.3e-07
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.02151,
+    "widest_gap_mm": 0.05041,
+    "share_that_overlaps": 0.55
+   },
+   "verdict": {
+    "judged_by": "across layers",
+    "found_MPa": 13.96,
+    "allowed_MPa": 8.0,
+    "margin": 0.573,
+    "at": [
+     78.45,
+     22.7,
+     83.0
+    ],
+    "body": "Front Shell",
+    "ok": false,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 2.71,
+    "look_at": "across layers reaches 15.2 MPa next to a sharp inside corner at [75.5, 23.12, 83.33]: this number depends on the mesh, add a radius or judge it by hand"
+   }
+  }
+ },
+ "warnings": [
+  "case 50 N sideways: loose faces sink into each other by up to 0.011 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different",
+  "case grip 100 N: loose faces sink into each other by up to 0.003 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different",
+  "case both: loose faces sink into each other by up to 0.013 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different",
+  "case 100 N sideways: loose faces sink into each other by up to 0.022 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different"
+ ]
+}

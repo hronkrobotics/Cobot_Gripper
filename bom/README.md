@@ -15,19 +15,19 @@ The list of the first design, with a NEMA 17 motor, is in [first_design](first_d
 <!-- total -->
 |  | OLGA Link | OLGA Rail | One of each |
 |---|---|---|---|
-| Buy everything | **C$1,092**<br>US$761 | **C$1,230**<br>US$858 | **C$1,909**<br>US$1,331 |
-| You have a motor, a XIAO and filament | **C$731**<br>US$510 | **C$869**<br>US$606 | **C$1,580**<br>US$1,102 |
-| Cheapest way, buy everything | **C$982**<br>US$685 | **C$1,050**<br>US$732 | **C$1,675**<br>US$1,168 |
-| Cheapest way, you have motor, XIAO and filament | **C$606**<br>US$422 | **C$674**<br>US$470 | **C$1,360**<br>US$949 |
+| Buy everything | **C$1,090**<br>US$760 | **C$1,230**<br>US$858 | **C$1,972**<br>US$1,375 |
+| You have a motor, a XIAO and filament | **C$729**<br>US$508 | **C$869**<br>US$606 | **C$1,578**<br>US$1,100 |
+| Cheapest way, buy everything | **C$980**<br>US$684 | **C$1,050**<br>US$732 | **C$1,739**<br>US$1,213 |
+| Cheapest way, you have motor, XIAO and filament | **C$604**<br>US$422 | **C$674**<br>US$470 | **C$1,359**<br>US$948 |
 <!-- /total -->
 
 Exchange rate: US$1 = C$1.4339, [Bank of Canada](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/), 24 December 2026.
 
 * **Not in these numbers:** sales tax, duty, delivery from McMaster-Carr, West3D and NorthPrint3D (their sites show it only at checkout), tools, options, and small things like tape and paper towels.
 <!-- range -->
-* **The metal parts are an estimate, not a quote.** They are C$266 of the Link and C$286 of the Rail. With the lowest and the highest guess, "Buy everything" is C$933 to 1,435 for the Link, C$1,061 to 1,582 for the Rail and C$1,631 to 2,604 for one of each.
+* **The metal parts are an estimate, not a quote.** They are C$266 of the Link and C$286 of the Rail. With the lowest and the highest guess, "Buy everything" is C$931 to 1,433 for the Link, C$1,061 to 1,582 for the Rail and C$1,694 to 2,668 for one of each.
 * **One of each with one motor of your own:** a second motor is in the sum (C$252 with delivery), so that both hands can stay built. If you move your motor from hand to hand, take it off.
-* **Filament:** "Buy everything" has whole spools in it, C$65 for PET-CF and C$48 for TPU. The Link needs 556 g and 12 g of them, the Rail 431 g and 10 g.
+* **Filament:** "Buy everything" has whole spools in it, C$65 for PET-CF and C$48 for TPU. The Link needs 570 g and 12 g of them, the Rail 433 g and 11 g.
 <!-- /range -->
 * **Buy everything** takes the first choice of every line. The order is DigiKey, then McMaster-Carr for hardware, then AliExpress. Special makers only where these three do not have the part.
 * **Cheapest way** swaps a line to its AliExpress choice when that makes the whole sum smaller, delivery counted. It stays with the first choice where the cheap part could spoil the gripper, see [below](#the-cheapest-way).
@@ -42,16 +42,16 @@ Exchange rate: US$1 = C$1.4339, [Bank of Canada](https://www.bankofcanada.ca/rat
 | Supplier | Buy everything | You have motor, XIAO, filament | Cheapest, buy everything | Cheapest, you have motor, XIAO, filament |
 |---|---|---|---|---|
 | DigiKey | C$146.03, free delivery | C$87.20 + C$15.00 delivery | C$109.52 + C$15.00 delivery | C$50.69 + C$15.00 delivery |
-| McMaster-Carr | C$243.15 + delivery at checkout | C$243.15 + delivery at checkout | C$106.07 + delivery at checkout | C$106.07 + delivery at checkout |
-| AliExpress | C$35.49, free delivery | C$35.49, free delivery | C$95.55 + C$9.80 delivery | C$95.55 + C$9.80 delivery |
+| McMaster-Carr | C$241.40 + delivery at checkout | C$241.40 + delivery at checkout | C$106.07 + delivery at checkout | C$106.07 + delivery at checkout |
+| AliExpress | C$35.49, free delivery | C$35.49, free delivery | C$94.42 + C$9.80 delivery | C$94.42 + C$9.80 delivery |
 | JLCMC | C$29.51 + C$11.47 delivery | C$29.51 + C$11.47 delivery | C$29.51 + C$11.47 delivery | C$29.51 + C$11.47 delivery |
 | JLCCNC | C$265.99 + C$36.82 delivery | C$265.99 + C$36.82 delivery | C$265.99 + C$15.51 delivery | C$265.99 + C$15.51 delivery |
 | JLCPCB | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery |
 | LCSC | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout |
 | CubeMars | C$223.55 + C$28.68 delivery | - | C$223.55 + C$28.68 delivery | - |
 | NorthPrint3D | C$65.00 + delivery at checkout | - | C$65.00 + delivery at checkout | - |
-| **Total in C$** | **C$1,091.67** | **C$730.61** | **C$981.63** | **C$605.57** |
-| **Total in US$** | **US$761.33** | **US$509.53** | **US$684.59** | **US$422.32** |
+| **Total in C$** | **C$1,089.92** | **C$728.86** | **C$980.50** | **C$604.44** |
+| **Total in US$** | **US$760.11** | **US$508.31** | **US$683.80** | **US$421.54** |
 
 ### OLGA Rail
 
@@ -75,17 +75,17 @@ Exchange rate: US$1 = C$1.4339, [Bank of Canada](https://www.bankofcanada.ca/rat
 | Supplier | Buy everything | You have motor, XIAO, filament | Cheapest, buy everything | Cheapest, you have motor, XIAO, filament |
 |---|---|---|---|---|
 | DigiKey | C$236.97, free delivery | C$167.40, free delivery | C$163.95, free delivery | C$94.38 + C$15.00 delivery |
-| McMaster-Carr | C$363.31 + delivery at checkout | C$363.31 + delivery at checkout | C$132.82 + delivery at checkout | C$132.82 + delivery at checkout |
-| AliExpress | C$41.50, free delivery | C$41.50, free delivery | C$197.11 + C$13.79 delivery | C$197.11 + C$13.79 delivery |
+| McMaster-Carr | C$361.56 + delivery at checkout | C$361.56 + delivery at checkout | C$132.82 + delivery at checkout | C$132.82 + delivery at checkout |
+| AliExpress | C$41.50, free delivery | C$41.50, free delivery | C$195.98 + C$13.79 delivery | C$195.98 + C$13.79 delivery |
 | JLCMC | C$48.84 + C$11.47 delivery | C$48.84 + C$11.47 delivery | C$48.84 + C$11.47 delivery | C$48.84 + C$11.47 delivery |
 | JLCCNC | C$552.05 + C$36.82 delivery | C$552.05 + C$36.82 delivery | C$552.05 + C$36.82 delivery | C$552.05 + C$36.82 delivery |
 | JLCPCB | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery | C$2.87 + C$2.15 delivery |
 | LCSC | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout | C$0.96 + delivery at checkout |
 | CubeMars | C$447.09, free delivery | C$223.55 + C$28.68 delivery | C$447.09, free delivery | C$223.55 + C$28.68 delivery |
 | West3D | C$100.00 + delivery at checkout | C$100.00 + delivery at checkout | - | - |
-| NorthPrint3D | C$65.00 + delivery at checkout | - | C$65.00 + delivery at checkout | - |
-| **Total in C$** | **C$1,909.03** | **C$1,579.60** | **C$1,674.92** | **C$1,360.49** |
-| **Total in US$** | **US$1,331.36** | **US$1,101.61** | **US$1,168.09** | **US$948.80** |
+| NorthPrint3D | C$130.00 + delivery at checkout | - | C$130.00 + delivery at checkout | - |
+| **Total in C$** | **C$1,972.28** | **C$1,577.85** | **C$1,738.79** | **C$1,359.36** |
+| **Total in US$** | **US$1,375.47** | **US$1,100.39** | **US$1,212.63** | **US$948.02** |
 <!-- /suppliers -->
 
 * **Nearly everything comes from three shops:** DigiKey, McMaster-Carr and AliExpress. All tools do too. Six others sell one kind of thing each:
@@ -235,7 +235,7 @@ These lines stay with the first choice, although AliExpress has something like i
 | S23 | **M3 washer**<br>ISO 7089, 3.2 x 7 x 0.5, zinc | - | 4 | [DigiKey H767-ND](https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-003/274978)<br>B&F MFWZ 003<br>C$3.10 for 100<br>In-Stock: 36,621 | [AliExpress 1005009412753888](https://www.aliexpress.com/item/1005009412753888.html)<br>304 stainless, black<br>option "M3x7x0.5 50pcs"<br>C$3.17 for 50, Choice<br>14 available |
 | S24 | **M5 washer**<br>ISO 7089, 5.3 x 10 x 1, zinc | 2 | 2 | [DigiKey H769-ND](https://www.digikey.ca/en/products/detail/bfirst-industrial/MFWZ-005/274980)<br>B&F MFWZ 005<br>C$1.65 for 100<br>In-Stock: 677 | [AliExpress 1005009412753888](https://www.aliexpress.com/item/1005009412753888.html)<br>304 stainless, black<br>option "M5x10x1 30pcs"<br>C$2.81 for 30, Choice<br>20 available |
 | S26 | **M3 heat-set insert, brass**<br>4.7 outside, 4.3 long, hole 4.0 | 7 | 28 | [McMaster-Carr 94459A130](https://www.mcmaster.com/94459A130/)<br>4.3 long<br>US$10.91 for 50<br>In stock | [AliExpress 1005008666672949](https://www.aliexpress.com/item/1005008666672949.html)<br>4.5 outside, 4 long<br>option "M3 (OD4.5mm) 50pcs + Length 4mm"<br>C$4.05 for 50, Choice<br>Only 5 left |
-| S27 | **M5 heat-set insert, brass**<br>7.11 outside, 7.87 long, hole 6.4 | 2 | - | [McMaster-Carr 94459A775](https://www.mcmaster.com/94459A775/)<br>7.9 long<br>US$6.82 for 25<br>In stock | [AliExpress 1005008666672949](https://www.aliexpress.com/item/1005008666672949.html)<br>7 outside, 8 long<br>option "M5 (OD7mm) 20pcs + Length 8mm"<br>C$4.93 for 20, Choice<br>49895 available |
+| S27 | **M5 flange nut, steel**<br>DIN 6923 / ISO 4161, class 8, zinc, 8 across flats, 5 high, flange 11.8 | 2 | - | [McMaster-Carr 90374A111](https://www.mcmaster.com/90374A111/)<br>zinc plated steel, class 8<br>US$5.60 for 100<br>In stock | [AliExpress 4000224495098](https://www.aliexpress.com/item/4000224495098.html)<br>HZYUEGOU, DIN 6923, stainless, with teeth under the flange<br>option "M5 25pcs"<br>C$3.80 for 25, Choice<br>can be ordered |
 | S29 | **Nut M3, hexagon**<br>DIN 934 / ISO 4032, class 8, 5.5 across flats, 2.4 high | - | 4 | [McMaster-Carr 90592A085](https://www.mcmaster.com/90592A085/)<br>steel hex nut, class 8, M3 x 0.5, 5.5 wide, 2.4 high, pack of 100<br>US$2.94 for 100<br>In stock | [DigiKey H762-ND](https://www.digikey.ca/en/products/detail/bfirst-industrial/MHNZ-003/274973)<br>BFirst Industrial MHNZ 003, zinc plated, 5.51 wide, sold from 100 pieces<br>US$11.42 for 100<br>In-Stock: 24,300 |
 <!-- /screws -->
 
@@ -387,7 +387,7 @@ One set does both grippers. The build guides also use things from the house: sci
 | E58 | **Bench supply 0 to 30 V, 5 A, with current limit**<br>110 V input | 1 | [DigiKey 2260-KD3005D-ND](https://www.digikey.ca/en/products/detail/sra-soldering-products/KD3005D/10709902)<br>SRA KD3005D, 0 to 30 V, 0 to 5 A, linear<br>US$94.38 each<br>In-Stock: 1,141 | [AliExpress 32863682251](https://www.aliexpress.com/item/32863682251.html)<br>KUAIQU 30 V 5 A<br>option "Entry-level + 110V + 30V 5A"<br>C$80.38 each, free delivery<br>60 available |
 | E59 | **USB cable A to C, 1 m, with data**<br>USB 2.0, body of the C plug 10.4 x 6.1 mm | 2 | [DigiKey 4555-ED-CAB-USBC-ND](https://www.digikey.ca/en/products/detail/edatec/ED-CAB-USBC/26866028)<br>EDATEC ED-CAB-USBC, 1 m, data and charge<br>US$2.00 each<br>In-Stock: 165 | [DigiKey 1528-4474-ND](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4474/11587355)<br>Adafruit 4474, 3 ft<br>US$4.95 each<br>In-Stock: 527 |
 | E60 | **USB to RS485 adapter**<br>USB A plug to screw terminal A, B; at least 115200 baud | 1 | [DigiKey 1188-USB-RS485-ND](https://www.digikey.ca/en/products/detail/olimex-ltd/USB-RS485/21661988)<br>Olimex USB-RS485, screw terminal<br>US$2.55 each<br>In-Stock: 124 | [AliExpress 1005008320029273](https://www.aliexpress.com/item/1005008320029273.html)<br>USB to RS485, CH340G<br>option "USB to RS485"<br>C$7.13 each, Choice<br>Only 5 left at this price, then C$20.38 |
-| E61 | **Heat-set tips for M3 and M5 inserts**<br>for 900M / T18 type irons like E52 | 1 | [AliExpress 1005013414122988](https://www.aliexpress.com/item/1005013414122988.html)<br>holder and six tips M2 to M6<br>C$7.24 each, Choice<br>Only 12 left at this price, then C$14.78 | [AliExpress 1005009795649239](https://www.aliexpress.com/item/1005009795649239.html)<br>holder and six tips M2 to M8<br>option "M2 M3 M4 M5 M6 M8"<br>C$8.89 each, Choice<br>Only 8 left |
+| E61 | **Heat-set tips, with one for M3 inserts**<br>for 900M / T18 type irons like E52 | 1 | [AliExpress 1005013414122988](https://www.aliexpress.com/item/1005013414122988.html)<br>holder and six tips M2 to M6<br>C$7.24 each, Choice<br>Only 12 left at this price, then C$14.78 | [AliExpress 1005009795649239](https://www.aliexpress.com/item/1005009795649239.html)<br>holder and six tips M2 to M8<br>option "M2 M3 M4 M5 M6 M8"<br>C$8.89 each, Choice<br>Only 8 left |
 | E63 | **Crimp tool for JST XH contacts**<br>SN-2549 | as needed | [AliExpress 1005007170435703](https://www.aliexpress.com/item/1005007170435703.html)<br>crimp tool<br>option "SN-2549S"<br>C$22.58 each, free delivery<br>Only 9 left | [AliExpress 1005012485715594](https://www.aliexpress.com/item/1005012485715594.html)<br>SN-2549 with a box of XH contacts and housings<br>option "SN2549 AND XH2.54"<br>C$32.38 each, free delivery<br>174 available |
 | E64 | **Hex key set, metric, 9 keys**<br>1.5 to 10 mm | 1 | [AliExpress 1005006328569020](https://www.aliexpress.com/item/1005006328569020.html)<br>extra long, ball end<br>option "extra long ball"<br>C$15.28 each, free delivery<br>987 available | [DigiKey 1742-CBLS9M-ND](https://www.digikey.ca/en/products/detail/klein-tools-inc/CBLS9M/25601428)<br>Klein CBLS9M, 9 keys<br>US$25.92 each<br>In-Stock: 1 |
 | MO02 | **RUBIK LINK V3.0 setup adapter**<br>sets the CAN number of a new motor | 1 | [CubeMars RUBIK LINK V3.0](https://www.cubemars.com/product/rubik-link-v-3-0.html)<br>for AK V3.0 motors<br>US$21.90 each<br>Add to cart is open | none |
@@ -492,33 +492,33 @@ What you need on top of the tools for the [tests](../tests/README.md). Nothing h
 <!-- printed -->
 | Part | Material | Link | Rail | Grams each | Link, grams | Rail, grams |
 |---|---|---|---|---|---|---|
-| Back Shell | PET-CF | 1 | 1 | 92.3 / 154.4 | 92.3 | 154.4 |
-| Cable Grommet | TPU 95A | 1 | 1 | 0.4 | 0.4 | 0.3 |
+| Back Shell | PET-CF | 1 | 1 | 94.0 / 154.3 | 94.0 | 154.3 |
+| Cable Grommet | TPU 95A | 1 | 1 | 0.4 | 0.4 | 0.4 |
 | Centring Ring | PET-CF | 1 | 1 | 2.5 | 2.5 | 2.5 |
-| Front Shell | PET-CF | 1 | 1 | 79.7 / 152.0 | 79.7 | 152.0 |
-| Hard Finger 62 | PET-CF | 2 | 2 | 38.0 / 37.4 | 76.0 | 74.7 |
-| Inner Arm Left | PET-CF | 1 | - | 42.5 | 42.5 | - |
-| Inner Arm Right | PET-CF | 1 | - | 42.5 | 42.5 | - |
-| Knuckle Seat | PET-CF | 2 | - | 16.7 | 33.4 | - |
-| Lever Cover Left | PET-CF | 1 | - | 1.9 | 1.9 | - |
-| Lever Cover Right | PET-CF | 1 | - | 1.9 | 1.9 | - |
-| Outer Arm Left | PET-CF | 1 | - | 42.5 | 42.5 | - |
-| Outer Arm Right | PET-CF | 1 | - | 42.6 | 42.6 | - |
+| Front Shell | PET-CF | 1 | 1 | 81.5 / 151.7 | 81.5 | 151.7 |
+| Hard Finger 62 | PET-CF | 2 | 2 | 38.0 | 76.0 | 76.0 |
+| Inner Arm Left | PET-CF | 1 | - | 47.2 | 47.2 | - |
+| Inner Arm Right | PET-CF | 1 | - | 47.2 | 47.2 | - |
+| Knuckle Seat | PET-CF | 2 | - | 16.1 | 32.2 | - |
+| Lever Cover Left | PET-CF | 1 | - | 2.1 | 2.1 | - |
+| Lever Cover Right | PET-CF | 1 | - | 2.1 | 2.1 | - |
+| Outer Arm Left | PET-CF | 1 | - | 43.3 | 43.3 | - |
+| Outer Arm Right | PET-CF | 1 | - | 43.3 | 43.3 | - |
 | Pin Cap | TPU 95A | 4 | - | 0.1 | 0.4 | - |
-| Rear Door | PET-CF | 1 | - | 19.5 | 19.5 | - |
+| Rear Door | PET-CF | 1 | - | 19.4 | 19.4 | - |
 | Rim Guard | TPU 95A | 1 | - | 1.5 | 1.5 | - |
-| Spring Post | PET-CF | 2 | - | 7.6 | 15.2 | - |
-| Spring Tube | PET-CF | 2 | - | 6.2 | 12.4 | - |
-| TPU Pad 62 | TPU 95A | 2 | 2 | 3.9 | 7.8 | 7.7 |
-| USB Flap | TPU 95A | 1 | 1 | 0.7 | 0.7 | 0.6 |
-| Nose | PET-CF | - | 2 | 2.8 | - | 5.5 |
-| Spring Plug | PET-CF | - | 4 | 0.6 | - | 2.6 |
-| Stop Closed | TPU 95A | - | 2 | 0.1 | - | 0.2 |
+| Spring Post | PET-CF | 2 | - | 7.5 | 15.0 | - |
+| Spring Tube | PET-CF | 2 | - | 6.1 | 12.2 | - |
+| TPU Pad 62 | TPU 95A | 2 | 2 | 3.9 | 7.8 | 7.8 |
+| USB Flap | TPU 95A | 1 | 1 | 0.7 | 0.7 | 0.7 |
+| Nose | PET-CF | - | 2 | 2.8 | - | 5.6 |
+| Spring Plug | PET-CF | - | 4 | 0.7 | - | 2.8 |
+| Stop Closed | TPU 95A | - | 2 | 0.2 | - | 0.4 |
 | Stop Open | TPU 95A | - | 2 | 0.1 | - | 0.2 |
-| **PET-CF, all parts** |  | 18 | 11 |  | **505 g** | **392 g** |
-| PET-CF with 10 % for brims, supports and purge |  |  |  |  | 555 g = C$36.10 | 431 g = C$28.01 |
-| **TPU 95A, all parts** |  | 9 | 8 |  | **11 g** | **9 g** |
-| TPU 95A with 10 % for brims, supports and purge |  |  |  |  | 12 g = C$0.57 | 10 g = C$0.48 |
+| **PET-CF, all parts** |  | 18 | 11 |  | **518 g** | **393 g** |
+| PET-CF with 10 % for brims, supports and purge |  |  |  |  | 570 g = C$37.04 | 432 g = C$28.09 |
+| **TPU 95A, all parts** |  | 9 | 8 |  | **11 g** | **10 g** |
+| TPU 95A with 10 % for brims, supports and purge |  |  |  |  | 12 g = C$0.57 | 10 g = C$0.50 |
 <!-- /printed -->
 
 * The grams come from the CAD, for solid parts, until the parts are sliced. The 10 % is a guess.
@@ -527,8 +527,8 @@ What you need on top of the tools for the [tests](../tests/README.md). Nothing h
 <!-- filament -->
 | ID | Part | Link | Rail | First choice | Second choice |
 |---|---|---|---|---|---|
-| K01 | **PET-CF, 1.75 mm**<br>structural parts | 556 g | 431 g | [NorthPrint3D 3473212608](https://northprint3d.ca/product/pet-cf-1-75mm-filament-1kg/)<br>PET CF<br>C$65.00 for a 1 kg spool<br>In stock | [AliExpress 1005013522526681](https://www.aliexpress.com/item/1005013522526681.html)<br>Bambu Lab PET-CF, sold by another shop<br>option "Black (71100)"<br>C$88.38 for a 1 kg spool + C$50.38 delivery<br>Only 4 left |
-| K04 | **TPU, 1.75 mm, black**<br>soft parts and covers | 12 g | 10 g | [DigiKey 4095-CR-TPUBLACK1KG-ND](https://www.digikey.ca/en/products/detail/creality-3d/CR-TPU-BLACK-1KG/25021675)<br>Creality CR-TPU, hardness not stated<br>C$48.09 for a 1 kg spool<br>In-Stock: 4 | [AliExpress 1005003408692506](https://www.aliexpress.com/item/1005003408692506.html)<br>eSUN TPU 95A<br>option "Black"<br>C$63.68 for a 1 kg spool + C$14.34 delivery<br>564 available |
+| K01 | **PET-CF, 1.75 mm**<br>structural parts | 570 g | 433 g | [NorthPrint3D 3473212608](https://northprint3d.ca/product/pet-cf-1-75mm-filament-1kg/)<br>PET CF<br>C$65.00 for a 1 kg spool<br>In stock | [AliExpress 1005013522526681](https://www.aliexpress.com/item/1005013522526681.html)<br>Bambu Lab PET-CF, sold by another shop<br>option "Black (71100)"<br>C$88.38 for a 1 kg spool + C$50.38 delivery<br>Only 4 left |
+| K04 | **TPU, 1.75 mm, black**<br>soft parts and covers | 12 g | 11 g | [DigiKey 4095-CR-TPUBLACK1KG-ND](https://www.digikey.ca/en/products/detail/creality-3d/CR-TPU-BLACK-1KG/25021675)<br>Creality CR-TPU, hardness not stated<br>C$48.09 for a 1 kg spool<br>In-Stock: 4 | [AliExpress 1005003408692506](https://www.aliexpress.com/item/1005003408692506.html)<br>eSUN TPU 95A<br>option "Black"<br>C$63.68 for a 1 kg spool + C$14.34 delivery<br>564 available |
 <!-- /filament -->
 
 ## What is left over
@@ -560,7 +560,7 @@ Whole packs leave spare parts. "2 of 25, 23 left" means: 2 are needed, 25 are in
 | S23 | M3 washer | - | 4 of 100, 96 left | 4 of 100, 96 left |
 | S24 | M5 washer | 2 of 100, 98 left | 2 of 100, 98 left | 4 of 100, 96 left |
 | S26 | M3 heat-set insert, brass | 7 of 50, 43 left | 28 of 50, 22 left | 35 of 50, 15 left |
-| S27 | M5 heat-set insert, brass | 2 of 25, 23 left | - | 2 of 25, 23 left |
+| S27 | M5 flange nut, steel | 2 of 100, 98 left | - | 2 of 100, 98 left |
 | S29 | Nut M3, hexagon | - | 4 of 100, 96 left | 4 of 100, 96 left |
 | SP01 | Ball bearing 688-2RS, 8 x 16 x 5 | 8 of 10, 2 left | - | 8 of 10, 2 left |
 | SP02 | Ball bearing 695-2Z, 5 x 13 x 4, for the cam rollers | 2 of 10, 8 left | - | 2 of 10, 8 left |
@@ -583,7 +583,7 @@ Prices without tax and delivery. The Robotiq page was opened on 25 December 2026
 <!-- compare -->
 | Gripper | Stroke | Force | Price | In C$ | Delivery |
 |---|---|---|---|---|---|
-| **OLGA Link** | 140 mm | 100 N for up to 5 minutes, 70 N all the time (calculated) | parts, everything bought | C$1,092 | not built yet |
+| **OLGA Link** | 140 mm | 100 N for up to 5 minutes, 70 N all the time (calculated) | parts, everything bought | C$1,090 | not built yet |
 | **OLGA Rail** | 140 mm | 116 to 150 N for a short time, 62 to 95 N all the time (calculated) | parts, everything bought | C$1,230 | not built yet |
 | [Robotiq 2F-140 kit for UR](https://robotiq.com/products/2f85-140-adaptive-robot-gripper) | 140 mm | 10 to 125 N | C$8,680.10 | C$8,680 | ships in 4 weeks |
 | [DH-Robotics AG-105-145](https://ca.robotshop.com/products/dh-robotics-ag-105-145-w-s-linkage-type-adaptive-robot-gripper) | 145 mm | not stated on the shop page | C$4,600.00 | C$4,600 | special order, 2 to 6 weeks |
@@ -594,7 +594,7 @@ Prices without tax and delivery. The Robotiq page was opened on 25 December 2026
 <!-- /compare -->
 
 <!-- ratio -->
-* Parts for one OLGA Link cost about 13 % of the Robotiq 2F-140 kit, for one OLGA Rail about 14 %. With the highest guess for the metal parts it is 17 and 18 %. One of each costs about 22 % of one kit.
+* Parts for one OLGA Link cost about 13 % of the Robotiq 2F-140 kit, for one OLGA Rail about 14 %. With the highest guess for the metal parts it is 17 and 18 %. One of each costs about 23 % of one kit.
 <!-- /ratio -->
 * This is not a like for like comparison. A bought gripper is assembled, tested and has a warranty. Our numbers have no labour, tools or testing in them, and our forces are calculated.
 * The other grippers are not affiliated with this project. The names belong to their owners.
@@ -624,7 +624,7 @@ To bring a new file into the same online spreadsheet, run `python bom/make_sheet
 ## How sure is this
 
 <!-- links -->
-* 286 different product pages stand behind the first and second choices, all read on 25 December 2026. 346 of the 349 offers were opened again by a second reader. At the end eleven pages drawn at random, the motor page and the rail page were opened once more: the prices were the same.
+* 287 different product pages stand behind the first and second choices, all read on 25 December 2026. 346 of the 349 offers were opened again by a second reader. At the end eleven pages drawn at random, the motor page and the rail page were opened once more: the prices were the same.
 <!-- /links -->
 * **Read on a page:** the price of every line except CU01 to CU09. Prices and stock change, so look again before you order.
 * **Estimated:** all metal parts made to order, delivery from JLCMC (about US$8) and JLCCNC (from its table by weight), and the filament for brims and supports.

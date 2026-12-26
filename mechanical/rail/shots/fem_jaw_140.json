@@ -1,0 +1,1927 @@
+{
+ "title": "Jaw of OLGA Rail, opening 140",
+ "note": "Calculated, not measured. Linear statics: small movement, no plastic flow, no contact.",
+ "units": "mm, N, MPa, g, mJ",
+ "bodies": {
+  "jaw": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: mechanical/design/drive_study/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 48.94,
+   "volume_mm3": 18124.8,
+   "cad_volume_mm3": 18114.3
+  },
+  "rack": {
+   "material": {
+    "name": "Steel, plain",
+    "E": 205000.0,
+    "nu": 0.29,
+    "rho_g_cm3": 7.85,
+    "load": "short",
+    "allowed_MPa": 110.0,
+    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice"
+   },
+   "mass_g": 59.7,
+   "volume_mm3": 7605.0,
+   "cad_volume_mm3": 7605.0
+  },
+  "block 1": {
+   "material": {
+    "name": "Steel, plain",
+    "E": 205000.0,
+    "nu": 0.29,
+    "rho_g_cm3": 7.85,
+    "load": "short",
+    "allowed_MPa": 110.0,
+    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice"
+   },
+   "mass_g": 17.6,
+   "volume_mm3": 2241.54,
+   "cad_volume_mm3": 2241.54
+  },
+  "block 2": {
+   "material": {
+    "name": "Steel, plain",
+    "E": 205000.0,
+    "nu": 0.29,
+    "rho_g_cm3": 7.85,
+    "load": "short",
+    "allowed_MPa": 110.0,
+    "source": "E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice"
+   },
+   "mass_g": 17.6,
+   "volume_mm3": 2241.54,
+   "cad_volume_mm3": 2241.54
+  }
+ },
+ "supports": [
+  {
+   "name": "balls 1+1",
+   "kind": "spring",
+   "area_mm2": 56.4,
+   "where": "Rect('z', on=100, x=(-65.4, -46.6), y=(24.099999999999998, 27.099999999999998))"
+  },
+  {
+   "name": "balls 1-1",
+   "kind": "spring",
+   "area_mm2": 56.4,
+   "where": "Rect('z', on=90.8, x=(-65.4, -46.6), y=(24.099999999999998, 27.099999999999998))"
+  },
+  {
+   "name": "balls 2+1",
+   "kind": "spring",
+   "area_mm2": 56.4,
+   "where": "Rect('z', on=100, x=(-25.4, -6.6), y=(24.099999999999998, 27.099999999999998))"
+  },
+  {
+   "name": "balls 2-1",
+   "kind": "spring",
+   "area_mm2": 56.4,
+   "where": "Rect('z', on=90.8, x=(-25.4, -6.6), y=(24.099999999999998, 27.099999999999998))"
+  },
+  {
+   "name": "pinion",
+   "kind": "spring",
+   "area_mm2": 54.0,
+   "where": "Rect('y', on=13.3, x=(-73.0, -67.0), z=(74.8, 83.8))"
+  }
+ ],
+ "loads": [
+  {
+   "name": "pad",
+   "case": "grip 100 N",
+   "kind": "remote",
+   "F_N": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    0.0,
+    163.5
+   ],
+   "where": "Rect('z', on=106.5, x=(1.9, 26.7), y=(-13.1, 13.1))"
+  },
+  {
+   "name": "teeth push apart",
+   "case": "grip 100 N",
+   "kind": "remote",
+   "F_N": [
+    0.0,
+    36.4,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    -70.0,
+    12.05,
+    79.3
+   ],
+   "where": "Rect('y', on=13.3, x=(-73.0, -67.0), z=(74.8, 83.8))"
+  },
+  {
+   "name": "tip",
+   "case": "side 100 N, to the rail",
+   "kind": "remote",
+   "F_N": [
+    0.0,
+    100.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    0.0,
+    168.5
+   ],
+   "where": "Rect('z', on=106.5, x=(1.9, 26.7), y=(-13.1, 13.1))"
+  },
+  {
+   "name": "tip",
+   "case": "side 100 N, to the middle",
+   "kind": "remote",
+   "F_N": [
+    0.0,
+    -100.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    0.0,
+    168.5
+   ],
+   "where": "Rect('z', on=106.5, x=(1.9, 26.7), y=(-13.1, 13.1))"
+  },
+  {
+   "name": "tip",
+   "case": "push 100 N on the tip",
+   "kind": "remote",
+   "F_N": [
+    0.0,
+    0.0,
+    -100.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    0.0,
+    168.5
+   ],
+   "where": "Rect('z', on=106.5, x=(1.9, 26.7), y=(-13.1, 13.1))"
+  }
+ ],
+ "near_mm": 1.8,
+ "meshes": [
+  {
+   "elements": 25115,
+   "unknowns": 135666,
+   "size_mm": 2.296,
+   "seconds": 9.26,
+   "straightened": 1643
+  },
+  {
+   "elements": 42241,
+   "unknowns": 220812,
+   "size_mm": 3.008,
+   "seconds": 16.4,
+   "straightened": 2013
+  },
+  {
+   "elements": 73182,
+   "unknowns": 352128,
+   "size_mm": 2.985,
+   "seconds": 31.2,
+   "straightened": 1996
+  }
+ ],
+ "contact": {
+  "jaw + rack": {
+   "touching_mm2": 383.7,
+   "joined_mm2": 29.28
+  },
+  "jaw + block 1": {
+   "touching_mm2": 346.4,
+   "joined_mm2": 76.18
+  },
+  "jaw + block 2": {
+   "touching_mm2": 344.9,
+   "joined_mm2": 74.69
+  }
+ },
+ "filled_holes": {},
+ "bonded_over_a_gap": {},
+ "cases": {
+  "grip 100 N": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 53.07,
+      "at": [
+       0.11,
+       20.28,
+       85.2
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 50.23,
+      "at": [
+       -11.0,
+       16.2,
+       104.6
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 34.32,
+      "at": [
+       -2.34,
+       14.85,
+       105.54
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 33.76,
+      "at": [
+       3.39,
+       14.13,
+       100.31
+      ],
+      "body": "jaw"
+     }
+    ],
+    "support": [],
+    "corner": [
+     {
+      "value": 120.8,
+      "at": [
+       -1.04,
+       19.15,
+       84.3
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 44.23,
+      "at": [
+       1.5,
+       14.61,
+       99.88
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 36.4,
+      "at": [
+       -36.34,
+       16.26,
+       84.3
+      ],
+      "body": "rack"
+     },
+     {
+      "value": 35.76,
+      "at": [
+       -9.34,
+       20.1,
+       85.4
+      ],
+      "body": "block 2"
+     }
+    ]
+   },
+   "used": {
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.4082,
+       "MPa": 53.07,
+       "allowed_MPa": 130.0,
+       "at": [
+        0.11,
+        20.28,
+        85.2
+       ],
+       "body": "jaw",
+       "rim": true
+      },
+      {
+       "share": 0.3864,
+       "MPa": 50.23,
+       "allowed_MPa": 130.0,
+       "at": [
+        -11.0,
+        16.2,
+        104.6
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.264,
+       "MPa": 34.32,
+       "allowed_MPa": 130.0,
+       "at": [
+        -2.34,
+        14.85,
+        105.54
+       ],
+       "body": "jaw",
+       "rim": false
+      }
+     ],
+     "support": [],
+     "corner": [
+      {
+       "share": 0.9871,
+       "MPa": 108.6,
+       "allowed_MPa": 110.0,
+       "at": [
+        -1.52,
+        19.49,
+        84.3
+       ],
+       "body": "rack",
+       "rim": false
+      },
+      {
+       "share": 0.3403,
+       "MPa": 44.23,
+       "allowed_MPa": 130.0,
+       "at": [
+        1.5,
+        14.61,
+        99.88
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.3309,
+       "MPa": 36.4,
+       "allowed_MPa": 110.0,
+       "at": [
+        -36.34,
+        16.26,
+        84.3
+       ],
+       "body": "rack",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "jaw": 53.07,
+    "rack": 13.24,
+    "block 1": 6.52,
+    "block 2": 12.18
+   },
+   "largest_displacement_mm": {
+    "value": 0.1327,
+    "at": [
+     35.13,
+     -12.61,
+     106.5
+    ]
+   },
+   "strain_energy_mJ": 8.477,
+   "stiffness": {
+    "pad": {
+     "force_N": 100.0,
+     "moves_mm": 0.1681,
+     "N_per_mm": null
+    },
+    "teeth push apart": {
+     "force_N": 36.4,
+     "moves_mm": 0.003898,
+     "N_per_mm": null
+    }
+   },
+   "reactions": {
+    "supports": {
+     "balls 1+1": {
+      "F_N": [
+       0.0,
+       -11.911,
+       -85.333
+      ],
+      "M_Nmm": [
+       1.24,
+       -233.19,
+       51.75
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 1-1": {
+      "F_N": [
+       0.0,
+       -8.937,
+       -86.539
+      ],
+      "M_Nmm": [
+       1.04,
+       -236.66,
+       40.54
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       90.8
+      ]
+     },
+     "balls 2+1": {
+      "F_N": [
+       0.0,
+       55.09,
+       85.475
+      ],
+      "M_Nmm": [
+       -11.89,
+       -298.93,
+       -150.62
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 2-1": {
+      "F_N": [
+       0.0,
+       -70.642,
+       86.398
+      ],
+      "M_Nmm": [
+       -11.74,
+       -297.47,
+       -140.02
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       90.8
+      ]
+     },
+     "pinion": {
+      "F_N": [
+       -100.0,
+       0.0,
+       0.0
+      ],
+      "M_Nmm": [
+       0.0,
+       -478.83,
+       0.0
+      ],
+      "about": [
+       -70.0,
+       13.3,
+       79.3
+      ]
+     }
+    },
+    "load_sum_N": [
+     100.0,
+     36.4,
+     0.0
+    ],
+    "support_sum_N": [
+     -100.0,
+     -36.4,
+     0.0
+    ],
+    "rest_N": 2.2e-09,
+    "rest_moment_Nmm": 5.1e-08
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.002828,
+    "widest_gap_mm": 0.002861,
+    "share_that_overlaps": 0.49
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 51.14,
+     "finer": 53.07,
+     "change_percent": 3.64
+    },
+    "von Mises max, corner": {
+     "first": 143.0,
+     "finer": 120.8,
+     "change_percent": -15.52
+    },
+    "used strength, von Mises": {
+     "first": 0.3934,
+     "finer": 0.4082,
+     "change_percent": 3.63
+    },
+    "largest displacement": {
+     "first": 0.1328,
+     "finer": 0.1327,
+     "change_percent": -0.08
+    },
+    "strain energy": {
+     "first": 8.484,
+     "finer": 8.477,
+     "change_percent": -0.08
+    }
+   },
+   "verdict": {
+    "judged_by": "von Mises",
+    "found_MPa": 53.07,
+    "allowed_MPa": 130.0,
+    "margin": 2.45,
+    "at": [
+     0.11,
+     20.28,
+     85.2
+    ],
+    "body": "jaw",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 5.2,
+    "look_at": "von Mises reaches 108.6 MPa next to a sharp inside corner at [-1.52, 19.49, 84.3]: this number depends on the mesh, add a radius or judge it by hand",
+    "mesh_change_percent": 3.63,
+    "mesh_ok": true
+   }
+  },
+  "side 100 N, to the rail": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 98.68,
+      "at": [
+       -0.04,
+       13.79,
+       106.5
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 95.6,
+      "at": [
+       35.9,
+       8.9,
+       106.5
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 78.82,
+      "at": [
+       3.63,
+       14.13,
+       100.31
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 78.53,
+      "at": [
+       0.13,
+       20.29,
+       85.49
+      ],
+      "body": "jaw"
+     }
+    ],
+    "support": [],
+    "corner": [
+     {
+      "value": 157.9,
+      "at": [
+       -8.23,
+       20.1,
+       104.05
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 128.9,
+      "at": [
+       -1.04,
+       19.15,
+       84.3
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 85.99,
+      "at": [
+       35.9,
+       9.05,
+       106.05
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 84.32,
+      "at": [
+       1.5,
+       14.61,
+       99.88
+      ],
+      "body": "jaw"
+     }
+    ]
+   },
+   "used": {
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.7591,
+       "MPa": 98.68,
+       "allowed_MPa": 130.0,
+       "at": [
+        -0.04,
+        13.79,
+        106.5
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.7354,
+       "MPa": 95.6,
+       "allowed_MPa": 130.0,
+       "at": [
+        35.9,
+        8.9,
+        106.5
+       ],
+       "body": "jaw",
+       "rim": true
+      },
+      {
+       "share": 0.6063,
+       "MPa": 78.82,
+       "allowed_MPa": 130.0,
+       "at": [
+        3.63,
+        14.13,
+        100.31
+       ],
+       "body": "jaw",
+       "rim": true
+      }
+     ],
+     "support": [],
+     "corner": [
+      {
+       "share": 1.215,
+       "MPa": 157.9,
+       "allowed_MPa": 130.0,
+       "at": [
+        -8.23,
+        20.1,
+        104.05
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.9914,
+       "MPa": 128.9,
+       "allowed_MPa": 130.0,
+       "at": [
+        -1.04,
+        19.15,
+        84.3
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.6615,
+       "MPa": 85.99,
+       "allowed_MPa": 130.0,
+       "at": [
+        35.9,
+        9.05,
+        106.05
+       ],
+       "body": "jaw",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "jaw": 98.68,
+    "rack": 27.52,
+    "block 1": 13.99,
+    "block 2": 40.85
+   },
+   "largest_displacement_mm": {
+    "value": 0.4313,
+    "at": [
+     33.02,
+     -13.5,
+     106.5
+    ]
+   },
+   "strain_energy_mJ": 40.96,
+   "stiffness": {
+    "tip": {
+     "force_N": 100.0,
+     "moves_mm": 0.8191,
+     "N_per_mm": 122.1
+    }
+   },
+   "reactions": {
+    "supports": {
+     "balls 1+1": {
+      "F_N": [
+       0.0,
+       -272.628,
+       -16.724
+      ],
+      "M_Nmm": [
+       49.11,
+       179.99,
+       53.67
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 1-1": {
+      "F_N": [
+       0.0,
+       303.076,
+       -12.823
+      ],
+      "M_Nmm": [
+       49.8,
+       183.72,
+       83.25
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       90.8
+      ]
+     },
+     "balls 2+1": {
+      "F_N": [
+       0.0,
+       -543.441,
+       17.075
+      ],
+      "M_Nmm": [
+       82.14,
+       196.31,
+       -388.67
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 2-1": {
+      "F_N": [
+       0.0,
+       412.993,
+       12.472
+      ],
+      "M_Nmm": [
+       81.11,
+       201.43,
+       -130.32
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       90.8
+      ]
+     },
+     "pinion": {
+      "F_N": [
+       -0.0,
+       0.0,
+       0.0
+      ],
+      "M_Nmm": [
+       0.0,
+       420.42,
+       -0.0
+      ],
+      "about": [
+       -70.0,
+       13.3,
+       79.3
+      ]
+     }
+    },
+    "load_sum_N": [
+     -0.0,
+     100.0,
+     -0.0
+    ],
+    "support_sum_N": [
+     -0.0,
+     -100.0,
+     0.0
+    ],
+    "rest_N": 4.3e-09,
+    "rest_moment_Nmm": 8.2e-08
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.01391,
+    "widest_gap_mm": 0.005715,
+    "share_that_overlaps": 0.54
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 98.38,
+     "finer": 98.68,
+     "change_percent": 0.3
+    },
+    "von Mises max, corner": {
+     "first": 143.4,
+     "finer": 157.9,
+     "change_percent": 9.18
+    },
+    "used strength, von Mises": {
+     "first": 0.7568,
+     "finer": 0.7591,
+     "change_percent": 0.3
+    },
+    "largest displacement": {
+     "first": 0.4311,
+     "finer": 0.4313,
+     "change_percent": 0.05
+    },
+    "strain energy": {
+     "first": 40.92,
+     "finer": 40.96,
+     "change_percent": 0.1
+    }
+   },
+   "verdict": {
+    "judged_by": "von Mises",
+    "found_MPa": 98.68,
+    "allowed_MPa": 130.0,
+    "margin": 1.32,
+    "at": [
+     -0.04,
+     13.79,
+     106.5
+    ],
+    "body": "jaw",
+    "ok": true,
+    "yield_margin": 2.8,
+    "look_at": "von Mises reaches 157.9 MPa next to a sharp inside corner at [-8.23, 20.1, 104.05]: this number depends on the mesh, add a radius or judge it by hand",
+    "mesh_change_percent": 0.3,
+    "mesh_ok": true
+   }
+  },
+  "side 100 N, to the middle": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 98.68,
+      "at": [
+       -0.04,
+       13.79,
+       106.5
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 95.6,
+      "at": [
+       35.9,
+       8.9,
+       106.5
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 78.82,
+      "at": [
+       3.63,
+       14.13,
+       100.31
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 78.53,
+      "at": [
+       0.13,
+       20.29,
+       85.49
+      ],
+      "body": "jaw"
+     }
+    ],
+    "support": [],
+    "corner": [
+     {
+      "value": 157.9,
+      "at": [
+       -8.23,
+       20.1,
+       104.05
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 128.9,
+      "at": [
+       -1.04,
+       19.15,
+       84.3
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 85.99,
+      "at": [
+       35.9,
+       9.05,
+       106.05
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 84.32,
+      "at": [
+       1.5,
+       14.61,
+       99.88
+      ],
+      "body": "jaw"
+     }
+    ]
+   },
+   "used": {
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.7591,
+       "MPa": 98.68,
+       "allowed_MPa": 130.0,
+       "at": [
+        -0.04,
+        13.79,
+        106.5
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.7354,
+       "MPa": 95.6,
+       "allowed_MPa": 130.0,
+       "at": [
+        35.9,
+        8.9,
+        106.5
+       ],
+       "body": "jaw",
+       "rim": true
+      },
+      {
+       "share": 0.6063,
+       "MPa": 78.82,
+       "allowed_MPa": 130.0,
+       "at": [
+        3.63,
+        14.13,
+        100.31
+       ],
+       "body": "jaw",
+       "rim": true
+      }
+     ],
+     "support": [],
+     "corner": [
+      {
+       "share": 1.215,
+       "MPa": 157.9,
+       "allowed_MPa": 130.0,
+       "at": [
+        -8.23,
+        20.1,
+        104.05
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.9914,
+       "MPa": 128.9,
+       "allowed_MPa": 130.0,
+       "at": [
+        -1.04,
+        19.15,
+        84.3
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.6615,
+       "MPa": 85.99,
+       "allowed_MPa": 130.0,
+       "at": [
+        35.9,
+        9.05,
+        106.05
+       ],
+       "body": "jaw",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "jaw": 98.68,
+    "rack": 27.52,
+    "block 1": 13.99,
+    "block 2": 40.85
+   },
+   "largest_displacement_mm": {
+    "value": 0.4313,
+    "at": [
+     33.02,
+     -13.5,
+     106.5
+    ]
+   },
+   "strain_energy_mJ": 40.96,
+   "stiffness": {
+    "tip": {
+     "force_N": 100.0,
+     "moves_mm": 0.8191,
+     "N_per_mm": 122.1
+    }
+   },
+   "reactions": {
+    "supports": {
+     "balls 1+1": {
+      "F_N": [
+       0.0,
+       272.628,
+       16.724
+      ],
+      "M_Nmm": [
+       -49.11,
+       -179.99,
+       -53.67
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 1-1": {
+      "F_N": [
+       0.0,
+       -303.076,
+       12.823
+      ],
+      "M_Nmm": [
+       -49.8,
+       -183.72,
+       -83.25
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       90.8
+      ]
+     },
+     "balls 2+1": {
+      "F_N": [
+       0.0,
+       543.441,
+       -17.075
+      ],
+      "M_Nmm": [
+       -82.14,
+       -196.31,
+       388.67
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 2-1": {
+      "F_N": [
+       0.0,
+       -412.993,
+       -12.472
+      ],
+      "M_Nmm": [
+       -81.11,
+       -201.43,
+       130.32
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       90.8
+      ]
+     },
+     "pinion": {
+      "F_N": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "M_Nmm": [
+       0.0,
+       -420.42,
+       0.0
+      ],
+      "about": [
+       -70.0,
+       13.3,
+       79.3
+      ]
+     }
+    },
+    "load_sum_N": [
+     0.0,
+     -100.0,
+     0.0
+    ],
+    "support_sum_N": [
+     0.0,
+     100.0,
+     -0.0
+    ],
+    "rest_N": 2e-09,
+    "rest_moment_Nmm": 3.5e-08
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.005715,
+    "widest_gap_mm": 0.01391,
+    "share_that_overlaps": 0.41
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 98.38,
+     "finer": 98.68,
+     "change_percent": 0.3
+    },
+    "von Mises max, corner": {
+     "first": 143.4,
+     "finer": 157.9,
+     "change_percent": 9.18
+    },
+    "used strength, von Mises": {
+     "first": 0.7568,
+     "finer": 0.7591,
+     "change_percent": 0.3
+    },
+    "largest displacement": {
+     "first": 0.4311,
+     "finer": 0.4313,
+     "change_percent": 0.05
+    },
+    "strain energy": {
+     "first": 40.92,
+     "finer": 40.96,
+     "change_percent": 0.1
+    }
+   },
+   "verdict": {
+    "judged_by": "von Mises",
+    "found_MPa": 98.68,
+    "allowed_MPa": 130.0,
+    "margin": 1.32,
+    "at": [
+     -0.04,
+     13.79,
+     106.5
+    ],
+    "body": "jaw",
+    "ok": true,
+    "yield_margin": 2.8,
+    "look_at": "von Mises reaches 157.9 MPa next to a sharp inside corner at [-8.23, 20.1, 104.05]: this number depends on the mesh, add a radius or judge it by hand",
+    "mesh_change_percent": 0.3,
+    "mesh_ok": true
+   }
+  },
+  "push 100 N on the tip": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 27.62,
+      "at": [
+       3.39,
+       14.13,
+       100.31
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 23.7,
+      "at": [
+       -0.32,
+       14.01,
+       106.5
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 17.78,
+      "at": [
+       0.13,
+       20.29,
+       85.49
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 15.22,
+      "at": [
+       -24.84,
+       20.1,
+       99.86
+      ],
+      "body": "block 2"
+     }
+    ],
+    "support": [],
+    "corner": [
+     {
+      "value": 33.84,
+      "at": [
+       -9.34,
+       20.1,
+       105.4
+      ],
+      "body": "block 2"
+     },
+     {
+      "value": 33.54,
+      "at": [
+       1.5,
+       14.61,
+       99.88
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 31.56,
+      "at": [
+       -1.54,
+       15.6,
+       84.3
+      ],
+      "body": "rack"
+     },
+     {
+      "value": 18.59,
+      "at": [
+       -65.88,
+       15.46,
+       84.3
+      ],
+      "body": "rack"
+     }
+    ]
+   },
+   "used": {
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.2125,
+       "MPa": 27.62,
+       "allowed_MPa": 130.0,
+       "at": [
+        3.39,
+        14.13,
+        100.31
+       ],
+       "body": "jaw",
+       "rim": true
+      },
+      {
+       "share": 0.1823,
+       "MPa": 23.7,
+       "allowed_MPa": 130.0,
+       "at": [
+        -0.32,
+        14.01,
+        106.5
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.1384,
+       "MPa": 15.22,
+       "allowed_MPa": 110.0,
+       "at": [
+        -24.84,
+        20.1,
+        99.86
+       ],
+       "body": "block 2",
+       "rim": true
+      }
+     ],
+     "support": [],
+     "corner": [
+      {
+       "share": 0.3077,
+       "MPa": 33.84,
+       "allowed_MPa": 110.0,
+       "at": [
+        -9.34,
+        20.1,
+        105.4
+       ],
+       "body": "block 2",
+       "rim": false
+      },
+      {
+       "share": 0.2869,
+       "MPa": 31.56,
+       "allowed_MPa": 110.0,
+       "at": [
+        -1.54,
+        15.6,
+        84.3
+       ],
+       "body": "rack",
+       "rim": false
+      },
+      {
+       "share": 0.258,
+       "MPa": 33.54,
+       "allowed_MPa": 130.0,
+       "at": [
+        1.5,
+        14.61,
+        99.88
+       ],
+       "body": "jaw",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "jaw": 27.62,
+    "rack": 9.593,
+    "block 1": 4.88,
+    "block 2": 15.22
+   },
+   "largest_displacement_mm": {
+    "value": 0.1348,
+    "at": [
+     4.5,
+     -13.5,
+     106.5
+    ]
+   },
+   "strain_energy_mJ": 4.222,
+   "stiffness": {
+    "tip": {
+     "force_N": 100.0,
+     "moves_mm": 0.08444,
+     "N_per_mm": 1184.0
+    }
+   },
+   "reactions": {
+    "supports": {
+     "balls 1+1": {
+      "F_N": [
+       0.0,
+       93.818,
+       -7.888
+      ],
+      "M_Nmm": [
+       -15.99,
+       -141.09,
+       -24.06
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 1-1": {
+      "F_N": [
+       0.0,
+       -94.847,
+       -8.964
+      ],
+      "M_Nmm": [
+       -16.15,
+       -142.44,
+       -40.58
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       90.8
+      ]
+     },
+     "balls 2+1": {
+      "F_N": [
+       0.0,
+       174.342,
+       57.98
+      ],
+      "M_Nmm": [
+       -30.46,
+       -164.41,
+       46.7
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 2-1": {
+      "F_N": [
+       0.0,
+       -173.313,
+       58.871
+      ],
+      "M_Nmm": [
+       -30.33,
+       -165.02,
+       -23.23
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       90.8
+      ]
+     },
+     "pinion": {
+      "F_N": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "M_Nmm": [
+       0.0,
+       -312.99,
+       0.0
+      ],
+      "about": [
+       -70.0,
+       13.3,
+       79.3
+      ]
+     }
+    },
+    "load_sum_N": [
+     0.0,
+     0.0,
+     -100.0
+    ],
+    "support_sum_N": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "rest_N": 8.9e-10,
+    "rest_moment_Nmm": 6.6e-08
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.00202,
+    "widest_gap_mm": 0.003691,
+    "share_that_overlaps": 0.38
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 25.53,
+     "finer": 27.62,
+     "change_percent": 7.57
+    },
+    "von Mises max, corner": {
+     "first": 34.41,
+     "finer": 33.84,
+     "change_percent": -1.66
+    },
+    "used strength, von Mises": {
+     "first": 0.1964,
+     "finer": 0.2125,
+     "change_percent": 7.58
+    },
+    "largest displacement": {
+     "first": 0.1349,
+     "finer": 0.1348,
+     "change_percent": -0.07
+    },
+    "strain energy": {
+     "first": 4.225,
+     "finer": 4.222,
+     "change_percent": -0.07
+    }
+   },
+   "verdict": {
+    "judged_by": "von Mises",
+    "found_MPa": 27.62,
+    "allowed_MPa": 130.0,
+    "margin": 4.71,
+    "at": [
+     3.39,
+     14.13,
+     100.31
+    ],
+    "body": "jaw",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 9.99,
+    "mesh_change_percent": 7.58,
+    "mesh_ok": true
+   }
+  },
+  "grip 120 + side 50 N": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 96.51,
+      "at": [
+       0.11,
+       20.28,
+       85.2
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 84.94,
+      "at": [
+       -11.0,
+       16.2,
+       104.6
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 76.95,
+      "at": [
+       3.39,
+       14.13,
+       100.31
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 59.05,
+      "at": [
+       -2.19,
+       16.5,
+       106.5
+      ],
+      "body": "jaw"
+     }
+    ],
+    "support": [],
+    "corner": [
+     {
+      "value": 187.9,
+      "at": [
+       -1.04,
+       19.15,
+       84.3
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 95.16,
+      "at": [
+       -8.23,
+       20.1,
+       104.05
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 95.14,
+      "at": [
+       1.5,
+       14.61,
+       99.88
+      ],
+      "body": "jaw"
+     },
+     {
+      "value": 46.74,
+      "at": [
+       -32.78,
+       18.84,
+       84.3
+      ],
+      "body": "rack"
+     }
+    ]
+   },
+   "used": {
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.7424,
+       "MPa": 96.51,
+       "allowed_MPa": 130.0,
+       "at": [
+        0.11,
+        20.28,
+        85.2
+       ],
+       "body": "jaw",
+       "rim": true
+      },
+      {
+       "share": 0.6534,
+       "MPa": 84.94,
+       "allowed_MPa": 130.0,
+       "at": [
+        -11.0,
+        16.2,
+        104.6
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.5919,
+       "MPa": 76.95,
+       "allowed_MPa": 130.0,
+       "at": [
+        3.39,
+        14.13,
+        100.31
+       ],
+       "body": "jaw",
+       "rim": true
+      }
+     ],
+     "support": [],
+     "corner": [
+      {
+       "share": 1.473,
+       "MPa": 162.1,
+       "allowed_MPa": 110.0,
+       "at": [
+        -1.52,
+        19.49,
+        84.3
+       ],
+       "body": "rack",
+       "rim": false
+      },
+      {
+       "share": 0.732,
+       "MPa": 95.16,
+       "allowed_MPa": 130.0,
+       "at": [
+        -8.23,
+        20.1,
+        104.05
+       ],
+       "body": "jaw",
+       "rim": false
+      },
+      {
+       "share": 0.7318,
+       "MPa": 95.14,
+       "allowed_MPa": 130.0,
+       "at": [
+        1.5,
+        14.61,
+        99.88
+       ],
+       "body": "jaw",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "jaw": 96.51,
+    "rack": 22.86,
+    "block 1": 11.74,
+    "block 2": 22.13
+   },
+   "largest_displacement_mm": {
+    "value": 0.2042,
+    "at": [
+     3.73,
+     -13.4,
+     106.5
+    ]
+   },
+   "strain_energy_mJ": 20.37,
+   "stiffness": {},
+   "reactions": {
+    "supports": {
+     "balls 1+1": {
+      "F_N": [
+       0.0,
+       -150.607,
+       -110.762
+      ],
+      "M_Nmm": [
+       26.04,
+       -189.84,
+       88.94
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 1-1": {
+      "F_N": [
+       0.0,
+       140.813,
+       -110.259
+      ],
+      "M_Nmm": [
+       26.15,
+       -192.13,
+       90.27
+      ],
+      "about": [
+       -56.0,
+       25.6,
+       90.8
+      ]
+     },
+     "balls 2+1": {
+      "F_N": [
+       0.0,
+       -205.612,
+       111.108
+      ],
+      "M_Nmm": [
+       26.8,
+       -260.56,
+       -375.08
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       100.0
+      ]
+     },
+     "balls 2-1": {
+      "F_N": [
+       0.0,
+       121.726,
+       109.913
+      ],
+      "M_Nmm": [
+       26.47,
+       -256.24,
+       -233.18
+      ],
+      "about": [
+       -16.0,
+       25.6,
+       90.8
+      ]
+     },
+     "pinion": {
+      "F_N": [
+       -120.0,
+       0.0,
+       0.0
+      ],
+      "M_Nmm": [
+       0.0,
+       -364.38,
+       0.0
+      ],
+      "about": [
+       -70.0,
+       13.3,
+       79.3
+      ]
+     }
+    },
+    "load_sum_N": [
+     120.0,
+     93.68,
+     0.0
+    ],
+    "support_sum_N": [
+     -120.0,
+     -93.68,
+     -0.0
+    ],
+    "rest_N": 2e-09,
+    "rest_moment_Nmm": 5.2e-08
+   },
+   "loose_faces": {
+    "deepest_overlap_mm": 0.009102,
+    "widest_gap_mm": 0.003045,
+    "share_that_overlaps": 0.51
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 90.63,
+     "finer": 96.51,
+     "change_percent": 6.09
+    },
+    "von Mises max, corner": {
+     "first": 217.9,
+     "finer": 187.9,
+     "change_percent": -13.77
+    },
+    "used strength, von Mises": {
+     "first": 0.6971,
+     "finer": 0.7424,
+     "change_percent": 6.1
+    },
+    "largest displacement": {
+     "first": 0.2033,
+     "finer": 0.2042,
+     "change_percent": 0.44
+    },
+    "strain energy": {
+     "first": 20.31,
+     "finer": 20.37,
+     "change_percent": 0.29
+    }
+   },
+   "verdict": {
+    "judged_by": "von Mises",
+    "found_MPa": 96.51,
+    "allowed_MPa": 130.0,
+    "margin": 1.35,
+    "at": [
+     0.11,
+     20.28,
+     85.2
+    ],
+    "body": "jaw",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 2.86,
+    "look_at": "von Mises reaches 162.1 MPa next to a sharp inside corner at [-1.52, 19.49, 84.3]: this number depends on the mesh, add a radius or judge it by hand",
+    "mesh_change_percent": 6.1,
+    "mesh_ok": true
+   }
+  }
+ },
+ "warnings": [
+  "case grip 100 N: loose faces sink into each other by up to 0.003 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different",
+  "case side 100 N, to the rail: loose faces sink into each other by up to 0.014 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different",
+  "case side 100 N, to the middle: loose faces sink into each other by up to 0.006 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different",
+  "case push 100 N on the tip: loose faces sink into each other by up to 0.002 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different",
+  "case grip 120 + side 50 N: loose faces sink into each other by up to 0.009 mm. In reality they press on each other: the real joint is stiffer and the stress near the screws is different"
+ ]
+}

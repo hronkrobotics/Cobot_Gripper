@@ -3812,7 +3812,7 @@
    "id": "E61",
    "cad": "",
    "group": "tools",
-   "name": "Heat-set tips for M3 and M5 inserts",
+   "name": "Heat-set tips, with one for M3 inserts",
    "spec": "for 900M / T18 type irons like E52",
    "use": "printed parts",
    "qty_link": 1,
@@ -3889,7 +3889,7 @@
    ],
    "drawing": "https://www.aliexpress.com/item/1005013414122988.html",
    "notes": [
-    "The McMaster tips have a 1/4 in plug shank and do NOT fit the iron E52 (Hakko 900M / T18 type). The kit does by its title and has the tips for M3 and M5 together, so buy one kit and skip E62. No datasheet, only pictures: try one insert in a test print. Inserts: S26 and S27 in screws.json. DigiKey: two searches found no such tip."
+    "The McMaster tips have a 1/4 in plug shank and do NOT fit the iron E52 (Hakko 900M / T18 type). The kit does by its title. No datasheet, only pictures: try one insert in a test print. Insert: S26 in screws.json. DigiKey: two searches found no such tip."
    ]
   },
   {
@@ -6727,11 +6727,11 @@
   },
   {
    "id": "S27",
-   "cad": "insert_m5",
+   "cad": "nut_m5_flange",
    "group": "screws",
-   "name": "M5 heat-set insert, brass",
-   "spec": "7.11 outside, 7.87 long, hole 6.4",
-   "use": "Link: finger seats",
+   "name": "M5 flange nut, steel",
+   "spec": "DIN 6923 / ISO 4161, class 8, zinc, 8 across flats, 5 high, flange 11.8",
+   "use": "Link: holds the finger screws, lies in the knuckles",
    "qty_link": 2,
    "qty_rail": 0,
    "qty_both": 2,
@@ -6740,12 +6740,36 @@
    "owner_has": false,
    "primary": {
     "supplier": "McMaster-Carr",
-    "part_number": "94459A775",
-    "description": "7.9 long",
+    "part_number": "90374A111",
+    "description": "zinc plated steel, class 8",
     "option": null,
-    "link": "https://www.mcmaster.com/94459A775/",
-    "price": 6.82,
+    "link": "https://www.mcmaster.com/90374A111/",
+    "price": 5.6,
     "currency": "USD",
+    "pack": 100,
+    "packs_to_buy": {
+     "link": 1,
+     "rail": 0,
+     "both": 1
+    },
+    "line_cost": {
+     "link": 5.6,
+     "rail": 0.0,
+     "both": 5.6
+    },
+    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+    "stock_text": "In stock",
+    "date": "2026-12-26",
+    "seen": true
+   },
+   "alternative": {
+    "supplier": "AliExpress",
+    "part_number": "4000224495098",
+    "description": "HZYUEGOU, DIN 6923, stainless, with teeth under the flange",
+    "option": "M5 25pcs",
+    "link": "https://www.aliexpress.com/item/4000224495098.html",
+    "price": 3.8,
+    "currency": "CAD",
     "pack": 25,
     "packs_to_buy": {
      "link": 1,
@@ -6753,44 +6777,20 @@
      "both": 1
     },
     "line_cost": {
-     "link": 6.82,
+     "link": 3.8,
      "rail": 0.0,
-     "both": 6.82
+     "both": 3.8
     },
-    "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
-    "stock_text": "In stock",
-    "date": "2026-12-25",
-    "seen": true
-   },
-   "alternative": {
-    "supplier": "AliExpress",
-    "part_number": "1005008666672949",
-    "description": "7 outside, 8 long",
-    "option": "M5 (OD7mm) 20pcs + Length 8mm",
-    "link": "https://www.aliexpress.com/item/1005008666672949.html",
-    "price": 4.93,
-    "currency": "CAD",
-    "pack": 20,
-    "packs_to_buy": {
-     "link": 1,
-     "rail": 0,
-     "both": 1
-    },
-    "line_cost": {
-     "link": 4.93,
-     "rail": 0.0,
-     "both": 4.93
-    },
-    "shipping_text": "Choice, free from C$10 of Choice items, delivery 7 to 14 January 2027",
-    "stock_text": "49895 available",
-    "date": "2026-12-25",
+    "shipping_text": "free over C$10",
+    "stock_text": "can be ordered, count not seen",
+    "date": "2026-12-26",
     "seen": true
    },
    "alternative_note": "",
    "other_options": [],
-   "drawing": "https://www.mcmaster.com/94459A775/",
+   "drawing": "https://www.mcmaster.com/90374A111/",
    "notes": [
-    "AliExpress: 0.13 longer than the CAD, hole is 8.0 deep, so it just fits."
+    "Press each nut into its slot from the front, flange toward the finger. The nut of AliExpress has teeth under the flange, that is fine here."
    ]
   },
   {
@@ -13322,9 +13322,9 @@
    "name": "PET-CF, 1.75 mm",
    "spec": "structural parts",
    "use": "printed parts",
-   "qty_link": 556,
-   "qty_rail": 431,
-   "qty_both": 987,
+   "qty_link": 570,
+   "qty_rail": 433,
+   "qty_both": 1003,
    "unit": "g",
    "status": "filament",
    "owner_has": true,
@@ -13340,12 +13340,12 @@
     "packs_to_buy": {
      "link": 1,
      "rail": 1,
-     "both": 1
+     "both": 2
     },
     "line_cost": {
      "link": 65.0,
      "rail": 65.0,
-     "both": 65.0
+     "both": 130.0
     },
     "shipping_text": "not shown",
     "stock_text": "In stock",
@@ -13364,12 +13364,12 @@
     "packs_to_buy": {
      "link": 1,
      "rail": 1,
-     "both": 1
+     "both": 2
     },
     "line_cost": {
      "link": 88.38,
      "rail": 88.38,
-     "both": 88.38
+     "both": 176.76
     },
     "shipping_text": "C$50.38",
     "stock_text": "Only 4 left",
@@ -13391,8 +13391,8 @@
    "spec": "soft parts and covers",
    "use": "printed parts",
    "qty_link": 12,
-   "qty_rail": 10,
-   "qty_both": 22,
+   "qty_rail": 11,
+   "qty_both": 23,
    "unit": "g",
    "status": "filament",
    "owner_has": true,
@@ -13458,9 +13458,9 @@
     "part": "Back Shell",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 92.3,
-    "grams": 92.3,
-    "grams_from": "CAD, solid"
+    "grams_each": 94.0,
+    "grams": 94.0,
+    "grams_from": "slicer"
    },
    {
     "part": "Cable Grommet",
@@ -13482,8 +13482,8 @@
     "part": "Front Shell",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 79.7,
-    "grams": 79.7,
+    "grams_each": 81.5,
+    "grams": 81.5,
     "grams_from": "slicer"
    },
    {
@@ -13498,56 +13498,56 @@
     "part": "Inner Arm Left",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 42.5,
-    "grams": 42.5,
+    "grams_each": 47.2,
+    "grams": 47.2,
     "grams_from": "slicer"
    },
    {
     "part": "Inner Arm Right",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 42.5,
-    "grams": 42.5,
+    "grams_each": 47.2,
+    "grams": 47.2,
     "grams_from": "slicer"
    },
    {
     "part": "Knuckle Seat",
     "material": "PET-CF",
     "pieces": 2,
-    "grams_each": 16.7,
-    "grams": 33.4,
+    "grams_each": 16.1,
+    "grams": 32.2,
     "grams_from": "slicer"
    },
    {
     "part": "Lever Cover Left",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 1.9,
-    "grams": 1.9,
+    "grams_each": 2.1,
+    "grams": 2.1,
     "grams_from": "slicer"
    },
    {
     "part": "Lever Cover Right",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 1.9,
-    "grams": 1.9,
+    "grams_each": 2.1,
+    "grams": 2.1,
     "grams_from": "slicer"
    },
    {
     "part": "Outer Arm Left",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 42.5,
-    "grams": 42.5,
+    "grams_each": 43.3,
+    "grams": 43.3,
     "grams_from": "slicer"
    },
    {
     "part": "Outer Arm Right",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 42.6,
-    "grams": 42.6,
+    "grams_each": 43.3,
+    "grams": 43.3,
     "grams_from": "slicer"
    },
    {
@@ -13562,8 +13562,8 @@
     "part": "Rear Door",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 19.5,
-    "grams": 19.5,
+    "grams_each": 19.4,
+    "grams": 19.4,
     "grams_from": "slicer"
    },
    {
@@ -13578,17 +13578,17 @@
     "part": "Spring Post",
     "material": "PET-CF",
     "pieces": 2,
-    "grams_each": 7.6,
-    "grams": 15.2,
-    "grams_from": "CAD, solid"
+    "grams_each": 7.5,
+    "grams": 15.0,
+    "grams_from": "slicer"
    },
    {
     "part": "Spring Tube",
     "material": "PET-CF",
     "pieces": 2,
-    "grams_each": 6.2,
-    "grams": 12.4,
-    "grams_from": "CAD, solid"
+    "grams_each": 6.1,
+    "grams": 12.2,
+    "grams_from": "slicer"
    },
    {
     "part": "TPU Pad 62",
@@ -13612,17 +13612,17 @@
     "part": "Back Shell",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 154.4,
-    "grams": 154.4,
-    "grams_from": "CAD, solid"
+    "grams_each": 154.3,
+    "grams": 154.3,
+    "grams_from": "slicer"
    },
    {
     "part": "Cable Grommet",
     "material": "TPU 95A",
     "pieces": 1,
-    "grams_each": 0.3,
-    "grams": 0.3,
-    "grams_from": "CAD, solid"
+    "grams_each": 0.4,
+    "grams": 0.4,
+    "grams_from": "slicer"
    },
    {
     "part": "Centring Ring",
@@ -13630,47 +13630,47 @@
     "pieces": 1,
     "grams_each": 2.5,
     "grams": 2.5,
-    "grams_from": "CAD, solid"
+    "grams_from": "slicer"
    },
    {
     "part": "Front Shell",
     "material": "PET-CF",
     "pieces": 1,
-    "grams_each": 152.0,
-    "grams": 152.0,
-    "grams_from": "CAD, solid"
+    "grams_each": 151.7,
+    "grams": 151.7,
+    "grams_from": "slicer"
    },
    {
     "part": "Hard Finger 62",
     "material": "PET-CF",
     "pieces": 2,
-    "grams_each": 37.4,
-    "grams": 74.7,
-    "grams_from": "CAD, solid"
+    "grams_each": 38.0,
+    "grams": 76.0,
+    "grams_from": "slicer"
    },
    {
     "part": "Nose",
     "material": "PET-CF",
     "pieces": 2,
     "grams_each": 2.8,
-    "grams": 5.5,
-    "grams_from": "CAD, solid"
+    "grams": 5.6,
+    "grams_from": "slicer"
    },
    {
     "part": "Spring Plug",
     "material": "PET-CF",
     "pieces": 4,
-    "grams_each": 0.6,
-    "grams": 2.6,
-    "grams_from": "CAD, solid"
+    "grams_each": 0.7,
+    "grams": 2.8,
+    "grams_from": "slicer"
    },
    {
     "part": "Stop Closed",
     "material": "TPU 95A",
     "pieces": 2,
-    "grams_each": 0.1,
-    "grams": 0.2,
-    "grams_from": "CAD, solid"
+    "grams_each": 0.2,
+    "grams": 0.4,
+    "grams_from": "slicer"
    },
    {
     "part": "Stop Open",
@@ -13678,23 +13678,23 @@
     "pieces": 2,
     "grams_each": 0.1,
     "grams": 0.2,
-    "grams_from": "CAD, solid"
+    "grams_from": "slicer"
    },
    {
     "part": "TPU Pad 62",
     "material": "TPU 95A",
     "pieces": 2,
-    "grams_each": 3.8,
-    "grams": 7.7,
-    "grams_from": "CAD, solid"
+    "grams_each": 3.9,
+    "grams": 7.8,
+    "grams_from": "slicer"
    },
    {
     "part": "USB Flap",
     "material": "TPU 95A",
     "pieces": 1,
-    "grams_each": 0.6,
-    "grams": 0.6,
-    "grams_from": "CAD, solid"
+    "grams_each": 0.7,
+    "grams": 0.7,
+    "grams_from": "slicer"
    }
   ]
  },
@@ -13735,7 +13735,7 @@
      "delivery_text": "UPS, US$25.68"
     },
     "McMaster-Carr": {
-     "goods": 243.15,
+     "goods": 241.4,
      "delivery": null,
      "delivery_text": "shown only at checkout"
     },
@@ -13750,10 +13750,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1091.67,
-   "total_usd": 761.33,
-   "total_cad_metal_low": 933.08,
-   "total_cad_metal_high": 1435.09,
+   "total_cad": 1089.92,
+   "total_usd": 760.11,
+   "total_cad_metal_low": 931.33,
+   "total_cad_metal_high": 1433.34,
    "second_choice_used": [],
    "lines": [
     {
@@ -14218,10 +14218,10 @@
     {
      "id": "S27",
      "supplier": "McMaster-Carr",
-     "part_number": "94459A775",
+     "part_number": "90374A111",
      "packs": 1,
-     "pieces": 25,
-     "cost": 6.82,
+     "pieces": 100,
+     "cost": 5.6,
      "currency": "USD"
     },
     {
@@ -14437,7 +14437,7 @@
      "delivery_text": "UPS, US$25.68"
     },
     "McMaster-Carr": {
-     "goods": 243.15,
+     "goods": 241.4,
      "delivery": null,
      "delivery_text": "shown only at checkout"
     },
@@ -14447,10 +14447,10 @@
      "delivery_text": "about US$8 for one parcel"
     }
    },
-   "total_cad": 730.61,
-   "total_usd": 509.53,
-   "total_cad_metal_low": 572.02,
-   "total_cad_metal_high": 1074.03,
+   "total_cad": 728.86,
+   "total_usd": 508.31,
+   "total_cad_metal_low": 570.27,
+   "total_cad_metal_high": 1072.28,
    "second_choice_used": [],
    "lines": [
     {
@@ -14897,10 +14897,10 @@
     {
      "id": "S27",
      "supplier": "McMaster-Carr",
-     "part_number": "94459A775",
+     "part_number": "90374A111",
      "packs": 1,
-     "pieces": 25,
-     "cost": 6.82,
+     "pieces": 100,
+     "cost": 5.6,
      "currency": "USD"
     },
     {
@@ -15083,7 +15083,7 @@
      "delivery_text": "US$1.50"
     },
     "AliExpress": {
-     "goods": 95.55,
+     "goods": 94.42,
      "delivery": 9.8,
      "delivery_text": "fees of the single sellers"
     },
@@ -15118,10 +15118,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 981.63,
-   "total_usd": 684.59,
-   "total_cad_metal_low": 844.35,
-   "total_cad_metal_high": 1346.36,
+   "total_cad": 980.5,
+   "total_usd": 683.8,
+   "total_cad_metal_low": 843.22,
+   "total_cad_metal_high": 1345.23,
    "second_choice_used": [
     "E08",
     "E36",
@@ -15602,10 +15602,10 @@
     {
      "id": "S27",
      "supplier": "AliExpress",
-     "part_number": "1005008666672949",
+     "part_number": "4000224495098",
      "packs": 1,
-     "pieces": 20,
-     "cost": 4.93,
+     "pieces": 25,
+     "cost": 3.8,
      "currency": "CAD"
     },
     {
@@ -15806,7 +15806,7 @@
      "delivery_text": "C$15 below US$100"
     },
     "AliExpress": {
-     "goods": 95.55,
+     "goods": 94.42,
      "delivery": 9.8,
      "delivery_text": "fees of the single sellers"
     },
@@ -15831,10 +15831,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 605.57,
-   "total_usd": 422.32,
-   "total_cad_metal_low": 468.29,
-   "total_cad_metal_high": 970.3,
+   "total_cad": 604.44,
+   "total_usd": 421.54,
+   "total_cad_metal_low": 467.16,
+   "total_cad_metal_high": 969.17,
    "second_choice_used": [
     "E08",
     "E36",
@@ -16297,10 +16297,10 @@
     {
      "id": "S27",
      "supplier": "AliExpress",
-     "part_number": "1005008666672949",
+     "part_number": "4000224495098",
      "packs": 1,
-     "pieces": 20,
-     "cost": 4.93,
+     "pieces": 25,
+     "cost": 3.8,
      "currency": "CAD"
     },
     {
@@ -19389,20 +19389,20 @@
      "delivery_text": "UPS, US$25.68"
     },
     "McMaster-Carr": {
-     "goods": 363.31,
+     "goods": 361.56,
      "delivery": null,
      "delivery_text": "shown only at checkout"
     },
     "NorthPrint3D": {
-     "goods": 65.0,
+     "goods": 130.0,
      "delivery": null,
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1909.03,
-   "total_usd": 1331.36,
-   "total_cad_metal_low": 1630.85,
-   "total_cad_metal_high": 2604.47,
+   "total_cad": 1972.28,
+   "total_usd": 1375.47,
+   "total_cad_metal_low": 1694.1,
+   "total_cad_metal_high": 2667.72,
    "second_choice_used": [],
    "lines": [
     {
@@ -19993,10 +19993,10 @@
     {
      "id": "S27",
      "supplier": "McMaster-Carr",
-     "part_number": "94459A775",
+     "part_number": "90374A111",
      "packs": 1,
-     "pieces": 25,
-     "cost": 6.82,
+     "pieces": 100,
+     "cost": 5.6,
      "currency": "USD"
     },
     {
@@ -20210,9 +20210,9 @@
      "id": "K01",
      "supplier": "NorthPrint3D",
      "part_number": "3473212608",
-     "packs": 1,
-     "pieces": 1000,
-     "cost": 65.0,
+     "packs": 2,
+     "pieces": 2000,
+     "cost": 130.0,
      "currency": "CAD"
     },
     {
@@ -20272,15 +20272,15 @@
      "delivery_text": "UPS, US$25.68"
     },
     "McMaster-Carr": {
-     "goods": 363.31,
+     "goods": 361.56,
      "delivery": null,
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1579.6,
-   "total_usd": 1101.61,
-   "total_cad_metal_low": 1301.42,
-   "total_cad_metal_high": 2275.04,
+   "total_cad": 1577.85,
+   "total_usd": 1100.39,
+   "total_cad_metal_low": 1299.67,
+   "total_cad_metal_high": 2273.29,
    "second_choice_used": [],
    "lines": [
     {
@@ -20862,10 +20862,10 @@
     {
      "id": "S27",
      "supplier": "McMaster-Carr",
-     "part_number": "94459A775",
+     "part_number": "90374A111",
      "packs": 1,
-     "pieces": 25,
-     "cost": 6.82,
+     "pieces": 100,
+     "cost": 5.6,
      "currency": "USD"
     },
     {
@@ -21093,7 +21093,7 @@
      "delivery_text": "US$1.50"
     },
     "AliExpress": {
-     "goods": 197.11,
+     "goods": 195.98,
      "delivery": 13.79,
      "delivery_text": "fees of the single sellers"
     },
@@ -21123,15 +21123,15 @@
      "delivery_text": "shown only at checkout"
     },
     "NorthPrint3D": {
-     "goods": 65.0,
+     "goods": 130.0,
      "delivery": null,
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1674.92,
-   "total_usd": 1168.09,
-   "total_cad_metal_low": 1384.53,
-   "total_cad_metal_high": 2370.36,
+   "total_cad": 1738.79,
+   "total_usd": 1212.63,
+   "total_cad_metal_low": 1448.4,
+   "total_cad_metal_high": 2434.23,
    "second_choice_used": [
     "E08",
     "E36",
@@ -21756,10 +21756,10 @@
     {
      "id": "S27",
      "supplier": "AliExpress",
-     "part_number": "1005008666672949",
+     "part_number": "4000224495098",
      "packs": 1,
-     "pieces": 20,
-     "cost": 4.93,
+     "pieces": 25,
+     "cost": 3.8,
      "currency": "CAD"
     },
     {
@@ -21973,9 +21973,9 @@
      "id": "K01",
      "supplier": "NorthPrint3D",
      "part_number": "3473212608",
-     "packs": 1,
-     "pieces": 1000,
-     "cost": 65.0,
+     "packs": 2,
+     "pieces": 2000,
+     "cost": 130.0,
      "currency": "CAD"
     },
     {
@@ -22005,7 +22005,7 @@
      "delivery_text": "C$15 below US$100"
     },
     "AliExpress": {
-     "goods": 197.11,
+     "goods": 195.98,
      "delivery": 13.79,
      "delivery_text": "fees of the single sellers"
     },
@@ -22035,10 +22035,10 @@
      "delivery_text": "shown only at checkout"
     }
    },
-   "total_cad": 1360.49,
-   "total_usd": 948.8,
-   "total_cad_metal_low": 1070.1,
-   "total_cad_metal_high": 2055.93,
+   "total_cad": 1359.36,
+   "total_usd": 948.02,
+   "total_cad_metal_low": 1068.97,
+   "total_cad_metal_high": 2054.8,
    "second_choice_used": [
     "E08",
     "E36",
@@ -22654,10 +22654,10 @@
     {
      "id": "S27",
      "supplier": "AliExpress",
-     "part_number": "1005008666672949",
+     "part_number": "4000224495098",
      "packs": 1,
-     "pieces": 20,
-     "cost": 4.93,
+     "pieces": 25,
+     "cost": 3.8,
      "currency": "CAD"
     },
     {
@@ -22883,7 +22883,7 @@
     "E38": 2
    },
    "about_cad": 38.68,
-   "about_cad_first_choice": 78.91
+   "about_cad_first_choice": 78.92
   },
   "ur20_ur30_adapter": {
    "lines": {
@@ -23293,17 +23293,17 @@
   },
   {
    "id": "S27",
-   "name": "M5 heat-set insert, brass",
+   "name": "M5 flange nut, steel",
    "unit": "pc",
    "link": {
     "needed": 2,
-    "bought": 25,
-    "left": 23
+    "bought": 100,
+    "left": 98
    },
    "both": {
     "needed": 2,
-    "bought": 25,
-    "left": 23
+    "bought": 100,
+    "left": 98
    }
   },
   {

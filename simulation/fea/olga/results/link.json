@@ -233,20 +233,20 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 10.7,
+   "stress_MPa": 10.65,
    "at": [
-    25.8,
+    25.5,
     -12.9,
-    -14.1
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 11.98,
+   "one_mm_from_edges_MPa": 11.97,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 10.7,
-   "edge_MPa": 18.81,
+   "two_mm_from_edges_MPa": 10.65,
+   "edge_MPa": 18.6,
    "edge_at": [
     28.5,
     -12.9,
@@ -257,10 +257,10 @@
    "margin": 1.5,
    "margin_one_mm": 1.34,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.74,
-   "other_mesh_percent": 0.5,
+   "margin_to_yield": 3.76,
+   "other_mesh_percent": 1.3,
    "fingertip_moves_mm": 4.02,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "grip_100N"
   },
   {
@@ -548,6 +548,53 @@
   {
    "case": "grip_100N",
    "load": "grip 100 N at both fingers, middle of the pad or fingertip",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 134.0,
+   "push_N": [
+    100,
+    0,
+    0,
+    100,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 4.17,
+   "at": [
+    17.5,
+    -8.1,
+    -18.0
+   ],
+   "one_mm_from_edges_MPa": 4.96,
+   "one_mm_at": [
+    18.6,
+    -8.8,
+    -18.2
+   ],
+   "two_mm_from_edges_MPa": 4.17,
+   "edge_MPa": 8.55,
+   "edge_at": [
+    12.6,
+    -12.9,
+    -9.6
+   ],
+   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.92,
+   "margin_one_mm": 1.61,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 4.8,
+   "other_mesh_percent": 17.5,
+   "fingertip_moves_mm": 4.02,
+   "unknowns": 121677,
+   "from": "grip_100N"
+  },
+  {
+   "case": "grip_100N",
+   "load": "grip 100 N at both fingers, middle of the pad or fingertip",
    "part": "Back Shell",
    "kind_of_stress": "along the layers",
    "limits": "short",
@@ -677,53 +724,6 @@
    "other_mesh_percent": 7.3,
    "fingertip_moves_mm": 4.02,
    "unknowns": 214010,
-   "from": "grip_100N"
-  },
-  {
-   "case": "grip_100N",
-   "load": "grip 100 N at both fingers, middle of the pad or fingertip",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 134.0,
-   "push_N": [
-    100,
-    0,
-    0,
-    100,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 3.61,
-   "at": [
-    16.4,
-    -8.7,
-    -17.9
-   ],
-   "one_mm_from_edges_MPa": 4.78,
-   "one_mm_at": [
-    12.2,
-    -11.8,
-    -9.0
-   ],
-   "two_mm_from_edges_MPa": 3.61,
-   "edge_MPa": 8.42,
-   "edge_at": [
-    11.8,
-    -12.9,
-    -8.7
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 2.21,
-   "margin_one_mm": 1.67,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 5.53,
-   "other_mesh_percent": 0.5,
-   "fingertip_moves_mm": 4.02,
-   "unknowns": 120771,
    "from": "grip_100N"
   },
   {
@@ -1693,20 +1693,20 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 6.45,
+   "stress_MPa": 6.43,
    "at": [
-    26.1,
+    25.5,
     -12.9,
-    -15.4
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 7.23,
+   "one_mm_from_edges_MPa": 7.24,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 6.45,
-   "edge_MPa": 11.49,
+   "two_mm_from_edges_MPa": 6.43,
+   "edge_MPa": 11.37,
    "edge_at": [
     28.5,
     -12.9,
@@ -1714,13 +1714,13 @@
    ],
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 10.0,
-   "margin": 1.55,
+   "margin": 1.56,
    "margin_one_mm": 1.38,
    "yield_MPa": 40.0,
-   "margin_to_yield": 6.2,
-   "other_mesh_percent": 0.5,
+   "margin_to_yield": 6.22,
+   "other_mesh_percent": 1.1,
    "fingertip_moves_mm": 5.87,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "grip_70N_held"
   },
   {
@@ -1938,7 +1938,7 @@
    "part": "Knuckle Seat",
    "kind_of_stress": "across the layers",
    "limits": "held",
-   "opening_mm": 134.0,
+   "opening_mm": 70.0,
    "push_N": [
     70,
     0,
@@ -1949,34 +1949,34 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 2.28,
+   "stress_MPa": 2.51,
    "at": [
-    12.5,
-    -10.8,
-    -9.4
+    11.8,
+    1.9,
+    0.0
    ],
-   "one_mm_from_edges_MPa": 3.08,
+   "one_mm_from_edges_MPa": 2.93,
    "one_mm_at": [
     12.2,
     -11.8,
     -9.0
    ],
-   "two_mm_from_edges_MPa": 2.28,
-   "edge_MPa": 5.42,
+   "two_mm_from_edges_MPa": 2.51,
+   "edge_MPa": 5.48,
    "edge_at": [
-    11.8,
+    12.6,
     -12.9,
-    -8.7
+    -9.6
    ],
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 5.0,
-   "margin": 2.19,
-   "margin_one_mm": 1.62,
+   "margin": 1.99,
+   "margin_one_mm": 1.71,
    "yield_MPa": 20.0,
-   "margin_to_yield": 8.78,
-   "other_mesh_percent": -1.7,
+   "margin_to_yield": 7.96,
+   "other_mesh_percent": -0.7,
    "fingertip_moves_mm": 5.87,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "grip_70N_held"
   },
   {
@@ -3008,53 +3008,6 @@
    "case": "springs_held",
    "load": "only the springs, all the time",
    "part": "Knuckle Seat",
-   "kind_of_stress": "along the layers",
-   "limits": "held",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 4.71,
-   "at": [
-    25.8,
-    -12.9,
-    -14.1
-   ],
-   "one_mm_from_edges_MPa": 5.23,
-   "one_mm_at": [
-    26.7,
-    -12.9,
-    -13.4
-   ],
-   "two_mm_from_edges_MPa": 4.71,
-   "edge_MPa": 7.85,
-   "edge_at": [
-    28.0,
-    -12.9,
-    -13.4
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 10.0,
-   "margin": 2.12,
-   "margin_one_mm": 1.91,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 8.5,
-   "other_mesh_percent": 1.6,
-   "fingertip_moves_mm": null,
-   "unknowns": 120771,
-   "from": "springs_held"
-  },
-  {
-   "case": "springs_held",
-   "load": "only the springs, all the time",
-   "part": "Knuckle Seat",
    "kind_of_stress": "across the layers",
    "limits": "held",
    "opening_mm": 139.9,
@@ -3068,34 +3021,81 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 2.28,
+   "stress_MPa": 2.45,
    "at": [
-    21.4,
+    22.7,
     -11.2,
-    -18.7
+    -18.9
    ],
-   "one_mm_from_edges_MPa": 2.36,
+   "one_mm_from_edges_MPa": 2.45,
    "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
+    22.7,
+    -11.2,
+    -18.9
    ],
-   "two_mm_from_edges_MPa": 2.28,
-   "edge_MPa": 4.0,
+   "two_mm_from_edges_MPa": 2.45,
+   "edge_MPa": 3.05,
    "edge_at": [
-    18.6,
+    19.8,
     9.5,
-    -18.2
+    -18.4
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 5.0,
-   "margin": 2.19,
-   "margin_one_mm": 2.12,
+   "margin": 2.04,
+   "margin_one_mm": 2.04,
    "yield_MPa": 20.0,
-   "margin_to_yield": 8.78,
-   "other_mesh_percent": 4.5,
+   "margin_to_yield": 8.16,
+   "other_mesh_percent": 8.4,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 121677,
+   "from": "springs_held"
+  },
+  {
+   "case": "springs_held",
+   "load": "only the springs, all the time",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "along the layers",
+   "limits": "held",
+   "opening_mm": 139.9,
+   "push_N": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 4.6,
+   "at": [
+    25.8,
+    -12.9,
+    -14.1
+   ],
+   "one_mm_from_edges_MPa": 5.09,
+   "one_mm_at": [
+    26.3,
+    -12.9,
+    -14.7
+   ],
+   "two_mm_from_edges_MPa": 4.6,
+   "edge_MPa": 7.76,
+   "edge_at": [
+    28.0,
+    -12.9,
+    -13.4
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 10.0,
+   "margin": 2.17,
+   "margin_one_mm": 1.96,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 8.7,
+   "other_mesh_percent": 1.8,
+   "fingertip_moves_mm": null,
+   "unknowns": 121677,
    "from": "springs_held"
   },
   {
@@ -4344,20 +4344,20 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 10.7,
+   "stress_MPa": 10.65,
    "at": [
-    25.8,
+    25.5,
     -12.9,
-    -14.1
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 11.98,
+   "one_mm_from_edges_MPa": 11.97,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 10.7,
-   "edge_MPa": 18.81,
+   "two_mm_from_edges_MPa": 10.65,
+   "edge_MPa": 18.6,
    "edge_at": [
     28.5,
     -12.9,
@@ -4368,10 +4368,10 @@
    "margin": 1.5,
    "margin_one_mm": 1.34,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.74,
-   "other_mesh_percent": 0.5,
+   "margin_to_yield": 3.76,
+   "other_mesh_percent": 1.3,
    "fingertip_moves_mm": 5.34,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "one_finger_100N"
   },
   {
@@ -4734,6 +4734,53 @@
   {
    "case": "one_finger_100N",
    "load": "100 N at the tip of one finger, the other one touches nothing",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 134.0,
+   "push_N": [
+    100,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 4.17,
+   "at": [
+    17.5,
+    -8.1,
+    -18.0
+   ],
+   "one_mm_from_edges_MPa": 4.96,
+   "one_mm_at": [
+    18.6,
+    -8.8,
+    -18.2
+   ],
+   "two_mm_from_edges_MPa": 4.17,
+   "edge_MPa": 8.55,
+   "edge_at": [
+    12.6,
+    -12.9,
+    -9.6
+   ],
+   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.92,
+   "margin_one_mm": 1.61,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 4.8,
+   "other_mesh_percent": 17.5,
+   "fingertip_moves_mm": 5.34,
+   "unknowns": 121677,
+   "from": "one_finger_100N"
+  },
+  {
+   "case": "one_finger_100N",
+   "load": "100 N at the tip of one finger, the other one touches nothing",
    "part": "Motor Plate",
    "kind_of_stress": "von Mises",
    "limits": "short",
@@ -4910,53 +4957,6 @@
    "other_mesh_percent": 7.3,
    "fingertip_moves_mm": 5.34,
    "unknowns": 214010,
-   "from": "one_finger_100N"
-  },
-  {
-   "case": "one_finger_100N",
-   "load": "100 N at the tip of one finger, the other one touches nothing",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 134.0,
-   "push_N": [
-    100,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 3.61,
-   "at": [
-    16.4,
-    -8.7,
-    -17.9
-   ],
-   "one_mm_from_edges_MPa": 4.78,
-   "one_mm_at": [
-    12.2,
-    -11.8,
-    -9.0
-   ],
-   "two_mm_from_edges_MPa": 3.61,
-   "edge_MPa": 8.42,
-   "edge_at": [
-    11.8,
-    -12.9,
-    -8.7
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 2.21,
-   "margin_one_mm": 1.67,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 5.53,
-   "other_mesh_percent": 0.5,
-   "fingertip_moves_mm": 5.34,
-   "unknowns": 120771,
    "from": "one_finger_100N"
   },
   {
@@ -5379,7 +5379,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.12,
    "other_mesh_percent": -1.7,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 214010,
    "from": "side_50N"
   },
@@ -5454,7 +5454,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.63,
    "other_mesh_percent": 18.6,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 198352,
    "from": "side_50N"
   },
@@ -5501,55 +5501,8 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.78,
    "other_mesh_percent": 12.0,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 290925,
-   "from": "side_50N"
-  },
-  {
-   "case": "side_50N",
-   "load": "50 N at one fingertip across the grip: front, rear, up, down",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "along the layers",
-   "limits": "short",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    50,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 10.57,
-   "at": [
-    25.8,
-    -12.9,
-    -14.1
-   ],
-   "one_mm_from_edges_MPa": 11.68,
-   "one_mm_at": [
-    26.7,
-    -12.9,
-    -13.4
-   ],
-   "two_mm_from_edges_MPa": 10.57,
-   "edge_MPa": 17.73,
-   "edge_at": [
-    28.0,
-    -12.9,
-    -13.4
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 16.0,
-   "margin": 1.51,
-   "margin_one_mm": 1.37,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 3.79,
-   "other_mesh_percent": 1.5,
-   "fingertip_moves_mm": 1.65,
-   "unknowns": 120771,
    "from": "side_50N"
   },
   {
@@ -5595,8 +5548,102 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.82,
    "other_mesh_percent": -2.0,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 135874,
+   "from": "side_50N"
+  },
+  {
+   "case": "side_50N",
+   "load": "50 N at one fingertip across the grip: front, rear, up, down",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "along the layers",
+   "limits": "short",
+   "opening_mm": 139.9,
+   "push_N": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 10.33,
+   "at": [
+    25.5,
+    -12.9,
+    -14.7
+   ],
+   "one_mm_from_edges_MPa": 11.46,
+   "one_mm_at": [
+    26.3,
+    -12.9,
+    -14.7
+   ],
+   "two_mm_from_edges_MPa": 10.33,
+   "edge_MPa": 17.48,
+   "edge_at": [
+    28.0,
+    -12.9,
+    -13.4
+   ],
+   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
+   "allowed_MPa": 16.0,
+   "margin": 1.55,
+   "margin_one_mm": 1.4,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 3.87,
+   "other_mesh_percent": 1.8,
+   "fingertip_moves_mm": 1.68,
+   "unknowns": 121677,
+   "from": "side_50N"
+  },
+  {
+   "case": "side_50N",
+   "load": "50 N at one fingertip across the grip: front, rear, up, down",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 139.9,
+   "push_N": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 5.11,
+   "at": [
+    22.9,
+    11.0,
+    -18.9
+   ],
+   "one_mm_from_edges_MPa": 5.11,
+   "one_mm_at": [
+    22.9,
+    11.0,
+    -18.9
+   ],
+   "two_mm_from_edges_MPa": 5.11,
+   "edge_MPa": 6.51,
+   "edge_at": [
+    19.8,
+    9.5,
+    -18.4
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 8.0,
+   "margin": 1.57,
+   "margin_one_mm": 1.57,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.91,
+   "other_mesh_percent": 9.6,
+   "fingertip_moves_mm": 1.68,
+   "unknowns": 121677,
    "from": "side_50N"
   },
   {
@@ -5642,7 +5689,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 3.96,
    "other_mesh_percent": 37.8,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 244379,
    "from": "side_50N"
   },
@@ -5689,55 +5736,8 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 3.99,
    "other_mesh_percent": -0.7,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 118231,
-   "from": "side_50N"
-  },
-  {
-   "case": "side_50N",
-   "load": "50 N at one fingertip across the grip: front, rear, up, down",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    50,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 4.78,
-   "at": [
-    21.4,
-    -11.2,
-    -18.7
-   ],
-   "one_mm_from_edges_MPa": 5.14,
-   "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
-   ],
-   "two_mm_from_edges_MPa": 4.78,
-   "edge_MPa": 8.63,
-   "edge_at": [
-    18.6,
-    9.5,
-    -18.2
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.67,
-   "margin_one_mm": 1.56,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.18,
-   "other_mesh_percent": 3.0,
-   "fingertip_moves_mm": 1.65,
-   "unknowns": 120771,
    "from": "side_50N"
   },
   {
@@ -5783,7 +5783,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.69,
    "other_mesh_percent": -13.6,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 135874,
    "from": "side_50N"
   },
@@ -5830,7 +5830,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.76,
    "other_mesh_percent": -2.1,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 289350,
    "from": "side_50N"
   },
@@ -5877,7 +5877,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.8,
    "other_mesh_percent": 0.7,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 290925,
    "from": "side_50N"
   },
@@ -5924,7 +5924,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.96,
    "other_mesh_percent": -3.3,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 135874,
    "from": "side_50N"
   },
@@ -5971,7 +5971,7 @@
    "yield_MPa": 235.0,
    "margin_to_yield": 4.35,
    "other_mesh_percent": -27.1,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 118231,
    "from": "side_50N"
   },
@@ -6046,7 +6046,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 5.41,
    "other_mesh_percent": 9.4,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 290925,
    "from": "side_50N"
   },
@@ -6149,7 +6149,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 6.89,
    "other_mesh_percent": 41.2,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 214010,
    "from": "side_50N"
   },
@@ -6196,7 +6196,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 6.47,
    "other_mesh_percent": 12.9,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 290925,
    "from": "side_50N"
   },
@@ -6271,7 +6271,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 6.94,
    "other_mesh_percent": 3.3,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 290925,
    "from": "side_50N"
   },
@@ -6386,7 +6386,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 11.84,
    "other_mesh_percent": 5.4,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 214010,
    "from": "side_50N"
   },
@@ -6433,7 +6433,7 @@
    "yield_MPa": 1000.0,
    "margin_to_yield": 10.9,
    "other_mesh_percent": 0.2,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 118231,
    "from": "side_50N"
   },
@@ -6576,7 +6576,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 20.36,
    "other_mesh_percent": -10.0,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 92649,
    "from": "side_50N"
   },
@@ -6651,7 +6651,7 @@
    "yield_MPa": 276.0,
    "margin_to_yield": 21.08,
    "other_mesh_percent": 7.4,
-   "fingertip_moves_mm": 1.65,
+   "fingertip_moves_mm": 1.68,
    "unknowns": 62214,
    "from": "side_50N"
   },
@@ -6782,7 +6782,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 1.95,
    "other_mesh_percent": 12.0,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 290925,
    "from": "side_100N"
   },
@@ -6829,8 +6829,55 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 2.01,
    "other_mesh_percent": 13.6,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 118231,
+   "from": "side_100N"
+  },
+  {
+   "case": "side_100N",
+   "load": "100 N at one fingertip across the grip: front, rear, up, down (accident)",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "along the layers",
+   "limits": "accident",
+   "opening_mm": 100.0,
+   "push_N": [
+    0,
+    100,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 18.56,
+   "at": [
+    13.1,
+    13.5,
+    0.0
+   ],
+   "one_mm_from_edges_MPa": 18.56,
+   "one_mm_at": [
+    13.1,
+    13.5,
+    0.0
+   ],
+   "two_mm_from_edges_MPa": 18.56,
+   "edge_MPa": 27.35,
+   "edge_at": [
+    28.0,
+    -12.9,
+    -13.4
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 40.0,
+   "margin": 2.16,
+   "margin_one_mm": 2.16,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 2.16,
+   "other_mesh_percent": -2.1,
+   "fingertip_moves_mm": 3.24,
+   "unknowns": 121677,
    "from": "side_100N"
   },
   {
@@ -6904,7 +6951,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 2.23,
    "other_mesh_percent": 25.9,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 198352,
    "from": "side_100N"
   },
@@ -6940,7 +6987,7 @@
    "case": "side_100N",
    "load": "100 N at one fingertip across the grip: front, rear, up, down (accident)",
    "part": "Knuckle Seat",
-   "kind_of_stress": "along the layers",
+   "kind_of_stress": "across the layers",
    "limits": "accident",
    "opening_mm": 139.9,
    "push_N": [
@@ -6953,34 +7000,34 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 16.51,
+   "stress_MPa": 7.81,
    "at": [
-    25.8,
-    -12.9,
-    -14.1
+    22.9,
+    11.0,
+    -18.9
    ],
-   "one_mm_from_edges_MPa": 18.22,
+   "one_mm_from_edges_MPa": 7.81,
    "one_mm_at": [
-    26.7,
-    -12.9,
-    -13.4
+    22.9,
+    11.0,
+    -18.9
    ],
-   "two_mm_from_edges_MPa": 16.51,
-   "edge_MPa": 27.76,
+   "two_mm_from_edges_MPa": 7.81,
+   "edge_MPa": 9.98,
    "edge_at": [
-    28.0,
-    -12.9,
-    -13.4
+    19.8,
+    9.5,
+    -18.4
    ],
    "edge_word": "below the limit",
-   "allowed_MPa": 40.0,
-   "margin": 2.42,
-   "margin_one_mm": 2.2,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 2.42,
-   "other_mesh_percent": 1.4,
-   "fingertip_moves_mm": 3.17,
-   "unknowns": 120771,
+   "allowed_MPa": 20.0,
+   "margin": 2.56,
+   "margin_one_mm": 2.56,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 2.56,
+   "other_mesh_percent": 3.4,
+   "fingertip_moves_mm": 3.24,
+   "unknowns": 121677,
    "from": "side_100N"
   },
   {
@@ -7026,7 +7073,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 2.57,
    "other_mesh_percent": 8.5,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 290925,
    "from": "side_100N"
   },
@@ -7073,55 +7120,8 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 2.74,
    "other_mesh_percent": -0.7,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 118231,
-   "from": "side_100N"
-  },
-  {
-   "case": "side_100N",
-   "load": "100 N at one fingertip across the grip: front, rear, up, down (accident)",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "accident",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    100,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 7.29,
-   "at": [
-    21.4,
-    -11.2,
-    -18.7
-   ],
-   "one_mm_from_edges_MPa": 7.95,
-   "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
-   ],
-   "two_mm_from_edges_MPa": 7.29,
-   "edge_MPa": 13.28,
-   "edge_at": [
-    18.6,
-    9.5,
-    -18.2
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 20.0,
-   "margin": 2.74,
-   "margin_one_mm": 2.52,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 2.74,
-   "other_mesh_percent": 2.5,
-   "fingertip_moves_mm": 3.17,
-   "unknowns": 120771,
    "from": "side_100N"
   },
   {
@@ -7167,7 +7167,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 2.78,
    "other_mesh_percent": -2.0,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 289350,
    "from": "side_100N"
   },
@@ -7214,7 +7214,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 2.87,
    "other_mesh_percent": 0.6,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 290925,
    "from": "side_100N"
   },
@@ -7261,7 +7261,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 2.91,
    "other_mesh_percent": 25.3,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 198352,
    "from": "side_100N"
   },
@@ -7308,7 +7308,7 @@
    "yield_MPa": 235.0,
    "margin_to_yield": 2.97,
    "other_mesh_percent": -31.0,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 118231,
    "from": "side_100N"
   },
@@ -7355,7 +7355,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.01,
    "other_mesh_percent": 19.0,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 198352,
    "from": "side_100N"
   },
@@ -7402,7 +7402,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 3.1,
    "other_mesh_percent": 38.9,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 244379,
    "from": "side_100N"
   },
@@ -7477,7 +7477,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 3.35,
    "other_mesh_percent": 12.9,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 290925,
    "from": "side_100N"
   },
@@ -7524,7 +7524,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.2,
    "other_mesh_percent": -3.1,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 135874,
    "from": "side_100N"
   },
@@ -7571,7 +7571,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 4.36,
    "other_mesh_percent": 0.8,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 290925,
    "from": "side_100N"
   },
@@ -7618,7 +7618,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.52,
    "other_mesh_percent": 41.3,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 214010,
    "from": "side_100N"
   },
@@ -7733,7 +7733,7 @@
    "yield_MPa": 1000.0,
    "margin_to_yield": 7.69,
    "other_mesh_percent": 0.1,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 118231,
    "from": "side_100N"
   },
@@ -7780,7 +7780,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 7.72,
    "other_mesh_percent": 5.3,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 214010,
    "from": "side_100N"
   },
@@ -7951,7 +7951,7 @@
    "yield_MPa": 276.0,
    "margin_to_yield": 11.26,
    "other_mesh_percent": 7.3,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 62214,
    "from": "side_100N"
   },
@@ -7998,7 +7998,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 15.85,
    "other_mesh_percent": -10.0,
-   "fingertip_moves_mm": 3.17,
+   "fingertip_moves_mm": 3.24,
    "unknowns": 92649,
    "from": "side_100N"
   },
@@ -8169,20 +8169,20 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 12.11,
+   "stress_MPa": 11.97,
    "at": [
-    25.8,
+    25.5,
     -12.9,
-    -14.1
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 13.46,
+   "one_mm_from_edges_MPa": 13.39,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 12.11,
-   "edge_MPa": 20.87,
+   "two_mm_from_edges_MPa": 11.97,
+   "edge_MPa": 20.52,
    "edge_at": [
     28.5,
     -12.9,
@@ -8190,13 +8190,13 @@
    ],
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 1.32,
+   "margin": 1.34,
    "margin_one_mm": 1.19,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.3,
-   "other_mesh_percent": 0.9,
+   "margin_to_yield": 3.34,
+   "other_mesh_percent": 1.5,
    "fingertip_moves_mm": 5.77,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "grip_70N_side_50N"
   },
   {
@@ -8639,34 +8639,34 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 4.22,
+   "stress_MPa": 4.64,
    "at": [
-    21.4,
-    -11.2,
-    -18.7
-   ],
-   "one_mm_from_edges_MPa": 4.78,
-   "one_mm_at": [
     17.5,
     -8.1,
     -18.0
    ],
-   "two_mm_from_edges_MPa": 4.22,
-   "edge_MPa": 7.48,
-   "edge_at": [
+   "one_mm_from_edges_MPa": 5.77,
+   "one_mm_at": [
     18.6,
-    -9.5,
+    -8.8,
     -18.2
+   ],
+   "two_mm_from_edges_MPa": 4.64,
+   "edge_MPa": 7.16,
+   "edge_at": [
+    28.5,
+    -12.9,
+    -15.7
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 8.0,
-   "margin": 1.89,
-   "margin_one_mm": 1.68,
+   "margin": 1.72,
+   "margin_one_mm": 1.39,
    "yield_MPa": 20.0,
-   "margin_to_yield": 4.73,
-   "other_mesh_percent": 8.3,
+   "margin_to_yield": 4.31,
+   "other_mesh_percent": 13.9,
    "fingertip_moves_mm": 5.77,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "grip_70N_side_50N"
   },
   {
@@ -9340,7 +9340,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.38,
    "other_mesh_percent": -1.5,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 289350,
    "from": "table_100N"
   },
@@ -9387,7 +9387,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.45,
    "other_mesh_percent": 1.3,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 214010,
    "from": "table_100N"
   },
@@ -9434,7 +9434,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.48,
    "other_mesh_percent": 18.2,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 198352,
    "from": "table_100N"
   },
@@ -9481,7 +9481,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.8,
    "other_mesh_percent": -3.0,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 135874,
    "from": "table_100N"
   },
@@ -9556,7 +9556,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 5.16,
    "other_mesh_percent": -13.8,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 289350,
    "from": "table_100N"
   },
@@ -9603,7 +9603,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 5.29,
    "other_mesh_percent": 36.0,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 244379,
    "from": "table_100N"
   },
@@ -9650,7 +9650,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 5.35,
    "other_mesh_percent": -5.1,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 135874,
    "from": "table_100N"
   },
@@ -9697,7 +9697,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 5.98,
    "other_mesh_percent": -3.5,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 135874,
    "from": "table_100N"
   },
@@ -9744,7 +9744,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 6.07,
    "other_mesh_percent": -2.5,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 285576,
    "from": "table_100N"
   },
@@ -9791,7 +9791,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 6.74,
    "other_mesh_percent": 0.3,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 118231,
    "from": "table_100N"
   },
@@ -9838,7 +9838,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 6.72,
    "other_mesh_percent": 1.8,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 290925,
    "from": "table_100N"
   },
@@ -9885,7 +9885,7 @@
    "yield_MPa": 235.0,
    "margin_to_yield": 5.79,
    "other_mesh_percent": -19.7,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 118231,
    "from": "table_100N"
   },
@@ -9960,8 +9960,55 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 6.62,
    "other_mesh_percent": 1.2,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 290925,
+   "from": "table_100N"
+  },
+  {
+   "case": "table_100N",
+   "load": "100 N presses the hand onto the table, on both tips or on one",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 139.9,
+   "push_N": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -100
+   ],
+   "height_mm": 62.0,
+   "model": "knuckle",
+   "stress_MPa": 2.45,
+   "at": [
+    22.7,
+    -11.2,
+    -18.9
+   ],
+   "one_mm_from_edges_MPa": 2.45,
+   "one_mm_at": [
+    22.7,
+    -11.2,
+    -18.9
+   ],
+   "two_mm_from_edges_MPa": 2.45,
+   "edge_MPa": 3.05,
+   "edge_at": [
+    19.8,
+    9.5,
+    -18.4
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 8.0,
+   "margin": 3.27,
+   "margin_one_mm": 3.27,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 8.16,
+   "other_mesh_percent": 8.4,
+   "fingertip_moves_mm": 2.28,
+   "unknowns": 121677,
    "from": "table_100N"
   },
   {
@@ -9981,20 +10028,20 @@
    ],
    "height_mm": 62.0,
    "model": "knuckle",
-   "stress_MPa": 4.71,
+   "stress_MPa": 4.6,
    "at": [
     25.8,
     -12.9,
     -14.1
    ],
-   "one_mm_from_edges_MPa": 5.24,
+   "one_mm_from_edges_MPa": 5.41,
    "one_mm_at": [
-    25.9,
-    13.1,
-    -14.0
+    12.9,
+    12.3,
+    -10.8
    ],
-   "two_mm_from_edges_MPa": 4.71,
-   "edge_MPa": 7.85,
+   "two_mm_from_edges_MPa": 4.6,
+   "edge_MPa": 7.76,
    "edge_at": [
     28.0,
     -12.9,
@@ -10002,13 +10049,13 @@
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 16.0,
-   "margin": 3.4,
-   "margin_one_mm": 3.05,
+   "margin": 3.48,
+   "margin_one_mm": 2.96,
    "yield_MPa": 40.0,
-   "margin_to_yield": 8.5,
-   "other_mesh_percent": 1.6,
-   "fingertip_moves_mm": 2.27,
-   "unknowns": 120771,
+   "margin_to_yield": 8.7,
+   "other_mesh_percent": 1.8,
+   "fingertip_moves_mm": 2.28,
+   "unknowns": 121677,
    "from": "table_100N"
   },
   {
@@ -10038,53 +10085,6 @@
    "fingertip_moves_mm": null,
    "unknowns": null,
    "from": "formulas"
-  },
-  {
-   "case": "table_100N",
-   "load": "100 N presses the hand onto the table, on both tips or on one",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    -100
-   ],
-   "height_mm": 62.0,
-   "model": "knuckle",
-   "stress_MPa": 2.28,
-   "at": [
-    21.4,
-    -11.2,
-    -18.7
-   ],
-   "one_mm_from_edges_MPa": 2.43,
-   "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
-   ],
-   "two_mm_from_edges_MPa": 2.28,
-   "edge_MPa": 4.0,
-   "edge_at": [
-    18.6,
-    9.5,
-    -18.2
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 8.0,
-   "margin": 3.51,
-   "margin_one_mm": 3.29,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 8.78,
-   "other_mesh_percent": 4.5,
-   "fingertip_moves_mm": 2.27,
-   "unknowns": 120771,
-   "from": "table_100N"
   },
   {
    "case": "table_100N",
@@ -10129,7 +10129,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 9.83,
    "other_mesh_percent": 6.7,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 290925,
    "from": "table_100N"
   },
@@ -10288,7 +10288,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 14.78,
    "other_mesh_percent": 40.5,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 214010,
    "from": "table_100N"
   },
@@ -10335,7 +10335,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 15.85,
    "other_mesh_percent": -10.0,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 92649,
    "from": "table_100N"
   },
@@ -10410,7 +10410,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 25.07,
    "other_mesh_percent": 20.1,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 214010,
    "from": "table_100N"
   },
@@ -10457,7 +10457,7 @@
    "yield_MPa": 1000.0,
    "margin_to_yield": 17.23,
    "other_mesh_percent": 0.0,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 118231,
    "from": "table_100N"
   },
@@ -10504,7 +10504,7 @@
    "yield_MPa": 276.0,
    "margin_to_yield": 30.27,
    "other_mesh_percent": -2.6,
-   "fingertip_moves_mm": 2.27,
+   "fingertip_moves_mm": 2.28,
    "unknowns": 62214,
    "from": "table_100N"
   },
@@ -11000,7 +11000,7 @@
    "case": "stop_slow",
    "load": "against the end of the groove as the programs do it: 82 N closed, 74 N open at each roller",
    "part": "Knuckle Seat",
-   "kind_of_stress": "along the layers",
+   "kind_of_stress": "across the layers",
    "limits": "short",
    "opening_mm": 139.9,
    "push_N": [
@@ -11013,34 +11013,34 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 5.84,
+   "stress_MPa": 3.02,
    "at": [
-    25.8,
-    -12.9,
-    -14.1
+    22.7,
+    -11.2,
+    -18.9
    ],
-   "one_mm_from_edges_MPa": 6.5,
+   "one_mm_from_edges_MPa": 3.02,
    "one_mm_at": [
-    26.7,
-    -12.9,
-    -13.4
+    22.7,
+    -11.2,
+    -18.9
    ],
-   "two_mm_from_edges_MPa": 5.84,
-   "edge_MPa": 9.73,
+   "two_mm_from_edges_MPa": 3.02,
+   "edge_MPa": 3.79,
    "edge_at": [
-    28.0,
-    -12.9,
-    -13.4
+    19.8,
+    9.5,
+    -18.4
    ],
    "edge_word": "below the limit",
-   "allowed_MPa": 16.0,
-   "margin": 2.74,
-   "margin_one_mm": 2.46,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 6.85,
-   "other_mesh_percent": 1.6,
+   "allowed_MPa": 8.0,
+   "margin": 2.65,
+   "margin_one_mm": 2.65,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 6.63,
+   "other_mesh_percent": 8.4,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "stop_slow"
   },
   {
@@ -11094,7 +11094,7 @@
    "case": "stop_slow",
    "load": "against the end of the groove as the programs do it: 82 N closed, 74 N open at each roller",
    "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
+   "kind_of_stress": "along the layers",
    "limits": "short",
    "opening_mm": 139.9,
    "push_N": [
@@ -11107,34 +11107,34 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 2.81,
+   "stress_MPa": 5.7,
    "at": [
-    21.4,
-    -11.2,
-    -18.7
+    25.8,
+    -12.9,
+    -14.1
    ],
-   "one_mm_from_edges_MPa": 2.95,
+   "one_mm_from_edges_MPa": 6.32,
    "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
+    26.3,
+    -12.9,
+    -14.7
    ],
-   "two_mm_from_edges_MPa": 2.81,
-   "edge_MPa": 4.96,
+   "two_mm_from_edges_MPa": 5.7,
+   "edge_MPa": 9.62,
    "edge_at": [
-    18.6,
-    9.5,
-    -18.2
+    28.0,
+    -12.9,
+    -13.4
    ],
    "edge_word": "below the limit",
-   "allowed_MPa": 8.0,
-   "margin": 2.85,
-   "margin_one_mm": 2.72,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 7.12,
-   "other_mesh_percent": 4.1,
+   "allowed_MPa": 16.0,
+   "margin": 2.81,
+   "margin_one_mm": 2.53,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 7.01,
+   "other_mesh_percent": 1.8,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "stop_slow"
   },
   {
@@ -12360,53 +12360,6 @@
    "case": "stop_fast",
    "load": "full speed into the end of the groove: 447 N closed, 422 N open at each roller (accident)",
    "part": "Knuckle Seat",
-   "kind_of_stress": "along the layers",
-   "limits": "accident",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 10.34,
-   "at": [
-    25.8,
-    -12.9,
-    -14.1
-   ],
-   "one_mm_from_edges_MPa": 11.51,
-   "one_mm_at": [
-    26.7,
-    -12.9,
-    -13.4
-   ],
-   "two_mm_from_edges_MPa": 10.34,
-   "edge_MPa": 17.2,
-   "edge_at": [
-    28.0,
-    -12.9,
-    -13.4
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 40.0,
-   "margin": 3.87,
-   "margin_one_mm": 3.47,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 3.87,
-   "other_mesh_percent": 1.6,
-   "fingertip_moves_mm": null,
-   "unknowns": 120771,
-   "from": "stop_fast"
-  },
-  {
-   "case": "stop_fast",
-   "load": "full speed into the end of the groove: 447 N closed, 422 N open at each roller (accident)",
-   "part": "Knuckle Seat",
    "kind_of_stress": "across the layers",
    "limits": "accident",
    "opening_mm": 139.9,
@@ -12420,34 +12373,81 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 4.93,
+   "stress_MPa": 5.29,
    "at": [
-    21.4,
-    -11.2,
-    -18.7
+    22.9,
+    11.0,
+    -18.9
    ],
-   "one_mm_from_edges_MPa": 5.28,
+   "one_mm_from_edges_MPa": 5.29,
    "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
+    22.9,
+    11.0,
+    -18.9
    ],
-   "two_mm_from_edges_MPa": 4.93,
-   "edge_MPa": 8.81,
+   "two_mm_from_edges_MPa": 5.29,
+   "edge_MPa": 6.72,
    "edge_at": [
-    18.6,
+    19.8,
     9.5,
-    -18.2
+    -18.4
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 20.0,
-   "margin": 4.06,
-   "margin_one_mm": 3.79,
+   "margin": 3.78,
+   "margin_one_mm": 3.78,
    "yield_MPa": 20.0,
-   "margin_to_yield": 4.06,
-   "other_mesh_percent": 3.4,
+   "margin_to_yield": 3.78,
+   "other_mesh_percent": 8.8,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 121677,
+   "from": "stop_fast"
+  },
+  {
+   "case": "stop_fast",
+   "load": "full speed into the end of the groove: 447 N closed, 422 N open at each roller (accident)",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "along the layers",
+   "limits": "accident",
+   "opening_mm": 139.9,
+   "push_N": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 10.09,
+   "at": [
+    25.8,
+    -12.9,
+    -14.1
+   ],
+   "one_mm_from_edges_MPa": 11.17,
+   "one_mm_at": [
+    26.3,
+    -12.9,
+    -14.7
+   ],
+   "two_mm_from_edges_MPa": 10.09,
+   "edge_MPa": 16.99,
+   "edge_at": [
+    28.0,
+    -12.9,
+    -13.4
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 40.0,
+   "margin": 3.97,
+   "margin_one_mm": 3.58,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 3.97,
+   "other_mesh_percent": 1.8,
+   "fingertip_moves_mm": null,
+   "unknowns": 121677,
    "from": "stop_fast"
   },
   {
@@ -13645,6 +13645,53 @@
   {
    "case": "motor_7Nm",
    "load": "7 N m of the motor against the end of the groove (accident)",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "accident",
+   "opening_mm": 139.9,
+   "push_N": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 4.66,
+   "at": [
+    22.9,
+    11.0,
+    -18.9
+   ],
+   "one_mm_from_edges_MPa": 4.66,
+   "one_mm_at": [
+    22.9,
+    11.0,
+    -18.9
+   ],
+   "two_mm_from_edges_MPa": 4.66,
+   "edge_MPa": 5.92,
+   "edge_at": [
+    19.8,
+    9.5,
+    -18.4
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 20.0,
+   "margin": 4.29,
+   "margin_one_mm": 4.29,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 4.29,
+   "other_mesh_percent": 8.5,
+   "fingertip_moves_mm": null,
+   "unknowns": 121677,
+   "from": "motor_7Nm"
+  },
+  {
+   "case": "motor_7Nm",
+   "load": "7 N m of the motor against the end of the groove (accident)",
    "part": "Glue of a Foot Strip",
    "kind_of_stress": "shear",
    "limits": "accident",
@@ -13687,20 +13734,20 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 9.1,
+   "stress_MPa": 8.88,
    "at": [
     25.8,
     -12.9,
     -14.1
    ],
-   "one_mm_from_edges_MPa": 10.14,
+   "one_mm_from_edges_MPa": 9.84,
    "one_mm_at": [
-    26.7,
+    26.3,
     -12.9,
-    -13.4
+    -14.7
    ],
-   "two_mm_from_edges_MPa": 9.1,
-   "edge_MPa": 15.15,
+   "two_mm_from_edges_MPa": 8.88,
+   "edge_MPa": 14.96,
    "edge_at": [
     28.0,
     -12.9,
@@ -13708,60 +13755,13 @@
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 40.0,
-   "margin": 4.39,
-   "margin_one_mm": 3.95,
+   "margin": 4.5,
+   "margin_one_mm": 4.07,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.39,
-   "other_mesh_percent": 1.6,
+   "margin_to_yield": 4.5,
+   "other_mesh_percent": 1.8,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
-   "from": "motor_7Nm"
-  },
-  {
-   "case": "motor_7Nm",
-   "load": "7 N m of the motor against the end of the groove (accident)",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "accident",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 4.35,
-   "at": [
-    21.4,
-    -11.2,
-    -18.7
-   ],
-   "one_mm_from_edges_MPa": 4.64,
-   "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
-   ],
-   "two_mm_from_edges_MPa": 4.35,
-   "edge_MPa": 7.75,
-   "edge_at": [
-    18.6,
-    9.5,
-    -18.2
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 20.0,
-   "margin": 4.6,
-   "margin_one_mm": 4.31,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.6,
-   "other_mesh_percent": 3.6,
-   "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "motor_7Nm"
   },
   {
@@ -14532,20 +14532,20 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 29.77,
+   "stress_MPa": 29.64,
    "at": [
-    25.8,
+    25.5,
     -12.9,
-    -14.1
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 33.33,
+   "one_mm_from_edges_MPa": 33.32,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 29.77,
-   "edge_MPa": 52.24,
+   "two_mm_from_edges_MPa": 29.64,
+   "edge_MPa": 51.68,
    "edge_at": [
     28.5,
     -12.9,
@@ -14553,13 +14553,13 @@
    ],
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 40.0,
-   "margin": 1.34,
+   "margin": 1.35,
    "margin_one_mm": 1.2,
    "yield_MPa": 40.0,
-   "margin_to_yield": 1.34,
-   "other_mesh_percent": 0.6,
+   "margin_to_yield": 1.35,
+   "other_mesh_percent": 1.3,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "one_finger_cap"
   },
   {
@@ -14875,6 +14875,53 @@
   {
    "case": "one_finger_cap",
    "load": "one finger alone gets all that the torque limit allows: 500 N at its roller (accident)",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "accident",
+   "opening_mm": 134.0,
+   "push_N": [
+    0,
+    0,
+    0,
+    276.5,
+    0,
+    0
+   ],
+   "height_mm": 57.0,
+   "model": "knuckle",
+   "stress_MPa": 11.62,
+   "at": [
+    17.5,
+    -8.1,
+    -18.0
+   ],
+   "one_mm_from_edges_MPa": 13.86,
+   "one_mm_at": [
+    18.6,
+    -8.8,
+    -18.2
+   ],
+   "two_mm_from_edges_MPa": 11.62,
+   "edge_MPa": 23.77,
+   "edge_at": [
+    12.6,
+    -12.9,
+    -9.6
+   ],
+   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
+   "allowed_MPa": 20.0,
+   "margin": 1.72,
+   "margin_one_mm": 1.44,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 1.72,
+   "other_mesh_percent": 17.3,
+   "fingertip_moves_mm": null,
+   "unknowns": 121677,
+   "from": "one_finger_cap"
+  },
+  {
+   "case": "one_finger_cap",
+   "load": "one finger alone gets all that the torque limit allows: 500 N at its roller (accident)",
    "part": "Motor Plate",
    "kind_of_stress": "von Mises",
    "limits": "accident",
@@ -15152,53 +15199,6 @@
    "other_mesh_percent": 43.0,
    "fingertip_moves_mm": null,
    "unknowns": 214010,
-   "from": "one_finger_cap"
-  },
-  {
-   "case": "one_finger_cap",
-   "load": "one finger alone gets all that the torque limit allows: 500 N at its roller (accident)",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "accident",
-   "opening_mm": 134.0,
-   "push_N": [
-    0,
-    0,
-    0,
-    276.5,
-    0,
-    0
-   ],
-   "height_mm": 57.0,
-   "model": "knuckle",
-   "stress_MPa": 10.07,
-   "at": [
-    16.4,
-    -8.7,
-    -17.9
-   ],
-   "one_mm_from_edges_MPa": 13.28,
-   "one_mm_at": [
-    12.2,
-    -11.8,
-    -9.0
-   ],
-   "two_mm_from_edges_MPa": 10.07,
-   "edge_MPa": 23.36,
-   "edge_at": [
-    11.8,
-    -12.9,
-    -8.7
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 20.0,
-   "margin": 1.99,
-   "margin_one_mm": 1.51,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 1.99,
-   "other_mesh_percent": 0.8,
-   "fingertip_moves_mm": null,
-   "unknowns": 120771,
    "from": "one_finger_cap"
   },
   {
@@ -15528,10 +15528,10 @@
    ],
    "height_mm": 57.0,
    "model": "knuckle",
-   "stress_MPa": 243.01,
+   "stress_MPa": 244.44,
    "at": [
     9.1,
-    -9.2,
+    -8.0,
     -13.0
    ],
    "one_mm_from_edges_MPa": 382.96,
@@ -15540,7 +15540,7 @@
     -31.1,
     1.0
    ],
-   "two_mm_from_edges_MPa": 243.01,
+   "two_mm_from_edges_MPa": 244.44,
    "edge_MPa": 744.57,
    "edge_at": [
     0.3,
@@ -15549,13 +15549,13 @@
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 1000.0,
-   "margin": 4.12,
+   "margin": 4.09,
    "margin_one_mm": 2.61,
    "yield_MPa": 1000.0,
-   "margin_to_yield": 4.12,
-   "other_mesh_percent": -0.0,
+   "margin_to_yield": 4.09,
+   "other_mesh_percent": 0.1,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "one_finger_cap"
   },
   {
@@ -15863,7 +15863,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 2.52,
    "other_mesh_percent": 19.1,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 198352,
    "from": "finger80_grip_100N"
   },
@@ -15910,7 +15910,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 2.94,
    "other_mesh_percent": 1.4,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 214010,
    "from": "finger80_grip_100N"
   },
@@ -15957,7 +15957,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.03,
    "other_mesh_percent": 3.4,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 214010,
    "from": "finger80_grip_100N"
   },
@@ -16004,7 +16004,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 3.11,
    "other_mesh_percent": 2.9,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 135874,
    "from": "finger80_grip_100N"
   },
@@ -16025,20 +16025,20 @@
    ],
    "height_mm": 75.0,
    "model": "knuckle",
-   "stress_MPa": 12.49,
+   "stress_MPa": 12.44,
    "at": [
-    26.1,
+    25.5,
     -12.9,
-    -15.4
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 13.99,
+   "one_mm_from_edges_MPa": 14.01,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 12.49,
-   "edge_MPa": 22.01,
+   "two_mm_from_edges_MPa": 12.44,
+   "edge_MPa": 21.79,
    "edge_at": [
     28.5,
     -12.9,
@@ -16046,13 +16046,13 @@
    ],
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 1.28,
+   "margin": 1.29,
    "margin_one_mm": 1.14,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.2,
-   "other_mesh_percent": 0.5,
-   "fingertip_moves_mm": 4.83,
-   "unknowns": 120771,
+   "margin_to_yield": 3.21,
+   "other_mesh_percent": 1.2,
+   "fingertip_moves_mm": 4.84,
+   "unknowns": 121677,
    "from": "finger80_grip_100N"
   },
   {
@@ -16098,7 +16098,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.35,
    "other_mesh_percent": 43.1,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 214010,
    "from": "finger80_grip_100N"
   },
@@ -16145,7 +16145,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 3.69,
    "other_mesh_percent": 1.2,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 118231,
    "from": "finger80_grip_100N"
   },
@@ -16192,7 +16192,7 @@
    "yield_MPa": 235.0,
    "margin_to_yield": 3.15,
    "other_mesh_percent": -45.1,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 118231,
    "from": "finger80_grip_100N"
   },
@@ -16239,7 +16239,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 3.7,
    "other_mesh_percent": -3.3,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 135874,
    "from": "finger80_grip_100N"
   },
@@ -16286,8 +16286,55 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.71,
    "other_mesh_percent": -1.2,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 135874,
+   "from": "finger80_grip_100N"
+  },
+  {
+   "case": "finger80_grip_100N",
+   "load": "hard finger 80: grip 100 N at both fingertips",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 134.0,
+   "push_N": [
+    100,
+    0,
+    0,
+    100,
+    0,
+    0
+   ],
+   "height_mm": 75.0,
+   "model": "knuckle",
+   "stress_MPa": 4.79,
+   "at": [
+    17.5,
+    -8.1,
+    -18.0
+   ],
+   "one_mm_from_edges_MPa": 5.66,
+   "one_mm_at": [
+    18.6,
+    -8.8,
+    -18.2
+   ],
+   "two_mm_from_edges_MPa": 4.79,
+   "edge_MPa": 10.02,
+   "edge_at": [
+    12.6,
+    -12.9,
+    -9.6
+   ],
+   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.67,
+   "margin_one_mm": 1.41,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 4.17,
+   "other_mesh_percent": 10.1,
+   "fingertip_moves_mm": 4.84,
+   "unknowns": 121677,
    "from": "finger80_grip_100N"
   },
   {
@@ -16333,7 +16380,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.2,
    "other_mesh_percent": 0.6,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 290925,
    "from": "finger80_grip_100N"
   },
@@ -16380,7 +16427,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.22,
    "other_mesh_percent": 6.2,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 290925,
    "from": "finger80_grip_100N"
   },
@@ -16427,55 +16474,8 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.7,
    "other_mesh_percent": 7.0,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 214010,
-   "from": "finger80_grip_100N"
-  },
-  {
-   "case": "finger80_grip_100N",
-   "load": "hard finger 80: grip 100 N at both fingertips",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 134.0,
-   "push_N": [
-    100,
-    0,
-    0,
-    100,
-    0,
-    0
-   ],
-   "height_mm": 75.0,
-   "model": "knuckle",
-   "stress_MPa": 4.14,
-   "at": [
-    11.7,
-    -10.8,
-    -8.6
-   ],
-   "one_mm_from_edges_MPa": 5.62,
-   "one_mm_at": [
-    12.2,
-    -11.8,
-    -9.0
-   ],
-   "two_mm_from_edges_MPa": 4.14,
-   "edge_MPa": 9.94,
-   "edge_at": [
-    11.8,
-    -12.9,
-    -8.7
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.93,
-   "margin_one_mm": 1.42,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.83,
-   "other_mesh_percent": -2.5,
-   "fingertip_moves_mm": 4.83,
-   "unknowns": 120771,
    "from": "finger80_grip_100N"
   },
   {
@@ -16629,7 +16629,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 7.86,
    "other_mesh_percent": -1.5,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 290925,
    "from": "finger80_grip_100N"
   },
@@ -16676,7 +16676,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 7.99,
    "other_mesh_percent": 52.4,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 287664,
    "from": "finger80_grip_100N"
   },
@@ -16723,7 +16723,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 7.05,
    "other_mesh_percent": 10.5,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 290925,
    "from": "finger80_grip_100N"
   },
@@ -16798,7 +16798,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 8.9,
    "other_mesh_percent": 3.9,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 287664,
    "from": "finger80_grip_100N"
   },
@@ -16845,7 +16845,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 11.63,
    "other_mesh_percent": 12.6,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 92649,
    "from": "finger80_grip_100N"
   },
@@ -16920,7 +16920,7 @@
    "yield_MPa": 1000.0,
    "margin_to_yield": 8.66,
    "other_mesh_percent": -0.9,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 118231,
    "from": "finger80_grip_100N"
   },
@@ -17107,7 +17107,7 @@
    "yield_MPa": 276.0,
    "margin_to_yield": 48.58,
    "other_mesh_percent": 18.7,
-   "fingertip_moves_mm": 4.83,
+   "fingertip_moves_mm": 4.84,
    "unknowns": 62214,
    "from": "finger80_grip_100N"
   },
@@ -17182,7 +17182,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.11,
    "other_mesh_percent": 18.8,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 198352,
    "from": "finger80_grip_70N_held"
   },
@@ -17229,7 +17229,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.05,
    "other_mesh_percent": 1.5,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 214010,
    "from": "finger80_grip_70N_held"
   },
@@ -17276,7 +17276,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.04,
    "other_mesh_percent": 2.2,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 135874,
    "from": "finger80_grip_70N_held"
   },
@@ -17323,7 +17323,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.4,
    "other_mesh_percent": -3.4,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 135874,
    "from": "finger80_grip_70N_held"
   },
@@ -17370,7 +17370,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.47,
    "other_mesh_percent": 43.1,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 214010,
    "from": "finger80_grip_70N_held"
   },
@@ -17417,7 +17417,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.52,
    "other_mesh_percent": -1.1,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 135874,
    "from": "finger80_grip_70N_held"
   },
@@ -17464,7 +17464,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.8,
    "other_mesh_percent": 3.6,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 214010,
    "from": "finger80_grip_70N_held"
   },
@@ -17485,20 +17485,20 @@
    ],
    "height_mm": 75.0,
    "model": "knuckle",
-   "stress_MPa": 7.71,
+   "stress_MPa": 7.7,
    "at": [
-    26.1,
+    25.5,
     -12.9,
-    -15.4
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 8.65,
+   "one_mm_from_edges_MPa": 8.68,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 7.71,
-   "edge_MPa": 13.73,
+   "two_mm_from_edges_MPa": 7.7,
+   "edge_MPa": 13.61,
    "edge_at": [
     28.5,
     -12.9,
@@ -17507,12 +17507,12 @@
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 10.0,
    "margin": 1.3,
-   "margin_one_mm": 1.16,
+   "margin_one_mm": 1.15,
    "yield_MPa": 40.0,
-   "margin_to_yield": 5.18,
-   "other_mesh_percent": 0.5,
-   "fingertip_moves_mm": 7.02,
-   "unknowns": 120771,
+   "margin_to_yield": 5.2,
+   "other_mesh_percent": 1.1,
+   "fingertip_moves_mm": 7.03,
+   "unknowns": 121677,
    "from": "finger80_grip_70N_held"
   },
   {
@@ -17558,7 +17558,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 5.58,
    "other_mesh_percent": 7.8,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 290925,
    "from": "finger80_grip_70N_held"
   },
@@ -17633,7 +17633,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 6.37,
    "other_mesh_percent": 6.6,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 214010,
    "from": "finger80_grip_70N_held"
   },
@@ -17680,7 +17680,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 6.7,
    "other_mesh_percent": 0.7,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 290925,
    "from": "finger80_grip_70N_held"
   },
@@ -17690,7 +17690,7 @@
    "part": "Knuckle Seat",
    "kind_of_stress": "across the layers",
    "limits": "held",
-   "opening_mm": 134.0,
+   "opening_mm": 70.0,
    "push_N": [
     70,
     0,
@@ -17701,34 +17701,34 @@
    ],
    "height_mm": 75.0,
    "model": "knuckle",
-   "stress_MPa": 2.71,
+   "stress_MPa": 2.94,
    "at": [
-    12.5,
-    -10.8,
-    -9.4
+    11.8,
+    1.9,
+    0.0
    ],
-   "one_mm_from_edges_MPa": 3.67,
+   "one_mm_from_edges_MPa": 3.48,
    "one_mm_at": [
     12.2,
     -11.8,
     -9.0
    ],
-   "two_mm_from_edges_MPa": 2.71,
-   "edge_MPa": 6.48,
+   "two_mm_from_edges_MPa": 2.94,
+   "edge_MPa": 6.51,
    "edge_at": [
-    11.8,
+    12.6,
     -12.9,
-    -8.7
+    -9.6
    ],
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 5.0,
-   "margin": 1.85,
-   "margin_one_mm": 1.36,
+   "margin": 1.7,
+   "margin_one_mm": 1.44,
    "yield_MPa": 20.0,
-   "margin_to_yield": 7.38,
-   "other_mesh_percent": -2.4,
-   "fingertip_moves_mm": 7.02,
-   "unknowns": 120771,
+   "margin_to_yield": 6.81,
+   "other_mesh_percent": -0.3,
+   "fingertip_moves_mm": 7.03,
+   "unknowns": 121677,
    "from": "finger80_grip_70N_held"
   },
   {
@@ -17854,7 +17854,7 @@
    "yield_MPa": 235.0,
    "margin_to_yield": 4.49,
    "other_mesh_percent": -44.3,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 118231,
    "from": "finger80_grip_70N_held"
   },
@@ -17901,7 +17901,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 5.87,
    "other_mesh_percent": 0.4,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 118231,
    "from": "finger80_grip_70N_held"
   },
@@ -17948,7 +17948,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 10.66,
    "other_mesh_percent": 50.7,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 287664,
    "from": "finger80_grip_70N_held"
   },
@@ -17995,7 +17995,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 16.06,
    "other_mesh_percent": -8.8,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 290925,
    "from": "finger80_grip_70N_held"
   },
@@ -18070,7 +18070,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 10.24,
    "other_mesh_percent": 10.6,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 290925,
    "from": "finger80_grip_70N_held"
   },
@@ -18145,7 +18145,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 12.15,
    "other_mesh_percent": 3.7,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 287664,
    "from": "finger80_grip_70N_held"
   },
@@ -18220,7 +18220,7 @@
    "yield_MPa": 1000.0,
    "margin_to_yield": 13.33,
    "other_mesh_percent": -1.2,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 118231,
    "from": "finger80_grip_70N_held"
   },
@@ -18295,7 +18295,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 22.48,
    "other_mesh_percent": 12.6,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 92649,
    "from": "finger80_grip_70N_held"
   },
@@ -18426,7 +18426,7 @@
    "yield_MPa": 276.0,
    "margin_to_yield": 69.5,
    "other_mesh_percent": 11.9,
-   "fingertip_moves_mm": 7.02,
+   "fingertip_moves_mm": 7.03,
    "unknowns": 62214,
    "from": "finger80_grip_70N_held"
   },
@@ -18794,20 +18794,20 @@
    ],
    "height_mm": 75.0,
    "model": "knuckle",
-   "stress_MPa": 12.49,
+   "stress_MPa": 12.44,
    "at": [
-    26.1,
+    25.5,
     -12.9,
-    -15.4
+    -14.7
    ],
-   "one_mm_from_edges_MPa": 13.99,
+   "one_mm_from_edges_MPa": 14.01,
    "one_mm_at": [
     26.3,
     -12.9,
     -14.7
    ],
-   "two_mm_from_edges_MPa": 12.49,
-   "edge_MPa": 22.01,
+   "two_mm_from_edges_MPa": 12.44,
+   "edge_MPa": 21.79,
    "edge_at": [
     28.5,
     -12.9,
@@ -18815,13 +18815,13 @@
    ],
    "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 1.28,
+   "margin": 1.29,
    "margin_one_mm": 1.14,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.2,
-   "other_mesh_percent": 0.5,
+   "margin_to_yield": 3.21,
+   "other_mesh_percent": 1.2,
    "fingertip_moves_mm": 6.22,
-   "unknowns": 120771,
+   "unknowns": 121677,
    "from": "finger80_one_finger_100N"
   },
   {
@@ -19203,6 +19203,53 @@
   {
    "case": "finger80_one_finger_100N",
    "load": "hard finger 80: 100 N at the tip of one finger",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 134.0,
+   "push_N": [
+    100,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 75.0,
+   "model": "knuckle",
+   "stress_MPa": 4.79,
+   "at": [
+    17.5,
+    -8.1,
+    -18.0
+   ],
+   "one_mm_from_edges_MPa": 5.66,
+   "one_mm_at": [
+    18.6,
+    -8.8,
+    -18.2
+   ],
+   "two_mm_from_edges_MPa": 4.79,
+   "edge_MPa": 10.02,
+   "edge_at": [
+    12.6,
+    -12.9,
+    -9.6
+   ],
+   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.67,
+   "margin_one_mm": 1.41,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 4.17,
+   "other_mesh_percent": 10.1,
+   "fingertip_moves_mm": 6.22,
+   "unknowns": 121677,
+   "from": "finger80_one_finger_100N"
+  },
+  {
+   "case": "finger80_one_finger_100N",
+   "load": "hard finger 80: 100 N at the tip of one finger",
    "part": "Glue of a Foot Strip",
    "kind_of_stress": "shear",
    "limits": "short",
@@ -19320,53 +19367,6 @@
    "other_mesh_percent": 6.5,
    "fingertip_moves_mm": 6.22,
    "unknowns": 290925,
-   "from": "finger80_one_finger_100N"
-  },
-  {
-   "case": "finger80_one_finger_100N",
-   "load": "hard finger 80: 100 N at the tip of one finger",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 134.0,
-   "push_N": [
-    100,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 75.0,
-   "model": "knuckle",
-   "stress_MPa": 4.14,
-   "at": [
-    11.7,
-    -10.8,
-    -8.6
-   ],
-   "one_mm_from_edges_MPa": 5.62,
-   "one_mm_at": [
-    12.2,
-    -11.8,
-    -9.0
-   ],
-   "two_mm_from_edges_MPa": 4.14,
-   "edge_MPa": 9.94,
-   "edge_at": [
-    11.8,
-    -12.9,
-    -8.7
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.93,
-   "margin_one_mm": 1.42,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.83,
-   "other_mesh_percent": -2.5,
-   "fingertip_moves_mm": 6.22,
-   "unknowns": 120771,
    "from": "finger80_one_finger_100N"
   },
   {
@@ -19876,7 +19876,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 2.89,
    "other_mesh_percent": -2.1,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 214010,
    "from": "finger80_side_50N"
   },
@@ -19923,7 +19923,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.17,
    "other_mesh_percent": 25.9,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 198352,
    "from": "finger80_side_50N"
   },
@@ -19932,6 +19932,53 @@
    "load": "hard finger 80: 50 N at one fingertip across the grip",
    "part": "Knuckle Seat",
    "kind_of_stress": "along the layers",
+   "limits": "short",
+   "opening_mm": 100.0,
+   "push_N": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 75.0,
+   "model": "knuckle",
+   "stress_MPa": 12.39,
+   "at": [
+    13.1,
+    13.5,
+    0.0
+   ],
+   "one_mm_from_edges_MPa": 13.13,
+   "one_mm_at": [
+    26.3,
+    -12.9,
+    -14.7
+   ],
+   "two_mm_from_edges_MPa": 12.39,
+   "edge_MPa": 20.05,
+   "edge_at": [
+    28.0,
+    -12.9,
+    -13.4
+   ],
+   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
+   "allowed_MPa": 16.0,
+   "margin": 1.29,
+   "margin_one_mm": 1.22,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 3.23,
+   "other_mesh_percent": -2.1,
+   "fingertip_moves_mm": 2.29,
+   "unknowns": 121677,
+   "from": "finger80_side_50N"
+  },
+  {
+   "case": "finger80_side_50N",
+   "load": "hard finger 80: 50 N at one fingertip across the grip",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "across the layers",
    "limits": "short",
    "opening_mm": 139.9,
    "push_N": [
@@ -19944,34 +19991,34 @@
    ],
    "height_mm": 75.0,
    "model": "knuckle",
-   "stress_MPa": 12.12,
+   "stress_MPa": 5.88,
    "at": [
-    25.8,
-    -12.9,
-    -14.1
+    22.9,
+    11.0,
+    -18.9
    ],
-   "one_mm_from_edges_MPa": 13.39,
+   "one_mm_from_edges_MPa": 5.88,
    "one_mm_at": [
-    26.7,
-    -12.9,
-    -13.4
+    22.9,
+    11.0,
+    -18.9
    ],
-   "two_mm_from_edges_MPa": 12.12,
-   "edge_MPa": 20.35,
+   "two_mm_from_edges_MPa": 5.88,
+   "edge_MPa": 7.51,
    "edge_at": [
-    28.0,
-    -12.9,
-    -13.4
+    19.8,
+    9.5,
+    -18.4
    ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 16.0,
-   "margin": 1.32,
-   "margin_one_mm": 1.19,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 3.3,
-   "other_mesh_percent": 1.5,
-   "fingertip_moves_mm": 2.24,
-   "unknowns": 120771,
+   "edge_word": "below the limit",
+   "allowed_MPa": 8.0,
+   "margin": 1.36,
+   "margin_one_mm": 1.36,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.4,
+   "other_mesh_percent": 10.0,
+   "fingertip_moves_mm": 2.29,
+   "unknowns": 121677,
    "from": "finger80_side_50N"
   },
   {
@@ -20017,7 +20064,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.5,
    "other_mesh_percent": 12.0,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 290925,
    "from": "finger80_side_50N"
   },
@@ -20092,55 +20139,8 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 3.53,
    "other_mesh_percent": 18.7,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 198352,
-   "from": "finger80_side_50N"
-  },
-  {
-   "case": "finger80_side_50N",
-   "load": "hard finger 80: 50 N at one fingertip across the grip",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    50,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 75.0,
-   "model": "knuckle",
-   "stress_MPa": 5.5,
-   "at": [
-    21.4,
-    -11.2,
-    -18.7
-   ],
-   "one_mm_from_edges_MPa": 5.9,
-   "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
-   ],
-   "two_mm_from_edges_MPa": 5.5,
-   "edge_MPa": 9.95,
-   "edge_at": [
-    18.6,
-    9.5,
-    -18.2
-   ],
-   "edge_word": "sharp corner or joint: grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.45,
-   "margin_one_mm": 1.36,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 3.64,
-   "other_mesh_percent": 2.9,
-   "fingertip_moves_mm": 2.24,
-   "unknowns": 120771,
    "from": "finger80_side_50N"
   },
   {
@@ -20186,7 +20186,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 3.91,
    "other_mesh_percent": 25.1,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 244379,
    "from": "finger80_side_50N"
   },
@@ -20233,7 +20233,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 3.99,
    "other_mesh_percent": -0.7,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 118231,
    "from": "finger80_side_50N"
   },
@@ -20280,7 +20280,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.17,
    "other_mesh_percent": 25.2,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 198352,
    "from": "finger80_side_50N"
   },
@@ -20327,7 +20327,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.76,
    "other_mesh_percent": -2.1,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 289350,
    "from": "finger80_side_50N"
   },
@@ -20374,7 +20374,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.8,
    "other_mesh_percent": 0.7,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 290925,
    "from": "finger80_side_50N"
   },
@@ -20421,7 +20421,7 @@
    "yield_MPa": 235.0,
    "margin_to_yield": 4.09,
    "other_mesh_percent": -26.4,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 118231,
    "from": "finger80_side_50N"
   },
@@ -20468,7 +20468,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 4.81,
    "other_mesh_percent": -3.3,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 135874,
    "from": "finger80_side_50N"
   },
@@ -20543,7 +20543,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 5.05,
    "other_mesh_percent": 9.4,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 290925,
    "from": "finger80_side_50N"
   },
@@ -20618,7 +20618,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 6.43,
    "other_mesh_percent": 41.2,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 214010,
    "from": "finger80_side_50N"
   },
@@ -20693,7 +20693,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 5.97,
    "other_mesh_percent": 13.1,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 290925,
    "from": "finger80_side_50N"
   },
@@ -20768,7 +20768,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 6.94,
    "other_mesh_percent": 3.3,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 290925,
    "from": "finger80_side_50N"
   },
@@ -20883,7 +20883,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 11.03,
    "other_mesh_percent": 5.4,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 214010,
    "from": "finger80_side_50N"
   },
@@ -20930,7 +20930,7 @@
    "yield_MPa": 1000.0,
    "margin_to_yield": 10.9,
    "other_mesh_percent": 0.2,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 118231,
    "from": "finger80_side_50N"
   },
@@ -21073,7 +21073,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 20.36,
    "other_mesh_percent": -10.0,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 92649,
    "from": "finger80_side_50N"
   },
@@ -21120,7 +21120,7 @@
    "yield_MPa": 276.0,
    "margin_to_yield": 19.43,
    "other_mesh_percent": 7.3,
-   "fingertip_moves_mm": 2.24,
+   "fingertip_moves_mm": 2.29,
    "unknowns": 62214,
    "from": "finger80_side_50N"
   },
@@ -21179,6 +21179,53 @@
    "fingertip_moves_mm": null,
    "unknowns": null,
    "from": "formulas"
+  },
+  {
+   "case": "finger80_side_100N",
+   "load": "hard finger 80: 100 N at one fingertip across the grip (accident)",
+   "part": "Knuckle Seat",
+   "kind_of_stress": "along the layers",
+   "limits": "accident",
+   "opening_mm": 100.0,
+   "push_N": [
+    0,
+    100,
+    0,
+    0,
+    0,
+    0
+   ],
+   "height_mm": 75.0,
+   "model": "knuckle",
+   "stress_MPa": 24.2,
+   "at": [
+    13.1,
+    13.5,
+    0.0
+   ],
+   "one_mm_from_edges_MPa": 24.2,
+   "one_mm_at": [
+    13.1,
+    13.5,
+    0.0
+   ],
+   "two_mm_from_edges_MPa": 24.2,
+   "edge_MPa": 33.4,
+   "edge_at": [
+    19.9,
+    13.5,
+    -2.2
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 40.0,
+   "margin": 1.65,
+   "margin_one_mm": 1.65,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 1.65,
+   "other_mesh_percent": -2.3,
+   "fingertip_moves_mm": 4.39,
+   "unknowns": 121677,
+   "from": "finger80_side_100N"
   },
   {
    "case": "finger80_side_100N",
@@ -21279,7 +21326,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 1.77,
    "other_mesh_percent": 25.7,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 198352,
    "from": "finger80_side_100N"
   },
@@ -21326,7 +21373,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 1.79,
    "other_mesh_percent": 13.3,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 118231,
    "from": "finger80_side_100N"
   },
@@ -21373,7 +21420,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 1.8,
    "other_mesh_percent": 12.1,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 290925,
    "from": "finger80_side_100N"
   },
@@ -21381,7 +21428,7 @@
    "case": "finger80_side_100N",
    "load": "hard finger 80: 100 N at one fingertip across the grip (accident)",
    "part": "Knuckle Seat",
-   "kind_of_stress": "along the layers",
+   "kind_of_stress": "across the layers",
    "limits": "accident",
    "opening_mm": 139.9,
    "push_N": [
@@ -21394,34 +21441,34 @@
    ],
    "height_mm": 75.0,
    "model": "knuckle",
-   "stress_MPa": 19.61,
+   "stress_MPa": 9.35,
    "at": [
-    25.8,
-    -12.9,
-    -14.1
+    22.9,
+    11.0,
+    -18.9
    ],
-   "one_mm_from_edges_MPa": 21.65,
+   "one_mm_from_edges_MPa": 9.35,
    "one_mm_at": [
-    26.7,
-    -12.9,
-    -13.4
+    22.9,
+    11.0,
+    -18.9
    ],
-   "two_mm_from_edges_MPa": 19.61,
-   "edge_MPa": 33.01,
+   "two_mm_from_edges_MPa": 9.35,
+   "edge_MPa": 11.99,
    "edge_at": [
-    28.0,
-    -12.9,
-    -13.4
+    19.8,
+    9.5,
+    -18.4
    ],
    "edge_word": "below the limit",
-   "allowed_MPa": 40.0,
-   "margin": 2.04,
-   "margin_one_mm": 1.85,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 2.04,
-   "other_mesh_percent": 1.4,
-   "fingertip_moves_mm": 4.29,
-   "unknowns": 120771,
+   "allowed_MPa": 20.0,
+   "margin": 2.14,
+   "margin_one_mm": 2.14,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 2.14,
+   "other_mesh_percent": 4.6,
+   "fingertip_moves_mm": 4.39,
+   "unknowns": 121677,
    "from": "finger80_side_100N"
   },
   {
@@ -21523,55 +21570,8 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 2.29,
    "other_mesh_percent": 25.6,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 198352,
-   "from": "finger80_side_100N"
-  },
-  {
-   "case": "finger80_side_100N",
-   "load": "hard finger 80: 100 N at one fingertip across the grip (accident)",
-   "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
-   "limits": "accident",
-   "opening_mm": 139.9,
-   "push_N": [
-    0,
-    100,
-    0,
-    0,
-    0,
-    0
-   ],
-   "height_mm": 75.0,
-   "model": "knuckle",
-   "stress_MPa": 8.73,
-   "at": [
-    21.4,
-    -11.2,
-    -18.7
-   ],
-   "one_mm_from_edges_MPa": 9.47,
-   "one_mm_at": [
-    17.5,
-    8.7,
-    -18.0
-   ],
-   "two_mm_from_edges_MPa": 8.73,
-   "edge_MPa": 15.92,
-   "edge_at": [
-    18.6,
-    9.5,
-    -18.2
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 20.0,
-   "margin": 2.29,
-   "margin_one_mm": 2.11,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 2.29,
-   "other_mesh_percent": 2.4,
-   "fingertip_moves_mm": 4.29,
-   "unknowns": 120771,
    "from": "finger80_side_100N"
   },
   {
@@ -21617,7 +21617,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 2.41,
    "other_mesh_percent": 8.6,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 290925,
    "from": "finger80_side_100N"
   },
@@ -21664,7 +21664,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 2.7,
    "other_mesh_percent": -12.9,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 289134,
    "from": "finger80_side_100N"
   },
@@ -21711,7 +21711,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 2.74,
    "other_mesh_percent": -0.7,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 118231,
    "from": "finger80_side_100N"
   },
@@ -21758,7 +21758,7 @@
    "yield_MPa": 235.0,
    "margin_to_yield": 2.75,
    "other_mesh_percent": -30.6,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 118231,
    "from": "finger80_side_100N"
   },
@@ -21805,7 +21805,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 2.87,
    "other_mesh_percent": 0.6,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 290925,
    "from": "finger80_side_100N"
   },
@@ -21852,7 +21852,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 2.87,
    "other_mesh_percent": 19.0,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 198352,
    "from": "finger80_side_100N"
   },
@@ -21927,7 +21927,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 3.02,
    "other_mesh_percent": 18.9,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 244379,
    "from": "finger80_side_100N"
   },
@@ -21974,7 +21974,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 3.08,
    "other_mesh_percent": 13.1,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 290925,
    "from": "finger80_side_100N"
   },
@@ -22021,7 +22021,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 3.99,
    "other_mesh_percent": -3.2,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 135874,
    "from": "finger80_side_100N"
   },
@@ -22068,7 +22068,7 @@
    "yield_MPa": 20.0,
    "margin_to_yield": 4.13,
    "other_mesh_percent": 41.3,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 214010,
    "from": "finger80_side_100N"
   },
@@ -22115,7 +22115,7 @@
    "yield_MPa": 193.0,
    "margin_to_yield": 4.36,
    "other_mesh_percent": 0.8,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 290925,
    "from": "finger80_side_100N"
   },
@@ -22230,7 +22230,7 @@
    "yield_MPa": 40.0,
    "margin_to_yield": 7.04,
    "other_mesh_percent": 5.3,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 214010,
    "from": "finger80_side_100N"
   },
@@ -22277,7 +22277,7 @@
    "yield_MPa": 1000.0,
    "margin_to_yield": 7.69,
    "other_mesh_percent": 0.1,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 118231,
    "from": "finger80_side_100N"
   },
@@ -22448,7 +22448,7 @@
    "yield_MPa": 276.0,
    "margin_to_yield": 10.32,
    "other_mesh_percent": 7.2,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 62214,
    "from": "finger80_side_100N"
   },
@@ -22495,7 +22495,7 @@
    "yield_MPa": 503.0,
    "margin_to_yield": 15.85,
    "other_mesh_percent": -10.0,
-   "fingertip_moves_mm": 4.29,
+   "fingertip_moves_mm": 4.39,
    "unknowns": 92649,
    "from": "finger80_side_100N"
   },
@@ -23251,80 +23251,80 @@
    "case": "knuckle_screw",
    "load": "M5 of the finger at 0.55 N m, 550 N for ever",
    "part": "Knuckle Seat",
-   "kind_of_stress": "across the layers",
+   "kind_of_stress": "along the layers",
    "limits": "held",
    "opening_mm": null,
    "push_N": null,
    "height_mm": null,
-   "model": "knuckle",
-   "stress_MPa": 6.11,
+   "model": "screwed",
+   "stress_MPa": 9.47,
    "at": [
-    15.7,
-    2.6,
-    0.0
+    9.8,
+    1.0,
+    -2.2
    ],
-   "one_mm_from_edges_MPa": 6.11,
+   "one_mm_from_edges_MPa": 10.24,
    "one_mm_at": [
-    15.7,
-    2.6,
+    16.6,
+    0.6,
+    -1.1
+   ],
+   "two_mm_from_edges_MPa": 9.47,
+   "edge_MPa": 11.66,
+   "edge_at": [
+    11.1,
+    0.0,
     0.0
    ],
-   "two_mm_from_edges_MPa": 6.11,
-   "edge_MPa": 3.05,
-   "edge_at": [
-    15.1,
-    -3.8,
-    -7.5
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 5.0,
-   "margin": 0.82,
-   "margin_one_mm": 0.82,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 3.28,
-   "other_mesh_percent": -1.5,
+   "edge_word": "real, about the same as beside it",
+   "allowed_MPa": 10.0,
+   "margin": 1.06,
+   "margin_one_mm": 0.98,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.22,
+   "other_mesh_percent": 5.1,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 209607,
    "from": "knuckle_screw"
   },
   {
    "case": "knuckle_screw",
    "load": "M5 of the finger at 0.55 N m, 550 N for ever",
    "part": "Knuckle Seat",
-   "kind_of_stress": "along the layers",
+   "kind_of_stress": "across the layers",
    "limits": "held",
    "opening_mm": null,
    "push_N": null,
    "height_mm": null,
-   "model": "knuckle",
-   "stress_MPa": 9.35,
+   "model": "screwed",
+   "stress_MPa": 3.65,
    "at": [
-    14.2,
-    3.2,
-    0.0
+    12.0,
+    2.1,
+    -2.2
    ],
-   "one_mm_from_edges_MPa": 9.35,
+   "one_mm_from_edges_MPa": 3.65,
    "one_mm_at": [
-    14.2,
-    3.2,
-    0.0
+    12.0,
+    2.1,
+    -2.2
    ],
-   "two_mm_from_edges_MPa": 9.35,
-   "edge_MPa": 8.48,
+   "two_mm_from_edges_MPa": 3.65,
+   "edge_MPa": 3.72,
    "edge_at": [
-    16.9,
-    -1.0,
-    -7.1
+    15.1,
+    -5.5,
+    -2.2
    ],
    "edge_word": "below the limit",
-   "allowed_MPa": 10.0,
-   "margin": 1.07,
-   "margin_one_mm": 1.07,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 4.28,
-   "other_mesh_percent": 4.2,
+   "allowed_MPa": 5.0,
+   "margin": 1.37,
+   "margin_one_mm": 1.37,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 5.47,
+   "other_mesh_percent": 10.5,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 209607,
    "from": "knuckle_screw"
   },
   {
@@ -23336,35 +23336,35 @@
    "opening_mm": null,
    "push_N": null,
    "height_mm": null,
-   "model": "knuckle",
-   "stress_MPa": 21.5,
+   "model": "screwed",
+   "stress_MPa": 1.76,
    "at": [
     10.2,
-    0.3,
+    -3.3,
     -13.3
    ],
-   "one_mm_from_edges_MPa": 21.5,
+   "one_mm_from_edges_MPa": 1.76,
    "one_mm_at": [
     10.2,
-    0.3,
+    -3.3,
     -13.3
    ],
-   "two_mm_from_edges_MPa": 21.5,
-   "edge_MPa": 19.68,
+   "two_mm_from_edges_MPa": 1.76,
+   "edge_MPa": 1.65,
    "edge_at": [
-    10.1,
-    -1.0,
+    10.2,
+    -2.7,
     -8.3
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 600.0,
-   "margin": 27.9,
-   "margin_one_mm": 27.9,
+   "margin": 340.9,
+   "margin_one_mm": 340.9,
    "yield_MPa": 1000.0,
-   "margin_to_yield": 46.5,
-   "other_mesh_percent": -2.6,
+   "margin_to_yield": 568.17,
+   "other_mesh_percent": -9.1,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 209607,
    "from": "knuckle_screw"
   },
   {
@@ -23376,35 +23376,35 @@
    "opening_mm": null,
    "push_N": null,
    "height_mm": null,
-   "model": "knuckle",
-   "stress_MPa": 1.83,
+   "model": "screwed",
+   "stress_MPa": 0.31,
    "at": [
-    29.2,
-    -0.3,
-    -16.2
+    30.1,
+    6.8,
+    -16.5
    ],
-   "one_mm_from_edges_MPa": 1.83,
+   "one_mm_from_edges_MPa": 0.31,
    "one_mm_at": [
-    29.2,
-    -0.3,
-    -16.2
+    30.1,
+    6.8,
+    -16.5
    ],
-   "two_mm_from_edges_MPa": 1.83,
-   "edge_MPa": 0.84,
+   "two_mm_from_edges_MPa": 0.31,
+   "edge_MPa": 0.22,
    "edge_at": [
-    29.6,
-    -12.0,
-    -11.6
+    30.2,
+    12.5,
+    -16.5
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 600.0,
-   "margin": 328.07,
-   "margin_one_mm": 328.07,
+   "margin": 1922.07,
+   "margin_one_mm": 1922.07,
    "yield_MPa": 1000.0,
-   "margin_to_yield": 546.78,
-   "other_mesh_percent": -3.6,
+   "margin_to_yield": 3203.45,
+   "other_mesh_percent": -36.6,
    "fingertip_moves_mm": null,
-   "unknowns": 120771,
+   "unknowns": 209607,
    "from": "knuckle_screw"
   },
   {
@@ -23514,6 +23514,34 @@
    "margin_one_mm": 1.02,
    "yield_MPa": 160.0,
    "margin_to_yield": 2.17,
+   "other_mesh_percent": null,
+   "fingertip_moves_mm": null,
+   "unknowns": null,
+   "from": "formulas"
+  },
+  {
+   "case": "screws_tight",
+   "load": "screws_tight",
+   "part": "Flange nut M5 in the knuckle, 0.55 N m",
+   "kind_of_stress": "pressure",
+   "limits": "held",
+   "opening_mm": null,
+   "push_N": null,
+   "height_mm": null,
+   "model": "formula: pull of the screw / flat ring 10.4 to 5.6",
+   "stress_MPa": 9.12,
+   "at": null,
+   "one_mm_from_edges_MPa": null,
+   "one_mm_at": null,
+   "two_mm_from_edges_MPa": null,
+   "edge_MPa": null,
+   "edge_at": null,
+   "edge_word": "",
+   "allowed_MPa": 10.0,
+   "margin": 1.1,
+   "margin_one_mm": 1.1,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.39,
    "other_mesh_percent": null,
    "fingertip_moves_mm": null,
    "unknowns": null,
@@ -23726,6 +23754,17 @@
       ]
      },
      {
+      "N": 90.1,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "rear",
+      "at": [
+       13.9,
+       13.5,
+       -2.2
+      ]
+     },
+     {
       "N": 119.5,
       "part": "Back Shell",
       "stress": "along",
@@ -23768,17 +23807,6 @@
        26.7,
        0.7
       ]
-     },
-     {
-      "N": 333.5,
-      "part": "Inner Arm",
-      "stress": "across",
-      "push": "down",
-      "at": [
-       -0.1,
-       10.2,
-       18.8
-      ]
      }
     ],
     "free": [
@@ -23802,6 +23830,17 @@
        35.9,
        24.5,
        3.7
+      ]
+     },
+     {
+      "N": 90.1,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "rear",
+      "at": [
+       13.9,
+       13.5,
+       -2.2
       ]
      },
      {
@@ -23836,17 +23875,6 @@
        22.2,
        23.2
       ]
-     },
-     {
-      "N": 256.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "rear",
-      "at": [
-       9.5,
-       -12.9,
-       -7.4
-      ]
      }
     ]
    },
@@ -23861,6 +23889,17 @@
        -34.9,
        25.2,
        2.9
+      ]
+     },
+     {
+      "N": 88.5,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -23894,17 +23933,6 @@
        -0.6,
        9.7,
        18.3
-      ]
-     },
-     {
-      "N": 235.4,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
       ]
      },
      {
@@ -23943,6 +23971,17 @@
       ]
      },
      {
+      "N": 88.5,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 116.2,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -23974,17 +24013,6 @@
        13.3,
        61.3
       ]
-     },
-     {
-      "N": 199.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
      }
     ]
    },
@@ -23999,6 +24027,17 @@
        -34.9,
        25.2,
        2.9
+      ]
+     },
+     {
+      "N": 86.5,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -24032,17 +24071,6 @@
        39.2,
        -16.1,
        0.4
-      ]
-     },
-     {
-      "N": 176.3,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
       ]
      },
      {
@@ -24092,6 +24120,17 @@
       ]
      },
      {
+      "N": 86.5,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 101.3,
       "part": "Sleeves",
       "stress": "von Mises",
@@ -24112,22 +24151,22 @@
        -14.9,
        9.8
       ]
-     },
-     {
-      "N": 141.3,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
      }
     ]
    },
    "100": {
     "deep": [
+     {
+      "N": 85.8,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 87.1,
       "part": "Front Shell",
@@ -24170,17 +24209,6 @@
        4.5,
        -12.5,
        70.6
-      ]
-     },
-     {
-      "N": 132.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      },
      {
@@ -24230,6 +24258,17 @@
       ]
      },
      {
+      "N": 85.8,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 88.6,
       "part": "Sleeves",
       "stress": "von Mises",
@@ -24250,17 +24289,6 @@
        9.7,
        3.6
       ]
-     },
-     {
-      "N": 108.3,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
      }
     ]
    },
@@ -24275,6 +24303,17 @@
        -0.6,
        9.7,
        18.3
+      ]
+     },
+     {
+      "N": 86.3,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -24297,17 +24336,6 @@
        34.9,
        25.2,
        2.9
-      ]
-     },
-     {
-      "N": 96.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      },
      {
@@ -24416,6 +24444,17 @@
       ]
      },
      {
+      "N": 86.8,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 87.2,
       "part": "Outer Arm",
       "stress": "across",
@@ -24435,17 +24474,6 @@
        34.9,
        25.2,
        2.9
-      ]
-     },
-     {
-      "N": 95.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      },
      {
@@ -24528,14 +24556,14 @@
       ]
      },
      {
-      "N": 83.0,
-      "part": "Knuckle Seat",
-      "stress": "along",
+      "N": 83.6,
+      "part": "Outer Arm, skin on its glued pins",
+      "stress": "across",
       "push": "front",
       "at": [
-       26.7,
-       -12.9,
-       -13.4
+       -3.2,
+       9.7,
+       3.6
       ]
      }
     ]
@@ -24553,6 +24581,17 @@
        -34.9,
        25.2,
        2.9
+      ]
+     },
+     {
+      "N": 229.1,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "rear",
+      "at": [
+       13.9,
+       13.5,
+       -2.2
       ]
      },
      {
@@ -24598,17 +24637,6 @@
        -26.8,
        0.5
       ]
-     },
-     {
-      "N": 813.7,
-      "part": "Outer Arm",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       -7.2,
-       24.5,
-       42.7
-      ]
      }
     ],
     "free": [
@@ -24635,6 +24663,17 @@
       ]
      },
      {
+      "N": 229.1,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "rear",
+      "at": [
+       13.9,
+       13.5,
+       -2.2
+      ]
+     },
+     {
       "N": 261.1,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -24643,17 +24682,6 @@
        -40.0,
        -14.9,
        9.8
-      ]
-     },
-     {
-      "N": 653.4,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "rear",
-      "at": [
-       9.5,
-       -12.9,
-       -7.4
       ]
      },
      {
@@ -24694,6 +24722,17 @@
       ]
      },
      {
+      "N": 224.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 295.1,
       "part": "Back Shell",
       "stress": "across",
@@ -24713,17 +24752,6 @@
        39.2,
        -16.1,
        0.4
-      ]
-     },
-     {
-      "N": 625.0,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
       ]
      },
      {
@@ -24773,6 +24801,17 @@
       ]
      },
      {
+      "N": 224.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 247.8,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -24792,17 +24831,6 @@
        -0.9,
        21.9,
        22.8
-      ]
-     },
-     {
-      "N": 535.1,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
       ]
      },
      {
@@ -24829,6 +24857,17 @@
        -34.9,
        25.2,
        2.9
+      ]
+     },
+     {
+      "N": 220.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -24862,17 +24901,6 @@
        0.5,
        -14.3,
        71.4
-      ]
-     },
-     {
-      "N": 481.2,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
       ]
      },
      {
@@ -24911,6 +24939,17 @@
       ]
      },
      {
+      "N": 220.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 240.0,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -24933,17 +24972,6 @@
       ]
      },
      {
-      "N": 397.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
-     },
-     {
       "N": 412.7,
       "part": "Inner Arm",
       "stress": "across",
@@ -24958,6 +24986,17 @@
    },
    "100": {
     "deep": [
+     {
+      "N": 219.3,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 219.8,
       "part": "Front Shell",
@@ -25012,17 +25051,6 @@
        -12.5,
        70.6
       ]
-     },
-     {
-      "N": 387.8,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
-      ]
      }
     ],
     "free": [
@@ -25035,6 +25063,17 @@
        35.9,
        24.5,
        3.7
+      ]
+     },
+     {
+      "N": 219.3,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -25080,22 +25119,22 @@
        13.7,
        62.6
       ]
-     },
-     {
-      "N": 316.5,
-      "part": "Outer Arm",
-      "stress": "across",
-      "push": "front",
-      "at": [
-       4.6,
-       -12.5,
-       71.7
-      ]
      }
     ]
    },
    "134": {
     "deep": [
+     {
+      "N": 220.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 231.5,
       "part": "Inner Arm",
@@ -25138,17 +25177,6 @@
        4.5,
        -12.5,
        70.6
-      ]
-     },
-     {
-      "N": 303.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      },
      {
@@ -25198,6 +25226,17 @@
       ]
      },
      {
+      "N": 220.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 224.5,
       "part": "Outer Arm",
       "stress": "across",
@@ -25218,22 +25257,22 @@
        -14.3,
        71.4
       ]
-     },
-     {
-      "N": 239.1,
-      "part": "Foot Strip",
-      "stress": "von Mises",
-      "push": "front",
-      "at": [
-       -40.0,
-       -14.9,
-       9.8
-      ]
      }
     ]
    },
    "139.9": {
     "deep": [
+     {
+      "N": 221.3,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 222.4,
       "part": "Inner Arm",
@@ -25276,17 +25315,6 @@
        -34.9,
        25.2,
        2.9
-      ]
-     },
-     {
-      "N": 296.8,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      },
      {
@@ -25336,6 +25364,17 @@
       ]
      },
      {
+      "N": 221.3,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 222.4,
       "part": "Inner Arm",
       "stress": "across",
@@ -25355,17 +25394,6 @@
        35.9,
        24.5,
        3.7
-      ]
-     },
-     {
-      "N": 240.7,
-      "part": "Foot Strip",
-      "stress": "von Mises",
-      "push": "front",
-      "at": [
-       -40.0,
-       -14.9,
-       9.8
       ]
      }
     ]
@@ -25568,14 +25596,14 @@
       ]
      },
      {
-      "N": 193.2,
-      "part": "Lever Plate",
-      "stress": "von Mises",
+      "N": 184.7,
+      "part": "Knuckle Seat",
+      "stress": "across",
       "push": "out",
       "at": [
-       -7.1,
-       27.2,
-       23.1
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -25844,14 +25872,14 @@
       ]
      },
      {
-      "N": 162.7,
+      "N": 163.5,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      }
     ],
@@ -25960,14 +25988,14 @@
       ]
      },
      {
-      "N": 138.0,
+      "N": 138.7,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      },
      {
@@ -26122,14 +26150,14 @@
       ]
      },
      {
-      "N": 145.6,
+      "N": 133.7,
       "part": "Knuckle Seat",
-      "stress": "along",
+      "stress": "across",
       "push": "out",
       "at": [
-       28.2,
-       -12.9,
-       -10.1
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -26190,7 +26218,7 @@
       ]
      },
      {
-      "N": 111.6,
+      "N": 112.6,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -26260,14 +26288,14 @@
       ]
      },
      {
-      "N": 144.2,
+      "N": 121.5,
       "part": "Knuckle Seat",
-      "stress": "along",
+      "stress": "across",
       "push": "out",
       "at": [
-       28.2,
-       -12.9,
-       -10.1
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -26328,7 +26356,7 @@
       ]
      },
      {
-      "N": 106.9,
+      "N": 109.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -26398,14 +26426,14 @@
       ]
      },
      {
-      "N": 125.7,
+      "N": 118.0,
       "part": "Knuckle Seat",
-      "stress": "along",
+      "stress": "across",
       "push": "out",
       "at": [
-       25.8,
-       -12.9,
-       -14.1
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -26466,7 +26494,7 @@
       ]
      },
      {
-      "N": 98.7,
+      "N": 101.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -26536,14 +26564,14 @@
       ]
      },
      {
-      "N": 109.2,
+      "N": 109.7,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      }
     ],
@@ -26674,14 +26702,14 @@
       ]
      },
      {
-      "N": 95.0,
+      "N": 95.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      }
     ],
@@ -27079,6 +27107,17 @@
       ]
      },
      {
+      "N": 413.2,
+      "part": "Knuckle Seat",
+      "stress": "across",
+      "push": "out",
+      "at": [
+       11.8,
+       1.9,
+       0.0
+      ]
+     },
+     {
       "N": 414.3,
       "part": "Outer Arm",
       "stress": "along",
@@ -27087,17 +27126,6 @@
        -5.4,
        -24.3,
        44.5
-      ]
-     },
-     {
-      "N": 426.2,
-      "part": "Lever Plate",
-      "stress": "von Mises",
-      "push": "out",
-      "at": [
-       5.3,
-       23.2,
-       8.4
       ]
      }
     ],
@@ -27147,17 +27175,6 @@
       ]
      },
      {
-      "N": 349.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "out",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
-     },
-     {
       "N": 351.7,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -27166,6 +27183,17 @@
        40.0,
        14.9,
        0.4
+      ]
+     },
+     {
+      "N": 360.2,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "out",
+      "at": [
+       28.2,
+       -11.8,
+       -12.8
       ]
      }
     ]
@@ -27206,14 +27234,14 @@
       ]
      },
      {
-      "N": 378.9,
+      "N": 380.8,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      },
      {
@@ -27285,7 +27313,7 @@
       ]
      },
      {
-      "N": 320.2,
+      "N": 330.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -27322,14 +27350,14 @@
       ]
      },
      {
-      "N": 312.4,
+      "N": 314.8,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      },
      {
@@ -27412,7 +27440,7 @@
       ]
      },
      {
-      "N": 282.2,
+      "N": 282.7,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -27506,14 +27534,14 @@
       ]
      },
      {
-      "N": 216.5,
-      "part": "Lever Plate",
-      "stress": "von Mises",
+      "N": 207.0,
+      "part": "Knuckle Seat",
+      "stress": "across",
       "push": "out",
       "at": [
-       -7.1,
-       27.2,
-       23.1
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -27574,7 +27602,7 @@
       ]
      },
      {
-      "N": 174.2,
+      "N": 175.8,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -27622,6 +27650,17 @@
       ]
      },
      {
+      "N": 184.7,
+      "part": "Knuckle Seat",
+      "stress": "across",
+      "push": "out",
+      "at": [
+       11.8,
+       1.9,
+       0.0
+      ]
+     },
+     {
       "N": 193.2,
       "part": "Lever Plate",
       "stress": "von Mises",
@@ -27641,17 +27680,6 @@
        36.9,
        29.5,
        81.5
-      ]
-     },
-     {
-      "N": 193.9,
-      "part": "Sleeves",
-      "stress": "von Mises",
-      "push": "out",
-      "at": [
-       -4.6,
-       15.1,
-       25.3
       ]
      }
     ],
@@ -27712,7 +27740,7 @@
       ]
      },
      {
-      "N": 164.1,
+      "N": 168.0,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -27771,6 +27799,17 @@
       ]
      },
      {
+      "N": 176.5,
+      "part": "Knuckle Seat",
+      "stress": "across",
+      "push": "out",
+      "at": [
+       11.8,
+       1.9,
+       0.0
+      ]
+     },
+     {
       "N": 186.9,
       "part": "Sleeves",
       "stress": "von Mises",
@@ -27779,17 +27818,6 @@
        -4.6,
        15.1,
        25.3
-      ]
-     },
-     {
-      "N": 190.4,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "out",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      }
     ],
@@ -27839,7 +27867,7 @@
       ]
      },
      {
-      "N": 148.6,
+      "N": 152.8,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -27898,14 +27926,14 @@
       ]
      },
      {
-      "N": 162.7,
+      "N": 163.5,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      },
      {
@@ -27977,7 +28005,7 @@
       ]
      },
      {
-      "N": 138.5,
+      "N": 142.6,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -28025,14 +28053,14 @@
       ]
      },
      {
-      "N": 138.0,
+      "N": 138.7,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      },
      {
@@ -28115,7 +28143,7 @@
       ]
      },
      {
-      "N": 125.9,
+      "N": 126.0,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -28187,14 +28215,14 @@
       ]
      },
      {
-      "N": 145.6,
+      "N": 133.7,
       "part": "Knuckle Seat",
-      "stress": "along",
+      "stress": "across",
       "push": "out",
       "at": [
-       28.2,
-       -12.9,
-       -10.1
+       11.8,
+       1.9,
+       0.0
       ]
      },
      {
@@ -28244,7 +28272,7 @@
       ]
      },
      {
-      "N": 111.6,
+      "N": 112.6,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -28314,6 +28342,17 @@
       ]
      },
      {
+      "N": 121.5,
+      "part": "Knuckle Seat",
+      "stress": "across",
+      "push": "out",
+      "at": [
+       11.8,
+       1.9,
+       0.0
+      ]
+     },
+     {
       "N": 130.3,
       "part": "Front Shell",
       "stress": "along",
@@ -28322,17 +28361,6 @@
        36.9,
        29.5,
        81.5
-      ]
-     },
-     {
-      "N": 144.2,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "out",
-      "at": [
-       28.2,
-       -12.9,
-       -10.1
       ]
      },
      {
@@ -28382,7 +28410,7 @@
       ]
      },
      {
-      "N": 106.9,
+      "N": 109.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -28452,14 +28480,14 @@
       ]
      },
      {
-      "N": 125.7,
+      "N": 118.0,
       "part": "Knuckle Seat",
-      "stress": "along",
+      "stress": "across",
       "push": "out",
       "at": [
-       25.8,
-       -12.9,
-       -14.1
+       11.8,
+       1.9,
+       0.0
       ]
      },
      {
@@ -28520,7 +28548,7 @@
       ]
      },
      {
-      "N": 98.7,
+      "N": 101.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -28590,14 +28618,14 @@
       ]
      },
      {
-      "N": 109.2,
+      "N": 109.7,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      },
      {
@@ -28669,7 +28697,7 @@
       ]
      },
      {
-      "N": 93.7,
+      "N": 96.3,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -28728,14 +28756,14 @@
       ]
      },
      {
-      "N": 95.0,
+      "N": 95.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      },
      {
@@ -29028,14 +29056,14 @@
       ]
      },
      {
-      "N": 491.2,
-      "part": "Lever Plate",
-      "stress": "von Mises",
+      "N": 440.0,
+      "part": "Knuckle Seat",
+      "stress": "across",
       "push": "out",
       "at": [
-       5.3,
-       23.2,
-       8.4
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -29085,17 +29113,6 @@
       ]
      },
      {
-      "N": 394.4,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "out",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
-     },
-     {
       "N": 396.4,
       "part": "Back Shell",
       "stress": "across",
@@ -29104,6 +29121,17 @@
        -54.9,
        17.6,
        65.6
+      ]
+     },
+     {
+      "N": 401.2,
+      "part": "Outer Arm, skin on its glued pins",
+      "stress": "across",
+      "push": "out",
+      "at": [
+       4.0,
+       -27.8,
+       0.8
       ]
      }
     ]
@@ -29144,6 +29172,17 @@
       ]
      },
      {
+      "N": 413.2,
+      "part": "Knuckle Seat",
+      "stress": "across",
+      "push": "out",
+      "at": [
+       11.8,
+       1.9,
+       0.0
+      ]
+     },
+     {
       "N": 414.3,
       "part": "Outer Arm",
       "stress": "along",
@@ -29163,17 +29202,6 @@
        5.3,
        23.2,
        8.4
-      ]
-     },
-     {
-      "N": 434.6,
-      "part": "Outer Arm, skin on its glued pins",
-      "stress": "across",
-      "push": "out",
-      "at": [
-       4.0,
-       -26.7,
-       0.7
       ]
      }
     ],
@@ -29212,7 +29240,7 @@
       ]
      },
      {
-      "N": 349.7,
+      "N": 360.2,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -29260,14 +29288,14 @@
       ]
      },
      {
-      "N": 378.9,
+      "N": 380.8,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      },
      {
@@ -29339,17 +29367,6 @@
       ]
      },
      {
-      "N": 320.2,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "out",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
-     },
-     {
       "N": 325.8,
       "part": "Front Shell",
       "stress": "across",
@@ -29358,6 +29375,17 @@
        16.5,
        29.3,
        84.0
+      ]
+     },
+     {
+      "N": 330.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "out",
+      "at": [
+       28.2,
+       -11.8,
+       -12.8
       ]
      },
      {
@@ -29387,14 +29415,14 @@
    "134": {
     "deep": [
      {
-      "N": 312.4,
+      "N": 314.8,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       25.8,
+       25.5,
        -12.9,
-       -14.1
+       -14.7
       ]
      },
      {
@@ -29466,7 +29494,7 @@
       ]
      },
      {
-      "N": 282.2,
+      "N": 282.7,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -29527,6 +29555,17 @@
    "0": {
     "deep": [
      {
+      "N": 69.5,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 71.1,
       "part": "Front Shell",
       "stress": "across",
@@ -29580,17 +29619,6 @@
        26.7,
        0.7
       ]
-     },
-     {
-      "N": 275.6,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "rear",
-      "at": [
-       10.7,
-       -12.9,
-       -6.1
-      ]
      }
     ],
     "free": [
@@ -29617,6 +29645,17 @@
       ]
      },
      {
+      "N": 69.5,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 112.8,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -29625,17 +29664,6 @@
        -40.0,
        -14.9,
        9.8
-      ]
-     },
-     {
-      "N": 207.0,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "rear",
-      "at": [
-       9.5,
-       -12.9,
-       -7.4
       ]
      },
      {
@@ -29664,6 +29692,17 @@
    },
    "35": {
     "deep": [
+     {
+      "N": 67.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 72.6,
       "part": "Front Shell",
@@ -29695,17 +29734,6 @@
        39.2,
        -16.1,
        0.4
-      ]
-     },
-     {
-      "N": 197.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
       ]
      },
      {
@@ -29755,6 +29783,17 @@
       ]
      },
      {
+      "N": 67.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 107.6,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -29786,22 +29825,22 @@
        13.2,
        61.4
       ]
-     },
-     {
-      "N": 168.2,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
      }
     ]
    },
    "70": {
     "deep": [
+     {
+      "N": 65.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 75.7,
       "part": "Front Shell",
@@ -29833,17 +29872,6 @@
        -0.6,
        9.7,
        18.3
-      ]
-     },
-     {
-      "N": 140.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
       ]
      },
      {
@@ -29879,6 +29907,17 @@
        8.4,
        13.3,
        61.3
+      ]
+     },
+     {
+      "N": 65.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -29924,22 +29963,22 @@
        21.9,
        22.8
       ]
-     },
-     {
-      "N": 112.8,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
      }
     ]
    },
    "100": {
     "deep": [
+     {
+      "N": 65.3,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 80.4,
       "part": "Front Shell",
@@ -29985,17 +30024,6 @@
       ]
      },
      {
-      "N": 107.4,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
-      ]
-     },
-     {
       "N": 149.9,
       "part": "Outer Arm, skin on its glued pins",
       "stress": "across",
@@ -30017,6 +30045,17 @@
        8.4,
        13.3,
        61.3
+      ]
+     },
+     {
+      "N": 65.3,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -30062,22 +30101,22 @@
        9.7,
        3.6
       ]
-     },
-     {
-      "N": 87.4,
-      "part": "Outer Arm",
-      "stress": "across",
-      "push": "front",
-      "at": [
-       4.6,
-       -12.5,
-       71.7
-      ]
      }
     ]
    },
    "134": {
     "deep": [
+     {
+      "N": 65.5,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 65.9,
       "part": "Inner Arm",
@@ -30098,17 +30137,6 @@
        4.5,
        -12.5,
        70.6
-      ]
-     },
-     {
-      "N": 77.1,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      },
      {
@@ -30191,14 +30219,14 @@
       ]
      },
      {
-      "N": 66.9,
+      "N": 64.2,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "front",
       "at": [
-       26.7,
-       -12.9,
-       -13.4
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -30228,6 +30256,17 @@
       ]
      },
      {
+      "N": 65.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 66.9,
       "part": "Outer Arm",
       "stress": "across",
@@ -30236,17 +30275,6 @@
        4.5,
        -12.5,
        70.6
-      ]
-     },
-     {
-      "N": 75.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
       ]
      },
      {
@@ -30329,14 +30357,14 @@
       ]
      },
      {
-      "N": 65.8,
+      "N": 64.3,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "front",
       "at": [
-       26.7,
-       -12.9,
-       -13.4
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -30356,6 +30384,17 @@
   "finger 80 side yield": {
    "0": {
     "deep": [
+     {
+      "N": 175.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 182.4,
       "part": "Front Shell",
@@ -30401,17 +30440,6 @@
       ]
      },
      {
-      "N": 698.4,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "rear",
-      "at": [
-       10.7,
-       -12.9,
-       -6.1
-      ]
-     },
-     {
       "N": 741.3,
       "part": "Inner Arm, skin on its glued pins",
       "stress": "across",
@@ -30447,6 +30475,17 @@
       ]
      },
      {
+      "N": 175.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 240.4,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -30455,17 +30494,6 @@
        -40.0,
        -14.9,
        9.8
-      ]
-     },
-     {
-      "N": 526.1,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "rear",
-      "at": [
-       9.5,
-       -12.9,
-       -7.4
       ]
      },
      {
@@ -30494,6 +30522,17 @@
    },
    "35": {
     "deep": [
+     {
+      "N": 171.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 186.5,
       "part": "Front Shell",
@@ -30528,17 +30567,6 @@
       ]
      },
      {
-      "N": 525.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
-      ]
-     },
-     {
       "N": 639.2,
       "part": "Inner Arm, skin on its glued pins",
       "stress": "across",
@@ -30562,6 +30590,17 @@
      }
     ],
     "free": [
+     {
+      "N": 171.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 172.7,
       "part": "Front Shell",
@@ -30596,17 +30635,6 @@
       ]
      },
      {
-      "N": 450.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
-     },
-     {
       "N": 484.7,
       "part": "Sleeves",
       "stress": "von Mises",
@@ -30632,6 +30660,17 @@
    },
    "70": {
     "deep": [
+     {
+      "N": 168.2,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 193.8,
       "part": "Front Shell",
@@ -30666,17 +30705,6 @@
       ]
      },
      {
-      "N": 392.4,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       27.9,
-       11.2,
-       -13.5
-      ]
-     },
-     {
       "N": 392.5,
       "part": "Inner Arm",
       "stress": "across",
@@ -30700,6 +30728,17 @@
      }
     ],
     "free": [
+     {
+      "N": 168.2,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 179.4,
       "part": "Front Shell",
@@ -30745,17 +30784,6 @@
       ]
      },
      {
-      "N": 323.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
-     },
-     {
       "N": 354.5,
       "part": "Inner Arm",
       "stress": "across",
@@ -30770,6 +30798,17 @@
    },
    "100": {
     "deep": [
+     {
+      "N": 166.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 203.8,
       "part": "Front Shell",
@@ -30815,17 +30854,6 @@
       ]
      },
      {
-      "N": 314.2,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
-      ]
-     },
-     {
       "N": 329.3,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -30838,6 +30866,17 @@
      }
     ],
     "free": [
+     {
+      "N": 166.9,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 188.3,
       "part": "Front Shell",
@@ -30892,22 +30931,22 @@
        -12.5,
        71.7
       ]
-     },
-     {
-      "N": 256.4,
-      "part": "Inner Arm",
-      "stress": "across",
-      "push": "front",
-      "at": [
-       9.7,
-       13.7,
-       62.6
-      ]
      }
     ]
    },
    "134": {
     "deep": [
+     {
+      "N": 167.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 195.0,
       "part": "Outer Arm",
@@ -30953,17 +30992,6 @@
       ]
      },
      {
-      "N": 241.8,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
-      ]
-     },
-     {
       "N": 329.5,
       "part": "Foot Strip",
       "stress": "von Mises",
@@ -30985,6 +31013,17 @@
        -40.6,
        11.4,
        49.4
+      ]
+     },
+     {
+      "N": 167.4,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
       ]
      },
      {
@@ -31030,22 +31069,22 @@
        24.5,
        3.7
       ]
-     },
-     {
-      "N": 216.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       28.2,
-       -11.8,
-       -12.8
-      ]
      }
     ]
    },
    "139.9": {
     "deep": [
+     {
+      "N": 168.0,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
      {
       "N": 186.5,
       "part": "Outer Arm",
@@ -31091,17 +31130,6 @@
       ]
      },
      {
-      "N": 235.5,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       25.8,
-       -12.9,
-       -14.1
-      ]
-     },
-     {
       "N": 324.7,
       "part": "Sleeves",
       "stress": "von Mises",
@@ -31137,6 +31165,17 @@
       ]
      },
      {
+      "N": 168.0,
+      "part": "Knuckle Seat",
+      "stress": "along",
+      "push": "front",
+      "at": [
+       13.1,
+       13.5,
+       0.0
+      ]
+     },
+     {
       "N": 183.3,
       "part": "Sleeves",
       "stress": "von Mises",
@@ -31167,17 +31206,6 @@
        45.7,
        19.7,
        68.1
-      ]
-     },
-     {
-      "N": 210.7,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "front",
-      "at": [
-       26.7,
-       -12.9,
-       -13.4
       ]
      }
     ]
@@ -31242,14 +31270,14 @@
       ]
      },
      {
-      "N": 185.2,
-      "part": "Sleeves",
-      "stress": "von Mises",
+      "N": 180.7,
+      "part": "Knuckle Seat",
+      "stress": "across",
       "push": "out",
       "at": [
-       -4.6,
-       15.1,
-       25.3
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -31380,14 +31408,14 @@
       ]
      },
      {
-      "N": 178.9,
-      "part": "Sleeves",
-      "stress": "von Mises",
+      "N": 164.0,
+      "part": "Knuckle Seat",
+      "stress": "across",
       "push": "out",
       "at": [
-       -4.6,
-       15.1,
-       25.3
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -31518,14 +31546,14 @@
       ]
      },
      {
-      "N": 164.4,
-      "part": "Lever Plate",
-      "stress": "von Mises",
+      "N": 158.0,
+      "part": "Knuckle Seat",
+      "stress": "across",
       "push": "out",
       "at": [
-       -7.1,
-       27.2,
-       23.1
+       11.8,
+       1.9,
+       0.0
       ]
      }
     ],
@@ -31656,14 +31684,14 @@
       ]
      },
      {
-      "N": 145.2,
+      "N": 145.9,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      }
     ],
@@ -31761,14 +31789,14 @@
       ]
      },
      {
-      "N": 122.4,
+      "N": 122.8,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      },
      {
@@ -31923,14 +31951,14 @@
       ]
      },
      {
-      "N": 125.2,
+      "N": 116.6,
       "part": "Knuckle Seat",
-      "stress": "along",
+      "stress": "across",
       "push": "out",
       "at": [
-       28.2,
-       -12.9,
-       -10.1
+       11.8,
+       1.9,
+       0.0
       ]
      },
      {
@@ -31980,7 +32008,7 @@
       ]
      },
      {
-      "N": 95.1,
+      "N": 95.7,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -32050,6 +32078,17 @@
       ]
      },
      {
+      "N": 107.8,
+      "part": "Knuckle Seat",
+      "stress": "across",
+      "push": "out",
+      "at": [
+       11.8,
+       1.9,
+       0.0
+      ]
+     },
+     {
       "N": 117.6,
       "part": "Front Shell",
       "stress": "along",
@@ -32058,17 +32097,6 @@
        36.9,
        29.5,
        81.5
-      ]
-     },
-     {
-      "N": 125.9,
-      "part": "Knuckle Seat",
-      "stress": "along",
-      "push": "out",
-      "at": [
-       28.2,
-       -12.9,
-       -10.1
       ]
      },
      {
@@ -32118,14 +32146,14 @@
       ]
      },
      {
-      "N": 94.4,
+      "N": 96.1,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       28.2,
-       -11.8,
-       -12.8
+       29.8,
+       -12.9,
+       -10.5
       ]
      },
      {
@@ -32188,14 +32216,14 @@
       ]
      },
      {
-      "N": 112.8,
+      "N": 105.6,
       "part": "Knuckle Seat",
-      "stress": "along",
+      "stress": "across",
       "push": "out",
       "at": [
-       26.1,
-       -12.9,
-       -15.4
+       11.8,
+       1.9,
+       0.0
       ]
      },
      {
@@ -32256,7 +32284,7 @@
       ]
      },
      {
-      "N": 88.0,
+      "N": 90.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -32326,14 +32354,14 @@
       ]
      },
      {
-      "N": 97.5,
+      "N": 98.0,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      },
      {
@@ -32405,7 +32433,7 @@
       ]
      },
      {
-      "N": 83.7,
+      "N": 86.0,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -32475,14 +32503,14 @@
       ]
      },
      {
-      "N": 84.4,
+      "N": 84.6,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
       "at": [
-       26.1,
+       25.5,
        -12.9,
-       -15.4
+       -14.7
       ]
      },
      {
@@ -32554,7 +32582,7 @@
       ]
      },
      {
-      "N": 77.6,
+      "N": 77.4,
       "part": "Knuckle Seat",
       "stress": "along",
       "push": "out",
@@ -32719,28 +32747,28 @@
    "0": {
     "arms, lever, tip bearings": 1.4895,
     "shells, motor plate, foot": 0.0792,
-    "knuckle": 0.089,
+    "knuckle": 0.0922,
     "finger": 0.0775,
     "ball bearings 688": 0.0546
    },
    "70": {
     "arms, lever, tip bearings": 1.4829,
     "shells, motor plate, foot": 0.0867,
-    "knuckle": 0.1455,
+    "knuckle": 0.1468,
     "finger": 0.0775,
     "ball bearings 688": 0.0645
    },
    "100": {
     "arms, lever, tip bearings": 1.478,
     "shells, motor plate, foot": 0.0898,
-    "knuckle": 0.1635,
+    "knuckle": 0.1642,
     "finger": 0.0775,
     "ball bearings 688": 0.0719
    },
    "134": {
     "arms, lever, tip bearings": 1.6862,
     "shells, motor plate, foot": 0.1286,
-    "knuckle": 0.1891,
+    "knuckle": 0.1889,
     "finger": 0.0775,
     "ball bearings 688": 0.0899
    }
@@ -32749,28 +32777,28 @@
    "0": {
     "arms, lever, tip bearings": 0.3659,
     "shells, motor plate, foot": 0.3212,
-    "knuckle": 0.0295,
+    "knuckle": 0.0648,
     "finger": 0.051,
     "ball bearings 688": 0.0208
    },
    "70": {
     "arms, lever, tip bearings": 0.5599,
     "shells, motor plate, foot": 0.2509,
-    "knuckle": 0.0632,
+    "knuckle": 0.0946,
     "finger": 0.051,
     "ball bearings 688": 0.0216
    },
    "100": {
     "arms, lever, tip bearings": 0.743,
     "shells, motor plate, foot": 0.2444,
-    "knuckle": 0.0885,
+    "knuckle": 0.1186,
     "finger": 0.051,
     "ball bearings 688": 0.0211
    },
    "139.9": {
     "arms, lever, tip bearings": 1.0707,
     "shells, motor plate, foot": 0.2576,
-    "knuckle": 0.1116,
+    "knuckle": 0.1407,
     "finger": 0.051,
     "ball bearings 688": 0.0198
    }
@@ -32779,28 +32807,28 @@
    "0": {
     "arms, lever, tip bearings": 0.2681,
     "shells, motor plate, foot": 0.357,
-    "knuckle": 0.0378,
+    "knuckle": 0.0719,
     "finger": 0.051,
     "ball bearings 688": 0.0174
    },
    "70": {
     "arms, lever, tip bearings": 0.5681,
     "shells, motor plate, foot": 0.2707,
-    "knuckle": 0.0862,
+    "knuckle": 0.1179,
     "finger": 0.051,
     "ball bearings 688": 0.0176
    },
    "100": {
     "arms, lever, tip bearings": 0.7968,
     "shells, motor plate, foot": 0.2605,
-    "knuckle": 0.1114,
+    "knuckle": 0.1426,
     "finger": 0.051,
     "ball bearings 688": 0.0167
    },
    "139.9": {
     "arms, lever, tip bearings": 1.1834,
     "shells, motor plate, foot": 0.2681,
-    "knuckle": 0.1324,
+    "knuckle": 0.1632,
     "finger": 0.051,
     "ball bearings 688": 0.0162
    }
@@ -32809,28 +32837,28 @@
    "0": {
     "arms, lever, tip bearings": 0.0683,
     "shells, motor plate, foot": 0.0314,
-    "knuckle": 0.0065,
+    "knuckle": 0.0084,
     "finger": 0.0,
     "ball bearings 688": 0.0085
    },
    "70": {
     "arms, lever, tip bearings": 0.087,
     "shells, motor plate, foot": 0.04,
-    "knuckle": 0.0069,
+    "knuckle": 0.0097,
     "finger": 0.0,
     "ball bearings 688": 0.0089
    },
    "100": {
     "arms, lever, tip bearings": 0.2147,
     "shells, motor plate, foot": 0.0944,
-    "knuckle": 0.013,
+    "knuckle": 0.0164,
     "finger": 0.0,
     "ball bearings 688": 0.0098
    },
    "139.9": {
     "arms, lever, tip bearings": 0.6833,
     "shells, motor plate, foot": 0.3733,
-    "knuckle": 0.0644,
+    "knuckle": 0.0703,
     "finger": 0.0,
     "ball bearings 688": 0.0106
    }
@@ -32839,28 +32867,28 @@
    "0": {
     "arms, lever, tip bearings": 1.6282,
     "shells, motor plate, foot": 0.1048,
-    "knuckle": 0.1225,
+    "knuckle": 0.1294,
     "finger": 0.1085,
     "ball bearings 688": 0.0702
    },
    "70": {
     "arms, lever, tip bearings": 1.6493,
     "shells, motor plate, foot": 0.1136,
-    "knuckle": 0.18,
+    "knuckle": 0.1842,
     "finger": 0.1085,
     "ball bearings 688": 0.0815
    },
    "100": {
     "arms, lever, tip bearings": 1.6765,
     "shells, motor plate, foot": 0.1182,
-    "knuckle": 0.2027,
+    "knuckle": 0.2061,
     "finger": 0.1085,
     "ball bearings 688": 0.091
    },
    "134": {
     "arms, lever, tip bearings": 1.9693,
     "shells, motor plate, foot": 0.1613,
-    "knuckle": 0.2405,
+    "knuckle": 0.2428,
     "finger": 0.1085,
     "ball bearings 688": 0.114
    }
@@ -32869,28 +32897,28 @@
    "0": {
     "arms, lever, tip bearings": 0.4011,
     "shells, motor plate, foot": 0.3932,
-    "knuckle": 0.0452,
+    "knuckle": 0.105,
     "finger": 0.0807,
     "ball bearings 688": 0.0235
    },
    "70": {
     "arms, lever, tip bearings": 0.6494,
     "shells, motor plate, foot": 0.312,
-    "knuckle": 0.0981,
+    "knuckle": 0.1511,
     "finger": 0.0807,
     "ball bearings 688": 0.0239
    },
    "100": {
     "arms, lever, tip bearings": 0.9179,
     "shells, motor plate, foot": 0.2995,
-    "knuckle": 0.1341,
+    "knuckle": 0.1845,
     "finger": 0.0807,
     "ball bearings 688": 0.0241
    },
    "139.9": {
     "arms, lever, tip bearings": 1.4199,
     "shells, motor plate, foot": 0.3067,
-    "knuckle": 0.1784,
+    "knuckle": 0.2269,
     "finger": 0.0807,
     "ball bearings 688": 0.022
    }
@@ -32899,28 +32927,28 @@
    "0": {
     "arms, lever, tip bearings": 0.2919,
     "shells, motor plate, foot": 0.4329,
-    "knuckle": 0.0532,
+    "knuckle": 0.1112,
     "finger": 0.0807,
     "ball bearings 688": 0.0202
    },
    "70": {
     "arms, lever, tip bearings": 0.6732,
     "shells, motor plate, foot": 0.3318,
-    "knuckle": 0.1207,
+    "knuckle": 0.1738,
     "finger": 0.0807,
     "ball bearings 688": 0.0199
    },
    "100": {
     "arms, lever, tip bearings": 1.0006,
     "shells, motor plate, foot": 0.3188,
-    "knuckle": 0.1605,
+    "knuckle": 0.212,
     "finger": 0.0807,
     "ball bearings 688": 0.0198
    },
    "139.9": {
     "arms, lever, tip bearings": 1.6108,
     "shells, motor plate, foot": 0.324,
-    "knuckle": 0.2068,
+    "knuckle": 0.2578,
     "finger": 0.0807,
     "ball bearings 688": 0.0189
    }

@@ -143,7 +143,7 @@ KNUCKLE = entry(
     [F(('faces', [(15.12, 7.98, 0), (34.03, .3, 0)]), P, .1, m='flat', note='2 SURFACES', view='+z'),
      F(('holes', [(10.4, .3, -10.8), (30.4, .3, -14)], 5.04), T, .2, 'ABC', 'height space', size='5.04 +0.06/-0.04', lower=dict(zone=.15, refs=['A']), note='after a 5.0 drill', view='+y'),
      F(('face', (21.17, -12.9, -9.29)), Q, .1, 'AB', 'side', view='-x'),
-     F(('hole', (13.86, 0, -4), 6.4), T, .4, 'ABC', 'insert', size='6.4 +0.10/-0.20', mod='P9', note='measured with the insert in', view='+z'),
+     F(('slot', (13.86, 9, -6.6), 8.2), T, .4, 'ABC', 'nut', size='8.2 +0.10/-0.20', mod='M', view='+y'),
      F(('faces', [(7.5, 13.5, -10.8), (27.5, 13.5, -14)]), P, .4, 'C', 'width', mod='U0.1', note='the two small collars', view='-x')],
     (.5, 'ABC'),
     [('key', 'Key slot', 'The finger. Then depth rod of the caliper from the seat', 'Goes in by hand, no rattle. At least 2.1 deep', 'File the slot, or the end of the key'),
@@ -151,11 +151,11 @@ KNUCKLE = entry(
      ('height', 'Pins to the finger seat', 'Both pins 5 x 36 dry in, seat down on the glass. Caliper from the glass to the top of each pin, front and rear', '13.2 to 13.4, 16.4 to 16.6, difference 3.05 to 3.35', 'Only the difference is off: foil under the foot of the finger, 0.1 at one end'),
      ('space', 'Pin to pin', 'Caliper over both pins', '25.1 to 25.4', 'Print again'),
      ('side', 'Flat side square to the seat', 'Finger in dry, square on the flat side, look for light along the finger', '0.1 at most, one sheet of paper', 'Sand the flat side'),
-     ('insert', 'M5 insert', 'A long M5 screw, then the finger over it', 'Flush or up to 0.1 below. Stands square by eye, the finger drops over it', 'Open the M5 hole of the finger to 6.0'),
+     ('nut', 'Slot for the M5 flange nut', 'The nut, pressed in from the front, then an M5 x 16 through the seat', 'Snaps in behind the two ribs, cannot turn, the screw goes in by hand', 'Tight: file the sides of the slot. Turns: a drop of super glue on one side of the nut'),
      ('width', 'Collars to the flat side', 'Caliper over one collar and the flat side, both collars', '26.1 to 26.5', 'Wider: sand the flat side')],
     basic=[B(('hole', (10.4, .3, -10.8), 5.04), ('hole', (30.4, .3, -14), 5.04), 'x', 20, view='+y'), B(('face', (15.12, 7.98, 0)), ('hole', (10.4, .3, -10.8), 5.04), 'z', 10.8, view='+y'),
            B(('face', (15.12, 7.98, 0)), ('hole', (30.4, .3, -14), 5.04), 'z', 14, view='+y'), B(('face', (21.17, -12.9, -9.29)), ('face', (7.5, 13.5, -10.8)), 'y', 26.4, view='-x'),
-           B(('slot', (30, .3, -1.1), 6.05), ('hole', (13.86, 0, -4), 6.4), 'x', 16.14, view='+z'), B(('face', (21.17, -12.9, -9.29)), ('hole', (13.86, 0, -4), 6.4), 'y', 12.9, view='+z')],
+           B(('slot', (30, .3, -1.1), 6.05), ('slot', (13.86, 9, -6.6), 8.2), 'x', 16.14, view='+y')],
     notes=['Look in the slicer: the part must have 132 layers (26.4 high). With 133 layers sand 0.2 off the flat side.', 'Drill the pin holes after the insert is cold. Only 0.28 of plastic is between them.'])
 
 # ================================================================ spring cartridge

@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'Foot_Strip.step',
-/* time_stamp */ '2026-12-25T15:00:48-05:00',
+/* time_stamp */ '2026-12-26T02:27:26-05:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -470,7 +470,7 @@ SOLID_ANGLE_UNIT()
 #418=PRODUCT_DEFINITION_SHAPE('',$,#421);
 #419=SHAPE_REPRESENTATION('',(#247),#411);
 #420=PRODUCT_DEFINITION_CONTEXT('part definition',#425,'design');
-#421=PRODUCT_DEFINITION('2026-12-25-15-00-48-327','Foot Strip',#422,#420);
+#421=PRODUCT_DEFINITION('2026-12-26-02-27-26-387','Foot Strip',#422,#420);
 #422=PRODUCT_DEFINITION_FORMATION('',$,#427);
 #423=PRODUCT_RELATED_PRODUCT_CATEGORY('Foot Strip','Foot Strip',(#427));
 #424=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -478,7 +478,7 @@ SOLID_ANGLE_UNIT()
 #425=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #426=PRODUCT_CONTEXT('part definition',#425,'mechanical');
-#427=PRODUCT('2026-12-25-15-00-48-327','Foot Strip',$,(#426));
+#427=PRODUCT('2026-12-26-02-27-26-387','Foot Strip',$,(#426));
 #428=PRESENTATION_STYLE_ASSIGNMENT((#430));
 #429=PRESENTATION_STYLE_ASSIGNMENT((#431));
 #430=SURFACE_STYLE_USAGE(.BOTH.,#432);

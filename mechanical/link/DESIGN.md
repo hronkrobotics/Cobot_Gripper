@@ -66,7 +66,9 @@ The whole hand on the final parts, finite elements ([all tables](../../simulatio
 
 **Why the glued pins stay a weak place.** There is no room for a longer or thicker pin. If the glue lets go at one side, the pin only presses and the stress falls to 4.2 MPa, so a small crack should stop. That is why the force limit of the firmware stays as it is, and you look at these eight holes after the first long grips.
 
-**Two small screws are a little too tight for years.** The M5 of a finger pulls 6.1 MPa across the layers into the knuckle at 0.55 N m (5 allowed), the M3 x 50 pull about 330 N on their inserts at 0.2 N m (250 allowed). We keep both: plastic gives way a little, so the pull falls by itself, and with less torque a push from the side could open the joint.
+**The finger is clamped between metal.** Its M5 screw goes into a steel flange nut that sits in a slot of the knuckle, not into a melted-in insert. At 0.55 N m the knuckle stays inside our limit for years.
+
+**One small screw is a little too tight for years.** The M3 x 50 pull about 330 N on their inserts at 0.2 N m (250 allowed). We keep it: plastic gives way a little, so the pull falls by itself, and with less torque a push from the side could open the joint.
 
 **A robot can push harder than the shells like.** The picture in the UR e-Series handbook shows a tool force limit of 150 N, and that can already crack a shell. That is why rules 1 and 2 above matter. The torque limit in the firmware protects the metal and the ball bearings, not the plastic: with full torque on one finger alone its tip gets 180 to 280 N. `motion.json` holds the torque that puts 100 N on one finger (`torque_100N_on_one_finger`).
 
@@ -161,7 +163,7 @@ Drawings and STEP files: `python cadkit/drawing.py link` writes `drawings/`. Rea
 | Dowel pin 8 x 24, hardened | 6 | JLCMC BACA-M1G1-D8-L24, shaft 8 g6, hardened | 4 |
 | Hex sleeve M4 x 8 | 6 | Wuerth 970080471, steel, 7 across flats (DigiKey 732-10534-ND) | 4 |
 | Dowel pin 5 x 36, hardened | 4 | JLCMC BACA-M1G1-D5-L36, shaft 5 g6, hardened | 5 |
-| Melt-in insert M5 | 2 | McMaster 94459A775 | 5 |
+| Flange nut M5, steel, DIN 6923 | 2 | McMaster 90374A111 | 5 |
 | Shim 5 x 7 x 0.5 | 8 | AliExpress 1005001878233881, M5 x 7 x 0.5 (or 1005002301164770) | 5, 7 |
 | Spring, 24.8 x 101.6, 2.8 N/mm | 2 | McMaster 9657K517 | 12 |
 | Stop Strip, rubber | 4 | McMaster 1376N13, neoprene 60A, 1/16 inch (1.6), self adhesive: cut 4.4 x 7 | 6 |
@@ -177,7 +179,7 @@ Drawings and STEP files: `python cadkit/drawing.py link` writes `drawings/`. Rea
 
 **Used up while building:** slow two-part epoxy (pins, bearings and strips in printed parts, Loctite does not cure well on plastic), Loctite 638 (pins in the metal lever plates, one day of rest, opens only with heat), Loctite 243 (screws in metal), Loctite 222 (four side screws), super glue, a little grease, sandpaper 120, a black marker, clear varnish, solder, shrink sleeve, cable ties.
 
-**Tools:** hex keys 1.5, 2, 2.5 and 4 mm (the 4 mm one long and straight), a small torque key, soldering iron with tips for M3 and M5 inserts, 5 and 8 mm drills, 90 degree countersink, drill press that turns slowly, small vise, two small screwdrivers, side cutter, wire stripper, meter, luggage scale, 5 and 8 mm rods, eye protection, and the PC adapter of CubeMars to set the motor.
+**Tools:** hex keys 1.5, 2, 2.5 and 4 mm (the 4 mm one long and straight), a small torque key, soldering iron with a tip for M3 inserts, 5 and 8 mm drills, 90 degree countersink, drill press that turns slowly, small vise, two small screwdrivers, side cutter, wire stripper, meter, luggage scale, 5 and 8 mm rods, eye protection, and the PC adapter of CubeMars to set the motor.
 
 ## Print the cam first, as a trial
 

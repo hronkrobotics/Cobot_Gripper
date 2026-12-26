@@ -197,6 +197,14 @@ def nut(d):
     return [tag(one(_hex_body(s, m) - _bore(d, m, da)), f'M{num(d)} nut', ZINC)]
 
 
+def flange_nut(d):
+    """DIN 6923 / ISO 4161, flange at the bottom. M5 as McMaster 90374A111: 8 across flats, 5 high, flange 11.8. Rim 1.0 thick (least of the standard), then a cone up to the hexagon"""
+    s, m, dc, c, z = {5: (8.0, 5.0, 11.8, 1.0, 2.5)}[d]
+    r = .35                                                                # soft edge under the flange: it lies flat on a ring of about 11.1
+    rim = turned([(0, 0), (dc / 2 - r, 0), (dc / 2, r), (dc / 2, c), (s / 2, z), (0, z)])
+    return [tag(one(_hex_body(s, m) + rim - _bore(d, m, 5.75)), f'M{num(d)} flange nut', ZINC)]
+
+
 def nyloc(d):
     """hex part and collar in the proportions of the maker model of the M5 nut (McMaster 90576A104): hex 0.834 of the height, round collar above"""
     s, h = NYLOC[d]

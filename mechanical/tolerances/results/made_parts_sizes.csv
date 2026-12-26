@@ -63,10 +63,10 @@ Knuckle Seat: holes for the 5 mm pins,holes for the 5 mm pins,5.04,mm,-0.36,-0.0
 Knuckle Seat: holes for the 5 mm pins,pin 5 g6,5.0,mm,-0.012,-0.004,normal,-1.0,,0.07,pin_g6_5,"JLCMC data sheet, g6",not drilled
 Knuckle Seat: holes for the 5 mm pins,holes for the 5 mm pins,5.0,mm,-0.05,0.15,normal,1.0,,99.84,print_hole_drilled,"our estimate from drilled metal (Bralla: -0.025 to +0.10). Plastic springs back a little, so 0.05 below",drilled with 5.0
 Knuckle Seat: holes for the 5 mm pins,pin 5 g6,5.0,mm,-0.012,-0.004,normal,-1.0,,0.16,pin_g6_5,"JLCMC data sheet, g6",drilled with 5.0
-Knuckle Seat: hole for the M5 insert,hole for the M5 insert,6.4,mm,-0.4,0.16,normal,-1.0,,96.91,print_hole_lying,"our estimate from Onyx, CT scan: 0.123 mean absolute error, spread 0.093. We take it as too small because the roof sags",as printed
-Knuckle Seat: hole for the M5 insert,"insert, outside 7.11",7.11,mm,-0.05,0.05,normal,1.0,,3.09,,our estimate: no limits on the maker page,as printed
-Knuckle Seat: hole for the M5 insert,hole for the M5 insert,6.4,mm,-0.4,0.16,normal,-1.0,,96.91,print_hole_lying,"our estimate from Onyx, CT scan: 0.123 mean absolute error, spread 0.093. We take it as too small because the roof sags",after coupon
-Knuckle Seat: hole for the M5 insert,"insert, outside 7.11",7.11,mm,-0.05,0.05,normal,1.0,,3.09,,our estimate: no limits on the maker page,after coupon
+Knuckle Seat: slot for the M5 flange nut,slot for the M5 flange nut,8.2,mm,-0.35,0.0,skewed,1.0,,71.68,print_slot_raw,our estimate from PA6-CF on Adventurer 5M Pro (hexagon hole 16: -0.13 to -0.30) and Onyx (inside contours -0.065),as printed
+Knuckle Seat: slot for the M5 flange nut,"nut, 7.78 to 8.00",7.89,mm,-0.11,0.11,normal,-1.0,,28.32,,"DIN 6923, McMaster 90374A111",as printed
+Knuckle Seat: slot for the M5 flange nut,slot for the M5 flange nut,8.2,mm,-0.2,0.1,skewed,1.0,,65.03,print_slot_open_tuned,our estimate from the outside size (+/-0.15) and Onyx (inside contours smaller),after coupon
+Knuckle Seat: slot for the M5 flange nut,"nut, 7.78 to 8.00",7.89,mm,-0.11,0.11,normal,-1.0,,34.97,,"DIN 6923, McMaster 90374A111",after coupon
 Knuckle Seat: slot for the key of the finger,slot for the key of the finger,6.05,mm,-0.35,0.0,skewed,1.0,,29.58,print_slot_raw,our estimate from PA6-CF on Adventurer 5M Pro (hexagon hole 16: -0.13 to -0.30) and Onyx (inside contours -0.065),as printed
 Knuckle Seat: slot for the key of the finger,"key 5.90, printed",5.9,mm,-0.17,0.37,skewed,-1.0,,70.42,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)",as printed
 Knuckle Seat: slot for the key of the finger,slot for the key of the finger,6.05,mm,-0.2,0.1,skewed,1.0,,50.0,print_slot_open_tuned,our estimate from the outside size (+/-0.15) and Onyx (inside contours smaller),after coupon

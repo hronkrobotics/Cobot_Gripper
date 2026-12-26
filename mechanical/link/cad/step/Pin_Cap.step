@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'Pin_Cap.step',
-/* time_stamp */ '2026-12-25T15:00:44-05:00',
+/* time_stamp */ '2026-12-26T02:27:23-05:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -188,7 +188,7 @@ SOLID_ANGLE_UNIT()
 #137=PRODUCT_DEFINITION_SHAPE('',$,#140);
 #138=SHAPE_REPRESENTATION('',(#80),#130);
 #139=PRODUCT_DEFINITION_CONTEXT('part definition',#144,'design');
-#140=PRODUCT_DEFINITION('2026-12-25-15-00-44-243','Pin Cap',#141,#139);
+#140=PRODUCT_DEFINITION('2026-12-26-02-27-23-536','Pin Cap',#141,#139);
 #141=PRODUCT_DEFINITION_FORMATION('',$,#146);
 #142=PRODUCT_RELATED_PRODUCT_CATEGORY('Pin Cap','Pin Cap',(#146));
 #143=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -196,7 +196,7 @@ SOLID_ANGLE_UNIT()
 #144=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #145=PRODUCT_CONTEXT('part definition',#144,'mechanical');
-#146=PRODUCT('2026-12-25-15-00-44-243','Pin Cap',$,(#145));
+#146=PRODUCT('2026-12-26-02-27-23-536','Pin Cap',$,(#145));
 #147=PRESENTATION_STYLE_ASSIGNMENT((#149));
 #148=PRESENTATION_STYLE_ASSIGNMENT((#150));
 #149=SURFACE_STYLE_USAGE(.BOTH.,#151);

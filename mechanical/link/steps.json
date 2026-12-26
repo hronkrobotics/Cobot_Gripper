@@ -208,10 +208,10 @@
   {
    "step": 5,
    "title": "Knuckles, arm sets into the shell",
-   "text": "This step has no springs, so nothing is under tension. Melt the M5 insert into each knuckle, flush or up to 0.1 mm below, never proud. When it is cold, turn a 5 mm drill by hand through both pin holes: only 0.3 mm of plastic lies between the insert and a pin hole, it can bulge. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle. Push both sets from the front into the rear bearings. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles. The hand now stands 50 mm open, that is the right place for the next two steps.",
+   "text": "This step has no springs, so nothing is under tension. Press a steel flange nut M5 into the slot of each knuckle, from the front, flange toward the seat of the finger, until it snaps behind the two small ribs. Turn an M5 x 16 in through the seat to test it: it must turn easily, take it out again. Later the arms cover the slot, so the nut cannot get lost. Turn a 5 mm drill by hand through both pin holes. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle. Push both sets from the front into the rear bearings. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles. The hand now stands 50 mm open, that is the right place for the next two steps.",
    "tools": [
     "hold block (print it, folder link/bench)",
-    "soldering iron with an M5 insert tip",
+    "an M5 x 16 from step 9, for a test",
     "slow two-part epoxy",
     "grease",
     "5 mm drill",
@@ -255,11 +255,6 @@
      -24,
      0
     ],
-    "insert_m5": [
-     0,
-     0,
-     16
-    ],
     "Knuckle Seat": [
      0,
      0,
@@ -268,20 +263,41 @@
    },
    "only": [
     "Knuckle Seat",
-    "insert_m5",
     "dowel_5x36",
     "shim*",
     "Pin Cap"
    ],
    "more": [
     {
+     "text": "The steel flange nut goes in from the front, its flange toward the finger seat",
+     "open": 50,
+     "show": [],
+     "only": [
+      "Knuckle Seat",
+      "nut_m5_flange"
+     ],
+     "hide": [
+      "*L/*"
+     ],
+     "photo": [
+      58,
+      16
+     ],
+     "pull": {
+      "nut_m5_flange": [
+       0,
+       24,
+       0
+      ]
+     }
+    },
+    {
      "text": "The shims lie on the flat side of the knuckle, between knuckle and rear bearings",
      "open": 50,
      "show": [],
      "only": [
       "Knuckle Seat",
-      "shim*",
-      "insert_m5"
+      "shim*"
      ],
      "hide": [
       "*L/*"
@@ -295,11 +311,6 @@
        0,
        -8,
        0
-      ],
-      "insert_m5": [
-       0,
-       0,
-       14
       ]
      }
     },
@@ -573,7 +584,7 @@
      "open": 70,
      "show": [
       "Knuckle Seat",
-      "insert_m5"
+      "nut_m5_flange"
      ],
      "only": [
       "m5x16_cap",
@@ -705,7 +716,7 @@
   {
    "step": 12,
    "title": "Metal cam, first spring",
-   "text": "The metal cam has come, and it runs without springs first. Switch the 24 V off, wait 10 seconds, take the robot cable off the supply and the USB cable out. The motor stays plugged into the board, because the turning motor feeds the brake. Unscrew the two M3 x 50 and pull the front shell off to the front, its glued bearings slide off the pins. Put the hold block between the knuckles. Take off the lever covers, the lever plates, the rim guard and the trial cam. Roll one of the two rollers through both grooves of the metal cam. If it sticks anywhere, send the cam back. Put the metal cam on as in step 6, with four new rubber strips and still without Loctite, then rim guard, lever plates, covers and front shell. Take the hold block out, move the hand by hand over its whole way, leave it about half open, take the USB flap out, and do the trial run of step 11 once more. It must close first again. Go on only when the board says good. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in. Take off front shell, covers, lever plates, rim guard and cam as before. Now lock ONE spring, glasses on. Look at the edges of the two flanges first. The tube has an arrow between ONE line and TWO lines, the post has only a single line. The line of the post shows how the lock stands. Over the TWO lines it is on LOCK, over the ONE line it is on WORK. Put spring post, spring and spring tube together. Turn the post until its line stands two notches beyond the TWO lines, on the side away from the arrow. Only like this its two lugs find the open slots of the tube. Set the parts into the vise, so that about 8 mm of both flanges stand above the jaws. Close the vise slowly. If it gets hard at once when the jaws are 80 mm apart, the lugs stand on the edge of the tube, so open the vise and turn the post a little. Close the vise until the parts stop, the jaws are then about 53 mm apart. Put the two small screwdrivers into notches above the jaws and turn the post along the arrow, two notches, until its line stands over the TWO lines (LOCK). There it stops. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws. Close the tie, but leave about 12 mm of slack in the loop. The spring gets nearly 6 mm longer until the lock holds it, and the tie runs along it twice. A tie that is too short stops the spring in the one place where the lock can still turn open. Only now open the vise slowly, until the lock holds and the jaws let go. The tie must still hang loose then, else close the vise again and take a longer loop. Pull the tie tight before you take the spring out of the vise. Pull the arm set on the side of the USB window out of the shell to the front. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand. Put a second long cable tie loosely round both arms, a little above half their length. Swing the outer arm back until its lower end is still 20 mm away. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight, until the spring sits firmly on both studs. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles. Put the metal cam on, this time with Loctite 243, then the rim guard. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short. Put the lever plates and covers on, with Loctite 243. Leave the front shell off, it would hide the lower flange of the spring. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them. Take the rubber bands and the hold block away. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms. It gets harder until the wide part lies between the arms. Now the hand stands 78 mm open, and the spring block holds it by friction. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm. Turn both flanges together until the arrow stands in front and a notch of the lower flange shows in the gap. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until its line stands over the ONE line (WORK). There it stops. From now on the spring pushes with its full force, and only the spring block holds the hand open. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m. Clamp the foot softly in the vise, with cloth in the jaws. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper. The spring closes the hand, and the motor should brake it.",
+   "text": "The metal cam has come, and it runs without springs first. Switch the 24 V off, wait 10 seconds, take the robot cable off the supply and the USB cable out. The motor stays plugged into the board, because the turning motor feeds the brake. Unscrew the two M3 x 50 and pull the front shell off to the front, its glued bearings slide off the pins. Put the hold block between the knuckles. Take off the lever covers, the lever plates, the rim guard and the trial cam. Roll one of the two rollers through both grooves of the metal cam. If it sticks anywhere, send the cam back. Rub a thin film of bearing grease into both grooves with a finger and wipe off what stands proud: the rollers are ball bearings and roll, the grease only protects the surface. Put the metal cam on as in step 6, with four new rubber strips and still without Loctite, then rim guard, lever plates, covers and front shell. Take the hold block out, move the hand by hand over its whole way, leave it about half open, take the USB flap out, and do the trial run of step 11 once more. It must close first again. Go on only when the board says good. Switch the 24 V off, wait 10 seconds, take robot cable and USB cable out, and press the USB flap in. Take off front shell, covers, lever plates, rim guard and cam as before. Now lock ONE spring, glasses on. Look at the edges of the two flanges first. The tube has an arrow between ONE line and TWO lines, the post has only a single line. The line of the post shows how the lock stands. Over the TWO lines it is on LOCK, over the ONE line it is on WORK. Put spring post, spring and spring tube together. Turn the post until its line stands two notches beyond the TWO lines, on the side away from the arrow. Only like this its two lugs find the open slots of the tube. Set the parts into the vise, so that about 8 mm of both flanges stand above the jaws. Close the vise slowly. If it gets hard at once when the jaws are 80 mm apart, the lugs stand on the edge of the tube, so open the vise and turn the post a little. Close the vise until the parts stop, the jaws are then about 53 mm apart. Put the two small screwdrivers into notches above the jaws and turn the post along the arrow, two notches, until its line stands over the TWO lines (LOCK). There it stops. Leave the vise closed and put a long cable tie lengthwise round both flanges, beside the hole, where they stand above the jaws. Close the tie, but leave about 12 mm of slack in the loop. The spring gets nearly 6 mm longer until the lock holds it, and the tie runs along it twice. A tie that is too short stops the spring in the one place where the lock can still turn open. Only now open the vise slowly, until the lock holds and the jaws let go. The tie must still hang loose then, else close the vise again and take a longer loop. Pull the tie tight before you take the spring out of the vise. Pull the arm set on the side of the USB window out of the shell to the front. On the table, hold its arms as if the hand was 20 to 30 mm open, and swing the outer arm away. Lay the spring on the stud of the inner arm, the end with the post first, the cable tie on the side away from the middle of the hand. Put a second long cable tie loosely round both arms, a little above half their length. Swing the outer arm back until its lower end is still 20 mm away. Cut the tie round the flanges with the side cutter and pull it out, now the lock and the second tie hold the spring. Close the outer arm, its stud goes into the spring tube, and pull the second tie tight, until the spring sits firmly on both studs. Push the arm set into its rear bearings again, put the hold block between the knuckles and two rubber bands round both knuckles. Put the metal cam on, this time with Loctite 243, then the rim guard. Cut the tie round the arms and pull it out, from here on the rear bearings and the knuckle hold the arms together, and the lock keeps the spring short. Put the lever plates and covers on, with Loctite 243. Leave the front shell off, it would hide the lower flange of the spring. Lay the hand on its back on two wood blocks, one under the shoulders and one under the foot, so that the cable hangs between them. Take the rubber bands and the hold block away. Hold the foot with one hand, and with the other hand push the spring block in from above, nose first, right below the fingers, until its stop touches the arms. It gets harder until the wide part lies between the arms. Now the hand stands 78 mm open, and the spring block holds it by friction. Reach the two flanges of the spring from the front with two small screwdrivers, through the gap between the inner and the outer arm. Turn both flanges together until the arrow stands in front and a notch of the lower flange shows in the gap. Hold the lower flange still and turn the upper one along the arrow, one notch at a time, two notches in all, until its line stands over the ONE line (WORK). There it stops. From now on the spring pushes with its full force, and only the spring block holds the hand open. Hold the front shell only by its outside and push it on, it passes behind the handle of the spring block. Lift the hand by its foot and put the two M3 x 50 in from the rear, 0.2 N m. Clamp the foot softly in the vise, with cloth in the jaws. Pull the spring block out slowly by its handle, and keep your other hand away from the gripper. The spring closes the hand, and the motor should brake it.",
    "tools": [
     "safety glasses",
     "vise and cloth",

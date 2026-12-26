@@ -57,7 +57,7 @@ PARTS = {
     'ak45_10': buy('ak45_10', bom='CubeMars AK45-10', g=262, col=(.23, .24, .26)),
     'b695_2rs': buy('b695', bom='AliExpress 1005008537901204, option 695-2RS, pack of 10 (8 are used, in the arms)', g=2.5, col=BLACK),
     'b695zz': buy('b695', bom='AliExpress 32819517870, 695ZZ, pack of 10 (2 are used, the rollers. Metal shields turn easier than seals)', g=2.5), 'spring_9657k517': buy('spring_9657k517', bom='McMaster 9657K517', g=33.7, col=(.17, .17, .18)),
-    'insert_m5': buy('insert_m5', 'brass', 'McMaster 94459A775'),
+    'nut_m5_flange': buy('nut_m5_flange', bom='McMaster 90374A111, flange nut DIN 6923, steel, zinc plated', col=STEEL),
 }
 for _n, _b in {'dowel_8x24': 'JLCMC BACA-M1G1-D8-L24, shaft 8 g6, hardened', 'dowel_8x12': 'JLCMC BACA-M1G1-D8-L12, shaft 8 g6, hardened', 'dowel_5x36': 'JLCMC BACA-M1G1-D5-L36, shaft 5 g6, hardened', 'dowel_5x10': 'JLCMC BACA-M1G1-D5-L10, shaft 5 g6, hardened',
                'shim_5x7x0.5': 'AliExpress 1005001878233881, M5 x 7 x 0.5 (or 1005002301164770)', 'standoff_m4_8': 'Wuerth 970080471, steel, 7 across flats (DigiKey 732-10534-ND)'}.items():
@@ -113,14 +113,14 @@ for s, n in ((1, 'R'), (-1, 'L')):
     CH += [('spr' + n, 'spring_9657k517', at(), 4), ('sprA' + n, 'Spring Post', at(), 4), ('sprB' + n, 'Spring Tube', at(), 4)]
     f, fl = 'fin' + n, at() if s > 0 else FLIP
     CH.append((f, 'Knuckle Seat', fl, 5))
-    CH.append((f, 'insert_m5', mul(fl, frame((13.86, 0, 0), ZM)), 5))
+    CH.append((f, 'nut_m5_flange', mul(fl, frame((P.KN_NUT['x'], 0, P.KN_NUT['z']), ZM, YP)), 5))
     for x, z in ((P.T_PAD, -P.H_SEAT), (P.T_PAD + P.OFF[0], -P.H_SEAT + P.OFF[1])):
         CH.append((f, 'dowel_5x36', mul(fl, frame((x, 0, z), YP)), 5))
         CH.append((f, 'shim_5x7x0.5', mul(fl, frame((x, -P.KN_Y, z), YP)), 5))
 
 FITS = [
     ('m3x8_csk', 'insert_m3', 'thread'), ('m4x10_csk', 'standoff_m4_8', 'thread'), ('m2.5x*', 'ak45_10', 'thread in the motor'), ('m2.5x5_csk', 'Lever Plate *', 'M2.5 thread in the plate'),
-    ('m5x16_cap', 'insert_m5', 'thread'), ('insert_m5', 'Knuckle Seat', 'insert melted into plastic'),
+    ('m5x16_cap', 'nut_m5_flange', 'thread'), ('nut_m5_flange', 'Knuckle Seat', 'nut pressed past two small ribs'),
     ('dowel_*', 'b6*', 'pin in the bearing bore'), ('dowel_8x24', '* Arm *', 'pin bonded in the arm'), ('dowel_*', 'Lever Plate *', 'pin bonded in the plate'), ('dowel_5x36', 'Knuckle Seat', 'pin bonded in the knuckle'),
     ('dowel_5x*', 'shim_5x7x0.5', 'pin through the shims'), ('shim_5x7x0.5', 'Knuckle Seat', 'shim on the flat side of the knuckle'), ('b695*', 'shim_5x7x0.5', 'shim on the inner ring'), ('b695_2rs', '* Arm *', 'bearing bonded in its seat'), ('b695_2rs', 'Knuckle Seat', 'the inner ring touches the knuckle'),
     ('b695zz', 'Cam Disc', 'roller runs in its groove, 0.04 play per side'), ('b688_2rs', '* Arm *', 'the collar touches the inner ring'), ('b688_2rs', 'Lever Cover *', 'the collar touches the inner ring'),

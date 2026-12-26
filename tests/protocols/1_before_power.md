@@ -11,7 +11,7 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 **Part A, before you build**
 1. Open `T01_before_power.csv` and go down the list, power off, nothing plugged in.
 2. Lines A2 to A4: the depth of these threads is not published, or not sure. Measure before you order or print the plates.
-3. Line A6, robot port: the robot cable hangs on the robot, its other end is free, the gripper is not connected. Red probe on pin 5 (grey), black probe on pin 8 (red). On this cable **red is GND**. Count the pin numbers. If the meter shows minus 24 V, the plug is wired the wrong way.
+3. Line A6, robot port: the robot cable hangs on the robot, its other end is free, the gripper is not connected. Red probe on pin 5 (gray), black probe on pin 8 (red). On this cable **red is GND**. Count the pin numbers. If the meter shows minus 24 V, the plug is wired the wrong way.
 
 **Part B, when the springs go in**
 1. **OLGA Link: each spring sits in a cartridge with a lock.** These rules count for every spring, also for the single one in stage 1 of T06.

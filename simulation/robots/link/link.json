@@ -7,8 +7,8 @@
   0.0,
   140.0
  ],
- "mass_kg": 1.28491,
- "mass_table_kg": 1.28491,
+ "mass_kg": 1.28598,
+ "mass_table_kg": 1.28598,
  "motor": {
   "name": "AK45-10 V3.0 KV75",
   "hold": 2.43,
@@ -44,8 +44,8 @@
  "group_mass_kg": {
   "body": 0.65566,
   "cam": 0.06954,
-  "finR": 0.07449,
-  "finL": 0.07449,
+  "finR": 0.07503,
+  "finL": 0.07503,
   "inR": 0.09227,
   "outR": 0.0656,
   "sprAR": 0.00759,

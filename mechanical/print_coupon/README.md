@@ -30,8 +30,8 @@ Take the parts from the parts list of your hand. Glued parts and inserts are use
 
 | | Coupon Link | Coupon Rail |
 |---|---|---|
-| Used up | 1 bearing 688-2RS, 1 pin 8 x 24, 1 Foot Strip, 2 M3 inserts, 1 M5 insert | 1 Foot Strip, 5 M3 inserts |
-| Only to try | 1 bearing 695-2RS, 1 pin 5 x 36, M3 and M5 screws | 1 rail MGN9, 1 dowel pin 3 x 12, 1 M3 nut, M3 screws, 1 screw M2 x 6, both springs, 1 metal Jaw |
+| Used up | 1 bearing 688-2RS, 1 pin 8 x 24, 1 Foot Strip, 2 M3 inserts | 1 Foot Strip, 5 M3 inserts |
+| Only to try | 1 bearing 695-2RS, 1 pin 5 x 36, 1 flange nut M5, M3 and M5 screws | 1 rail MGN9, 1 dowel pin 3 x 12, 1 M3 nut, M3 screws, 1 screw M2 x 6, both springs, 1 metal Jaw |
 
 Tools: caliper, soldering iron with insert tips, flat steel bar, slow two-part epoxy, sandpaper 120, alcohol, strong cord, a bucket of 10 liters, a luggage scale, one wood screw 4 mm with a washer, one M5 washer, two pieces of wood, eye protection.
 
@@ -100,7 +100,7 @@ Print the coupon once more with the value. The second time the bearing must go i
 | 3 | Front Shell, foot | A Foot Strip, dry | Lies flat, flush or up to 0.1 mm deep, 0.1 mm of air round it | Sand the edge of the strip | Fine up to 0.3, the glue fills it |
 | 4 | Back Shell, beside the USB window | The round foot of the USB Flap | Clicks in, holds when you pull lightly, lies flush | Widen it with a 3.5 mm drill, only 2 mm deep | Slips out: one drop of super glue |
 | 5 | Outer Arm, tip | Bearing 695, from behind | Goes in with the thumb to the stop, turns freely | Sand the roof of the hole, it sags a little. Never use a hammer | Rattles: fine up to 0.2, the glue fills it |
-| 6 | Knuckle Seat | M5 insert, from behind | See part 4 | | |
+| 6 | Knuckle Seat, slot for the nut | M5 flange nut, flange toward the side with the small hole, then an M5 x 16 with a stack of washers, 9 to 10 mm high | The nut snaps in behind two small ribs and cannot turn. The screw holds 0.55 N m | File the sides of the slot | The nut turns: a drop of super glue on one side of it |
 | 7 | Rear Door, lug | M3 insert, from behind. **Only 0.8 mm of plastic behind it** | See part 4 | | |
 | 8 | Knuckle Seat, key slot | Number 1 | As number 1 | File the slot | As number 1 |
 | 9 | Back Shell, socket | Number 10, upside down | Goes in with firm thumbs, three small ribs hold it without play | Scrape the ribs lower with a knife | Wobbles: the shells are not centered. Tell us |
@@ -132,12 +132,12 @@ Print the coupon once more with the value. The second time the bearing must go i
 An insert is a brass thread that you melt into the plastic. Practice here, a shell costs hours.
 
 1. Iron at 250 °C or less, 240 °C for the Rail. Clean tip.
-2. Lay the piece with its flat outside on a cold, thick metal plate. Some holes lie on their side: Link 6 and 7, Rail 9. Turn the strip so that the hole looks up and hold it in a vise, so that you press straight down.
+2. Lay the piece with its flat outside on a cold, thick metal plate. Some holes lie on their side: Link 7, Rail 9. Turn the strip so that the hole looks up and hold it in a vise, so that you press straight down.
 3. Let the brass sink in by its own heat. Stop 0.2 mm before it is flush.
 4. Press a cold flat steel bar on it until the plastic is hard.
 5. Wait five minutes, then check.
 
-Best order for the Link: 10, 6, 7. For the Rail: 8, Spring Plug, 9, then both in 5.
+Best order for the Link: 10, 7. For the Rail: 8, Spring Plug, 9, then both in 5.
 
 | Look at | Good | Bad, and why |
 |---|---|---|
@@ -145,7 +145,7 @@ Best order for the Link: 10, 6, 7. For the Rail: 8, Spring Plug, 9, then both in
 | The other side: outside of Rail 5, back of Link 7 | Flat. You feel nothing with a fingernail and see no shine | A bump or a shiny spot: too hot, too long or pushed too deep |
 | Straight, with a long M3 screw | The screw stands square. 30 mm above the piece it leans less than 1 mm | Leans more: melt it again at once and set it straight |
 | Hole | Clean thread, a screw turns in by hand | Plastic in the thread: pushed too deep. Clean it with a screw |
-| Torque, with a normal washer under the head, flat on the brass | M3 holds 0.4 N m, M5 holds 0.55 N m, the insert does not turn | It turns: too hot or crooked |
+| Torque, with a normal washer under the head, flat on the brass | M3 holds 0.4 N m, the insert does not turn | It turns: too hot or crooked |
 | Pull, see below | Holds 10 kg for one minute and does not move | It creeps out: hole too big or plastic burnt |
 
 **Pull test:** screw a hook or a screw with a loop of cord into the insert, at least five turns. Hold the piece in a vise or with a clamp and pull straight with the luggage scale to 10 kg (100 N). This is more than the springs of the Rail ever pull on a Spring Plug (60 N). We expect about 630 N before a good M3 insert comes out. That is a guess, nobody has measured it yet. So 10 kg only finds bad inserts, it does not show the limit.

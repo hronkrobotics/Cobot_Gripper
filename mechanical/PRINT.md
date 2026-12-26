@@ -7,9 +7,9 @@ The body, the arms and the fingers of both hands are printed. This page says wit
 | | OLGA Link | OLGA Rail |
 |---|---|---|
 | Printed pieces | <!--=link.printed_pieces-->27<!--/--> | <!--=rail.printed_pieces-->19<!--/--> |
-| Time, all plates one after the other | <!--=link.print_h-->34<!--/--> h | <!--=rail.print_h-->?<!--/--> h |
-| PET-CF | <!--=link.print_petcf_g-->496<!--/--> g | <!--=rail.print_petcf_g-->?<!--/--> g |
-| TPU | <!--=link.print_tpu_g-->11<!--/--> g | <!--=rail.print_tpu_g-->?<!--/--> g |
+| Time, all plates one after the other | <!--=link.print_h-->36<!--/--> h | <!--=rail.print_h-->27<!--/--> h |
+| PET-CF | <!--=link.print_petcf_g-->518<!--/--> g | <!--=rail.print_petcf_g-->393<!--/--> g |
+| TPU | <!--=link.print_tpu_g-->11<!--/--> g | <!--=rail.print_tpu_g-->10<!--/--> g |
 
 **Settings:** [print_settings](print_settings/README.md) · **Test print:** [print_coupon](print_coupon/README.md) · **Optional parts:** [options](options/README.md) · **The script behind it:** [PRINTING.md](cadkit/PRINTING.md)
 
@@ -106,13 +106,13 @@ These tables are written by a script. The printer column says how to share the w
 <!-- table link print_plates -->
 | Plate | Printer | Parts | Nozzle | Material | Time | Grams |
 |---|---|---|---|---|---|---|
-| 1 | 5M no. 1 | 1 x Back Shell, 1 x Knuckle Seat, 1 x Spring Tube, 1 x Centring Ring | 0.4 | PET-CF | 7 h 41 | 119 |
+| 1 | 5M no. 1 | 1 x Back Shell, 1 x Knuckle Seat, 1 x Spring Tube, 1 x Centring Ring | 0.4 | PET-CF | 7 h 42 | 118 |
 | 2 | 5M no. 1, later | 1 x Front Shell, 2 x Hard Finger 62 | 0.4 | PET-CF | 8 h 59 | 157 |
 | 3 | 5M no. 2 | 1 x Inner Arm Left, 1 x Outer Arm Left, 1 x Rear Door, 1 x Spring Post, 1 x Lever Cover Right, 1 x Lever Cover Left | 0.4 | PET-CF | 7 h 19 | 121 |
 | 4 | 5M no. 3 | 1 x Inner Arm Right, 1 x Outer Arm Right, 1 x Knuckle Seat, 1 x Spring Post, 1 x Spring Tube | 0.4 | PET-CF | 7 h 17 | 120 |
 | 5 | A1 | 2 x TPU Pad 62, 1 x Rim Guard, 1 x USB Flap, 1 x Cable Grommet, 4 x Pin Cap | 0.4 | TPU 95A | 1 h 25 | 10 |
 
-All plates together: 32 h 40, 528 g. With all printers running, everything takes about 17 h 10, with 15 minutes for heating and changing per plate.
+All plates together: 32 h 42, 527 g. With all printers running, everything takes about 17 h 11, with 15 minutes for heating and changing per plate.
 
 <!-- /table -->
 

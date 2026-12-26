@@ -41,6 +41,9 @@ T_PAD = 10.4                            # pad plane to the inner tip pin
 H_SEAT = 10.8                           # tip pins to the finger seat
 EYE, EYE_IN = 9.0, 8.4                  # radius of the eyes; the tip eye of the inner arm is smaller, so two worn pads can come 2.5 mm closer
 SEAT_X0 = 2.0                           # the knuckles start here, not at 0.4: room for the over-travel
+KN_NUT = dict(x=13.86, z=-2.2, deep=5.2, w=8.2, bump=.18, screw=5.6, steps=((1.5, 6.05), (2.9, 5.5)))
+#        slot for the steel flange nut M5 of the finger (DIN 6923: 5 high, 8 across flats, flange 11.8), open to the front. 2.2 of plastic lie between nut and finger. Width for the hexagon with two small ribs behind it,
+#        hole of the screw, half width of the slot round the flange down to 1.5 and 2.9 below its top
 LEV_R, LEV_G = 26.85, 7.1               # roller lever: length, lean (0 = straight down when the arm is upright, + leans to +x at the roller)
 ROLL_R, GROOVE_W = 6.5, 13.1            # 695 bearing as roller. Order 13.10 +0.05/0 before anodising. Both walls grow 0.025, so the finished groove is 13.05 to 13.10
 TRIAL_W = 13.3                          # groove of the printed trial cam: printed grooves come out narrow

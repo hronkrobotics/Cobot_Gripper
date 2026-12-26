@@ -9,8 +9,8 @@ OLGA Link is the hand with swinging arms and a cam disc, for bins and narrow pla
 | | |
 |---|---|
 | Parts | <!--=link.printed_pieces-->27<!--/--> printed, <!--=link.metal_pieces-->9<!--/--> made of metal, <!--=link.bought_pieces-->102<!--/--> bought |
-| Finished hand | <!--=link.mass_kg-->1.27<!--/--> kg, opens <!--=link.opening_mm-->140<!--/--> mm |
-| Price of all parts, bought new | C$<!--=link.cost_all_cad-->1,057<!--/--> |
+| Finished hand | <!--=link.mass_kg-->1.29<!--/--> kg, opens <!--=link.opening_mm-->140<!--/--> mm |
+| Price of all parts, bought new | C$<!--=link.cost_all_cad-->1,090<!--/--> |
 
 **Read first:** [SAFETY.md](../../SAFETY.md) · [Print the parts](../PRINT.md) · [Order the metal parts](../ORDER_METAL.md) · [Parts list](../../bom/README.md) · [How the drive works](../../subsystems/drive_link.md)
 
@@ -22,7 +22,7 @@ OLGA Link is the hand with swinging arms and a cam disc, for bins and narrow pla
 
 ## How long it takes
 
-About <!--=link.build_h-->10<!--/--> hours of work with your hands, the sum of the times in the steps below. It is a guess, nobody has built one yet.
+About <!--=link.build_h-->16<!--/--> hours of work with your hands, the sum of the times in the steps below. It is a guess, nobody has built one yet.
 
 The glue takes longer than you do. Epoxy needs 24 hours before you move a part, and 72 hours before full load. The strong metal glue (Loctite 638) needs 24 hours too, and no activator. So glue in the evening and plan about two weeks from the first step to the first run.
 
@@ -109,7 +109,7 @@ To make the print files:
 
 - Hex keys 1.5, 2, 2.5 and 4 mm. The 4 mm key must be long.
 - A small torque screwdriver, 0.2 to 1.2 N m. Two kinds of screws need more: 1.5 N m (M4 of the lever plates) is a push of 15 N, 100 mm away from the screw, 5 N m (M6 of the robot plate) is a push of 50 N there. A luggage scale shows you these forces.
-- Soldering iron at 250 °C or less, with tips for M3 and M5 inserts. An insert is a brass thread that you melt into the plastic.
+- Soldering iron at 250 °C or less, with a tip for M3 inserts. An insert is a brass thread that you melt into the plastic.
 - Drills 5 and 8 mm. The countersinks in the foot strips and in the motor plate need a 90 degree countersink and a slow drill, or order the parts with the countersinks cut.
 - A straight rod of 8 mm and two of 5 mm, about 70 mm long.
 - Vise that opens at least 115 mm, two small flat screwdrivers with blade and shaft 2 mm thick, steel ruler, side cutter, wire stripper, caliper, luggage scale, multimeter.

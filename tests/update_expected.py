@@ -239,8 +239,13 @@ def build(old):
         f = fea('flex_50', g)
         if f is None:
             f = C['rail']['flex_grip'] if g == 'rail' else C['link']['give_50N'] + 50 * C['rail']['finger_mm_per_N']
+        if g == 'link':                                                      # two calculations far apart, so a range: without and with the tilt of the bearings in the plastic
+            with open(os.path.join(ROOT, 'simulation', 'fea', 'olga', 'results', 'numbers_fea_link.json'), encoding='utf8') as h:
+                most = json.load(h)['fea.link_give_grip_50N_mm'][0]
+            return (round((f + most) / 2, 2), round((most - f) / 2, 2), r(2 * most), 'calculated',
+                    f'from {f:.2f} ({calc_py(g)} {C["link"]["give_50N"]:.2f} + hard finger {50 * C["rail"]["finger_mm_per_N"]:.2f}) to {most:.2f} (whole hand with bearings that tilt, simulation/fea/olga/results/link.md)')
         f = r(f)
-        return f, round(f / 3, 2), r(2 * f), 'calculated', f'{calc_py(g)}' + (', jaw, rails, body, teeth and finger' if g == 'rail' else f' {C["link"]["give_50N"]:.2f} + hard finger {50 * C["rail"]["finger_mm_per_N"]:.2f} (common/FINGERS.md)')
+        return f, round(f / 3, 2), r(2 * f), 'calculated', f'{calc_py(g)}, jaw, rails, body, teeth and finger'
     value('flex_50', 'T09', 'Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out', 'mm', 'above', side, 'low')
     fact('T09', 'The motor gives way under 50 N on one finger, at 10 / 70 / 130 mm', 'mm', lambda g: ' / '.join(f"{S[g][f'gives_way_50N_mm_{o}']:.2f}" for o in (10, 70, 130)), 'simulated', 'expected_sim.cpp')
 

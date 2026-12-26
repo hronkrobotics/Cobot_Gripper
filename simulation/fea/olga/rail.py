@@ -1112,6 +1112,8 @@ def by_hand(name):
                     put('jaw screw', max(0.0, abs(v[1])) + math.hypot(v[3], v[5]) / 2.5, why)
                 else:
                     put('rack screw', math.hypot(v[0], v[1]), why)
+    # In an accident the limits of screws and glue are doubled (acc = 2). For the M5 of the finger that is 6000 N, more than its 5000 N yield load: there only margin_to_yield counts.
+    # The largest pull in an accident is less than half of both, see rail.csv.
     gs = (S.STRIP['l'] - 1) * S.STRIP['h'] - math.pi / 4 * 4.8 ** 2
     tab = [('rail', 'M3 inserts behind the rails', 'pull, N', 1, 250.0 * acc, 500.0, 'rail as a beam and torsion bar on a seat that only pushes, no tightening force counted'),
            ('long', 'M3 inserts of the four long screws', 'pull, N', 1, 250.0 * acc, 500.0, 'pull at the joint of the shells + its moment / 6 mm'),
@@ -1419,7 +1421,7 @@ def report():
     say({k: round(float(v), 1) for k, v in more.items()})
     words = 'So it is inside our limit at every opening.' if more['hold_to'] >= 140 else f'It is inside this limit up to an opening of about {more["hold_to"]:.0f} mm.'
     t = TEXT.format(**n, **more, hold_words=words, thumb=thumb()) + '\n## Table\n\nThe five parts with the smallest margin of every load case. Margin = allowed divided by calculated, above 1 is inside our limit. All parts: [rail.csv](rail.csv).\n\n| Load case | Part | Stress | Calculated | Allowed | Margin |\n|---|---|---|---|---|---|\n' + '\n'.join(L)
-    t += '\n\nAccident cases (side_100N, motor_7Nm, motor_7Nm_grip, motor_7Nm_one_finger, stop_fast) are compared with yield, all others with our own limits.\n\n## Checked by hand\n\n| What | By hand | Model |\n|---|---|---|\n' + '\n'.join(f'| {a} | {b} | {c} |' for a, b, c in checks()) + '\n'
+    t += '\n\nAccident cases (side_100N, motor_7Nm, motor_7Nm_grip, motor_7Nm_one_finger, stop_fast) are compared with yield, all others with our own limits. Screws, inserts and glue get twice our normal limit there.\n\n## Checked by hand\n\n| What | By hand | Model |\n|---|---|---|\n' + '\n'.join(f'| {a} | {b} | {c} |' for a, b, c in checks()) + '\n'
     open(os.path.join(OUT, 'rail.md'), 'w', encoding='utf8', newline='\n').write(t)
     pictures()
     say(json.dumps(d, indent=1))

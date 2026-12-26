@@ -32,8 +32,8 @@ All rows with sizes and sources: [link.csv](link.csv). Gaps are the worst case, 
 | 26 | 4 | Hex sleeve flush with the bed | -0.30 to +0.40 | the plate should pull on the sleeve and lie on the bed. Usual -0.20 to 0.30 (99.7 %) | The lever plate must lie on its bed without rocking. File a sleeve that stands out more than 0.05. |
 | 27 | 4 | Pin 8 x 24 in the arms (6) | -0.05 to +0.16 | 0.02 to 0.15 for epoxy. Usual -0.04 to 0.16 (99.7 %) | Run an 8 mm drill by hand through both pin holes of an arm in one pass. A pin that does not slide in by hand: turn the drill through once more. |
 | 31 | 4 | Bearing 695-2RS in the arm tips (8) | 0.00 to +0.31 | 0.02 to 0.2 for epoxy. Usual 0.00 to 0.28 (99.7 %) | Try it in the test block. Use the 5 mm rod so both bearings stand in one line. |
-| 33 | 5 | M5 insert in the knuckle (2) | -1.16 to -0.50 | 0.5 to 1.0 of melted press; 0.13 room at the bottom. Usual 0.55 to 1.12 (99.7 %) | Push it in slowly, so that the plastic can flow. Then turn the 5 mm drill through both pin holes, see row 34. |
-| 34 | 5 | Wall between M5 insert and pin hole | +0.18 to +0.38 | more than 0 | Turn a 5 mm drill through both pin holes after the insert is cold, as step 5 says. |
+| 33 | 5 | M5 flange nut in the slot of the knuckle (2) | +0.05 to +0.47 | 0.05 to 0.60, goes in and can not turn | Press it in from the front, flange toward the finger seat, until it snaps behind the two ribs. |
+| 34 | 5 | Wall between nut slot and pin hole | +0.78 to +0.98 | 0.8 or more | Nothing. |
 | 35 | 5 | Pin 5 x 36 in the knuckle (4) | -0.05 to +0.16 | 0.01 to 0.15 for epoxy. Usual -0.04 to 0.16 (99.7 %) | Turn the 5 mm drill through by hand. The pin must slide in by hand. |
 | 37 | 5 | Shim 5 x 7 x 0.5 on the pin, beside the seal (4) | +0.00 to +0.15 | shim does not rub on the seal | Turn the bearing with the shim pressed on. If it drags sand the shim to 6.6. |
 | 39 | 5 | Pin Cap in its pocket (4) | -0.70 to +0.46 | a light press on the disc, the plug itself is loose. Usual -0.52 to 0.29 (99.7 %) | One drop of super glue under the disc. |
@@ -126,7 +126,7 @@ Every bought part of the CAD has a line, with the right number of pieces, and th
 
 - **Threadlocker 243:** the list has the bottle. Steps 3, 6 and 7 lie on different days, and cam and plates come off again for the second spring, so capsules for one use do not do.
 - **Paper rings** for the front bearings (row 48) you cut from normal paper. Steel shims beside the 688 are not needed, and 8 x 12 would rub on the seal.
-- **Test print:** it uses up one 688, one pin 8 x 24, one foot strip, two M3 inserts and one M5 insert. The packs in the list are big enough, five foot strips are ordered.
+- **Test print:** it uses up one 688, one pin 8 x 24, one foot strip, two M3 inserts and one M5 flange nut. The packs in the list are big enough, five foot strips are ordered.
 - **Long hex bits E66:** the note says the finger screw lies in a hole of 6 mm. That is only true for the soft finger. In the hard finger the channel is 10.6 wide. The bit fits both.
 - **Other order numbers:** M5 x 16 is 91290A232 in the CAD table and 95263A374 in the list, both fit. M3 x 50 is black from AliExpress in the CAD table and bright from McMaster in the list, both fit.
 

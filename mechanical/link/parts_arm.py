@@ -264,7 +264,7 @@ def outer_arm_left():
 
 # ================================================================ knuckle, caps
 def knuckle():
-    """Finger seat: flat 34 x 27, M5 insert, cross groove. The two pins 5 x 36 are bonded in it. The inner rings of the bearings touch the collars on its upper side
+    """Finger seat: flat 34 x 27, slot for a steel nut M5, cross groove. The two pins 5 x 36 are bonded in it. The inner rings of the bearings touch the collars on its upper side
     (y = +13.5) and a loose shim 5 x 7 x 0.5 on the flat side that lies on the bed (y = -13)"""
     p = Part('Knuckle Seat')
     c, x0 = (P.T_PAD, -P.H_SEAT), P.SEAT_X0
@@ -280,9 +280,18 @@ def knuckle():
     for o in (c, d):
         p.cut('xz', circle(*o, 7.6), n - .4, n + 1, holes=[circle(*o, 3.25)], name='Free of the outer ring and of the seal')
     p.cut('xz', [circle(*c, 2.52), circle(*d, 2.52)], -20, 20, name='Pins 5 x 36, bonded')
-    p.hole((13.86, 0, 0), '-z', 6.4, 8.0, name='M5 insert')
+    k = P.KN_NUT                                                         # the screw of the finger pulls the flange of the nut up against the plastic. The nut goes in from the front, later the arm covers the slot
+    h, b, e, z = k['w'] / 2, k['bump'], k['w'] / 2 / math.cos(math.pi / 6), k['z']
+    half = [(0, -e), (h, -e / 2), (h, 5.0), (h - b, 5.3), (h - b, 5.6), (h, 5.9), (h, n + 1)]
+    p.cut('xy', rounded([(k['x'] + u, y) for u, y in half] + [(k['x'] - u, y) for u, y in half[:0:-1]]), z - k['deep'], z, name='Slot for the nut M5, two small ribs hold it')
+    top = 0
+    for low, r in k['steps']:
+        arc = [(k['x'] + r * math.sin(math.radians(q)), -r * math.cos(math.radians(q))) for q in range(-90, 91, 10)]
+        p.cut('xy', rounded([(k['x'] - r, n + 1), *arc, (k['x'] + r, n + 1)]), z - low, z - top, name=f'Room for the flange of the nut, {low} deep')
+        top = low
+    p.hole((k['x'], 0, 0), '-z', k['screw'], 3.0, name='Screw M5')
     p.cut('xy', rect(30 - 3.025, -20, 30 + 3.025, 20), -2.2, 1, name='Key slot')
-    p.cut('xz', rounded([(18.6, -5.6, 1.5), (25.4, -5.6, 1.5), (25.4, -30), (18.6, -30)]), -9.5, 9.5, name='Light pocket')
+    p.cut('xz', rounded([(19.8, -6.2, 1.5), (25.4, -6.2, 1.5), (25.4, -30), (19.8, -30)]), -9.5, 9.5, name='Light pocket')
     # wires of a touch sensor: down the back, across to the rear
     if not WIRES:
         return p.done()
