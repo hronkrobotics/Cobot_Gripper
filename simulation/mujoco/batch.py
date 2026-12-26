@@ -54,8 +54,8 @@ def inputs():
         files.append(repo / 'mechanical/design/params.py')
         conf.append('first_design')
     else:
-        code += ['ak45', 'olga_model']
-        conf.append(common.GRIPPER)
+        code += ['ak45', 'olga_model', 'first_drive', 'first_kin', 'first_model']      # the pile of parts is made with the model of the first design
+        conf += [common.GRIPPER, 'first_design']
         h = hashlib.md5()
         for f in sorted((HERE / 'assets' / common.GRIPPER).glob('c_*.stl')):
             h.update(f.read_bytes())

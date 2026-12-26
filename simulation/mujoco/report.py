@@ -104,7 +104,7 @@ def block(g):
         out.append(table(['', 'value', 'limit of the CR3'], [
             ('Gripper alone', f"{l['gripper_kg']} kg, centre of mass {l['gripper_com_z_mm']:.0f} mm ahead, {l['gripper_com_side_mm']:.0f} mm beside", '3 kg, 80 mm, 60 mm'),
             ('With the heaviest part', f"{l['heaviest_total_kg']} kg, {l['heaviest_com_z_mm']:.0f} mm ahead", '3 kg, 80 mm'),
-            ('The same held level, bending moment', f"{l['heaviest_level_Nm']} N m", f"{l['rated_bending_Nm']} N m"), ('Part mass that reaches the limit when held level', f"{l['part_mass_g_that_reaches_rated_bending_when_level']} g", ''),
+            ('The same held level, bending moment', f"{l['heaviest_level_Nm']} N m", f"{l['rated_bending_Nm']} N m"), ('Part mass that reaches the limit when held level, with the part as far out as usual in the runs', f"{l['part_mass_g_that_reaches_rated_bending_when_level']} g", ''),
             ('Highest bending moment in the runs, short knocks included', ', '.join(f"{L[b]['peak_bending_Nm']['max']} N m ({WHERE[b]}, {L[b]['peak_bending_Nm']['picks_over_rated']} picks above, at most {L[b]['peak_bending_Nm']['longest_time_over_s']} s)" for b in B if L[b]), f"{l['rated_bending_Nm']} N m")]))
     if 'tray' in S:
         s = S['tray']
@@ -132,7 +132,7 @@ def block(g):
             ('Motor without power, 0.7 kg part, shaken with 0.5 g (more than the robot does)', ', '.join(f"{q['width_mm']} mm: {q['force_after_N']} N, moved {q['part_moved_mm']} mm" for q in h), ok('holds_without_power')),
             ('The same with 1 g, not required', ', '.join(f"{q['width_mm']} mm: moved {q['part_moved_mm_1g']} mm" for q in h), ''),
             ('Open and close over 140 mm, 1 A supply', f"{a['open_s']} s, {a['close_s']} s", ''),
-            ('Static load on the flange with 0.7 kg at the fingertips', f"{e['with_700_g']['kg']} kg, {e['with_700_g']['ahead_mm']} mm ahead, {e['with_700_g']['bending_Nm']} of {e['with_700_g']['allowed_Nm']} N m. Heaviest part that stays inside: {e['heaviest_part_at_the_fingertip_kg']} kg", ok('flange'))]))
+            ('Static load on the flange with 0.7 kg, its middle 22 mm behind the fingertips', f"{e['with_700_g']['kg']} kg, {e['with_700_g']['ahead_mm']} mm ahead, {e['with_700_g']['bending_Nm']} of {e['with_700_g']['allowed_Nm']} N m. Heaviest part that stays inside: {e['heaviest_part_at_the_fingertip_kg']} kg", ok('flange'))]))
     pic = [(n, t) for n, t in (('media/overview.jpg', 'The cell'), ('media/grip.jpg', 'Closing on a part'), ('media/carry.jpg', 'Carrying'), ('media/deep.jpg', 'In the deep bin'), ('media/tray.jpg', 'Table test'), ('media/left_over.jpg', 'The run that left the most parts behind')) if (top / n).exists()]
     if pic:
         out.append(('**[Film](results/%s/media/picking.mp4)**\n\n' % g if (top / 'media/picking.mp4').exists() else '') + '\n'.join(f'![{t}](results/{g}/{n})' for n, t in pic))

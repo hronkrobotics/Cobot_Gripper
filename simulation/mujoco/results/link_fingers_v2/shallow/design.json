@@ -1,9 +1,9 @@
 {
  "name": "link_fingers_v2",
- "title": "OLGA Link L4",
- "status": "study version, not the final design",
- "folder": "mechanical/design/one_shape/L4",
+ "title": "OLGA Link",
+ "status": "design in mechanical/link as it was on 2026-12-25 18:29",
+ "folder": "mechanical/link",
  "fingers": "fingers_v2",
- "cad": "6bd099c1485c",
- "shapes": "10c0bfcaaf8d"
+ "cad": "f577a9e4b0d6",
+ "shapes": "7934aee420d1"
 }

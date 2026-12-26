@@ -8,7 +8,7 @@
  "simulation/mujoco/grasping.py": "edece733d6c9",
  "simulation/mujoco/hands.py": "73ff77ae9422",
  "simulation/mujoco/motion.py": "011275843673",
- "simulation/mujoco/pick_place.py": "2a650910fb81",
+ "simulation/mujoco/pick_place.py": "1e367750fca9",
  "simulation/mujoco/scene_model.py": "89a85c1947cf",
  "simulation/mujoco/first_drive.py": "2c701d5733c7",
  "simulation/mujoco/first_kin.py": "081a0c635615",

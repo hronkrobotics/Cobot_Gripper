@@ -3,22 +3,22 @@
  "before_fingers": "fingers",
  "fingers": "fingers_v1",
  "bin": "shallow",
- "status": "study version, not the final design",
+ "status": "design in mechanical/rail as it was on 2026-12-25 17:21",
  "runs": 40,
  "seeds": "360 to 399",
  "before": {
   "parts_moved": {
-   "good": 403,
+   "good": 380,
    "of": 480,
-   "pct": 84.0,
+   "pct": 79.2,
    "ci95": [
-    80.4,
-    87.0
+    75.3,
+    82.6
    ]
   },
   "parts_moved_ci95_runs_resampled": [
-   80.2,
-   87.5
+   73.8,
+   84.4
   ],
   "bins_emptied": {
    "good": 6,
@@ -30,57 +30,57 @@
    ]
   },
   "grips": {
-   "good": 403,
-   "of": 408,
-   "pct": 98.8,
+   "good": 380,
+   "of": 383,
+   "pct": 99.2,
    "ci95": [
-    97.2,
-    99.5
+    97.7,
+    99.7
    ]
   },
-  "pushes": 317,
+  "pushes": 319,
   "arm_stops": 0
  },
  "after": {
   "parts_moved": {
-   "good": 401,
+   "good": 412,
    "of": 480,
-   "pct": 83.5,
+   "pct": 85.8,
    "ci95": [
-    80.0,
-    86.6
+    82.4,
+    88.7
    ]
   },
   "parts_moved_ci95_runs_resampled": [
-   78.1,
-   88.3
+   81.5,
+   90.0
   ],
   "bins_emptied": {
-   "good": 11,
+   "good": 13,
    "of": 40,
-   "pct": 27.5,
+   "pct": 32.5,
    "ci95": [
-    16.1,
-    42.8
+    20.1,
+    48.0
    ]
   },
   "grips": {
-   "good": 401,
-   "of": 406,
-   "pct": 98.8,
+   "good": 412,
+   "of": 414,
+   "pct": 99.5,
    "ci95": [
-    97.1,
-    99.5
+    98.3,
+    99.9
    ]
   },
-  "pushes": 304,
-  "arm_stops": 0
+  "pushes": 275,
+  "arm_stops": 1
  },
- "parts_per_run": -0.05,
+ "parts_per_run": 0.8,
  "ci95": [
-  -0.8,
-  0.6
+  0.2,
+  1.4
  ],
- "empty_only_after": 7,
- "empty_only_before": 2
+ "empty_only_after": 8,
+ "empty_only_before": 1
 }
