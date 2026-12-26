@@ -124,6 +124,8 @@ def front_shell():
         c.cut('xy', [('M', (s * 54.0, back + 1)), ('L', (s * 70.0, back + 1)), ('L', (s * 70.0, cf - 1)), ('L', (s * 58.4, cf - 1)), ('L', (s * 54.0, back + 1))], 50, 100, name='Stays inside the soft edge')
         p.combine(c, JOIN, 'Shoulder under the pivots')
         p.ext('xz', slot(s * 22.0, 74.0, s * 33.0, 14.0, 2.6), cf, back + .5, JOIN, name='Leg')
+        p.ext('xz', hull([(s * 15.5, 89.5, 1.0), (s * 19.5, 89.5, 1.0), (s * 19.5, 84.0, 1.0), (s * 17.0, 83.0, 1.0)]), cf, back + .5, JOIN, name='No pocket between crown and pivot')
+        p.ext('xz', hull([(s * 10.0, 86.3, 1.0), (s * 16.5, 84.0, 1.0), (s * 17.5, 76.5, 1.0)]), 28.2, back + .5, JOIN, name='Gusset between crown and pivot')
         p.ext('xz', slot(s * 30.0, 33.0, s * 46.0, 70.0, 2.6), cf, back + .5, JOIN, name='Leg to the shoulder')
     p.ext('xz', slot(-30, 40.0, 30, 40.0, 2.6), cf, back + .5, JOIN, name='Cross rib')
     c = p.tool('Crown')
@@ -138,14 +140,18 @@ def front_shell():
     # posts at the shoulders, they reach into the back shell
     for x, z in P.SHOULDER:
         s = 1 if x > 0 else -1
-        p.ext('xz', hull([(x, z, P.POST_R - .4), (x - s * .6, z - 8.6, 2.0), (x + s * 3.4, z - 8.6, 1.0), (s * (P.SH_X - 4.3), z - 4, 1), (s * (P.SH_X - 2.8), z + 5.5, 1), (x + s * 2.0, z + 5.5, 1)]), y0, cf, JOIN, name='Web of the shoulder post')
+        p.ext('xz', hull([(x, z, P.POST_R - .4), (x - s * .6, z - 8.6, 2.0), (x + s * 3.4, z - 8.6, 1.0), (s * (P.SH_X - 4.3), z - 4, 1), (s * (P.SH_X - 2.8), z + 5.5, 1), (x - s * 2.6, z + 5.5, 1)]), y0, cf, JOIN, name='Web of the shoulder post')
         p.ext('xz', hull([(x, z, P.POST_R - .4), (s * (P.SH_X - 7.6), z - 2, 2), (s * (P.SH_X - 7), z + 2.5, 2)]), cf - .5, back + .5, JOIN, name='Web, narrow at the soft edge')
         p.ext('xz', circle(x, z, P.POST_R), P.POST_Y, cf + .3, JOIN, name='Shoulder post')
         p.spin(rounded([(0, -.3), (P.POST_R + 3.5, -.3), (P.POST_R + 3.5, 0), (P.POST_R + .2, 3.3), (0, 3.3)]), (x, cf, z), '-y', JOIN, 'Cone at the root of the post')
     # rooms for cam, arm hubs, bearings
     p.cut('xz', circle(0, P.MZ, P.CAM_ROOM), P.POST_Y - 1, P.CAM_Y1, name='Room for the cam')
     for s in (1, -1):
-        hub_room(p, s, P.POST_Y - 1, cf, '-y')
+        # the root of the shoulder post carries every push from the side: web beside the lever plate (0.8 in front of the cam), thicker cheek in front of the lever plate
+        p.ext('xz', hull([(s * 44.7, 56.0, 1.2), (s * 42.3, 69.7, 2.5), (s * 50.0, 71.5, 1.0), (s * 50.0, 56.0, 1.2)]), 23.0, cf + .5, JOIN, name='Web of the shoulder, beside the lever plate')
+        p.ext('xz', hull([(s * 42.0, 57.5, 2.0), (s * 36.0, 64.0, 2.0), (s * 37.0, 71.5, 2.0), (s * 50.0, 71.5, 1.0), (s * 50.0, 56.5, 1.5)]), 28.0, cf + .5, JOIN, name='Thicker cheek below the pivots')
+        # smaller than HUB_FREE and longer to the outside: 0.5 to the arm over the whole stroke, a 688 bearing still goes through, and it no longer cuts into the root of the post
+        p.cut('xz', hull([(s * D.B[0], D.B[1], P.HUB_FRONT), (s * (D.B[0] + 2.9), D.B[1] + .5, P.HUB_FRONT)]), P.POST_Y - 1, cf, name='Room for the hub of the outer arm')
     seats(p, cf, '+y')
     p.hole([(x, P.POST_Y, z) for x, z in P.SHOULDER], '+y', 4.0, 6.2, name='M3 insert, shoulder')
     # foot
@@ -212,8 +218,9 @@ def back_shell():
     for s in (1, -1):
         x, z = s * P.LUGS[0][0], P.LUGS[0][1]
         c = p.tool('Lug')
-        c.ext('xz', hull([(x, z, 5.2), (s * 44.5, z - 10, 1), (s * 57.0, z + 17, 1)]), D.YR - 22, D.YR, NEW, name='Lug of the motor plate')
-        c.cut('xy', rounded([(s * 30, D.YR - 23), (s * 62, D.YR - 23), (s * 62, D.YR - 22.6), (s * 51.5, D.YR - 22.6), (s * 34.4, D.YR - 5.5), (s * 30, D.YR - 5.5)]), z - 25, z + 25, name='45 degrees under the lug')
+        c.ext('xz', hull([(x, z, 5.2), (s * 44.5, z - 10, 1), (s * 57.0, z + 17, 1)]), D.YR - 28, D.YR, NEW, name='Lug of the motor plate')
+        c.ext('xz', hull([(x, z, 6.4), (s * 44.5, z - 10, 1), (s * 43.5, z + 8.0, 3.0), (s * 47.5, z + 8.0, 2.5)]), D.YR - 22, D.YR, JOIN, name='Wide pad and root of the lug')
+        c.cut('xy', rounded([(s * 30, D.YR - 29), (s * 62, D.YR - 29), (s * 62, D.YR - 28.6), (s * 57.5, D.YR - 28.6), (s * 33.4, D.YR - 4.5), (s * 30, D.YR - 4.5)]), z - 25, z + 25, name='45 degrees under the lug')
         c.ext('xz', rounded(P.outline(1.2)), 0 - 20, 20, COMMON, name='Lug stays inside the side wall')
         p.combine(c, JOIN, 'Lug of the motor plate')
     p.cut('xz', [circle(*q, 5.6) for q in P.LUGS[:2]], D.YR, y0 + 1, name='Room and way in for the ears of the motor plate')

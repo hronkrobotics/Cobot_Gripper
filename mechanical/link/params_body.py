@@ -98,7 +98,8 @@ LIP = 0.35                              # small lips of the shells that hold the
 SHOULDER = [(49.4, 64.6), (-49.4, 64.6)]                # M3 x 50 countersunk from the rear, through a tube, into the post of the front shell
 POST_R = 4.3
 POST_Y = 9.6                            # the posts of the front shell end here, their insert sits in this face. They also centre the two shells
-HUB_FREE = 9.85                         # room round the hub of the outer arm
+HUB_FREE = 9.85                         # room round the hub of the outer arm, Back Shell
+HUB_FRONT = 8.5                         # the same in the Front Shell, there it follows the arm closer: the root of the shoulder post needs the material
 TAB = dict(y=0.0, z=15.0, r=3.0, r_in=10.0, c=0.15)      # the two lower ends of the front shell run back beside the robot plate to this y, full wall 4.6 thick, and carry the FRONT pair of the M4 side screws.
 #                                         So every side screw has the same thick wall under its head, and each shell stands on the robot plate with its own screws. r_in: round inside corner, the load turns there
 TONGUE = dict(d=(1.55, 2.5), y=1.6, c=0.25, z=(18.6, 72.0))         # lip along the parting line, keeps light and dirt out. 0.95 thick, 0.25 play

@@ -1,34 +1,150 @@
 {
  "fea.link_grip_100N_margin": [
+  1.1,
+  1
+ ],
+ "fea.link_grip_100N_margin_1mm": [
   0.7,
   1
  ],
  "fea.link_side_50N_margin": [
-  0.5,
+  1.2,
+  1
+ ],
+ "fea.link_side_50N_margin_1mm": [
+  0.8,
   1
  ],
  "fea.link_side_100N_margin": [
-  0.9,
+  1.9,
+  1
+ ],
+ "fea.link_side_100N_margin_1mm": [
+  1.2,
   1
  ],
  "fea.link_one_finger_100N_margin": [
+  1.1,
+  1
+ ],
+ "fea.link_one_finger_100N_margin_1mm": [
   0.6,
   1
  ],
  "fea.link_grip_70N_held_margin": [
-  0.5,
+  0.8,
+  1
+ ],
+ "fea.link_grip_70N_held_margin_1mm": [
+  0.7,
+  1
+ ],
+ "fea.link_springs_held_margin": [
+  1.1,
+  1
+ ],
+ "fea.link_springs_held_margin_1mm": [
+  0.8,
+  1
+ ],
+ "fea.link_grip_70N_held_margin_without_pins": [
+  1.0,
   1
  ],
  "fea.link_give_grip_50N_mm": [
-  2.4,
+  2.17,
   2
  ],
  "fea.link_give_side_50N_mm": [
-  1.85,
+  1.65,
   2
  ],
  "fea.link_yield_side_N": [
-  90.0,
+  125.0,
+  0
+ ],
+ "fea.link_yield_side_2mm_N": [
+  195.0,
+  0
+ ],
+ "fea.link_side_max_0_N": [
+  75.0,
+  0
+ ],
+ "fea.link_side_max_70_N": [
+  80.0,
+  0
+ ],
+ "fea.link_side_max_100_N": [
+  85.0,
+  0
+ ],
+ "fea.link_side_max_140_N": [
+  75.0,
+  0
+ ],
+ "fea.link_grip_max_N": [
+  115.0,
+  0
+ ],
+ "fea.link_grip_held_max_N": [
+  35.0,
+  0
+ ],
+ "fea.link_grip_held_max_without_pins_N": [
+  75.0,
+  0
+ ],
+ "fea.link_one_finger_max_N": [
+  110.0,
+  0
+ ],
+ "fea.link_one_finger_held_max_N": [
+  35.0,
+  0
+ ],
+ "fea.link_one_finger_held_max_without_pins_N": [
+  70.0,
+  0
+ ],
+ "fea.link_one_finger_yield_N": [
+  270.0,
+  0
+ ],
+ "fea.link_side_max_0_N_1mm": [
+  65.0,
+  0
+ ],
+ "fea.link_side_max_70_N_1mm": [
+  75.0,
+  0
+ ],
+ "fea.link_side_max_100_N_1mm": [
+  50.0,
+  0
+ ],
+ "fea.link_side_max_140_N_1mm": [
+  40.0,
+  0
+ ],
+ "fea.link_grip_held_max_0_N": [
+  60.0,
+  0
+ ],
+ "fea.link_grip_held_max_70_N": [
+  50.0,
+  0
+ ],
+ "fea.link_grip_held_max_100_N": [
+  45.0,
+  0
+ ],
+ "fea.link_grip_held_max_134_N": [
+  35.0,
+  0
+ ],
+ "fea.link_one_finger_max_on_inserts_N": [
+  85.0,
   0
  ]
 }

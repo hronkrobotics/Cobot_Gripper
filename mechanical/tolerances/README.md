@@ -28,7 +28,7 @@ No printer, mill or laser hits a size exactly. A printed hole comes out too smal
 | Pin 5 x 10 free of the groove floor | 0 or more | 88 % | 0.17 to 1.17 | -1.14 to 2.33 | under 0.01 % of the arms | fits in practice | Step 4: set it with the gauge, 4.6 mm out at the rear |
 | Pin 8 x 12 free of the cam | 0 or more | 77 % | -0.20 to 0.75 | -1.08 to 1.57 | 4.3 % of the arms | tight | Step 4: measure the pins, 12.1 long or less |
 | Pin 8 x 12 free of the front shell | 0 or more | 42 % | -0.33 to 0.81 | -0.88 to 1.36 | 11 % of the arms | does not fit without fitting | The same measurement. Longer pins: grind one end |
-| Rear pin free of the rear door | 0 or more | 54 % | 0.03 to 0.75 | -0.39 to 1.17 | 0.062 % of the arms | fits in practice | Step 4: set the pins with the arm jig |
+| Rear pin free of the back shell | 0 or more | 54 % | -0.04 to 0.41 | -0.26 to 0.64 | 0.58 % of the arms | tight | Step 4: set the pins with the arm jig |
 | Roller rolls in the groove, not loose | 0.01 to 0.12 | 1 % | -0.01 to 0.10 | -0.12 to 0.12 | 1 % of the arms | tight | Roll a bearing through both grooves of the metal cam. It sticks: send the cam back |
 | Middle between the knuckles, closed | -1 to 1 | 0.13 % | -0.9 to 0.9 | -5.5 to 5.5 | 0.13 % of the hands | fits in practice | Step 7: half open, left and right may differ by 2 mm at most |
 | Cam free of the board | 0.1 or more | 0.042 % | 0.17 to 1.51 | -0.87 to 2.55 | 0.042 % of the hands | fits in practice | Pass a 0.3 mm feeler between board and cam |

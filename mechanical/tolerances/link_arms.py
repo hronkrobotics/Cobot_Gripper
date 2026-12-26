@@ -598,7 +598,7 @@ def all_stacks(state):
     L += tip_pins(state)
     for tag, v in (('as drawn', NOW), ('with the change', NEW)):
         L += [end_of_pin('Front pin of the inner arm to the front shell, ' + tag, state, 'plate', v), end_of_pin('Pins of the outer arm to the shells, ' + tag, state, 'shell', v),
-              end_of_pin('Rear pin of the inner arm to the rear door, ' + tag, state, 'door', v), pin_cam('Pin 8 x 12 over the front face of the cam, ' + tag, state, v)]
+              end_of_pin('Rear pin of the inner arm to the ' + ('back shell, ' if v is NEW else 'rear door, ') + tag, state, 'shell' if v is NEW else 'door', v), pin_cam('Pin 8 x 12 over the front face of the cam, ' + tag, state, v)]
     L += gaps(state)
     L[-1].name += ', as drawn'
     s = gaps(state, NEW)[-1]
@@ -726,7 +726,7 @@ def page(data, path):
          f'1. **The pads do not come out parallel by themselves.** Closed, one end can stand {pm(W)} mm apart while the other end touches. {pc(r(W).outside)} of the hands miss the 0.5 mm. Foil under a finger foot repairs it: then {pm(SET)} mm.',
          f'2. **The knuckle is half a layer too high.** It prints 26.6 mm, and in {pc(r(K + "as drawn").outside)} of the hands one of the four places jams. With 26.4 mm: {pc(r(K + "with the change").outside)}.',
          f'3. **The arms have too much play to front and rear.** {pc(r(E + "as drawn").outside)} of them need paper rings. With bearing seats 0.15 mm less deep it is {pc(r(E + "with the change").above)}.',
-         f'4. **The ends of the axle pins have no room.** When an arm is pushed fully to the rear or to the front, a pin can touch the rear door ({pc(r("Rear pin of the inner arm to the rear door, as drawn").outside)} of the arms), the cam ({pc(r("Pin 8 x 12 over the front face of the cam, as drawn").outside)}) or the front shell ({pc(r("Front pin of the inner arm to the front shell, as drawn").outside)}). With the changes: {pc(r("Rear pin of the inner arm to the rear door, with the change").outside)}, {pc(r("Pin 8 x 12 over the front face of the cam, with the change").outside)} and {pc(r("Front pin of the inner arm to the front shell, with the change").outside)}.', '',
+         f'4. **The ends of the axle pins have no room.** When an arm is pushed fully to the rear or to the front, a pin can touch the rear door ({pc(r("Rear pin of the inner arm to the rear door, as drawn").outside)} of the arms), the cam ({pc(r("Pin 8 x 12 over the front face of the cam, as drawn").outside)}) or the front shell ({pc(r("Front pin of the inner arm to the front shell, as drawn").outside)}). With the changes: {pc(r("Rear pin of the inner arm to the back shell, with the change").outside)}, {pc(r("Pin 8 x 12 over the front face of the cam, with the change").outside)} and {pc(r("Front pin of the inner arm to the front shell, with the change").outside)}.', '',
          '## All gaps', '', 'Usual = 99.7 % of all hands, with parts tuned on the coupon. "Outside" = share of hands that miss the need. Lengths in mm.', '',
          '| What | Need | As drawn | Usual | Worst case | Outside, printed without tuning | Outside, after the coupon | Verdict |', '|---|---|---|---|---|---|---|---|']
     for s in data['tuned']:

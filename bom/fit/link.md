@@ -2,7 +2,7 @@
 
 Calculated and measured in the CAD. Nothing is built yet, no real part was measured.
 
-**Result: 119 joints checked. 79 fit, 38 are tight, 2 are wrong.** No part has to be thrown away. One wrong joint needs a small cut in a rubber strip, the other one shorter screws on an older UR5.
+**Result: 120 joints checked. 80 fit, 38 are tight, 2 are wrong.** No part has to be thrown away. One wrong joint needs a small cut in a rubber strip, the other one shorter screws on an older UR5.
 
 Checked against the CAD of 25 December 2026 after the [tolerance work](../../mechanical/tolerances/README.md), 19:39, and the parts list of the same evening. The long chains come from that work.
 

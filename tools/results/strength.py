@@ -86,10 +86,10 @@ def by_case(rows):
 def ended(c, h):
     """the run writes case after case. Only when its last file fits to the table, the run has ended"""
     rows, num = load(f'simulation/fea/olga/results/{h}.json')['rows'], load(f'simulation/fea/olga/results/numbers_fea_{h}.json')
-    low = by_case(rows)
+    low, solid = by_case(rows), by_case([r for r in rows if not str(r.get('model')).startswith('formula')])          # Link counts only finite elements in its short table, Rail counts the formulas, too
     for k, v in num.items():
         case = k.split('_', 1)[1].removesuffix('_margin')
-        if k.endswith('_margin') and (case not in low or down(low[case][0]['margin']) != f'{v[0]:.1f}'):
+        if k.endswith('_margin') and (case not in low or f'{v[0]:.1f}' not in [down(q[case][0]['margin']) for q in (low, solid) if case in q]):
             return TODO, 'The files of the run do not fit together yet, so the run has not ended.'
     return ''
 

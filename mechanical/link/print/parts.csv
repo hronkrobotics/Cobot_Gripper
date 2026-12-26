@@ -1,20 +1,20 @@
 part,pieces,material,nozzle_mm,up,direction_from,size_x_mm,size_y_mm,size_z_mm,first_layer_mm2,warp_risk,steep_mm2,longest_bridge_mm,height_to_width,walls,fill,brim_mm,supports,result,remarks,minutes_each,grams_each,grams_solid_cad
 Hard Finger 62,2,PET-CF,0.4,+y,script,34.0,63.9,27.0,1116,low,236,4.6,0.8,,1.0,0,False,ok,,125.7,38.0,37.3
 TPU Pad 62,2,TPU 95A,0.4,+x,script,27.0,61.6,3.7,1101,none,265,0,0.1,,1.0,0,False,ok,,35.3,3.9,3.8
-Inner Arm Right,1,PET-CF,0.4,+x,table,57.6,94.2,25.0,3327,some,360,5.2,0.4,,1.0,5,False,LOOK,"wall 0.80 mm thin (6 mm long, height 5.7 to 6.3) and 5 more places, limit 1.6",149.8,42.5,41.8
-Inner Arm Left,1,PET-CF,0.4,-x,table,57.6,94.2,25.0,3327,some,360,5.2,0.4,,1.0,5,False,LOOK,"wall 0.80 mm thin (6 mm long, height 5.7 to 6.3) and 5 more places, limit 1.6",150.4,42.5,41.8
-Outer Arm Right,1,PET-CF,0.4,-x,table,58.8,96.0,28.6,4186,some,469,5.2,0.5,,1.0,5,False,LOOK,"small ledge hangs free 3.4 mm, 2 mm2 at height 10.3; wall 1.18 mm thin (15 mm long, height 10.0 to 10.7) and 1 more places, limit 1.6",156.5,42.6,41.9
-Outer Arm Left,1,PET-CF,0.4,+x,table,58.8,96.0,28.6,4186,some,469,5.2,0.5,,1.0,5,False,LOOK,"small ledge hangs free 3.4 mm, 2 mm2 at height 10.3; wall 1.18 mm thin (15 mm long, height 10.0 to 10.7) and 1 more places, limit 1.6",155.5,42.5,41.9
-Lever Cover Right,1,PET-CF,0.4,-x,table,6.1,67.6,15.8,166,some,19,0,3.2,,1.0,5,False,LOOK,"1 small foot, 18 mm2, 1.4 wide; wall 1.37 mm thin (4 mm long, height 10.0 to 10.7) and 7 more places, limit 1.6",16.7,1.9,1.8
-Lever Cover Left,1,PET-CF,0.4,+x,table,6.1,67.6,15.8,166,some,19,0,3.2,,1.0,5,False,LOOK,"1 small foot, 18 mm2, 1.4 wide; wall 1.37 mm thin (4 mm long, height 10.0 to 10.7) and 7 more places, limit 1.6",16.6,1.9,1.8
-Knuckle Seat,2,PET-CF,0.4,+y,table,34.4,19.8,26.5,505,low,126,7.0,1.4,,1.0,0,False,LOOK,"small ledge hangs free 3.0 mm, 2 mm2 at height 22.5",63.6,16.7,16.4
-Spring Post,2,PET-CF,0.4,+z,table,24.8,24.8,40.5,324,low,29,0,1.8,,1.0,0,False,ok,,41.4,5.4,5.5
-Spring Tube,2,PET-CF,0.4,+z,table,24.8,24.8,39.6,244,low,71,0,1.8,,1.0,0,False,LOOK,"wall 0.95 mm thin (5 mm long, height 15.6 to 39.5) and 13 more places, limit 1.6",44.0,5.8,6.0
+Inner Arm Right,1,PET-CF,0.4,+x,table,57.6,94.5,25.0,3343,some,362,5.2,0.4,,1.0,5,False,LOOK,"wall 0.80 mm thin (6 mm long, height 5.7 to 6.3) and 3 more places, limit 1.6",166.3,47.2,46.4
+Inner Arm Left,1,PET-CF,0.4,-x,table,57.6,94.5,25.0,3343,some,362,5.2,0.4,,1.0,5,False,LOOK,"wall 0.80 mm thin (6 mm long, height 5.7 to 6.3) and 3 more places, limit 1.6",166.5,47.2,46.4
+Outer Arm Right,1,PET-CF,0.4,-x,table,58.8,96.0,28.6,4186,some,469,5.2,0.5,,1.0,5,False,LOOK,"wall 1.18 mm thin (15 mm long, height 10.0 to 10.7) and 1 more places, limit 1.6",158.7,43.3,42.6
+Outer Arm Left,1,PET-CF,0.4,+x,table,58.8,96.0,28.6,4186,some,469,5.2,0.5,,1.0,5,False,LOOK,"wall 1.18 mm thin (15 mm long, height 10.0 to 10.7) and 1 more places, limit 1.6",157.7,43.3,42.6
+Lever Cover Right,1,PET-CF,0.4,-x,table,6.1,67.6,17.2,13,low,170,0,4.9,,1.0,5,True,FIX,"starts in the air with nothing below, 18 mm2 at height 1.5; flat ledge hangs free 39.8 mm, 118 mm2 at height 1.5; 1 slope flatter than 45 degrees, 14 mm2, leaning out up to 3.7 mm at height 0.1 to 1.2; 1 small foot, 13 mm2, 3.5 wide; wall 1.34 mm thin (62 mm long, height 3.2 to 6.6) and 5 more places, limit 1.6",18.0,2.1,1.9
+Lever Cover Left,1,PET-CF,0.4,+x,table,6.1,67.6,17.2,13,low,170,0,4.9,,1.0,5,True,FIX,"starts in the air with nothing below, 18 mm2 at height 1.5; flat ledge hangs free 39.8 mm, 118 mm2 at height 1.5; 1 slope flatter than 45 degrees, 14 mm2, leaning out up to 3.7 mm at height 0.1 to 1.2; 1 small foot, 13 mm2, 3.5 wide; wall 1.34 mm thin (62 mm long, height 3.2 to 6.6) and 5 more places, limit 1.6",17.9,2.1,1.9
+Knuckle Seat,2,PET-CF,0.4,+y,table,34.4,19.8,26.4,505,low,126,7.0,1.4,,1.0,0,False,LOOK,"small ledge hangs free 3.0 mm, 2 mm2 at height 22.5",62.9,16.6,16.3
+Spring Post,2,PET-CF,0.4,+z,table,24.8,24.8,42.0,278,low,31,0,2.0,,1.0,0,False,ok,,47.1,7.5,7.6
+Spring Tube,2,PET-CF,0.4,+z,table,24.8,24.8,39.6,275,low,72,0,1.9,,1.0,0,False,LOOK,"wall 0.95 mm thin (5 mm long, height 15.6 to 39.5) and 13 more places, limit 1.6",44.5,6.1,6.2
 Pin Cap,4,TPU 95A,0.4,+y,table,8.0,8.0,2.2,50,none,0,0,0.3,,1.0,0,False,ok,,8.8,0.1,0.1
-Back Shell,1,PET-CF,0.4,+y,table,119.0,106.8,54.4,4115,some,738,7.9,0.5,,1.0,5,False,LOOK,"wall 1.45 mm thin (4 mm long, height 47.5 to 50.2) and 9 more places, limit 1.6",345.7,88.6,88.3
-Front Shell,1,PET-CF,0.4,-y,table,119.0,106.8,36.0,8440,some,756,6.2,0.4,,1.0,5,False,LOOK,"wall 0.99 mm thin (51 mm long, height 17.9 to 18.8) and 5 more places, limit 1.6; floor or roof only 0.70 mm thick, 127 mm2 at height 0.0",282.1,79.7,78.5
-Rear Door,1,PET-CF,0.4,+y,table,70.5,88.4,16.0,4986,some,174,3.8,0.2,,1.0,5,False,LOOK,"wall 0.80 mm thin (4 mm long, height 11.3 to 13.6) and 1 more places, limit 1.6",73.8,19.5,19.6
-Rim Guard,1,TPU 95A,0.4,+y,table,77.2,21.0,9.6,149,none,0,0,0.5,,1.0,0,False,ok,,20.4,1.5,1.5
+Back Shell,1,PET-CF,0.4,+y,table,119.0,106.6,54.4,4114,some,714,7.9,0.5,,1.0,5,False,LOOK,"wall 1.45 mm thin (4 mm long, height 47.5 to 50.2) and 9 more places, limit 1.6",364.6,94.0,93.4
+Front Shell,1,PET-CF,0.4,-y,table,119.0,106.6,36.0,8426,some,755,6.2,0.4,,1.0,5,False,LOOK,"wall 0.99 mm thin (51 mm long, height 17.9 to 18.8) and 5 more places, limit 1.6",287.8,81.5,80.3
+Rear Door,1,PET-CF,0.4,+y,table,70.5,88.2,16.0,4972,some,175,3.8,0.2,,1.0,5,False,LOOK,"wall 0.80 mm thin (4 mm long, height 11.3 to 13.6) and 1 more places, limit 1.6",73.7,19.4,19.6
+Rim Guard,1,TPU 95A,0.4,+y,table,77.2,21.0,9.6,149,none,0,0,0.5,,1.0,0,False,ok,,20.1,1.5,1.5
 Centring Ring,1,PET-CF,0.4,+z,table,31.4,31.4,6.6,242,low,0,0,0.2,,1.0,0,False,ok,,8.1,2.5,2.5
 USB Flap,1,TPU 95A,0.4,-x,table,26.5,10.2,4.4,260,none,13,0,0.4,,1.0,0,False,ok,,12.9,0.7,0.6
 Cable Grommet,1,TPU 95A,0.4,+z,table,12.0,12.0,4.6,91,none,32,0,0.4,,1.0,0,False,ok,,11.0,0.4,0.3

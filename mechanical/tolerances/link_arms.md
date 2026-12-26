@@ -9,7 +9,7 @@ This page adds up the errors of all parts from the shell to the pads: shells, be
 1. **The pads do not come out parallel by themselves.** Closed, one end can stand 1.1 mm apart while the other end touches. 16 % of the hands miss the 0.5 mm. Foil under a finger foot repairs it: then 0.2 mm.
 2. **The knuckle is half a layer too high.** It prints 26.6 mm, and in 8 % of the hands one of the four places jams. With 26.4 mm: under 0.01 %.
 3. **The arms have too much play to front and rear.** 93 % of them need paper rings. With bearing seats 0.15 mm less deep it is 6.9 %.
-4. **The ends of the axle pins have no room.** When an arm is pushed fully to the rear or to the front, a pin can touch the rear door (54 % of the arms), the cam (77 %) or the front shell (42 %). With the changes: 0.062 %, 4.3 % and 11 %.
+4. **The ends of the axle pins have no room.** When an arm is pushed fully to the rear or to the front, a pin can touch the rear door (54 % of the arms), the cam (77 %) or the front shell (42 %). With the changes: 0.58 %, 4.3 % and 11 %.
 
 ## All gaps
 
@@ -57,7 +57,7 @@ Usual = 99.7 % of all hands, with parts tuned on the coupon. "Outside" = share o
 | Pin 8 x 12 over the front face of the cam, as drawn | 0 or more | 0.30 | -0.60 to 0.35 | -1.48 to 1.17 | 63 % | 77 % | change |
 | Front pin of the inner arm to the front shell, with the change | 0 or more | 0.30 | -0.33 to 0.81 | -0.88 to 1.36 | 5.9 % | 11 % | fits, with a check while building |
 | Pins of the outer arm to the shells, with the change | 0 or more | 0.25 | -0.04 to 0.41 | -0.26 to 0.64 | 0.28 % | 0.58 % | fits, with a check while building |
-| Rear pin of the inner arm to the rear door, with the change | 0 or more | 0.45 | 0.03 to 0.75 | -0.39 to 1.17 | 0.029 % | 0.062 % | fits |
+| Rear pin of the inner arm to the back shell, with the change | 0 or more | 0.25 | -0.04 to 0.41 | -0.26 to 0.64 | 0.28 % | 0.58 % | fits |
 | Pin 8 x 12 over the front face of the cam, with the change | 0 or more | 0.70 | -0.20 to 0.75 | -1.08 to 1.57 | 2.7 % | 4.3 % | fits, with a check while building |
 | Inner arm to outer arm, hubs, 140 mm | 0.1 or more | 0.51 | 0.21 to 0.81 | -0.24 to 1.26 | under 0.01 % | under 0.01 % | fits |
 | Outer arm to the shoulder of the back shell, 140 mm | 0.1 or more | 0.60 | 0.38 to 0.82 | 0.14 to 1.06 | under 0.01 % | under 0.01 % | fits |

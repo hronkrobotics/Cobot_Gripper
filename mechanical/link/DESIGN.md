@@ -36,7 +36,7 @@ Words used here: the **front** is the side with the word OLGA, the **rear** the 
 |---|---|
 | Opening | 0 to 140 mm |
 | Grip, short (up to 5 minutes) | <!--=link.grip_short_low_N-->83<!--/--> to <!--=link.grip_short_high_N-->99<!--/--> N at each pad, for parts up to 134 mm wide. This counts friction against us. When friction helps it is more, but never above 100 N, the torque limit takes care of that. Wider than 134 mm only the springs grip |
-| Grip, all the time | 70 N, but only just: it needs 1.13 N m to hold, the heat limit is 1.25 N m. 65 N when it is more than 110 mm open. The board warns a little earlier, from 68 N when almost closed (`grip.long_N` in `motion.json`) |
+| Grip, all the time | The motor can hold 70 N, but only just: it needs 1.13 N m, the heat limit is 1.25 N m. 65 N when it is more than 110 mm open. The board warns above that (`grip.long_N` in `motion.json`). The plastic would like less: 50 N, and 35 N for parts wider than 70 mm, see the strength below |
 | Grip without power | about 25 N |
 | Mass with fingers, board, plug and cable | 1.27 kg (goal was 1.25, we are 18 g above it) |
 | Width closed, open | 119 mm, 219 mm |
@@ -51,26 +51,26 @@ All numbers of the drive, and how they were found: `calc.py`, `motion.json`.
 
 ## Strength of the body
 
-Both shells together with the motor plate and the four foot strips, finite elements (`fem_body.py`, pictures `shots/fem_body_*`). PET-CF may see 16 MPa along and 8 MPa across the layers for a short time, 10 and 5 for a long time. It begins to yield at about 40 MPa.
+The whole hand on the final parts, finite elements ([all tables](../../simulation/fea/olga/results/link.md)). PET-CF may see 16 MPa along and 8 MPa across the layers for a short time, 10 and 5 for a long time. It begins to bend for good at about 40 MPa along and 20 across. The stress is read 2 mm away from sharp edges, because right at an edge the method has no true value.
 
-| Load | Highest stress in the shells | Our limit | |
-|---|---|---|---|
-| 100 N grip on both pads, closed | 11.3 MPa | 16 | ok |
-| 100 N grip on both pads, 110 mm open | 13.5 MPa | 16 | ok |
-| 100 N grip on both pads, 134 mm open | 15.3 MPa | 16 | ok, just |
-| 70 N grip all the time, closed | 8.1 MPa | 10 | ok |
-| 70 N grip all the time, 134 mm open | 10.6 MPa | 10 | 6 % above our limit, at the edge of a bearing seat. The glued steel ring that holds this edge is not in the calculation. Hold 65 N or less when it is this wide open |
-| 50 N sideways on one fingertip, to the front | 8.6 MPa | 16 | ok |
-| 50 N sideways on one fingertip, to the rear | 6.2 MPa | 16 | ok |
-| One finger alone pushed with 100 N, the other one free | 15.4 MPa | 16 | ok, just |
-| **One finger alone pushed with 200 N** (110 mm open) | 28.5 MPa | 16 | **far above our limit**, below 40. A sharp inside corner sees more. The tip moves about 1 mm |
-| One finger alone held with 70 N all the time | 11.6 MPa | 10 | **above our limit** |
+| Load | Weakest place | Highest stress | Our limit | |
+|---|---|---|---|---|
+| Springs alone, all the time | outer arm, plastic round its glued pins | 4.5 MPa across | 5 | ok |
+| 100 N grip on both pads | the same place | 7.2 MPa across | 8 | ok |
+| **70 N grip for hours** | the same place | 5.9 MPa across | 5 | **18 % above our limit.** Inside it: 64 N closed, 53 N at 70 mm, 38 N at 134 mm |
+| 70 N grip for hours | next weakest place, inner arm | 9.2 MPa along | 10 | ok |
+| 50 N sideways on one fingertip, every opening | inner arm | 1.25 times reserve | | ok, up to about 75 N |
+| 100 N on one finger alone | outer arm, plastic round its glued pins | 7.2 MPa across | 8 | ok |
+| 100 N on one finger alone, motor plate held only by its three brass inserts | back shell round an insert | 17.9 MPa along | 16 | **above our limit**, about 85 N stay inside |
+| 100 N sideways, an accident, against bending for good | front shell | 1.95 times reserve | | ok, but only 1.28 when read 1 mm from the edge |
 
-All of them pull along the layers. Right at sharp inside corners the method has no true value, these places are left out of the table.
+**Why the glued pins stay a weak place.** There is no room for a longer or thicker pin. If the glue lets go at one side, the pin only presses and the stress falls to 4.2 MPa, so a small crack should stop. That is why the force limit of the firmware stays as it is, and you look at these eight holes after the first long grips.
 
-**A robot can push harder than the shells like.** The picture in the UR e-Series handbook shows a tool force limit of 150 N, and that can already crack a shell. That is why rules 1 and 2 above matter. The torque limit in the firmware protects the metal and the ball bearings, not the plastic: with full torque on one finger alone its tip gets 180 to 207 N. `motion.json` holds the torque that puts 100 N on one finger (`torque_100N_on_one_finger`).
+**Two small screws are a little too tight for years.** The M5 of a finger pulls 6.1 MPa across the layers into the knuckle at 0.55 N m (5 allowed), the M3 x 50 pull about 330 N on their inserts at 0.2 N m (250 allowed). We keep both: plastic gives way a little, so the pull falls by itself, and with less torque a push from the side could open the joint.
 
-**The front corner of the foot is better, but not solved.** The four side screws were the weak place. Now a glued aluminum strip spreads the force of each one, and the lower end of the front shell is higher and rounder. With 50 N at a fingertip the plastic sees about 6 MPa across the layers in this corner (limit 8). With 100 N on one finger alone one side screw takes about 300 N, and the corner sees about 9 MPa. That is above our limit. Look at the glue and at the corner after every bump.
+**A robot can push harder than the shells like.** The picture in the UR e-Series handbook shows a tool force limit of 150 N, and that can already crack a shell. That is why rules 1 and 2 above matter. The torque limit in the firmware protects the metal and the ball bearings, not the plastic: with full torque on one finger alone its tip gets 180 to 280 N. `motion.json` holds the torque that puts 100 N on one finger (`torque_100N_on_one_finger`).
+
+**The foot.** Its four side screws were the weak place. Now a glued aluminum strip spreads the force of each one, and the lower end of the front shell is higher, thicker and rounder. With 100 N on one finger alone the front shell sees 7.0 MPa across the layers there (limit 8). Look at the glue and at the corner after every bump.
 
 **Do not press a part against one finger for a long time.** Let the robot center the part, so that both fingers carry the same.
 
@@ -271,7 +271,7 @@ One calm shape from the 80 mm foot to the 119 mm shoulders. These numbers are th
 
 - Nothing is built. **Measure the motor before you order the Motor Plate:** in the maker drawing the threaded holes of the front ring are plain for the first 3 mm, so the M2.5 x 8 get only about 1.6 mm of thread. Tighten them with 0.25 N m only (`calc.py`).
 - **Side load on the motor.** The rollers push the cam sideways with 37 to 84 N and tilt it with 0.4 to 1.0 N m. CubeMars does not say what its output bearing takes. Ask them, or run the trial for a day and look for play.
-- One finger alone: 100 N is just inside our limit, 200 N is not. The rules above are part of the design.
+- One finger alone: about 85 N are inside our limit, the 180 to 280 N of the full motor torque are not. The rules above are part of the design.
 - Things to test first: do the bearing seats fit, does the spring lock work by hand, is the parting line even, does the glue of the foot strips hold.
 - Mass is 18 g above the goal of 1250 g. Shells are 88 g and 78 g, door 20 g. Thinner shells would go above the stress limit.
 - The hand is 2.8 mm longer than the concept L4 (230.8 instead of 228.0), because the pivots moved up for the load case with one finger.

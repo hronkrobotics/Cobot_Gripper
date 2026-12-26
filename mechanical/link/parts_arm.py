@@ -25,6 +25,11 @@ SHELF = P.SPR_IN[1] - .05                                                 # face
 STUD = 2.8                                                               # stud under a spring
 WIRES = False                                                            # True: grooves in the knuckle and hooks in the outer arm for the four thin wires of a touch sensor
 BACK = 9.0                                                               # backs of the arms, they lie on the bed
+LEAN = (40.0, 60.0)                                                      # inner arm: between these heights the inside of the rear wall leans from CHAN to the tip width
+LIP = 5.0                                                                # inner arm: the free edge of the rear wall is this much thicker toward the inside
+CORNER = 8.0                                                             # inner arm: 45 degree fill between back and front wall
+SPRING_ROOM = (13.9, 2.9)                                                # inner arm: radius of the room round the spring, round under the shelf
+SHELF_UP = 0.2                                                           # inner arm: the shelf is this much thicker on the side of the knuckle
 
 
 # ================================================================ helpers
@@ -103,28 +108,47 @@ def _inner(s):
     r, f = P.R, P.FACE_IN
     outside(p, 'inner')
     # channel for spring and outer arm; the front wall is thick, it holds the lever plate
-    a, b = 46.0, 60.0
+    a, b = LEAN
     p.ext('yz', rounded([(-CHAN, -40), (P.TIP_IN, -40), (P.TIP_IN, 110), (-P.TIP_IN, 110), (-P.TIP_IN, b, 10), (-CHAN, a, 10)]), P.WEB_IN, 30, CUT, name='Channel')
     # shelf of the spring: it runs under the knuckle and ties back, front and rear wall together
-    line = lambda x: KN + 1.2 - 0.386 * x                                # 0.8 below the knuckle of the closed hand
+    line = lambda x: KN + 1.2 + SHELF_UP - 0.386 * x                     # 0.7 below the knuckle of the closed hand
     c = p.tool('Spring shelf')
     c.ext('xz', rounded([(-7, SHELF), (16, SHELF, .6), (16, line(16), .6), (0, line(0)), (-7, line(0))]), -17, 17, NEW, name='Shelf runs into both walls')
     c.ext('xy', rounded([(-8, -17), (7.4, -17), (9.4, -14.2, .8), (9.9, -13.2, 1.5), (19, -13.2, 1), (19, 13.2, 1), (9.9, 13.2, 1.5), (9.4, 14.2, .8), (7.4, 17), (-8, 17)]), SHELF - 1, SHELF + 12, COMMON, name='It runs into the walls up to their free edge')
     p.combine(c, JOIN)
-    p.cut('xz', rect(-20, KN, 20, 120), -P.TIP_IN, P.TIP_IN, name='Room for the knuckle')
+    p.cut('xz', rect(-20, KN + SHELF_UP, 20, 120), -P.TIP_IN, P.TIP_IN, name='Room for the knuckle')
     p.fillet(p.edges(lambda e, q: abs(q[2] - SHELF) < .01 and abs(q[5] - SHELF) < .01 and abs(q[0] - P.WEB_IN) < .01 and abs(q[3] - P.WEB_IN) < .01 and q[4] - q[1] > 20), 2.0, 'Shelf corner', must=False)
-    w, q, f1 = P.TIP_IN + .1, 3.6, P.FACE_IN - .03                       # q: the round under the shelf. The springs pull here all the time, with 2.2 it was 1.8 times over our limit
+    w, f1, f2 = P.TIP_IN + .1, f - .03, P.EYE_IN - .03
     for k in (1, -1):
-        c = p.tool('Shelf runs into the wall')
-        c.ext('yz', [('M', (k * (w + 1), SHELF + .5)), ('L', (k * (w + 1), SHELF - q)), ('L', (k * w, SHELF - q)), ('A', (k * (w - q * .293), SHELF - q * .293), (k * (w - q), SHELF)), ('L', (k * (w - q), SHELF + .5)), ('L', (k * (w + 1), SHELF + .5))], P.WEB_IN - 1, 12, NEW, name='Round under the shelf')
-        c.ext('xz', rounded([(-20, 40), (f1, 40), (f1, 51.0, 8), (P.EYE_IN - .03, 55.0, 8), (P.EYE_IN - .03, 70), (-20, 70)]), -30, 30, COMMON, name='It ends with the wall')
-        p.combine(c, JOIN)
-        p.ext('yz', [('M', (k * (w + .5), KN - 3)), ('L', (k * (w - .8), KN - 3)), ('L', (k * (w - .8), KN - 1.5)), ('L', (k * w, KN - .1)), ('L', (k * (w + .5), KN - .1)), ('L', (k * (w + .5), KN - 3))], P.WEB_IN - 1, 7.6, JOIN, name='Upper corner of the shelf')
+        p.ext('yz', [('M', (k * (w + .5), KN - 3)), ('L', (k * (w - .8), KN - 3)), ('L', (k * (w - .8), KN - 1.5)), ('L', (k * w, KN + SHELF_UP - .1)), ('L', (k * (w + .5), KN + SHELF_UP - .1)), ('L', (k * (w + .5), KN - 3))], P.WEB_IN - 1, 7.6, JOIN, name='Upper corner of the shelf')
+    # corners under the shelf: the springs pull here day and night. The walls grow round the spring, the flange of the post keeps its room also when it sits 0.4 beside the middle
+    a, q = SPRING_ROOM
+    c = p.tool('Walls grow round the spring')
+    c.ext('yz', [[('M', (k * 15.0, SHELF + .3)), ('L', (k * 15.0, 52.0)), ('L', (k * 14.2, 52.0)), ('L', (k * 9.0, 57.2)), ('L', (k * 9.0, SHELF + .3)), ('L', (k * 15.0, SHELF + .3))] for k in (1, -1)], P.WEB_IN - 1, f2, NEW, name='Block in both corners')
+    c.spin([('M', (0, 30)), ('L', (a, 30)), ('L', (a, SHELF - q)), ('A', (a - q * .293, SHELF - q * .293), (a - q, SHELF)), ('L', (0, SHELF)), ('L', (0, 30))], (P.SPR_IN[0], 0, 0), '+z', CUT, 'Room of the spring, round under the shelf')
+    c.ext('xz', rounded([(-20, 40), (f1, 40), (f1, 51.0, 8), (f2, 55.0, 8), (f2, 70), (-20, 70)]), -30, 30, COMMON, name='It ends with the wall')
+    p.combine(c, JOIN)
+    # rear wall: the grip bends it, its free edge toward the outer arm is the weak place. It grows to the inside with 45 degrees
+    a, b = LEAN
+    e, q = LIP, LIP + 2.0
+    g = lambda y: a + (y + CHAN) * (b - a) / (CHAN - P.TIP_IN)           # height of the leaning wall at y
+    c = p.tool('Thicker edge of the rear wall')
+    c.ext('yz', rounded([(-CHAN - .5, 5), (-CHAN + e, 5), (-CHAN + e, g(-CHAN + e), 30), (-15.0, g(-15.0)), (-16.0, 62.0), (-CHAN - .5, 56.0)]), f - q, f, NEW, name='Edge')
+    c.cut('xy', [('M', (f - q - 1, -CHAN - 1)), ('L', (f - q, -CHAN - 1)), ('L', (f + 1, -CHAN + q)), ('L', (f + 1, -10)), ('L', (f - q - 1, -10)), ('L', (f - q - 1, -CHAN - 1))], 0, 70, name='45 degrees, it prints without support')
+    p.combine(c, JOIN)
+    # corner of back and front wall: it was sharp, a push from the side opens it. Its lower end runs out toward the motor
+    a, z0 = CORNER, 14.0
+    c = p.tool('Corner of back and front wall')
+    c.ext('xy', [('M', (P.WEB_IN - .3, P.TIP_IN - a - .3)), ('L', (P.WEB_IN + a + .3, P.TIP_IN + .3)), ('L', (P.WEB_IN - .3, P.TIP_IN + .3)), ('L', (P.WEB_IN - .3, P.TIP_IN - a - .3))], z0, 50.0, NEW, name='45 degrees')
+    c.cut('xz', [('M', (P.WEB_IN, z0 - 1)), ('L', (P.WEB_IN + 12, z0 - 1)), ('L', (P.WEB_IN + 12, z0 + 12)), ('L', (P.WEB_IN, z0)), ('L', (P.WEB_IN, z0 - 1))], 0, 20, name='Runs out toward the motor')
+    p.combine(c, JOIN)
     p.cut('xz', crown(*P.SPR_IN, 1, P.CROWN_IN), -12.6, 12.6, name='Round seat, the post rolls on it')
     p.ext('xy', stud(P.SPR_IN[0], 4.6, 1), SHELF - STUD, SHELF + 1, JOIN, name='Stud in the spring post')
     # rear pivot
     low = below(7.8, 6.7, BACK, -1)
     p.ext('xz', rounded(low + [(-BACK, 7.8), (7.8, 7.8, 7.79)]), P.ARM_B, -13.2, JOIN, name='Hub')
+    low = [(9.2, -8.1, 7.4)] + below(8.1, 7.2, BACK, -1)[1:]             # as much plastic round the pin as the motor leaves: 0.6 of air. It ends early, a push from the side slides this arm toward the shelf of the outer arm
+    p.ext('xz', rounded(low + [(-BACK, 7.8), (9.2, 7.8, 7.4)]), P.ARM_B, -14.8, JOIN, name='Thicker hub round the pin')
     p.ext('xz', rounded([(-6, 8.4), (-6, -3.2, 1), (-2.3, -6.9, 2), (3.2, -7.1, 1), (3.2, 3.4, 1), (-3, 8.4, 1)]), -14, -10.6, JOIN, name='Hub, open side to the spring')
     collar(p, P.ARM_B, -1)
     p.hole((0, P.ARM_B - 0.8, 0), '+y', P.PIN_D, 40, name='Pin 8 x 24')
@@ -188,10 +212,11 @@ def _outer(s):
     a, b = 46.0, 60.0
     p.ext('yz', rounded([(-CHAN, -40), (CHAN, -40), (CHAN, a, 10), (P.TIP_IN, b, 10), (P.TIP_IN, 110), (-P.TIP_IN, 110), (-P.TIP_IN, b, 10), (-CHAN, a, 10)]), -30, w, CUT, name='Channel')
     p.cut('xz', rounded([(-20, KN), (6.8, KN), (6.8, r + 1), (20, r + 1), (20, 120), (-20, 120)]), -P.TIP_IN, P.TIP_IN, name='Room for the knuckle, closed toward the outside')
-    v = P.TIP_IN
-    for q, z0, z1, nm in ((1.6, 62, r + 1, 'Back runs into the eyes'), (3.2, 62.3, KN - .1, 'Gusset below the knuckle'), (5.5, 62.5, KN - 2.6, 'Gusset below the knuckle, wide')):
+    v, t = P.TIP_IN, 5.2                                                 # t: inside of the thicker back
+    p.ext('xz', rounded([(7.2, 60.0), (w, 60.0), (t, 62.5, 2), (t, r - 2.1), (6.8, r + .4), (7.2, r + .4)]), -v - .3, v + .3, JOIN, name='Thicker back between the eyes. Below the pins the knuckle stays away from it')
+    for q, z0, z1, x, nm in ((1.6, 62, r + 1, 6.8, 'Back runs into the eyes'), (2.6, 62.3, r - 3.7, t, 'Thicker back runs into the eyes'), (4.0, 62.4, r - 5.4, t, 'Gusset below the knuckle'), (5.5, 62.5, KN - 2.6, t, 'Gusset below the knuckle, wide')):
         for k in (1, -1):
-            p.ext('xy', [('M', (7.2, k * (v + .3))), ('L', (7.2, k * (v - q))), ('L', (6.8, k * (v - q))), ('A', (6.8 - q * .293, k * (v - q * .293)), (6.8 - q, k * v)), ('L', (6.8 - q, k * (v + .3))), ('L', (7.2, k * (v + .3)))], z0, z1, JOIN, name=nm)
+            p.ext('xy', [('M', (x + .4, k * (v + .3))), ('L', (x + .4, k * (v - q))), ('L', (x, k * (v - q))), ('A', (x - q * .293, k * (v - q * .293)), (x - q, k * v)), ('L', (x - q, k * (v + .3))), ('L', (x + .4, k * (v + .3)))], z0, z1, JOIN, name=nm)
     c = P.COVER_END + .1
     p.cut('yz', rect(P.ARM_F - .4, c - .2, P.ARM_F + 1, c + .2), -20, 20, name='Line like the edge of the lever cover')
     p.cut('xz', rect(-30, -30, 30, 0), -10.6, 10.6, name='Nothing below the shelf')

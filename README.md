@@ -6,7 +6,7 @@ Two robot grippers for small robot arms that you can print and build at home, bo
 
 > **Status: designed, not built, not tested.** The pictures come from the CAD. Every force, play, strength, time and simulation number in this repository is calculated. Prices are from December 2026, and the metal parts are an estimate.
 >
-> **Work in progress, December 2026.** Do not order or print yet. Two inner arms and two shells of OLGA Link just got stronger, and their last strength check is still running. The print files of OLGA Rail and of the options are in here. Those of OLGA Link, the fit coupon and the Fusion files are not yet, so their links do not work. A **?** means: not calculated yet.
+> **Work in progress, December 2026.** Do not order yet. The last picking simulations are running, and the fit coupon, the build pictures of OLGA Link and the Fusion files get their last changes. A **?** means: not calculated yet.
 
 | | OLGA Link | OLGA Rail |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Two robot grippers for small robot arms that you can print and build at home, bo
 
 <!-- source: 100 N: software/registers/README.md, register 1002, and mechanical/common/FINGERS.md. Four minutes and one: software/firmware_ak/CONTROL.md, section Heat, 100 N on a 60 mm part -->
 
-10 N is about the weight of 1 kg. After a short grip the force slowly falls to the value without a time limit. The firmware stops at 100 N because the printed fingers are made for that, and for 80 N in a long hold. A UR20 or UR30 needs an extra adapter plate.
+10 N is about the weight of 1 kg. After a short grip the force slowly falls to the value without a time limit. For grips of many hours OLGA Link should get less than it can do, 50 N, or 35 N for parts wider than 70 mm: the plastic round some glued pins is 18 % over our own limit at 70 N. The firmware stops at 100 N because the printed fingers are made for that, and for 80 N in a long hold. A UR20 or UR30 needs an extra adapter plate.
 
 <!-- source: 100 N short, 80 N long: mechanical/common/FINGERS.md. Adapter: mechanical/common/OLGA_SHARED.md -->
 

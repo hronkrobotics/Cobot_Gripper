@@ -21,7 +21,7 @@ rad, deg, cos, sin, pi = math.radians, math.degrees, math.cos, math.sin, math.pi
 TIP = P.H_SEAT + 62.0                                # fingertip above the tip pins
 G = arms.geo(R=P.R, a=P.A[0], d=math.hypot(*P.OFF), b=deg(math.atan2(-P.OFF[1], P.OFF[0])), t_pad=P.T_PAD, h=TIP, zp=P.A[1], eye=P.EYE, web=P.H_SEAT)
 OPS = (0, 20, 35, 50, 70, 90, 105, 120, 130, 134)
-GRIP_LONG, GRIP_LONG_WIDE = 70.0, (110.0, 65.0)       # N per finger for hours; from this opening on the front shell takes less (fem_body.py)
+GRIP_LONG, GRIP_LONG_WIDE = 70.0, (110.0, 65.0)       # N per finger for hours. By our strict limit the plastic round the glued pins of the outer arms would take only 64 N closed to 38 N at 134 mm (simulation/fea/olga/results/link.md). We keep these values: a crack there should stop, see DESIGN.md
 GRIP_MAX, GRIP_TO = 100.0, 134.0                     # firmware: highest grip; wider open than this only the spring grips
 C0_695, C0_688 = 400.0, 710.0                        # static load ratings, N. 695 (13 x 5 x 4): McMaster 7804K108, stainless, 400; chrome steel is about 430 in maker catalogues, we take the lower one. 688 (16 x 8 x 5): catalogue value
 S0 = 0.8                                             # static safety for the rare case that one finger carries the whole motor. Bearing makers allow 0.5 for ball bearings that hardly turn
@@ -174,15 +174,27 @@ def play_table(out):
 
 # from arm_fem.py (finite elements: inner arm, lever plate, sleeves and pins together), filled in by hand after a run.
 # give: mm at the fingertip for 50 N MORE per finger, front and rear edge of the pad, after the bend that the spring alone makes is taken off. stress: highest value in PET-CF in MPa and the limit
-FE_GIVE = {0: (.286, .555), 70: (.281, .547), 134: (.228, .393)}
-# 50 N sideways (along y) at one fingertip. Arms: N/mm of the inner and of the outer arm (arm_fem.py, line "side push"), they share the push. Shells: 2 x strain energy / 50 N of the case front (fem_body.py body 0 and 134)
-FE_SIDE = {0: (183.6, 109.9, .43), 134: (56.2, 9.74, .31)}
+FE_GIVE = {0: (.278, .500), 70: (.272, .492), 134: (.224, .361)}
+# 50 N sideways (along y) at one fingertip. Arms: N/mm of the inner and of the outer arm (arm_fem.py, line "side push"), they share the push. Shells: with motor plate and foot, from the run of the whole hand (simulation/fea/olga/results/link.json, give, side_50N_rear)
+FE_SIDE = {0: (224.6, 144.8, .36), 134: (67.2, 12.4, .27)}
 FE_KNUCKLE, FE_FINGER = 1064.0, .05                    # N/mm (arm_fem.py knuckle), mm at 50 N (common/FINGERS.md, hard finger)
 FE_FINGER_GRIP = .16 / 2                                # mm at 50 N in the grip direction, hard finger 62 with its pad seat (common/FINGERS.md, 0.16 at 100 N)
-FE_STRESS = [('short 100 N', 'inner arm, 0 mm, edge of the rear wall', 9.7, 16, ''), ('short 100 N', 'inner arm, 70 mm, edge of the rear wall', 10.9, 16, ''), ('short 100 N', 'inner arm, 134 mm, edge of the rear wall', 12.3, 16, ''),
-             ('held 70 N', 'inner arm, 70 mm, edge of the rear wall', 8.3, 10, ''), ('short 100 N', 'inner arm, across the layers, 70 mm', 3.7, 8, 'spring alone'),
-             ('held 70 N', 'inner arm, across the layers, 70 mm', 3.7, 5, 'spring alone'), ('held 70 N', 'spring shelf, 1 mm beside its sharp corner', 4.1, 5, 'pull 1.8 and shear 3.1 together. In the corner itself the method has no true value (13 to 19)'),
-             ('short 100 N', 'outer arm, 134 mm, at the pivot', 7.8, 16, ''), ('side 50 N', 'outer arm, 134 mm, below the tip eye', 13.2, 16, 'if it had to take half of a push along y at the fingertip. It takes only a seventh'), ('short 100 N', 'outer arm, 0 mm, at the pivot', 5.8, 16, '')]
+def fe_stress():
+    """rows (load, place, MPa, limit, note) of the four arms, read from the run of the whole hand. 2 mm away from sharp edges, worst opening"""
+    f = os.path.join(HERE, '../../simulation/fea/olga/results/link.json')
+    if not os.path.isfile(f):
+        return []
+    top = {}
+    for r in json.load(open(f, encoding='utf8'))['rows']:
+        if r['case'] in FE_CASES and r['part'].startswith(('Inner Arm', 'Outer Arm')) and r['two_mm_from_edges_MPa'] and r['allowed_MPa']:
+            k = FE_CASES[r['case']], f"{r['part'].lower()}, {r['kind_of_stress']}"
+            v = r['two_mm_from_edges_MPa'], r['allowed_MPa'], '' if r['opening_mm'] is None else f"{r['opening_mm']:.0f} mm open"
+            top[k] = max(top.get(k, v), v)
+    return [(*k, *v) for k, v in top.items()]
+
+
+FE_CASES = dict(springs_held='springs, held', grip_100N='short 100 N', grip_70N_held='held 70 N', side_50N='side 50 N')
+FE_STRESS = fe_stress()
 
 def give_table(out):
     print('\nGIVE of one fingertip at 50 N with the motor holding, mm. Front and rear: inner arm with lever plate, sleeves and pins from finite elements (arm_fem.py), the rest by formula')
@@ -311,9 +323,9 @@ def strength(out):
         row((n, 16), (t.ljust(46), 46), (f'{s:.1f} MPa', 9), (f'of {lim}', 7), ('ok' if s <= lim else 'TOO HIGH', 8))
     out['strength_worst'] = max((s / lim, t) for n, t, s, lim in rows)
     if FE_STRESS:
-        print('  from finite elements (arm_fem.py), highest stress in the printed part:')
+        print('  from finite elements (simulation/fea/olga), highest stress in the printed arms, 2 mm away from sharp edges:')
         for n, t, s, lim, d in FE_STRESS:
-            row((n, 16), (t.ljust(46), 46), (f'{s:.1f} MPa', 9), (f'of {lim}', 7), ('ok' if s <= lim else 'TOO HIGH', 8), (d, 1))
+            row((n, 16), (t.ljust(56), 56), (f'{s:.1f} MPa', 9), (f'of {lim}', 7), ('ok' if s <= lim else 'TOO HIGH', 8), (d, 1))
     # 688 and tip bearings
     mb = max(max(arms.loads(G, P.theta(o), 100)['pin_C'], arms.loads(G, P.theta(o), 100)['follower']) for o in OPS) / 2
     print(f'  tip bearings 695 at 100 N grip: {mb:.0f} N each of {C0_695:.0f}, safety {C0_695 / mb:.1f}')
@@ -505,13 +517,13 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
              loss=dict(efficiency=P.EFF, drag_Nm=DRAG), torque_limit=[[float(o), round(max(math.floor(v * 100) / 100, .3), 2)] for o, v in out['torque_cap']],
              torque_limit_why=f'closing: protects the metal parts. One finger alone may carry the whole motor, its 695 roller then gets {C0_695 / S0:.0f} N (static rating {C0_695:.0f} N / {S0}). It does not protect the printed parts, see torque_100N_on_one_finger. 0.30 N m is the floor, enough to leave the parking place',
              torque_100N_on_one_finger=[[float(o), round(math.floor(v * 100) / 100, 2)] for o, v in out['torque_one']],
-             torque_100N_on_one_finger_why='no limit of the firmware (homing and leaving the parking place need more), a number for programs: while only ONE finger touches, this torque puts 100 N on its tip, springs included. The printed parts are good for 100 N short, near 200 N they reach their yield limit. So touch first with 30 N or less, grip harder only when the part stands free between both fingers',
+             torque_100N_on_one_finger_why='no limit of the firmware (homing and leaving the parking place need more), a number for programs: while only ONE finger touches, this torque puts 100 N on its tip, springs included. The printed parts are inside our limit up to about 85 N, and begin to bend for good at about 270 N. So touch first with 30 N or less, grip harder only when the part stands free between both fingers',
              wait_opening_mm=float(wait // 5 * 5), wait_opening_why='widest opening the motor may hold against the springs all the time, friction not counted. Or wait parked at 140 mm, that needs no torque',
              near_the_stops=dict(before_closed_mm=STOP['before_mm'], before_groove_end_deg=STOP['before_deg'], max_rpm=STOP['rpm'], max_Nm=STOP['Nm']['closed'], max_Nm_open_end=STOP['Nm']['open'], homing_rpm=STOP['home_rpm'],
                                  why=f'a wrong command or a lost zero then only squeezes the rubber strips: at most {max(q[2] for q in out["stop_slow"].values()):.1f} N m at the gear and {max(q[1] for q in out["stop_slow"].values()):.0f} N on a roller. With 150 rpm it would be {out["stop_fast_J"]:.2f} J, {out["stop_fast"]["closed"][2]:.0f} N m at the closed end and {out["stop_fast"]["open"][1]:.0f} N on a roller at the open end. The gear may see {GEAR_PEAK:.0f} N m, the roller {C0_695:.0f} N. torque_limit is lower in some places, then that one counts. The way into the parking place stays as it is'),
              torque_limit_opening=[[float(o), round(max(math.floor(v * 100) / 100, .3), 2)] for o, v in out['torque_cap_opening']],
              grip=dict(max_N=GRIP_MAX, motor_grips_up_to_mm=GRIP_TO, why='wider open the cam ramps down to its parking place, there only the springs grip', long_N=long_N,
-                      long_why=f'force one finger may hold for hours, the smallest of three: what the motor can close with at its heat limit of {math.floor(t * 20) / 20:.2f} N m, {GRIP_LONG:.0f} N, and {GRIP_LONG_WIDE[1]:.0f} N from {GRIP_LONG_WIDE[0]:.0f} mm on (front shell, plastic creeps). Wider than {GRIP_TO:.0f} mm only the springs. A reason to warn, not to let go'),
+                      long_why=f'force one finger may hold for hours, the smallest of three: what the motor can close with at its heat limit of {math.floor(t * 20) / 20:.2f} N m, {GRIP_LONG:.0f} N, and {GRIP_LONG_WIDE[1]:.0f} N from {GRIP_LONG_WIDE[0]:.0f} mm on (plastic creeps). Over our own limit for the plastic round the glued pins of the outer arms: 50 N, or 35 N above 70 mm, would stay inside. Wider than {GRIP_TO:.0f} mm only the springs. A reason to warn, not to let go'),
              heat=dict(for_ever_Nm=round(math.floor(t * 20) / 20, 2), short_after_Nm=1.0, short=[[2.43, float(out['short_243_s'] or 0)]], why='motor skin 60 C at 25 C room, simple calculated model'),
              play_mm=round(out['play_no_springs'][0], 2), play_note='one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is ' + f'{out["play_typical_high"][0]:.2f}',
              stiffness_N_mm=[[float(o), round(50 / t, 0)] for o, t in out['give_rows']], stiffness_note='one fingertip against the motor that holds, printed finger included, calculated for 50 N',

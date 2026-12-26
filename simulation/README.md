@@ -44,11 +44,13 @@ The number is the margin: allowed stress divided by the highest stress. Above 1 
 | 100 N sideways at one fingertip | <!--=fea.link_side_100N_margin-->?<!--/--> | <!--=fea.rail_side_100N_margin-->?<!--/--> |
 | 100 N on one finger alone | <!--=fea.link_one_finger_100N_margin-->?<!--/--> | <!--=fea.rail_one_finger_100N_margin-->?<!--/--> |
 
-**Link** is calculated with the finished CAD. Several printed parts are above our own limit. The weak place in daily use is a small corner in the inner arm, below the spring. The spring pushes there all the time, so it can creep or crack after weeks. From the side the front shell is the weak part when the hand is wide open, beside its shoulder screw: 100 N from the side can bend it for good. With 100 N on one finger alone the back shell is far above our limit, in the corner beside the screws of the motor plate. The arm results depend on how far a small ball bearing can tilt, and that is our estimate. The whole list, with all parts and pictures, is on the page [strength of OLGA Link](fea/olga/results/link.md).
+**Link** is calculated with the finished CAD. After the first run the inner arms, the outer arms and both shells were made stronger. Now all four loads stay inside the limits. One load does not: a grip of 70 N that lasts for hours puts the plastic round the glued pins of the outer arms 18 % over our limit. For such long grips stay at 50 N, or at 35 N for parts wider than 70 mm. The whole list is on the page [strength of OLGA Link](fea/olga/results/link.md).
 
 **Rail** is calculated with the finished CAD, too. These four loads stay inside the limits. The end walls are thicker now, so the springs may also pull there for hours, at every opening. The reserve is about 20 %, so look at these walls now and then. 100 N sideways is above our limit for normal work, at the lower corner of the side window. The plastic there bends for good at about <!--=fea.rail_yield_side_N-->165<!--/--> N. The inserts behind the rails may give way a little earlier. A jaw without fingers that runs into the closed stop with full force is a little above our limit, too. The whole list is on the page [strength of OLGA Rail](fea/olga/results/rail.md).
 
-From the side we say 50 N at most, for both hands. OLGA Link takes that only up to about 70 mm of opening. Wider open stay at 25 N.
+From the side we say 50 N at most, for both hands and at every opening.
+
+Do not compare the two columns with each other: Link is read 2 mm away from sharp edges, Rail 1 mm away. So Rail is judged more strictly.
 
 <!-- source: simulation/fea/olga/results/link.json and rail.json -->
 
