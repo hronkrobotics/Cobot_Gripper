@@ -177,7 +177,7 @@ def size_meaning(c):
         s, lim, rows = E['arm_MPa'][0], limit('short'), [r for r in c.get(h, 1) if r['run'] > 0]
         thin = const(L + 'experiments.py', 'WALL_MIN')
         n = sum(r['cam_wall_mm'] < thin for r in rows)
-        t += f'With 100 N near the fingertips the arms saw {s:.1f} MPa' + (f', and our limit is {lim:g} MPa. That is too much' + (', so the arms are being made stronger.' if c.old() else '.') if s > lim else f', inside our limit of {lim:g} MPa.')
+        t += f'With 100 N near the fingertips the arms saw {s:.1f} MPa' + (f', and our limit is {lim:g} MPa. That is too much' + (', so the arms were made stronger after this.' if c.old() else '.') if s > lim else f', inside our limit of {lim:g} MPa.')
         t += f' A stiffer spring also loads its seat in the arm all the time: {E["shelf_MPa"][0]:.1f} MPa, with a limit of {limit("held"):g} MPa for such a load.'
         t += f'\n\nIn {n} of the {len(rows)} runs the wall between the two cam grooves gets thinner than {thin:g} mm. Such a cam cannot be made. These runs only show the direction.' if n else ''
     else:

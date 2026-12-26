@@ -11,7 +11,7 @@ Everything that comes out is a calculation, not a test. Units: mm, N, MPa, g.
 | `materials.py` | material data and allowed stresses, each with its source |
 | `picture.py` | the picture page |
 | `sweep.py` | table of numbers in, csv table and chart out |
-| `examples.py` | motor plate, bonded jaw, printed knuckle, screwed joint, sweep. Copy the nearest one |
+| `examples.py` | a metal plate of OLGA Rail, a printed part of OLGA Link, a glued joint, a screwed joint, a sweep. Copy the nearest one |
 | `validate.py` | check against formulas and published values |
 | `requirements.txt` | the Python packages and the versions this was checked with |
 | `results/` | everything the scripts write |
@@ -30,7 +30,7 @@ Without pypardiso it still runs, but much slower.
 ## Run a new part
 
 ```
-python fea.py faces "rail/parts.py:Jaw"
+python fea.py faces "rail/parts_drive.py:Jaw"
 ```
 
 lists every flat and round face, written so that it can be pasted into a script. Take the screw positions, the head planes and the loaded face from this list.
@@ -40,19 +40,18 @@ Then write a script like this one and start it with `python my_part.py`. `r.save
 import sys; sys.path.insert(0, 'simulation/fea')                             # the way from the folder you start in
 from fea import *
 m = Model('Motor plate, 7 N m')
-m.add('plate', 'common/core_parts.py:Motor Plate', '6061')                  # printed: 'petcf', layers='z', load='held'
-for x, z in ((21, 21), (21, -21), (-21, 21), (-21, -21)):
-    m.fix(Ring('y', at=(x, z), on=-32.5, r=(1.7, 2.75)), name='M3 head')
-m.remote(Plane(y=-27.5), point=(0, -32.5, 0), M=(0, 7000, 0), name='motor torque')
-m.probe('edge', (0, -30, 27))
+m.add('plate', 'rail/parts_drive.py:Motor Plate', '6061')                   # printed: 'petcf', layers='z', load='held'
+for x, y in SCREWS:                                                         # places of the four M3 screws, from the list above
+    m.fix(Ring('z', at=(x, y), on=70.5, r=(1.8, 3.0)), name='M3 head')
+m.remote(Cyl('z', at=(0, 0), r=19.2), point=(0, 0, 70.5), M=(0, 0, 7000), name='motor torque')
 r = m.run(); r.show(); r.save(); r.picture()
 ```
 
 A part takes 15 to 100 s on the shared computer and about 1 GB of memory for 100,000 unknowns (standard: 2 to 3 GB). The part source is one of:
-`'x.step'`, `'rail/parts.py:Part Name'`, `'rail:Part Name'` (from `rail/table.py`), or a build123d shape.
+`'x.step'`, `'rail/parts_drive.py:Part Name'`, `'rail:Part Name'` (from `rail/table.py`), or a build123d shape.
 
-**Other numbers without touching a file:** `params={'params.STROKE': 120, 'core_dims.BORE_BASE': 26}`. All numbers that are calculated from it follow.
-A number that is written inside a function: `patch=[('parts', 'old text', 'new text')]`, the old text must occur exactly once.
+**Other numbers without touching a file:** `params={'params.MP_T': 4}`. All numbers that are calculated from it follow.
+A number that is written inside a function: `patch=[('parts_drive', 'old text', 'new text')]`, the old text must occur exactly once.
 
 **Big plates with many threads:** `m.add(..., holes=3.4)` fills round holes up to 3.4 mm, `keep=[(x, y, z)]` leaves some open. Only for holes that are far from the stressed place.
 
@@ -97,7 +96,7 @@ Moments in N mm, `accelerate` in m/s2, `weight` in g. `pressure` pushes on the s
 
 ```python
 from sweep import sweep, grid
-sweep('jaw_plate_thickness', one, grid(T=(5, 6, 8), R=(1.5, 4)), chart=dict(x='T', lines='R', y=['stress_MPa', 'stiffness_grip', 'mass_g'], limit={'stress_MPa': 130}))
+sweep('bracket_thickness', one, grid(T=(3, 4, 5, 6), R=(1.5, 4)), chart=dict(x='T', lines='R', y=['stress_MPa', 'stiffness_push', 'mass_g'], limit={'stress_MPa': 130}))
 ```
 
 `one(T, R)` builds the model and returns `m.run(quiet=True)`. Finished rows are kept in the csv file. No new row starts late in a run, so start the same command again
@@ -126,7 +125,7 @@ until it says "complete". **After the CAD part has changed use `again=True` once
 - Printed parts with `layers=` have less stiffness and strength across the layers. Two checks, the worse one counts:
   - across layers: sqrt(pull^2 + 3 x shear^2) between layers, against 8 MPa short, 5 held, 2.5 warm (PET-CF);
   - along layers: von Mises of the stress in the layer plane, and pressure across the layers, against 16 / 10 / 5 MPa.
-- `load='held'` also halves the stiffness of printed parts (creep, as in `mechanical/design/drive_study/assumptions.md`).
+- `load='held'` also halves the stiffness of printed parts (creep, as in [assumptions](../../docs/studies/assumptions.md)).
 - The table is in `materials.py`. The values for steel, stainless, brass, POM, TPU, PEBA and most of ASA-GF are own choices, the text next to each says so.
 
 ## Compare with Fusion
@@ -151,12 +150,12 @@ until it says "complete". **After the CAD part has changed use `again=True` once
 - `tie` joins with rigid glue. It says nothing about the strength of the bond.
 - Printed parts are calculated solid. With less than full infill they are softer and weaker. Layer data are assumptions until test bars are pulled.
 - Threads, small chamfers (up to 1 mm), text and bridge steps are left out (`simplify=False` keeps what the CAD part has).
-- Thin covers with ribs (Front Cover, Spring Hood) need 400,000 to 700,000 unknowns. The tool refuses a mesh above 250,000 unknowns. Fill holes, cut out the interesting piece, or raise `max_dof` and expect minutes and several GB.
+- Large thin shells with ribs need 400,000 to 700,000 unknowns. The tool refuses a mesh above 250,000 unknowns. Fill holes, cut out the interesting piece, or raise `max_dof` and expect minutes and several GB.
 
 ## Check of the solver
 
 `python validate.py` (all, 2 to 3 minutes) or `python validate.py beam hole pin`. 70 rows. Largest difference to a formula or published value: 1.45 %.
-The groups shaft, bars, turned, traps and cad were added by a second person who did not write the solver. "traps" repeats cases that an older version got wrong.
+The groups shaft, bars, turned, traps and cad were added later, written separately from the solver. "traps" repeats cases that an older version got wrong.
 
 | Case | Ours | Reference | Difference | Source |
 |---|---|---|---|---|
@@ -226,10 +225,10 @@ The groups shaft, bars, turned, traps and cad were added by a second person who 
 | traps: narrow ring on a coarse mesh: its area | 49.764 mm2 | 49.763 mm2 | +0.00 % | 18 |
 | traps: 0.5 mm inside radius, standard size: found stress | 247.9 MPa | 247.6 MPa | +0.12 % | 32 |
 | traps: 0.5 mm inside radius, start size much too big: found stress | 248.8 MPa | 247.6 MPa | +0.48 % | 32 |
-| cad: Motor Plate, volume of the mesh | 9024.9 mm3 | 9022.4 mm3 | +0.03 % | 33 |
-| cad: Motor Plate, volume with small chamfers and text left out | 9022.4 mm3 | 8970.8 mm3 | +0.58 % | 34 |
-| cad: Motor Plate, length of the box diagonal | 76.531 mm | 76.531 mm | -0.00 % | 34 |
-| cad: Motor Plate, worst of 28 faces chosen with the text from "fea.py faces": area | 0.99304 | 1 | -0.70 % | 33 |
+| cad: Motor Plate, volume of the mesh | 6709.2 mm3 | 6709.1 mm3 | +0.00 % | 33 |
+| cad: Motor Plate, volume with small chamfers and text left out | 6709.1 mm3 | 6709.1 mm3 | +0.00 % | 34 |
+| cad: Motor Plate, length of the box diagonal | 92.407 mm | 92.407 mm | +0.00 % | 34 |
+| cad: Motor Plate, worst of 55 faces chosen with the text from "fea.py faces": area | 0.99682 | 1 | -0.32 % | 33 |
 
 Sources:
 

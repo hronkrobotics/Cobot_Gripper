@@ -235,10 +235,9 @@ def place(c, F):
 def missing(c):
     """what is not final yet, one line per hand, and why, in words for a reader of the page"""
     out = []
-    picking = c.group == 'picking'
     for h, s in c.states.items():
         if s.word != FINAL and not c.ok(h):
-            out.append(dict(hand=h or 'same', state=s.word, why='We changed the hands after the last run.' if picking else ' '.join(filter(None, [f'The parts of {HAND[h]} have changed since the last run.' if h and 'parts of' in s.why else end(s.why), end(c.running.get(h, ''))]))))
+            out.append(dict(hand=h or 'same', state=s.word, why=' '.join(filter(None, [f'The parts of {HAND[h]} have changed since the last run.' if h and 'parts of' in s.why else end(s.why), end(c.running.get(h, ''))]))))
     return out
 
 
@@ -257,13 +256,13 @@ def data(Ms, F):
             continue
         q = dict(key=key, question=c.question, **place(c, F), missing=missing(c))
         if not c.hands():
-            waiting.append(q | dict(will=[f'{Ms["picking"].RUNS} random fillings for each hand and each container.'] if c.group == 'picking' else [end(t.split('<br>')[0]) for t in (c.loaded,) if isinstance(t, str) and t]))
+            waiting.append(q | dict(will=[end(t.split('<br>')[0]) for t in (c.loaded,) if isinstance(t, str) and t]))
             continue
         try:
             charts.append(q | dict(hands=[h for h in c.hands() if h], older=c.old(), date=max(c.states[h].date for h in c.hands()), views=true_minus(make(c))))
         except Exception as e:
             bad.append(f'{key}: {type(e).__name__}: {e}')
-    groups = [dict(title=d['title'], page=f'docs/results/{g}.md', records=[dict(question=r['question'], anchor=r['anchor'], final=r['state'] == FINAL, state=r['state'], answer=minus(plain(('older parts: ' if r['older'] else '') + r['answer']))) for r in d['records']]) for g, d in F.items()]
+    groups = [dict(title=d['title'], page=f'docs/results/{g}.md', records=[dict(question=r['question'], anchor=r['anchor'], final=r['state'] == FINAL, state=r['state'], answer=minus(plain(r['answer']))) for r in d['records']]) for g, d in F.items()]
     every = [r for g in groups for r in g['records']]
     return dict(about=ABOUT, records=len(every), final=sum(r['final'] for r in every), charts=charts, waiting=waiting, groups=groups), bad
 

@@ -1,6 +1,6 @@
 """One command for one gripper: reads the CAD, builds and checks the model, does all runs, tables, plots, pictures and film.
 
-  python run_all.py --gripper link                       the design in mechanical/link as it is now. If its table cannot be drawn yet, the study version
+  python run_all.py --gripper link                       the design in mechanical/link as it is now
   python run_all.py --gripper rail --folder PATH         another folder with table.py, params.py and calc.py
   python run_all.py --gripper link --quick               4 runs per bin into results_quick/, no film, about 5 minutes
   python run_all.py --gripper first_design               the first design on the same seeds, for the comparison

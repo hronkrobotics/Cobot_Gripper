@@ -76,6 +76,8 @@ WRITERS = [
     ('simulation/mujoco/assets/gripper/*', 'simulation/mujoco/first_model.py'),
     ('simulation/mujoco/assets/*', 'simulation/mujoco/make_assets.py'),
     ('site/models/*.glb', 'site/tools/export_site_data.py'),
+    ('docs/report/fig/report_*', 'docs/report/fig/report_figures.py'),
+    ('docs/report/*', 'tools/report.py'),
     ('electrical/olga_board/3d/*', 'electrical/olga_board/3d/make_3d.py'),
     ('electrical/stepper_board/3d/*', 'electrical/stepper_board/3d/make_3d.py'),
     ('tests/rigs/stl/*', 'tests/rigs/*.py'),
@@ -270,20 +272,23 @@ def check_links(F):
             for to, line in md_links(bare(text(f))):
                 test(f, to, line)
         elif e == '.html':
+            page = posixpath.dirname(f) == 'site'                      # a page of the website: site/build.py makes the pages under docs/ and copies the reports, its own check looks at those
             for to, line in Page(text(f)).links:
-                test(f, to, line)
+                if page and re.fullmatch(r'/?(?:\./)?(?:docs/[\w.-]+\.html|OLGA_\w+\.pdf)?(?:[?#].*)?', to):
+                    continue
+                test(f, '/site' + to if page and to.startswith('/') else to, line)
         elif e == '.css':
             for m in re.finditer(r'url\(\s*["\']?([^)"\']+)', text(f)):
                 test(f, m[1], at(text(f), m.start()))
         elif e in ('.js', '.mjs') and '/vendor/' not in f:
-            for m in re.finditer(r'(?:\bfrom|\bimport)\s*\(?\s*["\'](\.[^"\']+)', text(f)):
+            for m in re.finditer(r'(?:\bfrom|\bimport)\s*\(?\s*["\'](\.[^"\']+)', re.sub(r'(?m)^\s*//.*$', '', text(f))):      # an example in a comment is no import
                 test(f, m[1], at(text(f), m.start()))
         elif fits(f, 'site/data/*.json'):
             tops = {q.split('/')[0] for q in F}
             for m in re.finditer(r'"([^"\s\\]+)"', text(f)):
                 if '/' in m[1] and m[1].split('/')[0] in tops:
                     test(f, m[1], at(text(f), m.start()), root=True)
-    seen, todo = set(), ['README.md', 'index.html']                    # which pages can a visitor reach at all?
+    seen, todo = set(), ['README.md', 'site/index.html']                    # which pages can a visitor reach at all?
     while todo:
         f = todo.pop()
         if f in seen or f not in files:
@@ -693,8 +698,8 @@ def check_mermaid(F):
 
 # ---------------------------------------------------------------- 8 basics
 def check_basics(F):
-    for f, why in (('.nojekyll', 'without it GitHub Pages hides some files'), ('LICENSE', 'without it nobody may use the project'), ('README.md', 'the front page'), ('START_HERE.md', 'the way in'),
-                   ('SAFETY.md', 'the warnings'), ('index.html', 'the website'), ('.gitignore', 'keeps private files out')):
+    for f, why in (('LICENSE', 'without it nobody may use the project'), ('README.md', 'the front page'), ('START_HERE.md', 'the way in'),
+                   ('SAFETY.md', 'the warnings'), ('site/index.html', 'the website'), ('site/build.py', 'builds the website'), ('.gitignore', 'keeps private files out')):
         if f not in F:
             say('REPAIR', 'basics', f, 0, 'is missing: ' + why)
     if 'README.md' in F and not any(to.split('#')[0].lstrip('./') == 'START_HERE.md' for to, _ in md_links(bare(text('README.md')))):

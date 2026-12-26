@@ -1,0 +1,403 @@
+{
+ "title": "Bar glued into a slot of a plate, 100 N sideways",
+ "note": "Calculated, not measured. Linear statics: small movement, no plastic flow, no contact.",
+ "units": "mm, N, MPa, g, mJ",
+ "bodies": {
+  "Plate": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: docs/studies/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 50.64,
+   "volume_mm3": 18757.1,
+   "cad_volume_mm3": 18757.1
+  },
+  "Bar": {
+   "material": {
+    "name": "Aluminium 6061-T6",
+    "E": 69000.0,
+    "nu": 0.33,
+    "rho_g_cm3": 2.7,
+    "load": "short",
+    "allowed_MPa": 130.0,
+    "source": "E and allowed stress: docs/studies/assumptions.md, section 7. nu and yield 276: usual handbook values for 6061-T6"
+   },
+   "mass_g": 9.321,
+   "volume_mm3": 3452.4,
+   "cad_volume_mm3": 3452.4
+  }
+ },
+ "supports": [
+  {
+   "name": "plate stands on its lower face",
+   "kind": "fix",
+   "area_mm2": 2400.0,
+   "where": "Plane(z=0)"
+  }
+ ],
+ "loads": [
+  {
+   "name": "push",
+   "case": "load",
+   "kind": "remote",
+   "F_N": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "where": "Plane(z=50)"
+  }
+ ],
+ "near_mm": 3.0,
+ "meshes": [
+  {
+   "elements": 5498,
+   "unknowns": 25455,
+   "size_mm": 3.0,
+   "seconds": 1.26,
+   "straightened": 0
+  },
+  {
+   "elements": 19411,
+   "unknowns": 86295,
+   "size_mm": 3.0,
+   "seconds": 4.87,
+   "straightened": 0
+  }
+ ],
+ "contact": {},
+ "filled_holes": {},
+ "bonded_over_a_gap": {
+  "glue": {
+   "area_mm2": 263.9,
+   "of_mm2": 263.9
+  }
+ },
+ "cases": {
+  "load": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 27.7,
+      "at": [
+       6.0,
+       -1.26,
+       10.7
+      ],
+      "body": "Bar"
+     },
+     {
+      "value": 27.58,
+      "at": [
+       -6.0,
+       1.08,
+       10.42
+      ],
+      "body": "Bar"
+     },
+     {
+      "value": 19.27,
+      "at": [
+       6.0,
+       2.03,
+       22.28
+      ],
+      "body": "Bar"
+     },
+     {
+      "value": 19.12,
+      "at": [
+       -6.0,
+       -3.0,
+       22.49
+      ],
+      "body": "Bar"
+     }
+    ],
+    "support": [
+     {
+      "value": 6.685,
+      "at": [
+       4.45,
+       -0.14,
+       2.81
+      ],
+      "body": "Bar"
+     },
+     {
+      "value": 4.153,
+      "at": [
+       -7.43,
+       -1.94,
+       2.76
+      ],
+      "body": "Plate"
+     },
+     {
+      "value": 0.7105,
+      "at": [
+       -4.33,
+       9.47,
+       0.0
+      ],
+      "body": "Plate"
+     },
+     {
+      "value": 0.5207,
+      "at": [
+       15.91,
+       -2.35,
+       0.0
+      ],
+      "body": "Plate"
+     }
+    ],
+    "corner": [
+     {
+      "value": 37.47,
+      "at": [
+       6.05,
+       -1.68,
+       7.28
+      ],
+      "body": "Plate"
+     },
+     {
+      "value": 34.65,
+      "at": [
+       -6.0,
+       3.0,
+       8.17
+      ],
+      "body": "Bar"
+     }
+    ]
+   },
+   "used": {
+    "von Mises": {
+     "free": [
+      {
+       "share": 0.213,
+       "MPa": 27.7,
+       "allowed_MPa": 130.0,
+       "at": [
+        6.0,
+        -1.26,
+        10.7
+       ],
+       "body": "Bar",
+       "rim": true
+      },
+      {
+       "share": 0.2121,
+       "MPa": 27.58,
+       "allowed_MPa": 130.0,
+       "at": [
+        -6.0,
+        1.08,
+        10.42
+       ],
+       "body": "Bar",
+       "rim": true
+      },
+      {
+       "share": 0.1482,
+       "MPa": 19.27,
+       "allowed_MPa": 130.0,
+       "at": [
+        6.0,
+        2.03,
+        22.28
+       ],
+       "body": "Bar",
+       "rim": false
+      }
+     ],
+     "support": [
+      {
+       "share": 0.05143,
+       "MPa": 6.685,
+       "allowed_MPa": 130.0,
+       "at": [
+        4.45,
+        -0.14,
+        2.81
+       ],
+       "body": "Bar",
+       "rim": false
+      },
+      {
+       "share": 0.03194,
+       "MPa": 4.153,
+       "allowed_MPa": 130.0,
+       "at": [
+        -7.43,
+        -1.94,
+        2.76
+       ],
+       "body": "Plate",
+       "rim": false
+      },
+      {
+       "share": 0.005466,
+       "MPa": 0.7105,
+       "allowed_MPa": 130.0,
+       "at": [
+        -4.33,
+        9.47,
+        0.0
+       ],
+       "body": "Plate",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.2882,
+       "MPa": 37.47,
+       "allowed_MPa": 130.0,
+       "at": [
+        6.05,
+        -1.68,
+        7.28
+       ],
+       "body": "Plate",
+       "rim": false
+      },
+      {
+       "share": 0.2665,
+       "MPa": 34.65,
+       "allowed_MPa": 130.0,
+       "at": [
+        -6.0,
+        3.0,
+        8.17
+       ],
+       "body": "Bar",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {},
+   "largest_free_MPa": {
+    "Plate": 3.367,
+    "Bar": 27.7
+   },
+   "largest_displacement_mm": {
+    "value": 0.05351,
+    "at": [
+     6.0,
+     -2.24,
+     50.0
+    ]
+   },
+   "strain_energy_mJ": 2.623,
+   "stiffness": {
+    "push": {
+     "force_N": 100.0,
+     "moves_mm": 0.05245,
+     "N_per_mm": 1906.0
+    }
+   },
+   "reactions": {
+    "supports": {
+     "plate stands on its lower face": {
+      "F_N": [
+       -100.0,
+       -0.0,
+       0.0
+      ],
+      "M_Nmm": [
+       -0.1,
+       -5016.62,
+       -0.34
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "load_sum_N": [
+     100.0,
+     0.0,
+     0.0
+    ],
+    "support_sum_N": [
+     -100.0,
+     0.0,
+     -0.0
+    ],
+    "rest_N": 8.7e-11,
+    "rest_moment_Nmm": 17.0
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 27.45,
+     "finer": 27.7,
+     "change_percent": 0.9
+    },
+    "von Mises max, support": {
+     "first": 7.002,
+     "finer": 6.685,
+     "change_percent": -4.53
+    },
+    "von Mises max, corner": {
+     "first": 31.42,
+     "finer": 37.47,
+     "change_percent": 16.15
+    },
+    "used strength, von Mises": {
+     "first": 0.2112,
+     "finer": 0.213,
+     "change_percent": 0.85
+    },
+    "largest displacement": {
+     "first": 0.05264,
+     "finer": 0.05351,
+     "change_percent": 1.63
+    },
+    "strain energy": {
+     "first": 2.581,
+     "finer": 2.623,
+     "change_percent": 1.6
+    }
+   },
+   "verdict": {
+    "judged_by": "von Mises",
+    "found_MPa": 27.7,
+    "allowed_MPa": 130.0,
+    "margin": 4.69,
+    "at": [
+     6.0,
+     -1.26,
+     10.7
+    ],
+    "body": "Bar",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 9.96,
+    "mesh_change_percent": 0.85,
+    "mesh_ok": true
+   }
+  }
+ },
+ "warnings": []
+}

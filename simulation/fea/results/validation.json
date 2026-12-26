@@ -728,10 +728,10 @@
  {
   "group": "cad",
   "case": "Motor Plate, volume of the mesh",
-  "ours": 9024.9,
-  "reference": 9022.4,
+  "ours": 6709.2,
+  "reference": 6709.1,
   "unit": "mm3",
-  "diff_percent": 0.03,
+  "diff_percent": 0.0,
   "limit_percent": 0.1,
   "ok": true,
   "source": "exact OpenCascade solid"
@@ -739,10 +739,10 @@
  {
   "group": "cad",
   "case": "Motor Plate, volume with small chamfers and text left out",
-  "ours": 9022.4,
-  "reference": 8970.8,
+  "ours": 6709.1,
+  "reference": 6709.1,
   "unit": "mm3",
-  "diff_percent": 0.58,
+  "diff_percent": 0.0,
   "limit_percent": 1,
   "ok": true,
   "source": "exact OpenCascade solid as drawn"
@@ -750,21 +750,21 @@
  {
   "group": "cad",
   "case": "Motor Plate, length of the box diagonal",
-  "ours": 76.531,
-  "reference": 76.531,
+  "ours": 92.407,
+  "reference": 92.407,
   "unit": "mm",
-  "diff_percent": -0.0,
+  "diff_percent": 0.0,
   "limit_percent": 0.01,
   "ok": true,
   "source": "exact OpenCascade solid as drawn"
  },
  {
   "group": "cad",
-  "case": "Motor Plate, worst of 28 faces chosen with the text from \"fea.py faces\": area",
-  "ours": 0.99304,
+  "case": "Motor Plate, worst of 55 faces chosen with the text from \"fea.py faces\": area",
+  "ours": 0.99682,
   "reference": 1.0,
   "unit": "share",
-  "diff_percent": -0.7,
+  "diff_percent": -0.32,
   "limit_percent": 3,
   "ok": true,
   "source": "exact OpenCascade solid"

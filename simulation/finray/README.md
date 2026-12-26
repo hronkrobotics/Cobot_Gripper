@@ -81,7 +81,7 @@ Both codes use the same width factor, so comparing them does not test it.
 
 1. **Scan** (`soft_scan.csv`). 1,024 random designs over ten factors: front wall 1.3 to 2.9 mm, back wall 1.3 to 3.4, ribs 0.8 to 1.7, rib count 0 to 7, rib angle -35 to 35 deg, base width 18 to 28, tip width 5 to 12, length 70 to 100, shell height 20 to 80, hollow 0 to 5 mm. 319 cannot be built, 705 were solved, only 230 carry 50 N without a folding wall.
 2. **Search** (`soft_zoom.csv`). From the best ones step by step to better neighbors, separately for 0 to 5 ribs, only with walls that are whole numbers of 0.42 mm lines: 1,790 designs.
-3. **Score.** Nine marks between 0 and 1 (wrap, contact length, pull-out, tip and middle deflection, strain, sideways stiffness, push down on the tip, plastic), multiplied and averaged. A design that folds below 50 N gets 0. The limits of the marks are a judgement, see `GOALS` in `doe_soft.py`.
+3. **Score.** Nine marks between 0 and 1 (wrap, contact length, pull-out, tip and middle deflection, strain, sideways stiffness, push down on the tip, plastic), multiplied and averaged. A design that folds below 50 N gets 0. The limits of the marks are a judgment, see `GOALS` in `doe_soft.py`.
 4. **Finalists** (`soft_robust.csv`). The best four per rib count that leave room for the sensor pocket, 23 designs, again with softer, stiffer and bent material, TPU 95A and other friction.
 5. **Bars** (`soft_sizes.csv`, `soft_heights.csv`). The finalists hold bars of 10 to 80 mm, and bars at all heights.
 
@@ -235,7 +235,7 @@ Under a long hold PET-CF creeps and the deflection about doubles. Near 50 °C th
 ## What this does not prove
 
 - **Nothing was printed or gripped.** This is a calculation.
-- **Friction is a guess.** No friction value for PEBA was found. 0.3 is a judgement for hard plastic, published TPU 95A values run from 0.2 on cardboard to 0.8 on steel. Pull-out goes up and down with it.
+- **Friction is a guess.** No friction value for PEBA was found. 0.3 is a judgment for hard plastic, published TPU 95A values run from 0.2 on cardboard to 0.8 on steel. Pull-out goes up and down with it.
 - **Stiffness of printed PEBA 90A** comes from data sheets (71 to 100 MPa), not from a printed strip.
 - **The study ran with a wall 4 to 5 % too stiff** (width factor, see Method). A new run with the right factor was started and stopped after 200 of 1,025 designs to save time. The finalists were compared at E 50, 75 and 110 MPa, a far wider range, so we do not expect another pick, but this was not run.
 - **Time and wear.** Creep, fatigue, heat, layer strength and wear are not in the model.

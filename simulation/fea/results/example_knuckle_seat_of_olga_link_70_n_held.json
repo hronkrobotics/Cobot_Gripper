@@ -1,0 +1,596 @@
+{
+ "title": "Knuckle Seat of OLGA Link, 70 N held",
+ "note": "Calculated, not measured. Linear statics: small movement, no plastic flow, no contact.",
+ "units": "mm, N, MPa, g, mJ",
+ "bodies": {
+  "Knuckle": {
+   "material": {
+    "name": "PET-CF, printed",
+    "E": 1750.0,
+    "nu": 0.35,
+    "rho_g_cm3": 1.3100000000000003,
+    "load": "held",
+    "allowed_MPa": 10.0,
+    "source": "E, Ez, along and across: docs/studies/assumptions.md, section 7. nuz 0.30, Gz 700 and the warm row: judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. Warm: half of held, because the plastic gets soft from about 75 C. Yield: material table in mechanical/cadkit/asm_fusion.py",
+    "allowed_across_layers_MPa": 5.0,
+    "layers_across": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "E_across_layers": 1000.0,
+    "G_across_layers": 350.0,
+    "nu_across": 0.3
+   },
+   "mass_g": 16.41,
+   "volume_mm3": 12530.4,
+   "cad_volume_mm3": 12533.7
+  }
+ },
+ "supports": [
+  {
+   "name": "driver pin",
+   "kind": "cyl",
+   "area_mm2": 419.6,
+   "where": "Cyl('y', at=(10.4, -10.8), r=2.52)"
+  },
+  {
+   "name": "follower pin",
+   "kind": "cyl",
+   "area_mm2": 419.6,
+   "where": "Cyl('y', at=(30.4, -14.0), r=2.52)"
+  }
+ ],
+ "loads": [
+  {
+   "name": "grip at the pad",
+   "case": "load",
+   "kind": "remote",
+   "F_N": [
+    70.0,
+    0.0,
+    0.0
+   ],
+   "M_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "where": "Plane(z=0, side=+1)"
+  }
+ ],
+ "near_mm": 4.0,
+ "meshes": [
+  {
+   "elements": 5462,
+   "unknowns": 28626,
+   "size_mm": 4.0,
+   "seconds": 1.38,
+   "straightened": 443
+  },
+  {
+   "elements": 29133,
+   "unknowns": 136341,
+   "size_mm": 4.0,
+   "seconds": 8.07,
+   "straightened": 254
+  }
+ ],
+ "contact": {},
+ "filled_holes": {},
+ "bonded_over_a_gap": {},
+ "cases": {
+  "load": {
+   "von_mises_MPa": {
+    "free": [
+     {
+      "value": 2.31,
+      "at": [
+       24.99,
+       5.35,
+       -6.07
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 1.325,
+      "at": [
+       12.5,
+       -3.38,
+       0.0
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 1.055,
+      "at": [
+       27.54,
+       -13.0,
+       -7.49
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 0.9198,
+      "at": [
+       10.64,
+       -13.0,
+       -17.34
+      ],
+      "body": "Knuckle"
+     }
+    ],
+    "support": [
+     {
+      "value": 2.599,
+      "at": [
+       29.35,
+       12.54,
+       -11.71
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 2.46,
+      "at": [
+       29.84,
+       -13.0,
+       -11.54
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 2.019,
+      "at": [
+       9.84,
+       -13.0,
+       -8.34
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 1.854,
+      "at": [
+       10.37,
+       12.56,
+       -8.28
+      ],
+      "body": "Knuckle"
+     }
+    ],
+    "corner": [
+     {
+      "value": 2.077,
+      "at": [
+       24.97,
+       5.94,
+       -6.05
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 1.344,
+      "at": [
+       25.22,
+       -10.07,
+       -7.54
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 1.192,
+      "at": [
+       13.69,
+       13.1,
+       -17.65
+      ],
+      "body": "Knuckle"
+     },
+     {
+      "value": 0.8983,
+      "at": [
+       11.55,
+       12.95,
+       0.0
+      ],
+      "body": "Knuckle"
+     }
+    ]
+   },
+   "used": {
+    "along layers": {
+     "free": [
+      {
+       "share": 0.2512,
+       "MPa": 2.512,
+       "allowed_MPa": 10.0,
+       "at": [
+        24.99,
+        5.35,
+        -6.07
+       ],
+       "body": "Knuckle",
+       "rim": true
+      },
+      {
+       "share": 0.1297,
+       "MPa": 1.297,
+       "allowed_MPa": 10.0,
+       "at": [
+        12.5,
+        -3.38,
+        0.0
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.1055,
+       "MPa": 1.055,
+       "allowed_MPa": 10.0,
+       "at": [
+        27.54,
+        -13.0,
+        -7.49
+       ],
+       "body": "Knuckle",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.2573,
+       "MPa": 2.573,
+       "allowed_MPa": 10.0,
+       "at": [
+        29.35,
+        12.54,
+        -11.71
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.2462,
+       "MPa": 2.462,
+       "allowed_MPa": 10.0,
+       "at": [
+        29.84,
+        -13.0,
+        -11.54
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.2059,
+       "MPa": 2.059,
+       "allowed_MPa": 10.0,
+       "at": [
+        9.84,
+        -13.0,
+        -8.34
+       ],
+       "body": "Knuckle",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.2275,
+       "MPa": 2.275,
+       "allowed_MPa": 10.0,
+       "at": [
+        24.97,
+        5.94,
+        -6.05
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.1319,
+       "MPa": 1.319,
+       "allowed_MPa": 10.0,
+       "at": [
+        25.22,
+        -10.07,
+        -7.54
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.1183,
+       "MPa": 1.183,
+       "allowed_MPa": 10.0,
+       "at": [
+        13.69,
+        13.1,
+        -17.65
+       ],
+       "body": "Knuckle",
+       "rim": false
+      }
+     ]
+    },
+    "across layers": {
+     "free": [
+      {
+       "share": 0.136,
+       "MPa": 0.6801,
+       "allowed_MPa": 5.0,
+       "at": [
+        15.29,
+        2.86,
+        0.0
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.07287,
+       "MPa": 0.3643,
+       "allowed_MPa": 5.0,
+       "at": [
+        14.6,
+        -8.11,
+        -17.74
+       ],
+       "body": "Knuckle",
+       "rim": true
+      },
+      {
+       "share": 0.07213,
+       "MPa": 0.3606,
+       "allowed_MPa": 5.0,
+       "at": [
+        14.67,
+        8.48,
+        -17.75
+       ],
+       "body": "Knuckle",
+       "rim": true
+      }
+     ],
+     "support": [
+      {
+       "share": 0.1092,
+       "MPa": 0.5462,
+       "allowed_MPa": 5.0,
+       "at": [
+        25.4,
+        -9.5,
+        -11.53
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.1077,
+       "MPa": 0.5384,
+       "allowed_MPa": 5.0,
+       "at": [
+        25.4,
+        9.5,
+        -9.91
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.08535,
+       "MPa": 0.4267,
+       "allowed_MPa": 5.0,
+       "at": [
+        9.84,
+        -13.0,
+        -8.34
+       ],
+       "body": "Knuckle",
+       "rim": false
+      }
+     ],
+     "corner": [
+      {
+       "share": 0.1156,
+       "MPa": 0.5778,
+       "allowed_MPa": 5.0,
+       "at": [
+        22.0,
+        -9.5,
+        -5.6
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.1146,
+       "MPa": 0.5731,
+       "allowed_MPa": 5.0,
+       "at": [
+        25.4,
+        9.5,
+        -8.22
+       ],
+       "body": "Knuckle",
+       "rim": false
+      },
+      {
+       "share": 0.04809,
+       "MPa": 0.2405,
+       "allowed_MPa": 5.0,
+       "at": [
+        12.29,
+        10.04,
+        -17.51
+       ],
+       "body": "Knuckle",
+       "rim": false
+      }
+     ]
+    }
+   },
+   "probes": {
+    "finger seat": {
+     "centre": [
+      16.585,
+      0.262,
+      -0.0
+     ],
+     "u_mm": [
+      0.009917,
+      -1.182e-05,
+      9.919e-05
+     ],
+     "u_total_mm": 0.009918,
+     "turn_deg": [
+      0.0001705,
+      0.03648,
+      0.0006152
+     ],
+     "von_mises_max_MPa": 1.74
+    }
+   },
+   "largest_free_MPa": {
+    "Knuckle": 2.31
+   },
+   "largest_displacement_mm": {
+    "value": 0.02008,
+    "at": [
+     2.28,
+     -0.33,
+     -0.31
+    ]
+   },
+   "strain_energy_mJ": 1.239,
+   "stiffness": {
+    "grip at the pad": {
+     "force_N": 70.0,
+     "moves_mm": 0.03539,
+     "N_per_mm": 1978.0
+    }
+   },
+   "reactions": {
+    "supports": {
+     "driver pin": {
+      "F_N": [
+       -28.07,
+       0.0,
+       -184.509
+      ],
+      "M_Nmm": [
+       3.14,
+       0.0,
+       -9.58
+      ],
+      "about": [
+       10.4,
+       0.25,
+       -10.8
+      ]
+     },
+     "follower pin": {
+      "F_N": [
+       -41.93,
+       -0.0,
+       184.509
+      ],
+      "M_Nmm": [
+       -3.14,
+       -0.0,
+       -7.92
+      ],
+      "about": [
+       30.4,
+       0.25,
+       -14.0
+      ]
+     }
+    },
+    "load_sum_N": [
+     70.0,
+     0.0,
+     -0.0
+    ],
+    "support_sum_N": [
+     -70.0,
+     0.0,
+     0.0
+    ],
+    "rest_N": 4.5e-12,
+    "rest_moment_Nmm": 3.7e-11
+   },
+   "convergence": {
+    "von Mises max, free": {
+     "first": 2.322,
+     "finer": 2.31,
+     "change_percent": -0.52
+    },
+    "von Mises max, support": {
+     "first": 2.311,
+     "finer": 2.599,
+     "change_percent": 11.08
+    },
+    "von Mises max, corner": {
+     "first": 2.096,
+     "finer": 2.077,
+     "change_percent": -0.91
+    },
+    "used strength, along layers": {
+     "first": 0.2554,
+     "finer": 0.2512,
+     "change_percent": -1.64
+    },
+    "used strength, across layers": {
+     "first": 0.1219,
+     "finer": 0.136,
+     "change_percent": 10.37
+    },
+    "largest displacement": {
+     "first": 0.01986,
+     "finer": 0.02008,
+     "change_percent": 1.1
+    },
+    "strain energy": {
+     "first": 1.225,
+     "finer": 1.239,
+     "change_percent": 1.13
+    },
+    "finger seat: movement": {
+     "first": 0.009801,
+     "finer": 0.009918,
+     "change_percent": 1.18
+    },
+    "finger seat: stress": {
+     "first": 1.547,
+     "finer": 1.74,
+     "change_percent": 11.09
+    }
+   },
+   "verdict": {
+    "judged_by": "along layers",
+    "found_MPa": 2.512,
+    "allowed_MPa": 10.0,
+    "margin": 3.98,
+    "at": [
+     24.99,
+     5.35,
+     -6.07
+    ],
+    "body": "Knuckle",
+    "ok": true,
+    "rim": "the largest value lies at the rim of the zone around a support or sharp corner, the stress still rises toward it",
+    "yield_margin": 17.3,
+    "mesh_change_percent": -1.64,
+    "mesh_ok": true
+   }
+  }
+ },
+ "warnings": []
+}

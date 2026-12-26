@@ -1,6 +1,6 @@
 # Tools
 
-What to run after you change the CAD, so that print files, prices, software, pictures and texts fit together again.
+What to run after you change the CAD, so that print files, prices, software, pictures, reports, website and texts fit together again.
 
 > **Status: designed, not built, not tested.** All numbers that these scripts handle are calculated.
 
@@ -20,7 +20,8 @@ flowchart LR
   bom --> texts[Numbers in the texts]
   expect --> texts
   sim --> texts
-  texts --> web[Pictures and website]
+  texts --> results[Results and reports]
+  results --> web[Website]
 ```
 
 An arrow means: the right box reads files that the left box writes. One path makes the files for building, the other one updates the software, the simulation and the test values. Both meet in the texts.
@@ -43,11 +44,14 @@ Run the commands in the main folder of the repository, from top to bottom. Where
 | 12 | `python mechanical/cadkit/build_guide.py link` | not measured, plan 5 to 10 min | `BUILD.md`, its pictures, and the tables in the print and metal pages |
 | 13 | `python tools/text_numbers.py` | 2 min | Puts the new numbers into all pages and into the website data |
 | 14 | `python tools/pictures.py` | 15 s per picture | The pictures in `docs/img` |
-| after each new result | `python tools/results.py` | under 1 min | All pages and charts in [Results](../docs/results/README.md), from the result files. It starts no simulation and needs only numpy and matplotlib. With `--check` it changes nothing and says which page is older than its data |
-| 15 | `python site/tools/export_site_data.py`<br>`node site/tools/stills.mjs`<br>`python site/tools/stamp.py` | 3 min together | 3D models, pictures and texts of the website |
-| 16 | `python tools/check_repo.py` | 40 s | Says whether you can publish |
+| 15 | `python tools/results.py` | under 1 min | All pages and charts in [Results](../docs/results/README.md), from the result files. Also run it after each new result. It starts no simulation. With `--check` it changes nothing and says which page is older than its data |
+| 16 | `python site/tools/export_site_data.py` | not measured | 3D models, part lists and step texts of the website |
+| 17 | `python tools/renders.py`<br>`python tools/hero_film.py run`, then `frames`, `film` and `stills` | not measured, many pictures | Large pictures and the picking film of the website and the report. Only when the look of a hand or the picking runs changed |
+| 18 | `python docs/report/fig/report_figures.py`<br>`python tools/report.py` | not measured | The [report](../docs/report/OLGA_report.pdf) and the [data book](../docs/report/OLGA_data_book.pdf), as PDF |
+| 19 | `python site/build.py --check` | not measured | Puts the website together in `site/_site` and looks for dead links. It goes online by hand, see the [website page](../site/README.md) |
+| 20 | `python tools/check_repo.py` | 40 s | Says whether you can publish |
 
-<!-- source: timed on one Windows PC in December 2026: steps 1 and 6 for OLGA Rail, step 2 without --json, step 4 for OLGA Link, steps 7, 8, 9, 11 and 13 with --check, step 16. Upper limit of step 4: mechanical/cadkit/DRAWINGS.md. Step 5: mechanical/cadkit/PRINTING.md. Step 10: simulation/mujoco/README.md. Step 14: tools/pictures.py. Step 15: site/README.md. Step 12: about 15 s per picture, 13 and 24 pictures -->
+<!-- source: timed on one Windows PC in December 2026: steps 1 and 6 for OLGA Rail, step 2 without --json, step 4 for OLGA Link, steps 7, 8, 9, 11 and 13 with --check, step 20. Upper limit of step 4: mechanical/cadkit/DRAWINGS.md. Step 5: mechanical/cadkit/PRINTING.md. Step 10: simulation/mujoco/README.md. Step 14: tools/pictures.py. Step 12: about 15 s per picture, 13 and 24 pictures -->
 
 The times are from one PC. A busy PC can need several times longer.
 
@@ -75,8 +79,10 @@ Each script reads files that an earlier one has written. If you skip a step, the
 | `build_guide.py` | `table.py`, `steps.json`, `bom/olga.json`, `parts.csv`, `machining.csv` | `BUILD.md`, `guide/` |
 | `text_numbers.py` | `calc.py`, `parts.csv`, `bom/olga.json`, `tests/expected.json`, `numbers_*.json` of the simulations | `tools/numbers.json`, all pages, `site/data/facts.json` |
 | `pictures.py` | the CAD, `docs/img/pictures*.json` | `docs/img/` |
+| `results.py` | the result files of the calculations, simulations and tolerances | `docs/results/`, `site/data/results.json` |
 | `export_site_data.py` | `table.py`, `steps.json` | `site/models/`, `site/data/` |
-| `stamp.py` | `tools/numbers.json`, `site/data/`, `bom/olga.json`, the pictures | `index.html` |
+| `report.py` | `tools/numbers.json`, `docs/results/`, `docs/report/*.tex` | the two PDF files in `docs/report/` |
+| `site/build.py` | the pages in `site/`, `tools/numbers.json`, the `.md` files, the PDF files | `site/_site/` |
 
 `build_guide.py` writes `BUILD.md` new, so it must run before `text_numbers.py`. The other way round, old numbers from `guide_start.md` could come back.
 
@@ -93,8 +99,10 @@ You do not need all of it. Steps 1 to 4, 6 to 8 and 13 need only the first two l
 | Step 10 | `pip install -r simulation/mujoco/requirements.txt` |
 | Strength runs | `pip install -r simulation/fea/requirements.txt` |
 | Steps 12 and 14 | A second Python, version 3.13, with `bpy`, which is Blender as a Python package. Put its path into the environment variable `BPY_PYTHON`. See the top of [photo.py](../mechanical/cadkit/photo.py) |
-| Step 15 | Node 22, and Edge or Chrome |
-| Step 16 | git |
+| Step 15 | `pip install numpy matplotlib` |
+| Step 17 | The Python of the picking simulation, `imageio-ffmpeg`, and the second Python of steps 12 and 14 |
+| Step 18 | numpy, matplotlib and LaTeX with `pdflatex`, for example MiKTeX |
+| Step 20 | git |
 
 An environment variable is a setting that you give to a program before you start it.
 
@@ -102,7 +110,7 @@ An environment variable is a setting that you give to a program before you start
 
 Do not type a number of the hand into a page. Write a mark, and `text_numbers.py` fills it in:
 
-    The hand weighs <!--=link.mass_kg-->1.27<!--/--> kg.
+    The hand weighs <!--=link.mass_kg-->1.29<!--/--> kg.
 
 GitHub shows only the number. `python tools/text_numbers.py --list grip` shows all marks with the word "grip", their values and where they come from. A question mark on a page means that the number is not calculated yet.
 

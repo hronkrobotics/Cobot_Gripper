@@ -1,7 +1,8 @@
 """Picking parts out of a bin with a simulated robot arm.
 
-A result counts only when all folders of a record have the last seeds and all runs, and when bin and parts were not changed since. See last_run().
-The folders: results/<hand>/<container>/ with the fingers of 62 mm, results/<hand>_80/<container>/ with the fingers of 80 mm.
+Two sets of runs. The 40 runs of 25 December, seeds 360 to 399, in results/<hand>/<container>/: made before the last change of the hands and of the picking
+program, so their state is EARLIER. And the short trial of a program that may lean the hand, in results/trial_leaning/: state TRIAL. See its README.md.
+The full run with the final parts was planned and never made: not_run() lists it. When it is there, its seeds are PLANNED and its state is final by itself.
 """
 import collections
 import hashlib
@@ -10,15 +11,15 @@ import os
 
 import numpy as np
 
-from .core import OLDER, Campaign, Chart, HAND, listed, load, path, signed
+from .core import EARLIER, OLDER, TRIAL, Campaign, Chart, HAND, listed, load, path, signed
 
 M = 'simulation/mujoco/'
 R = M + 'results/'
-FINAL_SEEDS, RUNS = '420 to 459', 40                                   # the plan of the final run. RESULT_SEEDS in simulation/mujoco/batch.py must be the same
+SEEDS, PLANNED, RUNS = '360 to 399', '420 to 459', 40                 # the runs that exist, the seeds of the run that was planned, runs for each hand and container
 HANDS = ('link', 'rail')
-BINS = ('shallow', 'deep', 'box300', 'box400')
-LONG = ('box400', 'deep')                                              # containers of the runs with 80 mm fingers
-PLAN = {'box300': ((300, 200, 120), 1), 'box400': ((400, 300, 120), 2)}   # outside size and sets of 12 parts, as planned. Used until config/scene.json knows these containers
+BINS = ('shallow', 'deep')
+TRY = ('shallow', 'deep', 'box300', 'box400')                          # containers of the short trial
+PLAN = {'box300': ((300, 200, 120), 1), 'box400': ((400, 300, 120), 2)}   # outside size and sets of 12 parts of the two boxes. Only the program of the short trial knows them
 SAID = dict(shallow='low bin', deep='deep bin', box300='small box', box400='large box')
 SHORT = dict(shallow='low bin', deep='deep bin', box300='300 x 200', box400='400 x 300', tray='tray')
 
@@ -45,12 +46,12 @@ def low(t):
     return t[0].lower() + t[1:]
 
 
-def folders(h, bins, long=()):
-    return [f'{R}{h}/{b}/' for b in bins] + [f'{R}{h}_80/{b}/' for b in long]
+def folders(h, bins):
+    return [f'{R}{h}/{b}/' for b in bins]
 
 
-def files(h, names, bins=BINS, long=()):
-    return [f + n for f in folders(h, bins, long) for n in ('summary.json', 'inputs.json') + names]
+def files(h, names, bins=BINS):
+    return [f + n for f in folders(h, bins) for n in ('summary.json', 'inputs.json') + names]
 
 
 # ================================================================ is it the final run?
@@ -59,7 +60,7 @@ def fault(folder):
     if not os.path.exists(path(folder + 'summary.json')):
         return 'not there yet'
     s = load(folder + 'summary.json')
-    if s['seeds'] != FINAL_SEEDS:
+    if s['seeds'] != PLANNED:
         return f'seeds {s["seeds"]}'
     if s['runs'] != RUNS:
         return f'only {s["runs"]} runs'
@@ -73,39 +74,37 @@ def fault(folder):
 
 def last_run(c, h):
     q = {fault(os.path.dirname(f) + '/') for f in c.data[h] if f.endswith('summary.json')} - {''}
-    return (OLDER, f'Not the final run ({listed(sorted(q))}). The final run has seeds {FINAL_SEEDS}.') if q else ''
-
-
-def waiting(hands, bins, long=()):
-    """the reason when files are missing"""
-    q = [f for h in hands for f in folders(h, bins, long)]
-    n = sum(not fault(f) for f in q)
-    return f'The final run is not complete: {n} of {len(q)} folders are there.' + (' Folders from before belong to older versions of the hands and do not count.' if any(fault(f).startswith('seeds') for f in q) else '')
+    return (EARLIER, f'Run of 25 December 2026, {listed(sorted(q))}. The hands and the picking program changed after it.', '2026-12-25') if q else ''
 
 
 COMMON = 'Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most'
+STRAIGHT = 'The hand always comes straight from above'
 TITLE = 'Picking parts'
 INTRO = f"""
-Can the hand take parts out of a container? A simulated robot arm (CR3) with the hand picks mixed parts from one container and puts them into another one. Every run has a number, the seed. It decides how the parts fall. The final run uses seeds that nobody looked at while we changed the hand and the robot program.
-""" + (f"""
-**Final run still to do.** So there is no number on this page yet. This is what will run:
+Can the hand take parts out of a container? A simulated robot arm (CR3) with the hand picks mixed parts from one container and puts them into another one. Every run has a number, the seed. It decides how the parts fall.
 
-| | |
-|---|---|
-| Hands | OLGA Link and OLGA Rail, the same seeds for both |
-| Runs | {RUNS} for each hand and each container, seeds {FINAL_SEEDS} |
-| Parts | 12 mixed parts, from 20 g to 700 g: cubes, bars, tubes, a bottle, a carton. In the largest box all of them twice, so 24 |
-| Containers | {'; '.join(low(name(b)) for b in BINS)} |
-| Fingers | hard fingers of 62 mm everywhere. The ones of 80 mm in the largest box and in the deep bin |
-| New | the hand may lean by up to 35° when it cannot reach a part straight from above |
-| Small parts | OLGA Rail also picks 12 small parts from a flat tray |
-| Settings | {COMMON[0].lower() + COMMON[1:]} |
-""" if any(fault(f) for h in HANDS for f in folders(h, BINS, LONG)) else '')
+There are two sets of numbers, and they cannot be compared with each other, because the piles are not the same:
+
+| | Runs of 25 December | Short trial |
+|---|---|---|
+| Hands | earlier parts of both hands | the parts of 25 December, 13:34, also earlier ones |
+| Picking program | comes straight from above | may also lean the hand by up to 35° |
+| Runs | {RUNS} for each hand and bin, seeds {SEEDS} | 16 for each line, seeds 400 to 415. The program was tuned on the first eight |
+| Good for | how many parts to expect in the two bins, straight from above | whether leaning helps |
+
+## Not run yet
+
+- The full run with the final parts and the leaning hand: {RUNS} fresh piles for each hand and container, seeds {PLANNED}.
+- The tray with the final parts of OLGA Rail.
+- Any run with the camera on the hand, or with a cable along the arm.
+
+Nothing was picked with a real hand.
+"""
 
 
 # ================================================================ the data
-def get(c, h, b, n, long=False):
-    return c.get(h, c.data[h].index(f'{R}{h}{"_80" if long else ""}/{b}/{n}'))
+def get(c, h, b, n):
+    return c.get(h, c.data[h].index(f'{R}{h}/{b}/{n}'))
 
 
 def bins_of(c):
@@ -115,7 +114,7 @@ def bins_of(c):
 
 def pairs(c):
     """[(container, hand)], container after container"""
-    return [(b, h) for b in bins_of(c) for h in c.hands()]
+    return [(b, h) for b in bins_of(c) for h in c.hands() if any(f'/{b}/' in f for f in c.data[h])]
 
 
 def shares(c, h, b):
@@ -130,7 +129,8 @@ def moved(c, h, b):
 def first_design(b):
     """the hand of the first design, only when it ran with the same seeds"""
     f = f'{R}first_design/{b}/'
-    return None if fault(f) else load(f + 'summary.json')
+    s = load(f + 'summary.json') if os.path.exists(path(f + 'summary.json')) else {}
+    return s if s.get('seeds') == SEEDS and s['runs'] == RUNS else None
 
 
 def kind(part):
@@ -284,16 +284,16 @@ def bins_table(c):
     return [('All numbers of the chart', ['Container', 'Hand', 'Parts moved', 'Share', '95 % range', 'Empty at the end', 'Pushes to free a part', 'Runs ended by an arm stop'], rows)]
 
 
-SAME = f'Seeds {FINAL_SEEDS}, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-container), with the same settings'
-NO_CAMERA = 'Good for comparing hands, fingers and containers, weak for the exact share. The program knows the place of every part exactly. A real camera makes errors, so a real robot will move fewer parts. '
+SAME = f'Seeds {SEEDS}, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings'
+NO_CAMERA = 'Good for comparing hands, fingers and containers, weak for the exact share. The parts of the hands and the program are older than the hands of today. The program knows the place of every part exactly. A real camera makes errors, so a real robot will move fewer parts. '
 MORE = [('the simulation, its rules and its limits', M + 'README.md')]
-SETTINGS = f'Seeds {FINAL_SEEDS}, the same for both hands. The place, size, mass and friction of the parts change with the seed<br>{COMMON}'
+SETTINGS = f'Seeds {SEEDS}, the same for both hands. The place, size, mass and friction of the parts change with the seed<br>{COMMON}'
 
 
-def record(key, question, names, loaded, bins=BINS, long=(), hands=HANDS, runs=None, settings=SETTINGS, first=None, **k):
+def record(key, question, names, loaded, bins=BINS, hands=HANDS, runs=None, settings=SETTINGS, first=None, **k):
     """first = the files of one container in this order. The website reads the records bin_*: summary.json first, by_part.csv second"""
-    return Campaign(key=key, question=question, data={h: [f + n for f in folders(h, bins, long) for n in first] if first else files(h, names, bins, long) for h in hands}, loaded=loaded, ready=last_run, why_todo=waiting(hands, bins, long), settings=settings, runs=runs or f'{RUNS} for each hand and each container',
-                    command=[f'python {M}run_all.py --gripper {h}' for h in hands], program=f'[run_all.py]({M}run_all.py), physics by MuJoCo', more=MORE, **k)
+    return Campaign(key=key, question=question, data={h: [f + n for f in folders(h, bins) for n in first] if first else files(h, names, bins) for h in hands}, loaded=loaded, ready=last_run, settings=f'{settings}. {STRAIGHT}', runs=runs or f'{RUNS} for each hand and each container',
+                    command=[f'python {M}run_all.py --gripper {h}' for h in hands], program=f'[run_all.py]({M}run_all.py), physics by MuJoCo. The programs of today make new numbers, not these', more=MORE, **k)
 
 
 # ================================================================ 2 one container, kind by kind
@@ -572,53 +572,100 @@ def tray_meaning(c):
     return (f'Small parts of {min(a):g} to {max(a):g} g that lie apart from each other are easy for OLGA Rail: {m["pct"]:.0f} % were moved.' if m['pct'] >= 95 else f'OLGA Rail moved only {m["pct"]:.0f} % of the small parts.') + (f' Not all of these came along: {listed(list(P))}.' if P else ' No kind of part was left behind.') + ' The robot must know the place of the parts exactly, for example from a tray with fixed places.'
 
 
-# ================================================================ 8 longer fingers
-def difference(c, h, b):
-    """parts per run, 80 mm minus 62 mm, seed by seed"""
-    a, z = ({r['seed']: r['own_grip'] for r in get(c, h, b, 'runs.csv', long)} for long in (False, True))
-    return [z[s] - a[s] for s in a if s in z]
+# ================================================================ 8 the short trial: a hand that leans, and longer fingers
+T_ = R + 'trial_leaning/'
 
 
-def compared(c):
-    out = {}
-    for b in LONG:
-        for h in c.hands():
-            d = difference(c, h, b)
-            out[b, h] = np.mean(d), resampled(d), d
-    return out
+def line(c, h, b, finger=62, lean='on'):
+    return next((q for q in c.get(h)['lines'] if (q['hand'], q['container'], q['finger_mm'], q['lean']) == (h, b, finger, lean)), None)
+
+
+def per_run(c, h, b, finger=62, lean='on'):
+    return {q['seed']: q['own_grip'] for q in c.get(h, 1) if (q['hand'], q['container'], q['finger_mm'], q['lean']) == (h, b, finger, lean)}
+
+
+def gain(c, h, b, new, old):
+    """(mean, 95 % range) of the parts per run, new minus old, seed by seed. new, old = (finger, lean)"""
+    a, z = per_run(c, h, b, *old), per_run(c, h, b, *new)
+    d = [z[s] - a[s] for s in a if s in z]
+    return np.mean(d), resampled(d), len(d)
 
 
 def verdict(q):
     return 'more' if q[1][0] > 0 else 'fewer' if q[1][1] < 0 else ''
 
 
+def lean_charts(c):
+    H = c.hands()
+    v = [(name(b), {('off', h): line(c, h, b, 62, 'off')['pct'] for h in H} | {('on', h): line(c, h, b)['pct'] for h in H}) for b in TRY]
+    title = 'A hand that leans takes more parts out'
+    return [Chart('picking_lean', f'{title}. ' + '; '.join(f'{n}: ' + ', '.join(f'{HAND[h]} {q["off", h]:.0f} percent straight, {q["on", h]:.0f} percent leaning' for h in H) for n, q in v) + '.',
+                  lambda T: grid_bars(T, title, 'Share of the parts that were moved, 16 runs each. Fingers of 62 mm.', [('off', 'straight only'), ('on', 'may lean')], v, H, 100))]
+
+
+def lean_meaning(c):
+    H = c.hands()
+    big = max(((b, h) for b in TRY for h in H), key=lambda q: line(c, q[1], q[0])['pct'] - line(c, q[1], q[0], 62, 'off')['pct'])
+    a, z = (line(c, big[1], big[0], 62, x) for x in ('off', 'on'))
+    none = [f'{HAND[h]}, {low(name(b))}' for b in TRY for h in H if not verdict(gain(c, h, b, (62, 'on'), (62, 'off')))]
+    return (f'Leaning the hand helps most where the walls are in the way: {HAND[big[1]]}, {low(name(big[0]))}, went from {a["pct"]:.0f} to {z["pct"]:.0f} % of the parts. '
+            f'In the low bin both hands moved {" and ".join(f"""{line(c, h, "shallow")["pct"]:.0f} %""" for h in H)}. '
+            + (f'No clear change: {listed(none)}. ' if none else '') + f'OLGA Rail stays weak in the deep bin with {line(c, "rail", "deep")["pct"]:.0f} %. The trial is small, and no camera was in the way.')
+
+
+def lean_table(c):
+    rows = []
+    for b in TRY:
+        for h in c.hands():
+            for x in ('off', 'on'):
+                q = line(c, h, b, 62, x)
+                rows.append((name(b), HAND[h], 'may lean' if x == 'on' else 'straight', f'{q["moved"]} of {q["of"]}', f'{q["pct"]:.0f} %', *(f'{q[k]["moved"]} of {q[k]["of"]}' for k in ('tuned_seeds', 'later_seeds')), f'{q["emptied"]} of {q["runs"]}', f'{q["median_pick_s"]:.1f} s', f'{q["grips_that_leaned"]} of {q["of_grips"]}'))
+    diff = [(name(b), HAND[h], signed(g[0], 1), f'{signed(g[1][0], 1)} to {signed(g[1][1], 1)}') for b in TRY for h in c.hands() for g in [gain(c, h, b, (62, 'on'), (62, 'off'))]]
+    return [('All numbers of the chart. The program was tuned on seeds 400 to 407', ['Container', 'Hand', 'Hand comes', 'Parts moved', 'Share', 'Seeds 400 to 407', 'Seeds 408 to 415', 'Empty at the end', 'Middle time of a pick', 'Grips that leaned'], rows),
+            ('Parts per run, leaning minus straight, pile by pile', ['Container', 'Hand', 'Parts per run', '95 % range'], diff)]
+
+
+FAR = ('deep', 'box400')                                               # containers of the trial with 80 mm fingers
+
+
 def long_charts(c):
-    Q = compared(c)
+    Q = {(b, h): gain(c, h, b, (80, 'on'), (62, 'on')) for b in FAR for h in c.hands()}
     w = [verdict(q) for q in Q.values()]
-    title = 'Fingers of 80 mm move more parts' if all(x == 'more' for x in w) else 'Fingers of 80 mm move fewer parts' if all(x == 'fewer' for x in w) else 'Fingers of 80 mm make no clear difference' if not any(w) else 'Fingers of 80 mm help only in some cases' if 'fewer' not in w else 'Fingers of 80 mm help or harm, it depends'
-    top = max(2, math.ceil(max(abs(x) for _, _, d in Q.values() for x in d)))
+    title = 'Fingers of 80 mm move more parts' if all(x == 'more' for x in w) else 'Fingers of 80 mm make no clear difference' if not any(w) else 'Fingers of 80 mm help only in some cases' if 'fewer' not in w else 'Fingers of 80 mm help or harm, it depends'
+    D = {k: [per_run(c, k[1], k[0], 80)[s] - v for s, v in per_run(c, k[1], k[0]).items()] for k in Q}
+    top = max(2, math.ceil(max(abs(x) for d in D.values() for x in d)))
     step = max(1, round(top / 4))
     top = math.ceil(top / step) * step
-    rows = [dict(name=name(b) if h == c.hands()[0] else '', right=f'{HAND[h]} {signed(m, 1)}', h=h, mid=m, span=ci, runs=d) for (b, h), (m, ci, d) in Q.items()]
-    draw = lambda T: lanes(T, title, 'Parts per run, 80 minus 62 mm, same seeds. Big dot: mean. Line: 95% range. Gray: single runs.', [{**r, 'color': T.hand[r['h']]} for r in rows], -top, top, list(range(-top, top + 1, step)), '{:+g}', limit=0, limit_name='0 = the same')
-    return [Chart('picking_long_fingers', f'{title}. ' + '; '.join(f'{name(b)}, {HAND[h]}: {signed(m, 1)} parts per run' for (b, h), (m, _, _) in Q.items()) + '.', draw)]
+    rows = [dict(name=name(b) if h == c.hands()[0] else '', right=f'{HAND[h]} {signed(q[0], 1)}', h=h, mid=q[0], span=q[1], runs=D[b, h]) for (b, h), q in Q.items()]
+    draw = lambda T: lanes(T, title, 'Parts per run, 80 minus 62 mm, same piles. Big dot: mean. Line: 95% range. Gray: single runs.', [{**r, 'color': T.hand[r['h']]} for r in rows], -top, top, list(range(-top, top + 1, step)), '{:+g}', limit=0, limit_name='0 = the same')
+    return [Chart('picking_long_fingers', f'{title}. ' + '; '.join(f'{name(b)}, {HAND[h]}: {signed(q[0], 1)} parts per run' for (b, h), q in Q.items()) + '.', draw)]
 
 
 def long_meaning(c):
     t = []
-    for (b, h), q in compared(c).items():
-        n = get(c, h, b, 'summary.json')['parts'] / RUNS
-        t.append(f'{HAND[h]}, {low(name(b))}: ' + (f'{abs(q[0]):.1f} of {n:.0f} parts {verdict(q)} per run' if verdict(q) else 'no clear difference'))
+    for b in FAR:
+        for h in c.hands():
+            q = gain(c, h, b, (80, 'on'), (62, 'on'))
+            t.append(f'{HAND[h]}, {low(name(b))}: ' + (f'{abs(q[0]):.1f} parts {verdict(q)} per run' if verdict(q) else 'no clear difference'))
     return 'What the longer fingers change: ' + '; '.join(t) + '. The longer finger bends more, see [fingers](docs/results/fingers.md).'
 
 
 def long_table(c):
-    rows = [(name(b), HAND[h], *(f'{moved_long(c, h, b, x)["pct"]:.1f} %' for x in (False, True)), f'{signed(m, 2)}', f'{signed(ci[0], 1)} to {signed(ci[1], 1)}') for (b, h), (m, ci, _) in compared(c).items()]
+    rows = []
+    for b in FAR:
+        for h in c.hands():
+            m, ci, _ = gain(c, h, b, (80, 'on'), (62, 'on'))
+            rows.append((name(b), HAND[h], *(f'{line(c, h, b, f)["moved"]} of {line(c, h, b, f)["of"]}, {line(c, h, b, f)["pct"]:.0f} %' for f in (62, 80)), signed(m, 1), f'{signed(ci[0], 1)} to {signed(ci[1], 1)}'))
     return [('All numbers of the chart', ['Container', 'Hand', 'Moved with 62 mm', 'Moved with 80 mm', 'Parts per run, difference', '95 % range'], rows)]
 
 
-def moved_long(c, h, b, long):
-    return get(c, h, b, 'summary.json', long)['parts_moved']
+CAMERA = (lambda q: f'In {q["touched"]} of {q["leaned_grips"]} leaned grips a camera at its place would have touched the bin.')(load(T_ + 'summary.json')['camera_check'])
+
+
+def trial(key, question, **k):
+    return Campaign(key=key, question=question, data={h: [T_ + 'summary.json', T_ + 'runs.csv'] for h in HANDS}, ready=lambda c, h: (TRIAL, 'Seeds 400 to 415. The program was tuned on 400 to 407 and compared on 408 to 415 after that.', load(T_ + 'summary.json')['date']),
+                    settings=f'Seeds 400 to 415, the same piles for both sides of the comparison<br>{COMMON}', runs='16 for each line', program='The picking program that may lean the hand. It is a patch, [improved](simulation/mujoco/improved/README.md), and not part of the main program',
+                    command='Put in the patch as [improved](simulation/mujoco/improved/README.md) says. Nobody has repeated the trial with it yet', more=[('the trial and its limits', T_ + 'README.md')], **k)
 
 
 # ================================================================ 9 the simulated hand
@@ -670,14 +717,17 @@ def checks_of(h):
 
 # ================================================================ the records
 CAMPAIGNS = [
-    record('bins', 'How many parts do the hands take out of a container?', ('runs.csv',), f'12 mixed parts in four containers: {"; ".join(low(name(b)) for b in BINS)}. In the largest one the 12 parts lie twice', charts=bins_charts, meaning=bins_meaning, tables=bins_table,
-           answer=lambda c: ', '.join(f'{HAND[h]} {min(moved(c, h, b)[0]["pct"] for b in BINS):.0f} to {max(moved(c, h, b)[0]["pct"] for b in BINS):.0f} % of the parts' for h in c.hands()),
+    record('bins', 'How many parts do the hands take out of a bin?', ('runs.csv',), f'12 mixed parts in two bins: {"; ".join(low(name(b)) for b in BINS)}', charts=bins_charts, meaning=bins_meaning, tables=bins_table,
+           answer=lambda c: ', '.join(f'{HAND[h]} {listed([f"""{moved(c, h, b)[0]["pct"]:.0f} % ({SAID[b]})""" for b in BINS])}' for h in c.hands()),
            trust=NO_CAMERA + 'The range in the chart shows only the luck of the seeds. It does not know errors of the model. The robot program was first made with the hand of the first design, and that can favor that hand.',
            pictures=[(f'{R}{h}/media/grip.jpg', f'{HAND[h]} closes on a part, simulated') for h in HANDS]),
-    *(record(f'bin_{b}', f'How many parts come out of the {SAID[b]}?', ('by_part.csv',), f'{12 * size(b)[1]} mixed parts, thrown into the container. {name(b)}', bins=(b,), first=('summary.json', 'by_part.csv', 'inputs.json'), charts=part_charts, meaning=part_meaning, tables=part_table,
+    trial('lean_trial', 'Does it help when the hand may lean?', loaded='The same piles twice: once the hand only comes straight from above, once it may lean by up to 35° when no straight grip is left', charts=lean_charts, meaning=lean_meaning, tables=lean_table,
+          answer=lambda c: 'yes in most containers: ' + ', '.join(f'{HAND[h]} {line(c, h, "deep", 62, "off")["pct"]:.0f} to {line(c, h, "deep")["pct"]:.0f} % in the deep bin' for h in c.hands()),
+          trust='A first look, not a result to build on. The program was tuned on half of these piles, and two faults were found on the other half. There is no camera and only a short piece of cable in the model. ' + CAMERA),
+    *(record(f'bin_{b}', f'Which parts come out of the {SAID[b]}?', ('by_part.csv',), f'{12 * size(b)[1]} mixed parts, thrown into the container. {name(b)}', bins=(b,), first=('summary.json', 'by_part.csv', 'inputs.json'), charts=part_charts, meaning=part_meaning, tables=part_table,
              answer=lambda c: ', '.join(f'{HAND[h]} {moved(c, h, bins_of(c)[0])[0]["pct"]:.0f} % of the parts' for h in c.hands()), trust='Good for comparing kinds of parts, weak for the exact share, see above. Each bar comes from few parts, so look at the thin line before you compare two of them.') for b in BINS),
-    record('left_over', 'Why do parts stay behind?', settings=SAME, names=('failures.csv', 'left_over.csv'), loaded='Every part that was not moved by its own grip. For parts that were left we took away the walls, then the other parts, and asked the program again if a grip fits', charts=left_charts, meaning=left_meaning, tables=left_table,
-           answer=lambda c: (lambda q: f'most often: {low(WHY.get(next(iter(q)), next(iter(q))))}' if q else 'no part stayed')(reasons(c)), trust='The reason is the opinion of our robot program. It looks only at the end of a run. A smarter program can find grips that ours does not see.',
+    record('left_over', 'Why do parts stay behind?', settings=SAME, names=('failures.csv', 'left_over.csv'), bins=('shallow',), runs=f'{RUNS} for each hand, low bin only', loaded='Every part that was not moved by its own grip. For parts that were left we took away the walls, then the other parts, and asked the program again if a grip fits', charts=left_charts, meaning=left_meaning, tables=left_table,
+           answer=lambda c: (lambda q: f'most often: {low(WHY.get(next(iter(q)), next(iter(q))))}' if q else 'no part stayed')(reasons(c)), trust='The reason is the opinion of our robot program. It looks only at the end of a run. A smarter program can find grips that ours does not see, and the short trial above shows that.',
            pictures=[(f'{R}link/media/left_over.jpg', 'OLGA Link, end of the run that left the most parts behind, simulated')]),
     record('grips', 'How many grips fail, and why?', settings=SAME, names=(), loaded='Every try to grip a part, good and bad', charts=grip_charts, meaning=grip_meaning, tables=grip_table,
            answer=lambda c: ', '.join(f'{HAND[h]} {sum(tries(c, h, b)["good"] for b in BINS)} of {sum(tries(c, h, b)["of"] for b in BINS)} grips worked' for h in c.hands()),
@@ -688,16 +738,16 @@ CAMPAIGNS = [
            answer=lambda c: ', '.join(f'{HAND[h]} {steady(c, h)[1]:.2f} of {steady(c, h)[2]} N m with the heaviest part' for h in c.hands()),
            trust='The load that is held still is only mass and distance, so it is quite sure. The knocks are less sure: the simulated arm is stiffer than a real one, so real knocks can be lower.'),
     record('tray', 'How well does OLGA Rail pick small parts from a tray?', ('runs.csv', 'by_part.csv'), '12 small parts that lie apart from each other on a flat tray', bins=('tray',), hands=('rail',), runs=f'{RUNS}, with 12 parts each', charts=tray_charts, meaning=tray_meaning,
-           settings=f'Seeds {FINAL_SEEDS}. Grip 10 or 15 N. The fingertips stay 0.8 mm above the tray', tables=lambda c: [('All numbers of the chart', ['Part', 'Moved'], [(p, f'{g} of {n}') for p, (g, n) in part_share(c, 'rail', 'tray').items()])],
+           settings=f'Seeds {SEEDS}. Grip 10 or 15 N. The fingertips stay 0.8 mm above the tray', tables=lambda c: [('All numbers of the chart', ['Part', 'Moved'], [(p, f'{g} of {n}') for p, (g, n) in part_share(c, 'rail', 'tray').items()])],
            answer=lambda c: f'{moved(c, "rail", "tray")[0]["good"]} of {moved(c, "rail", "tray")[0]["of"]} parts moved', trust='An easy test: the program knows the place of each part exactly, and nothing lies in the way. An error of 1 mm of a real robot matters much more for a part of 3 mm than for a large one.'),
-    record('long_fingers', 'Do longer fingers pick more?', settings=SAME.replace('the same runs', 'also the runs'), names=('runs.csv',), loaded='Hard fingers of 80 mm against hard fingers of 62 mm, on the same seeds', bins=LONG, long=LONG, runs=f'{RUNS} for each hand, container and finger', charts=long_charts, meaning=long_meaning, tables=long_table,
-           answer=lambda c: ', '.join(f'{HAND[h]} {signed(m, 1)} parts per run ({SHORT[b]})' for (b, h), (m, _, _) in compared(c).items()), trust='Every pair of runs starts with the same pile, so luck counts less here. That the longer finger bends more is in the model as a simple rule.'),
+    trial('long_fingers', 'Do longer fingers pick more?', loaded='Hard fingers of 80 mm against hard fingers of 62 mm, on the same piles. The hand may lean', charts=long_charts, meaning=long_meaning, tables=long_table,
+          answer=lambda c: ', '.join(f'{HAND[h]} {signed(gain(c, h, b, (80, "on"), (62, "on"))[0], 1)} parts per run ({SHORT[b]})' for b in FAR for h in c.hands()), trust='A small sample. That the longer finger bends more is in the model as a simple rule.'),
     Campaign(key='hand_model_checks', question='Does the simulated hand behave like the calculated one?', data={h: checks_of(h) for h in HANDS}, loaded='Stroke, force, tilt and springs of the simulated hand, compared with the calculation in motion.json', settings='Each check has its own limit, written down in the program', program=f'[olga_checks.py]({M}olga_checks.py)',
              command=[f'python {M}olga_checks.py {h}' for h in HANDS], charts=lambda c: [], tables=check_table, meaning=check_meaning, answer=check_answer, more=MORE, trust='This compares two calculations of ours. It shows that both say the same, not that a real hand does it.'),
 ]
 
 
-# ================================================================ 10 the older study of other fingers. what_if.py leaves the repository together with the final run, and then this record goes, too
+# ================================================================ 10 the older study of other fingers
 def older_fingers(c):
     return [(h, f.split('fingers_')[1][:2], c.get(h, i)) for h in c.hands() for i, f in enumerate(c.data[h])]
 
@@ -713,8 +763,8 @@ def older_charts(c):
 
 if os.path.exists(path(M + 'what_if.py')):
     CAMPAIGNS.append(Campaign(
-        key='other_fingers', question='Would other finger shapes pick more?', data={h: [f'{R}{h}/what_if_fingers_v{v}_shallow.json' for v in (1, 2)] for h in HANDS}, loaded='Two older shapes of the hard finger on the same seeds as the finger of that time', settings='Low bin', runs=lambda c: f'{older_fingers(c)[0][2]["runs"]} for each hand and finger',
-        ready=lambda c, h: (OLDER, f'Made before the final seeds, {FINAL_SEEDS}.') if any(load(f)['seeds'] != FINAL_SEEDS for f in c.data[h]) else '', program=f'[what_if.py]({M}what_if.py)', command=[f'python {M}what_if.py --gripper {h} --fingers fingers_v2' for h in HANDS], more=MORE,
+        key='other_fingers', question='Would other finger shapes pick more?', data={h: [f'{R}{h}/what_if_fingers_v{v}_shallow.json' for v in (1, 2)] for h in HANDS}, loaded='Two older shapes of the hard finger on the same seeds as the finger of that time', settings=f'Low bin. Seeds {SEEDS}. {STRAIGHT}', runs=lambda c: f'{older_fingers(c)[0][2]["runs"]} for each hand and finger',
+        ready=lambda c, h: (EARLIER, f'Seeds {SEEDS}, made with the finger and the hands of 25 December.', '2026-12-25'), program=f'[what_if.py]({M}what_if.py)', command=[f'python {M}what_if.py --gripper {h} --fingers fingers_v2' for h in HANDS], more=MORE,
         charts=older_charts, answer=lambda c: ', '.join(f'{HAND[h]} {signed(d["parts_per_run"], 1)} parts per run with {v}' for h, v, d in older_fingers(c)), trust='Same limits as for the other picking runs.',
         meaning=lambda c: (lambda q: f'{len(q)} of {len(older_fingers(c))} comparisons show more parts than chance alone can explain: ' + listed([f'{HAND[h]} with {v}' for h, v, _ in q]) + '.' if q else 'No older finger is clearly better.')([q for q in older_fingers(c) if q[2]['ci95'][0] > 0]),
         tables=lambda c: [('All numbers of the chart', ['Hand', 'Finger', 'Parts per run, difference', '95 % range'], [(HAND[h], v, f'{signed(d["parts_per_run"], 2)}', f'{signed(d["ci95"][0], 1)} to {signed(d["ci95"][1], 1)}') for h, v, d in older_fingers(c)])]))

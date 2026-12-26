@@ -56,8 +56,8 @@ class Theme:
     SMALL, TEXT, TITLE = 14.0, 14.5, 16.5
     W, PAD = W, PAD
 
-    def __init__(self, mode, old=False):
-        self.mode, self.old = mode, old
+    def __init__(self, mode, tag=''):
+        self.mode, self.tag = mode, tag                                # tag = words over the title, for a result that is not final
         for k, v in LOOK[mode].items():
             setattr(self, k, v)
         self.limit_ink = self.ink
@@ -76,7 +76,7 @@ class Theme:
     def card(self, title, sub='', plot=240, left=PAD, right=PAD, bottom=PAD, top=14):
         """empty chart: plot = height of the plot, left and bottom = room for the numbers of the axes. Gives (fig, ax)"""
         a, b = wrap(title, self.TITLE, W - 2 * PAD, True), wrap(sub, self.SMALL, W - 2 * PAD)
-        tag = 'OLDER PARTS, NOT THE HAND OF TODAY' if self.old else ''
+        tag = self.tag
         if len(b) > 2:
             print(f'More than two lines under the title, make it shorter: "{title}": "{sub}"')
         head = PAD + 22 * len(a) + (4 + 19 * len(b) if b else 0) + (24 if tag else 0)

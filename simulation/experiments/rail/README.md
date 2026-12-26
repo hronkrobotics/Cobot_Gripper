@@ -11,7 +11,7 @@ All runs were repeated on December 25, 2026 with the final CAD: thicker closed e
 - **Keep the design as it is.** We found no change that is worth a new layout before the first hand is built.
 - **Finger length and body depth** decide how much the fingertip gives way from the side. A bigger rail helps mostly because the body gets deeper with it. Jaw and block spacing matter much less.
 - **Gear and springs** decide grip and heat. A smaller gear is better for both, but it does not fit into this jaw.
-- **The springs sit right at their wear limit** (margin 1.03). Cut them one coil too long, never too short.
+- **The springs sit right at their wear limit** (margin 1.028). Cut them one coil too long, never too short.
 
 ## What we changed
 
@@ -131,7 +131,7 @@ So a thicker plate helps here as much as in the table above, about 0.14 for 10 %
 
 ## Should the design change?
 
-No. The repeated runs did not change this answer. In this model all margins of the hand as designed are above 1. The smallest are the springs (1.03), the jaw when one finger is blocked alone (1.15) and the shells with 50 N from the side (1.3). One margin is below 1 when we look closer: the jaw [beside the rack screw](#the-rack-screw), with 208 N on one finger alone. It is 0.9 with the 62 mm finger and 0.8 with the 80 mm finger. The jaw does not bend for good there, with the 62 mm finger that takes about 370 N. If you want this case inside our limit too, lower the torque limit until one finger gets 175 N, or about 160 N with the 80 mm finger. That needs no new part. A plate of 5.8 mm would bring it to 1.0 with the 62 mm finger, but it needs other screws and nearly touches the spring. Loads that are over our limits, like 100 N from the side, are in the [strength table](../../../mechanical/rail/DESIGN.md#strength-of-the-body). If somebody draws a new version:
+No. The repeated runs did not change this answer. In this model all margins of the hand as designed are above 1. The smallest are the springs (1.028), the jaw when one finger is blocked alone (1.15) and the shells with 50 N from the side (1.3). One margin is below 1 when we look closer: the jaw [beside the rack screw](#the-rack-screw), with 208 N on one finger alone. It is 0.9 with the 62 mm finger and 0.8 with the 80 mm finger. The jaw does not bend for good there, with the 62 mm finger that takes about 370 N. If you want this case inside our limit too, lower the torque limit until one finger gets 175 N, or about 160 N with the 80 mm finger. That needs no new part. A plate of 5.8 mm would bring it to 1.0 with the 62 mm finger, but it needs other screws and nearly touches the spring. Loads that are over our limits, like 100 N from the side, are in the [strength table](../../../mechanical/rail/DESIGN.md#strength-of-the-body). If somebody draws a new version:
 
 1. Make the **body** deeper first: 76 mm costs about 44 g of plastic. It needs longer screws through both halves, and the camera bracket and OLGA Link share the 72 mm.
 2. Then look at a **gear with 20 teeth**, together with a new place for racks and springs. It would reach 70 N for hours with a closed hand.

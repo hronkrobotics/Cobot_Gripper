@@ -2,7 +2,7 @@
 import bisect
 import re
 
-from .core import HAND, Campaign, Chart, listed
+from .core import HAND, Campaign, Chart, listed, load
 
 TITLE = 'Grip and motion'
 INTRO = """
@@ -117,7 +117,10 @@ def force_charts(c):
 
 def force_meaning(c):
     Q = drives(c)
-    L = ['Plan with the force that a hand may hold for hours: ' + ' and '.join(f'{span(*low_high(D.hours, D))} N on each finger for {HAND[h]}{wide(D)}' for h, D in Q.items()) + '.', '']
+    N = load('simulation/fea/olga/results/numbers_fea_link.json')
+    soft = [f'{N[f"fea.link_grip_held_max_{o}_N"][0]:.0f} N at {o} mm' for o in (0, 70, 134)]
+    L = ['The motor can hold this for hours: ' + ' and '.join(f'{span(*low_high(D.hours, D))} N on each finger for {HAND[h]}{wide(D)}' for h, D in Q.items()) + '.', '',
+         f'**The plastic of OLGA Link should hold less than its motor can.** Around the glued pins of the outer arms our limit for hours is reached at about {listed(soft)}. Below that a grip may stay. See [strength](docs/results/strength.md#do-the-parts-of-olga-link-hold).', '']
     for h, D in Q.items():
         T, s = D.d['heat']['short'][0]
         L.append(f'- **{HAND[h]}:** a short grip gives {span(*low_high(D.short, D))} N{wide(D)}. The program allows {span(*low_high(D.allowed, D), ".1f")} N m for it, less when the hand is open wide, so that one finger alone is not overloaded. That is only for a short time: at {T:g} N m a warm motor has {s:.0f} s until the force goes down. Without power the springs push with {D.springs(0):.1f} N when the hand is closed, and friction in motor and gear takes about {D.friction(0):.1f} N of it. So count on about {D.alone(0):.0f} N.')
@@ -290,7 +293,7 @@ def heat_meaning(c):
 CAMPAIGNS = [
     Campaign(key='grip_over_opening', question='How hard do the hands grip?', data=MOTION, loaded='The opening, from closed to fully open. Three cases: a grip for hours, a short grip, and no power',
              settings=lambda c: '<br>'.join(f'{HAND[h]}: motor {D.ever:g} N m for hours. For a short grip the control program allows {span(*low_high(D.allowed, D), ".2f")} N m, by opening. The motor could give {max(q[1] for q in D.d["torque_limit"]):g} N m. {(1 - D.d["loss"]["efficiency"]) * 100:.0f} % and {D.d["loss"]["drag_Nm"]:g} N m are lost by friction' for h, D in drives(c).items()),
-             runs='One calculation for each opening', program=CALC, command=AGAIN, answer=lambda c: 'for hours: ' + ', '.join(f'{HAND[h]} {span(*low_high(D.hours, D))} N' for h, D in drives(c).items()) + ' on each finger',
+             runs='One calculation for each opening', program=CALC, command=AGAIN, answer=lambda c: 'the motor holds for hours: ' + ', '.join(f'{HAND[h]} {span(*low_high(D.hours, D))} N' for h, D in drives(c).items()) + ' on each finger',
              charts=force_charts, meaning=force_meaning, tables=force_table,
              trust='The lever of cam and gear is known well, and the springs come from a catalog. Not sure: the torque for each ampere (two pages of the motor maker do not agree) and the friction. The time limits come from a simple heat model. Nobody has put a hand on a scale yet.',
              more=[('test: force against command', 'tests/protocols/4_force.md')]),

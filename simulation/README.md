@@ -2,9 +2,9 @@
 
 > **Status: designed, not built, not tested.** Everything on this page is calculated or simulated. Nothing was measured on a real hand.
 
-We calculated how strong the hands are, how the soft finger bends, and how well both hands pick parts out of a bin. The strength of both hands is calculated with the finished CAD. Other final runs are still to do. A **?** in a table means: not calculated yet.
+We calculated how strong the hands are, how the soft finger bends, and how well both hands pick parts out of a bin. The strength runs use the finished CAD. The picking runs use the CAD of 25 December 2026, before the last small changes of OLGA Link.
 
-[Front page](../README.md) · [How the hands work](../subsystems/README.md) · [What to measure on a real hand](../subsystems/simulation_and_tests.md) · [All results in charts](../docs/results/README.md) · [Test plan](../tests/README.md)
+[Front page](../README.md) · [How the hands work](../subsystems/README.md) · [What to measure on a real hand](../subsystems/simulation_and_tests.md) · [All results in charts](../docs/results/README.md) · [Report (PDF)](../docs/report/OLGA_report.pdf) · [Data book (PDF)](../docs/report/OLGA_data_book.pdf) · [Test plan](../tests/README.md)
 
 ## What was calculated with what
 
@@ -39,10 +39,10 @@ The number is the margin: allowed stress divided by the highest stress. Above 1 
 
 | Load | OLGA Link | OLGA Rail |
 |---|---|---|
-| 100 N grip with both fingers | <!--=fea.link_grip_100N_margin-->?<!--/--> | <!--=fea.rail_grip_100N_margin-->?<!--/--> |
-| 50 N sideways at one fingertip | <!--=fea.link_side_50N_margin-->?<!--/--> | <!--=fea.rail_side_50N_margin-->?<!--/--> |
-| 100 N sideways at one fingertip | <!--=fea.link_side_100N_margin-->?<!--/--> | <!--=fea.rail_side_100N_margin-->?<!--/--> |
-| 100 N on one finger alone | <!--=fea.link_one_finger_100N_margin-->?<!--/--> | <!--=fea.rail_one_finger_100N_margin-->?<!--/--> |
+| 100 N grip with both fingers | <!--=fea.link_grip_100N_margin-->1.1<!--/--> | <!--=fea.rail_grip_100N_margin-->1.8<!--/--> |
+| 50 N sideways at one fingertip | <!--=fea.link_side_50N_margin-->1.2<!--/--> | <!--=fea.rail_side_50N_margin-->1.3<!--/--> |
+| 100 N sideways at one fingertip | <!--=fea.link_side_100N_margin-->1.9<!--/--> | <!--=fea.rail_side_100N_margin-->1.3<!--/--> |
+| 100 N on one finger alone | <!--=fea.link_one_finger_100N_margin-->1.1<!--/--> | <!--=fea.rail_one_finger_100N_margin-->1.8<!--/--> |
 
 **Link** is calculated with the finished CAD. After the first run the inner arms, the outer arms and both shells were made stronger. Now all four loads stay inside the limits. One load does not: a grip of 70 N that lasts for hours puts the plastic round the glued pins of the outer arms 18 % over our limit. For such long grips stay at 50 N, or at 35 N for parts wider than 70 mm. The whole list is on the page [strength of OLGA Link](fea/olga/results/link.md).
 
@@ -60,16 +60,16 @@ A simulated CR3 arm takes 12 mixed parts out of a bin. Each number comes from 40
 
 | | OLGA Link | OLGA Rail |
 |---|---|---|
-| Parts moved, bin 55 mm high | <!--=pick.link_bin55_percent-->?<!--/--> % | <!--=pick.rail_bin55_percent-->?<!--/--> % |
-| Parts moved, bin 120 mm high | <!--=pick.link_bin120_percent-->?<!--/--> % | <!--=pick.rail_bin120_percent-->?<!--/--> % |
-| Time for one pick, bin 55 mm high | <!--=pick.link_bin55_time_s-->?<!--/--> s | <!--=pick.rail_bin55_time_s-->?<!--/--> s |
-| Small parts from a flat tray | not simulated | <!--=pick.rail_tray_percent-->?<!--/--> % |
+| Parts moved, bin 55 mm high | <!--=pick.link_bin55_percent-->78<!--/--> % | <!--=pick.rail_bin55_percent-->79<!--/--> % |
+| Parts moved, bin 120 mm high | <!--=pick.link_bin120_percent-->25<!--/--> % | <!--=pick.rail_bin120_percent-->4.8<!--/--> % |
+| Time for one pick, bin 55 mm high | <!--=pick.link_bin55_time_s-->6.1<!--/--> s | <!--=pick.rail_bin55_time_s-->6.0<!--/--> s |
+| Small parts from a flat tray | not simulated | <!--=pick.rail_tray_percent-->100<!--/--> % |
 
-Older runs with two study versions of the hands gave this: 82 % for Link and 84 % for Rail in the shallow bin, 25 % and 2.5 % in the deep bin. About 6 s for one pick. Rail took all 480 small parts from the tray.
+The hands nearly never lost a part. Most parts stayed in the bin because a wall or another part left no room for the fingers. In a deep bin neither hand is good. The body of Rail is too wide to go in, so deep bins are not for OLGA Rail.
 
-The hands nearly never lost a part. Most parts stayed in the bin because a wall or another part left no room for the fingers. In a deep bin neither hand is good. The body of Rail is too wide to go in.
+A better picking program that lets the hand lean away from the wall moved more parts in a [short trial](mujoco/results/trial_leaning/README.md). It waits as a [patch](mujoco/improved/README.md) for somebody with a free computer and some hours.
 
-<!-- source: simulation/mujoco/README.md, study versions L4 and R2, seeds 360 to 399 -->
+<!-- source: simulation/mujoco/README.md, seeds 360 to 399 -->
 
 ### Fingers
 
@@ -103,7 +103,7 @@ Write `rail` instead of `link` for the other hand, and the other way round.
 - **Screws in plastic** are the weak point of the calculation. Close to a screw hole two of our models do not agree.
 - **The picking robot knows too much.** It gets the exact place of every part. A real camera makes errors, so real picking will be worse.
 - **Friction is a guess** from tables: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Dust, wear, cables and soft fingers are not in the picking simulation.
-- **The CR3 is at its limit.** With a part of 0.7 kg held level, the study version of Link asked for 2.4 N m at the robot flange. The CR3 allows 2.35.
+- **The CR3 is at its limit.** With a part of 0.7 kg held level, OLGA Link asks for 2.47 N m at the robot flange. The CR3 allows 2.35. About 0.6 kg is the heaviest part that Link may hold level. OLGA Rail stays inside.
 - **Two checks of the exported Link model fail.** When only the motor drives it against the springs, the model is up to 0.74 mm off the CAD. The grip force is up to 9.4 N off the command for some part sizes. Use the model to plan movements, not to choose a grip force.
 
 <!-- source: simulation/fea/README.md; simulation/mujoco/README.md; simulation/robots/results/link_tests.csv -->

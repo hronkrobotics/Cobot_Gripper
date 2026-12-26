@@ -7,7 +7,7 @@ Every entry names where its numbers come from. "allow" is what a result is compa
 """
 import numpy as np
 
-A = 'mechanical/design/drive_study/assumptions.md, section 7'
+A = 'docs/studies/assumptions.md, section 7'
 F = 'material table in mechanical/cadkit/asm_fusion.py'
 R = ('judgement. Shear and Poisson are guided by measured CF-PETG (https://mdpi.com/2504-477X/6/4/101), no full set for printed PET-CF was found. '
      'Warm: half of held, because the plastic gets soft from about 75 C')
@@ -16,20 +16,20 @@ MAT = {
     '6061': dict(name='Aluminium 6061-T6', rho=2.70, E=69000.0, nu=0.33, yield_=276.0, allow=130.0,
                  source=f'E and allowed stress: {A}. nu and yield 276: usual handbook values for 6061-T6'),
     'steel': dict(name='Steel, plain', rho=7.85, E=205000.0, nu=0.29, yield_=235.0, allow=110.0,
-                  source='E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), my choice'),
+                  source='E and nu: usual handbook values. Yield of S235, the weakest common steel. Allowed: same share of yield as 6061 (0.47), own choice'),
     's45c': dict(name='Steel S45C (C45)', rho=7.85, E=205000.0, nu=0.29, yield_=345.0, allow=160.0,
-                 source='yield: usual value for S45C normalised (JIS table). Allowed: 0.47 x yield, my choice'),
-    'stainless': dict(name='Stainless 304', rho=7.9, E=193000.0, nu=0.29, yield_=205.0, allow=97.0, source='usual handbook values. Allowed: 0.47 x yield, my choice'),
-    'brass': dict(name='Brass', rho=8.5, E=100000.0, nu=0.34, yield_=125.0, allow=58.0, source='usual handbook values, half hard bar is higher. Allowed: 0.47 x yield, my choice'),
-    'pom': dict(name='POM', rho=1.41, E=2900.0, nu=0.35, yield_=65.0, allow=20.0, allow_held=10.0, source=f'{F}. Allowed: my choice, yield / 3'),
+                 source='yield: usual value for S45C normalised (JIS table). Allowed: 0.47 x yield, own choice'),
+    'stainless': dict(name='Stainless 304', rho=7.9, E=193000.0, nu=0.29, yield_=205.0, allow=97.0, source='usual handbook values. Allowed: 0.47 x yield, own choice'),
+    'brass': dict(name='Brass', rho=8.5, E=100000.0, nu=0.34, yield_=125.0, allow=58.0, source='usual handbook values, half hard bar is higher. Allowed: 0.47 x yield, own choice'),
+    'pom': dict(name='POM', rho=1.41, E=2900.0, nu=0.35, yield_=65.0, allow=20.0, allow_held=10.0, source=f'{F}. Allowed: own choice, yield / 3'),
     'petcf': dict(name='PET-CF, printed', rho=1.31, E=3500.0, Ez=2000.0, nu=0.35, nuz=0.30, Gz=700.0, yield_=40.0, printed=True,
                   along=dict(short=16.0, held=10.0, warm=5.0), across=dict(short=8.0, held=5.0, warm=2.5),
                   source=f'E, Ez, along and across: {A}. nuz 0.30, Gz 700 and the warm row: {R}. Yield: {F}'),
     'asagf': dict(name='ASA-GF, printed', rho=1.15, E=2900.0, Ez=1300.0, nu=0.36, nuz=0.30, Gz=480.0, yield_=35.0, printed=True,
                   along=dict(short=13.0, held=8.0, warm=4.0), across=dict(short=5.0, held=3.0, warm=1.5),
-                  source=f'E, nu, yield: {F}. The rest is my estimate from the flexural data sheet values (across / along = 0.44 stiffness, 0.4 strength)'),
-    'tpu': dict(name='TPU 95A', rho=1.21, E=45.0, nu=0.45, yield_=8.0, allow=4.0, allow_held=2.0, rubber=True, source=f'{F}. Allowed: my choice'),
-    'peba': dict(name='PEBA 90A', rho=1.01, E=75.0, nu=0.45, yield_=8.0, allow=4.0, allow_held=2.0, rubber=True, source=f'{F}. Allowed: my choice'),
+                  source=f'E, nu, yield: {F}. The rest is an estimate from the flexural data sheet values (across / along = 0.44 stiffness, 0.4 strength)'),
+    'tpu': dict(name='TPU 95A', rho=1.21, E=45.0, nu=0.45, yield_=8.0, allow=4.0, allow_held=2.0, rubber=True, source=f'{F}. Allowed: own choice'),
+    'peba': dict(name='PEBA 90A', rho=1.01, E=75.0, nu=0.45, yield_=8.0, allow=4.0, allow_held=2.0, rubber=True, source=f'{F}. Allowed: own choice'),
 }
 
 

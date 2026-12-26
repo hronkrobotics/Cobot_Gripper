@@ -427,7 +427,7 @@ def cad():
     """from the CAD kit to the mesh"""
     import geometry
     from fea import _curved_area
-    src = 'common/core_parts.py:Motor Plate'
+    src = 'rail/parts_drive.py:Motor Plate'
     a, s = geometry.solid(src, simplify=False), geometry.solid(src)
     m = make_mesh([('part', s)], [], 0.6 * 2 * s.volume / s.area, curvature=8)
     J = np.linalg.det(np.einsum('gai,eaj->egij', np.array([dshape10(q) for q in GP]), m.X[m.T]))

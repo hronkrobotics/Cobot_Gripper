@@ -2,13 +2,13 @@
 sweep can be done in pieces of under a minute: start the same command until it says "complete".
 
     from sweep import sweep, grid
-    def one(T, R):                                                 # names = columns of the table
-        m = Model(f'Plate {T} mm, corner radius {R}')
-        m.add('plate', 'rail/parts.py:Spine Plate', '6061', params={'params.PLATE_T': T, 'params.CORNER_R': R})
+    def one(T, N):                                                 # names = columns of the table
+        m = Model(f'Plate {T} mm, {N} N')
+        m.add('plate', 'rail/parts_drive.py:Motor Plate', '6061', params={'params.MP_T': T})
         ...
         return m.run(quiet=True)                                   # or a dict of numbers
 
-    sweep('spine_thickness', one, grid(T=(6, 8, 10), R=(3, 6)), chart=dict(x='T', lines='R', y=['stress_MPa', 'stiffness_grip', 'mass_g'], limit={'stress_MPa': 130}))
+    sweep('plate_thickness', one, grid(T=(3, 4, 5), N=(50, 100)), chart=dict(x='T', lines='N', y=['stress_MPa', 'stiffness_grip', 'mass_g'], limit={'stress_MPa': 130}))
 
 Every row of the csv: the table columns, then Result.row(): mass_g, stress_MPa (judged stress away from supports and sharp corners), allowed_MPa,
 margin, moves_mm, stiffness_<load name>, u_<probe name>, mesh_change_percent, ...

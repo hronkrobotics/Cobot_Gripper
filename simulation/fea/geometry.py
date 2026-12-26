@@ -1,9 +1,9 @@
 """Gets a solid for the solver: from a STEP file or straight from a CAD kit part script, with changed parameters if wanted.
 
     solid('C:/x/part.step')                                    a STEP or BREP file
-    solid('common/core_parts.py:Motor Plate')                  a part of a kit script, path relative to mechanical/
-    solid('rail:Spine Plate')                                  a part of mechanical/rail/table.py (own or bought)
-    solid('rail/parts.py:Spine Plate', params={'params.PLATE_T': 6, 'params.BRG.D': 16})
+    solid('rail/parts_drive.py:Motor Plate')                   a part of a kit script, path relative to mechanical/
+    solid('rail:Motor Plate')                                  a part of mechanical/rail/table.py (own or bought)
+    solid('rail/parts_drive.py:Motor Plate', params={'params.MP_T': 4})
                                                                the same with other numbers. Files on disk are not touched: the
                                                                number is changed while the script is loaded, so everything that is
                                                                calculated from it follows.
@@ -24,7 +24,7 @@ import os
 import re
 import sys
 
-sys.dont_write_bytecode = True                       # leave no __pycache__ in folders of other people
+sys.dont_write_bytecode = True                       # leave no __pycache__ in the CAD folders
 HERE = os.path.dirname(os.path.abspath(__file__))
 MECH = os.path.normpath(os.path.join(HERE, '..', '..', 'mechanical'))
 KIT = os.path.join(MECH, 'cadkit')

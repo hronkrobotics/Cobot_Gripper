@@ -1,6 +1,6 @@
 """Reads a gripper folder of the CAD (table.py, params.py, motion.json or calc.py) and writes what the simulation needs.
 
-  python from_cad.py link                                     mechanical/link, or the study L4 as long as link is not ready
+  python from_cad.py link                                     the hand in mechanical/link
   python from_cad.py rail --folder D:/x/R2                    any folder with a table.py
   python from_cad.py link --fingers fingers_v2                other finger file from mechanical/common
 
@@ -24,7 +24,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 MECH = REPO / 'mechanical'
-STUDY = {'link': MECH / 'design' / 'one_shape' / 'L4', 'rail': MECH / 'design' / 'one_shape' / 'R2'}      # stand-ins until the final CAD is there
 FINE, FINE_LEN, LOW, COARSE = 0.5, 30.0, 1.0, 2.0       # mm: allowed extra size of the pieces near the fingertip, how far that reaches down, rest of the finger, everything else
 FINE_OK = 0.55                                               # still accepted near the fingertip, the measuring grid is that coarse
 MAX_TRI = 5000                                          # triangles of one picture mesh
@@ -51,8 +50,7 @@ def pick_folder(name, folder=None):
     why = ready(MECH / name)
     if not why:
         return MECH / name, False
-    print(f'mechanical/{name} is not ready ({why}). Using the study {STUDY[name].name} as a stand-in')
-    return STUDY[name], True
+    sys.exit(f'mechanical/{name} can not be drawn ({why}). Repair its table.py, or name another CAD folder with --folder')
 
 
 def load_asm(folder, fingers=None):

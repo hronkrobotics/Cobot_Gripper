@@ -161,7 +161,31 @@ def count(pattern, files):
 
 
 FIRMWARE = count(r'^TEST\(', S + 'test/*.cpp')
-PYTHON = sum(count(r'^\s*(?:async )?def test_', f'software/{q}/**/test_*.py') for q in ('host', 'registers', 'robot', 'ros2'))
+
+TESTS = 'tests/software_tests.json'                                    # written from the output of the test programs
+
+
+def soft(c):
+    return c.get()['software']
+
+
+def board(c):
+    return c.get()['board']
+
+
+def test_charts(c):
+    q = soft(c)['suites']
+    n, k = soft(c)['passed'], soft(c)['failed']
+    title = f'All {n} tests passed' if not k else f'{k} of {n + k} tests failed'
+    say_ = lambda t: t[0].upper() + t[1:]
+    return [Chart('software_tests', f'{title}. ' + '; '.join(f'{s["name"]}: {s["passed"]}' for s in q) + '.', lambda T: T.bar_rows(title, 'Number of tests in each group. All on a computer, with a calculated hand.', [(say_(s['name']), s['passed'], T.same, f'{s["passed"]} passed' + (f', {s["failed"]} failed' if s['failed'] else '')) for s in q]))]
+
+
+def test_meaning(c):
+    s = soft(c)
+    by = {g: sum(q['passed'] for q in s['suites'] if q['group'] == g) for g in dict.fromkeys(q['group'] for q in s['suites'])}
+    return f'{s["passed"]} tests passed and {s["failed"]} failed: ' + ' and '.join(f'{v} for the {g}' for g, v in by.items()) + f'. These are the quick tests. The code of the control program has {FIRMWARE} tests in all, and the long ones were not run. Run them before you load the program into a board.'
+
 
 CAMPAIGNS = [
     Campaign(key='contact_peak', question='How hard is the first touch?', loaded='A hard block of 40 mm between the fingers, three closing speeds', settings='The rule that slows the fingers for a small force is switched off here, to see the bare peak. Fingers of 20 N/mm, no noise on the signals', runs='6 touches for each speed and hand',
@@ -175,10 +199,18 @@ CAMPAIGNS = [
              settings=lambda c: f'Round numbers for the springs, not the parts of today:  {brake()[0].F0 + brake()[0].F1:.0f} N open and {brake()[0].F0:.0f} N closed for each finger. Brake resistor 1 ohm. The switch of the brake starts at 2 V (early) or 4 V (late), as its data sheet says', runs=lambda c: f'{len(brake()[1])} cases',
              program=f'[brake_sim.py]({B}brake_sim.py). It is fast, so this page runs it itself', command=f'python {B}brake_sim.py', answer=lambda c: f'it slows the fingers from {brake()[1][0][1][1]:.0f} to {max(brake()[1][2][1][1], brake()[1][3][1][1]):.0f} mm/s', charts=brake_charts, meaning=brake_meaning, tables=brake_table,
              trust='Weak until somebody has tested it. We guess that the dead motor feeds its own plug like a simple rectifier. If it does not, there is no brake at all. A multimeter shows it in some minutes.', more=[('the circuit', 'electrical/olga_board/README.md'), ('test: brake', 'tests/protocols/2_brake_and_size.md')]),
-    Campaign(key='board_checks', question='Is the board drawn without a mistake?', data={'': []}, why_todo='The check prints its result and writes no file.', loaded='Distances, connections and the rules of the board maker', program=f'[check.py]({B}check.py)', command=f'python {B}check.py', more=[('the board', 'electrical/olga_board/README.md')]),
-    Campaign(key='firmware_tests', question='Does the control program do what it should?', data={'': []}, why_todo='The tests print their result and write no file.', loaded='Every function of the control program, also with random messages and lost messages',
-             runs=f'{FIRMWARE} tests are in the code of the control program, {PYTHON} more in the programs for PC and robots. How many of them pass is not on this page yet', program=f'[run_tests.py]({S}tools/run_tests.py)', command=f'python {S}tools/run_tests.py', more=[('the tests', S + 'README.md')]),
-    Campaign(key='working_day', question='Does the software get through a whole day?', data={'': []}, why_todo='The program prints its result and writes no file.', loaded='A long working day with faults, robot program and hand together', program='[day.py](software/day/day.py)', command='python software/day/day.py', more=[('what has only been simulated', 'software/README.md#what-has-only-been-simulated')]),
+    Campaign(key='board_checks', question='Is the board drawn without a mistake?', data={'': [TESTS]}, parts={'': ('board',)}, loaded='Distances, connections, heat, room in both hands and the rules of the board maker', program=f'[check.py]({B}check.py)', command=f'python {B}check.py', runs=lambda c: f'{board(c)["checks"]} checks',
+             answer=lambda c: f'{board(c)["checks"] - board(c)["failed"]} of {board(c)["checks"]} checks passed', charts=lambda c: [], meaning=lambda c: ('All checks passed. ' if not board(c)['failed'] else f'{board(c)["failed"]} checks failed. ') + 'The drawing, the parts list and the wiring table say the same. The board still has to be made and measured.',
+             trust='The checks read the drawing of the board. They find a wrong connection or a too small distance. They do not show that the circuit works: no board was made yet.',
+             tables=lambda c: [(f'All {board(c)["checks"]} checks', ['Group', 'Check', 'Value', 'Result'], [(q['group'], q['check'], q['value'], 'passed' if q['result'] == 'ok' else 'FAILED') for q in board(c)['lines']])], more=[('the board', 'electrical/olga_board/README.md')]),
+    Campaign(key='firmware_tests', question='Do the programs do what they should?', data={'': [TESTS]}, parts={'': ('firmware',)}, loaded='The control program of the hand, the register table, the PC program and the programs for Universal Robots and Dobot, also with random messages and lost messages',
+             runs=lambda c: f'{soft(c)["passed"] + soft(c)["failed"]} tests in {len(soft(c)["suites"])} groups', program=f'[run_tests.py]({S}tools/run_tests.py) and pytest', command='python software/update_from_cad.py',
+             answer=lambda c: f'{soft(c)["passed"]} of {soft(c)["passed"] + soft(c)["failed"]} tests passed', charts=test_charts, meaning=test_meaning,
+             trust='The hand and the robot are calculated in these tests. They show that the programs follow their own rules. They do not show that a real motor, cable or robot does the same.',
+             tables=lambda c: [('All groups', ['Group', 'Programs', 'Passed', 'Failed', 'Time'], [(q['name'], q['group'], q['passed'], q['failed'], f'{q["seconds"]} s') for q in soft(c)['suites']])], more=[('the tests', S + 'README.md')]),
+    Campaign(key='working_day', question='Does the software get through a whole day?', data={'': [TESTS]}, parts={'': ('firmware',)}, loaded='One simulated working day with faults: the control program of the hand and the PC program run together and must agree', program='[day.py](software/day/day.py)', command='python software/day/day.py', runs='one day',
+             answer=lambda c: 'yes, both programs agree' if 'agrees' in soft(c)['day']['result'] else soft(c)['day']['result'], charts=lambda c: [], meaning=lambda c: f'The program ended with "{soft(c)["day"]["result"]}" The longer version of this day, with every robot program, was not run.',
+             trust='The day is made up, and the motor in it is calculated. A real day has dust, heat and people.', more=[('what has only been simulated', 'software/README.md#what-has-only-been-simulated')]),
     Campaign(key='robot_models', question='Do the models for robot programs move like the hands?', data={h: [f'simulation/robots/results/{h}_{n}.csv' for n in ('tests', 'force', 'frames')] for h in H}, loaded='Mass, stroke, grip force and tool point of the model files', settings='Parts of 10, 50, 100 and 130 mm, four grip forces for each', runs=lambda c: '<br>'.join(f'{HAND[h]}: {len(tests(c, h))} checks with a limit' for h in c.hands()),
              program='[export_robot.py](mechanical/cadkit/export_robot.py)', command=[f'python mechanical/cadkit/export_robot.py {h}' for h in H], answer=lambda c: ', '.join(f'{HAND[h]}: {len(tests(c, h)) - len(failed(c, h))} of {len(tests(c, h))} checks passed' for h in c.hands()), charts=model_charts, meaning=model_meaning,
              trust='This compares the model files with the CAD and with the table of forces, not with a real hand. Friction in the hand is only partly in the models.',

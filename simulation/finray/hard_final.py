@@ -8,7 +8,7 @@ Hard finger: 100 N square to the pad and 50 N sideways, both 5 mm below the tip 
 The TPU pad is not counted. Shell: 60 N from the back wall of the soft finger, 26 to 32 mm above the seat, and 20 N sideways there.
 Supports: washer ring, seat face, sides of the cross key. The seat may slide but not lift. That is right while the screw is tight.
 "joint" looks at the other end: the seat pushes only at the heel, x > 24. Then 100 N on the pad pulls the screw with about 280 N (62) or 370 N (80).
-Allowed for PET-CF (ONE_SHAPE.md): 16 MPa in the layers, 8 MPa across them, held for long 10 and 5."""
+Allowed for PET-CF (docs/studies/assumptions.md): 16 MPa in the layers, 8 MPa across them, held for long 10 and 5."""
 import math
 import os
 import sys

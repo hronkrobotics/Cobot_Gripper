@@ -1,0 +1,1718 @@
+--- a/analyze.py
++++ b/analyze.py
+@@ -5,6 +5,7 @@
+ import argparse
+ import json
+ import math
++import re
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -14,7 +15,7 @@
+ import design
+ from common import G, MM, load
+ 
+-RATED_KG, RATED_Z, RATED_R = 3.0, 80.0, 60.0                        # CR3 manual: 3 kg, centre of mass 80 mm ahead of and 60 mm beside the flange centre
++RATED_KG, RATED_Z, RATED_R = 3.0, 80.0, 60.0                        # CR3 manual: 3 kg, center of mass 80 mm ahead of and 60 mm beside the flange centre
+ FEET = np.array([[56, 39], [844, 39], [844, 561], [56, 561]]) * MM  # middle of the four levelling feet, from the cell CAD
+ WORK = ['APPROACH', 'CLOSE', 'CARRY', 'RELEASE', 'RETRY', 'PUSH']
+ 
+@@ -33,8 +34,12 @@
+     return dict(good=int(k), of=int(n), pct=round(100 * k / max(n, 1), 1), ci95=[round(lo, 1), round(hi, 1)])
+ 
+ 
++kind = lambda name: re.sub(r'_\d+$', '', str(name))                  # a bin with the 12 parts twice: cube_2 is the second cube
++
++
+ def read(folder):
+     runs, picks = pd.read_csv(folder / 'runs.csv', keep_default_na=False), pd.read_csv(folder / 'picks.csv')
++    picks['part'] = picks.part.map(kind)
+     logs = [pd.read_csv(f).assign(seed=int(f.name[8:11])) for f in sorted((folder / 'logs').glob('log_seed*.csv.gz'))]
+     return runs, picks, pd.concat(logs, ignore_index=True)
+ 
+@@ -46,9 +51,9 @@
+     for r in runs.itertuples():
+         for part in str(r.left_parts).split():
+             why = r.stop if r.left and r.stop != 'bin empty' else 'not in the target bin at the end'
+-            rows.append(dict(seed=r.seed, pick='', part=part, what='part not moved', cause=why))
++            rows.append(dict(seed=r.seed, pick='', part=kind(part), what='part not moved', cause=why))
+         for part in str(r.came_along).split():
+-            rows.append(dict(seed=r.seed, pick='', part=part, what='double pick', cause='came along with another part'))
++            rows.append(dict(seed=r.seed, pick='', part=kind(part), what='double pick', cause='came along with another part'))
+     return pd.DataFrame(rows, columns=['seed', 'pick', 'part', 'what', 'cause'])
+ 
+ 
+@@ -78,7 +83,7 @@
+ 
+ 
+ def gripper_mass(opening_mm):
+-    """mass (kg) and centre of mass (mm, flange frame) of the gripper model at an opening"""
++    """mass (kg) and center of mass (mm, flange frame) of the gripper model at an opening"""
+     import mujoco
+     if common.GRIPPER == 'first_design':
+         import first_checks
+@@ -137,14 +142,15 @@
+ def nothing(folder, runs, picks, fails):
+     """tables of a batch in which not one part was moved"""
+     names = [q['name'] for q in load('tray' if common.BIN == 'tray' else 'parts')['parts']]
+-    pd.DataFrame([dict(part=k, attempts=int((picks.part == k).sum()), good=0, not_moved=int((fails[fails.what != 'pick failed'].part == k).sum())) for k in names]).to_csv(folder / 'by_part.csv', index=False)
++    of = int(runs.parts.sum()) // len(names)
++    pd.DataFrame([dict(part=k, of=of, attempts=int((picks.part == k).sum()), good=0, not_moved=int((fails[fails.what != 'pick failed'].part == k).sum())) for k in names]).to_csv(folder / 'by_part.csv', index=False)
+     out = {**head(folder, runs, picks, fails, 0), 'cycle_s': None}
+     (folder / 'summary.json').write_text(json.dumps(out, indent=1), encoding='utf-8')
+     return out
+ 
+ 
+ def main(folder=None):
+-    folder = Path(folder or common.RESULTS)
++    folder = common.RESULTS = Path(folder or common.RESULTS)              # the plots go into the same folder as the tables
+     first, tray = common.GRIPPER == 'first_design', common.BIN == 'tray'
+     runs, picks, logs = read(folder)
+     fails = failures(runs, picks)
+@@ -156,14 +162,15 @@
+     n = int(runs.parts.sum())
+ 
+     # ---- table by part ----
+-    rows = []
+-    for name in [q['name'] for q in load('tray' if tray else 'parts')['parts']]:
++    names = [q['name'] for q in load('tray' if tray else 'parts')['parts']]
++    rows, of = [], n // len(names)                                       # of: how often each kind of part lay in the bin
++    for name in names:
+         a, g = picks[picks.part == name], ok[ok.part == name]
+         lo, hi = wilson(len(g), len(a))
+         if not len(a):
+-            rows.append(dict(part=name, attempts=0, good=0, not_moved=int((fails[fails.what != 'pick failed'].part == name).sum())))
++            rows.append(dict(part=name, of=of, attempts=0, good=0, not_moved=int((fails[fails.what != 'pick failed'].part == name).sum())))
+             continue
+-        rows.append(dict(part=name, mass_g=round(a.mass_g.mean(), 1 if tray else None), grip_width_mm=f'{a.width_mm.min():.0f} to {a.width_mm.max():.0f}', attempts=len(a), good=len(g), good_pct=round(100 * len(g) / max(len(a), 1), 1),
++        rows.append(dict(part=name, of=of, mass_g=round(a.mass_g.mean(), 1 if tray else None), grip_width_mm=f'{a.width_mm.min():.0f} to {a.width_mm.max():.0f}', attempts=len(a), good=len(g), good_pct=round(100 * len(g) / max(len(a), 1), 1),
+                          ci95_low=round(lo, 1), ci95_high=round(hi, 1), not_moved=int((fails[fails.what != 'pick failed'].part == name).sum()), cycle_s_median=round(g.cycle_s.median(), 2), pad_N=round(g.pad_N.mean(), 1),
+                          slip_mm_median=round(g.slip_mm.median(), 2), slip_mm_95=round(g.slip_mm.quantile(.95), 2), slip_mm_max=round(g.slip_mm.max(), 2), grip_safety_median=round(g.grip_safety.median(), 1), grip_safety_lowest=round(g.grip_safety.min(), 1),
+                          peak_flange_N=round(g.peak_flange_N.max(), 1), peak_bend_Nm=round(g.peak_bend_Nm.max(), 2)))
+@@ -251,7 +258,7 @@
+         if v > 4:
+             b.annotate(f'{v:.0f} s', (left + v / 2, 0), ha='center', va='center', color='white' if c not in ('#f2a600', '#ee7fac', AQUA) else INK, fontsize=9)
+         left += v
+-    b.set(title=f'Where the time of an average run goes ({runs.time_s.mean():.0f} s for 12 parts)', yticks=[], xlim=(0, left), xlabel='seconds')
++    b.set(title=f'Where the time of an average run goes ({runs.time_s.mean():.0f} s for {round(runs.parts.mean())} parts)', yticks=[], xlim=(0, left), xlabel='seconds')
+     b.spines['left'].set_visible(False)
+     b.grid(visible=False)
+     b.legend(ncols=4, loc='upper center', bbox_to_anchor=(.5, -.75), handlelength=1, handleheight=1, columnspacing=1.6)
+@@ -273,7 +280,7 @@
+     a.set(title='Mass and center of mass at the flange', xlabel='gripper and part, kg', ylabel='center of mass ahead of the flange, mm', xlim=(0, 3.2), ylim=(0, 260))
+     dots(b, ok.mass_g, ok.peak_bend_Nm, BLUE, s=34)
+     limit(b, lo['rated_bending_Nm'], f"3 kg at 80 mm: {lo['rated_bending_Nm']:.2f} N m", ha='left', at=float(ok.mass_g.max()) * .4)
+-    b.set(title='Highest bending moment in each pick, tool pointing down', xlabel='part, g', ylabel='N m', ylim=(0, None), xlim=(0, None))
++    b.set(title='Highest bending moment in each pick', xlabel='part, g', ylabel='N m', ylim=(0, None), xlim=(0, None))
+     save(fig, 'flange_load.png')
+ 
+     # ---- grip safety and movement in the hand ----
+@@ -339,7 +346,7 @@
+ if __name__ == '__main__':
+     a = argparse.ArgumentParser()
+     a.add_argument('--gripper', default=common.GRIPPER)
+-    a.add_argument('--bin', default=common.BIN, choices=('shallow', 'deep', 'tray'))
++    a.add_argument('--bin', default=common.BIN, choices=common.BINS)
+     a.add_argument('--results')
+     a = a.parse_args()
+     common.select(a.gripper, a.bin)
+--- a/batch.py
++++ b/batch.py
+@@ -2,8 +2,12 @@
+ 
+   python batch.py --gripper link --bin deep                     the result seeds into results/link/deep/
+   python batch.py --gripper rail --bin shallow --seeds 0-15 --out X     other seeds, other folder
++  python batch.py --gripper link --reach 80 --bin box400        with the 80 mm fingers, results/link_80/box400/
++  python batch.py --gripper link --lean off --seeds 400-407 --out X     the hand may not lean
+ 
+-Seed history: 0 to 15, 100 to 116 and 200 to 279 were looked at while the planner and the first model were improved, 280 to 319 are the
++Seed history. RESULT SEEDS NOW: 420 to 459. Nobody runs or looks at them before the planner, the hands and the bins are final.
++400 to 415: looked at while the leaning hand, the stacking containers and the 80 mm fingers were added. 320 to 359: runs with faults, see
++the README. 360 to 399: results of the study versions L4 and R2, without lean. Older: 0 to 15, 100 to 116 and 200 to 279 were looked at while the planner and the first model were improved, 280 to 319 are the
+ published runs of the first design. None of them may count as a result of the OLGA grippers. Which seeds were used while the OLGA
+ models were built is written in the README.
+ """
+@@ -21,7 +25,7 @@
+ import common                                                          # noqa: E402
+ 
+ HERE = Path(__file__).resolve().parent
+-RESULT_SEEDS = '360-399'
++RESULT_SEEDS = '420-459'
+ 
+ 
+ def seeds(text):
+@@ -62,21 +66,24 @@
+         extra = {'contact shapes': h.hexdigest()[:12], 'CAD': common.load(common.GRIPPER)['source_sha1']}
+     files += [*(HERE / f'config/{k}.json' for k in conf), *(HERE / f'{k}.py' for k in code)]
+     out = {f.relative_to(repo).as_posix(): hashlib.md5(f.read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:12] for f in files if f.exists()}
+-    return {**out, **extra}
++    return {**out, **extra, 'lean': json.dumps(common.lean_settings() and {k: v for k, v in common.lean_settings().items() if k[0] != '_'})}
+ 
+ 
+ def main(which=RESULT_SEEDS, out=None, jobs=4, logs=True, record=()):
+     """runs all seeds with common.GRIPPER and common.BIN. Writes runs.csv, picks.csv, inputs.json and one log per run. Returns the two tables"""
+     import pandas as pd
+-    common.select()                                                   # so that the child processes know the gripper and the bin
++    top = common.RESULTS.parent.parent.name
++    common.select(top=top)                                            # so that the child processes know the gripper and the bin
+     todo, runs, picks, t = seeds(which), [], [], time.time()
+     before = inputs()
++    import make_assets
++    make_assets.needed()                                               # the bin meshes, before several processes want them
+     out = Path(out or common.RESULTS)
+     out.mkdir(parents=True, exist_ok=True)
+     print(f'{common.GRIPPER}, {common.BIN} bin, {len(todo)} runs into {out}', flush=True)
+     if logs:
+         (out / 'logs').mkdir(exist_ok=True)
+-        for f in [*(out / 'logs').glob('log_seed*.csv.gz'), *(out / 'logs').glob('replay_seed*.npz')]:      # no mix of old and new runs
++        for f in [*(out / 'logs').glob('log_seed*.csv.gz'), *(out / 'logs').glob('replay_seed*.npz'), *(out / 'logs').glob('end_seed*.npy')]:      # no mix of old and new runs
+             f.unlink()
+     with ProcessPoolExecutor(min(jobs, 4)) as ex:
+         F = [ex.submit(one, s, str(out), logs, 50 if s in record else 0) for s in todo]
+@@ -109,11 +116,13 @@
+ if __name__ == '__main__':
+     a = argparse.ArgumentParser()
+     a.add_argument('--gripper', default=common.GRIPPER)
+-    a.add_argument('--bin', default=common.BIN, choices=('shallow', 'deep', 'tray'))
++    a.add_argument('--bin', default=common.BIN, choices=common.BINS)
++    a.add_argument('--reach', type=int, default=62, choices=(62, 80), help='length of the fingers, mm. from_cad.py --reach 80 comes first')
++    a.add_argument('--lean', choices=('on', 'off'), help='instead of the setting in config/scene.json')
+     a.add_argument('--seeds', default=RESULT_SEEDS)
+     a.add_argument('--out')
+     a.add_argument('--jobs', type=int, default=4)
+     a.add_argument('--no-logs', action='store_true')
+     a = a.parse_args()
+-    common.select(a.gripper, a.bin)
++    common.select(common.with_reach(a.gripper, a.reach), a.bin, lean=a.lean)
+     main(a.seeds, a.out, a.jobs, not a.no_logs)
+--- a/common.py
++++ b/common.py
+@@ -16,8 +16,11 @@
+ ASSETS, MODEL = ROOT / 'assets', ROOT / 'model'
+ CONFIG = Path(os.environ.get('PICK_CONFIG', ROOT / 'config'))         # another config folder, for side studies
+ GRIPPER = os.environ.get('PICK_GRIPPER', 'link')                      # first_design, link, rail, or another name that from_cad.py wrote
+-BIN = os.environ.get('PICK_BIN', 'shallow')                           # what the parts lie in: shallow, deep or tray
+-TITLE = dict(first_design='First design', link='OLGA Link', rail='OLGA Rail')
++BIN = os.environ.get('PICK_BIN', 'shallow')                           # what the parts lie in: shallow, deep, box300, box400 or tray
++LEAN = os.environ.get('PICK_LEAN', '')                                # on or off for this process, empty: as config/scene.json says
++BINS = ('shallow', 'deep', 'box300', 'box400', 'tray')
++TITLE = dict(first_design='First design', link='OLGA Link', rail='OLGA Rail', link_80='OLGA Link, 80 mm fingers', rail_80='OLGA Rail, 80 mm fingers')
++WHERE = dict(shallow='bin 55 mm high', deep='bin 120 mm high', box300='box 300 x 200 x 120', box400='box 400 x 300 x 120', tray='tray')      # names for the tables
+ RESULTS = ROOT / 'results' / GRIPPER / BIN                              # changed by select()
+ 
+ MM = 1e-3
+@@ -29,15 +32,22 @@
+   <size memory="96M"/>'''
+ 
+ 
+-def select(gripper=None, bin_=None, top='results'):
+-    """choose gripper and bin for this process and for the ones it starts"""
+-    global GRIPPER, BIN, RESULTS
++def select(gripper=None, bin_=None, top='results', lean=None):
++    """choose gripper and bin for this process and for the ones it starts. lean: 'on' or 'off' instead of what config/scene.json says"""
++    global GRIPPER, BIN, RESULTS, LEAN
++    if lean:
++        LEAN = os.environ['PICK_LEAN'] = lean
+     GRIPPER, BIN = gripper or GRIPPER, bin_ or BIN
+     os.environ['PICK_GRIPPER'], os.environ['PICK_BIN'] = GRIPPER, BIN
+     RESULTS = folder(GRIPPER, BIN, top)
+     return RESULTS
+ 
+ 
++def with_reach(gripper, reach=62):
++    """name of a gripper with longer fingers, for example link_80"""
++    return gripper if reach == 62 else f'{gripper}_{reach}'
++
++
+ def folder(gripper, bin_, top='results'):
+     """where the results of a gripper and a bin are kept"""
+     return ROOT / top / gripper / bin_
+@@ -48,6 +58,12 @@
+     return json.loads((CONFIG / f'{name}.json').read_text(encoding='utf-8'))
+ 
+ 
++def lean_settings():
++    """how far the hand may lean, None if it may not"""
++    s = load('scene').get('lean', {'on': False})
++    return s if (LEAN == 'on' if LEAN else s['on']) else None
++
++
+ def fmt(*a):
+     """numbers for an XML attribute"""
+     out = []
+--- a/compare.py
++++ b/compare.py
+@@ -12,7 +12,7 @@
+ import design
+ from analyze import rate
+ 
+-HANDS, BINS = ('first_design', 'link', 'rail'), ('shallow', 'deep')
++HANDS, BINS = ('first_design', 'link', 'rail', 'link_80', 'rail_80'), ('shallow', 'deep', 'box300', 'box400')
+ 
+ 
+ def resampled(x, n=4000):
+@@ -38,13 +38,16 @@
+                      bins_emptied=rate((R.left == 0).sum(), len(R)), grips=rate(len(ok), len(P)), cycle_s=round(float(ok.cycle_s.median()), 2) if len(ok) else None, pushes=int(R.pushes.sum()), arm_stops=int(R.stop.str.startswith('arm stopped').sum()),
+                      slip_mm=[round(float(ok.slip_mm.median()), 2), round(float(ok.slip_mm.quantile(.95)), 2)] if len(ok) else None)
+             rows.append(r)
+-    for r in rows:                                                       # paired: the same seeds, this gripper minus the first design, and Link minus Rail
++    for r in rows:                                                       # paired: the same seeds, this gripper minus the first design, Link minus Rail with the same fingers, and long fingers minus short ones
+         R = data[r['gripper'], r['bin']]
+-        for key, other in (('against_first_design', 'first_design'), ('against_rail', 'rail')):
++        g = r['gripper']
++        for key, other in (('against_first_design', 'first_design'), ('against_rail', g.replace('link', 'rail')), ('against_62', g.replace('_80', ''))):
+             Q = data.get((other, r['bin']))
+-            if Q is None or other == r['gripper'] or (other == 'rail' and r['gripper'] != 'link'):
++            if Q is None or other == g:
+                 continue
+             s = R.index.intersection(Q.index)
++            if not len(s):
++                continue
+             d = (R.own_grip[s] - Q.own_grip[s]).to_numpy(float)
+             r[key] = dict(runs=len(s), parts_per_run=round(float(d.mean()), 2), ci95=resampled(d), empty_only_here=int(((R.left[s] == 0) & (Q.left[s] > 0)).sum()), empty_only_there=int(((R.left[s] > 0) & (Q.left[s] == 0)).sum()))
+     out = common.ROOT / top
+@@ -60,11 +63,11 @@
+ def plot(rows, path):
+     from plotstyle import AQUA, BLUE, INK, ORANGE, SOFT, dots, plt
+     col = dict(first_design=SOFT, link=BLUE, rail=ORANGE)
+-    fig, ax = plt.subplots(1, 2, figsize=(11, 3.9), sharey=True, gridspec_kw=dict(wspace=.36))
+-    lab = [f"{common.TITLE[r['gripper']]}, {r['bin']} bin" for r in rows]
++    fig, ax = plt.subplots(1, 2, figsize=(11, 1.2 + .36 * len(rows)), sharey=True, gridspec_kw=dict(wspace=.36))
++    lab = [f"{common.TITLE[r['gripper']]}, {common.WHERE[r['bin']]}" for r in rows]
+     for a, k, t in ((ax[0], 'parts_moved', 'Parts moved, %'), (ax[1], 'bins_emptied', 'Bins emptied, %')):
+         for i, r in enumerate(rows):
+-            v, c = r[k], col[r['gripper']]
++            v, c = r[k], col[r['gripper'].replace('_80', '')]
+             lo, hi = r['parts_moved_ci95_runs_resampled'] if k == 'parts_moved' else v['ci95']
+             a.plot([lo, hi], [i, i], color=c, lw=2.6, alpha=.45, solid_capstyle='round')
+             dots(a, v['pct'], i, c)
+@@ -73,7 +76,9 @@
+         a.tick_params(axis='y', length=0, labelcolor=INK)
+         a.grid(axis='y', visible=False)
+     n = [r['status'] for r in rows if r['gripper'] != 'first_design']
+-    fig.text(.01, -.06, f"Same {rows[0]['runs']} seeds in every line, 12 parts each. Bars: 95 % interval, for the parts from drawing whole runs again. OLGA grippers: {', '.join(sorted(set(n)))}. Simulated, nothing was measured.", fontsize=9, color=SOFT)
++    import textwrap
++    from_ = '\n'.join(textwrap.wrap(f"Simulated, nothing was measured. OLGA grippers: {', '.join(sorted(set(n)))}.", 150))
++    fig.text(.01, -.02, f"{rows[0]['runs']} runs per line, 12 parts each, 24 in the big box. Bars: 95 % interval, for the parts from drawing whole runs again.\n{from_}", va='top', fontsize=9, color=SOFT)
+     fig.savefig(path, bbox_inches='tight', pad_inches=.15)
+     plt.close(fig)
+ 
+--- a/config/assume.json
++++ b/config/assume.json
+@@ -4,12 +4,16 @@
+     "efficiency": 0.93, "drag_Nm": 0.1,
+     "play_mm": 0.5, "_play": "free play of one fingertip when the springs do not press, mm. Study L4: 0.46 to 0.77. The springs take it up as long as nobody pulls harder than they do",
+     "stiffness_N_mm": [[0, 143], [140, 96]], "_stiffness": "one fingertip against the cam. Study L4: 0.35 mm at 50 N closed, 0.52 open",
+-    "spring": [[0, 25.7], [140, 48]], "torque_limit": [[0, 1.5], [140, 1.5]], "overtravel_mm": 2.5
++    "spring": [[0, 25.7], [140, 48]], "torque_limit": [[0, 1.5], [140, 1.5]], "overtravel_mm": 2.5,
++    "grip_max_N": 100, "_grip_max": "one printed hard finger, short, 62 and 80 mm the same (mechanical/common/FINGERS.md). The programs ask for 50 N at most",
++    "longer_finger": {"80": {"bends_more_mm_per_N": 0.0006, "play_factor": 1.25}}, "_longer_finger": "FINGERS.md: 0.22 instead of 0.16 mm at 100 N. Play: ASSUMED to grow with the distance of the fingertip from the pins of the knuckle, 90.8 against 72.8 mm"
+   },
+   "rail": {
+     "efficiency": 0.95, "drag_Nm": 0.136, "_drag": "0.1 N m back-drive torque of the motor plus 1.5 N of rail drag on each jaw at 12 mm",
+     "play_mm": 0.27, "_play": "mechanical/rail/calc.py, springs not pressing: 0.16 usual, 0.27 for 95 of 100 hands, 0.34 at most",
+     "stiffness_N_mm": [[0, 238], [140, 238]], "_stiffness": "study R2: 0.21 mm at 50 N, without the finger",
+-    "spring": [[0, 25.5], [70, 37], [140, 49]], "torque_limit": [[0, 1.5], [140, 1.5]], "overtravel_mm": 1.0
++    "spring": [[0, 25.5], [70, 37], [140, 49]], "torque_limit": [[0, 1.5], [140, 1.5]], "overtravel_mm": 1.0,
++    "grip_max_N": 100, "_grip_max": "one printed hard finger, short, 62 and 80 mm the same (mechanical/common/FINGERS.md). The programs ask for 50 N at most",
++    "longer_finger": {"80": {"bends_more_mm_per_N": 0.0006, "play_factor": 1.2}}, "_longer_finger": "FINGERS.md: 0.22 instead of 0.16 mm at 100 N. Play: ASSUMED to grow with the distance of the fingertip from the rail blocks"
+   }
+ }
+--- a/config/scene.json
++++ b/config/scene.json
+@@ -10,10 +10,25 @@
+   "tray": {"outer": [210, 160], "height": 12, "draft_deg": 30, "wall": 2.4, "floor": 3.0, "corner_cut": 25, "mu": 0.35,
+           "screw_holes": [], "tip_gap_mm": 0.8, "min_face_mm": 1.2, "pad_end_mm": 0.5, "finger_gap_mm": [0.7, 0.5], "line_radius_mm": 0.3,
+           "_about": "table test: small parts of tray.json lying free. tip_gap_mm = height of the fingertips over the floor, min_face_mm = smallest height of the part between the pads"},
++  "box300": {"outer": [274.8, 174.8], "height": 120, "draft_deg": 2, "wall": 2.4, "floor": 5.0, "corner_cut": 10.2, "mu": 0.35, "flange": [300, 200, 12], "screw_holes": [],
++          "stands_on": "bed", "source_center": [470, 170], "target_center": [430, 360], "target": "bin",
++          "_about": "Plastic stacking container 300 x 200 x 120 mm outside, 270 x 170 x 115 mm inside, solid walls. outer = inside at the rim + two walls. flange = the outside size of the rim and how far it comes down",
++          "_source": "Auer Packaging EG 32/12 HG, https://www.auer-packaging.com/gb/en/Euro-containers-solid/EG-3212-HG.html, read 2026-12-25: outside 30 x 20 x 12 cm, inside 27 x 17 x 11.5 cm. The page gives no wall lean and no corner radius",
++          "_assumed": "The inside size is taken at the rim. Wall lean 2 degrees, so the floor is 262 x 162 mm: other makers of this box write 257 to 268 x 157 to 168 mm inside. Corner radius 15 mm, drawn as a corner cut that touches the arc",
++          "_place": "Not at x 420: the shoulder of the arm hangs 80 mm over the bed and would touch the high rim. At 470 the arm reaches every place, see reach.py"},
++  "box400": {"outer": [274.8, 374.8], "height": 120, "draft_deg": 2, "wall": 2.4, "floor": 5.0, "corner_cut": 10.2, "mu": 0.35, "flange": [300, 400, 12], "screw_holes": [],
++          "stands_on": "bed", "source_center": [470, 200], "target_center": [350, 500], "target": "wide_bin", "sets_of_parts": 2,
++          "_about": "Plastic stacking container 400 x 300 x 120 mm outside, 370 x 270 x 115 mm inside, solid walls, with the long side along y. All 12 parts twice, so that the floor is about as full as in the small bins",
++          "_source": "Auer Packaging EG 43/12 HG, https://www.auer-packaging.com/gb/en/Euro-containers-solid/EG-4312-HG.html, read 2026-12-25: outside 40 x 30 x 12 cm, inside 37 x 27 x 11.5 cm. No wall lean, no corner radius",
++          "_assumed": "as for box300", "_place": "as for box300, see reach.py"},
++  "wide_bin": {"outer": [250, 190], "height": 75, "draft_deg": 9, "wall": 2.4, "floor": 3.0, "corner_cut": 25, "mu": 0.35, "screw_holes": [],
++          "_about": "target for the 24 parts of box400, the same kind of bin as the small ones"},
+   "source_bin": {"center": [420, 200]},
+   "target_bin": {"center": [420, 366]},
+   "task_board": {"x": [280, 580], "y": [120, 520], "top_z": 762, "moved_x": -100,
+                  "_about": "The bolt-on board sits one bed rail (100 mm) further left than in the cell CAD, so both bins are well inside the arm's reach. Same screws, same T-nuts."},
++  "lean": {"on": true, "angles_deg": [10, 20, 30], "roll_deg": [12, 24, 35], "max_deg": 35, "push_deg": [20, 35], "fine_deg": [5, 10, 15, 20, 25, 30, 35], "push_look_ahead": 12, "push_mm_s": 15,
++           "_about": "The hand may lean when no part can be gripped straight from above. angles_deg: the approach turns about the closing direction, to both sides, the pads stay flat on the same faces. roll_deg: for lying round parts the closing direction turns about the axis of the part. push_deg: also the closed hand may lean when it pushes a part. fine_deg: a second look with these angles, only if nothing else is found. push_look_ahead: so many pushes are compared, the first one after which the part could be gripped is taken. push_mm_s: speed of a push, with the lean off it is 40. max_deg: never more than this away from vertical. on = false: as in all runs before seed 400"},
+   "limits": {
+     "_about": "Joint speed is capped at 50 % of the 180 deg/s in the robot manual, a rule of the cell. The acceleration limit and the tool speeds are chosen here, the maker gives no figure.",
+     "speed_fraction": 0.5, "joint_acc_deg_s2": 300, "tool_speed_mm_s": 600, "tool_acc_mm_s2": 2500, "slow_mm_s": 45, "smoothing_s": 0.06,
+--- a/design.py
++++ b/design.py
+@@ -10,7 +10,7 @@
+     J, h = common.load(name), hashlib.md5()
+     for f in sorted((common.ASSETS / name).glob('c_*.stl')):
+         h.update(f.read_bytes())
+-    return dict(name=name, title=J['title'], status=J['status'], folder=J['folder'], fingers=J['fingers'], cad=J['source_sha1'], shapes=h.hexdigest()[:12])
++    return dict(name=name, title=common.TITLE.get(name.replace('_quick', ''), J['title']), reach=J.get('reach', 62), status=J['status'], folder=J['folder'], fingers=J['fingers'], cad=J['source_sha1'], shapes=h.hexdigest()[:12])
+ 
+ 
+ def save(folder, name):
+--- a/from_cad.py
++++ b/from_cad.py
+@@ -2,7 +2,7 @@
+ 
+   python from_cad.py link                                     the hand in mechanical/link
+   python from_cad.py rail --folder D:/x/R2                    any folder with a table.py
+-  python from_cad.py link --fingers fingers_v2                other finger file from mechanical/common
++  python from_cad.py link --reach 80                          the same gripper with the 80 mm fingers, saved as link_80
+ 
+ Writes config/<gripper>.json (masses, joints, motion, forces, contact shapes), assets/<gripper>/ (v_* to look at, c_* convex
+ pieces for contact) and results/<gripper>/contact_shapes.png (the proof that the pieces follow the CAD).
+@@ -11,7 +11,6 @@
+ import fnmatch
+ import hashlib
+ import importlib
+-import importlib.util
+ import json
+ import math
+ import re
+@@ -53,19 +52,24 @@
+     sys.exit(f'mechanical/{name} can not be drawn ({why}). Repair its table.py, or name another CAD folder with --folder')
+ 
+ 
+-def load_asm(folder, fingers=None):
++def load_asm(folder, reach=62):
+     sys.path.insert(0, str(MECH / 'cadkit'))
+     import asm
+-    if fingers and fingers != 'fingers':                               # another finger file takes the place of fingers.py, also in the cache keys
+-        f = MECH / 'common' / f'{fingers}.py'
+-        sys.path.insert(0, str(MECH / 'common'))
+-        spec = importlib.util.spec_from_file_location('fingers', f)
+-        mod = importlib.util.module_from_spec(spec)
+-        sys.modules['fingers'] = mod
+-        spec.loader.exec_module(mod)
+-        plain = asm._files
+-        asm._files = lambda: {**plain(), 'fingers': str(f)}
+-    return asm.Asm(str(folder)), asm
++    A = asm.Asm(str(folder))
++    if reach != 62:
++        longer(A.T, reach)
++    return A, asm
++
++
++def longer(T, reach):
++    """puts the longer hard finger and its pad where the table has the 62 mm ones. The seat and the screw are the same (FINGERS.md)"""
++    from fingers import finger_parts
++    new, old = finger_parts('hard', reach)[0], ('Hard Finger 62', 'TPU Pad 62')
++    swap = {k: k.replace('62', str(reach)) for k in old}
++    if any(k not in T.PARTS for k in old) or any(v not in new for v in swap.values()):
++        raise SystemExit(f'the table has no {old} that could be replaced by {reach} mm fingers')
++    T.PARTS = {swap.get(k, k): (T.PARTS[k] | new[swap[k]]) if k in swap else v for k, v in T.PARTS.items()}
++    T.CH = [(g, swap.get(n, n), *r) for g, n, *r in T.CH]
+ 
+ 
+ # ---- joints ----------------------------------------------------------------------------------------------
+@@ -319,7 +323,7 @@
+ 
+ 
+ # ---- motion and forces -----------------------------------------------------------------------------------
+-def motion_tables(name, folder, A, openings, motor_deg, asm):
++def motion_tables(name, folder, reach=62):
+     """spring, loss, limits and proof numbers: motion.json, else the functions of params.py and calc.py, else assumptions"""
+     P = sys.modules.get('params')
+     as_ = json.loads((ROOT / 'config' / 'assume.json').read_text(encoding='utf-8'))[name]
+@@ -342,9 +346,14 @@
+         for k, key in (('play_mm', 'play'), ('stiffness_N_mm', 'stiffness')):
+             if J.get(k) is not None:
+                 out[key if key == 'stiffness' else 'play_mm'], out['source'][key] = J[k], 'motion.json'
+-        out['park'] = J.get('park')
++        out['park'], out['grip_max_N'] = J.get('park'), as_.get('grip_max_N')
++        if reach != 62:                                                    # a longer finger bends more and swings further when a joint has play
++            more = as_['longer_finger'][str(reach)]
++            out['stiffness'] = [[o, 1 / (1 / k + more['bends_more_mm_per_N'])] for o, k in out['stiffness']]
++            out['play_mm'] *= more['play_factor']
++            out['source'].update(play=out['source']['play'] + ', longer finger', stiffness=out['source']['stiffness'] + ', longer finger')
+         out['expect'] = dict(curve=[[float(r[col['motor_deg']]), float(r[col['opening_mm']]), float(r[col['opening_mm_per_rad']]), float(r[col['tip_drop_mm']])] for r in C],
+-                             tip_height_closed=J.get('tip_height_closed'), mass_g=J.get('mass_g'), centre_of_mass=J.get('centre_of_mass'), from_='motion.json')
++                             tip_height_closed=J['tip_height_closed'] + reach - 62 if J.get('tip_height_closed') else None, mass_g=J.get('mass_g'), centre_of_mass=J.get('centre_of_mass'), from_='motion.json')
+         return out
+     x = [0, 20, 40, 60, 80, 100, 120, 140]
+     if hasattr(P, 'spring_pad'):
+@@ -420,10 +429,10 @@
+     return np.array(me.vert_properties[:, :3], float)[np.array(me.tri_verts)]
+ 
+ 
+-def build(name, folder=None, fingers=None, quiet=False, save_as=None):
+-    t0, which, name = time.time(), name, save_as or name
++def build(name, folder=None, reach=62, quiet=False, save_as=None):
++    t0, which, name = time.time(), name, save_as or (name if reach == 62 else f'{name}_{reach}')
+     folder, study = pick_folder(which, folder)
+-    A, asm = load_asm(folder, fingers)
++    A, asm = load_asm(folder, reach)
+     T = A.T
+     for c in T.CH:
+         A.mesh(c[1])
+@@ -606,7 +615,7 @@
+     ax, I = np.array(bodies[mg]['joint']['axis']), bodies[mg]['inertia']
+     r = np.cross(np.array(bodies[mg]['com']) - bodies[mg]['origin'], ax)
+     bodies[mg]['about_axis'] = (float(ax @ np.array([[I[0], I[3], I[4]], [I[3], I[1], I[5]], [I[4], I[5], I[2]]]) @ ax) + bodies[mg]['mass_g'] * float(r @ r)) * 1e-9      # kg m2
+-    mt = motion_tables(which, folder, A, grid_o, deg, asm)
++    mt = motion_tables(which, folder, reach)
+     W, cm, _ = add_mass([(b['mass_g'], np.array(b['com']), np.zeros((3, 3))) for b in bodies.values()])
+     P = sys.modules.get('params')
+     src = hashlib.sha1()
+@@ -615,7 +624,7 @@
+     out = dict(
+         _about='Written by from_cad.py, do not edit by hand. mm, g, g mm2, N, N m, degrees, in the frame of the robot flange with the hand closed. Everything is calculated, nothing was measured.',
+         gripper=which, name=name, title=json.loads((folder / 'motion.json').read_text(encoding='utf-8')).get('name', T.NAME) if (folder / 'motion.json').exists() else re.sub('--+', '-', T.NAME), folder=folder.relative_to(REPO).as_posix() if folder.is_relative_to(REPO) else str(folder), study=study,
+-        status='study version, not the final design' if study else f"design in {folder.relative_to(REPO).as_posix()} as it was on {time.strftime('%Y-%m-%d %H:%M')}", fingers=fingers or 'fingers', source_sha1=src.hexdigest()[:12], joints_from=how,
++        status='study version, not the final design' if study else f"design in {folder.relative_to(REPO).as_posix()} as it was on {time.strftime('%Y-%m-%d %H:%M')}", fingers='fingers', reach=reach, source_sha1=src.hexdigest()[:12], joints_from=how,
+         fixed=fixed, motor=mg, drive_joint={s: side[s] for s in 'rl'}, finger={s: fin[s] for s in 'rl'}, bodies=bodies,
+         loops=[dict(a=into[l.child], b=into[l.parent], point=list(l.point)) for l in loops if l.kind == 'turn'],
+         cords=cords, pad=pad, tip_z=tip, seat_z=seat['r'], opening=grid_o, rise=rise, gap=gap, motion=mt, mass_g=W, com=cm, cad_mass_g=A.mass(o0)['TOTAL'][0], cad_com=list(A.mass(o0)['TOTAL'][1]),
+@@ -683,7 +692,7 @@
+ 
+ 
+ def report(o, sec):
+-    print(f"\n{o['title']} from {o['folder']} | {o['status']} | fingers: {o['fingers']} | joints {o['joints_from']}")
++    print(f"\n{o['title']} from {o['folder']} | {o['status']} | fingers: hard, {o['reach']} mm | joints {o['joints_from']}")
+     print(f"mass {o['mass_g']:.0f} g (CAD kit {o['cad_mass_g']:.0f}), centre {np.round(o['com'], 1)} (CAD kit {np.round(o['cad_com'], 1)}), tip {o['tip_z']:.1f} mm")
+     for g, b in o['bodies'].items():
+         j = b['joint']
+@@ -700,7 +709,7 @@
+     a = argparse.ArgumentParser()
+     a.add_argument('gripper', choices=('link', 'rail'))
+     a.add_argument('--folder')
+-    a.add_argument('--fingers', help='file in mechanical/common that replaces fingers.py, for example fingers_v2')
++    a.add_argument('--reach', type=int, default=62, choices=(62, 80), help='length of the hard fingers, mm')
+     a.add_argument('--save-as', help='another name for the files, to keep two versions side by side')
+     a = a.parse_args()
+-    build(a.gripper, a.folder, a.fingers, save_as=a.save_as)
++    build(a.gripper, a.folder, a.reach, save_as=a.save_as)
+--- a/grasping.py
++++ b/grasping.py
+@@ -12,7 +12,7 @@
+ import arm_model
+ import common
+ import motion
+-from common import MM, RAD, rot
++from common import MM, RAD, from_rotvec, rot
+ 
+ DOWN = np.array([0, 0, -1.0])
+ unit = lambda v: v / np.linalg.norm(v)
+@@ -52,7 +52,7 @@
+         self.side = [np.array([i for i in self.grip if name[i].endswith(e)]) for e in ('_r', '_l')]
+         self.arm = np.array([i for i in pick('arm_') if not name[i].startswith('arm_mount') and m.geom_bodyid[i] != m.body('arm_mount').id])
+         self.bins = pick('source_', 'target_')
+-        self.fixed = np.array([m.geom(n).id for n in ('bed', 'robot_plate', 'cable_deck', 'board', 'mast', 'boom', 'cell_camera', 'laptop')])
++        self.fixed = np.array([m.geom(n).id for n in ('bed', 'robot_plate', 'cable_deck', 'board', 'mast', 'boom', 'cell_camera', 'laptop') if n in name])
+         self.env = np.r_[self.bins, self.fixed]
+         self.round = {m.geom(g).id: q['r'] for q, gs in zip(info['parts'], info['geoms']) if q['shape'] != 'box' for g in gs}
+         self.part = [np.array([m.geom(g).id for g in gs]) for gs in info['geoms']]
+@@ -69,6 +69,8 @@
+         self.pad_end = c.get('pad_end_mm', 2) * MM                          # this much of the pad at the tip does not count
+         self.whole_push = True                                               # False: as in the published runs of the first design, seeds 280 to 319
+         self.ft, self.hit, self.touch, self.seen, self.bad = np.zeros(6), -1, 0.0, None, set()
++        self.corners, self.walls = {}, None
++        self.lean_set = info.get('lean') or {}                              # empty: the hand comes straight from above, as in all runs before seed 400
+ 
+     # ---- put things somewhere ----
+     def sync(self, d):
+@@ -155,14 +157,23 @@
+         return np.r_[self.env, np.concatenate(o)] if o else self.env
+ 
+     # ---- grips ----
+-    def grips(self, i, near):
+-        """possible grips of part i: closing direction u, approach a, width w, contact point, all in the world"""
++    def leaned(self, u, a0, aligned, known, fine=False):
++        """approach directions leaned about the closing direction u, to both sides. The pads stay flat on the same faces"""
++        most = math.cos(min(self.lean_set['max_deg'], 35) * RAD) - 1e-6
++        out = [from_rotvec(u * s * k * RAD) @ a0 for k in self.lean_set['fine_deg' if fine else 'angles_deg'] for s in (1, -1)]
++        out += [v if v[2] < 0 else -v for v in aligned]                    # a little more than 28 degrees, square to a face
++        return [v for v in out if -v[2] >= most and all(v @ k < math.cos(3 * RAD) for k in known)]
++
++    def grips(self, i, near, lean=False):
++        """possible grips of part i: closing direction u, approach a, width w, contact point, all in the world.
++        lean: only the grips with a leaned hand, which are not in the list without it. lean = 'fine': the same with more angles, places and depths"""
+         q = self.info['parts'][i]
+         R, p = self.pose(i)
+         q['axis'] = R[:, 2]
+-        out, PAD_H, PAD_W, W_MAX = [], self.hand.PAD_H, self.hand.PAD_W, self.hand.W_MAX
++        out, PAD_H, PAD_W, W_MAX, fine = [], self.hand.PAD_H, self.hand.PAD_W, self.hand.W_MAX, lean == 'fine'
++        beside = (.007, .014, .021, .028, .035, .042) if fine or not lean else (.014, .028, .042)
+ 
+-        def add(u, w, aligned, spots, extra=0.0):
++        def add(u, w, aligned, spots, extra=0.0, rolled=False):
+             """spots: points where the part can touch a pad, from its centre: a face, or a line on round parts"""
+             a0 = unit(DOWN - (DOWN @ u) * u)
+             As = [a0]
+@@ -170,15 +181,23 @@
+                 v = v if v[2] < 0 else -v
+                 if 1e-3 < 1 - v @ a0 and -v[2] > math.cos(28 * RAD):
+                     As.insert(0, v)
++            if lean and not rolled:
++                As = self.leaned(u, a0, aligned, As, fine)
++            elif fine:                                                     # a rolled closing direction and a lean together, never more than max_deg away from vertical
++                As = [a0] + self.leaned(u, a0, (), [a0], True)
+             face = np.linalg.matrix_rank(spots, tol=1e-6) == 2
+             for a in As:
+                 t = np.cross(a, u)
+                 T, A = spots @ t, spots @ a
+                 e_floor = (p[2] - self.floor - self.tip_gap - .012 * math.sqrt(max(0, 1 - a[2] ** 2))) / -a[2] - self.hand.dip(w)      # the tips of OLGA Link go down a little while closing
++                if lean:                                                   # the lower one of the two fingertips
++                    e_floor -= (w / 2 + .012) * abs(u[2]) / -a[2]
+                 want = {round(min(e, e_floor), 4) for e in (.020, min(A.max() + .002, .034), .011, .005, -.002, A.min() + .012)}
++                if fine:
++                    want |= {round(e_floor - k, 4) for k in (.003, .006)}
+                 for e in sorted(want):
+                     up = (A < e - self.pad_end) & (A > e - PAD_H)
+-                    for o in [0.0] + [s * k for k in (.007, .014, .021, .028, .035, .042) for s in (1, -1)]:
++                    for o in [0.0] + [s * k for k in beside for s in (1, -1)]:
+                         on = up & (np.abs(T - o) < PAD_W / 2 - (0 if face else min(.003, self.min_face)))      # contact points under the pad
+                         if np.count_nonzero(on) < 3:
+                             continue
+@@ -189,7 +208,7 @@
+                         tilt = math.degrees(math.acos(min(1, -a[2])))
+                         off = math.hypot(T[on].mean(), max(0, A[on].mean() + .01))             # pull beside the middle of the part
+                         cost = extra + .05 * tilt + off / MM * (.04 + .35 * q['mass']) + .04 * max(0, 24 - over / MM) + .03 * max(0, 16 - wide / MM) + .02 * abs(e - .02) / MM
+-                        out.append(dict(part=i, u=u, a=a, w=w, c=c, e=e, cost=cost, off=o, over=over))
++                        out.append(dict(part=i, u=u, a=a, w=w, c=c, e=e, cost=cost, off=o, over=over, lean=lean))
+ 
+         g9, line = np.linspace(-1, 1, 9), lambda c: np.linspace(q['z0'], q['z1'], 33)[:, None] * c
+         if q['shape'] == 'box':
+@@ -204,6 +223,9 @@
+             if abs(c[2]) < .77:                                           # lying: across the axis
+                 u = unit(np.cross([0, 0, 1.0], c))
+                 add(u, w, [np.cross(c, u)], line(c))
++                for k in self.lean_set['roll_deg'] if lean else ():        # any direction across the axis holds a round part
++                    for v in (1, -1):
++                        add(from_rotvec(c * v * k * RAD) @ u, w, [], line(c), rolled=True)
+             else:                                                         # standing: any direction
+                 for y in np.arange(0, 180, 22.5) * RAD:
+                     u = np.array([math.cos(y), math.sin(y), 0])
+@@ -233,6 +255,8 @@
+         lying = q_i['shape'] != 'box' and abs(q_i['axis'][2]) < .5 and abs(q_i['axis'] @ g['u']) < .5
+         # clearance per finger, push neighbours aside, roll the part itself off a wall (shares of the radius)
+         ways = ((.008, 0, 0), (.005, 0, 0), (.003, 0, 0), (.005, .3, 0), (.003, .3, 0)) if room > .001 else ((.003, 0, 0), (.002, 0, 0), (.003, .5, 0)) + (((.007, .3, .4),) if lying else ())
++        if g.get('lean'):
++            ways = ((.005, 0, 0), (.003, 0, 0), (.003, .4, 0)) + (((.007, .3, .4),) if lying else ())
+         deep = max(c - .0012 + r * q_i.get('r', 0) for c, _, r in ways) + ways[0][0]
+         for clear, brush, roll in ways:
+             wo = min(g['w'] + 2 * clear, self.hand.MAX)
+@@ -296,6 +320,32 @@
+                 return None
+         return None
+ 
++    def fits(self, g, R):
++        """quick look before check(): False if a corner of the hand would be behind a wall of the source bin or under its floor, also after the
++        largest sideways shift that check() may give the hand. Only used when the hand may lean, saves most of the time in high bins"""
++        m, k = self.m, round(g['w'] + .006, 4)
++        if k not in self.corners:                                          # corners of all shapes of the hand in the flange frame
++            self.open(k)
++            self.update()
++            b, V = m.body('grip_base').id, []
++            for i in self.grip:
++                if m.geom_type[i] == mujoco.mjtGeom.mjGEOM_MESH:
++                    n = m.geom_dataid[i]
++                    V.append(m.mesh_vert[m.mesh_vertadr[n]:m.mesh_vertadr[n] + m.mesh_vertnum[n]] @ self.d.geom_xmat[i].reshape(3, 3).T + self.d.geom_xpos[i])
++            self.corners[k] = (np.vstack(V) - self.d.xpos[b]) @ self.d.xmat[b].reshape(3, 3)
++        if self.walls is None:                                             # inner face of every wall: normal that points out, distance
++            w = [i for i in self.bins if m.geom(int(i)).name.startswith('source_') and m.geom(int(i)).name[7:] in ('e', 'w', 'n', 's', 'c0', 'c1', 'c2', 'c3')]
++            N = self.d.geom_xmat[w].reshape(-1, 3, 3)[:, :, 1]
++            self.walls = N, (N * self.d.geom_xpos[w]).sum(1) - m.geom_size[w, 1]
++        X = self.corners[k] @ R.T + g['c'] + g['a'] * (g['e'] - self.tip_z(g['w']))
++        X = X[X[:, 2] < self.rims['source']]
++        if not len(X):
++            return True
++        N, D = self.walls
++        q = self.info['parts'][g['part']]
++        slide = .004 if q['shape'] == 'box' else .007 + .5 * q['r']
++        return X[:, 2].min() > self.floor and bool(((X @ N.T).max(0) - D < slide * np.abs(N @ g['u'])).all())
++
+     def can_give(self, i, step=.0012):
+         """True if every part a finger would push aside is light and has somewhere to go. Parts behind it may be
+         pushed along too, as long as the chain does not end at a wall, at a heavy part or at the part to be gripped"""
+@@ -332,8 +382,8 @@
+         self.put_part(i, R, p)
+         return hit
+ 
+-    def plan_pick(self, todo, near, avoid=(), want=5, room=.0015, covered=False):
+-        """best grip over all parts in `todo`. avoid: (part, u, contact) of grips that failed before.
++    def plan_pick(self, todo, near, avoid=(), want=5, room=.0015, covered=False, lean=False):
++        """best grip over all parts in `todo`. avoid: (part, u, contact) of grips that failed before. lean: with a leaned hand.
+         covered: also take parts with another part on them. That one would come along or fall down on the way"""
+         cand = []
+         for i in todo:
+@@ -343,7 +393,7 @@
+             q = self.info['parts'][i]
+             top = p[2] + lowest(q, R, -DOWN) - self.floor
+             base = -.035 * top / MM
+-            for g in self.grips(i, near):
++            for g in self.grips(i, near, lean):
+                 if any(i == k and abs(g['u'] @ u) > .97 and np.linalg.norm(g['c'] - c) < .012 for k, u, c in avoid):
+                     continue
+                 g['cost'] += base
+@@ -356,8 +406,14 @@
+             key = (g['part'], room, *np.round(np.r_[g['u'], g['a'], g['c'] / 20 * 1000, g['e'] / 20 * 1000], 2))
+             if key in self.bad:
+                 continue
++            sides = (1, -1)
++            if self.lean_set:
++                sides = [s for s in sides if self.fits(g, frame(s * g['u'], g['a']))]
++                if not sides:
++                    self.bad.add(key)
++                    continue
+             best = None
+-            for s in (1, -1):                                              # both ways round, take the shorter turn of joint 6
++            for s in sides:                                                # both ways round, take the shorter turn of joint 6
+                 R = frame(s * g['u'], g['a'])
+                 g['R'] = R
+                 q = self.reach(*self.flange(g), near)
+@@ -368,7 +424,7 @@
+                         best = (turn, R, s)
+             if best is None:
+                 continue
+-            for s in (best[2], -best[2]):
++            for s in [k for k in (best[2], -best[2]) if k in sides]:
+                 h = dict(g, R=frame(s * g['u'], g['a']))
+                 if self.check(h, near, room) is not None:
+                     h['cost'] += .12 * max(0, 6 - h['gap'] / MM) + .15 * abs(h['q'][5] - near[5])
+@@ -420,7 +476,7 @@
+                 return Rh, ph, 0.0
+         b = math.atan2(v[2], v[1])
+         b = (b + math.pi / 4) % (math.pi / 2) - math.pi / 4
+-        return Rh, ph, (b if abs(b) < 30 * RAD else 0.0)
++        return Rh, ph, (b if abs(b) < (37 if g.get('lean') else 30) * RAD else 0.0)
+ 
+     def plan_place(self, g, near, bad=(), bin_='target', tries=120, held=None):
+         """free, low spot in the bin for the held part, not next to a spot in `bad`. held: how the part sits in the hand,
+@@ -509,6 +565,28 @@
+                 best = .15 - r
+         return best
+ 
++    def free_there(self, i, step, near, most=60):
++        """True if part i could be gripped after a push has moved it by `step` (m). A quick look: the cheapest straight and leaned grips, the other parts as they are"""
++        keep = self.d.qpos.copy()
++        R, p = self.pose(i)
++        self.put_part(i, R, p + step)
++        self.update()
++        ok = self.gap(self.part[i], self.others(i), -.001, .004) >= -.001
++        for lean in (False, True) if ok else ():
++            n = 0
++            for g in sorted(self.grips(i, near, lean), key=lambda g: g['cost']):
++                Rg = next((F for F in (frame(s * g['u'], g['a']) for s in (1, -1)) if self.fits(g, F)), None)
++                if Rg is not None:
++                    n += 1
++                    if self.check(dict(g, R=Rg), near, self.info['limits']['finger_gap_mm'][-1] * MM) is not None:
++                        self.d.qpos[:] = keep
++                        return True
++                    if n >= most:
++                        break
++        self.d.qpos[:] = keep
++        self.update()
++        return False
++
+     def plan_push(self, todo, near, used, reach=.055):
+         """nothing can be gripped: push one part with closed fingers, starting from a free spot behind it.
+         A push along a wall is best, the cut corners of the bin then turn the part away from the wall. A push on
+@@ -560,13 +638,19 @@
+                             gain = (run - more) / MM * .4 + (18 * along if near_wall < 26 else 0) + .15 * inward - 25 * q['mass'] - 2 * side \
+                                 + 1.5 * min(0, wall_hit) / MM + .8 * min(0, mate_hit) / MM - more / MM * .3 - min(abs(slip) / MM * .3, 6)
+                             for z in sorted({max(self.floor + .005, p[2] - k * lowest(q, R)) for k in (.5, .1, -.3)}):
+-                                out.append((gain - (z - self.floor) / MM * .05, i, f, s, v, run, z, side))
++                                out.append((gain - (z - self.floor) / MM * .05, i, f, s, v, run, z, side, more))
+         out.sort(key=lambda o: -o[0])
+-        for _, i, f, s, v, run, z, side in out:
++        leans = [0] + [k * n for k in self.lean_set.get('push_deg', ()) for n in (1, -1)]      # degrees about the closing direction, first straight
++        look, first, there, tried = self.lean_set.get('push_look_ahead', 0), None, {}, set()      # so many pushes are compared: one that brings the part to where it can be gripped is better than one that only moves it
++        for lean, n, (_, i, f, s, v, run, z, side, more) in ((k, n, o) for k in leans for n, o in enumerate(out)):
++            if first and ((i, f) in tried or n > 1500):                    # one push is known, so do not look at the whole long list
++                continue
+             w = np.array([-v[1], v[0], 0])
+             for u in ((v, -v) if side == 0 else (w, -w)):
+-                R = frame(u, DOWN)
++                R = frame(u, from_rotvec(u * lean * RAD) @ DOWN if lean else DOWN)
+                 p0 = np.array([s[0], s[1], z + self.tip_z(0)])
++                if lean:
++                    p0 = np.array([s[0], s[1], z + .0135 * abs(math.sin(lean * RAD))]) - R[:, 2] * self.tip_z(0)
+                 if self.reach(R, p0, near) is None:
+                     continue
+                 self.open(0)
+@@ -578,18 +662,51 @@
+                             free = free and self.reach(R, p0 + v * run * t, near) is not None
+                             self.update()
+                             free = free and self.gap(self.grip, self.env, .0015, .004) >= .0015
+-                        if not free:
++                        if not free or lean and not self.push_room(R, p0, v * run, near, all_):
+                             continue
+-                    Pp, Rs, S = motion.sample([motion.Way(p0, R), motion.Way(p0 + v * run, R)])
+-                    return dict(part=i, f=f, R=R, p=p0, P=Pp, Rs=Rs, run=run)
++                    h = dict(part=i, f=f, R=R, p=p0, run=run, v=v)
++                    if look:
++                        go = [k * (run - more) for k in (1, .7, .45) if k * (run - more) > .015]      # ways of the part
++                        for k in go:
++                            if (i, f, round(k, 3)) not in there:
++                                there[i, f, round(k, 3)] = self.free_there(i, v * k, near)
++                        k = next((k for k in go if there[i, f, round(k, 3)]), None)
++                        if k is None:
++                            first = first or h
++                            tried.add((i, f))
++                            if len(tried) < look:
++                                break                                      # the next one
++                            h = first
++                        else:
++                            h['run'] = k + more
++                    return self.push_way(h)
+                 if self.hit in self.finger:
+                     break
+-        return None
++        return self.push_way(first) if first else None
++
++    def push_room(self, R, p0, run, near, all_):
++        """a leaned hand also moves sideways while it comes down to a push and goes back up. True if that is clear, from the start and from every place where the push may end"""
++        for t in (0, .45, .7, 1):
++            for lift in (.008, .018, .028, .038, .048):
++                if self.reach(R, p0 + run * t - R[:, 2] * lift, near) is None:
++                    return False
++                self.update()
++                if self.gap(self.grip, self.env if t else all_, .0015, .004) < .0015:
++                    return False
++        return True
++
++    @staticmethod
++    def push_way(h):
++        """adds the path of the hand to a push"""
++        P, Rs, _ = motion.sample([motion.Way(h['p'], h['R']), motion.Way(h['p'] + h['v'] * h['run'], h['R'])])
++        return dict(h, P=P, Rs=Rs)
+ 
+     # ---- way from pose to pose ----
+-    def route(self, q0, T0, T1, back0, back1, z, w, held=None, slow_end=.022, lim=None, now=None):
++    def route(self, q0, T0, T1, back0, back1, z, w, held=None, slow_end=.022, lim=None, now=None, close=None):
+         """collision checked move: back out along the tool, travel at flange height z, go in along the tool.
+-        w = opening on the way. now = opening at the start: the fingers still move on the way, so it must be clear with both"""
++        w = opening on the way. now = opening at the start: the fingers still move on the way, so it must be clear with both.
++        close: for a leaned hand, which comes nearer to a wall while it moves. The path is then looked at in smaller steps, and right up to
++        the part of the way that the grip was checked for (45 mm). close = gap (m) that is enough down there, up to 67 mm from the grip"""
+         (R0, p0), (R1, p1) = T0, T1
+         up0, up1 = p0 - R0[:, 2] * back0, p1 - R1[:, 2] * back1
+         ways = [motion.Way(p0, R0, slow_after=.010 if back0 else 0)]
+@@ -606,13 +723,13 @@
+         Q = motion.follow(P, Rs, q0, self.Binv)
+         if Q is None:
+             return None
+-        n0, n1 = back0 + .012, back1 + .012
++        n0, n1 = (back0 + .012, back1 + .012) if close is None else (min(back0, .055) + .012, min(back1, .055) + .012)
+         i = held[0] if held else None
+         others = self.others(i) if held else np.r_[self.env, np.concatenate(self.part)]
+         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+         for o in (w,) if now is None or abs(now - w) < .002 else (w, now):
+             self.open(o)
+-            for k in range(0, len(P), 7):
++            for k in range(0, len(P), 7 if close is None else 3):
+                 mid = n0 < s[k] < s[-1] - n1                               # the ends were checked with the grip itself
+                 if o != w and not mid:
+                     continue
+@@ -624,6 +741,10 @@
+                     return None
+                 if mid and self.gap(np.r_[self.grip, self.part[i]] if held else self.grip, others, .004, .01) < .004:
+                     return None
++                if close is not None and not mid and o == w and min(s[k], s[-1] - s[k]) > .045 and self.gap(self.grip, others, close, .01) < close:
++                    return None
++                if close is not None and held and .008 < s[k] <= n0 and self.gap(self.part[i], self.env, -.0015, .004) < -.0015:
++                    return None                                            # a leaned hand also moves the part sideways while it lifts it, not into a wall. Loose parts next to it may be pushed, as with a straight lift
+         return motion.timing(Q, P, S, lim)
+ 
+ 
+--- a/left_over.py
++++ b/left_over.py
+@@ -1,10 +1,10 @@
+ """What was in the way of the parts that stayed in the source bin?
+ 
+-  python left_over.py --gripper link          runs every seed again that left parts behind, writes results/link/shallow/left_over.csv
++  python left_over.py --gripper link --bin deep        writes results/link/deep/left_over.csv
+ 
+-At the end of such a run the planner is asked again for each part that is left: once as it is, once with the other parts
+-taken away, once with the bin walls taken away. Whatever has to go before a grip is found was in the way.
+-The new log must be the same as the saved one, so this is also a test that the runs can be repeated.
++At the end of a run that left parts behind the planner is asked again for each of them: once as it is, once with the other parts
++taken away, once with the bin walls taken away. Whatever has to go before a grip is found was in the way. The hand may lean if it could in the runs.
++Two of the seeds are run again. The new log must be the same as the saved one, a test that the runs can be repeated.
+ """
+ import argparse
+ import gzip
+@@ -33,8 +33,14 @@
+         w.env, w.inside = np.r_[w.bins, w.fixed], lambda x: True
+     try:
+         from grasping import frame
+-        for room in w.box.get('finger_gap_mm', w.info['limits']['finger_gap_mm']):
+-            for g in sorted(w.grips(i, near), key=lambda g: g['cost']):
++        rooms = w.box.get('finger_gap_mm', w.info['limits']['finger_gap_mm'])
++        looks = [(False, r) for r in rooms] + ([(True, rooms[-1])] if w.lean_set else [])
++        if not gone and w.lean_set and w.lean_set.get('fine_deg'):         # the close look only for the bin as it is, it takes long
++            looks.append(('fine', rooms[-1]))
++        for lean, room in looks:
++            for g in sorted(w.grips(i, near, lean), key=lambda g: g['cost']):
++                if lean == 'fine' and not w.fits(g, frame(g['u'], g['a'])):
++                    continue
+                 if w.check({**g, 'R': frame(g['u'], g['a'])}, near, room * common.MM) is not None:
+                     return True
+         return False
+@@ -42,18 +48,18 @@
+         w.env, w.bins, w.others, w.inside = keep
+ 
+ 
+-def one(seed, folder):
+-    """run a seed again and ask for every part that is left. Returns the lines of the table and if the log is the same"""
++def one(seed, folder, again):
++    """ask for every part that is left. again: run the seed again first. Returns the lines of the table and if the log is the same"""
+     import grasping
+     import pick_place
+     from scene_model import compile_scene
++    same, f = None, Path(folder) / 'logs' / f'end_seed{seed:03d}.npy'
+     with tempfile.TemporaryDirectory() as t:
+-        S, _ = pick_place.run(seed, save=Path(t), record_hz=50)
+-        z = np.load(Path(t) / f'replay_seed{seed:03d}.npz')
+-        end = z['qpos'][-1].astype(float)
+-        z.close()
+-        read = lambda f: gzip.open(f / f'log_seed{seed:03d}.csv.gz').read()
+-        same = read(Path(t)) == read(Path(folder) / 'logs')
++        if again or not f.exists():
++            pick_place.run(seed, save=Path(t))
++            read = lambda f: gzip.open(f / f'log_seed{seed:03d}.csv.gz').read()
++            same, f = read(Path(t)) == read(Path(folder) / 'logs'), Path(t) / f.name
++        end = np.load(f)
+     m, info = compile_scene(seed)
+     d = mujoco.MjData(m)
+     d.qpos[:] = end
+@@ -70,7 +76,7 @@
+             w.sync(d)
+             found.append(int(grip_found(w, i, near, gone)))
+         rows.append(dict(seed=seed, part=q['name'], in_the_way=NO_WAY if found[0] else WAY[tuple(found[1:])], another_part_on_top=bool(top)))
+-    return S, rows, same
++    return seed, rows, same
+ 
+ 
+ def main(folder=None, jobs=4):
+@@ -78,10 +84,10 @@
+     runs = pd.read_csv(folder / 'runs.csv', keep_default_na=False)
+     todo, rows, bad = runs.seed[runs.left > 0].tolist(), [], []
+     with ProcessPoolExecutor(min(jobs, 4)) as ex:
+-        for S, r, same in ex.map(one, todo, [str(folder)] * len(todo)):
++        for seed, r, same in ex.map(one, todo, [str(folder)] * len(todo), [k < 2 for k in range(len(todo))]):
+             rows += r
+-            bad += [] if same else [S['seed']]
+-            print(f"seed {S['seed']}: {len(r)} parts left, log {'the same as the saved one' if same else 'NOT THE SAME as the saved one'}", flush=True)
++            bad += [seed] if same is False else []
++            print(f"seed {seed}: {len(r)} parts left{'' if same is None else ', run again, the log is the same' if same else ', run again, THE LOG IS NOT THE SAME'}", flush=True)
+     T = pd.DataFrame(rows, columns=['seed', 'part', 'in_the_way', 'another_part_on_top'])
+     T.to_csv(folder / 'left_over.csv', index=False)
+     print(T.in_the_way.value_counts().to_string() if len(T) else 'no part was left')
+@@ -93,8 +99,11 @@
+ if __name__ == '__main__':
+     a = argparse.ArgumentParser()
+     a.add_argument('--gripper', default=common.GRIPPER)
+-    a.add_argument('--bin', default=common.BIN)
++    a.add_argument('--reach', type=int, default=62, choices=(62, 80))
++    a.add_argument('--bin', default=common.BIN, choices=common.BINS)
++    a.add_argument('--folder', help='another folder with runs')
++    a.add_argument('--lean', choices=('on', 'off'))
+     a.add_argument('--jobs', type=int, default=4)
+     a = a.parse_args()
+-    common.select(a.gripper, a.bin)
+-    main(jobs=a.jobs)
++    common.select(common.with_reach(a.gripper, a.reach), a.bin, lean=a.lean)
++    main(a.folder, a.jobs)
+--- a/make_assets.py
++++ b/make_assets.py
+@@ -15,6 +15,7 @@
+ 
+ from common import ASSETS, REPO, load, write_stl
+ 
++BINS = ('bin', 'deep_bin', 'tray', 'box300', 'box400', 'wide_bin')
+ SKIP = ('CR3 ', 'Gripper stand-in')
+ MAT = {'2040': 'alu', '2020': 'alu', 'Corner bracket': 'die', '5-hole': 'die', 'Caster corner': 'plate', 'Robot mounting': 'plate',
+        'Levelling': 'frame', 'CC162': 'paint', 'Controller cam': 'web', 'Ballast cam': 'web', 'Concrete': 'concrete', 'Power bar': 'pbar',
+@@ -160,6 +161,9 @@
+     for px, py in c['screw_holes']:
+         s -= b.Pos(px, py, 0) * b.Cylinder(2.2, 3 * f)
+         s -= b.Pos(px, py, f - 1.15) * b.Cone(2.2, 4.5, 2.3)
++    if 'flange' in c:                                                 # the thick rim of a stacking container
++        X, Y, d = c['flange']
++        s += b.Pos(0, 0, h - d / 2) * (b.Box(X, Y, d) - b.Box(x - 1, y - 1, d + 1))
+     d = ASSETS / 'parts'
+     d.mkdir(parents=True, exist_ok=True)
+     b.export_stl(s, str(d / f'{name}.stl'), .05, .3)
+@@ -167,6 +171,26 @@
+     print(f'{name}: {s.volume / 1000:.1f} cm3, {s.volume * 1.27e-3:.0f} g if solid PETG, box {s.bounding_box().size}, valid {s.is_valid}')
+ 
+ 
++def bare():
++    """assets/cell_bare/: the materials of the bolt-on board without the board and its four screws. The stacking containers stand on the bed instead"""
++    b = load('scene')['task_board']
++    lo, hi = np.array([b['x'][0] - 1, b['y'][0] - 1, 738]), np.array([b['x'][1] + 1, b['y'][1] + 1, b['top_z'] + 8])
++    for k in ('ply', 'ply_edge', 'screw'):
++        raw = (ASSETS / 'cell' / f'{k}.stl').read_bytes()
++        T = np.frombuffer(raw[84:], dtype=[('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')])['v'].astype(float)
++        T = T[~((T > lo) & (T < hi)).all((1, 2))]
++        write_stl(ASSETS / 'cell_bare' / f'{k}.stl', T.reshape(-1, 3), np.arange(3 * len(T)).reshape(-1, 3))
++
++
++def needed():
++    """makes the bin meshes that are not there yet, so that a fresh copy of the code runs"""
++    for k in BINS:
++        if not (ASSETS / 'parts' / f'{k}.stl').exists():
++            bin_(k)
++    if not (ASSETS / 'cell_bare' / 'screw.stl').exists():
++        bare()
++
++
+ if __name__ == '__main__':
+     a = argparse.ArgumentParser(description='rebuilds the files in assets/')
+     a.add_argument('--only', choices=['arm', 'bin', 'cell'])
+@@ -175,7 +199,8 @@
+     if a.only in (None, 'arm'):
+         arm()
+     if a.only in (None, 'bin'):
+-        for k in ('bin', 'deep_bin', 'tray'):
++        for k in BINS:
+             bin_(k)
++        bare()
+     if a.only in (None, 'cell'):
+         cell(a.step)
+--- a/make_media.py
++++ b/make_media.py
+@@ -155,18 +155,20 @@
+ 
+ 
+ def one_picture(name, w=1600, h=1000):
+-    """a grip in the deep bin or on the tray, from the run with the most good picks"""
++    """a grip in one of the other bins or on the tray, from the run with the most good picks. A leaned grip if there is one"""
+     runs = pd.read_csv(common.RESULTS / 'runs.csv', keep_default_na=False)
+     if not runs.good.max():
+         return
+     r = Replay(int(runs.seed[runs.good.idxmax()]), w, h)
+     ok = r.picks[r.picks.result == 'ok']
+     show = ok[ok.part.isin(['bushing', 'dowel', 'cube8', 'slug', 'print', 'ring'])]      # parts that can be seen well between the fingers
++    leaned = ok[ok.lean_deg > 0] if 'lean_deg' in ok else ok[:0]
++    show = leaned if len(leaned) else show
+     p = show.iloc[len(show) // 2] if len(show) else ok.iloc[len(ok) // 2]
+     t = p.lift_t - .02
+     cam = r.facing(t, .30 if name == 'tray' else .72, -20 if name == 'tray' else -46)
+     r.shot(t, cam).save(media() / f'{name}.jpg', quality=90, optimize=True)
+-    print(f"picture: {name}, seed {r.S['seed']}, {p.part}", flush=True)
++    print(f"picture: {name}, seed {r.S['seed']}, {p.part}, lean {p.get('lean_deg', 0):.0f} deg", flush=True)
+ 
+ 
+ def storyboard(r, C, pk, cfg):
+@@ -246,6 +248,8 @@
+         if b != 'shallow':
+             common.select(None, b)
+             one_picture(b)
++    if 'shallow' not in bins:
++        return
+     common.select(None, 'shallow')
+     seed = typical() if seed is None else seed
+     r = Replay(seed, 1920, 1080)
+--- a/olga_checks.py
++++ b/olga_checks.py
+@@ -317,12 +317,12 @@
+         a.axhline(F, color=c, lw=1, ls=(0, (6, 4)))
+         dots(a, A[k, 0], A[k, 2], c)
+         dots(a, A[k, 0], A[k, 4], c, s=16)
+-    a.set(title='Force per pad: asked (dashed), reached (dots), peak (small dots)', xlabel='part width, mm', ylabel='N', ylim=(0, 95))
++    a.set(title='Force per pad: asked (- -), reached, peak (small)', xlabel='part width, mm', ylabel='N', ylim=(0, 95))
+     a = ax[1, 1]
+     o, f = np.array(J['motion']['spring']).T
+     a.plot(o, f, color=BLUE)
+     dots(a, [h['width_mm'] for h in H], [h['force_after_N'] for h in H], ORANGE)
+-    a.set(title='Power off after a 30 N grip: springs (line), force left (dots)', xlabel='part width, mm', ylabel='force per pad, N', ylim=(0, max(f) * 1.15))
++    a.set(title='Power off after 30 N: springs (line), left (dots)', xlabel='part width, mm', ylabel='force per pad, N', ylim=(0, max(f) * 1.15))
+     fig.text(.01, .005, f"{J['title']}, {J['status']}. Everything is calculated, nothing was measured.", fontsize=9, color=SOFT)
+     fig.savefig(path, bbox_inches='tight', pad_inches=.15)
+     plt.close(fig)
+--- a/pick_place.py
++++ b/pick_place.py
+@@ -1,7 +1,7 @@
+ """One full run: fill the source bin, then pick every part and put it in the target bin.
+ 
+   python pick_place.py --gripper link --seed 3               one run, prints the result
+-  python pick_place.py --gripper rail --bin deep --view      in the live viewer. Bins: shallow, deep, tray
++  python pick_place.py --gripper rail --bin deep --view      in the live viewer. Bins: shallow, deep, box300, box400, tray
+ 
+ State machine:  PLAN -> APPROACH -> CLOSE -> CARRY -> RELEASE -> PLAN ... -> DONE, and PLAN -> PUSH -> PLAN when nothing can be gripped
+ CLOSE and CARRY ask the gripper itself (motor torque and angle) if it holds something. If not: open, plan again.
+@@ -20,7 +20,7 @@
+ import grasping
+ import motion
+ import common
+-from common import MM, RAD, quat, rot, rotvec
++from common import BINS, MM, RAD, quat, rot, rotvec
+ from scene_model import compile_scene
+ 
+ HOME = ((.36, .285, 1.150), 0.0)                       # flange position and tool turn of the ready pose
+@@ -288,13 +288,15 @@
+     """the state machine"""
+     TRIES = 3
+     HEIGHTS = (.012, .022, .034, .048, .064, .082)                  # m above the bin rim, tried in this order
+-    PUSH, PUSHES = 30.0, 12                                         # force (N) that stops a move, most pushes in one run
++    PUSH, PUSHES = 30.0, 12                                         # force (N) that stops a move, most pushes in one run with 12 parts
+ 
+     def __init__(self, cell, verbose=False):
+         self.c, self.w = cell, grasping.World(cell.m, cell.info)
+         self.picks, self.avoid, self.tries, self.verbose = [], [], [0] * len(cell.parts), verbose
+         self.skip, self.g, self.last, self.spot, self.back = {}, None, None, None, 0.0
++        self.lean = bool(self.w.lean_set)
+         self.stop, self.pushes, self.moved, self.again, self.climbs = '', [], False, 0, 0
++        self.most = self.PUSHES * max(1, len(cell.parts) // 12)
+ 
+     def say(self, *a):
+         if self.verbose:
+@@ -340,31 +342,51 @@
+         if not todo:
+             self.stop = 'bin empty' if all(c.where(i) != 'source' for i in range(len(c.parts))) else 'parts given up'
+             return 'DONE'
+-        if self.choose(todo):
++        if self.choose(todo) or self.lean and self.choose(todo, lean=True):      # a leaned hand only for what cannot be gripped straight from above
+             return 'APPROACH'
+         if np.abs(c.q - c.home).max() > .01 and (self.go_home() or self.climb() and self.go_home()):      # second look from the ready pose
+             self.look()
+-            if self.choose(todo):
++            if self.choose(todo) or self.lean and self.choose(todo, lean=True):
+                 return 'APPROACH'
+-        if self.choose(todo, covered=True):                          # nothing else is free: also take a part with another part on it
++        if self.choose(todo, covered=True) or self.lean and self.choose(todo, covered=True, lean=True):                          # nothing else is free: also take a part with another part on it
++            return 'APPROACH'
++        if self.lean and w.lean_set.get('fine_deg') and self.choose(todo, lean='fine'):      # a closer look with many more angles and places, before anything is pushed
+             return 'APPROACH'
+         self.stop = 'no free grip'
+-        return 'PUSH' if len(self.pushes) < self.PUSHES else 'DONE'
++        return 'PUSH' if len(self.pushes) < self.most else 'DONE'
++
++    def slant_gap(self, *R):
++        """see World.route(): the gap for a leaned hand at one of the ends of the way, None for a hand that points straight down"""
++        return .0006 if self.lean and any(-r[2, 2] < math.cos(4 * RAD) for r in R) else None
++
++    def ways_in(self, g, below=None):
++        """(way along the tool, flange height of the travel) to try for the grip g, in this order. A leaned hand can go down first and then along
++        its own direction, or come along its own direction from above the rim. below: the same ways back out with the part, which sticks out this much under the tips"""
++        w, a = self.w, g['a']
++        near, top = (.055, w.rim + max(w.tip_z(g['open']), w.tip_z(self.c.fw.opening()) if w.hand.name != 'first_design' else 0)) if below is None else (.045, w.rim + below + w.tip_z(g['w']))
++        ways = [(near, top + up) for up in self.HEIGHTS]
++        if g.get('lean'):
++            s = math.sqrt(max(0.0, 1 - a[2] ** 2))
++            far = (w.rims['source'] + .015 + .02 * s - g['c'][2] - a[2] * g['e']) / -a[2]
++            low = w.rim + (below or 0) + w.tip_z(g['w']) * -a[2] + .03 * s + .02
++            ways = [(b, z) for z in (top + .012, top + .034, low, top + .082) for b in ((near, far) if far > near + .01 else (near,))]
++        return ways
+ 
+-    def choose(self, todo, covered=False):
++    def choose(self, todo, covered=False, lean=False):
+         """find a grip with a clear way in and a free spot in the target bin. True if there is one"""
+         c, w = self.c, self.w
+         ban, seen = set(), None
+-        for room in np.repeat(w.box.get('finger_gap_mm', c.info['limits']['finger_gap_mm']), 2) * MM:      # second choice: tighter gaps to the parts next to it
++        rooms = w.box.get('finger_gap_mm', c.info['limits']['finger_gap_mm'])      # second choice: tighter gaps to the parts next to it
++        for room in np.repeat(rooms[-1:] if lean else rooms, 2) * MM:  # leaned: the tight gap at once, wider ones still cost less. Saves half of the time
+             if seen == (room, len(ban)):                             # nothing new to look at
+                 continue
+             seen = (room, len(ban))
+             w.sync(c.d)
+-            for g in w.plan_pick([i for i in todo if i not in ban], c.q, self.avoid, room=room, covered=covered):
++            for g in w.plan_pick([i for i in todo if i not in ban], c.q, self.avoid, room=room, covered=covered, lean=lean):
+                 q = c.parts[g['part']]
+-                for up in self.HEIGHTS:                              # lowest travel height that is clear
++                for back, z in self.ways_in(g):                      # lowest travel height that is clear
+                     w.sync(c.d)
+-                    tr = w.route(c.q, c.tool(), w.come_in(g), self.back, .055, w.rim + max(w.tip_z(g['open']), w.tip_z(c.fw.opening()) if self.w.hand.name != 'first_design' else 0) + up, g['open'], slow_end=.045 if g['brush'] else .022, lim=c.lim, now=c.fw.opening())
++                    tr = w.route(c.q, c.tool(), w.come_in(g), self.back, back, z, g['open'], slow_end=.045 if g['brush'] else .022, lim=c.lim, now=c.fw.opening(), close=self.slant_gap(c.tool()[0], g['R']))
+                     if tr is not None:
+                         g['traj'] = tr
+                         break
+@@ -387,7 +409,7 @@
+                 self.tries[g['part']] += 1
+                 self.rec = dict(seed=c.seed, pick=c.pick, part=q['name'], attempt=self.tries[g['part']], t_start=c.d.time - c.t0, width_mm=g['w'] / MM, mass_g=q['mass'] * 1000,
+                                 mu=q['mu'], force_set_N=w.hand.force(q), tilt_deg=math.degrees(math.acos(min(1, -g['a'][2]))), offset_mm=g['off'] / MM, gap_mm=g['gap'] / MM,
+-                                result='', cause='')
++                                lean_deg=math.degrees(math.acos(min(1, -g['a'][2]))) if lean else 0.0, result='', cause='')
+                 return True
+         return False
+ 
+@@ -398,9 +420,9 @@
+         Rh, ph = s['Rh'], s['ph']
+         Rf, pf = T0
+         below = max(0.0, grasping.lowest(c.parts[g['part']], Rf @ Rh) - (Rf @ ph)[2] - w.tip_z(g['w']))       # part sticking out under the tips
+-        for up in self.HEIGHTS:
++        for back, z in self.ways_in(g, below):
+             w.sync(c.d)
+-            tr = w.route(q0, T0, (s['R'], s['p']), .045, .045, w.rim + below + w.tip_z(g['w']) + up, g['w'], held=(g['part'], Rh, ph), slow_end=.016, lim=c.lim)
++            tr = w.route(q0, T0, (s['R'], s['p']), back, .045, z, g['w'], held=(g['part'], Rh, ph), slow_end=.016, lim=c.lim, close=self.slant_gap(Rf, s['R']))
+             if tr is not None:
+                 return tr
+ 
+@@ -429,7 +451,7 @@
+         """back to the ready pose"""
+         c = self.c
+         self.w.sync(c.d)
+-        tr = self.w.route(c.q, c.tool(), (rot('z', HOME[1]) @ np.diag([1., -1, -1]), np.array(HOME[0])), self.back, 0, HOME[0][2], c.fw.opening(), lim=c.lim)
++        tr = self.w.route(c.q, c.tool(), (rot('z', HOME[1]) @ np.diag([1., -1, -1]), np.array(HOME[0])), self.back, 0, HOME[0][2], c.fw.opening(), lim=c.lim, close=self.slant_gap(c.tool()[0]))
+         if tr is None:
+             return False
+         c.go(tr)
+@@ -441,7 +463,7 @@
+         c, w = self.c, self.w
+         for up in self.HEIGHTS:
+             w.sync(c.d)
+-            tr = w.route(c.q, c.tool(), (h['R'], h['p']), self.back, .05, w.rim + max(w.tip_z(0), w.tip_z(c.fw.opening()) if w.hand.name != 'first_design' else 0) + up, 0.0, lim=c.lim, now=c.fw.opening())
++            tr = w.route(c.q, c.tool(), (h['R'], h['p']), self.back, .05, w.rim + max(w.tip_z(0), w.tip_z(c.fw.opening()) if w.hand.name != 'first_design' else 0) + up, 0.0, lim=c.lim, now=c.fw.opening(), close=self.slant_gap(c.tool()[0], h['R']))
+             if tr is not None:
+                 return tr
+ 
+@@ -465,7 +487,7 @@
+         Q = motion.follow(h['P'], h['Rs'], c.q, w.Binv) if there else None
+         if Q is not None:
+             lim = motion.Limits(c.info['limits'])
+-            lim.vt = .04
++            lim.vt = w.lean_set.get('push_mm_s', 40) * MM                # slower when it may lean: at 40 mm/s a heavy part that meets a wall stopped the arm for good
+             c.go(motion.timing(Q, h['P'], np.zeros(len(Q), bool), lim), lambda k: c.push_force() > self.PUSH)
+         if c.crash:
+             return self.crashed()
+@@ -573,9 +595,10 @@
+         z0, xy0 = c.d.xpos[c.grip_body][2], c.d.xpos[c.grip_body][:2].copy()
+         c.fw.watch_start(c.hand.force(q))
+         st = dict(lost=False, down=False, stuck=False)
++        side = .015 + (.13 * math.sqrt(1 - g['a'][2] ** 2) if g.get('lean') else 0)      # a leaned hand moves sideways while it comes out of the bin
+ 
+         def watch(k):
+-            if math.dist(c.d.xpos[c.grip_body][:2], xy0) < .015 and k < len(tr) - 700 and c.push_force() > self.PUSH + q['mass'] * 9.81:      # another part or the bin holds it back
++            if math.dist(c.d.xpos[c.grip_body][:2], xy0) < side and k < len(tr) - 700 and c.push_force() > self.PUSH + q['mass'] * 9.81:      # another part or the bin holds it back
+                 st['stuck'] = True
+                 return True
+             st['lost'] = st['lost'] or c.fw.watch(c.d.xpos[c.grip_body][2] - z0)      # every lift goes at least 45 mm up
+@@ -656,6 +679,7 @@
+              wall_s=round(time.time() - t, 1), steps=cell.n)
+     if save:
+         save.mkdir(parents=True, exist_ok=True)
++        np.save(save / f'end_seed{seed:03d}.npy', cell.d.qpos)           # for left_over.py
+         with gzip.open(save / f'log_seed{seed:03d}.csv.gz', 'wt', newline='', compresslevel=9) as f:
+             w = csv.writer(f)
+             w.writerow(LOG)
+@@ -671,9 +695,11 @@
+     a = argparse.ArgumentParser()
+     a.add_argument('--seed', type=int, default=0)
+     a.add_argument('--gripper', default=common.GRIPPER)
+-    a.add_argument('--bin', default=common.BIN, choices=('shallow', 'deep', 'tray'))
++    a.add_argument('--bin', default=common.BIN, choices=BINS)
++    a.add_argument('--lean', choices=('on', 'off'), help='instead of the setting in config/scene.json')
++    a.add_argument('--reach', type=int, default=62, choices=(62, 80), help='length of the fingers, mm')
+     a.add_argument('--view', action='store_true')
+     a = a.parse_args()
+-    common.select(a.gripper, a.bin)
++    common.select(common.with_reach(a.gripper, a.reach), a.bin, lean=a.lean)
+     s, picks = run(a.seed, verbose=True, viewer=a.view)
+     print(json.dumps(s, indent=1))
+--- /dev/null
++++ b/reach.py
+@@ -0,0 +1,76 @@
++"""Can the arm reach every place in the bins? A straight hand, 50 mm open, is held over a grid of 7 x 7 places, once with the fingertips
++15 mm over the bottom and once 30 mm over the higher rim, turned by 0, 45, 90 and 135 degrees. The arm must stay 6 mm away from everything.
++Then the leaning hand: at the places along the walls the closing direction runs along the wall and the hand leans away from it, by 15 and by 30
++degrees. It must work with the tips 15 mm over the bottom and 120 mm further back along the tool.
++
++  python reach.py link            both stacking containers and their targets. Also link_80, rail, rail_80
++"""
++import sys
++
++import numpy as np
++
++import common
++import grasping
++from common import MM, RAD, rot
++from pick_place import Cell
++from scene_model import compile_scene
++
++
++def places(w, bin_, near, n=7):
++    """number of turns (0 to 4) that work at every place, low and high: array 2 x n x n"""
++    b, c, N = w.info['box'][bin_], w.info['bins'][bin_], np.zeros((2, n, n), int)
++    a = np.array(b['outer']) / 2 - b['height'] * np.tan(b['draft_deg'] * RAD) - 15
++    w.open(.05)
++    for k, z in enumerate((c[2] + .015, w.rim + .03)):
++        for i, x in enumerate(np.linspace(-a[0], a[0], n)):
++            for j, y in enumerate(np.linspace(-a[1], a[1], n)):
++                for yaw in range(0, 180, 45):
++                    p = np.array([c[0] + x * MM, c[1] + y * MM, z + w.tip_z(.05)])
++                    if any(w.reach(rot('z', (yaw + s) * RAD) @ np.diag([1., -1, -1]), p, near) is not None for s in (0, 180)):
++                        w.update()
++                        N[k, i, j] += w.gap(w.arm, w.env, .006, .02) >= .006
++    return N
++
++
++def leaning(w, bin_, near, deg, n=7):
++    """share of the places next to a wall (corners count for both walls) that the hand can reach while it leans away from that wall"""
++    b, c, ok = w.info['box'][bin_], w.info['bins'][bin_], []
++    a = np.array(b['outer']) / 2 - b['height'] * np.tan(b['draft_deg'] * RAD) - 15
++    w.open(.05)
++    for k in (0, 1):
++        for side in (1, -1):
++            out = side * np.eye(3)[k]                                  # points to the wall
++            z = np.array([0, 0, -np.cos(deg * RAD)]) + out * np.sin(deg * RAD)
++            for t in np.linspace(-1, 1, n):
++                p, good = np.array([*c[:2], c[2] + .015]) + out * a[k] * MM + np.eye(3)[1 - k] * t * a[1 - k] * MM, False
++                for s in (1, -1):
++                    R = grasping.frame(s * np.cross(out, [0, 0, 1.0]), z)
++                    free = True
++                    for back in (0, .06, .12):
++                        free = free and w.reach(R, p - z * (w.tip_z(.05) + back), near) is not None
++                        w.update()
++                        free = free and w.gap(w.arm, w.env, .006, .02) >= .006
++                    good = good or free
++                ok.append(good)
++    return float(np.mean(ok))
++
++
++def main(gripper, bins=('box300', 'box400')):
++    out = {}
++    for b in bins:
++        common.select(gripper, b)
++        m, info = compile_scene(0)
++        w = grasping.World(m, info)
++        near = Cell(0, model=(m, info)).home
++        for k in ('source', 'target'):
++            N = places(w, k, near)
++            out[b, k] = (N.min(0) > 0).mean(), (N.min(0) > 1).mean()
++            far = np.array(info['box'][k]['outer']) / 2 - 15
++            c = (info['bins'][k] - info['base'][:3, 3])[:2] / MM
++            print(f"{gripper}, {b}, {k} bin at {np.round(info['bins'][k][:2] / MM).astype(int).tolist()}: {100 * out[b, k][0]:.0f} % of the places can be reached, {100 * out[b, k][1]:.0f} % with two or more turns of the hand. "
++                  f"Leaning away from the wall next to it: {', '.join(f'{100 * leaning(w, k, near, g):.0f} % at {g} degrees' for g in (15, 30))}. Farthest place {np.hypot(*(np.abs(c) + far)):.0f} mm from the robot axis")
++    return out
++
++
++if __name__ == '__main__':
++    main(sys.argv[1] if len(sys.argv) > 1 else common.GRIPPER)
+--- a/report.py
++++ b/report.py
+@@ -9,7 +9,7 @@
+ 
+ import common
+ import design
+-from common import ROOT
++from common import ROOT, WHERE
+ 
+ 
+ def table(head, rows):
+@@ -19,48 +19,43 @@
+ 
+ pc = lambda r: f"{r['good']} of {r['of']}, {r['pct']:.1f} % ({r['ci95'][0]:.0f} to {r['ci95'][1]:.0f})"
+ names = lambda x: ', '.join(f'{a} {b}' if b > 1 else a for a, b in x.value_counts().items())
+-WHERE = dict(shallow='bin 55 mm high', deep='bin 120 mm high', tray='tray')
+ 
+ 
+ def comparison(rows):
+     """the table with all grippers"""
+     title = {r['gripper']: r['title'] for r in rows}
+     say = lambda r: title[r['gripper']]
+-    out = [f"Every line: the same {rows[0]['runs']} seeds ({rows[0]['seeds']}) with 12 parts each. In brackets the 95 % interval. For the parts it comes from drawing whole runs again, because parts of one run are not independent."]
++    S = sorted({r['seeds'] for r in rows})
++    out = [f"{'Every line: the same seeds, ' + S[0] if len(S) == 1 else 'CAREFUL, not the same seeds in every line: ' + '; '.join(S)}. 12 parts in the bin, 24 in the big box. The fingers are 62 mm long if nothing else is said. In brackets the 95 % interval. For the parts it comes from drawing whole runs again, because parts of one run are not independent."]
+     out.append(table(['Bin', 'Gripper', 'Parts moved', 'Bins emptied', 'Grips that worked', 'Median time per pick', 'Pushes', 'Arm stops'], [
+         (WHERE[r['bin']], say(r), f"{r['parts_moved']['good']} of {r['parts_moved']['of']}, {r['parts_moved']['pct']:.1f} % ({r['parts_moved_ci95_runs_resampled'][0]:.0f} to {r['parts_moved_ci95_runs_resampled'][1]:.0f})", pc(r['bins_emptied']),
+          f"{r['grips']['good']} of {r['grips']['of']}", f"{r['cycle_s']} s" if r['cycle_s'] else '', r['pushes'], r['arm_stops']) for r in rows]))
+-    D = [(WHERE[r['bin']], f'{say(r)} against {t}', r[k]) for r in rows for k, t in (('against_first_design', 'the first design'), ('against_rail', 'OLGA Rail')) if k in r]
++    D = [(WHERE[r['bin']], f'{say(r)} against {t}' + (' with the same fingers' if k == 'against_rail' and '_80' in r['gripper'] else ''), r[k]) for r in rows for k, t in (('against_first_design', 'the first design'), ('against_rail', 'OLGA Rail'), ('against_62', 'the 62 mm fingers')) if k in r]
+     if D:
+         out.append('The same runs compared one by one. If the interval does not contain 0, the difference is probably more than chance. An interval that ends close to 0 is a weak sign, because several pairs are compared:')
+         out.append(table(['Bin', 'Compared', 'Parts per run, more or fewer', '95 % interval', 'Bins emptied only by the first named, only by the second'], [(b, n, f"{d['parts_per_run']:+.2f}", f"{d['ci95'][0]:+.1f} to {d['ci95'][1]:+.1f}", f"{d['empty_only_here']}, {d['empty_only_there']}") for b, n, d in D]))
+     f = ROOT / 'results' / 'room.json'
+     if f.exists():
+         q = json.loads(f.read_text(encoding='utf-8'))
+-        out.append('**Why: the room beside the part.** Free room that a hand needs on each side of a 40 mm part before it can close on it, by height over the fingertips. First number: along the closing direction, from the side of the part outwards. Second number: across, from the middle of the part. A part that lies closer to a wall than that can only be gripped the other way round:')
++        out.append('**Why: the room beside the part.** Free room that a hand needs on each side of a 40 mm part before it can close on it, by height over the fingertips. First number: along the closing direction, from the side of the part outwards. Second number: across, from the middle of the part. A part that lies closer to a wall than that can only be gripped the other way round or by a hand that leans:')
+         out.append(table(['Gripper', *(f'{h} mm high' for h, _, _ in next(iter(q.values())))], [(title.get(h, h), *(f'{x:.0f} / {y:.0f} mm' for _, x, y in v)) for h, v in q.items()]))
+-    W = [json.loads(f.read_text(encoding='utf-8')) for g in ('link', 'rail') for f in sorted((ROOT / 'results' / g).glob('what_if_*.json'))]
+-    if W:
+-        share = lambda x: f"{x['parts_moved']['good']} of {x['parts_moved']['of']}, {x['parts_moved']['pct']:.1f} % ({x['parts_moved_ci95_runs_resampled'][0]:.0f} to {x['parts_moved_ci95_runs_resampled'][1]:.0f})"
+-        out.append('**What if: other fingers.** The same gripper and the same seeds, only the finger file is another one (`what_if.py`):')
+-        out.append(table(['Bin', 'Gripper', 'Fingers', 'Parts moved', 'Bins emptied', 'Grips that worked', 'Arm stops', 'Parts per run against the line above'], [x for w in W for x in (
+-            (WHERE[w['bin']], title.get(w['gripper'], w['gripper']), '`' + w.get('before_fingers', 'fingers') + '`', share(w['before']), pc(w['before']['bins_emptied']), f"{w['before']['grips']['good']} of {w['before']['grips']['of']}", w['before']['arm_stops'], ''),
+-            (WHERE[w['bin']], title.get(w['gripper'], w['gripper']), f"`{w['fingers']}`", share(w['after']), pc(w['after']['bins_emptied']), f"{w['after']['grips']['good']} of {w['after']['grips']['of']}", w['after']['arm_stops'], f"{w['parts_per_run']:+.2f} ({w['ci95'][0]:+.1f} to {w['ci95'][1]:+.1f})"))]))
+-    out.append('![All grippers and both bins](results/comparison.png)')
++    out.append('![All grippers and all bins](results/comparison.png)')
+     return '\n\n'.join(out)
+ 
+ 
+ def block(g):
+     """results of one OLGA gripper"""
+     top = ROOT / 'results' / g
++    at = {b + k: ROOT / 'results' / (g + k) / b for k in ('', '_80') for b in WHERE}                 # one column of the tables each: the bins, then the bins with the 80 mm fingers
++    where = {b + k: WHERE[b] + (', 80 mm fingers' if k else '') for k in ('', '_80') for b in WHERE}
+     J = design.of(next((top / b for b in WHERE if (top / b / 'design.json').exists()), top), g)
+-    S = {b: json.loads((top / b / 'summary.json').read_text(encoding='utf-8')) for b in WHERE if (top / b / 'summary.json').exists()}
++    S = {b: json.loads((at[b] / 'summary.json').read_text(encoding='utf-8')) for b in at if (at[b] / 'summary.json').exists()}
+     C = json.loads((top / 'checks.json').read_text(encoding='utf-8')) if (top / 'checks.json').exists() else None
+-    out = [f"**{J['title']}: {J['status']}.** CAD folder `{J['folder']}`, fingers from `mechanical/common/{J['fingers']}.py`. All masses and forces are calculated."]
+-    other = [WHERE[b] for b in S if design.of(top / b, g).get('shapes') != J.get('shapes')] + (['the checks'] if C and C.get('cad', J['cad']) != J['cad'] else [])
++    out = [f"**{J['title']}: {J['status']}.** CAD folder `{J['folder']}`, fingers from `mechanical/common/{J['fingers']}.py`, 62 mm long if nothing else is said. All masses and forces are calculated."]
++    other = [where[b] for b in S if design.of(at[b], at[b].parent.name)['cad'] != design.now(at[b].parent.name)['cad']] + (['the checks'] if C and C.get('cad', J['cad']) != J['cad'] else [])
+     if other:
+-        out.append(f"**CAREFUL: not from the same drawing: {', '.join(other)}. Run `run_all.py --gripper {g}` again.**")
+-    B = [b for b in ('shallow', 'deep') if b in S]
++        out.append(f"**CAREFUL: not made with the gripper files in `config/` as they are now: {', '.join(other)}. Run `run_all.py --gripper {g}` again.**")
++    B = [b for b in S if b != 'tray']
+     if B:
+         s0 = S[B[0]]
+         L = {b: S[b].get('load_on_robot') for b in B}
+@@ -73,8 +68,8 @@
+                 except (KeyError, TypeError):                          # a bin without one good pick
+                     out.append('no good pick')
+             return out
+-        out.append(f"{' and '.join(str(S[b]['runs']) for b in B)} runs, seeds {s0['seeds']}, {sum(S[b]['simulated_minutes'] for b in B):.0f} minutes of simulated time.")
+-        out.append(table(['', *(WHERE[b] for b in B)], [
++        out.append(f"{sum(S[b]['runs'] for b in B)} runs, {s0['runs']} per column, seeds {s0['seeds']}, {sum(S[b]['simulated_minutes'] for b in B):.0f} minutes of simulated time.")
++        out.append(table(['', *(where[b] for b in B)], [
+             row('Parts moved by their own grip', lambda s, l: pc({**s['parts_moved'], 'ci95': s['parts_moved_ci95_whole_runs_resampled']})), row('Grips that worked, every try counted', lambda s, l: pc(s['pick_attempts'])),
+             row('Bins emptied', lambda s, l: pc(s['bins_emptied'])), row('Parts left in the bin, fell outside', lambda s, l: f"{s['left_in_the_bin']}, {s['outside']}"),
+             row('Pushes to free a part', lambda s, l: s['pushes']['total']), row('Runs ended by an arm stop', lambda s, l: s['arm_stops']),
+@@ -82,30 +77,31 @@
+             row('Good picks in which the part turned by more than 3 degrees', lambda s, l: s['turned_over_3_deg']), row('Friction force divided by weight and inertia, lowest, median', lambda s, l: f"{s['grip_safety']['lowest']}, {s['grip_safety']['median']}"),
+             row('Highest force on one pad', lambda s, l: f"{s['peak_pad_N']} N"), row('Highest joint speed (cap 90 deg/s)', lambda s, l: f"{s['top_joint_speed_deg_s']} deg/s"),
+             row('Lowest margin against tipping of the cell', lambda s, l: min(e['margin'] for e in s['tipping']['edges'].values()) if 'tipping' in s else '')]))
+-        F = [pd.read_csv(top / b / 'failures.csv', keep_default_na=False).assign(bin=WHERE[b]) for b in B]
++        F = [pd.read_csv(at[b] / 'failures.csv', keep_default_na=False).assign(bin=where[b]) for b in B]
+         F = pd.concat(F)
+         out.append('**What went wrong**')
+         if len(F):
+             n = F.groupby(['bin', 'what', 'cause'], sort=False)
+             out.append(table(['Bin', 'What', 'Cause', 'Count', 'Parts'], [(*k, len(x), names(x.part)) for k, x in n]))
+-            f = top / 'shallow' / 'left_over.csv'
+-            X = pd.read_csv(f) if f.exists() else F[:0]
+-            if len(X):
+-                out.append(f'What was in the way of the {len(X)} parts that stayed in the shallow bin ([left_over.csv](results/{g}/shallow/left_over.csv)): ' + '; '.join(f"{len(x)} times {k.replace('. One of them gone would be enough', ', one of them gone would be enough')}" for k, x in sorted(X.groupby('in_the_way').part, key=lambda q: -len(q[1]))) + '.')
++            X = {b: pd.read_csv(at[b] / 'left_over.csv') for b in B if (at[b] / 'left_over.csv').exists()}
++            if any(map(len, X.values())):
++                import left_over
++                out.append('What was in the way of the parts that stayed in the bin (`left_over.csv` in every results folder):')
++                out.append(table(['', *(where[b] for b in X)], [(k[0].upper() + k[1:], *(int((x.in_the_way == k).sum()) for x in X.values())) for k in [*left_over.WAY.values(), left_over.NO_WAY]]))
+         else:
+             out.append('Nothing: every part was moved on the first try.')
+-        T = {b: pd.read_csv(top / b / 'by_part.csv').set_index('part') for b in B}
++        T = {b: pd.read_csv(at[b] / 'by_part.csv').set_index('part') for b in B}
+         t, num = T[B[0]], lambda v, u='': '' if pd.isna(v) else f'{v:g}{u}'
+         out.append('**By part**')
+-        out.append(table(['Part', 'Mass, g', *(f'Moved, {WHERE[b]}' for b in B), 'Force per pad, N', 'Movement in the hand, median, highest, mm'],
+-                         [(k, num(t.mass_g[k]) if 'mass_g' in t else '', *(f'{int(T[b].good[k])} of {S[b]["runs"]}' for b in B), num(t.pad_N[k]) if 'pad_N' in t else '', f'{num(t.slip_mm_median[k])}, {num(t.slip_mm_max[k])}' if 'slip_mm_max' in t else '') for k in t.index]))
++        out.append(table(['Part', 'Mass, g', *(f'Moved, {where[b]}' for b in B), 'Force per pad, N', 'Movement in the hand, median, highest, mm'],
++                         [(k, num(t.mass_g[k]) if 'mass_g' in t else '', *(f'{int(T[b].good[k])} of {int(T[b].of[k]) if "of" in T[b] else S[b]["runs"]}' for b in B), num(t.pad_N[k]) if 'pad_N' in t else '', f'{num(t.slip_mm_median[k])}, {num(t.slip_mm_max[k])}' if 'slip_mm_max' in t else '') for k in t.index]))
+         l = L[B[0]]
+         out.append('**Load on the robot**')
+         out.append(table(['', 'value', 'limit of the CR3'], [
+             ('Gripper alone', f"{l['gripper_kg']} kg, center of mass {l['gripper_com_z_mm']:.0f} mm ahead, {l['gripper_com_side_mm']:.0f} mm beside", '3 kg, 80 mm, 60 mm'),
+             ('With the heaviest part', f"{l['heaviest_total_kg']} kg, {l['heaviest_com_z_mm']:.0f} mm ahead", '3 kg, 80 mm'),
+             ('The same held level, bending moment', f"{l['heaviest_level_Nm']} N m", f"{l['rated_bending_Nm']} N m"), ('Part mass that reaches the limit when held level, with the part as far out as usual in the runs', f"{l['part_mass_g_that_reaches_rated_bending_when_level']} g", ''),
+-            ('Highest bending moment in the runs, short knocks included', ', '.join(f"{L[b]['peak_bending_Nm']['max']} N m ({WHERE[b]}, {L[b]['peak_bending_Nm']['picks_over_rated']} picks above, at most {L[b]['peak_bending_Nm']['longest_time_over_s']} s)" for b in B if L[b]), f"{l['rated_bending_Nm']} N m")]))
++            ('Highest bending moment in the runs, short knocks included', ', '.join(f"{L[b]['peak_bending_Nm']['max']} N m ({where[b]}, {L[b]['peak_bending_Nm']['picks_over_rated']} picks above, at most {L[b]['peak_bending_Nm']['longest_time_over_s']} s)" for b in B if L[b]), f"{l['rated_bending_Nm']} N m")]))
+     if 'tray' in S:
+         s = S['tray']
+         T = pd.read_csv(top / 'tray' / 'by_part.csv')
+@@ -124,6 +120,7 @@
+         out.append(table(['Check', 'Result', ''], [
+             ('Contact shapes against the CAD', f"nothing of the CAD sticks out except the springs, which are left out. Extra size at most {near} mm in the last 30 mm at the tip (goal 0.5, limit 0.55) and {far} mm elsewhere (limit 2)", ok('shapes')),
+             ('Stroke, with springs pulling', f"{a['stroke_mm'][0]} to {a['stroke_mm'][1]} mm. Play and spring bend take {a['play_and_spring_bend_mm'][1]} mm at the open end", ok('stroke', 'opening')),
++            *([('`motion.json` against the CAD table', f"opening up to {a['motion_json_opening_error_mm']} mm apart at the same motor angle, allowed 0.1 mm", ok('motion_json'))] if 'motion_json_opening_error_mm' in a else []),
+             ('Motor turn for the stroke', f"{a['motor_turn_deg']} deg", ok('one_turn')),
+             ('Height of the fingertips over the stroke', f"moves {a['tip_goes_mm'][0]} to {a['tip_goes_mm'][1]} mm, at most {a['tip_height_error_mm']} mm off the CAD", ok('tip_height')),
+             ('Loop closure, pad tilt', f"largest gap {a['loop_gap_mm']} mm, tilt {a['pad_tilt_deg']} deg", ok('loop', 'tilt')),
+@@ -133,11 +130,19 @@
+             ('The same with 1 g, not required', ', '.join(f"{q['width_mm']} mm: moved {q['part_moved_mm_1g']} mm" for q in h), ''),
+             ('Open and close over 140 mm, 1 A supply', f"{a['open_s']} s, {a['close_s']} s", ''),
+             ('Static load on the flange with 0.7 kg, its middle 22 mm behind the fingertips', f"{e['with_700_g']['kg']} kg, {e['with_700_g']['ahead_mm']} mm ahead, {e['with_700_g']['bending_Nm']} of {e['with_700_g']['allowed_Nm']} N m. Heaviest part that stays inside: {e['heaviest_part_at_the_fingertip_kg']} kg", ok('flange'))]))
+-    pic = [(n, t) for n, t in (('media/overview.jpg', 'The cell'), ('media/grip.jpg', 'Closing on a part'), ('media/carry.jpg', 'Carrying'), ('media/deep.jpg', 'In the deep bin'), ('media/tray.jpg', 'Table test'), ('media/left_over.jpg', 'The run that left the most parts behind')) if (top / n).exists()]
++        f = ROOT / 'results' / f'{g}_80' / 'checks.json'
++        if f.exists():
++            D = json.loads(f.read_text(encoding='utf-8'))
++            bad = [k for k, v in D['pass'].items() if not v]
++            q = max(q['near_tip']['extra_max_mm'] for q in D['contact_shapes'].values() if 'near_tip' in q)
++            out.append(f"With the 80 mm fingers: {'failed ' + ', '.join(f'`{k}`' for k in bad) if bad else 'all passed'}. Contact shapes at most {q} mm too big at the tip, moment with 0.7 kg at the fingertips {D['flange']['with_700_g']['bending_Nm']} N m, heaviest part {D['flange']['heaviest_part_at_the_fingertip_kg']} kg.")
++    pic = [(n, t) for n, t in (('media/overview.jpg', 'The cell'), ('media/grip.jpg', 'Closing on a part'), ('media/carry.jpg', 'Carrying'), ('media/deep.jpg', 'In the deep bin'), ('media/box300.jpg', 'In the box 300 x 200 x 120'), ('media/box400.jpg', 'In the box 400 x 300 x 120'), ('media/tray.jpg', 'Table test'), ('media/left_over.jpg', 'The run that left the most parts behind')) if (top / n).exists()]
+     if pic:
+         out.append(('**[Film](results/%s/media/picking.mp4)**\n\n' % g if (top / 'media/picking.mp4').exists() else '') + '\n'.join(f'![{t}](results/{g}/{n})' for n, t in pic))
+-    more = [f'[{t}](results/{g}/{n})' for n, t in (('contact_shapes.png', 'contact shapes against the CAD'), ('checks.png', 'gripper checks'), *((f'{b}/plots/{k}.png', f'{v}, {WHERE[b]}') for b in S for k, v in (('success', 'success'), ('time', 'time'), ('flange_load', 'flange load'), ('grip_safety', 'grip safety'), ('one_pick', 'one pick'), ('joints', 'joints')))) if (top / n).exists()]
+-    out.append('Plots: ' + ', '.join(more) + f'. Tables and logs of every run: `results/{g}/`.')
++    rel = lambda f: f.relative_to(ROOT).as_posix()
++    more = [f'[{t}]({rel(top / n)})' for n, t in (('contact_shapes.png', 'contact shapes against the CAD'), ('checks.png', 'gripper checks')) if (top / n).exists()]
++    more += [f'{where[b]}: ' + ', '.join(f"[{v}]({rel(at[b] / 'plots' / (k + '.png'))})" for k, v in (('success', 'success'), ('time', 'time'), ('flange_load', 'flange load'), ('grip_safety', 'grip safety'), ('one_pick', 'one pick'), ('joints', 'joints')) if (at[b] / 'plots' / f'{k}.png').exists()) for b in S if (at[b] / 'plots').exists()]
++    out.append('Plots: ' + '. '.join(more) + f'. Tables and logs of every run: `results/{g}/` and `results/{g}_80/`.')
+     return '\n\n'.join(out)
+ 
+ 
+--- a/run_all.py
++++ b/run_all.py
+@@ -2,11 +2,12 @@
+ 
+   python run_all.py --gripper link                       the design in mechanical/link as it is now
+   python run_all.py --gripper rail --folder PATH         another folder with table.py, params.py and calc.py
+-  python run_all.py --gripper link --quick               4 runs per bin into results_quick/, no film, about 5 minutes
++  python run_all.py --gripper link --quick               4 runs per bin (seeds 0 to 3) into results_quick/, no film, about 15 to 20 minutes
+   python run_all.py --gripper first_design               the first design on the same seeds, for the comparison
+   python run_all.py --report                             only the comparison and the README, from the results that are there
+ 
+-A full run of an OLGA gripper took about an hour on the busy laptop, 4 processes.
++An OLGA gripper is run with the 62 mm fingers in the bins shallow, deep, box300 and box400 (and on the tray for the Rail), then with the
++80 mm fingers in box400 and deep. 40 runs each, 4 processes. About 2 to 3 hours for one gripper (estimated from 16 runs per bin on a busy laptop).
+ """
+ import argparse
+ import json
+@@ -22,10 +23,10 @@
+     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     a.add_argument('--gripper', choices=('link', 'rail', 'first_design'))
+     a.add_argument('--folder', help='folder of the CAD tables')
+-    a.add_argument('--fingers', help='file in mechanical/common that replaces fingers.py, for example fingers_v2')
++    a.add_argument('--reach', type=int, choices=(62, 80), help='only with these fingers, length in mm. Without it: 62, then 80')
+     a.add_argument('--quick', action='store_true')
+     a.add_argument('--seeds')
+-    a.add_argument('--bins', help='for example shallow,deep')
++    a.add_argument('--bins', help='only these bins, for example shallow,deep')
+     a.add_argument('--jobs', type=int, default=4)
+     a.add_argument('--no-cad', action='store_true', help='keep config/<gripper>.json and assets/<gripper>/ as they are')
+     a.add_argument('--no-runs', action='store_true', help='keep the runs, make tables, plots and pictures again')
+@@ -40,35 +41,48 @@
+         compare.main()
+         report.main()
+         return
+-    g, top = a.gripper, 'results_quick' if a.quick else 'results'
+-    olga = g != 'first_design'
+-    bins = a.bins.split(',') if a.bins else ['shallow', 'deep'] + (['tray'] if g == 'rail' else [])
++    failed = {}
++    if a.gripper == 'first_design':
++        one(a, a.gripper, 62, a.bins.split(',') if a.bins else ['shallow', 'deep'], step, failed)
++    else:
++        for reach, bins in ((62, ['shallow', 'deep', 'box300', 'box400'] + (['tray'] if a.gripper == 'rail' else [])), (80, ['box400', 'deep'])):
++            if a.reach in (None, reach):
++                one(a, a.gripper, reach, a.bins.split(',') if a.bins else bins, step, failed)
++    step('comparison and README')
++    compare.main('results_quick' if a.quick else 'results')
++    if not a.quick:
++        report.main()
++    print('done, results in', common.ROOT / ('results_quick' if a.quick else 'results'), f'| GRIPPER CHECKS THAT FAILED: {failed}' if failed else '')
++
++
++def one(a, g, reach, bins, step, failed):
++    """model, checks, runs, tables and pictures of one gripper with one length of fingers. Failed checks are added to `failed`"""
++    top, olga = 'results_quick' if a.quick else 'results', g != 'first_design'
+     seeds = a.seeds or ('0-3' if a.quick else batch.RESULT_SEEDS)
+-    name = f'{g}_quick' if a.quick and olga else g                       # a quick test must not replace the model that belongs to the results
++    name = common.with_reach(g, reach) + ('_quick' if a.quick and olga else '')                      # a quick test must not replace the model that belongs to the results
+     common.select(name, bins[0], top)
+-    failed = []
+     if olga:
+         if not a.no_cad:
+-            step('from the CAD: masses, joints, contact shapes')
+-            cmd = [sys.executable, '-B', str(common.ROOT / 'from_cad.py'), g]                       # a process of its own: the CAD folders have files with the same names as ours
++            step(f'from the CAD: masses, joints, contact shapes, {reach} mm fingers')
++            cmd = [sys.executable, '-B', str(common.ROOT / 'from_cad.py'), g, '--reach', str(reach), '--save-as', name]                       # a process of its own: the CAD folders have files with the same names as ours
+             cmd += ['--folder', a.folder] if a.folder else []
+-            cmd += ['--fingers', a.fingers] if a.fingers else []
+-            cmd += ['--save-as', name] if name != g else []
+             subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL)
+         import olga_checks
+         import olga_model
+         step('model and checks of the gripper')
+         print('wrote', olga_model.write(name))
+         C = olga_checks.main(name)
+-        failed = [k for k, v in C['pass'].items() if not v]
+-        print('gripper checks:', f'FAILED: {failed}' if failed else 'all passed')
++        bad = [k for k, v in C['pass'].items() if not v]
+     else:
+         import first_checks
+         import first_model
+         step('model and checks of the gripper')
+         first_model.write_meshes(common.load('first_design'))
+         print('wrote', first_model.write_standalone())
+-        failed = [k for k, v in first_checks.main()['pass'].items() if not v]
++        bad = [k for k, v in first_checks.main()['pass'].items() if not v]
++    print('gripper checks:', f'FAILED: {bad}' if bad else 'all passed')
++    if bad:
++        failed[name] = bad
+     import analyze
+     import arm_model
+     import motion
+@@ -86,19 +100,14 @@
+         step(f'tables and plots, {b}')
+         S = analyze.main(out)
+         print(json.dumps({k: S[k] for k in ('parts_moved', 'pick_attempts', 'bins_emptied', 'cycle_s', 'failed_picks', 'parts_not_moved')}, indent=1))
+-        if b == 'shallow' and not a.quick and not a.no_runs:
++        if b != 'tray' and not a.quick and not a.no_runs:
+             import left_over
+-            step('what was in the way of the parts that stayed')
++            step(f'what was in the way of the parts that stayed, {b}')
+             left_over.main(out, a.jobs)
+     if olga and not (a.quick or a.no_media):
+         import make_media
+         step('pictures and film')
+         make_media.main(bins)
+-    step('comparison and README')
+-    compare.main(top)
+-    if not a.quick:
+-        report.main()
+-    print('done, results in', common.ROOT / top / name, f'| GRIPPER CHECKS THAT FAILED: {failed}' if failed else '')
+ 
+ 
+ if __name__ == '__main__':
+--- a/scene_model.py
++++ b/scene_model.py
+@@ -47,7 +47,8 @@
+     """the parts of one run, sizes (m), masses and friction changed a little by the seed"""
+     c, rng = load('tray' if common.BIN == 'tray' else 'parts'), np.random.default_rng(1000 + seed)
+     s, out = c['spread'], []
+-    for p in c['parts']:
++    n = 1 if common.BIN == 'tray' else load('scene')[source_of(common.BIN)].get('sets_of_parts', 1)
++    for p in [dict(p, name=p['name'] + (f'_{k + 1}' if k else '')) for k in range(n) for p in c['parts']]:      # cube, then cube_2
+         mat = c['materials'][p['material']]
+         k = 1 + rng.uniform(-1, 1, 3) * s['size']
+         size = np.array(p['size'], float) * MM
+@@ -120,14 +121,26 @@
+         R = np.column_stack([(ny, -nx, 0), (nx * math.cos(t), ny * math.cos(t), -math.sin(t)), (nx * math.sin(t), ny * math.sin(t), math.cos(t))])
+         out.append(f'<geom name="{name}_{i}" class="fix" type="box" size="{fmt(half, w / 2, h / 2 / math.cos(t))}" '
+                    f'pos="{fmt(np.array([*mid, h / 2]) - np.array([nx, ny, 0]) * lean / 2 - R[:, 1] * w / 2)}" quat="{fmt(quat(R))}" {fric}/>')
+-    return f'<body name="{name}" pos="{fmt(pos)}"><geom class="cvis" type="mesh" mesh="{mesh}" material="{mat}"/>{"".join(out)}</body>'
++    return f'<body name="{name}" pos="{fmt(pos)}"><geom class="cvis" type="mesh" mesh="{mesh}" material="{mat}"/>{"".join(out)}{rim_xml(name, c)}</body>'
+ 
+ 
+-def cell_boxes(board):
+-    """simple boxes for the things the arm could touch, limits in mm: x, y, z"""
++def rim_xml(name, c):
++    """the thick rim of a stacking container: from the outside of the walls to the outside of the box"""
++    if 'flange' not in c:
++        return ''
++    (x, y), (X, Y, d), h = c['outer'], c['flange'], c['height']
++    a, b = (X - x) / 4, (Y - y) / 4                                 # half widths of the four bars
++    return ''.join(f'<geom name="{name}_rim{i}" class="fix" type="box" size="{fmt(np.array(s) * MM)}" pos="{fmt(np.array(p) * MM)}" friction="{c["mu"]} .003 .0001"/>' for i, (s, p) in enumerate((
++        ((a, Y / 2, d / 2), (x / 2 + a, 0, h - d / 2)), ((a, Y / 2, d / 2), (-x / 2 - a, 0, h - d / 2)), ((x / 2, b, d / 2), (0, y / 2 + b, h - d / 2)), ((x / 2, b, d / 2), (0, -y / 2 - b, h - d / 2)))))
++
++
++def cell_boxes(board, bare=False):
++    """simple boxes for the things the arm could touch, limits in mm: x, y, z. bare: without the board that the small bins are screwed to"""
+     B = {'bed': ((0, 900), (0, 600), (600, 750)), 'robot_plate': ((0, 220), (0, 230), (750, 760)), 'cable_deck': ((0, 220), (232, 600), (750, 759)),
+          'board': (board['x'], board['y'], (750, board['top_z'])), 'mast': ((880, 900), (600, 620), (750, 1600)), 'boom': ((380, 880), (600, 620), (1540, 1560)),
+          'cell_camera': ((385, 475), (529, 600), (1506, 1540)), 'laptop': ((909, 1229), (210, 590), (728, 975)), 'stop_button': ((920, 980), (-20, 40), (690, 779))}
++    if bare:
++        del B['board']
+     out = ''
+     for k, lim in B.items():
+         lim = np.array(lim) * MM
+@@ -137,8 +150,14 @@
+ 
+ def bins_of(sc):
+     """name of the mesh and measures of the source and of the target bin. Only the source bin changes, see common.BIN"""
+-    source = {'shallow': 'bin', 'deep': 'deep_bin', 'tray': 'tray'}[common.BIN]
+-    return {'source': (source, sc[source]), 'target': ('bin', sc['bin'])}
++    source = source_of(common.BIN)
++    target = sc[source].get('target', 'bin')
++    return {'source': (source, sc[source]), 'target': (target, sc[target])}
++
++
++def source_of(bin_):
++    """name of a source bin in config/scene.json"""
++    return {'shallow': 'bin', 'deep': 'deep_bin'}.get(bin_, bin_)
+ 
+ 
+ def scene(seed=0, parts=None, look='', extra='', gripper_cfg=None):
+@@ -155,12 +174,13 @@
+     base = np.array([*r['axis_xy'], r['mount_z']]) * MM
+     Rb = rot('z', r['yaw_deg'] * RAD)
+     arm = arm_model.arm(base, Rb, grip['body'], r['scale_link_mass_to_16.5kg'])
+-    top = sc['task_board']['top_z'] * MM
+-    bins = {k: np.array([*np.array(sc[k + '_bin']['center']) * MM, top]) for k in ('source', 'target')}
++    c = box['source'][1]
++    bed = c.get('stands_on') == 'bed'                                # the stacking containers stand on the bed, the board is taken off
++    top = (750 if bed else sc['task_board']['top_z']) * MM
++    bins = {k: np.array([*np.array(c.get(k + '_center', sc[k + '_bin']['center'])) * MM, top]) for k in ('source', 'target')}
+     mats = sorted(p.stem for p in (ASSETS / 'cell').glob('*.stl'))
+-    asset = '\n'.join(f'<mesh name="cell_{k}" file="cell/{k}.stl" scale=".001 .001 .001" inertia="shell"/>' for k in mats)
++    asset = '\n'.join(f'<mesh name="cell_{k}" file="{'cell_bare' if bed and (ASSETS / 'cell_bare' / f'{k}.stl').exists() else 'cell'}/{k}.stl" scale=".001 .001 .001" inertia="shell"/>' for k in mats)
+     asset += ''.join(f'<mesh name="{k}" file="parts/{k}.stl" scale=".001 .001 .001" inertia="shell"/>' for k in sorted({b[0] for b in box.values()})) + ''.join(x[1] for x in px)
+-    c = box['source'][1]
+     fz = c['height'] * MM + .150                                     # a wall in the air above the rim, only while the bin is filled
+     a, b = np.array(c['outer']) / 2 * MM
+     fence = ''.join(f'<geom name="fence_{i}" class="fix" contype="0" conaffinity="2" type="box" group="4" size="{fmt(s)}" pos="{fmt(bins["source"] + p)}" rgba="1 0 0 .2"/>' for i, (s, p) in enumerate((
+@@ -180,9 +200,9 @@
+   <worldbody>{look}
+     <geom name="ground" type="plane" size="6 6 .1" material="floor" contype="1" conaffinity="2" group="1"/>
+     {''.join(f'<geom class="cvis" type="mesh" mesh="cell_{k}" material="{k}"/>' for k in mats)}
+-    {cell_boxes(sc['task_board'])}{fence}
++    {cell_boxes(sc['task_board'], bed)}{fence}
+     {bin_xml('source', c, bins['source'], 'bin_a', box['source'][0])}
+-    {bin_xml('target', box['target'][1], bins['target'], 'bin_b', 'bin')}
++    {bin_xml('target', box['target'][1], bins['target'], 'bin_b', box['target'][0])}
+     {arm['body']}
+     {''.join(x[0] for x in px)}
+   </worldbody>
+@@ -194,7 +214,7 @@
+ </mujoco>'''
+     Tb = np.eye(4)
+     Tb[:3, :3], Tb[:3, 3] = Rb, base + [0, 0, arm_model.BASE_LIFT]
+-    return xml, dict(parts=parts, geoms=[x[2] for x in px], damping=[x[3] for x in px], bins=bins, box={k: b[1] for k, b in box.items()}, base=Tb, limits=sc['limits'], seed=seed, hand=hand)
++    return xml, dict(parts=parts, geoms=[x[2] for x in px], damping=[x[3] for x in px], bins=bins, box={k: b[1] for k, b in box.items()}, base=Tb, limits=sc['limits'], seed=seed, hand=hand, lean=common.lean_settings())
+ 
+ 
+ def compile_scene(seed=0, **k):
+--- a/what_if.py
++++ /dev/null
+@@ -1,58 +0,0 @@
+-"""The same gripper with one thing drawn differently, on the same seeds as its results.
+-
+-  python what_if.py --gripper link --fingers fingers_v2            shallow bin, 40 runs, writes results/link/what_if_fingers_v2_shallow.csv and .json
+-  python what_if.py --gripper rail --fingers fingers_v2 --bin deep
+-
+-The CAD folder is the one the results were made from. Run run_all.py --gripper ... first, then this, then run_all.py --report.
+-"""
+-import argparse
+-import json
+-import subprocess
+-import sys
+-
+-import batch                                                               # first: it sets one thread per process
+-import numpy as np
+-import pandas as pd
+-
+-import common
+-import design
+-from analyze import rate
+-from compare import resampled
+-
+-
+-def main(g, fingers, bin_='shallow', seeds=batch.RESULT_SEEDS, jobs=4, cad=True):
+-    J, name = design.of(common.folder(g, bin_), g), f'{g}_{fingers}'
+-    if cad:
+-        subprocess.run([sys.executable, '-B', str(common.ROOT / 'from_cad.py'), g, '--folder', str(common.REPO / J['folder']), '--fingers', fingers, '--save-as', name], check=True, stdin=subprocess.DEVNULL)
+-    V = common.load(name)
+-    if V['source_sha1'] == J['cad']:
+-        print('CAREFUL: the changed gripper has the same fingerprint as the one of the results')
+-    out = common.select(name, bin_)
+-    R, P = batch.main(seeds, out, jobs, logs=False)
+-    Q = pd.read_csv(common.folder(g, bin_) / 'runs.csv', keep_default_na=False).set_index('seed')
+-    P0 = pd.read_csv(common.folder(g, bin_) / 'picks.csv')
+-    R = R.set_index('seed')
+-    s = R.index.intersection(Q.index)
+-    R, Q, P0, P = R.loc[s], Q.loc[s], P0[P0.seed.isin(s)], P[P.seed.isin(s)]
+-    d = (R.own_grip - Q.own_grip).to_numpy(float)
+-    line = lambda r, p: dict(parts_moved=rate(r.own_grip.sum(), r.parts.sum()), parts_moved_ci95_runs_resampled=resampled(100 * (r.own_grip / r.parts).to_numpy(float)), bins_emptied=rate((r.left == 0).sum(), len(r)),
+-                             grips=rate((p.result == 'ok').sum(), len(p)), pushes=int(r.pushes.sum()), arm_stops=int(r.stop.str.startswith('arm stopped').sum()))
+-    res = dict(gripper=g, before_fingers=J['fingers'], fingers=fingers, bin=bin_, status=J['status'], runs=len(s), seeds=f'{s.min()} to {s.max()}', before=line(Q, P0), after=line(R, P),
+-               parts_per_run=round(float(np.mean(d)), 2), ci95=resampled(d), empty_only_after=int(((R.left == 0) & (Q.left > 0)).sum()), empty_only_before=int(((R.left > 0) & (Q.left == 0)).sum()))
+-    f = common.ROOT / 'results' / g / f'what_if_{fingers}_{bin_}'
+-    f.with_suffix('.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
+-    R.to_csv(f.with_suffix('.csv'))
+-    print(json.dumps(res, indent=1))
+-    return res
+-
+-
+-if __name__ == '__main__':
+-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    a.add_argument('--gripper', default='link', choices=('link', 'rail'))
+-    a.add_argument('--fingers', default='fingers_v2', help='file in mechanical/common')
+-    a.add_argument('--bin', default='shallow', choices=('shallow', 'deep', 'tray'))
+-    a.add_argument('--seeds', default=batch.RESULT_SEEDS)
+-    a.add_argument('--jobs', type=int, default=4)
+-    a.add_argument('--no-cad', action='store_true')
+-    a = a.parse_args()
+-    main(a.gripper, a.fingers, a.bin, a.seeds, a.jobs, not a.no_cad)

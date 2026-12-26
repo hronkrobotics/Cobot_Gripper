@@ -87,18 +87,18 @@ For the 31 parts that stayed in the bin the planner was asked again at the end o
 
 ### Load on the robot
 
-The CR3 may carry 3 kg with the centre of mass up to 80 mm ahead of the flange and 60 mm beside its middle. That is 2.35 N m of bending and 1.77 N m of twist.
+The CR3 may carry 3 kg with the center of mass up to 80 mm ahead of the flange and 60 mm beside its middle. That is 2.35 N m of bending and 1.77 N m of twist.
 
 |  | value | limit |
 | --- | --- | --- |
-| Gripper alone (calculated masses) | 1.4 kg, centre of mass 97 mm ahead of the flange | 3 kg, 80 mm |
+| Gripper alone (calculated masses) | 1.4 kg, center of mass 97 mm ahead of the flange | 3 kg, 80 mm |
 | Gripper with the heaviest part | 2.16 kg, 153 mm ahead, 0 mm beside | 3 kg, 80 mm, 60 mm |
 | Highest bending moment in the runs, tool pointing down | 7.59 N m. 12 of 448 picks went above the limit, for at most 0.64 s | 2.35 N m |
 | Highest twist in the runs | 0.9 N m, 0 picks above the limit | 1.77 N m |
 | Heaviest part held level (calculated) | 3.24 N m | 2.35 N m |
 | Part mass that reaches the limit when held level | 408 g |  |
 
-The centre of mass of the gripper alone is already further out than the 80 mm in the manual. Its bending moment held level is 1.33 N m, that is 57 % of the limit. We found no rule of the maker for lighter loads that are further out.
+The center of mass of the gripper alone is already further out than the 80 mm in the manual. Its bending moment held level is 1.33 N m, that is 57 % of the limit. We found no rule of the maker for lighter loads that are further out.
 
 The short peaks are knocks: a finger or the part touches the bin or another part while the gripper closes or sets the part down. In the simulation the arm does not give way, so the real peaks should be lower.
 
@@ -173,7 +173,7 @@ The runs under "What if" show what matters:
 
 A seed is the number that decides how the parts fall into the bin. The results come from seeds 280 to 319. They were run after the last change to the model and the planner, and nobody had looked at them before. A second run of all 40 on the same computer gave the same logs, number for number. Three earlier batches were meant to be the results. Each of them showed a fault that was then fixed, so they do not count any more:
 
-- **Seeds 100 to 139** were stopped after 16 runs. In one run six parts had jammed along the walls, in another the arm stopped because a part came up together with its neighbours. Up to then 181 of 192 parts were moved and 14 of 16 bins were empty. The planner was changed after that.
+- **Seeds 100 to 139** were stopped after 16 runs. In one run six parts had jammed along the walls, in another the arm stopped because a part came up together with its neighbors. Up to then 181 of 192 parts were moved and 14 of 16 bins were empty. The planner was changed after that.
 - **Seeds 200 to 239** gave 465 of 480 parts and 36 of 40 bins. The logs then showed an error in the simulation: in 13 of 465 carries MuJoCo lost contact points between a flat part and the pads for single steps, and some parts slid up to 17 mm in the hand. The pads now touch flat parts along five thin lines, which cures it.
 - **Seeds 240 to 279** gave 462 of 480 parts and 32 of 40 bins. In one run the arm drove closed fingers into the neck of a standing bottle and stopped, because the way had been checked with open fingers only. Two more faults came up while looking into it: many moves went over the chosen joint acceleration, at worst by 25 %, and the second squeeze was missing when the arm lifted a part only a little. All three are fixed.
 
@@ -181,7 +181,7 @@ Everything else was tried on seeds 0 to 15 and 100 to 116.
 
 The repairs made the model more correct, they did not raise the rate: the four batches gave 94, 97, 96 and 93 % of the parts. The rate depends on how many bins jam, and that is chance.
 
-## What is modelled
+## What is modeled
 
 - **Gripper.** Built by a script from `params.py`. Both linkages are real four-bar loops, closed by constraints. Both gear sectors sit on the same rack. The screw has friction that grows with the load, so it holds by itself when the motor is off. The finger outline comes from the finger study in `simulation/finray`.
 - **Gripper board.** A small copy of what the firmware will do: count steps, read the encoder, notice a stall, switch the motor off, report "object" or "no object". Whether a grip is good is decided only from these values: the motor must have stalled, and the encoder must read the width that this part should have, within 1.5 mm.
@@ -191,9 +191,9 @@ The repairs made the model more correct, they did not raise the rate: the four b
 - **Parts.** 12 parts, 15 to 80 mm, 20 to 700 g: blocks, cylinders, tubes, a bottle, a carton. Dropped in at random and shaken level. Each run changes size (3 %), mass (10 %) and friction (15 %) of every part. The planner knows the changed sizes.
 - **Contacts.** Pads as soft contacts, five upright lines per pad for flat parts and one box per pad for round parts. Friction 0.40 on metal, 0.30 on hard plastic and 0.20 on cardboard. These are design values based on published pin on disc tests.
 
-## What is not modelled
+## What is not modeled
 
-- **No camera.** The planner gets the exact pose and size of every part. It also gets them for the second look right before the fingers go down, and for how the part sits in the hand. A camera will be wrong by a millimetre or more, so real runs will be worse than these. How much 2 mm cost is under "What if".
+- **No camera.** The planner gets the exact pose and size of every part. It also gets them for the second look right before the fingers go down, and for how the part sits in the hand. A camera will be wrong by a millimeter or more, so real runs will be worse than these. How much 2 mm cost is under "What if".
 - **No play.** The calculated free play at the fingertips of this design is about 1 to 4 mm (`mechanical/design/backlash.json`). Here it is zero, and the planner lets a finger pass other parts with a gap of 1.5 mm, in tight places 0.6 mm. The lines with wrong part positions under "What if" show roughly what play does: a fingertip that is 2 mm off has the same trouble as a part that is 2 mm off.
 - **Stiff pads.** The pads hardly give way here, so a flat part is held along a line at its upper edge. Real rubber pads would hold a wider strip.
 - **No force sensor on the real arm.** The simulation reads the force at the flange. It uses it to stop a move at 30 N and to stop the arm for good at 80 N. The cell documents list no such sensor. The arm's own collision detection may react later.
@@ -210,4 +210,4 @@ The repairs made the model more correct, they did not raise the rate: the four b
 5. **Push.** If nothing can be gripped, push a part with closed fingers and plan again, at most 12 times per run.
 6. A part is given up after 3 failed grips. An outside force above 80 N stops the arm and ends the run, because a person would have to look at it.
 
-Meshes of the arm: Dobot, MIT licence, see `simulation/mujoco/assets/cr3/LICENSE`.
+Meshes of the arm: Dobot, MIT license, see `simulation/mujoco/assets/cr3/LICENSE`.

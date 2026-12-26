@@ -23,8 +23,15 @@ IMG = os.path.join(OUT, 'img')
 LEDGER = os.path.join(HERE, 'made_with.json')
 RECORDS = os.path.join(OUT, 'records.json')                            # the same facts for the website
 HAND = {'link': 'OLGA Link', 'rail': 'OLGA Rail', '': ''}
-FINAL, OLDER, TODO = 'final', 'older parts', 'still to do'
-TODO_WORDS = 'final run still to do'
+FINAL, OLDER, TODO = 'final', 'older parts', 'not run yet'
+EARLIER, TRIAL = 'earlier parts and program', 'short trial'            # picking runs before the last change of the hands and of the picking program, and small samples
+SHOW = (FINAL, OLDER, EARLIER, TRIAL)                                  # these have data to show. All but FINAL carry a clear mark
+TODO_WORDS = 'not run yet'
+SAID = {FINAL: 'final', OLDER: 'made with older parts', EARLIER: 'made with earlier parts and an earlier picking program', TRIAL: 'short trial, a small sample with earlier parts', TODO: 'not run yet'}
+TAG = {OLDER: 'OLDER PARTS', EARLIER: 'EARLIER PARTS AND PROGRAM', TRIAL: 'SHORT TRIAL, EARLIER PARTS'}      # over the title of a chart
+CAREFUL = {OLDER: '**Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.',
+           EARLIER: '**Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.',
+           TRIAL: '**This is a short trial.** The sample is small, the parts are earlier ones, and the program was tuned on half of these piles.'}
 SHOWN = 520                                                            # width of a chart on a page, px. On a phone it shrinks to the screen
 
 SHARED = ['mechanical/common/olga_shared*.py', 'mechanical/common/fingers.py', 'mechanical/common/core_dims.py']
@@ -162,7 +169,7 @@ class Campaign:
     pictures: list = field(default_factory=list)  # [(file from the main folder, alt)]
     more: list = field(default_factory=list)   # [(text, file from the main folder)], links to longer texts
     also: list = field(default_factory=list)   # [(key of another record, file)]: files of another record that this page uses too. That record watches their state
-    show_old: bool = False                     # True only for a study that explains a change. It is shown with a clear mark
+    show_old: bool = True                      # a result of older parts is shown with a clear mark. False hides it
     group: str = ''
 
     def __post_init__(self):
@@ -207,7 +214,7 @@ class Campaign:
     def ok(self, h=''):
         """may this hand be shown?"""
         s = self.states.get(h)
-        return bool(s) and (s.word == FINAL or self.show_old and s.word == OLDER)
+        return bool(s) and (s.word == FINAL or self.show_old and s.word in SHOW)
 
     def hands(self):
         return [h for h in self.data if self.ok(h)]
@@ -215,10 +222,20 @@ class Campaign:
     def old(self):
         return any(self.states[h].word != FINAL for h in self.hands())
 
+    def mark(self):
+        """the state that needs a mark, '' when all is final"""
+        return next((self.states[h].word for h in self.hands() if self.states[h].word != FINAL), '')
+
+    def tag(self):
+        """words over the title of a chart. Names the hand when only one of two is old"""
+        w = self.mark()
+        q = [h for h in self.hands() if self.states[h].word == w]
+        return (f'{HAND[q[0]]}: '.upper() if len(q) == 1 and len(self.hands()) > 1 else '') + TAG[w] if w else ''
+
     def get(self, h='', i=0):
         """file number i of this hand. Refuses old data, so no page can show it by accident"""
         if not self.ok(h):
-            raise ValueError(f'{self.name(h)} is not final. Ask c.ok("{h}") first, or use c.hands()')
+            raise ValueError(f'{self.name(h)} has nothing to show. Ask c.ok("{h}") first, or use c.hands()')
         return load(self.data[h][i])
 
     def state_words(self):
@@ -311,7 +328,7 @@ def make_again(command):
 
 def state_line(c):
     """one short line. The reasons are in the folded block"""
-    one = {FINAL: 'final', OLDER: 'made with older parts, final run still to do', TODO: 'still to do'}
+    one = SAID
     if len({s.word for s in c.states.values()}) == 1:
         t = one[next(iter(c.states.values())).word]
     else:
@@ -324,7 +341,7 @@ def record(c):
     """settings, data and command, the same lines for every campaign. Folded in, because most readers want the answer first"""
     st = []
     for h, s in c.states.items():
-        t = {FINAL: 'Final.' + ('' if s.why else ' Made with the parts of today.' if c.parts.get(h) else ' Does not depend on the parts.'), OLDER: 'Older parts. Final run still to do.', TODO: 'Still to do.'}[s.word]
+        t = 'Final.' + ('' if s.why else ' Made with the parts of today.' if c.parts.get(h) else ' Does not depend on the parts.') if s.word == FINAL else SAID[s.word][0].upper() + SAID[s.word][1:] + '.'
         st.append((f'{HAND[h]}: ' if len(c.data) > 1 and h else '') + t + (f' {s.why}' if s.why else ''))
     any_ = bool(c.hands())
     made = [f'{HAND[h] + ": " if len(c.data) > 1 and h else ""}{s.date}' + (f', check number of the parts `{sha("".join(print_of(x) for x in c.parts[h]))[:8]}`' if s.word == FINAL and c.parts.get(h) else '') for h, s in c.states.items() if s.date]
@@ -367,11 +384,11 @@ def section(c, draw):
         L += ['**The data is there.** The chart and the text of this record are still to do.', '']
     else:
         if c.old():
-            L += ['> **This is a study on older parts.** It explains a decision. It does not describe the hand of today.', '']
+            L += ['> ' + CAREFUL[c.mark()], '']
         L += [f'**For a builder:** {c.meaning(c)}', '']
         for ch in c.charts(c):
             if draw:
-                draw(ch, c.old())
+                draw(ch, c.tag())
             L += [picture(ch), '']
         for f, alt in c.pictures if not c.old() else ():
             L += [f'<p>\n<img src="{up(f)}" width="{SHOWN}" alt="{alt}">\n<br><sub>{alt}</sub>\n</p>', '']
@@ -421,8 +438,10 @@ WORDS = """## Words
 | Word | Meaning |
 |---|---|
 | final | made with the parts of today |
-| older parts | a part has changed since the run, or it was not the final run. The page shows no number from it. Only a study that explains a change is shown, with a clear mark |
-| still to do | the run has no result file yet |
+| older parts | a part has changed since the run. The numbers are shown with a clear mark |
+| earlier parts and program | picking runs from before the last change of the hands and of the picking program |
+| short trial | a small sample. Good for an idea, not for a decision |
+| not run yet | there is no result |
 | margin | allowed stress divided by the calculated stress. Above 1 is inside our limit. We round it down |
 | stress, MPa | how hard the material is loaded, 1 MPa is 1 N on each square millimeter |
 | across the layers | the direction in which a print splits easily. It carries about half as much |
@@ -432,15 +451,15 @@ WORDS = """## Words
 | finite elements | the computer cuts a part into small blocks and calculates how they bend |
 | random hands | the computer builds a hand many times, each time with other small errors in its parts |"""
 
-KEY_CHARTS = ('strength_rail_daily', 'grip_over_opening_link', 'grip_over_opening_rail', 'play')      # shown at the top of the overview, as long as their records have a result
+KEY_CHARTS = ('strength_rail_daily', 'grip_over_opening_link', 'grip_over_opening_rail', 'play', 'picking_moved', 'picking_lean')      # shown at the top of the overview, as long as their records have a result
 
 
 def overview(F):
     every = [r for g in F.values() for r in g['records']]
     n = [r['state'] for r in every]
-    img = {q['light'].split('/')[-1].removesuffix('_light.svg'): (q, g, r) for g, d in F.items() for r in d['records'] for q in r['charts'] if not r['older']}
+    img = {q['light'].split('/')[-1].removesuffix('_light.svg'): (q, g, r) for g, d in F.items() for r in d['records'] for q in r['charts']}
     L = ['<!-- written by python tools/results.py, do not edit by hand -->', '# Results: what we calculated, and what came out', '', STATUS, '', '[Front page](../../README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)', '', INTRO, '',
-         f'**{len(n)} records: {n.count(FINAL)} final, {len(n) - n.count(FINAL)} with a run that is still to do.**', '']
+         f'**{len(n)} records: {n.count(FINAL)} final, {len(n) - n.count(FINAL)} with older parts, earlier parts or a short trial.** The state is beside every answer. What was never run is one short list on the page about [picking](picking.md#not-run-yet).', '', 'All data and tests in one document, with every table: [data book, PDF](../report/OLGA_data_book.pdf).', '']
     if any(k in img for k in KEY_CHARTS):
         L += ['## The most important charts', '']
         for k in KEY_CHARTS:
@@ -452,9 +471,9 @@ def overview(F):
         open_ = [r for r in d['records'] if r not in there]
         L += [f'## {d["title"]}', '']
         if there:
-            L += [table(['Question', 'Answer, calculated', 'State'], [(f'[{r["question"]}]({g}.md#{r["anchor"]})', ('older parts: ' if r['older'] else '') + r['answer'], r['state']) for r in there]), '']
+            L += [table(['Question', 'Answer, calculated', 'State'], [(f'[{r["question"]}]({g}.md#{r["anchor"]})', r['answer'], r['state']) for r in there]), '']
         if open_:
-            L += [('Final run still to do: ' if there else 'No final result yet. Still to do: ') + ' · '.join(f'[{r["question"]}]({g}.md#{r["anchor"]})' for r in open_), '']
+            L += ['Not run yet: ' + ' · '.join(f'[{r["question"]}]({g}.md#{r["anchor"]})' for r in open_), '']
     L += [WORDS, '', '## Make the pages again', '', '```', 'python tools/results.py', 'python tools/results.py --check', '```', '',
           'The first line reads all result files and writes these pages and charts. It starts no simulation. The second line changes nothing and says which page is older than its data. More: [tools](../../tools/README.md).', '',
           'The same facts for programs, for example for the website: [records.json](records.json).']
@@ -477,10 +496,10 @@ def modules(only=()):
     return out, bad
 
 
-def draw_chart(ch, old):
+def draw_chart(ch, tag=''):
     from . import style
     for mode in ('light', 'dark'):
-        T = style.Theme(mode, old)
+        T = style.Theme(mode, tag)
         with T.on():
             svg = T.svg(ch.draw(T))
         if len(svg) > 150_000:

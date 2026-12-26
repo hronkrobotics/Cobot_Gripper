@@ -33,3 +33,22 @@ simulation/mujoco/assets/*_fingers_*/
 # Helper for private 3D pages
 mechanical/cadkit/*3dbuilds*
 mechanical/*/build_it.json
+
+# Finished website, site/build.py writes it
+site/_site/
+
+# Pictures of the work on the CAD stay out. The strength results that mechanical/rail/calc.py reads stay in
+!mechanical/rail/shots/
+mechanical/rail/shots/*
+!mechanical/rail/shots/fem_jaw_0.json
+!mechanical/rail/shots/fem_jaw_140.json
+!mechanical/rail/shots/fem_side_140.json
+!mechanical/rail/shots/fem_local_open.json
+!mechanical/rail/shots/fem_local_closed.json
+
+# Print files of the test coupon, and the films of the picking runs
+!mechanical/print_coupon/*/print/stl/*.stl
+!simulation/mujoco/results/*/media/picking.mp4
+
+# Sizes of the first design, the picking simulation reads them
+!mechanical/design/

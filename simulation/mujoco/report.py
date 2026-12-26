@@ -102,7 +102,7 @@ def block(g):
         l = L[B[0]]
         out.append('**Load on the robot**')
         out.append(table(['', 'value', 'limit of the CR3'], [
-            ('Gripper alone', f"{l['gripper_kg']} kg, centre of mass {l['gripper_com_z_mm']:.0f} mm ahead, {l['gripper_com_side_mm']:.0f} mm beside", '3 kg, 80 mm, 60 mm'),
+            ('Gripper alone', f"{l['gripper_kg']} kg, center of mass {l['gripper_com_z_mm']:.0f} mm ahead, {l['gripper_com_side_mm']:.0f} mm beside", '3 kg, 80 mm, 60 mm'),
             ('With the heaviest part', f"{l['heaviest_total_kg']} kg, {l['heaviest_com_z_mm']:.0f} mm ahead", '3 kg, 80 mm'),
             ('The same held level, bending moment', f"{l['heaviest_level_Nm']} N m", f"{l['rated_bending_Nm']} N m"), ('Part mass that reaches the limit when held level, with the part as far out as usual in the runs', f"{l['part_mass_g_that_reaches_rated_bending_when_level']} g", ''),
             ('Highest bending moment in the runs, short knocks included', ', '.join(f"{L[b]['peak_bending_Nm']['max']} N m ({WHERE[b]}, {L[b]['peak_bending_Nm']['picks_over_rated']} picks above, at most {L[b]['peak_bending_Nm']['longest_time_over_s']} s)" for b in B if L[b]), f"{l['rated_bending_Nm']} N m")]))

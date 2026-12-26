@@ -978,7 +978,7 @@ def knuckle_screw():
 
 
 def fingers():
-    """hard fingers 62 and 80 with the script of their designer, smaller mesh"""
+    """hard fingers 62 and 80 with simulation/finray/hard_final.py, smaller mesh"""
     f = os.path.join(CACHE, f'fingers_{stamp("fingers", 1)}.json')
     if not os.path.exists(f):
         sys.path.insert(0, os.path.join(ROOT, 'simulation', 'finray'))

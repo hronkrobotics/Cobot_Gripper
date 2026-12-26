@@ -10,7 +10,9 @@ A CR3 arm on the rolling cell takes mixed parts out of one small bin and puts th
 
 The grippers and the cell are designed, not built. Every number here is simulated or calculated. Nothing was measured on hardware.
 
-**Final CAD.** The numbers of the two OLGA grippers were made on 25 December 2026 from `mechanical/link` and `mechanical/rail`, after the final check of both designs. The studies L4 and R2 that stood in before are gone from this page. Every part of the results names its CAD folder.
+**Final CAD.** The numbers of the two OLGA grippers were made on 25 December 2026 from `mechanical/link` and `mechanical/rail`, after the final check of both designs. The small changes of OLGA Link after that day, stronger arms and shells and a steel nut for each finger, are not in these runs. Every part of the results names its CAD folder.
+
+**Want better picking?** A program that lets the hand lean away from the wall is in [improved](improved/README.md). It was only tried in short runs.
 
 ## Run it
 
@@ -36,7 +38,7 @@ Each command reads the CAD tables, builds the model, checks it, does 40 runs per
 
 ### When the CAD changes
 
-1. Run `python run_all.py --gripper link --quick`. Without `--folder` it takes `mechanical/link/` or `mechanical/rail/` as they are now. If the table there cannot be drawn yet, it says so and takes the study.
+1. Run `python run_all.py --gripper link --quick`. Without `--folder` it takes `mechanical/link/` or `mechanical/rail/` as they are now. If the table there cannot be drawn, it says so and stops.
 2. Read the lines that say `FAILED`. Look at `results_quick/<gripper>_quick/contact_shapes.png`: the colored outlines must follow the gray CAD.
 3. Run the same command without `--quick`. It replaces the results and this page. Then run `what_if.py` again if you want that table, too.
 
@@ -172,7 +174,7 @@ What was in the way of the 103 parts that stayed in the shallow bin ([left_over.
 
 |  | value | limit of the CR3 |
 | --- | --- | --- |
-| Gripper alone | 1.268 kg, centre of mass 84 mm ahead, 1 mm beside | 3 kg, 80 mm, 60 mm |
+| Gripper alone | 1.268 kg, center of mass 84 mm ahead, 1 mm beside | 3 kg, 80 mm, 60 mm |
 | With the heaviest part | 2.04 kg, 138 mm ahead | 3 kg, 80 mm |
 | The same held level, bending moment | 2.76 N m | 2.35 N m |
 | Part mass that reaches the limit when held level, with the part as far out as usual in the runs | 588 g |  |
@@ -265,7 +267,7 @@ What was in the way of the 99 parts that stayed in the shallow bin ([left_over.c
 
 |  | value | limit of the CR3 |
 | --- | --- | --- |
-| Gripper alone | 1.399 kg, centre of mass 71 mm ahead, 0 mm beside | 3 kg, 80 mm, 60 mm |
+| Gripper alone | 1.399 kg, center of mass 71 mm ahead, 0 mm beside | 3 kg, 80 mm, 60 mm |
 | With the heaviest part | 2.17 kg, 107 mm ahead | 3 kg, 80 mm |
 | The same held level, bending moment | 2.27 N m | 2.35 N m |
 | Part mass that reaches the limit when held level, with the part as far out as usual in the runs | 860 g |  |
@@ -318,7 +320,7 @@ A seed is the number that decides how the parts fall into the bin. The same seed
   - The controller model took its damping from the calculated stiffness. The firmware takes it from one fixed estimate, 20 N/mm. Now the model does the same.
   - So a difference between the old and the new numbers has several causes and says nothing about the CAD alone.
 - **The runs repeat exactly.** 80 of 80 runs of the first design gave the same log, byte for byte, after the changes. The runs of both OLGA grippers that left parts in the shallow bin were done twice, with the same log each time.
-- **The planner is the one of the first design, and that may favour it.** It was made with that gripper, on seeds 0 to 15, 100 to 139, 200 to 239 and 240 to 279. The OLGA grippers got much less tuning.
+- **The planner is the one of the first design, and that may favor it.** It was made with that gripper, on seeds 0 to 15, 100 to 139, 200 to 239 and 240 to 279. The OLGA grippers got much less tuning.
 - The first design has two results. Its own page shows seeds 280 to 319 with the older planner: 448 of 480 parts. The table above shows seeds 360 to 399 with the planner of today: 469 of 480. How much of that comes from the planner and how much from the other seeds was not tested.
 - What else was changed for the OLGA grippers was tried on seeds 0 to 7: the tips of OLGA Link move up and down while it closes, so the fingers start higher. A push is now checked against the walls over its whole way, because the wide body of OLGA Rail hit a wall in the deep bin. The tray got its own finger gaps. The other changes only save computer time.
 - The contact pieces are cut a second time, more finely, if they are too big.
@@ -329,7 +331,7 @@ A seed is the number that decides how the parts fall into the bin. The same seed
 
 | Calculated from the CAD | Assumed |
 | --- | --- |
-| Mass, centre of mass and inertia of every moving group, bought parts included, as the CAD kit adds them up | Friction of the pads: 0.40 on metal, 0.30 on plastic, 0.20 on cardboard, from published tests, not with these pads |
+| Mass, center of mass and inertia of every moving group, bought parts included, as the CAD kit adds them up | Friction of the pads: 0.40 on metal, 0.30 on plastic, 0.20 on cardboard, from published tests, not with these pads |
 | Pivots, slides and the opening for every motor angle | Efficiency 93 % (Link) and 95 % (Rail) if the CAD folder gives none |
 | Contact shapes: convex pieces that follow the outlines | Damping of the drive: 15 % of critical |
 | Force of the closing springs | Stiffness and damping of the contacts |
@@ -342,7 +344,7 @@ Assumed values are in `config/assume.json` and `config/scene.json`. The play and
 
 Finger files in `mechanical/common`: `fingers.py` is the current one (7 mm at the tip, foot in one line). `fingers_v2.py` is the one before it (same tip, the foot is a flat step, so it is slimmer 35 to 55 mm above the tip). `fingers_v1.py` is the first one (8 mm at the tip).
 
-## What is modelled
+## What is modeled
 
 - **Contact shapes.** They decide the result. `from_cad.py` cuts each group into convex pieces that lie around the CAD, about 0.5 mm bigger at most in the last 30 mm at the fingertip (0.55 mm still passes) and 2 mm elsewhere, and never smaller. It then compares them with the CAD solids and writes the largest difference. The springs and the posts and tubes in them are left out on purpose. They stand up to 2.9 mm out of the shapes, 70 mm or more above the fingertips. Hollows inside a part count as solid.
 - **OLGA Link.** Inner arm, outer arm and knuckle of each side are a real closed loop. Both sides hang on one cam disc: the opening follows the motor angle by the cam table. The tips move up and down over the stroke.
@@ -353,7 +355,7 @@ Finger files in `mechanical/common`: `fingers.py` is the current one (7 mm at th
 - **Deep bin.** 120 mm high, same floor as the shallow one, less lean, so that the rim is not much wider.
 - **Table test for OLGA Rail.** 12 small parts of 0.4 to 5 g on a flat tray, picked with 10 or 15 N.
 
-## What is not modelled
+## What is not modeled
 
 - **No camera.** The planner gets the exact pose and size of every part. Real runs will be worse. With the first design an error of 2 mm cost 14 of 100 parts.
 - **Bending of the plastic parts** apart from one spring value between fingertip and motor.
@@ -361,7 +363,21 @@ Finger files in `mechanical/common`: `fingers.py` is the current one (7 mm at th
 - **Friction is a table value**, on dusty cardboard it can be far off.
 - **No force sensor on the real arm.** The simulation reads the force at the flange to stop a move at 30 N.
 - Cables, dust, wear, temperature and the soft fingers.
-- **The camera on the gripper.** The two OLGA grippers are modelled without it, because it is not in their CAD tables. The model of the first design has its camera. That is a small advantage for OLGA.
+- **The camera on the gripper.** The two OLGA grippers are modeled without it, because it is not in their CAD tables. The model of the first design has its camera. That is a small advantage for OLGA.
+
+## Which results are kept
+
+All results of the full runs stay in this repository:
+
+| Kept | What it is |
+| --- | --- |
+| `results/link`, `results/rail` | the 40 runs per bin of each hand: every pick, every run, every failure as csv, the summary as json, plots, pictures and the film |
+| `results/<hand>/<bin>/logs` | the log of every single run, packed, so that you can look at one pick again |
+| `results/first_design` | the same for the first design, with its side studies |
+| `what_if_*` and `results/link_fingers_v1` | tries with one thing changed, for example older fingers |
+| `results/comparison.csv`, `comparison.json` | the numbers of the comparison on this page |
+
+Not kept: the short trials of `--quick`. They have only 4 runs per bin and say nothing about the hands. Make them again with one command.
 
 ## Files
 
@@ -385,4 +401,4 @@ Finger files in `mechanical/common`: `fingers.py` is the current one (7 mm at th
 
 Replay any run with `python pick_place.py --gripper link --bin shallow --seed N --view`.
 
-Meshes of the arm: Dobot, MIT licence, see `assets/cr3/LICENSE`.
+Meshes of the arm: Dobot, MIT license, see `assets/cr3/LICENSE`.

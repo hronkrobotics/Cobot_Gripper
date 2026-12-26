@@ -44,14 +44,14 @@ SPECIAL = {
 }
 ACCIDENT = {
     'side_100N': '100 N from the side',
-    'finger80_side_100N': '100 N side, long finger',
+    'finger80_side_100N': '100 N side, long',
     'stop_fast': 'Stop at full speed',
     'motor_7Nm': 'Motor 7 N m, stop',
     'motor_7Nm_grip': 'Motor 7 N m, both fingers',
     'motor_7Nm_one_finger': 'Motor 7 N m, one finger',
     'one_finger_cap': 'One finger, full force',
 }
-PART = {'M3 inserts behind the rails': 'rail inserts', 'Spring K44, the thick one': 'thick spring', 'Spring K17, the thin one': 'thin spring', 'M3 between rack and jaw': 'rack screws', 'M3 of the Motor Plate in the slots': 'motor plate screws',
+PART = {'M4 x 10 at the side of the foot': 'M4 screws of the foot', 'M3 inserts behind the rails': 'rail inserts', 'Spring K44, the thick one': 'thick spring', 'Spring K17, the thin one': 'thin spring', 'M3 between rack and jaw': 'rack screws', 'M3 of the Motor Plate in the slots': 'motor plate screws',
         'Bearing 688, front pivot of the inner arm': 'front bearing', 'Lever Cover under its M2.5 head, 0.3 N m': 'lever cover', 'Friction under the motor plate': 'motor plate slips'}
 LOAD = {                                                               # where the text in the data needs to know the program
     ('rail', 'stop_slow'): 'slowly into an end stop with 30 rpm, and the program keeps pushing with 2.4 N m',
@@ -111,6 +111,9 @@ def count(n, all_, word=' loads'):
 
 
 # ================================================================ the record
+NEAR = {'link': '2 mm', 'rail': '1 mm'}                                   # how far from a sharp edge the margin is read: link.py and rail.py
+
+
 def loaded(c):
     h = c.hands()[0]
     d = by_case(c.get(h)['rows'])
@@ -123,7 +126,7 @@ def settings(c):
     o = sorted({r['opening_mm'] for r in rows if r['opening_mm'] is not None})
     a = {(r['limits'], r['kind_of_stress']): r['allowed_MPa'] for r in rows}
     pet = lambda k: f'{a[k, "along the layers"]:g} MPa along the layers and {a[k, "across the layers"]:g} across them'
-    out = [f'Hand {", ".join(f"{x:g}" for x in o)} mm open, the worst one counts', 'Stress nearer than 1 mm to a sharp edge does not count for the margin. The table of the sharp edges lists it']
+    out = [f'Hand {", ".join(f"{x:g}" for x in o)} mm open, the worst one counts', f'Stress nearer than {NEAR[c.hands()[0]]} to a sharp edge does not count for the margin. The table of the sharp edges lists it']
     out += [f'Printed PET-CF: {pet(k)} {w}' for k, w in (('short', 'for a short time'), ('held', 'for hours'), ('accident', 'before it bends for good')) if (k, 'along the layers') in a and (k, 'across the layers') in a]
     return '<br>'.join(out)
 
@@ -202,7 +205,7 @@ def trust(c):
     low = [q[0] for n in (DAILY, SPECIAL, ACCIDENT) for _, _, q in cases(c, h, n)]
     big = max(abs(r['other_mesh_percent']) for r in c.get(h)['rows'] if r['other_mesh_percent'])
     m = max((r for r in low if r['other_mesh_percent']), key=lambda r: abs(r['other_mesh_percent']))
-    return (f'Good for finding the weak place, weaker for the exact value. We compared the stress with a second model that has blocks of another size. For the weakest parts the largest difference was {abs(m["other_mesh_percent"]):.0f} % ({short(m["part"])}), over all parts {big:.0f} %. Beside a sharp edge the calculated stress grows with finer blocks and is no true value. We leave the last millimeter out and list it below. ' + real_edges(c, h) +
+    return (f'Good for finding the weak place, weaker for the exact value. We compared the stress with a second model that has blocks of another size. For the weakest parts the largest difference was {abs(m["other_mesh_percent"]):.0f} % ({short(m["part"])}), over all parts {big:.0f} %. Beside a sharp edge the calculated stress grows with finer blocks and is no true value. We leave the last {NEAR[h]} out and list it below. ' + real_edges(c, h) +
             'The strength of the printed plastic is a careful guess until somebody breaks test bars. Many screwed joints count as glued. Heat, wear, bad prints and a hit by a fast robot are not in it.')
 
 
@@ -358,9 +361,8 @@ def check_meaning(c):
 V = 'simulation/fea/'
 CAMPAIGNS = [
     hand('rail', more=[('all parts, and what is not covered', 'simulation/fea/olga/results/rail.md'), ('how the stress is judged', 'simulation/fea/README.md#how-the-stress-is-judged')]),
-    hand('link', running={'link': 'A new run with stronger inner arms and shells is going on.'}, more=[('the run on the older parts', 'simulation/fea/olga/results/link.md')]),
+    hand('link', more=[('the run on the older parts', 'simulation/fea/olga/results/link.md')]),
     Campaign(key='fingertip_give', question='How far does a fingertip give way?', data={h: [f'{V}olga/results/numbers_fea_{h}.json', f'{V}olga/results/{h}.json'] for h in ('rail', 'link')}, ready=ended,
-             running={'link': 'A new run with stronger inner arms and shells is going on.'},
              loaded='50 N on both fingertips in the grip direction, and 50 N on one fingertip from the side', settings='All parts together: finger, arms or jaw, bearings, body and foot. Without play. The worst opening counts',
              program='[link.py and rail.py](simulation/fea/olga)', command=['python simulation/fea/olga/rail.py', 'python simulation/fea/olga/link.py'],
              answer=lambda c: ', '.join(f'{HAND[h]} {give(c, h, "grip"):.2g} mm in the grip and {give(c, h, "side"):.2g} mm from the side, at 50 N' for h in c.hands()),

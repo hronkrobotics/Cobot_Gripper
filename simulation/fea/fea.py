@@ -2,16 +2,16 @@
 
     from fea import *
     m = Model('Motor plate, 2.5 N m')
-    m.add('plate', 'common/core_parts.py:Motor Plate', '6061')
-    for x, z in ((21, 21), (21, -21), (-21, 21), (-21, -21)):
-        m.fix(Ring('y', at=(x, z), on=-32.5, r=(1.7, 2.75)), name='M3 head')
-    m.remote(Cyl('y', at=(0, 0), r=19.2), point=(0, -32.5, 0), M=(0, 2500, 0), name='motor torque')
+    m.add('plate', 'rail/parts_drive.py:Motor Plate', '6061')
+    for x, y in SCREWS:         # their places are listed by the command "faces" below
+        m.fix(Ring('z', at=(x, y), on=70.5, r=(1.8, 3.0)), name='M3 head')
+    m.remote(Cyl('z', at=(0, 0), r=19.2), point=(0, 0, 70.5), M=(0, 0, 2500), name='motor torque')
     r = m.run()                 # two meshes, the second one finer where it matters
     r.show(); r.save(); r.picture()
 
 Command line:
-    python fea.py faces "common/core_parts.py:Motor Plate"       every flat and round face, written as a selector
-    python fea.py mesh  "common/core_parts.py:Motor Plate" [size]  mesh test: elements, time, volume error
+    python fea.py faces "rail/parts_drive.py:Motor Plate"       every flat and round face, written as a selector
+    python fea.py mesh  "rail/parts_drive.py:Motor Plate" [size]  mesh test: elements, time, volume error
 See README.md for the limits of the method.
 """
 import json
