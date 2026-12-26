@@ -79,7 +79,7 @@ constexpr RealLimit RAIL_MOST[] = {
     {120.0, 1.350, 2.430},
     {135.0, 1.260, 2.400},
     {140.0, 1.230, 2.400}};
-constexpr Mechanics RAIL{RAIL_CURVE, 57, RAIL_MOST, 4, -0.02915, 5.85837, 0.00000, 0.00000, 0.00000, -0.50, 0.950, 0.136, 0.001573, 0.213};
+constexpr Mechanics RAIL{RAIL_CURVE, 57, RAIL_MOST, 4, -0.06667, 5.85837, 0.00000, 0.00000, 0.00000, -0.50, 0.950, 0.136, 0.001573, 0.213};
 
 // mechanical/link/motion.json
 constexpr RealRow LINK_CURVE[] = {

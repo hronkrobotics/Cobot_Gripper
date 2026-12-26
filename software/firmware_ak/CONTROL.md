@@ -24,7 +24,7 @@ OLGA Rail: a 24 tooth pinion on the motor moves two racks with the jaws. OLGA Li
 | | OLGA Rail | OLGA Link |
 |---|---|---|
 | Motor turn from closed to 140 mm | 334 deg | 262 deg |
-| From stop to stop | 337 deg | 273 deg |
+| From stop to stop | 339 deg | 273 deg |
 | Rows in the firmware, largest error | 2, 0.001 mm | 10, 0.009 mm |
 | Opening for one rad of the motor | 24 mm | 29 to 37 mm, 0 at the end |
 | Springs at 0, 70, 130, 140 mm, each finger | 22, 39, 53, 55 N | 29, 38, 48, 49 N |

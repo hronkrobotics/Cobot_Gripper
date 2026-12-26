@@ -4,7 +4,7 @@
 
 namespace grip {
 
-// ---- mechanical/rail/motion.json: -1.7 to 335.7 deg from stop to stop, at most 24.0 mm/rad, springs 21.7 N closed and 55.2 N open, does not park
+// ---- mechanical/rail/motion.json: -3.8 to 335.7 deg from stop to stop, at most 24.0 mm/rad, springs 21.7 N closed and 55.2 N open, does not park
 // Largest error of the table: 0.0008 mm and 0.016 mm/rad.
 constexpr Row RAIL_ROWS[] = {                  // rad, mm, mm/rad, N
     {-0.020839f, -0.5000f, 24.0000f, 21.69f},
@@ -25,7 +25,7 @@ constexpr Hold RAIL_HOLDS[] = {                // mm, N on one finger for hours
     {140.0f, 80.0f}};
 constexpr Gripper RAIL{
     "rail", Gearing(RAIL_ROWS, 2, 0.950f), RAIL_LIMITS, 4, RAIL_HOLDS, 8,
-    -0.02915f, 5.85837f,                        // rad, the rubber stops
+    -0.06667f, 5.85837f,                        // rad, the rubber stops
     0.00000f, 0.00000f, 0.00000f,               // rad, parking place: from, middle, to. All 0 = does not park
     100.0f,                                     // N that it may grip with
     5.0f, 5.6250f, 3.142f, 1.047f,              // mm and rad: from here on slowly to the stops. rad/s there, rad/s of homing
