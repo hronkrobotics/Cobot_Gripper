@@ -26,7 +26,7 @@ Tool power off. Look at the wrist of your arm: does its round M8 plug have pins,
 - **Check with a meter:** +24 V from pin 5 to pin 8, before you plug the hand in.
 - No answer later? Swap A and B once more. Other drawings show the pair the other way round.
 - First serial numbers with sockets: UR3e 20245300905, UR5e 20245501103, UR10e 20245202450, UR16e 20245600129.
-- UR20 and UR30 have a bigger flange and need the [adapter disc](../../../subsystems/robot_interfaces.md#the-flange).
+- UR20 and UR30 have a bigger flange and need the [adapter disc](../../../docs/how_it_works/robot_interfaces.md#the-flange).
 
 ## 2. Settings on the teach pendant (e-Series)
 

@@ -457,7 +457,7 @@ def springs(F):
     s = fill(Stack('Grip left on the pads after friction, no power, closed, one finger', (5, None), 'N'))
     s.add('friction of the rails of one jaw', 1.5, n_(.5, 'rail/calc.py line 22: 1 to 2 N, assumed there'), unit='N').add('friction of the motor', .1, (-.05, .05, 'uniform', EST + 'CubeMars gives 0.1 N m without a limit'), unit='N m')
     s.chain(lambda d: pull(d, 'K44', 0) + pull(d, 'K17', 0) - d['friction of the rails of one jaw'] - d['friction of the motor'] * 500 / P.RP)
-    keep(s, B, note='5 N: the least that keeps the teeth pressed to one side, tests/protocols/3')
+    keep(s, B, note='5 N: the least that keeps the teeth pressed to one side, dev/tests/protocols/3')
     for o in (0, 140):
         s = fill(Stack(f'Spring force, right jaw minus left jaw, {"closed" if o == 0 else "open"}', (-1.5, 1.5), 'N'), True)
         s.chain(lambda d, o=o: sum(pull(d, k, o, ' right') - pull(d, k, o, ' left') for k in ('K44', 'K17')))

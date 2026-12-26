@@ -1,14 +1,14 @@
 """Writes robot models of a gripper from its table: MuJoCo (MJCF), URDF for ROS 2 and URDF for other programs.
 
-    python export_robot.py rail               writes simulation/robots/rail/ and runs the tests
+    python export_robot.py rail               writes dev/simulation/robots/rail/ and runs the tests
     python export_robot.py rail notest        models only, no tests
     python export_robot.py D:/x/mytable out=D:/y      any folder with a table.py, the models go to D:/y/mytable, the test results to D:/y/results
 
-Files in simulation/robots/<gripper>/
+Files in dev/simulation/robots/<gripper>/
     <gripper>.xml           MuJoCo model, one motor, everything else follows
     <gripper>.urdf          mesh paths relative to the file
     <gripper>_ros.urdf      the same with package://cobot_gripper_robots/... paths
-    <gripper>.json          masses, forces, limits, frames, names. Read by simulation/robots/gripper_sim.py
+    <gripper>.json          masses, forces, limits, frames, names. Read by dev/simulation/robots/gripper_sim.py
     <gripper>_curves.csv    every joint value, spring force and tip height over the opening
     meshes/                 STL in mm: v_* to look at (one per group and colour), c_* convex pieces for contact
 
@@ -40,7 +40,7 @@ import joints as jt                                                    # noqa: E
 from asm import Asm, RHO                                               # noqa: E402
 from frames import inverse, matrix4, mul                               # noqa: E402
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'simulation', 'robots')
+OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'dev', 'simulation', 'robots')
 PACKAGE = 'cobot_gripper_robots'
 CREDIT = 'Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.'
 # AK45-10 V3.0 KV75, numbers of mechanical/common/hand_calc.py (maker page and calculation). Torque in N m at the output, kt_out in V s/rad.
@@ -472,7 +472,7 @@ class Robot:
         return ''
 
     def geom_name(self, g, i):
-        """names like in simulation/mujoco: body_*, link_*_r, knuckle_*_r (finger seat), blade_*_r (finger)"""
+        """names like in dev/simulation/mujoco: body_*, link_*_r, knuckle_*_r (finger seat), blade_*_r (finger)"""
         s = self.side(g)
         if not s:
             return f'body_{self.body[g]}_{i}'

@@ -128,7 +128,7 @@
   "rpm": 30,
   "Nm": 2.4,
   "homing_rpm": 10,
-  "why": "calculated: at full speed and full torque a jaw hits a rubber stop with 681 N. The plastic behind it is inside our own limits up to about 185 N at the open end and 235 N at the closed end. With this rule the open stop gets 158 N. The closed stop gets up to 280 N, because the springs push along, but only from a hand without fingers and a program that keeps pushing. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.8 N m at most, better 1.5 (simulation/experiments/rail)"
+  "why": "calculated: at full speed and full torque a jaw hits a rubber stop with 681 N. The plastic behind it is inside our own limits up to about 185 N at the open end and 235 N at the closed end. With this rule the open stop gets 158 N. The closed stop gets up to 280 N, because the springs push along, but only from a hand without fingers and a program that keeps pushing. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.8 N m at most, better 1.5 (dev/simulation/experiments/rail)"
  },
  "give_side_50N_mm": 1.24,
  "give_side_note": "hand open, 50 N across, jaw + body + printed finger, calculated; add up to 0.2 mm of play",

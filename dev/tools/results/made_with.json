@@ -1,0 +1,342 @@
+{
+ "board_checks": {
+  "data": "e784e80ce5d3",
+  "date": "2026-12-26",
+  "parts": {
+   "board": "8310fd4ed684"
+  },
+  "why": ""
+ },
+ "both_fits": {
+  "data": "0b5ddaf3745f",
+  "date": "2026-12-25",
+  "parts": {
+   "link": "684c4c4ce029",
+   "rail": "f9e5b790470c"
+  },
+  "why": "The parts changed because of this work: they now have the sizes that this result calls after the change. Checked with mechanical/tolerances/changed_sizes.py, all 16 sizes are in the CAD."
+ },
+ "brake": {
+  "data": "cb2056dc0a1f",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The springs in this study are round numbers, 60 N open and 25 N closed, not the springs of today"
+ },
+ "contact_peak": {
+  "data": "cca65b6f3dcc",
+  "date": "2026-12-26",
+  "parts": {
+   "motion_link": "59fb4c3d79b4",
+   "motion_rail": "3364b1789d8f",
+   "firmware": "51c130ee3e42"
+  },
+  "why": ""
+ },
+ "fea_check": {
+  "data": "aef2c513d9ed",
+  "date": "2026-12-26",
+  "parts": {},
+  "why": ""
+ },
+ "finger_model_check": {
+  "data": "ea679987394e",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "fingertip_give.link": {
+  "data": "43f5ee1e22d2",
+  "date": "2026-12-26",
+  "parts": {
+   "link": "ae5bd280f3ad"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "fingertip_give.rail": {
+  "data": "c2fac232b873",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "firmware_tests": {
+  "data": "e784e80ce5d3",
+  "date": "2026-12-26",
+  "parts": {
+   "firmware": "51c130ee3e42"
+  },
+  "why": ""
+ },
+ "force_asked": {
+  "data": "cca65b6f3dcc",
+  "date": "2026-12-26",
+  "parts": {
+   "motion_link": "59fb4c3d79b4",
+   "motion_rail": "3364b1789d8f",
+   "firmware": "51c130ee3e42"
+  },
+  "why": ""
+ },
+ "grip_over_opening.link": {
+  "data": "00955618188a",
+  "date": "2026-12-26",
+  "parts": {
+   "link": "ae5bd280f3ad"
+  },
+  "why": "Calculated again on 26 December with the parts of today, the steel nut included: every number is the same"
+ },
+ "grip_over_opening.rail": {
+  "data": "2925e131f021",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "hand_model_checks.link": {
+  "data": "07a4ffc5ed7c",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "hand_model_checks.rail": {
+  "data": "beed6013fba5",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Rail."
+ },
+ "hard_finger": {
+  "data": "56df4c73beb9",
+  "date": "2026-12-25",
+  "parts": {
+   "fingers": "3bc3a1c34334"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "hard_finger_search": {
+  "data": "6171638b093c",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "heat": {
+  "data": "cca65b6f3dcc",
+  "date": "2026-12-26",
+  "parts": {
+   "motion_link": "59fb4c3d79b4",
+   "motion_rail": "3364b1789d8f",
+   "firmware": "51c130ee3e42"
+  },
+  "why": ""
+ },
+ "joint_fit": {
+  "data": "76567143b813",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link, parts of OLGA Rail."
+ },
+ "link_arm_walls": {
+  "data": "b354bc5f476b",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "link_fits": {
+  "data": "f1d597efc1cf",
+  "date": "2026-12-26",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "link_shells": {
+  "data": "5bf0244abbad",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "link_sizes": {
+  "data": "e00d15b68674",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "link_spring_and_cam": {
+  "data": "d51132f33130",
+  "date": "2026-12-25",
+  "parts": null,
+  "why": "The result is older than the last change of: parts of OLGA Link."
+ },
+ "made_parts": {
+  "data": "afb62eb3413b",
+  "date": "2026-12-26",
+  "parts": {
+   "link": "ae5bd280f3ad",
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "play.link": {
+  "data": "00955618188a",
+  "date": "2026-12-26",
+  "parts": {
+   "link": "dc03e3d24db7"
+  },
+  "why": ""
+ },
+ "play.rail": {
+  "data": "2925e131f021",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "power_cut": {
+  "data": "cca65b6f3dcc",
+  "date": "2026-12-26",
+  "parts": {
+   "motion_link": "59fb4c3d79b4",
+   "motion_rail": "3364b1789d8f",
+   "firmware": "51c130ee3e42"
+  },
+  "why": ""
+ },
+ "rail_closed_stop": {
+  "data": "7a1631460e74",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "rail_fits": {
+  "data": "91e16bd7c199",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "rail_gear_and_springs": {
+  "data": "e2088ceb570b",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "rail_side_stiffness": {
+  "data": "543488a2d2ff",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "rail_sizes": {
+  "data": "b0db1a0b38e5",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "robot_models.link": {
+  "data": "37ecc814cf55",
+  "date": "2026-12-26",
+  "parts": {
+   "link": "ae5bd280f3ad"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "robot_models.rail": {
+  "data": "776203221806",
+  "date": "2026-12-26",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "soft_finger_62": {
+  "data": "43bc6c31776a",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "soft_finger_depth": {
+  "data": "e0047bda7b3d",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "soft_finger_grip": {
+  "data": "6f5317cb830a",
+  "date": "2026-12-25",
+  "parts": {
+   "fingers": "3bc3a1c34334"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "soft_finger_robust": {
+  "data": "01d5e8cf573a",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "soft_finger_search": {
+  "data": "f216779a4c4f",
+  "date": "2026-12-25",
+  "parts": {},
+  "why": ""
+ },
+ "speed": {
+  "data": "cca65b6f3dcc",
+  "date": "2026-12-26",
+  "parts": {
+   "motion_link": "59fb4c3d79b4",
+   "motion_rail": "3364b1789d8f",
+   "firmware": "51c130ee3e42"
+  },
+  "why": ""
+ },
+ "strength_link": {
+  "data": "893bf75f1920",
+  "date": "2026-12-26",
+  "parts": {
+   "link": "ae5bd280f3ad"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "strength_rail": {
+  "data": "8245c320afd2",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "wait_open.link": {
+  "data": "00955618188a",
+  "date": "2026-12-26",
+  "parts": {
+   "link": "ae5bd280f3ad"
+  },
+  "why": "Calculated again on 26 December with the parts of today, the steel nut included: every number is the same"
+ },
+ "wait_open.rail": {
+  "data": "2925e131f021",
+  "date": "2026-12-25",
+  "parts": {
+   "rail": "a4c0657e2434"
+  },
+  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+ },
+ "working_day": {
+  "data": "e784e80ce5d3",
+  "date": "2026-12-26",
+  "parts": {
+   "firmware": "51c130ee3e42"
+  },
+  "why": ""
+ }
+}

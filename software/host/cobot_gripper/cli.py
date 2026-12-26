@@ -71,7 +71,7 @@ def parser():
     p.add_argument('--part', type=float, metavar='MM', help='width of a part between the pads')
     p.add_argument('--not-homed', action='store_true', help='like a new gripper')
     p.add_argument('--tcp', type=int, default=5020, metavar='PORT')
-    p = add('bench', 'run the open rows of a sheet from tests/plan.py, write logs and a picture')
+    p = add('bench', 'run the open rows of a sheet from dev/tests/plan.py, write logs and a picture')
     p.add_argument('sheet')
     p = add('cycle', 'wear test: open and close on a block many times')
     p.add_argument('count', type=int)

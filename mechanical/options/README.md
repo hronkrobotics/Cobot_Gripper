@@ -13,7 +13,7 @@ Nothing here is needed for a first hand. All parts fit OLGA Link and OLGA Rail a
 | [Camera bracket](#camera-bracket) | the robot must see the part | C$<!--=option.camera_cad-->39<!--/--> with the USB camera |
 | [Adapter for UR20 and UR30](#adapter-for-ur20-and-ur30) | your robot has the bigger flange | C$<!--=option.ur20_ur30_adapter_cad-->95<!--/--> |
 
-**More:** [Fingers](../../subsystems/fingers.md) · [Camera](../../subsystems/camera.md) · [How to print](../PRINT.md) · [How to order metal](../ORDER_METAL.md)
+**More:** [Fingers](../../docs/how_it_works/fingers.md) · [Camera](../../docs/how_it_works/camera.md) · [How to print](../PRINT.md) · [How to order metal](../ORDER_METAL.md)
 
 ## Print times
 
@@ -52,7 +52,7 @@ The Soft Finger bends around the part, like the fin of a fish. Its lower half si
 
 Always change both fingers. A longer finger moves the tool point of the robot, so enter the new one.
 
-<!-- source: mechanical/common/FINGERS.md. 40 N and 60 mm: tests/protocols/6_slip_and_bin.md, T15 -->
+<!-- source: mechanical/common/FINGERS.md. 40 N and 60 mm: dev/tests/protocols/6_slip_and_bin.md, T15 -->
 
 ## Camera bracket
 
@@ -98,8 +98,8 @@ The bracket is a U around the front of the foot. The four side screws of the foo
 **Know before you buy**
 
 - The view is calculated for the FIT0892. Look at the picture on a screen before you teach anything.
-- Check the focus and the four holes of your camera before you print the holder: [how](../../subsystems/camera.md#why-this-camera).
-- What it sees, its limits, and which depth cameras fit: [camera](../../subsystems/camera.md).
+- Check the focus and the four holes of your camera before you print the holder: [how](../../docs/how_it_works/camera.md#why-this-camera).
+- What it sees, its limits, and which depth cameras fit: [camera](../../docs/how_it_works/camera.md).
 
 <!-- source: mechanical/common/olga_camera.py, AIM and table of the heads. mechanical/common/OLGA_SHARED.md, Camera. -->
 
@@ -136,4 +136,4 @@ Use only the low screws from the list. A normal M8 head stands out and the robot
 
 ## Change something
 
-The parts are drawn by `mechanical/common/olga_camera.py`, `fingers.py` and `olga_shared_parts.py`. After a change follow [the order of the tools page](../../tools/README.md#the-order), with `options` in place of `link`.
+The parts are drawn by `mechanical/common/olga_camera.py`, `fingers.py` and `olga_shared_parts.py`. After a change follow [the order of the tools page](../../dev/tools/README.md#the-order), with `options` in place of `link`.

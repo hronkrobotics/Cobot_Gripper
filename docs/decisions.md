@@ -4,7 +4,7 @@
 
 This page is for you if you look at OLGA and ask "why not simply...". Each section gives the question, the numbers that decided, the price we pay, and what would change our mind.
 
-[Safety](../SAFETY.md) · [Drive of OLGA Link](../subsystems/drive_link.md) · [Drive of OLGA Rail](../subsystems/drive_rail.md) · [Electronics](../subsystems/electronics_and_power.md) · [Parts and prices](../bom/README.md) · [Results](results/README.md) · [Report (PDF)](report/OLGA_report.pdf)
+[Safety](../SAFETY.md) · [Drive of OLGA Link](how_it_works/drive_link.md) · [Drive of OLGA Rail](how_it_works/drive_rail.md) · [Electronics](how_it_works/electronics_and_power.md) · [Parts and prices](../bom/README.md) · [Results](results/README.md) · [Report (PDF)](report/OLGA_report.pdf)
 
 ## The short version
 
@@ -293,7 +293,7 @@ Adding a spring to our arms does not do it. The finger needs one more joint, a k
 
 There are also patents. We read the claims of US 8,973,958 and CA 2,856,622 (both Robotiq, listed until November 2032) and US 8,720,964 (Polyvalor, listed until April 2032). In our reading they cover the useful forms of such a finger. This is an engineer's reading, not legal advice. We did not search design patents or patents in Asia.
 
-**What won.** Plain arms and a flat pinch. Friction does the work. For round parts there is a soft finger with ribs that bends around a bar, see [fingers](../subsystems/fingers.md).
+**What won.** Plain arms and a flat pinch. Friction does the work. For round parts there is a soft finger with ribs that bends around a bar, see [fingers](how_it_works/fingers.md).
 
 **What it costs.** Large, smooth or oily parts are hard to hold. In the study, 100 N per finger held about 2.7 kg dry, but only 1.4 kg oily.
 
@@ -339,7 +339,7 @@ There are also patents. We read the claims of US 8,973,958 and CA 2,856,622 (bot
 
 **What it costs.** The bracket makes the hand wider, so it can touch the wall of a deep, narrow bin.
 
-**What would change our mind.** A small depth camera that sees at 100 mm and fits behind the front shell. More: [camera](../subsystems/camera.md).
+**What would change our mind.** A small depth camera that sees at 100 mm and fits behind the front shell. More: [camera](how_it_works/camera.md).
 
 ## 11. A plate stays on the robot
 
@@ -397,17 +397,17 @@ We used two rules from industry. Design for manufacturing (DFM): every single pa
 
 ## 13. The last changes before the first hand
 
-**Stronger arms and shells on OLGA Link.** The last strength run of the whole hand showed the inner arms over our limit in a grip of 70 N that lasts for hours: 14.9 MPa along the layers, 10 allowed. The arms and both shells got more material, and the same place now sees 9.2 MPa. One place stayed over the limit, the plastic round the glued pins of the outer arms. There is no room for thicker pins, so the page says 50 N at most for grips of many hours. The tables before and after: [strength of OLGA Link](../simulation/fea/olga/results/link.md#before-and-after-the-last-change-of-the-cad).
+**Stronger arms and shells on OLGA Link.** The last strength run of the whole hand showed the inner arms over our limit in a grip of 70 N that lasts for hours: 14.9 MPa along the layers, 10 allowed. The arms and both shells got more material, and the same place now sees 9.2 MPa. One place stayed over the limit, the plastic round the glued pins of the outer arms. There is no room for thicker pins, so the page says 50 N at most for grips of many hours. The tables before and after: [strength of OLGA Link](../dev/simulation/fea/olga/results/link.md#before-and-after-the-last-change-of-the-cad).
 
 **A steel nut for each finger.** On OLGA Link the finger screw first went into a brass insert, melted into the printed knuckle. A whole finger then hangs on one brass thread in warm plastic, and an insert that turns ruins the knuckle. Now the M5 screw goes into a steel nut, pressed into a pocket of the knuckle from the front. The screw pulls the nut against the plastic, and you can replace it. OLGA Rail needs no nut: its screw goes into a thread in the aluminum jaw.
 
-**No second round of picking runs.** The final picking runs, 40 per bin, use the hands from before these two changes, and we have not repeated them. A better picking program that lets the hand lean away from the wall exists, but it was only tried in short runs. It is in the repository as a [patch](../simulation/mujoco/improved/README.md), and its numbers do not count as results.
+**No second round of picking runs.** The final picking runs, 40 per bin, use the hands from before these two changes, and we have not repeated them. A better picking program that lets the hand lean away from the wall exists, but it was only tried in short runs. It is in the repository as a [patch](../dev/simulation/mujoco/improved/README.md), and its numbers do not count as results.
 
 **One address.** The website is [olga.hronk.ca](https://olga.hronk.ca). The files, and the place for questions, are the repository on GitHub.
 
 **What would change our mind.** The first real hand. From here on a measurement is worth more than one more calculation.
 
-<!-- source: simulation/fea/olga/results/link.md, table before and after, grip_70N_held, Inner Arm along the layers. Picking: simulation/mujoco/README.md -->
+<!-- source: dev/simulation/fea/olga/results/link.md, table before and after, grip_70N_held, Inner Arm along the layers. Picking: dev/simulation/mujoco/README.md -->
 
 ## What is still a guess
 
@@ -424,4 +424,4 @@ We used two rules from industry. Design for manufacturing (DFM): every single pa
 | Current the tool plug of the CR3 can give | ask the maker, start with a low limit |
 | Focus of the USB camera so close | try it |
 
-The [test plan](../tests/README.md) has a line for most of these. If you build a hand and find a number that is wrong, please open an issue.
+The [test plan](../dev/tests/README.md) has a line for most of these. If you build a hand and find a number that is wrong, please open an issue.

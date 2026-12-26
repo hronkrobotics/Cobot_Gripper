@@ -315,7 +315,7 @@ The camera with its screws costs about C$79 more, without the printed bracket. T
 
 ### Only for the tests
 
-For the [bench tests](../tests/README.md). You do not need them to build a hand.
+For the [bench tests](../dev/tests/README.md). You do not need them to build a hand.
 
 <!-- tests -->
 | Part | You need | You pay (C$) | Buy here | Or here |

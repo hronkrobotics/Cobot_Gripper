@@ -110,8 +110,8 @@ The five columns of `curve`:
 | `software/firmware_ak/tools/make_grippers.py` | curve, park, stops, torque limits, heat, loss |
 | `software/registers/gen.py` | curve |
 | `software/host/make_geometry.py` | curve, park, loss, tip height |
-| `simulation/mujoco/from_cad.py` | curve, park, loss, torque limits, tip height, mass |
+| `dev/simulation/mujoco/from_cad.py` | curve, park, loss, torque limits, tip height, mass |
 | `mechanical/cadkit/export_3dbuilds.py` | curve, loss, torque limit, grip |
-| `tests/expected_calc.py` | the numbers a test compares with |
+| `dev/tests/expected_calc.py` | the numbers a test compares with |
 
 More fields are welcome. Keep the names of the fields above, because these programs look for them.

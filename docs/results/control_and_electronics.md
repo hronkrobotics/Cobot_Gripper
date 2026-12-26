@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Control and electronics
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[All results](README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 The real control program ran against a calculated hand in the computer. So we could try things that would hurt a real one: hard contact, a power cut, a broken wire.
 
@@ -17,7 +17,7 @@ The real control program ran against a calculated hand in the computer. So we co
 | [Does the software get through a whole day?](#does-the-software-get-through-a-whole-day) | final |
 | [Do the models for robot programs move like the hands?](#do-the-models-for-robot-programs-move-like-the-hands) | final |
 
-<!-- made from contact_peak=a574609233a8:final -->
+<!-- made from contact_peak=cca65b6f3dcc:final -->
 ## How hard is the first touch?
 
 State: **final.**
@@ -51,16 +51,16 @@ State: **final.**
 | **Settings** | The rule that slows the fingers for a small force is switched off here, to see the bare peak. Fingers of 20 N/mm, no noise on the signals |
 | **Number of runs** | 6 touches for each speed and hand |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `63dd0475` |
-| **Program** | [update_expected.py](../../tests/update_expected.py): the real control program runs on a calculated hand |
-| **Raw data** | [expected.json](../../tests/expected.json) |
-| **Make it again** | `python tests/update_expected.py` |
+| **Result of** | 2026-12-26, check number of the parts `bd9df3fa` |
+| **Program** | [update_expected.py](../../dev/tests/update_expected.py): the real control program runs on a calculated hand |
+| **Raw data** | [expected.json](../../dev/tests/expected.json) |
+| **Make it again** | `python dev/tests/update_expected.py` |
 
 </details>
 
-More: [the control program](../../software/firmware_ak/CONTROL.md), [test: force](../../tests/protocols/4_force.md).
+More: [the control program](../../software/firmware_ak/CONTROL.md), [test: force](../../dev/tests/protocols/4_force.md).
 
-<!-- made from force_asked=a574609233a8:final -->
+<!-- made from force_asked=cca65b6f3dcc:final -->
 ## Does the hand grip as hard as we ask?
 
 State: **final.**
@@ -95,14 +95,14 @@ State: **final.**
 | **Settings** | No noise on the signals. The torque for each ampere is the value from the motor maker |
 | **Number of runs** | 6 touches for each hand |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `63dd0475` |
-| **Program** | [update_expected.py](../../tests/update_expected.py): the real control program runs on a calculated hand |
-| **Raw data** | [expected.json](../../tests/expected.json) |
-| **Make it again** | `python tests/update_expected.py` |
+| **Result of** | 2026-12-26, check number of the parts `bd9df3fa` |
+| **Program** | [update_expected.py](../../dev/tests/update_expected.py): the real control program runs on a calculated hand |
+| **Raw data** | [expected.json](../../dev/tests/expected.json) |
+| **Make it again** | `python dev/tests/update_expected.py` |
 
 </details>
 
-More: [the control program](../../software/firmware_ak/CONTROL.md), [test: force](../../tests/protocols/4_force.md).
+More: [the control program](../../software/firmware_ak/CONTROL.md), [test: force](../../dev/tests/protocols/4_force.md).
 
 <!-- made from brake=cb2056dc0a1f:older_parts -->
 ## What does the brake on the board do when the power goes away?
@@ -169,7 +169,7 @@ This study uses springs of 60 N open and 25 N closed. The springs of today push 
 
 </details>
 
-More: [the circuit](../../electrical/olga_board/README.md), [test: brake](../../tests/protocols/2_brake_and_size.md).
+More: [the circuit](../../electrical/olga_board/README.md), [test: brake](../../dev/tests/protocols/2_brake_and_size.md).
 
 <!-- made from board_checks=e784e80ce5d3:final -->
 ## Is the board drawn without a mistake?
@@ -248,7 +248,7 @@ State: **final.**
 | **State** | Final. Made with the parts of today. |
 | **Result of** | 2026-12-26, check number of the parts `11c7efdc` |
 | **Program** | [check.py](../../electrical/olga_board/design/check.py) |
-| **Raw data** | [software_tests.json](../../tests/software_tests.json) |
+| **Raw data** | [software_tests.json](../../dev/tests/software_tests.json) |
 | **Make it again** | `python electrical/olga_board/design/check.py` |
 
 </details>
@@ -295,7 +295,7 @@ State: **final.**
 | **State** | Final. Made with the parts of today. |
 | **Result of** | 2026-12-26, check number of the parts `2be12205` |
 | **Program** | [run_tests.py](../../software/firmware_ak/tools/run_tests.py) and pytest |
-| **Raw data** | [software_tests.json](../../tests/software_tests.json) |
+| **Raw data** | [software_tests.json](../../dev/tests/software_tests.json) |
 | **Make it again** | `python software/update_from_cad.py` |
 
 </details>
@@ -320,7 +320,7 @@ State: **final.**
 | **State** | Final. Made with the parts of today. |
 | **Result of** | 2026-12-26, check number of the parts `2be12205` |
 | **Program** | [day.py](../../software/day/day.py) |
-| **Raw data** | [software_tests.json](../../tests/software_tests.json) |
+| **Raw data** | [software_tests.json](../../dev/tests/software_tests.json) |
 | **Make it again** | `python software/day/day.py` |
 
 </details>
@@ -456,11 +456,11 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 | **State** | OLGA Link: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same<br>OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | OLGA Link: 2026-12-26, check number of the parts `dec698c3`<br>OLGA Rail: 2026-12-26, check number of the parts `d84c77e2` |
 | **Program** | [export_robot.py](../../mechanical/cadkit/export_robot.py) |
-| **Raw data** | [link_tests.csv](../../simulation/robots/results/link_tests.csv), [link_force.csv](../../simulation/robots/results/link_force.csv), [link_frames.csv](../../simulation/robots/results/link_frames.csv), [rail_tests.csv](../../simulation/robots/results/rail_tests.csv), [rail_force.csv](../../simulation/robots/results/rail_force.csv), [rail_frames.csv](../../simulation/robots/results/rail_frames.csv) |
+| **Raw data** | [link_tests.csv](../../dev/simulation/robots/results/link_tests.csv), [link_force.csv](../../dev/simulation/robots/results/link_force.csv), [link_frames.csv](../../dev/simulation/robots/results/link_frames.csv), [rail_tests.csv](../../dev/simulation/robots/results/rail_tests.csv), [rail_force.csv](../../dev/simulation/robots/results/rail_force.csv), [rail_frames.csv](../../dev/simulation/robots/results/rail_frames.csv) |
 | **Make it again** | `python mechanical/cadkit/export_robot.py link`<br>`python mechanical/cadkit/export_robot.py rail` |
 
 </details>
 
-More: [the models](../../simulation/robots/README.md).
+More: [the models](../../dev/simulation/robots/README.md).
 
-<!-- text 4dbee2b3dbc8 -->
+<!-- text 8787d0829622 -->

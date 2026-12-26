@@ -1,4 +1,4 @@
-"""Strength and give of the moving parts of OLGA Link. Calculated, not tested. Uses simulation/fea.
+"""Strength and give of the moving parts of OLGA Link. Calculated, not tested. Uses dev/simulation/fea.
 
     python arm_fem.py inner [opening] [held]       inner arm with lever plate, steel sleeves and pins
     python arm_fem.py outer [opening] [held]       outer arm with its two pins
@@ -14,7 +14,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '../../simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
+sys.path[:0] = [HERE, os.path.join(HERE, '../../dev/simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
 import numpy as np                                                     # noqa: E402
 import params as P                                                     # noqa: E402
 import helpers as H                                                    # noqa: E402

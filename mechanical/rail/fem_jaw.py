@@ -1,4 +1,4 @@
-"""Strength and stiffness of the Jaw of OLGA Rail. Calculated, not tested. Uses simulation/fea.
+"""Strength and stiffness of the Jaw of OLGA Rail. Calculated, not tested. Uses dev/simulation/fea.
 
     python fem_jaw.py [opening] [max unknowns] [pic]          0 = closed (rack held near its right end), 140 = open (near its left end)
 Model: the real jaw. Two steel blocks are screwed to it at their four shim washers. Each block stands on its two rows of balls, 4.6 above and below the middle of the rail, elastic
@@ -11,7 +11,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '../../simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
+sys.path[:0] = [HERE, os.path.join(HERE, '../../dev/simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
 import params as P                                                     # noqa: E402
 OUT = os.path.join(HERE, 'shots')
 K_BLOCK = 37e3                                                         # N/mm, one block

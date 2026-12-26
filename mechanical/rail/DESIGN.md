@@ -55,7 +55,7 @@ All numbers of the drive, and how they were found: `calc.py`, `motion.json`.
 
 ## Strength of the body
 
-Both shells, both rails, the motor plate and the four strips, finite elements with the final CAD (`simulation/fea/olga/rail.py`, all numbers on the page [strength of OLGA Rail](../../simulation/fea/olga/results/rail.md)). The whole body is calculated again with a fine mesh at every weak spot. The halves are only joined at the lower dowels and the long screws, so the real body is a little stiffer. PET-CF may see 16 MPa along and 8 MPa across the layers for a short time, 10 and 5 for a long time. It begins to yield at about 40 MPa along the layers and at 20 to 25 across.
+Both shells, both rails, the motor plate and the four strips, finite elements with the final CAD (`dev/simulation/fea/olga/rail.py`, all numbers on the page [strength of OLGA Rail](../../dev/simulation/fea/olga/results/rail.md)). The whole body is calculated again with a fine mesh at every weak spot. The halves are only joined at the lower dowels and the long screws, so the real body is a little stiffer. PET-CF may see 16 MPa along and 8 MPa across the layers for a short time, 10 and 5 for a long time. It begins to yield at about 40 MPa along the layers and at 20 to 25 across.
 
 The table shows the highest value more than 1 mm away from sharp edges, at the worst opening. The pull of the springs is always included. Next to a sharp inside corner the numbers grow with every finer mesh, so they are no true values.
 
@@ -307,7 +307,7 @@ One calm shape from the 80 mm foot to the 160 mm head. Keep these numbers when y
 |---|---|
 | `table.py`, `table_body.py`, `table_drive.py` | the whole gripper: parts, places, fits, joints, order numbers |
 | `params.py`, `parts_drive.py`, `bought_rail.py`, `calc.py`, `fem_jaw.py` | drive, jaws and springs |
-| `params_body.py`, `parts_body.py`, `fem_body.py`, `fem_local.py`, `make_step_body.py` | body, and quick looks at its strength while drawing. The final strength is in `simulation/fea/olga/rail.py` |
+| `params_body.py`, `parts_body.py`, `fem_body.py`, `fem_local.py`, `make_step_body.py` | body, and quick looks at its strength while drawing. The final strength is in `dev/simulation/fea/olga/rail.py` |
 | `tools.py`, `bench/` | the three printed bench tools |
 | `steps.json`, `build_it.json`, `guide/`, `BUILD.md` | build steps, pictures and the building guide made from them |
 | `drawings/`, `shots/` | workshop drawings, pictures |

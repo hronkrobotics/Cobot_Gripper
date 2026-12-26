@@ -1,4 +1,4 @@
-"""Strength and stiffness of the body of OLGA Rail. Calculated, not tested. Uses simulation/fea.
+"""Strength and stiffness of the body of OLGA Rail. Calculated, not tested. Uses dev/simulation/fea.
 
     python fem_body.py side 140            side push and grip at 140 mm opening, both shells with their screws, rails, motor plate
     python fem_body.py crash               7 N m of the motor against the stops in the end walls
@@ -14,7 +14,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '../../simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
+sys.path[:0] = [HERE, os.path.join(HERE, '../../dev/simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
 import params as D                                                     # noqa: E402
 import params_body as P                                                # noqa: E402
 

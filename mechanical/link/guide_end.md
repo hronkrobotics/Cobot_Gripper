@@ -13,16 +13,16 @@ Do this in step 13, when both springs are in and before the first run. Power off
 
 ## The first tests, in this order
 
-Do not change the order. Each line makes the next one less dangerous. Every test has its own page with a sheet to fill in: [test plan](../../tests/README.md).
+Do not change the order. Each line makes the next one less dangerous. Every test has its own page with a sheet to fill in: [test plan](../../dev/tests/README.md).
 
 | When | Test |
 |---|---|
-| Before step 1 | [Motor alone, T02](../../tests/protocols/1_before_power.md#t02-motor-alone) and [board alone, T05](../../tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A to F |
+| Before step 1 | [Motor alone, T02](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) and [board alone, T05](../../dev/tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A to F |
 | Step 3 | T05, part G: motor on the board, no springs |
-| Step 13a | [Brake test, T06](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1: one spring, no power |
-| Step 13c | [T01, part B](../../tests/protocols/1_before_power.md#t01-checks-before-the-first-power): checks with both springs |
-| Step 13d | [First run, T07](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A, then T06, stages 2 and 3, then T07, parts B and C |
-| Before the robot | [Force](../../tests/protocols/4_force.md), and [power cut with a part](../../tests/protocols/4_force.md#t16-is-the-part-held-after-a-power-cut) |
+| Step 13a | [Brake test, T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1: one spring, no power |
+| Step 13c | [T01, part B](../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power): checks with both springs |
+| Step 13d | [First run, T07](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A, then T06, stages 2 and 3, then T07, parts B and C |
+| Before the robot | [Force](../../dev/tests/protocols/4_force.md), and [power cut with a part](../../dev/tests/protocols/4_force.md#t16-is-the-part-held-after-a-power-cut) |
 
 ## First run on the robot
 
@@ -35,7 +35,7 @@ Do not change the order. Each line makes the next one less dangerous. Every test
 5. Move with an empty hand first. One person stands at the stop button, nobody else in reach.
 6. Teach the pose for the width of the part. The tips stand about 20 mm farther from the robot when closed than when fully open.
 7. Touch a soft block with 30 N or less, and lift it 50 mm.
-8. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
+8. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../dev/tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
 
 **Before you reach between the fingers,** put a block between the knuckles with long pliers, 5 mm smaller than the opening. Switch the tool power off. Only then reach in. Take your hands out first, then the block, with the pliers.
 
@@ -56,7 +56,7 @@ Ten minutes with a caliper, before you order the metal parts. The makers do not 
 | Depth of the M6 threads in the flange of your robot | 7.0 mm or more | Grind the four screws. An older UR5 (CB3) has only 6 mm: 9.0 mm long for it |
 | Your 688 bearings, outside | 16.0 mm | Print the [coupon](../PRINT.md#print-the-test-coupon-first) again with your bearing |
 
-<!-- source: tests/protocols/1_before_power.md, T01 A2 to A4. Recess 15 mm: drawings/cam_disc.pdf, the boss is 14.90 0/-0.05 -->
+<!-- source: dev/tests/protocols/1_before_power.md, T01 A2 to A4. Recess 15 mm: drawings/cam_disc.pdf, the boss is 14.90 0/-0.05 -->
 
 ## Five rules for the whole build
 
@@ -122,12 +122,12 @@ Plastic settles in the first hours. Use the torque values of the steps.
 | Pads | Wipe with alcohol. Change them when they are smooth or cut | when a part slips |
 | Chips | Point the fingers down, then wipe or brush them away. Blow only outward, never into the body | every day in a bin with chips |
 | Cam grooves and rollers | Look for dirt and marks, a thin film of light grease | every 10,000 grips |
-| Brake | Short brake test, see [T21](../../tests/protocols/7_wear_and_samples.md). A broken brake does not show in normal use | every 10,000 grips |
+| Brake | Short brake test, see [T21](../../dev/tests/protocols/7_wear_and_samples.md). A broken brake does not show in normal use | every 10,000 grips |
 | Bearings | Feel the play at the fingertip. Change a bearing that is rough or loose | when the play grows |
 
 Nobody has run this hand yet, so nobody knows how long the parts live. Write down what you see.
 
-<!-- source: 10,000: tests/protocols/7_wear_and_samples.md, T21 step 6. Grease and grooves: our guess, no test yet -->
+<!-- source: 10,000: dev/tests/protocols/7_wear_and_samples.md, T21 step 6. Grease and grooves: our guess, no test yet -->
 
 How to change the board, the motor, a spring or a finger: [Service](DESIGN.md#service).
 

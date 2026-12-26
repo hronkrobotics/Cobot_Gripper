@@ -14,20 +14,20 @@ To open the hand, lay a loop of string round each finger, close to the body, and
 - [ ] The robot cable stays where it is when you pull with 50 N.
 - [ ] Every screw is tight and has a line of paint across head and part. Later you see at once if one has turned.
 
-<!-- source: 3 mm and 50 N: tests/protocols/1_before_power.md, T01 B2 and B8 -->
+<!-- source: 3 mm and 50 N: dev/tests/protocols/1_before_power.md, T01 B2 and B8 -->
 
 ## The first tests, in this order
 
-Do not change the order. Each line makes the next one less dangerous. Every test has its own page with a sheet to fill in: [test plan](../../tests/README.md).
+Do not change the order. Each line makes the next one less dangerous. Every test has its own page with a sheet to fill in: [test plan](../../dev/tests/README.md).
 
 | When | Test |
 |---|---|
-| Before step 1 | [Motor alone, T02](../../tests/protocols/1_before_power.md#t02-motor-alone) and [board alone, T05](../../tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A to F |
+| Before step 1 | [Motor alone, T02](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) and [board alone, T05](../../dev/tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A to F |
 | Step 6c | T05, part G: motor on the board, no springs |
-| Step 7c | [Brake test, T06](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1: thin springs, no power |
-| Step 13a | [T01, part B](../../tests/protocols/1_before_power.md#t01-checks-before-the-first-power): checks with all springs |
-| Step 13b and c | [First run, T07](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A, then T06, stages 2 and 3, then T07, parts B and C |
-| Before the robot | [Force](../../tests/protocols/4_force.md), and [power cut with a part](../../tests/protocols/4_force.md#t16-is-the-part-held-after-a-power-cut) |
+| Step 7c | [Brake test, T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1: thin springs, no power |
+| Step 13a | [T01, part B](../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power): checks with all springs |
+| Step 13b and c | [First run, T07](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A, then T06, stages 2 and 3, then T07, parts B and C |
+| Before the robot | [Force](../../dev/tests/protocols/4_force.md), and [power cut with a part](../../dev/tests/protocols/4_force.md#t16-is-the-part-held-after-a-power-cut) |
 
 **Plugs:** switch the 24 V off, wait 10 seconds, then plug in or unplug, with the hand closed. Never connect a normal USB cable while the 24 V are on, use the one with its 5 V wire cut. Plugging USB in can restart the board, and then an open hand snaps shut.
 
@@ -41,7 +41,7 @@ Do not change the order. Each line makes the next one less dangerous. Every test
 4. If it says "home it first": close the hand, plug in the USB cable with its 5 V wire cut, and type `home rail`. **The fingers move for 13 to 19 seconds.** Then activate the hand.
 5. Move with an empty hand first. One person stands at the stop button, nobody else in reach.
 6. Touch a soft block with 30 N or less, and lift it 50 mm.
-7. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
+7. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../dev/tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
 
 **For a long wait,** close the hand, or let it wait open at <!--=rail.wait_opening_mm-->90<!--/--> mm or less. There the motor never gets too warm. Open to 140 mm only for the moment you need it.
 
@@ -60,7 +60,7 @@ Ten minutes with a caliper. The makers do not publish these sizes, or they diffe
 | Round recess in the turning disc of the motor | 15 mm | Tell the shop the real size for the round boss of the hub |
 | Depth of the M6 threads in the flange of your robot | 7.0 mm or more | Grind the four screws. An older UR5 (CB3) has only 6 mm: 9.0 mm long for it |
 
-<!-- source: tests/protocols/1_before_power.md, T01 A2 to A4. Rails: mechanical/rail/DESIGN.md, Parts to buy. Recess 15 mm: drawings/hub.pdf, the boss is 14.94 +/-0.02 -->
+<!-- source: dev/tests/protocols/1_before_power.md, T01 A2 to A4. Rails: mechanical/rail/DESIGN.md, Parts to buy. Recess 15 mm: drawings/hub.pdf, the boss is 14.94 +/-0.02 -->
 
 ## Five rules for the whole build
 
@@ -115,11 +115,11 @@ First put the part down, close the hand and switch the power off. Never reach be
 | Rails and racks | Deck out, a thin film of light grease in the two grooves of each rail and on both racks. Deck in, then let the motor move the hand ten times, hands away | once a year |
 | Rubber stops | Look at them when the deck is out | once a year |
 | Chips | Point the fingers down, then wipe the lips and the deck. Blow only outward, never into the slot | every day when you work with chips |
-| Brake | Short brake test, see [T21](../../tests/protocols/7_wear_and_samples.md). A broken brake does not show in normal use | every 10,000 grips |
+| Brake | Short brake test, see [T21](../../dev/tests/protocols/7_wear_and_samples.md). A broken brake does not show in normal use | every 10,000 grips |
 
 The numbers are calculated, nobody has run this hand yet.
 
-<!-- source: 400,000: calculated spring life, mechanical/rail/DESIGN.md. 10,000: tests/protocols/7_wear_and_samples.md, T21 step 6 -->
+<!-- source: 400,000: calculated spring life, mechanical/rail/DESIGN.md. 10,000: dev/tests/protocols/7_wear_and_samples.md, T21 step 6 -->
 
 How to change the board, the motor, a spring, a rail or a finger: [Service](DESIGN.md#service).
 

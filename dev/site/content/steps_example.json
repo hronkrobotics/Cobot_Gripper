@@ -1,0 +1,9 @@
+{
+  "about": "Example for the texts of the build steps. The real files are mechanical/rail/steps.json and mechanical/link/steps.json. Format: dev/site/README.md",
+  "steps": [
+    { "step": 1, "title": "Screw the robot plate to the robot", "text": "Put the ring and the 6 mm pin in first, then four short screws. The plate stays on the robot.", "tools": ["4 mm hex key"], "torque": "M6: 9 N m", "from": [0, 0, 1] },
+    { "step": 2, "title": "Fix the motor", "text": "Four screws from above hold the motor under its plate.", "tools": ["2.5 mm hex key"], "torque": "M3: 0.8 N m" },
+    { "step": 3, "title": "Add screw, nut and rack", "text": "Slide the coupler over the motor shaft and the lead screw. Tighten it last.", "tools": ["2 mm hex key"], "open": 0, "warn": "Use a screw with 2 mm lead. A screw with 8 mm lead looks the same and lets go when the power is off." }
+  ],
+  "explode": { "motor": [0, 0, -60] }
+}

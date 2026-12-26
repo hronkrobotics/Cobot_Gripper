@@ -15,7 +15,7 @@
 - [ ] [Printed parts and bench tools](../PRINT.md#olga-link)
 - [ ] [Metal parts](../ORDER_METAL.md#olga-link), without the cam disc. That one comes last
 - [ ] [Board](../../electrical/README.md), soldered and tested alone
-- [ ] [Motor, turned by hand with a meter on its plug](../../tests/protocols/1_before_power.md#t02-motor-alone). At 0 V stop: the brake cannot work
+- [ ] [Motor, turned by hand with a meter on its plug](../../dev/tests/protocols/1_before_power.md#t02-motor-alone). At 0 V stop: the brake cannot work
 - [ ] [Tools](../../bom/TOOLS.md), and [six sizes measured](BUILD.md#measure-these-things-first)
 
 **The plan:** you build the hand once with a printed trial cam and no springs. When it runs freely, the metal cam and the springs go in, in steps 12 and 13.
@@ -168,7 +168,7 @@
 2. Feed the board from the bench supply, 24 V, plus to pin 1 and minus to pin 2 of its robot plug.
 3. Measure in the free motor plug: write down which big contact is plus. The two small contacts show about 2.5 V, never 24 V.
 4. Switch the 24 V off and wait 10 seconds.
-5. Compare with the motor. Plus of the lead must meet the contact that was plus when you turned the bare motor by hand in [test T02](../../tests/protocols/1_before_power.md#t02-motor-alone). If not, change the two big contacts of the lead first.
+5. Compare with the motor. Plus of the lead must meet the contact that was plus when you turned the bare motor by hand in [test T02](../../dev/tests/protocols/1_before_power.md#t02-motor-alone). If not, change the two big contacts of the lead first.
 6. Set the [jumper JP3](../../electrical/olga_board/README.md#jumpers) for your motor.
 7. Push the lead straight onto the motor. Later nobody can reach this plug.
 
@@ -549,7 +549,7 @@
 2. Plug in the USB cable with its 5 V wire cut. Limit the 24 V to 1 A and switch them on.
 3. [Type trial link](../../software/firmware_ak/README.md#2-first-start-step-by-step). The hand closes first, then it opens. If it opens first, type off and check the direction again as in step 3, part c.
 4. Read the answer. It must say good, and the tightest place is 0.3 N m or less.
-5. Type trial link once more, and silent 1000 while it turns. Write the answer into the sheet of [test T07](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), line C5.
+5. Type trial link once more, and silent 1000 while it turns. Write the answer into the sheet of [test T07](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), line C5.
 6. Switch the 24 V off, wait 10 seconds, and take the robot cable off the supply and the USB cable out.
 7. Press the USB flap into its window. If it is too big, trim it with a knife.
 8. The board said good: [order the metal cam](../ORDER_METAL.md#olga-link) now.
@@ -666,7 +666,7 @@
 1. The foot stands softly clamped in the vise, the hand is closed. The motor is plugged into the board, the robot cable is connected to nothing, no USB cable is in.
 2. Look with a lamp: no cable tie is left on the spring, its line stands over the ONE line, and every screw has a line of paint.
 3. Lay one loop of string round each finger. Pull the fingers slowly apart to 100 mm, and let a second person put the stick between the pads with pliers. Alone, tie one loop to a fixed hook.
-4. Stand aside and pull the stick out with its string from 2 m away. The hand must creep shut. Film it and compare the time with [test T06, stage 1](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power).
+4. Stand aside and pull the stick out with its string from 2 m away. The hand must creep shut. Film it and compare the time with [test T06, stage 1](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power).
 5. Do it five times. One snap is enough to stop: leave the hand closed and take the spring out as in ["Change a spring"](DESIGN.md#service).
 
 ### 13b. Lock the first spring again and take the drive off
@@ -695,7 +695,7 @@
 3. Turn BOTH springs to the ONE line (WORK).
 4. Put the front shell on with its two screws, hold the hand by its foot, and pull the spring block out slowly by its handle. The hand must creep shut.
 5. Go through the list ["Check by hand, before any power"](#check-by-hand-before-any-power) at the end of the guide.
-6. Lay the hand loose on the table. Tie one fingertip to a fixed hook and pull the other one with the luggage scale. [Test T01, part B](../../tests/protocols/1_before_power.md#t01-checks-before-the-first-power), has the two forces that are right.
+6. Lay the hand loose on the table. Tie one fingertip to a fixed hook and pull the other one with the luggage scale. [Test T01, part B](../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power), has the two forces that are right.
 
 ### 13d. First run with power
 
@@ -706,8 +706,8 @@
 1. Clamp the foot softly again. Connect supply and USB cable, 24 V with a limit of 1 A. Nothing is between the fingers, all hands are away.
 2. [Type home link](../../software/firmware_ak/README.md#2-first-start-step-by-step). The fingers close gently, open slowly, close until the pads meet, and open again. It takes 13 to 19 seconds.
 3. Type status. The springs read 0.7 to 1.3 times the drawing.
-4. Do the first slow moves and park the hand: [test T07, part A](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass).
-5. Do the brake test with both springs and a power cut: [test T06, stages 2 and 3](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power). The hand must creep shut every time.
+4. Do the first slow moves and park the hand: [test T07, part A](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass).
+5. Do the brake test with both springs and a power cut: [test T06, stages 2 and 3](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power). The hand must creep shut every time.
 6. Do parts B and C of test T07 last.
 
 **Good when:** The hand creeps shut every time. If it snaps shut even once, stop and take the springs out.
@@ -760,7 +760,7 @@
 1. Close the hand. Put the foot over the plate, cable to the rear. It must sit flat without force.
 2. Look past each side screw. Fill a gap between shell and plate with strips of aluminum foil, else the screw bends the wall for as long as the hand is mounted.
 3. Put in the four M4 x 10 from the two narrow sides, each with a small drop of Loctite 222.
-4. [Check the port of the robot](../../tests/protocols/1_before_power.md#t01-checks-before-the-first-power) once with a meter, by pin number: +24 V on pin 5, GND on pin 8. Then switch the tool power off and wait 10 seconds.
+4. [Check the port of the robot](../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power) once with a meter, by pin number: +24 V on pin 5, GND on pin 8. Then switch the tool power off and wait 10 seconds.
 5. Plug the cable in. Lay the rest in a flat coil beside the foot and tie it there. Never tie it to the arm behind the last joint, it would wind up and tear.
 6. Set the collision limit of the robot to the lowest force that it offers.
 7. Go on with ["First run on the robot"](#first-run-on-the-robot) below the steps.
@@ -783,16 +783,16 @@ Do this in step 13, when both springs are in and before the first run. Power off
 
 ## The first tests, in this order
 
-Do not change the order. Each line makes the next one less dangerous. Every test has its own page with a sheet to fill in: [test plan](../../tests/README.md).
+Do not change the order. Each line makes the next one less dangerous. Every test has its own page with a sheet to fill in: [test plan](../../dev/tests/README.md).
 
 | When | Test |
 |---|---|
-| Before step 1 | [Motor alone, T02](../../tests/protocols/1_before_power.md#t02-motor-alone) and [board alone, T05](../../tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A to F |
+| Before step 1 | [Motor alone, T02](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) and [board alone, T05](../../dev/tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A to F |
 | Step 3 | T05, part G: motor on the board, no springs |
-| Step 13a | [Brake test, T06](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1: one spring, no power |
-| Step 13c | [T01, part B](../../tests/protocols/1_before_power.md#t01-checks-before-the-first-power): checks with both springs |
-| Step 13d | [First run, T07](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A, then T06, stages 2 and 3, then T07, parts B and C |
-| Before the robot | [Force](../../tests/protocols/4_force.md), and [power cut with a part](../../tests/protocols/4_force.md#t16-is-the-part-held-after-a-power-cut) |
+| Step 13a | [Brake test, T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1: one spring, no power |
+| Step 13c | [T01, part B](../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power): checks with both springs |
+| Step 13d | [First run, T07](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A, then T06, stages 2 and 3, then T07, parts B and C |
+| Before the robot | [Force](../../dev/tests/protocols/4_force.md), and [power cut with a part](../../dev/tests/protocols/4_force.md#t16-is-the-part-held-after-a-power-cut) |
 
 ## First run on the robot
 
@@ -805,7 +805,7 @@ Do not change the order. Each line makes the next one less dangerous. Every test
 5. Move with an empty hand first. One person stands at the stop button, nobody else in reach.
 6. Teach the pose for the width of the part. The tips stand about 20 mm farther from the robot when closed than when fully open.
 7. Touch a soft block with 30 N or less, and lift it 50 mm.
-8. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
+8. In a bin: foam on the wall for the first try, and at most 50 N from the side at a fingertip. See [T19](../../dev/tests/protocols/6_slip_and_bin.md#t19-bump-against-a-bin-wall).
 
 **Before you reach between the fingers,** put a block between the knuckles with long pliers, 5 mm smaller than the opening. Switch the tool power off. Only then reach in. Take your hands out first, then the block, with the pliers.
 
@@ -826,7 +826,7 @@ Ten minutes with a caliper, before you order the metal parts. The makers do not 
 | Depth of the M6 threads in the flange of your robot | 7.0 mm or more | Grind the four screws. An older UR5 (CB3) has only 6 mm: 9.0 mm long for it |
 | Your 688 bearings, outside | 16.0 mm | Print the [coupon](../PRINT.md#print-the-test-coupon-first) again with your bearing |
 
-<!-- source: tests/protocols/1_before_power.md, T01 A2 to A4. Recess 15 mm: drawings/cam_disc.pdf, the boss is 14.90 0/-0.05 -->
+<!-- source: dev/tests/protocols/1_before_power.md, T01 A2 to A4. Recess 15 mm: drawings/cam_disc.pdf, the boss is 14.90 0/-0.05 -->
 
 ## Five rules for the whole build
 
@@ -892,12 +892,12 @@ Plastic settles in the first hours. Use the torque values of the steps.
 | Pads | Wipe with alcohol. Change them when they are smooth or cut | when a part slips |
 | Chips | Point the fingers down, then wipe or brush them away. Blow only outward, never into the body | every day in a bin with chips |
 | Cam grooves and rollers | Look for dirt and marks, a thin film of light grease | every 10,000 grips |
-| Brake | Short brake test, see [T21](../../tests/protocols/7_wear_and_samples.md). A broken brake does not show in normal use | every 10,000 grips |
+| Brake | Short brake test, see [T21](../../dev/tests/protocols/7_wear_and_samples.md). A broken brake does not show in normal use | every 10,000 grips |
 | Bearings | Feel the play at the fingertip. Change a bearing that is rough or loose | when the play grows |
 
 Nobody has run this hand yet, so nobody knows how long the parts live. Write down what you see.
 
-<!-- source: 10,000: tests/protocols/7_wear_and_samples.md, T21 step 6. Grease and grooves: our guess, no test yet -->
+<!-- source: 10,000: dev/tests/protocols/7_wear_and_samples.md, T21 step 6. Grease and grooves: our guess, no test yet -->
 
 How to change the board, the motor, a spring or a finger: [Service](DESIGN.md#service).
 

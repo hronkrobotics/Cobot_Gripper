@@ -41,7 +41,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-N = data('tools/numbers.json')
+N = data('dev/tools/numbers.json')
 
 
 def num(key):
@@ -89,7 +89,7 @@ def grip():
 def strength():
     name = {'grip_70N_held': '70 N for hours', 'springs_held': 'springs, always', 'one_finger_100N': '100 N, one finger', 'side_50N': '50 N from the side'}
     rows = []
-    part = text('simulation/fea/olga/results/link.md').split('## Before and after')[1].split('\n## ')[0]
+    part = text('dev/simulation/fea/olga/results/link.md').split('## Before and after')[1].split('\n## ')[0]
     for line in part.splitlines():
         c = [x.strip() for x in line.strip().strip('|').split('|')]
         if len(c) == 8 and c[0] in name:
@@ -156,7 +156,7 @@ def picking():
     out = {}
     for b, (folder, label) in enumerate((('shallow', 'bin 55 mm high'), ('deep', 'bin 120 mm high'))):
         for i, (key, title, color) in enumerate(hands):
-            d = data(f'simulation/mujoco/results/{key}/{folder}/summary.json')
+            d = data(f'dev/simulation/mujoco/results/{key}/{folder}/summary.json')
             v = d['parts_moved']['pct']
             lo, hi = d['parts_moved_ci95_whole_runs_resampled']
             x = b * 3.9 + i
@@ -174,7 +174,7 @@ def picking():
     ax.set_axisbelow(True)
     save(fig, 'report_picking.pdf')
     # the short trial with the leaning hand, 62 mm fingers only
-    for r in data('simulation/mujoco/results/trial_leaning/summary.json')['lines']:
+    for r in data('dev/simulation/mujoco/results/trial_leaning/summary.json')['lines']:
         if r['finger_mm'] == 62:
             out[f"trial.{r['hand']}_{r['container']}_{r['lean']}"] = f"{r['pct']:.0f}"
             assert r['runs'] == 16
@@ -195,7 +195,7 @@ def states(x, c):
 
 
 def joints():
-    """every joint of the three fit lists once, counted like tools/results/play_and_tolerances.py"""
+    """every joint of the three fit lists once, counted like dev/tools/results/play_and_tolerances.py"""
     L = {}
     for n in ('link', 'rail', 'electronics'):
         with open(path(f'bom/fit/{n}.csv'), encoding='utf-8-sig', newline='') as f:
@@ -218,14 +218,14 @@ def numbers(extra):
     J = joints()
     for word, key in (('', ''), ('fits', '_good'), ('tight', '_tight'), ('wrong', '_wrong')):
         out['fit.all' + key] = str(sum(r['verdict'] == word or not word for r in J))
-    ball = re.search(r'At 100 N one of its balls carries about (\d+) N by our estimate, its rating is (\d+) N', text('simulation/fea/olga/results/link.md'))
+    ball = re.search(r'At 100 N one of its balls carries about (\d+) N by our estimate, its rating is (\d+) N', text('dev/simulation/fea/olga/results/link.md'))
     out['strength.ball_N'], out['strength.ball_rating_N'] = ball.groups()
-    soft = data('tests/software_tests.json')['software']
+    soft = data('dev/tests/software_tests.json')['software']
     out['software.passed'], out['software.failed'] = str(soft['passed']), str(soft['failed'])
     for k, v in extra.items():
         out[k] = f'{v:.1f}' if isinstance(v, float) else str(v)
     with open(os.path.join(HERE, 'report_numbers.tex'), 'w', encoding='utf8', newline='\n') as f:
-        f.write('% written by docs/report/fig/report_figures.py from tools/numbers.json and the result files, do not edit\n')
+        f.write('% written by docs/report/fig/report_figures.py from dev/tools/numbers.json and the result files, do not edit\n')
         for k in sorted(out):
             f.write('\\expandafter\\def\\csname olga@%s\\endcsname{%s}\n' % (k, out[k]))
     return out

@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Picking parts
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[All results](README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 Can the hand take parts out of a container? A simulated robot arm (CR3) with the hand picks mixed parts from one container and puts them into another one. Every run has a number, the seed. It decides how the parts fall.
 
@@ -39,7 +39,7 @@ Nothing was picked with a real hand.
 | [Does the simulated hand behave like the calculated one?](#does-the-simulated-hand-behave-like-the-calculated-one) | older parts |
 | [Would other finger shapes pick more?](#would-other-finger-shapes-pick-more) | earlier parts and program |
 
-<!-- made from bins.link=f256de25f70b:earlier_parts_and_program bins.rail=8518fe35cdcd:earlier_parts_and_program -->
+<!-- made from bins.link=80ddcbb33d47:earlier_parts_and_program bins.rail=6960fdc836a9:earlier_parts_and_program -->
 ## How many parts do the hands take out of a bin?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -79,13 +79,13 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand and each container |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | in [link/shallow](../../simulation/mujoco/results/link/shallow), [link/deep](../../simulation/mujoco/results/link/deep), [rail/shallow](../../simulation/mujoco/results/rail/shallow), [rail/deep](../../simulation/mujoco/results/rail/deep) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper link`<br>`python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
 <!-- made from lean_trial.link=e17360301359:short_trial lean_trial.rail=e17360301359:short_trial -->
 ## Does it help when the hand may lean?
@@ -152,15 +152,15 @@ State: **short trial, a small sample with earlier parts.**
 | **Number of runs** | 16 for each line |
 | **State** | OLGA Link: Short trial, a small sample with earlier parts. Seeds 400 to 415. The program was tuned on 400 to 407 and compared on 408 to 415 after that.<br>OLGA Rail: Short trial, a small sample with earlier parts. Seeds 400 to 415. The program was tuned on 400 to 407 and compared on 408 to 415 after that. |
 | **Result of** | OLGA Link: 2026-12-25 and 2026-12-26<br>OLGA Rail: 2026-12-25 and 2026-12-26 |
-| **Program** | The picking program that may lean the hand. It is a patch, [improved](../../simulation/mujoco/improved/README.md), and not part of the main program |
-| **Raw data** | [results/trial_leaning/summary.json](../../simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../simulation/mujoco/results/trial_leaning/runs.csv), [results/trial_leaning/summary.json](../../simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../simulation/mujoco/results/trial_leaning/runs.csv) |
-| **Make it again** | Put in the patch as [improved](../../simulation/mujoco/improved/README.md) says. Nobody has repeated the trial with it yet |
+| **Program** | The picking program that may lean the hand. It is a patch, [improved](../../dev/simulation/mujoco/improved/README.md), and not part of the main program |
+| **Raw data** | [results/trial_leaning/summary.json](../../dev/simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../dev/simulation/mujoco/results/trial_leaning/runs.csv), [results/trial_leaning/summary.json](../../dev/simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../dev/simulation/mujoco/results/trial_leaning/runs.csv) |
+| **Make it again** | Put in the patch as [improved](../../dev/simulation/mujoco/improved/README.md) says. Nobody has repeated the trial with it yet |
 
 </details>
 
-More: [the trial and its limits](../../simulation/mujoco/results/trial_leaning/README.md).
+More: [the trial and its limits](../../dev/simulation/mujoco/results/trial_leaning/README.md).
 
-<!-- made from bin_shallow.link=4cb6ef008dee:earlier_parts_and_program bin_shallow.rail=8e36991ac8da:earlier_parts_and_program -->
+<!-- made from bin_shallow.link=dee017c4919a:earlier_parts_and_program bin_shallow.rail=d2ac02c2dd69:earlier_parts_and_program -->
 ## Which parts come out of the low bin?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -206,15 +206,15 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand and each container |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../simulation/mujoco/results/link/shallow/summary.json), [link/shallow/by_part.csv](../../simulation/mujoco/results/link/shallow/by_part.csv), [link/shallow/inputs.json](../../simulation/mujoco/results/link/shallow/inputs.json), [rail/shallow/summary.json](../../simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/by_part.csv](../../simulation/mujoco/results/rail/shallow/by_part.csv), [rail/shallow/inputs.json](../../simulation/mujoco/results/rail/shallow/inputs.json) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper link`<br>`python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/by_part.csv](../../dev/simulation/mujoco/results/link/shallow/by_part.csv), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/by_part.csv](../../dev/simulation/mujoco/results/rail/shallow/by_part.csv), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from bin_deep.link=d416847b527b:earlier_parts_and_program bin_deep.rail=3fcb9f99cee2:earlier_parts_and_program -->
+<!-- made from bin_deep.link=d15ca8e5a777:earlier_parts_and_program bin_deep.rail=81ab47457253:earlier_parts_and_program -->
 ## Which parts come out of the deep bin?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -260,15 +260,15 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand and each container |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/deep/summary.json](../../simulation/mujoco/results/link/deep/summary.json), [link/deep/by_part.csv](../../simulation/mujoco/results/link/deep/by_part.csv), [link/deep/inputs.json](../../simulation/mujoco/results/link/deep/inputs.json), [rail/deep/summary.json](../../simulation/mujoco/results/rail/deep/summary.json), [rail/deep/by_part.csv](../../simulation/mujoco/results/rail/deep/by_part.csv), [rail/deep/inputs.json](../../simulation/mujoco/results/rail/deep/inputs.json) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper link`<br>`python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | [link/deep/summary.json](../../dev/simulation/mujoco/results/link/deep/summary.json), [link/deep/by_part.csv](../../dev/simulation/mujoco/results/link/deep/by_part.csv), [link/deep/inputs.json](../../dev/simulation/mujoco/results/link/deep/inputs.json), [rail/deep/summary.json](../../dev/simulation/mujoco/results/rail/deep/summary.json), [rail/deep/by_part.csv](../../dev/simulation/mujoco/results/rail/deep/by_part.csv), [rail/deep/inputs.json](../../dev/simulation/mujoco/results/rail/deep/inputs.json) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from left_over.link=aeae70decdf2:earlier_parts_and_program left_over.rail=7ae1808368b8:earlier_parts_and_program -->
+<!-- made from left_over.link=e4eb540e08ef:earlier_parts_and_program left_over.rail=f126aedb1b6c:earlier_parts_and_program -->
 ## Why do parts stay behind?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -309,15 +309,15 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand, low bin only |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../simulation/mujoco/results/link/shallow/inputs.json), [link/shallow/failures.csv](../../simulation/mujoco/results/link/shallow/failures.csv), [link/shallow/left_over.csv](../../simulation/mujoco/results/link/shallow/left_over.csv), [rail/shallow/summary.json](../../simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../simulation/mujoco/results/rail/shallow/inputs.json), [rail/shallow/failures.csv](../../simulation/mujoco/results/rail/shallow/failures.csv), [rail/shallow/left_over.csv](../../simulation/mujoco/results/rail/shallow/left_over.csv) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper link`<br>`python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [link/shallow/failures.csv](../../dev/simulation/mujoco/results/link/shallow/failures.csv), [link/shallow/left_over.csv](../../dev/simulation/mujoco/results/link/shallow/left_over.csv), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json), [rail/shallow/failures.csv](../../dev/simulation/mujoco/results/rail/shallow/failures.csv), [rail/shallow/left_over.csv](../../dev/simulation/mujoco/results/rail/shallow/left_over.csv) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from grips.link=f2ebba6802da:earlier_parts_and_program grips.rail=55721431d340:earlier_parts_and_program -->
+<!-- made from grips.link=152f4a7f6190:earlier_parts_and_program grips.rail=6fb033027ca2:earlier_parts_and_program -->
 ## How many grips fail, and why?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -362,15 +362,15 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand and each container |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../simulation/mujoco/results/link/shallow/inputs.json), [link/deep/summary.json](../../simulation/mujoco/results/link/deep/summary.json), [link/deep/inputs.json](../../simulation/mujoco/results/link/deep/inputs.json), [rail/shallow/summary.json](../../simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../simulation/mujoco/results/rail/shallow/inputs.json), [rail/deep/summary.json](../../simulation/mujoco/results/rail/deep/summary.json), [rail/deep/inputs.json](../../simulation/mujoco/results/rail/deep/inputs.json) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper link`<br>`python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [link/deep/summary.json](../../dev/simulation/mujoco/results/link/deep/summary.json), [link/deep/inputs.json](../../dev/simulation/mujoco/results/link/deep/inputs.json), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json), [rail/deep/summary.json](../../dev/simulation/mujoco/results/rail/deep/summary.json), [rail/deep/inputs.json](../../dev/simulation/mujoco/results/rail/deep/inputs.json) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from pick_time.link=f2ebba6802da:earlier_parts_and_program pick_time.rail=55721431d340:earlier_parts_and_program -->
+<!-- made from pick_time.link=152f4a7f6190:earlier_parts_and_program pick_time.rail=6fb033027ca2:earlier_parts_and_program -->
 ## How long does one pick take?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -408,15 +408,15 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand and each container |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../simulation/mujoco/results/link/shallow/inputs.json), [link/deep/summary.json](../../simulation/mujoco/results/link/deep/summary.json), [link/deep/inputs.json](../../simulation/mujoco/results/link/deep/inputs.json), [rail/shallow/summary.json](../../simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../simulation/mujoco/results/rail/shallow/inputs.json), [rail/deep/summary.json](../../simulation/mujoco/results/rail/deep/summary.json), [rail/deep/inputs.json](../../simulation/mujoco/results/rail/deep/inputs.json) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper link`<br>`python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [link/deep/summary.json](../../dev/simulation/mujoco/results/link/deep/summary.json), [link/deep/inputs.json](../../dev/simulation/mujoco/results/link/deep/inputs.json), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json), [rail/deep/summary.json](../../dev/simulation/mujoco/results/rail/deep/summary.json), [rail/deep/inputs.json](../../dev/simulation/mujoco/results/rail/deep/inputs.json) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from flange_load.link=a80c74e07919:earlier_parts_and_program flange_load.rail=c321f32cfd9c:earlier_parts_and_program -->
+<!-- made from flange_load.link=6bf6556cc41f:earlier_parts_and_program flange_load.rail=ca5be7d9788e:earlier_parts_and_program -->
 ## Does the hand overload the robot flange?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -461,15 +461,15 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand and each container |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | in [link/shallow](../../simulation/mujoco/results/link/shallow), [link/deep](../../simulation/mujoco/results/link/deep), [rail/shallow](../../simulation/mujoco/results/rail/shallow), [rail/deep](../../simulation/mujoco/results/rail/deep) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper link`<br>`python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from tray=ded5db536463:earlier_parts_and_program -->
+<!-- made from tray=c58f1ecfb4f4:earlier_parts_and_program -->
 ## How well does OLGA Rail pick small parts from a tray?
 
 State: **made with earlier parts and an earlier picking program.**
@@ -515,13 +515,13 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40, with 12 parts each |
 | **State** | Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
 | **Result of** | 2026-12-25 |
-| **Program** | [run_all.py](../../simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [summary.json](../../simulation/mujoco/results/rail/tray/summary.json), [inputs.json](../../simulation/mujoco/results/rail/tray/inputs.json), [runs.csv](../../simulation/mujoco/results/rail/tray/runs.csv), [by_part.csv](../../simulation/mujoco/results/rail/tray/by_part.csv) |
-| **Make it again** | `python simulation/mujoco/run_all.py --gripper rail` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
+| **Raw data** | [summary.json](../../dev/simulation/mujoco/results/rail/tray/summary.json), [inputs.json](../../dev/simulation/mujoco/results/rail/tray/inputs.json), [runs.csv](../../dev/simulation/mujoco/results/rail/tray/runs.csv), [by_part.csv](../../dev/simulation/mujoco/results/rail/tray/by_part.csv) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
 <!-- made from long_fingers.link=e17360301359:short_trial long_fingers.rail=e17360301359:short_trial -->
 ## Do longer fingers pick more?
@@ -561,13 +561,13 @@ State: **short trial, a small sample with earlier parts.**
 | **Number of runs** | 16 for each line |
 | **State** | OLGA Link: Short trial, a small sample with earlier parts. Seeds 400 to 415. The program was tuned on 400 to 407 and compared on 408 to 415 after that.<br>OLGA Rail: Short trial, a small sample with earlier parts. Seeds 400 to 415. The program was tuned on 400 to 407 and compared on 408 to 415 after that. |
 | **Result of** | OLGA Link: 2026-12-25 and 2026-12-26<br>OLGA Rail: 2026-12-25 and 2026-12-26 |
-| **Program** | The picking program that may lean the hand. It is a patch, [improved](../../simulation/mujoco/improved/README.md), and not part of the main program |
-| **Raw data** | [results/trial_leaning/summary.json](../../simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../simulation/mujoco/results/trial_leaning/runs.csv), [results/trial_leaning/summary.json](../../simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../simulation/mujoco/results/trial_leaning/runs.csv) |
-| **Make it again** | Put in the patch as [improved](../../simulation/mujoco/improved/README.md) says. Nobody has repeated the trial with it yet |
+| **Program** | The picking program that may lean the hand. It is a patch, [improved](../../dev/simulation/mujoco/improved/README.md), and not part of the main program |
+| **Raw data** | [results/trial_leaning/summary.json](../../dev/simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../dev/simulation/mujoco/results/trial_leaning/runs.csv), [results/trial_leaning/summary.json](../../dev/simulation/mujoco/results/trial_leaning/summary.json), [results/trial_leaning/runs.csv](../../dev/simulation/mujoco/results/trial_leaning/runs.csv) |
+| **Make it again** | Put in the patch as [improved](../../dev/simulation/mujoco/improved/README.md) says. Nobody has repeated the trial with it yet |
 
 </details>
 
-More: [the trial and its limits](../../simulation/mujoco/results/trial_leaning/README.md).
+More: [the trial and its limits](../../dev/simulation/mujoco/results/trial_leaning/README.md).
 
 <!-- made from hand_model_checks.link=07a4ffc5ed7c:older_parts hand_model_checks.rail=beed6013fba5:older_parts -->
 ## Does the simulated hand behave like the calculated one?
@@ -610,13 +610,13 @@ State: **made with older parts.**
 | **Settings** | Each check has its own limit, written down in the program |
 | **State** | OLGA Link: Made with older parts. The result is older than the last change of: parts of OLGA Link.<br>OLGA Rail: Made with older parts. The result is older than the last change of: parts of OLGA Rail. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [olga_checks.py](../../simulation/mujoco/olga_checks.py) |
-| **Raw data** | [results/link/checks.json](../../simulation/mujoco/results/link/checks.json), [results/rail/checks.json](../../simulation/mujoco/results/rail/checks.json) |
-| **Make it again** | `python simulation/mujoco/olga_checks.py link`<br>`python simulation/mujoco/olga_checks.py rail` |
+| **Program** | [olga_checks.py](../../dev/simulation/mujoco/olga_checks.py) |
+| **Raw data** | [results/link/checks.json](../../dev/simulation/mujoco/results/link/checks.json), [results/rail/checks.json](../../dev/simulation/mujoco/results/rail/checks.json) |
+| **Make it again** | `python dev/simulation/mujoco/olga_checks.py link`<br>`python dev/simulation/mujoco/olga_checks.py rail` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
 <!-- made from other_fingers.link=6865583d0b91:earlier_parts_and_program other_fingers.rail=34597498d475:earlier_parts_and_program -->
 ## Would other finger shapes pick more?
@@ -656,12 +656,12 @@ State: **made with earlier parts and an earlier picking program.**
 | **Number of runs** | 40 for each hand and finger |
 | **State** | OLGA Link: Made with earlier parts and an earlier picking program. Seeds 360 to 399, made with the finger and the hands of 25 December.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Seeds 360 to 399, made with the finger and the hands of 25 December. |
 | **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [what_if.py](../../simulation/mujoco/what_if.py) |
-| **Raw data** | [results/link/what_if_fingers_v1_shallow.json](../../simulation/mujoco/results/link/what_if_fingers_v1_shallow.json), [results/link/what_if_fingers_v2_shallow.json](../../simulation/mujoco/results/link/what_if_fingers_v2_shallow.json), [results/rail/what_if_fingers_v1_shallow.json](../../simulation/mujoco/results/rail/what_if_fingers_v1_shallow.json), [results/rail/what_if_fingers_v2_shallow.json](../../simulation/mujoco/results/rail/what_if_fingers_v2_shallow.json) |
-| **Make it again** | `python simulation/mujoco/what_if.py --gripper link --fingers fingers_v2`<br>`python simulation/mujoco/what_if.py --gripper rail --fingers fingers_v2` |
+| **Program** | [what_if.py](../../dev/simulation/mujoco/what_if.py) |
+| **Raw data** | [results/link/what_if_fingers_v1_shallow.json](../../dev/simulation/mujoco/results/link/what_if_fingers_v1_shallow.json), [results/link/what_if_fingers_v2_shallow.json](../../dev/simulation/mujoco/results/link/what_if_fingers_v2_shallow.json), [results/rail/what_if_fingers_v1_shallow.json](../../dev/simulation/mujoco/results/rail/what_if_fingers_v1_shallow.json), [results/rail/what_if_fingers_v2_shallow.json](../../dev/simulation/mujoco/results/rail/what_if_fingers_v2_shallow.json) |
+| **Make it again** | `python dev/simulation/mujoco/what_if.py --gripper link --fingers fingers_v2`<br>`python dev/simulation/mujoco/what_if.py --gripper rail --fingers fingers_v2` |
 
 </details>
 
-More: [the simulation, its rules and its limits](../../simulation/mujoco/README.md).
+More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- text e4d3baeac257 -->
+<!-- text d3a861073acb -->

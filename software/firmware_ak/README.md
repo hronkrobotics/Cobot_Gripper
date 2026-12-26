@@ -52,11 +52,11 @@ Homing and settings survive an update. If the update brings new gripper numbers,
 
 | | What | Build step | Test |
 |---|---|---|---|
-| A | set up the motor | Link: 3, "Motor, motor plate, motor plug". Rail: 4, "Motor unit" | [T02](../../tests/protocols/1_before_power.md#t02-motor-alone) |
-| B | only listen | as soon as the lead is on the motor (Rail: in step 6, before the hand is put together again. Link: in step 3, before the hand is built around the motor) | [T05](../../tests/protocols/1_before_power.md) |
+| A | set up the motor | Link: 3, "Motor, motor plate, motor plug". Rail: 4, "Motor unit" | [T02](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) |
+| B | only listen | as soon as the lead is on the motor (Rail: in step 6, before the hand is put together again. Link: in step 3, before the hand is built around the motor) | [T05](../../dev/tests/protocols/1_before_power.md) |
 | C | first run **without springs** | Rail: 6, "Trial without springs". Link: 11, "Rear door, USB flap, trial run", with the trial cam, and once more in step 12 with the metal one | |
-| D | **weak springs, no power at all** | Rail: 7, "Springs". Link: spring in at 12, "Metal cam, first spring", test in 13, "First tests on the bench" | [T06](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1 |
-| E | all springs, homing, first moves | 13, "First tests on the bench" | [T07](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A |
+| D | **weak springs, no power at all** | Rail: 7, "Springs". Link: spring in at 12, "Metal cam, first spring", test in 13, "First tests on the bench" | [T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1 |
+| E | all springs, homing, first moves | 13, "First tests on the bench" | [T07](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A |
 | F | power cut with all springs | 13 | T06, stages 2 and 3 |
 | G | grip, silent motor line, robot | 13, then the robot | T07, parts B and C |
 

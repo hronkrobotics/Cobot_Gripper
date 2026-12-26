@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Fingers
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[All results](README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 Both hands use the same fingers. The hard finger is stiff, for exact work. The soft finger bends around the part. We searched the sizes of both in the computer and calculated the winners again with a finer model.
 
@@ -81,9 +81,9 @@ Tighten the screw with 0.55 N m, not more: the plastic under the washer is near 
 | **Number of runs** | 6 loads. The grip of 80 N for hours comes from the run with 100 N, made smaller in proportion |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25, check number of the parts `f796dffb` |
-| **Program** | [hard_final.py](../../simulation/finray/hard_final.py) |
-| **Raw data** | [hard_final.csv](../../simulation/finray/results/hard_final.csv), [hard_final_joint.csv](../../simulation/finray/results/hard_final_joint.csv) |
-| **Make it again** | `python simulation/finray/hard_final.py 62`<br>`python simulation/finray/hard_final.py 80`<br>`python simulation/finray/hard_final.py shell`<br>`python simulation/finray/hard_final.py joint` |
+| **Program** | [hard_final.py](../../dev/simulation/finray/hard_final.py) |
+| **Raw data** | [hard_final.csv](../../dev/simulation/finray/results/hard_final.csv), [hard_final_joint.csv](../../dev/simulation/finray/results/hard_final_joint.csv) |
+| **Make it again** | `python dev/simulation/finray/hard_final.py 62`<br>`python dev/simulation/finray/hard_final.py 80`<br>`python dev/simulation/finray/hard_final.py shell`<br>`python dev/simulation/finray/hard_final.py joint` |
 
 </details>
 
@@ -116,13 +116,13 @@ This chart is about 50 N. At 80 N for hours the same thickness would see 10.3 MP
 | **Number of runs** | 4,248 shapes |
 | **State** | Final. Does not depend on the parts. |
 | **Result of** | 2026-12-25 |
-| **Program** | [doe_hard.py](../../simulation/finray/doe_hard.py) |
-| **Raw data** | [hard_scan.csv](../../simulation/finray/results/hard_scan.csv) |
-| **Make it again** | `python simulation/finray/doe_hard.py scan` |
+| **Program** | [doe_hard.py](../../dev/simulation/finray/doe_hard.py) |
+| **Raw data** | [hard_scan.csv](../../dev/simulation/finray/results/hard_scan.csv) |
+| **Make it again** | `python dev/simulation/finray/doe_hard.py scan` |
 
 </details>
 
-More: [the study](../../simulation/finray/README.md).
+More: [the study](../../dev/simulation/finray/README.md).
 
 <!-- made from soft_finger_grip=6f5317cb830a:final -->
 ## How well does the soft finger hold a part?
@@ -182,9 +182,9 @@ State: **final.**
 | **Settings** | Grip 20 N on each finger, friction 0.3. Plastic PEBA 90A |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25, check number of the parts `f796dffb` |
-| **Program** | [compare_final.py](../../simulation/finray/compare_final.py) |
-| **Raw data** | [compare_final_whole.csv](../../simulation/finray/results/compare_final_whole.csv), [compare_final.csv](../../simulation/finray/results/compare_final.csv), [compare_final_foot.csv](../../simulation/finray/results/compare_final_foot.csv), [compare_final_solid.csv](../../simulation/finray/results/compare_final_solid.csv) |
-| **Make it again** | `python simulation/finray/compare_final.py run`<br>`python simulation/finray/compare_final.py whole`<br>`python simulation/finray/compare_final.py foot`<br>`python simulation/finray/compare_final.py solid` |
+| **Program** | [compare_final.py](../../dev/simulation/finray/compare_final.py) |
+| **Raw data** | [compare_final_whole.csv](../../dev/simulation/finray/results/compare_final_whole.csv), [compare_final.csv](../../dev/simulation/finray/results/compare_final.csv), [compare_final_foot.csv](../../dev/simulation/finray/results/compare_final_foot.csv), [compare_final_solid.csv](../../dev/simulation/finray/results/compare_final_solid.csv) |
+| **Make it again** | `python dev/simulation/finray/compare_final.py run`<br>`python dev/simulation/finray/compare_final.py whole`<br>`python dev/simulation/finray/compare_final.py foot`<br>`python dev/simulation/finray/compare_final.py solid` |
 
 </details>
 
@@ -252,13 +252,13 @@ State: **final.**
 | **Number of runs** | 30 grips |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25 |
-| **Program** | [compare_final.py](../../simulation/finray/compare_final.py) |
-| **Raw data** | [compare_final_heights.csv](../../simulation/finray/results/compare_final_heights.csv) |
-| **Make it again** | `python simulation/finray/compare_final.py heights` |
+| **Program** | [compare_final.py](../../dev/simulation/finray/compare_final.py) |
+| **Raw data** | [compare_final_heights.csv](../../dev/simulation/finray/results/compare_final_heights.csv) |
+| **Make it again** | `python dev/simulation/finray/compare_final.py heights` |
 
 </details>
 
-More: [the study](../../simulation/finray/README.md).
+More: [the study](../../dev/simulation/finray/README.md).
 
 <!-- made from soft_finger_robust=01d5e8cf573a:final -->
 ## What if the plastic or the friction is different?
@@ -307,13 +307,13 @@ State: **final.**
 | **Number of runs** | 8 cases |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25 |
-| **Program** | [compare_final.py](../../simulation/finray/compare_final.py) |
-| **Raw data** | [compare_final_robust.csv](../../simulation/finray/results/compare_final_robust.csv) |
-| **Make it again** | `python simulation/finray/compare_final.py robust` |
+| **Program** | [compare_final.py](../../dev/simulation/finray/compare_final.py) |
+| **Raw data** | [compare_final_robust.csv](../../dev/simulation/finray/results/compare_final_robust.csv) |
+| **Make it again** | `python dev/simulation/finray/compare_final.py robust` |
 
 </details>
 
-More: [the study](../../simulation/finray/README.md).
+More: [the study](../../dev/simulation/finray/README.md).
 
 <!-- made from soft_finger_search=f216779a4c4f:final -->
 ## Which shape of the soft finger is best?
@@ -347,13 +347,13 @@ State: **final.**
 | **Number of runs** | 1,024 shapes in the first search, 1,790 in the second |
 | **State** | Final. Does not depend on the parts. |
 | **Result of** | 2026-12-25 |
-| **Program** | [doe_soft.py](../../simulation/finray/doe_soft.py) |
-| **Raw data** | [soft_scan.csv](../../simulation/finray/results/soft_scan.csv), [soft_effects.csv](../../simulation/finray/results/soft_effects.csv), [soft_zoom.csv](../../simulation/finray/results/soft_zoom.csv), [soft_robust.csv](../../simulation/finray/results/soft_robust.csv) |
-| **Make it again** | `python simulation/finray/doe_soft.py scan 1024`<br>`python simulation/finray/doe_soft.py zoom`<br>`python simulation/finray/doe_soft.py robust` |
+| **Program** | [doe_soft.py](../../dev/simulation/finray/doe_soft.py) |
+| **Raw data** | [soft_scan.csv](../../dev/simulation/finray/results/soft_scan.csv), [soft_effects.csv](../../dev/simulation/finray/results/soft_effects.csv), [soft_zoom.csv](../../dev/simulation/finray/results/soft_zoom.csv), [soft_robust.csv](../../dev/simulation/finray/results/soft_robust.csv) |
+| **Make it again** | `python dev/simulation/finray/doe_soft.py scan 1024`<br>`python dev/simulation/finray/doe_soft.py zoom`<br>`python dev/simulation/finray/doe_soft.py robust` |
 
 </details>
 
-More: [the study](../../simulation/finray/README.md).
+More: [the study](../../dev/simulation/finray/README.md).
 
 <!-- made from soft_finger_62=43bc6c31776a:final -->
 ## Which soft finger has the height of the hard one?
@@ -397,9 +397,9 @@ State: **final.**
 | **Number of runs** | 605 shapes, 550 of them could carry every load of the test |
 | **State** | Final. Does not depend on the parts. |
 | **Result of** | 2026-12-25 |
-| **Program** | [search_62.py](../../simulation/finray/search_62.py) |
-| **Raw data** | [compare_final_search.csv](../../simulation/finray/results/compare_final_search.csv) |
-| **Make it again** | `python simulation/finray/search_62.py random 7 60`<br>`python simulation/finray/search_62.py near 8 60`<br>`python simulation/finray/search_62.py show`<br>Repeat the second line as often as you like. New shapes are added to the file. The third line shows the best ones |
+| **Program** | [search_62.py](../../dev/simulation/finray/search_62.py) |
+| **Raw data** | [compare_final_search.csv](../../dev/simulation/finray/results/compare_final_search.csv) |
+| **Make it again** | `python dev/simulation/finray/search_62.py random 7 60`<br>`python dev/simulation/finray/search_62.py near 8 60`<br>`python dev/simulation/finray/search_62.py show`<br>Repeat the second line as often as you like. New shapes are added to the file. The third line shows the best ones |
 
 </details>
 
@@ -539,12 +539,12 @@ These checks failed:
 | **Number of runs** | 91 checks with a limit |
 | **State** | Final. Does not depend on the parts. |
 | **Result of** | 2026-12-25 |
-| **Program** | [verify.py](../../simulation/finray/verify.py) |
-| **Raw data** | [verify_closed.csv](../../simulation/finray/results/verify_closed.csv), [verify_mesh.csv](../../simulation/finray/results/verify_mesh.csv), [verify_solid.csv](../../simulation/finray/results/verify_solid.csv), [verify_pull.csv](../../simulation/finray/results/verify_pull.csv), [verify_slide.csv](../../simulation/finray/results/verify_slide.csv), [verify_width.csv](../../simulation/finray/results/verify_width.csv), [verify_paper.csv](../../simulation/finray/results/verify_paper.csv) |
-| **Make it again** | `python simulation/finray/verify.py closed`<br>`python simulation/finray/verify.py mesh`<br>`python simulation/finray/verify.py solid`<br>`python simulation/finray/verify.py pull`<br>`python simulation/finray/verify.py slide`<br>`python simulation/finray/verify.py width`<br>`python simulation/finray/verify.py paper` |
+| **Program** | [verify.py](../../dev/simulation/finray/verify.py) |
+| **Raw data** | [verify_closed.csv](../../dev/simulation/finray/results/verify_closed.csv), [verify_mesh.csv](../../dev/simulation/finray/results/verify_mesh.csv), [verify_solid.csv](../../dev/simulation/finray/results/verify_solid.csv), [verify_pull.csv](../../dev/simulation/finray/results/verify_pull.csv), [verify_slide.csv](../../dev/simulation/finray/results/verify_slide.csv), [verify_width.csv](../../dev/simulation/finray/results/verify_width.csv), [verify_paper.csv](../../dev/simulation/finray/results/verify_paper.csv) |
+| **Make it again** | `python dev/simulation/finray/verify.py closed`<br>`python dev/simulation/finray/verify.py mesh`<br>`python dev/simulation/finray/verify.py solid`<br>`python dev/simulation/finray/verify.py pull`<br>`python dev/simulation/finray/verify.py slide`<br>`python dev/simulation/finray/verify.py width`<br>`python dev/simulation/finray/verify.py paper` |
 
 </details>
 
-More: [the study](../../simulation/finray/README.md).
+More: [the study](../../dev/simulation/finray/README.md).
 
-<!-- text c8ed00577c87 -->
+<!-- text 7b5b9549e5e3 -->

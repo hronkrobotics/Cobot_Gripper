@@ -23,7 +23,7 @@ Pictures: `shots/fingers_v2_rail_hard62.png`, `_rail_soft62.png`, `_link_hard62.
 
 The straight part of the key must reach 50 mm down from the tip (62 mm fingers) or 68 mm (80 mm finger). The usual L-key of about 70 mm is enough for 62. For 80 take a long key or a hex screwdriver.
 
-| Screw joint, calculated (`simulation/finray/hard_final.py joint`) | 62 mm | 80 mm | Allowed |
+| Screw joint, calculated (`dev/simulation/finray/hard_final.py joint`) | 62 mm | 80 mm | Allowed |
 |---|---|---|---|
 | Screw force at 0.55 N m (friction guessed, can be 30 % off) | 550 N | 550 N | |
 | Pressure under the washer | 10 MPa | 10 MPa | 10 MPa for long, 16 short |
@@ -47,9 +47,9 @@ A slim blade on a strong root. The back is one line from the foot to the blade, 
 | New, 80 | 7.0 | 8.3 | 9.1 | 10.2 | 17.1 |
 | Old, 62 | 8.0 | 10.7 | 12.8 | 13.9 | 18.3 |
 
-Why slim: in the picking simulation (`simulation/mujoco/README.md`, "What if", 20 bins each) a finger of 7.5 mm at the tip and 9.2 mm 17 mm higher up emptied 17 bins. One of 8 and 12.6 mm emptied 5. The new finger itself was not run there. Below 30 mm from the tip the new 62 is a little thicker than the old one.
+Why slim: in the picking simulation (`dev/simulation/mujoco/README.md`, "What if", 20 bins each) a finger of 7.5 mm at the tip and 9.2 mm 17 mm higher up emptied 17 bins. One of 8 and 12.6 mm emptied 5. The new finger itself was not run there. Below 30 mm from the tip the new 62 is a little thicker than the old one.
 
-| Calculated (finite elements, `simulation/finray/hard_final.py`) | 62 mm | 80 mm | Allowed, short |
+| Calculated (finite elements, `dev/simulation/finray/hard_final.py`) | 62 mm | 80 mm | Allowed, short |
 |---|---|---|---|
 | 100 N on the pad, 5 mm below the tip: moves at that point | 0.16 mm | 0.22 mm | |
 | The same: stress along / across the layers | 7.7 / 3.3 MPa | 7.7 / 3.7 MPa | 16 / 8 MPa |
@@ -76,7 +76,7 @@ Why slim: in the picking simulation (`simulation/mujoco/README.md`, "What if", 2
 
 Two parts: a body of PEBA 90A with three fins, and a hard PET-CF shell, 34 mm high, behind and under it. The front face stands back 6 mm at the bottom and leans forward to the tip.
 
-Compared with the same calculation (`simulation/finray/compare_final.py`), friction 0.3, 20 N grip, per finger:
+Compared with the same calculation (`dev/simulation/finray/compare_final.py`), friction 0.3, 20 N grip, per finger:
 
 | | **New, 62, 3 fins** | Old CAD, 62, 2 ribs | Study pick, 75, hollow | Study pick cut to 62 |
 |---|---|---|---|---|

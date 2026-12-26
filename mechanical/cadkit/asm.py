@@ -400,7 +400,7 @@ def lint(A):
         have, only_tests = {q['step'] for q in text}, {q['step'] for q in text if any(w in q['title'].lower() for w in ('test', 'trial'))}      # a step with tests or a trial may come without a part
         bad += [f'step {k} has no text in steps.json' for k in sorted({c[3] for c in T.CH} - have)] + [f'step {k} in steps.json has no part' for k in sorted(have - {c[3] for c in T.CH} - only_tests)]
     else:
-        bad.append('no steps.json (texts of the build steps, format in site/README.md)')
+        bad.append('no steps.json (texts of the build steps, format in dev/site/README.md)')
     print('\n'.join(bad) if bad else 'nothing found')
     return bad
 

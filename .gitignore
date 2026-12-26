@@ -27,15 +27,15 @@ electrical/olga_board/3d/olga_board.glb
 electrical/stepper_board/3d/controller_board.step
 electrical/stepper_board/3d/controller_board.glb
 
-# Meshes of the "what if" runs with other fingers, simulation/mujoco/what_if.py writes them again
-simulation/mujoco/assets/*_fingers_*/
+# Meshes of the "what if" runs with other fingers, dev/simulation/mujoco/what_if.py writes them again
+dev/simulation/mujoco/assets/*_fingers_*/
 
 # Helper for private 3D pages
 mechanical/cadkit/*3dbuilds*
 mechanical/*/build_it.json
 
-# Finished website, site/build.py writes it
-site/_site/
+# Finished website, dev/site/build.py writes it
+dev/site/_site/
 
 # Pictures of the work on the CAD stay out. The strength results that mechanical/rail/calc.py reads stay in
 !mechanical/rail/shots/
@@ -48,7 +48,7 @@ mechanical/rail/shots/*
 
 # Print files of the test coupon, and the films of the picking runs
 !mechanical/print_coupon/*/print/stl/*.stl
-!simulation/mujoco/results/*/media/picking.mp4
+!dev/simulation/mujoco/results/*/media/picking.mp4
 
 # Sizes of the first design, the picking simulation reads them
 !mechanical/design/

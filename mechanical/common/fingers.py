@@ -10,7 +10,7 @@ Print directions (no supports, checked with cadkit/printing.py):
     Hard Finger, Finger Shell    lying on the side, y = -13.5 on the bed. PET-CF, solid
     TPU Pad                      grip face (x = 0) on the bed. TPU 95A, solid
     Soft Finger                  lying on the side, y = -13.5 on the bed. PEBA 90A, solid, walls are whole lines of 0.42 mm
-Strength: simulation/finray/hard_final.py (hard finger, shell, screw) and compare_final.py (soft finger).
+Strength: dev/simulation/finray/hard_final.py (hard finger, shell, screw) and compare_final.py (soft finger).
 Screw: 0.55 N m, more is too much for the plastic under the washer. In the soft finger it goes in from the side (y), the key from the tip.
 """
 import math
@@ -119,7 +119,7 @@ def tpu_pad_80():
 
 
 # ---------------------------------------------------------------- soft finger: PEBA body with three fins, hard shell behind and under it
-# from simulation/finray/compare_final.py, candidate "C62 fins, key hole". Same names: tf tb tr = front wall, back wall, fins (whole lines of 0.42 mm)
+# from dev/simulation/finray/compare_final.py, candidate "C62 fins, key hole". Same names: tf tb tr = front wall, back wall, fins (whole lines of 0.42 mm)
 S = dict(L=62.0, tf=2.52, tb=2.52, tr=1.26, n=3, ang=20.0, wb=26.5, wt=8.0, lean=6.0, zk=32.0, zc=21.0, z1=38.0, ht=4.0, z0=13.0)
 HEEL = 0.6                                    # the foot starts this far behind the pad plane, so the two tips meet first. Bars over about 60 mm rest on it
 TOE = dict(x0=3.2, stem=9.2, z=4.0)           # the shell reaches over the soft toe

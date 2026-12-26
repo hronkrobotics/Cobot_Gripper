@@ -17,7 +17,7 @@ rad, deg, cos, sin, pi = math.radians, math.degrees, math.cos, math.sin, math.pi
 TIP = P.H_SEAT + 62.0                                # fingertip above the tip pins
 G = arms.geo(R=P.R, a=P.A[0], d=math.hypot(*P.OFF), b=deg(math.atan2(-P.OFF[1], P.OFF[0])), t_pad=P.T_PAD, h=TIP, zp=P.A[1], eye=P.EYE, web=P.H_SEAT)
 OPS = (0, 20, 35, 50, 70, 90, 105, 120, 130, 134)
-GRIP_LONG, GRIP_LONG_WIDE = 70.0, (110.0, 65.0)       # N per finger for hours. By our strict limit the plastic round the glued pins of the outer arms would take only 64 N closed to 38 N at 134 mm (simulation/fea/olga/results/link.md). We keep these values: a crack there should stop, see DESIGN.md
+GRIP_LONG, GRIP_LONG_WIDE = 70.0, (110.0, 65.0)       # N per finger for hours. By our strict limit the plastic round the glued pins of the outer arms would take only 64 N closed to 38 N at 134 mm (dev/simulation/fea/olga/results/link.md). We keep these values: a crack there should stop, see DESIGN.md
 GRIP_MAX, GRIP_TO = 100.0, 134.0                     # firmware: highest grip; wider open than this only the spring grips
 C0_695, C0_688 = 400.0, 710.0                        # static load ratings, N. 695 (13 x 5 x 4): McMaster 7804K108, stainless, 400; chrome steel is about 430 in maker catalogues, we take the lower one. 688 (16 x 8 x 5): catalogue value
 S0 = 0.8                                             # static safety for the rare case that one finger carries the whole motor. Bearing makers allow 0.5 for ball bearings that hardly turn
@@ -171,13 +171,13 @@ def play_table(out):
 # from arm_fem.py (finite elements: inner arm, lever plate, sleeves and pins together), filled in by hand after a run.
 # give: mm at the fingertip for 50 N MORE per finger, front and rear edge of the pad, after the bend that the spring alone makes is taken off. stress: highest value in PET-CF in MPa and the limit
 FE_GIVE = {0: (.278, .500), 70: (.272, .492), 134: (.224, .361)}
-# 50 N sideways (along y) at one fingertip. Arms: N/mm of the inner and of the outer arm (arm_fem.py, line "side push"), they share the push. Shells: with motor plate and foot, from the run of the whole hand (simulation/fea/olga/results/link.json, give, side_50N_rear)
+# 50 N sideways (along y) at one fingertip. Arms: N/mm of the inner and of the outer arm (arm_fem.py, line "side push"), they share the push. Shells: with motor plate and foot, from the run of the whole hand (dev/simulation/fea/olga/results/link.json, give, side_50N_rear)
 FE_SIDE = {0: (224.6, 144.8, .36), 134: (67.2, 12.4, .27)}
 FE_KNUCKLE, FE_FINGER = 1064.0, .05                    # N/mm (arm_fem.py knuckle), mm at 50 N (common/FINGERS.md, hard finger)
 FE_FINGER_GRIP = .16 / 2                                # mm at 50 N in the grip direction, hard finger 62 with its pad seat (common/FINGERS.md, 0.16 at 100 N)
 def fe_stress():
     """rows (load, place, MPa, limit, note) of the four arms, read from the run of the whole hand. 2 mm away from sharp edges, worst opening"""
-    f = os.path.join(HERE, '../../simulation/fea/olga/results/link.json')
+    f = os.path.join(HERE, '../../dev/simulation/fea/olga/results/link.json')
     if not os.path.isfile(f):
         return []
     top = {}
@@ -319,7 +319,7 @@ def strength(out):
         row((n, 16), (t.ljust(46), 46), (f'{s:.1f} MPa', 9), (f'of {lim}', 7), ('ok' if s <= lim else 'TOO HIGH', 8))
     out['strength_worst'] = max((s / lim, t) for n, t, s, lim in rows)
     if FE_STRESS:
-        print('  from finite elements (simulation/fea/olga), highest stress in the printed arms, 2 mm away from sharp edges:')
+        print('  from finite elements (dev/simulation/fea/olga), highest stress in the printed arms, 2 mm away from sharp edges:')
         for n, t, s, lim, d in FE_STRESS:
             row((n, 16), (t.ljust(56), 56), (f'{s:.1f} MPa', 9), (f'of {lim}', 7), ('ok' if s <= lim else 'TOO HIGH', 8), (d, 1))
     # 688 and tip bearings

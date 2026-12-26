@@ -1,4 +1,4 @@
-"""Bench logger. Runs the filled-in sheets of the test plan (tests/plan.py), one test move for each row.
+"""Bench logger. Runs the filled-in sheets of the test plan (dev/tests/plan.py), one test move for each row.
 
 It moves the gripper, asks you for what only you can read (scale, caliper), fills the sheet in and saves it after every row, so
 you can stop and go on later. Rows that have a value are left alone. The whole course of every move goes to logs/ next to the
@@ -55,7 +55,7 @@ def save_log(path, rows, simulated, about=''):
 
 # ---- the sheets
 class Sheet:
-    """A CSV file of tests/plan.py."""
+    """A CSV file of dev/tests/plan.py."""
 
     def __init__(self, path):
         self.path = Path(path)
@@ -64,7 +64,7 @@ class Sheet:
         self.meta = {k.strip(): v.strip() for k, _, v in (q[1:].partition('=') for q in marks)}
         body = [q for q in lines if q.strip(' ,;') and not q.strip(' ,;"').startswith('#')]
         if not body or 'test' not in self.meta or 'gripper' not in self.meta:
-            raise ValueError(f'{path} is no sheet of tests/plan.py')
+            raise ValueError(f'{path} is no sheet of dev/tests/plan.py')
         self.sep = ';' if body[0].count(';') > body[0].count(',') else ','
         reader = csv.DictReader(body, delimiter=self.sep)
         self.rows, self.columns = list(reader), reader.fieldnames

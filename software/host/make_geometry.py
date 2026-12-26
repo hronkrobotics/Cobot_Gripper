@@ -6,7 +6,7 @@
 
 Writes cobot_gripper/geometry_data.py and the blocks between "numbers" and "end of numbers" in the robot scripts and READMEs.
     tip height, mass, center of mass     mechanical/<gripper>/table.py, for each kind of finger in mechanical/common/fingers.py
-    speed of fingers that close alone    tests/expected.json, into numbers_closing.json. tools/text_numbers.py writes it into the pages
+    speed of fingers that close alone    dev/tests/expected.json, into numbers_closing.json. dev/tools/text_numbers.py writes it into the pages
     springs, limits, heat, parking       mechanical/<gripper>/motion.json, read by firmware_ak/tools/make_grippers.py like the firmware does
 The movement of the tips over the opening comes from motion.json too, by way of software/registers/gen.py. Here it is compared with the CAD.
 Can the CAD of a gripper not be read, its old numbers stay, this program says so and ends with exit code 1.
@@ -221,7 +221,7 @@ def texts(check):
 
 def closing_text():
     """numbers_closing.json: mm/s of one finger at the end when nobody holds the hand open, as calculated for test T06."""
-    facts = {f['text']: f for f in json.loads((ROOT / 'tests/expected.json').read_text(encoding='utf-8'))['facts'] if f['test'] == 'T06'}
+    facts = {f['text']: f for f in json.loads((ROOT / 'dev/tests/expected.json').read_text(encoding='utf-8'))['facts'] if f['test'] == 'T06'}
     slow = next(f for text, f in facts.items() if text.startswith('All springs, brake works: speed of a finger'))
     snap = next(f for text, f in facts.items() if 'motor driver dead' in text)
     out = {}

@@ -1,4 +1,4 @@
-"""Small, fine models of the weak spots of the two shells of OLGA Rail. Calculated, not tested. Uses simulation/fea. fem_body.py is too coarse there (elements of 5 to 8 mm on walls of 2.4).
+"""Small, fine models of the weak spots of the two shells of OLGA Rail. Calculated, not tested. Uses dev/simulation/fea. fem_body.py is too coarse there (elements of 5 to 8 mm on walls of 2.4).
 
     python fem_local.py foot            the wall round one side screw with its metal strip, 211 N on the screw (= 100 N sideways on one fingertip, hand open, from fem_body.py)
     python fem_local.py open            wall behind the open rubber stop
@@ -11,7 +11,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '../../simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
+sys.path[:0] = [HERE, os.path.join(HERE, '../../dev/simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
 import params as D                                                     # noqa: E402
 import params_body as P                                                # noqa: E402
 

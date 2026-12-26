@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Grip and motion
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[All results](README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 How hard does a hand hold, how fast does it move, and what happens when the power goes away? The motor closes the fingers, and springs help it to hold. The curves come from the table `motion.json`. The control program of the hand uses the same table.
 
@@ -17,7 +17,7 @@ All forces are for one finger. 10 N is about the weight of 1 kg.
 | [What happens when the power goes away?](#what-happens-when-the-power-goes-away) | final |
 | [How warm does a hand get?](#how-warm-does-a-hand-get) | final |
 
-<!-- made from grip_over_opening.link=00955618188a:final grip_over_opening.rail=a9abc598c3a4:final -->
+<!-- made from grip_over_opening.link=00955618188a:final grip_over_opening.rail=2925e131f021:final -->
 ## How hard do the hands grip?
 
 State: **final.**
@@ -91,9 +91,9 @@ State: **final.**
 
 </details>
 
-More: [test: force against command](../../tests/protocols/4_force.md).
+More: [test: force against command](../../dev/tests/protocols/4_force.md).
 
-<!-- made from wait_open.link=00955618188a:final wait_open.rail=a9abc598c3a4:final -->
+<!-- made from wait_open.link=00955618188a:final wait_open.rail=2925e131f021:final -->
 ## How far open may a hand wait for hours?
 
 State: **final.**
@@ -142,7 +142,7 @@ State: **final.**
 
 More: [heat in the control program](../../software/firmware_ak/CONTROL.md#heat).
 
-<!-- made from speed=a574609233a8:final -->
+<!-- made from speed=cca65b6f3dcc:final -->
 ## How fast do the hands open and close?
 
 State: **final.**
@@ -179,16 +179,16 @@ State: **final.**
 | **Settings** | At most 1 A from the robot. The motor gives nothing back to the brake |
 | **Number of runs** | 6 strokes for each hand |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `63dd0475` |
-| **Program** | [update_expected.py](../../tests/update_expected.py): the real control program runs on a calculated hand |
-| **Raw data** | [expected.json](../../tests/expected.json) |
-| **Make it again** | `python tests/update_expected.py` |
+| **Result of** | 2026-12-26, check number of the parts `bd9df3fa` |
+| **Program** | [update_expected.py](../../dev/tests/update_expected.py): the real control program runs on a calculated hand |
+| **Raw data** | [expected.json](../../dev/tests/expected.json) |
+| **Make it again** | `python dev/tests/update_expected.py` |
 
 </details>
 
-More: [test: speed and time](../../tests/protocols/5_speed_and_heat.md).
+More: [test: speed and time](../../dev/tests/protocols/5_speed_and_heat.md).
 
-<!-- made from power_cut=a574609233a8:final -->
+<!-- made from power_cut=cca65b6f3dcc:final -->
 ## What happens when the power goes away?
 
 State: **final.**
@@ -237,16 +237,16 @@ State: **final.**
 | **Settings** | All springs in. OLGA Link starts at 130 mm, because at 140 mm it is parked and stays open. OLGA Rail starts at 140 mm |
 | **Number of runs** | 4 cases with an open hand, 4 with a part |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `63dd0475` |
-| **Program** | [update_expected.py](../../tests/update_expected.py): the real control program runs on a calculated hand |
-| **Raw data** | [expected.json](../../tests/expected.json) |
-| **Make it again** | `python tests/update_expected.py` |
+| **Result of** | 2026-12-26, check number of the parts `bd9df3fa` |
+| **Program** | [update_expected.py](../../dev/tests/update_expected.py): the real control program runs on a calculated hand |
+| **Raw data** | [expected.json](../../dev/tests/expected.json) |
+| **Make it again** | `python dev/tests/update_expected.py` |
 
 </details>
 
-More: [test: brake](../../tests/protocols/2_brake_and_size.md), [the circuit of the brake](../../electrical/olga_board/README.md).
+More: [test: brake](../../dev/tests/protocols/2_brake_and_size.md), [the circuit of the brake](../../electrical/olga_board/README.md).
 
-<!-- made from heat=a574609233a8:final -->
+<!-- made from heat=cca65b6f3dcc:final -->
 ## How warm does a hand get?
 
 State: **final.**
@@ -289,13 +289,13 @@ State: **final.**
 | **Settings** | Room of 25 °C, closed plastic body, still air |
 | **Number of runs** | One calculation for each hand and grip |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `63dd0475` |
-| **Program** | [update_expected.py](../../tests/update_expected.py): the real control program runs on a calculated hand |
-| **Raw data** | [expected.json](../../tests/expected.json) |
-| **Make it again** | `python tests/update_expected.py` |
+| **Result of** | 2026-12-26, check number of the parts `bd9df3fa` |
+| **Program** | [update_expected.py](../../dev/tests/update_expected.py): the real control program runs on a calculated hand |
+| **Raw data** | [expected.json](../../dev/tests/expected.json) |
+| **Make it again** | `python dev/tests/update_expected.py` |
 
 </details>
 
-More: [test: heat](../../tests/protocols/5_speed_and_heat.md).
+More: [test: heat](../../dev/tests/protocols/5_speed_and_heat.md).
 
-<!-- text 691664679203 -->
+<!-- text e0e91c1608c1 -->

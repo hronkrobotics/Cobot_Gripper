@@ -6,7 +6,7 @@
 
 ## Build a hand
 
-Take OLGA Link for bins and OLGA Rail for work on a table. If both would do, take OLGA Rail, it is easier to build. [Which hand for what](subsystems/README.md#which-hand-for-what)
+Take OLGA Link for bins and OLGA Rail for work on a table. If both would do, take OLGA Rail, it is easier to build. [Which hand for what](docs/how_it_works/README.md#which-hand-for-what)
 
 1. **Buy** the parts, the motor first: [OLGA Link](bom/OLGA_LINK.md) or [OLGA Rail](bom/OLGA_RAIL.md).
 2. **Print** a test piece, then the rest: [OLGA Link](mechanical/PRINT.md#olga-link) or [OLGA Rail](mechanical/PRINT.md#olga-rail).
@@ -16,7 +16,7 @@ Take OLGA Link for bins and OLGA Rail for work on a table. If both would do, tak
 6. **Put it on the robot** and pick the first part: [Universal Robots](software/robot/ur/README.md) or [Dobot CR3](software/robot/dobot_cr3/README.md).
 
 - **What you can do today:** order the bought parts and print.
-- **What waits:** the metal parts and the M2.5 x 8 screws of the motor. First the printed test pieces must fit. The motor must also pass [one check](tests/protocols/1_before_power.md): turn it by hand with a multimeter on its plug. If it shows 0 V, stop, because the brake cannot work.
+- **What waits:** the metal parts and the M2.5 x 8 screws of the motor. First the printed test pieces must fit. The motor must also pass [one check](dev/tests/protocols/1_before_power.md): turn it by hand with a multimeter on its plug. If it shows 0 V, stop, because the brake cannot work.
 - **What comes last:** the metal disc of OLGA Link, the cam. Order it when the hand has run freely with a printed one.
 - **How long it takes:** about <!--=link.build_h-->16<!--/--> hours of work for OLGA Link and <!--=rail.build_h-->11<!--/--> for OLGA Rail, by our guess. With parcels and glue plan about three months for OLGA Link and two for OLGA Rail.
 - **What you need:** a 3D printer with a hardened nozzle, a soldering iron, a multimeter, hex keys and a bench supply with a current limit: [tools](bom/TOOLS.md).

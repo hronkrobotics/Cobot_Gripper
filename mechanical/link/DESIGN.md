@@ -51,7 +51,7 @@ All numbers of the drive, and how they were found: `calc.py`, `motion.json`.
 
 ## Strength of the body
 
-The whole hand on the final parts, finite elements ([all tables](../../simulation/fea/olga/results/link.md)). PET-CF may see 16 MPa along and 8 MPa across the layers for a short time, 10 and 5 for a long time. It begins to bend for good at about 40 MPa along and 20 across. The stress is read 2 mm away from sharp edges, because right at an edge the method has no true value.
+The whole hand on the final parts, finite elements ([all tables](../../dev/simulation/fea/olga/results/link.md)). PET-CF may see 16 MPa along and 8 MPa across the layers for a short time, 10 and 5 for a long time. It begins to bend for good at about 40 MPa along and 20 across. The stress is read 2 mm away from sharp edges, because right at an edge the method has no true value.
 
 | Load | Weakest place | Highest stress | Our limit | |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ The whole hand on the final parts, finite elements ([all tables](../../simulatio
 
 **Do not press a part against one finger for a long time.** Let the robot center the part, so that both fingers carry the same.
 
-**Give.** At 50 N grip a fingertip gives about 2.2 mm, measured at the very tip with all parts together (run of the whole hand, [strength table](../../simulation/fea/olga/results/link.md)). About two thirds of that are the bearings that tilt a little in the plastic, and for this we only have an estimate. In the middle of the pad, without that tilt, it is 0.65 to 0.67 mm (`calc.py`), and this number is in `motion.json`. The front edge of a pad gives up to 0.22 mm more than its rear edge. Sideways 50 N move the fingertip by about 1.7 mm. The play of the bearings comes on top. **Easy test on the real hand:** push 50 N on one tip and measure.
+**Give.** At 50 N grip a fingertip gives about 2.2 mm, measured at the very tip with all parts together (run of the whole hand, [strength table](../../dev/simulation/fea/olga/results/link.md)). About two thirds of that are the bearings that tilt a little in the plastic, and for this we only have an estimate. In the middle of the pad, without that tilt, it is 0.65 to 0.67 mm (`calc.py`), and this number is in `motion.json`. The front edge of a pad gives up to 0.22 mm more than its rear edge. Sideways 50 N move the fingertip by about 1.7 mm. The play of the bearings comes on top. **Easy test on the real hand:** push 50 N on one tip and measure.
 
 The lip along the parting line and the rear door are not in the calculation. They make the real body a little stiffer.
 

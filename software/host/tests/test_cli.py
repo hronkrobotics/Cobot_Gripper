@@ -11,7 +11,7 @@ from cobot_gripper import Gripper, GripperError, RtuBus, bench, cli, geometry, m
 from cobot_gripper.cli import main
 from cobot_gripper.sim import SimGripper, SimServer
 
-PLAN = Path(__file__).resolve().parents[3] / 'tests/plan.py'
+PLAN = Path(__file__).resolve().parents[3] / 'dev/tests/plan.py'
 
 
 @pytest.fixture

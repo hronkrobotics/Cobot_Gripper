@@ -1,4 +1,4 @@
-"""Strength of the body of OLGA Link: both shells and the motor plate together. Calculated, not tested. Uses simulation/fea.
+"""Strength of the body of OLGA Link: both shells and the motor plate together. Calculated, not tested. Uses dev/simulation/fea.
 
     python fem_body.py loads [opening]          forces on the pivots and on the cam from statics (rigid parts, no friction)
     python fem_body.py body [opening] [held]    finite elements, results in link/shots/fem_*.json and .png.   body 110 one200: 200 N on the finger that is alone
@@ -11,7 +11,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '../../simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
+sys.path[:0] = [HERE, os.path.join(HERE, '../../dev/simulation/fea'), os.path.join(HERE, '../common'), os.path.join(HERE, '../cadkit')]
 import numpy as np                                                     # noqa: E402
 import params as D                                                     # noqa: E402
 import params_body as P                                                # noqa: E402

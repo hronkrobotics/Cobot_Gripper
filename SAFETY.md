@@ -31,7 +31,7 @@
 
 ## How heavy a part may be
 
-Every emergency stop of a UR e-Series cuts the power of the hand. Then only the springs hold the part. OLGA Link should keep 0.5 to 0.9 kg at most and OLGA Rail 0.3 to 0.7 kg, it depends on [size and surface](docs/safety_details.md#heaviest-part-after-a-power-cut). Plan with half of that until you have tried your own part. Your arm may [allow less](subsystems/robot_interfaces.md#loads-on-the-robot-flange).
+Every emergency stop of a UR e-Series cuts the power of the hand. Then only the springs hold the part. OLGA Link should keep 0.5 to 0.9 kg at most and OLGA Rail 0.3 to 0.7 kg, it depends on [size and surface](docs/safety_details.md#heaviest-part-after-a-power-cut). Plan with half of that until you have tried your own part. Your arm may [allow less](docs/how_it_works/robot_interfaces.md#loads-on-the-robot-flange).
 
 ## What it is not
 

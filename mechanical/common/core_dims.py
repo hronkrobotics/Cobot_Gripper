@@ -1,4 +1,4 @@
-"""A few sizes that several scripts share: the seat of the finger (fingers.py) and the holes that the test rigs use (tests/rigs/rig_parts.py).
+"""A few sizes that several scripts share: the seat of the finger (fingers.py) and the holes that the test rigs use (dev/tests/rigs/rig_parts.py).
 
 Frame: origin at the robot flange face, +Z to the fingertips, X = opening, +Y = front. The sizes of the shared foot and board are in olga_shared.py.
 """

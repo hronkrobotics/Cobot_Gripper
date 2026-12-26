@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Strength
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[All results](README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 Do the parts hold? A computer cuts each part into many small blocks and calculates how the blocks bend. This is called finite elements. The number to look at is the **margin**: allowed stress divided by the highest stress. Above 1 is inside our limit.
 
@@ -229,13 +229,13 @@ These loads are too much. Avoid them:
 | **Number of runs** | 481 results for 34 parts. One model has 43,986 to 287,760 numbers to find |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
-| **Program** | [rail.py](../../simulation/fea/olga/rail.py) with our own [finite element program](../../simulation/fea/README.md) |
-| **Raw data** | [rail.json](../../simulation/fea/olga/results/rail.json), [numbers_fea_rail.json](../../simulation/fea/olga/results/numbers_fea_rail.json) |
-| **Make it again** | `python simulation/fea/olga/rail.py` |
+| **Program** | [rail.py](../../dev/simulation/fea/olga/rail.py) with our own [finite element program](../../dev/simulation/fea/README.md) |
+| **Raw data** | [rail.json](../../dev/simulation/fea/olga/results/rail.json), [numbers_fea_rail.json](../../dev/simulation/fea/olga/results/numbers_fea_rail.json) |
+| **Make it again** | `python dev/simulation/fea/olga/rail.py` |
 
 </details>
 
-More: [all parts, and what is not covered](../../simulation/fea/olga/results/rail.md), [how the stress is judged](../../simulation/fea/README.md#how-the-stress-is-judged).
+More: [all parts, and what is not covered](../../dev/simulation/fea/olga/results/rail.md), [how the stress is judged](../../dev/simulation/fea/README.md#how-the-stress-is-judged).
 
 <!-- made from strength_link=893bf75f1920:final -->
 ## Do the parts of OLGA Link hold?
@@ -565,13 +565,13 @@ These loads are too much. Avoid them:
 | **Number of runs** | 579 results for 35 parts. One model has 62,214 to 290,925 numbers to find |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-26, check number of the parts `dec698c3` |
-| **Program** | [link.py](../../simulation/fea/olga/link.py) with our own [finite element program](../../simulation/fea/README.md) |
-| **Raw data** | [link.json](../../simulation/fea/olga/results/link.json), [numbers_fea_link.json](../../simulation/fea/olga/results/numbers_fea_link.json) |
-| **Make it again** | `python simulation/fea/olga/link.py` |
+| **Program** | [link.py](../../dev/simulation/fea/olga/link.py) with our own [finite element program](../../dev/simulation/fea/README.md) |
+| **Raw data** | [link.json](../../dev/simulation/fea/olga/results/link.json), [numbers_fea_link.json](../../dev/simulation/fea/olga/results/numbers_fea_link.json) |
+| **Make it again** | `python dev/simulation/fea/olga/link.py` |
 
 </details>
 
-More: [the run on the older parts](../../simulation/fea/olga/results/link.md).
+More: [the run on the older parts](../../dev/simulation/fea/olga/results/link.md).
 
 <!-- made from fingertip_give.rail=c2fac232b873:final fingertip_give.link=43f5ee1e22d2:final -->
 ## How far does a fingertip give way?
@@ -606,9 +606,9 @@ State: **final.**
 | **Settings** | All parts together: finger, arms or jaw, bearings, body and foot. Without play. The worst opening counts |
 | **State** | OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same<br>OLGA Link: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | OLGA Rail: 2026-12-25, check number of the parts `d84c77e2`<br>OLGA Link: 2026-12-26, check number of the parts `dec698c3` |
-| **Program** | [link.py and rail.py](../../simulation/fea/olga) |
-| **Raw data** | [numbers_fea_rail.json](../../simulation/fea/olga/results/numbers_fea_rail.json), [rail.json](../../simulation/fea/olga/results/rail.json), [numbers_fea_link.json](../../simulation/fea/olga/results/numbers_fea_link.json), [link.json](../../simulation/fea/olga/results/link.json) |
-| **Make it again** | `python simulation/fea/olga/rail.py`<br>`python simulation/fea/olga/link.py` |
+| **Program** | [link.py and rail.py](../../dev/simulation/fea/olga) |
+| **Raw data** | [numbers_fea_rail.json](../../dev/simulation/fea/olga/results/numbers_fea_rail.json), [rail.json](../../dev/simulation/fea/olga/results/rail.json), [numbers_fea_link.json](../../dev/simulation/fea/olga/results/numbers_fea_link.json), [link.json](../../dev/simulation/fea/olga/results/link.json) |
+| **Make it again** | `python dev/simulation/fea/olga/rail.py`<br>`python dev/simulation/fea/olga/link.py` |
 
 </details>
 
@@ -714,12 +714,12 @@ State: **final.**
 | **Number of runs** | 70 checks in 13 groups |
 | **State** | Final. Does not depend on the parts. |
 | **Result of** | 2026-12-26 |
-| **Program** | [validate.py](../../simulation/fea/validate.py) |
-| **Raw data** | [validation.json](../../simulation/fea/results/validation.json) |
-| **Make it again** | `python simulation/fea/validate.py` |
+| **Program** | [validate.py](../../dev/simulation/fea/validate.py) |
+| **Raw data** | [validation.json](../../dev/simulation/fea/results/validation.json) |
+| **Make it again** | `python dev/simulation/fea/validate.py` |
 
 </details>
 
-More: [the program and its limits](../../simulation/fea/README.md).
+More: [the program and its limits](../../dev/simulation/fea/README.md).
 
-<!-- text f90d44959744 -->
+<!-- text 6671cdb240af -->

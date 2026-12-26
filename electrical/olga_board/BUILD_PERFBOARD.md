@@ -486,7 +486,7 @@ For this you need a USB cable **with its 5 V wire cut**.
 2. Connect the USB cable and open the serial monitor.
 3. Type `status`. It must show about 24 V and a brake current of 0.00 A. A message about the missing motor is normal.
 
-Write your numbers into the sheet of [test T05](../../tests/protocols/1_before_power.md#t05-board-on-the-bench).
+Write your numbers into the sheet of [test T05](../../dev/tests/protocols/1_before_power.md#t05-board-on-the-bench).
 
 ## Still to do: robot, motor, springs
 

@@ -24,7 +24,7 @@ Nobody has done this yet, and nobody knows these answers. Tick them off and writ
 - [ ] Noise of current and speed: `log 10`, standing still and moving slowly. This decides if it stops falsely.
 - [ ] Homing: 13 to 19 s in the simulation. Does it find the springs between 0.7 and 1.3 x the drawing?
 - [ ] OLGA Link: `goto 140`. Does `status` say `parked`, with no motor current? 24 V off: does it stay open, also when you knock on the table? On again and `on`: does it know that it is parked?
-- [ ] Robot cable pulled at 100 mm, all springs in: do the fingers creep shut? This is stage 2 of [T06](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power). Stage 1, with weak springs and without any power, comes **before the first homing**: homing does not work with weak springs.
+- [ ] Robot cable pulled at 100 mm, all springs in: do the fingers creep shut? This is stage 2 of [T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power). Stage 1, with weak springs and without any power, comes **before the first homing**: homing does not work with weak springs.
 - [ ] 24 V off while holding a block, and `silent 1000` on foam (T07 C5).
 - [ ] Highest voltage on the 24 V line when it closes fast or stops hard. Above 28 V brake more gently.
 - [ ] Real force on a scale at 10, 30 and 70 N, then `set scale`.
@@ -40,4 +40,4 @@ Nobody has done this yet, and nobody knows these answers. Tick them off and writ
 - [ ] Measure the tips closed and fully open. OLGA Link: they move about 20 mm toward the robot when it opens.
 - [ ] With the real robot, arm standing still: `park`, then the stop button. Does the hand stay open (OLGA Link)? Does the tool power really go off when the program asks for it?
 
-Then the measuring sheets in [tests](../../tests/README.md), and only then a robot.
+Then the measuring sheets in [tests](../../dev/tests/README.md), and only then a robot.

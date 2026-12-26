@@ -55,7 +55,7 @@ Example: another width of the seat for the bearings. You need Python with the pa
 
         python mechanical/cadkit/asm.py link check
 
-3. **Make everything else new.** All commands, in the right order and with their times, are on the page [Tools](../tools/README.md#the-order).
+3. **Make everything else new.** All commands, in the right order and with their times, are on the page [Tools](../dev/tools/README.md#the-order).
 
 A change of only a hole or a wall needs steps 1, 4, 5, 7, 8, 12 to 16 and 18 to 20 of that page. A change of the drive, the springs or the length of an arm needs all of them. After that load the firmware again and home the hand.
 

@@ -93,9 +93,9 @@ Let the setup assistant switch off collision checks between the gripper's own li
 | Package | Where | What it does |
 |---|---|---|
 | `cobot_gripper_driver` | here | node for the real or the simulated hand: action, joint states, diagnostics, services |
-| `cobot_gripper_robots` | [simulation/robots](../../simulation/robots/README.md) | the robot models, made from the CAD: `rail/`, `link/` |
+| `cobot_gripper_robots` | [dev/simulation/robots](../../dev/simulation/robots/README.md) | the robot models, made from the CAD: `rail/`, `link/` |
 
-**The model folders `rail/` and `link/` come from the CAD.** If one is missing: `python mechanical/cadkit/export_robot.py rail` (or `link`). Without it the action works, only `joint_states` stays empty. If you do not want the whole repository in the workspace, copy the one folder: `cp -r simulation/robots ~/ws/src/cobot_gripper_robots`.
+**The model folders `rail/` and `link/` come from the CAD.** If one is missing: `python mechanical/cadkit/export_robot.py rail` (or `link`). Without it the action works, only `joint_states` stays empty. If you do not want the whole repository in the workspace, copy the one folder: `cp -r dev/simulation/robots ~/ws/src/cobot_gripper_robots`.
 
 ## What was checked
 

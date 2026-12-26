@@ -1,0 +1,15 @@
+{
+ "mechanical/design/params.py": "28f26d56dc88",
+ "dev/simulation/mujoco/config/gripper.json": "34c733cdb659",
+ "dev/simulation/mujoco/config/parts.json": "dc415ab3dd17",
+ "dev/simulation/mujoco/config/scene.json": "3b36a98bc8ad",
+ "dev/simulation/mujoco/arm_model.py": "99319ea1fdd5",
+ "dev/simulation/mujoco/common.py": "e56dda281191",
+ "dev/simulation/mujoco/drive.py": "c36030d83370",
+ "dev/simulation/mujoco/grasping.py": "6f67165874a7",
+ "dev/simulation/mujoco/gripper_model.py": "91d8c550167b",
+ "dev/simulation/mujoco/motion.py": "011275843673",
+ "dev/simulation/mujoco/pick_place.py": "f15ff4c6c346",
+ "dev/simulation/mujoco/scene_model.py": "df826ae47f68",
+ "hard finger": "d4a650279714"
+}

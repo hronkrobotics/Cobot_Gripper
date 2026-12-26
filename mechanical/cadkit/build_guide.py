@@ -7,7 +7,7 @@
 Needs BPY_PYTHON like photo.py. Pictures: <gripper>/guide/step_01.jpg ... New parts are blue and carry a number, screws and pins stand a little out of
 their holes, on a thin line. The numbers in the picture are the numbers in the parts table of the step.
 
-Entries of steps.json that only this tool reads (all optional, the other entries are explained in site/README.md):
+Entries of steps.json that only this tool reads (all optional, the other entries are explained in dev/site/README.md):
     "show": ["Motor Plate", "ak45*"]    work on the bench: of the earlier parts only these are in the picture. [] shows only new parts
     "only": ["Hub", "pinion*"]          of the new parts only these are in the picture
     "hide": ["Front Shell", "armL/*"]   leave these out. In every list a pattern is a part name or group/part, so "armL/*" is the whole left arm
@@ -28,7 +28,7 @@ Entries of steps.json that only this tool reads (all optional, the other entries
     "say": {"plug_link": {"part": "Motor lead", "pieces": "1", "from": "step 2"}}      other words for a row of the table
     "stand_in": {"Cam Disc": {"make": "tools.cam_trial", "part": "Cam Trial", "folder": "bench", "name": "Trial cam"}}
                                         this bench tool takes the place of the part, in the pictures and in the table, until a step has the part in "again"
-    "links": {"test T02": "../../tests/..."}       these words of the text become a link in BUILD.md
+    "links": {"test T02": "../../dev/tests/..."}       these words of the text become a link in BUILD.md
 "text": one line for each action. A line "Part a, metal cam in:" starts a part of the step with its own list and pictures. "Careful, " starts a warning. The
 website shows the same lines, so every line begins with a capital letter and ends with a full stop.
 A new part that no picture of the step shows is reported as HIDDEN. Change photo, show, hide or pull until every part can be seen.
@@ -73,7 +73,7 @@ def match(name, group, pats):
 
 
 def names():
-    with open(os.path.join(REPO, 'site', 'content', 'part_names.json'), encoding='utf8') as h:
+    with open(os.path.join(REPO, 'dev', 'site', 'content', 'part_names.json'), encoding='utf8') as h:
         return {k: v for k, v in json.load(h).items() if not k.startswith('_')}
 
 

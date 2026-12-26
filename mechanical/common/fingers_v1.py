@@ -97,7 +97,7 @@ def tpu_pad_80():
 
 
 # ---------------------------------------------------------------- soft finger, a fin-ray body in a hard shell
-# chosen with the beam model of simulation/finray (300 designs, 62 mm tall, see FINGERS.md)
+# chosen with the beam model of dev/simulation/finray (300 designs, 62 mm tall, see FINGERS.md)
 S = dict(L=62.0, tf=1.68, tb=2.94, tr=1.26, ang=30.0, wb=26.5, wt=8.0, scoop=3.0, zk=28.0, zc=24.0, z1=34.0, ht=4.0, z0=13.0)
 TOE = dict(x0=2.6, stem=9.2, z=4.0)           # the shell reaches over the soft toe
 PLAY = 0.2

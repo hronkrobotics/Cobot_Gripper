@@ -17,7 +17,7 @@ The robot sends power and a command, like "close gently". The board inside the h
 | OLGA Link, for bins | OLGA Rail, for work on a table |
 | --- | --- |
 | A flat disc with two spiral grooves swings the arms. Two arms per finger keep it upright. | A small gear pushes two toothed bars apart. The fingers slide straight on steel rails. |
-| [More about this drive](subsystems/drive_link.md) | [More about this drive](subsystems/drive_rail.md) |
+| [More about this drive](docs/how_it_works/drive_link.md) | [More about this drive](docs/how_it_works/drive_rail.md) |
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
   S[Springs] -- always pull closed --> F
 ```
 
-Both hands open to <!--=link.opening_mm-->140<!--/--> mm and use the same motor, board, fingers and robot plate. [Every part explained](subsystems/README.md) · [Which hand for what](subsystems/README.md#which-hand-for-what)
+Both hands open to <!--=link.opening_mm-->140<!--/--> mm and use the same motor, board, fingers and robot plate. [Every part explained](docs/how_it_works/README.md) · [Which hand for what](docs/how_it_works/README.md#which-hand-for-what)
 
 ## Build it
 
@@ -72,11 +72,8 @@ All parts for one hand cost about C$<!--=link.cost_all_cad-->1,121<!--/--> for O
 | | [mechanical](mechanical/README.md) | Print files, drawings, build guides, CAD |
 | | [electrical](electrical/README.md) | The controller board |
 | **Use it** | [software](software/README.md) | Firmware, PC program, robot programs |
-| **Background** | [subsystems](subsystems/README.md) | How each part works |
-| | [docs](docs/README.md) | Results, report, decisions |
-| | [simulation](simulation/README.md) | Strength, bin picking, robot models |
-| | [tests](tests/README.md) | How to measure a real hand |
-| | [tools](tools/README.md), [site](site/README.md) | For maintainers |
+| **Background** | [docs](docs/README.md) | [How each part works](docs/how_it_works/README.md), results, report, decisions |
+| **Change it** | [dev](dev/README.md) | Simulations, bench tests, scripts and the website. You do not need it to build a hand |
 
 Built a part of it, or found a mistake? See [CONTRIBUTING.md](CONTRIBUTING.md).
 

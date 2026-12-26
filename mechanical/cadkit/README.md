@@ -16,7 +16,7 @@ Python scripts that draw every own part of the grippers. The same script builds
 | `springs.py` | cuts the springs into short pieces, so that they get shorter in Fusion when you drag a finger: `python springs.py link` |
 | `export_fusion.py` | writes STEP and STL of every part and STEP and f3d of the whole gripper, run inside Fusion |
 | `clean_f3d.py` | takes your Windows user name out of an exported f3d file, run it before you pass the file on |
-| `export_robot.py` | MuJoCo and URDF models, see `simulation/robots/README.md` |
+| `export_robot.py` | MuJoCo and URDF models, see `dev/simulation/robots/README.md` |
 | `printing.py` | print direction, thin places, overhangs, 3MF files, see [PRINTING.md](PRINTING.md) |
 | `drawing.py`, `gdt.py` | workshop drawings of the metal parts and inspection sheets of the printed parts, with GD&T, see [DRAWINGS.md](DRAWINGS.md). `test_gdt.py` tests the GD&T rules |
 | `photo.py` | photo-like pictures with Blender |

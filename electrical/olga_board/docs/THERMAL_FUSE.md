@@ -70,7 +70,7 @@ You need a second fuse and a second R11 (list no. E33). Work on a ceramic tile, 
 
 ## When it has opened
 
-The board is dark and RS485 is silent, but the robot still gives 24 V. Switch off. The hand must be closed before you take the board out, because without the board it has no brake. Replace Q1, R11 and the fuse, and find out why Q1 broke. Never bridge the fuse. Then do test steps 1 to 5 again, and stage 2 of the brake test [T06](../../../tests/protocols/2_brake_and_size.md#t06-closing-without-power) before the first use.
+The board is dark and RS485 is silent, but the robot still gives 24 V. Switch off. The hand must be closed before you take the board out, because without the board it has no brake. Replace Q1, R11 and the fuse, and find out why Q1 broke. Never bridge the fuse. Then do test steps 1 to 5 again, and stage 2 of the brake test [T06](../../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power) before the first use.
 
 ## Other parts
 

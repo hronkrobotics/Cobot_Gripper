@@ -1,6 +1,6 @@
-% OLGA data book. The text here is written by hand, every table, chart and number comes from tools/report.py.
-%   python tools/results.py     brings the records to the state of the data
-%   python tools/report.py      writes numbers.tex, the tables and charts in fig/, and both PDF files
+% OLGA data book. The text here is written by hand, every table, chart and number comes from dev/tools/report.py.
+%   python dev/tools/results.py     brings the records to the state of the data
+%   python dev/tools/report.py      writes numbers.tex, the tables and charts in fig/, and both PDF files
 \documentclass[10pt,a4paper]{article}
 \usepackage{olga}
 \usepackage{multicol}
@@ -69,7 +69,7 @@ Both hands have the same motor (CubeMars AK45-10 V3.0), control board, fingers a
 \subsection{Method}
 \input{fig/data_intro_strength}
 
-The program is our own (\file{simulation/fea}). It uses linear statics with 10-node tetrahedra. The parts touch each other through springs that can push but not pull, where the real joint cannot pull either. Loads stand at the worst opening, and several openings are calculated for each case. Screws, glue and bearings are checked by formula with the forces from the model.
+The program is our own (\file{dev/simulation/fea}). It uses linear statics with 10-node tetrahedra. The parts touch each other through springs that can push but not pull, where the real joint cannot pull either. Loads stand at the worst opening, and several openings are calculated for each case. Screws, glue and bearings are checked by formula with the forces from the model.
 
 Sharp inner corners have no true stress in such a model: a finer mesh always gives a higher value there. The tables use the value beside the corner, and a second table for each hand lists the corners on their own.
 
@@ -154,12 +154,12 @@ The fit check looks at every joint of both hands, step by step in the order of t
 \item The tray with the final parts of \Rail.
 \item Any run with the camera on the hand, or with a cable along the arm.
 \end{itemize}
-The program that leans the hand is a patch in \file{simulation/mujoco/improved}. It is not part of the main program, and nobody has repeated the short trial with it yet.
+The program that leans the hand is a patch in \file{dev/simulation/mujoco/improved}. It is not part of the main program, and nobody has repeated the short trial with it yet.
 \end{note}
 
 \begin{figure}[H]\centering
-\begin{minipage}[t]{.485\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{../../simulation/mujoco/results/link/media/overview.jpg}\captionof{figure}{The simulated cell: a CR3 arm with \Link{} between two bins. \stateearlier}\label{fig:cell}\end{minipage}\hfill
-\begin{minipage}[t]{.485\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{../../simulation/mujoco/results/rail/media/tray.jpg}\captionof{figure}{\Rail{} picks small parts from a flat tray. \stateearlier}\label{fig:tray}\end{minipage}
+\begin{minipage}[t]{.485\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{../../dev/simulation/mujoco/results/link/media/overview.jpg}\captionof{figure}{The simulated cell: a CR3 arm with \Link{} between two bins. \stateearlier}\label{fig:cell}\end{minipage}\hfill
+\begin{minipage}[t]{.485\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{../../dev/simulation/mujoco/results/rail/media/tray.jpg}\captionof{figure}{\Rail{} picks small parts from a flat tray. \stateearlier}\label{fig:tray}\end{minipage}
 \par\vspace{0pt}
 \end{figure}
 
@@ -201,7 +201,7 @@ The programs were tested on a computer against a calculated hand: \val{tests.fir
 \rec{working_day}
 
 \par\Needspace{60mm}\section{Bench test plan}\label{sec:bench}
-\textbf{Nothing in this chapter was measured.} The plan has 24 tests, T01 to T24. The instructions stand in \file{tests/protocols}, the empty sheets in \file{tests/sheets}. The expected values were worked out before any test. They must not be changed after a measurement, or they are no check any more.
+\textbf{Nothing in this chapter was measured.} The plan has 24 tests, T01 to T24. The instructions stand in \file{dev/tests/protocols}, the empty sheets in \file{dev/tests/sheets}. The expected values were worked out before any test. They must not be changed after a measurement, or they are no check any more.
 
 \tab{tests}
 
@@ -227,8 +227,8 @@ All commands start in the main folder of the repository and need Python 3. The s
 
 These two lines write the result pages and this book again from the data that is there. They start no simulation.
 \begin{lstlisting}
-python tools/results.py
-python tools/report.py
+python dev/tools/results.py
+python dev/tools/report.py
 \end{lstlisting}
 
 \par\Needspace{60mm}\section{Data files}

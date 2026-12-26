@@ -122,7 +122,7 @@ def test_texts_fit_the_numbers():
 
 
 def test_closing_speeds_fit_the_test_plan():
-    """If this fails: python make_geometry.py --no-cad, then python tools/text_numbers.py"""
+    """If this fails: python make_geometry.py --no-cad, then python dev/tools/text_numbers.py"""
     assert make_geometry.CLOSING.read_text(encoding='utf-8') == make_geometry.closing_text()
 
 

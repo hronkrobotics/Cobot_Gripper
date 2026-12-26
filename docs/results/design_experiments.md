@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Design experiments
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[All results](README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 Which size matters? We changed the sizes of a hand in the computer, many at the same time and in a clever plan, and calculated the hand again each time. So we know which size decides what, and where the best place is.
 
@@ -90,13 +90,13 @@ In 14 of the 16 runs the wall between the two cam grooves gets thinner than 1.25
 | **Number of runs** | 16 planned runs and the hand as designed. All combinations would be 128 |
 | **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
-| **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
-| **Raw data** | [effects.csv](../../simulation/experiments/link/data/effects.csv), [all_runs.csv](../../simulation/experiments/link/data/all_runs.csv) |
-| **Make it again** | `python simulation/experiments/link/experiments.py strength`<br>`python simulation/experiments/link/experiments.py drive`<br>`python simulation/experiments/link/experiments.py report` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/link/experiments.py) |
+| **Raw data** | [effects.csv](../../dev/simulation/experiments/link/data/effects.csv), [all_runs.csv](../../dev/simulation/experiments/link/data/all_runs.csv) |
+| **Make it again** | `python dev/simulation/experiments/link/experiments.py strength`<br>`python dev/simulation/experiments/link/experiments.py drive`<br>`python dev/simulation/experiments/link/experiments.py report` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/link/README.md).
+More: [the whole study](../../dev/simulation/experiments/link/README.md).
 
 <!-- made from link_spring_and_cam=d51132f33130:older_parts -->
 ## Did we choose the best spring and cam for OLGA Link?
@@ -183,13 +183,13 @@ You already have the cam? Another spring works too. A spring that is 30 % softer
 | **Number of runs** | 35 combinations, and 7 springs in the finished cam |
 | **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
-| **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
-| **Raw data** | [fine_drive.csv](../../simulation/experiments/link/data/fine_drive.csv), [spring_swap.csv](../../simulation/experiments/link/data/spring_swap.csv) |
-| **Make it again** | `python simulation/experiments/link/experiments.py fine_drive`<br>`python simulation/experiments/link/experiments.py play` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/link/experiments.py) |
+| **Raw data** | [fine_drive.csv](../../dev/simulation/experiments/link/data/fine_drive.csv), [spring_swap.csv](../../dev/simulation/experiments/link/data/spring_swap.csv) |
+| **Make it again** | `python dev/simulation/experiments/link/experiments.py fine_drive`<br>`python dev/simulation/experiments/link/experiments.py play` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/link/README.md).
+More: [the whole study](../../dev/simulation/experiments/link/README.md).
 
 <!-- made from link_arm_walls=b354bc5f476b:older_parts -->
 ## How thick must the arms of OLGA Link be?
@@ -245,13 +245,13 @@ State: **made with older parts.**
 | **Number of runs** | 15 pairs of arms, 7 more for print direction, block size and other plates |
 | **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
-| **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
-| **Raw data** | [fine_arms.csv](../../simulation/experiments/link/data/fine_arms.csv), [side_arms.csv](../../simulation/experiments/link/data/side_arms.csv) |
-| **Make it again** | `python simulation/experiments/link/experiments.py fine`<br>`python simulation/experiments/link/experiments.py side` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/link/experiments.py) |
+| **Raw data** | [fine_arms.csv](../../dev/simulation/experiments/link/data/fine_arms.csv), [side_arms.csv](../../dev/simulation/experiments/link/data/side_arms.csv) |
+| **Make it again** | `python dev/simulation/experiments/link/experiments.py fine`<br>`python dev/simulation/experiments/link/experiments.py side` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/link/README.md).
+More: [the whole study](../../dev/simulation/experiments/link/README.md).
 
 <!-- made from link_shells=5bf0244abbad:older_parts -->
 ## What makes the shells of OLGA Link strong enough?
@@ -326,13 +326,13 @@ State: **made with older parts.**
 | **Number of runs** | 30 loads and openings, 3 thicknesses, 3 bearing seats |
 | **State** | Made with older parts. The result is older than the last change of: parts of OLGA Link. |
 | **Result of** | 2026-12-25 |
-| **Program** | [experiments.py](../../simulation/experiments/link/experiments.py) |
-| **Raw data** | [shell_openings.csv](../../simulation/experiments/link/data/shell_openings.csv), [shell_seat.csv](../../simulation/experiments/link/data/shell_seat.csv), [shell_walls.csv](../../simulation/experiments/link/data/shell_walls.csv), [shells.csv](../../simulation/experiments/link/data/shells.csv) |
-| **Make it again** | `python simulation/experiments/link/experiments.py arms`<br>`python simulation/experiments/link/experiments.py side`<br>`python simulation/experiments/link/experiments.py body`<br>`python simulation/experiments/link/experiments.py shell` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/link/experiments.py) |
+| **Raw data** | [shell_openings.csv](../../dev/simulation/experiments/link/data/shell_openings.csv), [shell_seat.csv](../../dev/simulation/experiments/link/data/shell_seat.csv), [shell_walls.csv](../../dev/simulation/experiments/link/data/shell_walls.csv), [shells.csv](../../dev/simulation/experiments/link/data/shells.csv) |
+| **Make it again** | `python dev/simulation/experiments/link/experiments.py arms`<br>`python dev/simulation/experiments/link/experiments.py side`<br>`python dev/simulation/experiments/link/experiments.py body`<br>`python dev/simulation/experiments/link/experiments.py shell` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/link/README.md).
+More: [the whole study](../../dev/simulation/experiments/link/README.md).
 
 <!-- made from rail_sizes=b0db1a0b38e5:final -->
 ## Which size decides what on OLGA Rail?
@@ -396,13 +396,13 @@ A bigger rail makes the hand stiffer, but it also adds 245 g. The springs have t
 | **Number of runs** | 16 planned runs and the hand as designed. All combinations would be 128 |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
-| **Program** | [experiments.py](../../simulation/experiments/rail/experiments.py) |
-| **Raw data** | [effects.csv](../../simulation/experiments/rail/data/effects.csv), [drive.csv](../../simulation/experiments/rail/data/drive.csv), [body.csv](../../simulation/experiments/rail/data/body.csv), [jaw.csv](../../simulation/experiments/rail/data/jaw.csv) |
-| **Make it again** | `python simulation/experiments/rail/experiments.py jaw body drive report` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
+| **Raw data** | [effects.csv](../../dev/simulation/experiments/rail/data/effects.csv), [drive.csv](../../dev/simulation/experiments/rail/data/drive.csv), [body.csv](../../dev/simulation/experiments/rail/data/body.csv), [jaw.csv](../../dev/simulation/experiments/rail/data/jaw.csv) |
+| **Make it again** | `python dev/simulation/experiments/rail/experiments.py jaw body drive report` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/rail/README.md).
+More: [the whole study](../../dev/simulation/experiments/rail/README.md).
 
 <!-- made from rail_side_stiffness=543488a2d2ff:final -->
 ## What makes OLGA Rail stiffer and stronger?
@@ -483,13 +483,13 @@ The weak point is the jaw beside the rack screw, when one finger alone takes all
 | **Number of runs** | 7 variants, 6 depths of the body, 4 jaws |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
-| **Program** | [experiments.py](../../simulation/experiments/rail/experiments.py) |
-| **Raw data** | [side_jaw.csv](../../simulation/experiments/rail/data/side_jaw.csv), [side_body.csv](../../simulation/experiments/rail/data/side_body.csv), [close_jaw.csv](../../simulation/experiments/rail/data/close_jaw.csv), [close_body.csv](../../simulation/experiments/rail/data/close_body.csv)<br>Shared with another record: [body.csv](../../simulation/experiments/rail/data/body.csv), [jaw.csv](../../simulation/experiments/rail/data/jaw.csv) |
-| **Make it again** | `python simulation/experiments/rail/experiments.py jaw fine side close` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
+| **Raw data** | [side_jaw.csv](../../dev/simulation/experiments/rail/data/side_jaw.csv), [side_body.csv](../../dev/simulation/experiments/rail/data/side_body.csv), [close_jaw.csv](../../dev/simulation/experiments/rail/data/close_jaw.csv), [close_body.csv](../../dev/simulation/experiments/rail/data/close_body.csv)<br>Shared with another record: [body.csv](../../dev/simulation/experiments/rail/data/body.csv), [jaw.csv](../../dev/simulation/experiments/rail/data/jaw.csv) |
+| **Make it again** | `python dev/simulation/experiments/rail/experiments.py jaw fine side close` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/rail/README.md).
+More: [the whole study](../../dev/simulation/experiments/rail/README.md).
 
 <!-- made from rail_gear_and_springs=e2088ceb570b:final -->
 ## Did we choose the best gear and springs for OLGA Rail?
@@ -565,13 +565,13 @@ A gear with 20 teeth would hold 70 N for hours instead of 62 N, and the hand cou
 | **Number of runs** | 40 combinations |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
-| **Program** | [experiments.py](../../simulation/experiments/rail/experiments.py) |
-| **Raw data** | [fine_drive.csv](../../simulation/experiments/rail/data/fine_drive.csv) |
-| **Make it again** | `python simulation/experiments/rail/experiments.py drive` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
+| **Raw data** | [fine_drive.csv](../../dev/simulation/experiments/rail/data/fine_drive.csv) |
+| **Make it again** | `python dev/simulation/experiments/rail/experiments.py drive` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/rail/README.md).
+More: [the whole study](../../dev/simulation/experiments/rail/README.md).
 
 <!-- made from rail_closed_stop=7a1631460e74:final -->
 ## How hard does OLGA Rail hit its closed stop?
@@ -696,12 +696,12 @@ State: **final.**
 | **Number of runs** | 48 runs of the control program, 72 calculated hits |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
 | **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
-| **Program** | [closed_stop.cpp](../../simulation/experiments/rail/closed_stop.cpp), [experiments.py](../../simulation/experiments/rail/experiments.py) |
-| **Raw data** | [closed_stop.csv](../../simulation/experiments/rail/data/closed_stop.csv), [stops.csv](../../simulation/experiments/rail/data/stops.csv) |
-| **Make it again** | `python simulation/experiments/rail/experiments.py drive stop` |
+| **Program** | [closed_stop.cpp](../../dev/simulation/experiments/rail/closed_stop.cpp), [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
+| **Raw data** | [closed_stop.csv](../../dev/simulation/experiments/rail/data/closed_stop.csv), [stops.csv](../../dev/simulation/experiments/rail/data/stops.csv) |
+| **Make it again** | `python dev/simulation/experiments/rail/experiments.py drive stop` |
 
 </details>
 
-More: [the whole study](../../simulation/experiments/rail/README.md).
+More: [the whole study](../../dev/simulation/experiments/rail/README.md).
 
-<!-- text 8c788c39e2fa -->
+<!-- text 225c440e020d -->

@@ -1,6 +1,6 @@
 """Would a finger that wraps around parts work on our arms? Numbers behind section 8 of docs/decisions.md. Units mm, N, N mm, degrees.
 Rigid parts, no friction in joints, right finger. Everything is a calculation, nothing was measured.  Run: python docs/studies/scripts/adaptive_calc.py
-python docs/studies/scripts/adaptive_calc.py pull   pulls bars out of the PEBA finger (simulation/finray) with the finger held still and with the grip force held (1 minute)
+python docs/studies/scripts/adaptive_calc.py pull   pulls bars out of the PEBA finger (dev/simulation/finray) with the finger held still and with the grip force held (1 minute)
 
 Signs: th = arm angle, + = open. phi = curl of the finger about pin C, + = fingertip turns inward (wraps).
 z = height of the contact above pin C on the pad (seat 19, fingertip 81). F = grip force on that finger.
@@ -177,8 +177,8 @@ def holds(Dm, palm, k, w, mu, c=30.0):
 
 # ---- 6. pulling a bar out of the PEBA finger ----
 def pull():
-    """finger held still (as in simulation/finray) against a motor that keeps the grip FORCE, which is what a motor in current control does"""
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'simulation', 'finray'))
+    """finger held still (as in dev/simulation/finray) against a motor that keeps the grip FORCE, which is what a motor in current control does"""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'dev', 'simulation', 'finray'))
     from finger import chosen
     from cases import grip, grip_cases, pull_out
     s = chosen()

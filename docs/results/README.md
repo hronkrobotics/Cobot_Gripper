@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Results: what we calculated, and what came out
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[Front page](../../README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[Front page](../../README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 Every calculation and every simulation of the two hands has a record here. A record begins with the answer for a builder and a chart. Then it says how far to trust it. The settings, the raw data and the command are folded in below. OLGA Link is always orange, OLGA Rail always blue.
 
@@ -173,12 +173,12 @@ All data and tests in one document, with every table: [data book, PDF](../report
 ## Make the pages again
 
 ```
-python tools/results.py
-python tools/results.py --check
+python dev/tools/results.py
+python dev/tools/results.py --check
 ```
 
-The first line reads all result files and writes these pages and charts. It starts no simulation. The second line changes nothing and says which page is older than its data. More: [tools](../../tools/README.md).
+The first line reads all result files and writes these pages and charts. It starts no simulation. The second line changes nothing and says which page is older than its data. More: [tools](../../dev/tools/README.md).
 
 The same facts for programs, for example for the website: [records.json](records.json).
 
-<!-- text 3762af321117 -->
+<!-- text add9e1cf06e1 -->

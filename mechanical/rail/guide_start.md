@@ -15,7 +15,7 @@
 - [ ] [Printed parts and bench tools](../PRINT.md#olga-rail)
 - [ ] [Metal parts](../ORDER_METAL.md#olga-rail)
 - [ ] [Board](../../electrical/README.md), soldered and tested alone
-- [ ] [Motor, turned by hand with a meter on its plug](../../tests/protocols/1_before_power.md#t02-motor-alone). At 0 V stop: the brake cannot work
+- [ ] [Motor, turned by hand with a meter on its plug](../../dev/tests/protocols/1_before_power.md#t02-motor-alone). At 0 V stop: the brake cannot work
 - [ ] [Tools](../../bom/TOOLS.md), and [six sizes measured](BUILD.md#measure-these-things-first), the rails before you print the shells
 
 **The plan:** the hand first runs without springs (step 6), then with the thin springs only (step 7). When it creeps shut by itself, all springs go in.

@@ -97,4 +97,4 @@ The AK45-10 won. If you start from nothing it costs about US$190 more. For that 
 | When the power fails, the springs close an open hand fast | the board brakes the motor with a transistor instead of the relay and resistor planned here. Simulated, not tested |
 | Preloaded pivots were never built | the final arms use bonded bearings without a preload. Also not built yet |
 | The current limit of the tool plug of the CR3 is not published | still not known, start with a low limit |
-| How the motor behaves when its data cable breaks | still a bench test, see the [test plan](../../tests/README.md) |
+| How the motor behaves when its data cable breaks | still a bench test, see the [test plan](../../dev/tests/README.md) |

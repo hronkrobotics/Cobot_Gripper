@@ -116,15 +116,15 @@ If the supply reaches 8 V without current, the brake does not work: check Q1, R9
 
 **Step 6, the motor lead.** Plug only the board end of the lead into J2. The motor end stays free. Switch 24 V on and measure in the free plug.
 
-1. Find which contact of this lead carries plus. Then find plus on the motor itself: turn the bare motor by hand and measure at its plug, test [T02 A1](../../tests/protocols/1_before_power.md#t02-motor-alone) shows how. If the motor gives no voltage, compare with the markings on the motor and with the maker's drawing, or ask CubeMars. **Do not go by the wire colors alone, and do not plug in until you are sure.**
+1. Find which contact of this lead carries plus. Then find plus on the motor itself: turn the bare motor by hand and measure at its plug, test [T02 A1](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) shows how. If the motor gives no voltage, compare with the markings on the motor and with the maker's drawing, or ask CubeMars. **Do not go by the wire colors alone, and do not plug in until you are sure.**
 2. Check that the two CAN contacts show about 2.5 V and never 24 V.
 3. Switch off, wait 10 seconds, set JP3 as in the table above, plug the motor in.
 4. Feed the board from the bench supply instead of the robot, 24 V and 1 A limit, plus to J1 pin 1 and minus to J1 pin 2. First only listen, with the limit at 0.5 A, and check the direction. Then do the trial without springs, with the limit at 1 A. These are parts B and C of the [first start](../../software/firmware_ak/README.md#2-first-start-step-by-step).
 
-**Step 7, the brake with springs.** This is test [T06](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power), and you do it when the hand is built. Follow that page, it has the times to compare with. No hands near the fingers, safety glasses on. The fingers must creep shut every time, never snap. One snap is enough to stop.
+**Step 7, the brake with springs.** This is test [T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power), and you do it when the hand is built. Follow that page, it has the times to compare with. No hands near the fingers, safety glasses on. The fingers must creep shut every time, never snap. One snap is enough to stop.
 
 1. Weak springs, no power at all. This comes before the first homing, because homing does not work with weak springs. The motor is plugged into the board, the robot cable is connected to nothing. A stick holds the fingers open, you pull it out with a string.
-2. All springs. First home the hand and do the first slow moves ([T07](../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A). Then the hand is open, then you pull the robot cable off the supply.
+2. All springs. First home the hand and do the first slow moves ([T07](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A). Then the hand is open, then you pull the robot cable off the supply.
 3. All springs. The cable stays in and the supply is switched off. This may be faster, see [How the brake works](#how-the-brake-works).
 
 At the end close fast ten times in a row and measure the metal of Q1 with a thermometer: 100 °C is the most. Measure the body of the thermal fuse, too: 80 °C is the most (our own limit, 9 °C below the value of the maker). Is it warmer, close less often.
@@ -144,7 +144,7 @@ A one-time fuse sits in the gray 24 V wire and is bound onto the resistor R11. I
 ## Known limits and the next board version
 
 * An open hand can snap shut while the 24 V are on. Nothing on this board stops it.
-* A dead brake does not show in normal use. Repeat the [brake test](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power) every 10,000 cycles, after a repair and after a hard knock.
+* A dead brake does not show in normal use. Repeat the [brake test](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power) every 10,000 cycles, after a repair and after a hard knock.
 * The thermal fuse works once and only for R11.
 
 [More about the limits, and what the next version changes](docs/BRAKE.md#known-limits-and-the-next-board-version)

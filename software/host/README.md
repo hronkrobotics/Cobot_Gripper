@@ -149,11 +149,11 @@ The same on the command line: `cobot-gripper tips link`, `cobot-gripper tips lin
 
 ## Tests on the bench
 
-The sheets come from the test plan in [../../tests](../../tests). The tool does the moves of one sheet in the given order, asks for what you read, and saves after every row. Stop with Ctrl+C and go on later with the same command.
+The sheets come from the test plan in [../../dev/tests](../../dev/tests). The tool does the moves of one sheet in the given order, asks for what you read, and saves after every row. Stop with Ctrl+C and go on later with the same command.
 
-    python ../../tests/plan.py rail
-    cobot-gripper -p COM5 bench ../../tests/data/rail/T13_speed.csv
-    python ../../tests/analyse.py ../../tests/data/rail
+    python ../../dev/tests/plan.py rail
+    cobot-gripper -p COM5 bench ../../dev/tests/data/rail/T13_speed.csv
+    python ../../dev/tests/analyse.py ../../dev/tests/data/rail
 
 | Sheet | You read | The gripper fills in |
 |---|---|---|

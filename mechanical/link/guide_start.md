@@ -15,7 +15,7 @@
 - [ ] [Printed parts and bench tools](../PRINT.md#olga-link)
 - [ ] [Metal parts](../ORDER_METAL.md#olga-link), without the cam disc. That one comes last
 - [ ] [Board](../../electrical/README.md), soldered and tested alone
-- [ ] [Motor, turned by hand with a meter on its plug](../../tests/protocols/1_before_power.md#t02-motor-alone). At 0 V stop: the brake cannot work
+- [ ] [Motor, turned by hand with a meter on its plug](../../dev/tests/protocols/1_before_power.md#t02-motor-alone). At 0 V stop: the brake cannot work
 - [ ] [Tools](../../bom/TOOLS.md), and [six sizes measured](BUILD.md#measure-these-things-first)
 
 **The plan:** you build the hand once with a printed trial cam and no springs. When it runs freely, the metal cam and the springs go in, in steps 12 and 13.

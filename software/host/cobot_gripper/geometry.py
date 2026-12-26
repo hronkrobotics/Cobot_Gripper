@@ -158,7 +158,7 @@ def drive(kind):
 
 
 class Model:
-    """Joint values of a robot model over the opening. folder: simulation/robots/rail or link, written by export_robot.py."""
+    """Joint values of a robot model over the opening. folder: dev/simulation/robots/rail or link, written by export_robot.py."""
 
     def __init__(self, folder):
         folder = Path(folder)

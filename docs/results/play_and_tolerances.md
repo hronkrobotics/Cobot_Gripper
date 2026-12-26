@@ -1,9 +1,9 @@
-<!-- written by python tools/results.py, do not edit by hand -->
+<!-- written by python dev/tools/results.py, do not edit by hand -->
 # Play and tolerances
 
 > **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
 
-[All results](README.md) · [Simulation](../../simulation/README.md) · [Test plan](../../tests/README.md)
+[All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
 No part has exactly the size of the drawing. A printed hole comes out smaller, a bearing is a little thinner. We built up to 200,000 hands in the computer, each one with other random errors, and counted how many miss what they need.
 
@@ -18,7 +18,7 @@ Every place in a hand is counted on its own. A real hand must get all of them ri
 | [Can a shop make the parts within the drawing?](#can-a-shop-make-the-parts-within-the-drawing) | final |
 | [Does every joint go together?](#does-every-joint-go-together) | older parts |
 
-<!-- made from play.link=00955618188a:older_parts play.rail=a9abc598c3a4:final -->
+<!-- made from play.link=00955618188a:older_parts play.rail=2925e131f021:final -->
 ## How much play does a fingertip have?
 
 State: **OLGA Link: made with older parts. OLGA Rail: final.**
@@ -85,7 +85,7 @@ State: **OLGA Link: made with older parts. OLGA Rail: final.**
 
 </details>
 
-More: [test: play](../../tests/protocols/3_play_and_stiffness.md).
+More: [test: play](../../dev/tests/protocols/3_play_and_stiffness.md).
 
 <!-- made from link_fits=f1d597efc1cf:older_parts -->
 ## Does OLGA Link go together when no size is exact?
@@ -180,7 +180,7 @@ Tight, look at them on the bench: "Pin 8 x 12 free of the cam" (4.3 %), "Roller 
 
 More: [all pages of this work](../../mechanical/tolerances/README.md).
 
-<!-- made from rail_fits=28d0d31abdea:final -->
+<!-- made from rail_fits=91e16bd7c199:final -->
 ## Does OLGA Rail go together when no size is exact?
 
 State: **final.**
@@ -671,4 +671,4 @@ State: **made with older parts.**
 
 More: [OLGA Link](../../bom/fit/link.md), [OLGA Rail](../../bom/fit/rail.md), [electronics](../../bom/fit/electronics.md).
 
-<!-- text 0868ef1c6750 -->
+<!-- text e29d99d0c187 -->

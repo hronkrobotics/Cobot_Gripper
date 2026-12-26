@@ -1,5 +1,5 @@
 {
- "about": "Written by python tools/results.py. Everything is calculated or simulated, nothing was measured.",
+ "about": "Written by python dev/tools/results.py. Everything is calculated or simulated, nothing was measured.",
  "groups": {
   "strength": {
    "title": "Strength",

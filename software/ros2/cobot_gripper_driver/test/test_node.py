@@ -304,7 +304,7 @@ def test_main_closes_the_port(start, monkeypatch):
     assert seen == [None]
 
 
-REAL = HERE.parents[4] / 'simulation/robots'
+REAL = HERE.parents[4] / 'dev/simulation/robots'
 
 
 @pytest.mark.parametrize('kind', ['rail', 'link'])

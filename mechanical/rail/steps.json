@@ -605,12 +605,12 @@
     }
    ],
    "links": {
-    "test T02": "../../tests/protocols/1_before_power.md#t02-motor-alone",
+    "test T02": "../../dev/tests/protocols/1_before_power.md#t02-motor-alone",
     "jumper JP3": "../../electrical/olga_board/README.md#jumpers",
     "type listen": "../../software/firmware_ak/README.md#3-text-commands",
     "correct the direction in the firmware": "../../software/firmware_ak/README.md#2-first-start-step-by-step",
     "Type trial rail": "../../software/firmware_ak/README.md#2-first-start-step-by-step",
-    "test T07": "../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass"
+    "test T07": "../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass"
    },
    "caption": "The motor unit sits in the body. You push it in with both halves together, the picture leaves out the rear half",
    "view": [
@@ -792,7 +792,7 @@
     }
    ],
    "links": {
-    "test T06, stage 1": "../../tests/protocols/2_brake_and_size.md#t06-closing-without-power"
+    "test T06, stage 1": "../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power"
    },
    "caption": "The two rubber stops of a half: the flat one in its pocket under the window, the tall one against the closed end wall",
    "view": [
@@ -1472,10 +1472,10 @@
    ],
    "links": {
     "\"Check by hand, before any power\"": "#check-by-hand-before-any-power",
-    "Test T01, part B": "../../tests/protocols/1_before_power.md#t01-checks-before-the-first-power",
+    "Test T01, part B": "../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power",
     "Type home rail": "../../software/firmware_ak/README.md#2-first-start-step-by-step",
-    "test T07, part A": "../../tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass",
-    "test T06, stage 2": "../../tests/protocols/2_brake_and_size.md#t06-closing-without-power",
+    "test T07, part A": "../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass",
+    "test T06, stage 2": "../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power",
     "\"Change a spring\"": "DESIGN.md#service"
    },
    "caption": "Closed and not on the robot yet",
@@ -1574,7 +1574,7 @@
     "cloth"
    ],
    "links": {
-    "Check the port of the robot": "../../tests/protocols/1_before_power.md#t01-checks-before-the-first-power",
+    "Check the port of the robot": "../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power",
     "\"First run on the robot\"": "#first-run-on-the-robot"
    },
    "view": [

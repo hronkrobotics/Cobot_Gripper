@@ -277,7 +277,7 @@ def loop(kind, name, need, o, state, printers='two', jig=True, key=True, drive=T
 
 
 # ================================================================ what a wedge means: which part of the pads touches
-E_PAD, LAND = 67.0, .52                                                   # N/mm2 for TPU 95A (simulation/finray/compare_final.py), share of the face that is not grip groove (common/fingers.py)
+E_PAD, LAND = 67.0, .52                                                   # N/mm2 for TPU 95A (dev/simulation/finray/compare_final.py), share of the face that is not grip groove (common/fingers.py)
 K_PAD = E_PAD * LAND / 4.0 * W_PAD                                        # N per mm of press and mm of height, two pads of 2.0 in line
 C_TURN = 2 * (2 * (2 / 40e3 + 1 / 18e3 + 6e-5) / P.perp(P.TH_C) ** 2 + 5.8e-7)       # rad per N mm, both fingers. Bearing seats 20 kN/mm and balls: link/calc.py. Arm 400 mm2 x 3500 N/mm2 / 78. Finger 0.16 mm at 100 N
 

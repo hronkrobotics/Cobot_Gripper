@@ -5,7 +5,7 @@ This folder holds what other scripts still need from the time before OLGA Link a
 | File | What it is | Who uses it |
 |---|---|---|
 | [DESIGN_SPEC.md](DESIGN_SPEC.md) | the first design: a stepper motor, a screw and swinging arms. Never built | to read |
-| `params.py`, `gears.py`, `layout.py`, `check_clearance_2d.py` | sizes, teeth, layout and gaps of the first design | `mechanical/bought`, `mechanical/fusion`, the first firmware in `software/firmware`, the comparison runs in `simulation/mujoco` |
+| `params.py`, `gears.py`, `layout.py`, `check_clearance_2d.py` | sizes, teeth, layout and gaps of the first design | `mechanical/bought`, `mechanical/fusion`, the first firmware in `software/firmware`, the comparison runs in `dev/simulation/mujoco` |
 | `backlash.py`, `backlash.json` | its play at the fingertip, calculated | [decisions](../../docs/decisions.md) |
 | `drive_study/common.py`, `arm_study/arms.py` | shared formulas of the studies | the scripts in [docs/studies](../../docs/studies/README.md) |
 

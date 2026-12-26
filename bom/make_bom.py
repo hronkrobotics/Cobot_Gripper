@@ -714,8 +714,8 @@ def blocks(J, cat, qty, printed, shop, res, left, addon, L):
     B['filament'] = table(['Filament, with 10 % for brims and supports', 'OLGA Link', 'OLGA Rail'], [['PET-CF', *grams('K01')], ['TPU 95A', *grams('K04')]])
     lr = lambda v: '-' if not v else f"{v['left']} of {v['bought']}"
     B['left'] = table(['Left over', 'OLGA Link', 'OLGA Rail'], [[name(r['id']), lr(r.get('link')), lr(r.get('rail'))] for r in left if r.get('link', {}).get('left') or r.get('rail', {}).get('left')])
-    N = json.load(open(os.path.join(ROOT, 'tools', 'numbers.json'), encoding='utf8'))
-    v = lambda k: f"<!--={k}-->{N[k]['value']:.0f}<!--/-->"                      # tools/text_numbers.py keeps the same number up to date
+    N = json.load(open(os.path.join(ROOT, 'dev', 'tools', 'numbers.json'), encoding='utf8'))
+    v = lambda k: f"<!--={k}-->{N[k]['value']:.0f}<!--/-->"                      # dev/tools/text_numbers.py keeps the same number up to date
     force = lambda w: f"{v(w + '.grip_short_low_N')} to {v(w + '.grip_short_high_N')} N for a short time, {v(w + '.grip_always_low_N')} to {v(w + '.grip_always_high_N')} N without a time limit (calculated)"
     B['compare'] = table(['Gripper', 'Stroke', 'Force', 'Price in C$'], [
         ['**OLGA Link**, parts only', '140 mm', force('link'), f"{L['link']['total']:,.0f}"],

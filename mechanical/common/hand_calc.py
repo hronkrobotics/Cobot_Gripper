@@ -1,6 +1,6 @@
 """Formulas that the calculations of both hands share: the motor, free play, a rack drive and the parallelogram arms.
 
-Used by mechanical/link/calc.py, mechanical/rail/calc.py and tests/expected_calc.py. Everything is a calculation, nothing was measured.
+Used by mechanical/link/calc.py, mechanical/rail/calc.py and dev/tests/expected_calc.py. Everything is a calculation, nothing was measured.
 Units: mm, N, N m, W, A, degrees.  Run: python hand_calc.py   prints a check of the main functions.
 
 The functions are copies of those in ../design/drive_study/common.py and ../design/arm_study/arms.py, where the studies of the first design still use them.

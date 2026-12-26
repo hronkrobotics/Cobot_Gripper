@@ -68,4 +68,4 @@ Red in the robot cable is GND and grey is +24 V. Wire by pin number.
 * Lost comms or power: hold, never open.
 
 ## Repo folders and who writes them
-`mechanical/` CAD, `electrical/` board, `software/firmware`, `software/host`, `software/ros2`, `software/robot`, `simulation/finray`, `simulation/mujoco`, `bom/`, `subsystems/`, `site/`.
+`mechanical/` CAD, `electrical/` board, `software/firmware`, `software/host`, `software/ros2`, `software/robot`, `dev/simulation/finray`, `dev/simulation/mujoco`, `bom/`, `docs/how_it_works/`, `dev/site/`.
