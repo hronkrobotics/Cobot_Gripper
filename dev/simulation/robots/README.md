@@ -4,7 +4,7 @@ MuJoCo and URDF models of the rail gripper and the link gripper, made from the s
 
 The grippers are designed, not built. Every number here is calculated or simulated until somebody has measured it.
 
-Design: Haroon Khalid, HRONK Robotics
+Design: Haroon Khalid
 
 ## Make them again after a CAD change
 

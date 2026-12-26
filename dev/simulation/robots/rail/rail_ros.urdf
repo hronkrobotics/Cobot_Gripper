@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
+<!-- Design: Haroon Khalid. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
      rail. Metres, kilograms, rad. All joints are 0 at opening 0 mm. Leading joint: jawR_joint
      Every other joint follows with mimic. -->
 <robot name="rail_gripper">

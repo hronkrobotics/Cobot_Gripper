@@ -14,7 +14,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='HRONK Robotics',
+    maintainer='Haroon Khalid',
     maintainer_email='noreply@hronk.ca',
     description='ROS 2 driver of OLGA Rail and OLGA Link',
     license='MIT',

@@ -1,7 +1,7 @@
 {
  "name": "rail",
  "title": "rail",
- "credit": "Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.",
+ "credit": "Design: Haroon Khalid. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.",
  "status": "calculated, nothing measured",
  "openings_mm": [
   0.0,

@@ -35,7 +35,7 @@ import asm                                                                # noqa
 import gdt                                                                # noqa: E402
 from frames import inverse, matrix4, mul                                  # noqa: E402
 
-CREDIT = 'Design: Haroon Khalid, HRONK Robotics'
+CREDIT = 'Design: Haroon Khalid'
 STATUS = 'CALCULATED DESIGN, NOT BUILT YET'
 # drawing notes for parts with these names. DRAW in table.py goes over this
 DRAW = {

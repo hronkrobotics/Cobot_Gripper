@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
+<!-- Design: Haroon Khalid. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
      link. Metres, kilograms, rad. All joints are 0 at opening 0 mm. Leading joint: inR_joint
      Joints without mimic do not keep a fixed ratio to it: the driver node must publish them, see the README. -->
 <robot name="link_gripper">

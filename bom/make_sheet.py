@@ -107,7 +107,7 @@ def book(J):
     for k in ('board', 'tools', 'link', 'rail'):                     # the two hands need the row of the board total
         last[k] = sheet(W[k], L, k, last)
     day = datetime.datetime.fromisoformat(J['date'])
-    wb.properties.creator, wb.properties.title, wb.properties.created = 'Haroon Khalid, HRONK Robotics', 'OLGA parts lists', day
+    wb.properties.creator, wb.properties.title, wb.properties.created = 'Haroon Khalid', 'OLGA parts lists', day
     wb.calculation.fullCalcOnLoad = True
     raw, out = io.BytesIO(), io.BytesIO()
     wb.save(raw)
