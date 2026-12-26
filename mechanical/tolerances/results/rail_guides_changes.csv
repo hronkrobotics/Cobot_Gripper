@@ -1,0 +1,30 @@
+﻿change,stack,outside_before,outside_after,usual_before,usual_after
+groove,All eight rail screws start,0.014,0.014,0.03 to 0.26,0.03 to 0.26
+groove,Rail end to the end wall,0.425,0.106,-0.08 to 0.67,0.02 to 1.08
+holes,Drag of one jaw from errors and wipers,0.685,0.04,1.50 to 9.79,1.50 to 7.31
+holes,"Drag of one jaw from errors and wipers, rail with preload",17.295,10.905,2.75 to 15.60,2.73 to 11.75
+holes,"Pads parallel, air at the tips",0.05,0.011,-0.43 to 0.43,-0.39 to 0.39
+holes,Pads parallel across their width of 27,0.31,0.31,-0.30 to 0.30,-0.30 to 0.30
+holes,Height difference of the fingertips,3.125,0.783,-0.42 to 0.42,-0.34 to 0.33
+holes,Sideways offset of the fingertips,2.856,2.856,-0.51 to 0.73,-0.51 to 0.73
+holes,Four countersunk heads of one block seat,1.184,0.0,-0.03 to 0.17,0.03 to 0.18
+shims,Drag of one jaw from errors and wipers,0.685,0.44,1.50 to 9.79,1.50 to 9.19
+shims,"Drag of one jaw from errors and wipers, rail with preload",17.295,10.48,2.75 to 15.60,2.69 to 14.82
+stop,"Closed stop, room left when the pads touch",0.019,0.0,0.08 to 0.95,0.28 to 1.15
+stop,"Closed stop, room for the full grip of 80 N",10.598,0.451,0.08 to 0.95,0.28 to 1.15
+stop,The same with a block of 29.9,0.128,6.601,0.00 to 0.80,-0.20 to 0.60
+fixed,"Closed stop, room left when the pads touch",0.019,5.098,0.08 to 0.95,-0.31 to 0.88
+fixed,"Closed stop, room for the full grip of 80 N",10.598,45.628,0.08 to 0.95,-0.31 to 0.88
+fixed,Middle of the closed fingers against the body,0.006,2.957,-0.39 to 0.39,-0.65 to 0.65
+fixed+stop,"Closed stop, room left when the pads touch",0.019,0.594,0.08 to 0.95,-0.11 to 1.08
+fixed+stop,"Closed stop, room for the full grip of 80 N",10.598,15.093,0.08 to 0.95,-0.11 to 1.08
+deck,Top of the nose below the deck,1.294,0.207,-0.10 to 0.75,-0.02 to 0.77
+level,"Closed stop, room left when the pads touch",0.019,0.228,0.08 to 0.95,-0.03 to 0.92
+level,"Closed stop, room for the full grip of 80 N",10.598,22.317,0.08 to 0.95,-0.03 to 0.92
+level,Middle of the closed fingers against the body,0.006,0.0,-0.39 to 0.39,-0.29 to 0.29
+level,Opening at the open stop,44.847,43.572,138.87 to 141.24,138.91 to 141.25
+racks,"Closed stop, room left when the pads touch",0.019,0.013,0.08 to 0.95,0.10 to 0.96
+racks,"Closed stop, room for the full grip of 80 N",10.598,10.052,0.08 to 0.95,0.10 to 0.96
+racks,Middle of the closed fingers against the body,0.006,0.01,-0.39 to 0.39,-0.40 to 0.40
+racks,Opening at the open stop,44.847,3.046,138.87 to 141.24,139.60 to 141.50
+corner,The same with a block of 29.9,0.128,0.0,0.00 to 0.80,0.60 to 1.40

@@ -1,0 +1,158 @@
+﻿hand,stack,state,need,nominal,worst_lo,worst_hi,mean,usual_lo,usual_hi,below_percent,above_percent,outside_percent,pieces_per_hand,one_hand_has_one_outside_percent,biggest
+Link,Inner and Outer Arm: hole for the 8 mm pins,not drilled,0.02 to 0.15,0.15,-0.245,0.324,0.039,-0.241,0.319,41.828,11.786,53.614,6,99.0,hole for the 8 mm pins 100 %
+Link,Inner and Outer Arm: hole for the 8 mm pins,drilled with 8.0,0.02 to 0.15,0.0,-0.045,0.164,0.059,-0.041,0.159,11.795,0.339,12.134,6,53.98,hole for the 8 mm pins 100 %
+Link,Inner and Outer Arm: seat of the 695 bearing,as printed,0.02 to 0.2,0.2,-0.15,0.208,0.044,-0.11,0.181,34.81,0.001,34.811,8,96.74,side walls a 99 %
+Link,Inner and Outer Arm: seat of the 695 bearing,after coupon,0.02 to 0.2,0.2,0.0,0.308,0.149,0.002,0.275,0.263,16.02,16.283,8,75.87,"side walls a 82 %, floor to roof, whole layers 11 %"
+Link,Inner Arm: six-sided pocket for the M4 sleeve,as printed,0 to 0.5,0.25,-0.414,0.49,0.017,-0.233,0.264,41.853,0.0,41.853,6,96.13,"sleeve, 7 across flats 64 %, side walls a 11 %, side walls b 11 %"
+Link,Inner Arm: six-sided pocket for the M4 sleeve,after coupon,0 to 0.5,0.25,-0.284,0.577,0.114,-0.124,0.351,7.754,0.0,7.754,6,38.39,"sleeve, 7 across flats 70 %, side walls a 7 %, side walls b 7 %"
+Link,Inner Arm: six-sided pocket for the M4 sleeve,after the change: pocket 7.35 across flats,0 to 0.5,0.35,-0.2,0.677,0.199,-0.069,0.44,1.063,0.009,1.072,6,6.26,"sleeve, 7 across flats 70 %, side walls a 7 %, side walls b 7 %"
+Link,Inner Arm: depth of the sleeve pocket,as printed,-0.05 to 0.4,0.05,-0.32,0.62,0.13,-0.178,0.454,5.249,0.668,5.917,6,30.65,"depth of the sleeve pocket 65 %, sleeve, 8.0 long 35 %"
+Link,Inner Arm: depth of the sleeve pocket,after coupon,-0.05 to 0.4,0.05,-0.3,0.4,0.05,-0.197,0.303,11.373,0.001,11.374,6,51.54,"sleeve, 8.0 long 64 %, depth of the sleeve pocket 36 %"
+Link,"Inner Arm: bed of the lever plate, wall beside the shank",as printed,0 or more,0.1,-0.37,0.51,0.07,-0.188,0.328,20.796,0.0,20.796,2,37.27,"shank of the lever plate, 7.1 from the pin 60 %, bed of the lever plate, wall beside the shank 22 %, pin in its hole 11 %"
+Link,"Inner Arm: bed of the lever plate, wall beside the shank",after coupon,0 or more,0.1,-0.37,0.51,0.07,-0.188,0.328,20.796,0.0,20.796,2,37.27,"shank of the lever plate, 7.1 from the pin 60 %, bed of the lever plate, wall beside the shank 22 %, pin in its hole 11 %"
+Link,"Inner Arm: bed of the lever plate, wall beside the shank",after the change: wall at 7.40 = 8 full layers from the bed,0 or more,0.3,-0.17,0.71,0.27,0.012,0.528,0.087,0.0,0.087,2,0.17,"shank of the lever plate, 7.1 from the pin 60 %, bed of the lever plate, wall beside the shank 22 %, pin in its hole 11 %"
+Link,"Knuckle Seat: height, between the bearings of an arm tip",as printed,0.02 to 0.6,0.1,-0.825,0.672,-0.019,-0.337,0.278,63.517,0.0,63.517,4,98.23,"height, between the bearings of an arm tip 48 %, floors of the two bearing seats 29 %"
+Link,"Knuckle Seat: height, between the bearings of an arm tip",after coupon,0.02 to 0.6,0.1,-0.59,0.79,0.111,-0.178,0.389,18.248,0.0,18.248,4,55.33,"height, between the bearings of an arm tip 57 %, floors of the two bearing seats 17 %, water, knuckle 5 %"
+Link,"Knuckle Seat: height, between the bearings of an arm tip",after the change: height 26.4 = 132 full layers,0.02 to 0.6,0.3,-0.39,0.99,0.311,0.022,0.589,0.119,0.088,0.207,4,0.83,"height, between the bearings of an arm tip 57 %, floors of the two bearing seats 17 %, water, knuckle 5 %"
+Link,Knuckle Seat: holes for the 5 mm pins,not drilled,0.01 to 0.15,0.04,-0.316,0.002,-0.152,-0.284,-0.026,100.0,0.0,100.0,4,100.0,holes for the 5 mm pins 100 %
+Link,Knuckle Seat: holes for the 5 mm pins,drilled with 5.0,0.01 to 0.15,0.0,-0.046,0.162,0.058,-0.042,0.158,7.573,0.254,7.827,4,27.82,holes for the 5 mm pins 100 %
+Link,Knuckle Seat: hole for the M5 insert,as printed,0.5 to 1,0.71,0.5,1.16,0.83,0.547,1.116,0.021,3.623,3.644,2,7.16,hole for the M5 insert 97 %
+Link,Knuckle Seat: hole for the M5 insert,after coupon,0.5 to 1,0.71,0.5,1.16,0.83,0.547,1.116,0.021,3.623,3.644,2,7.16,hole for the M5 insert 97 %
+Link,Knuckle Seat: slot for the key of the finger,as printed,0 to 0.2,0.15,-0.57,0.32,-0.09,-0.389,0.194,79.201,0.101,79.302,2,95.72,"key 5.90, printed 70 %, slot for the key of the finger 30 %"
+Link,Knuckle Seat: slot for the key of the finger,after coupon,0 to 0.2,0.15,-0.2,0.4,0.1,-0.101,0.306,7.951,7.812,15.763,2,29.04,"slot for the key of the finger 50 %, key 5.90, printed 50 %"
+Link,"Lever Cover: skin, upright wall",as printed,1.2 or more,1.4,1.23,1.77,1.48,1.264,1.715,0.0,0.0,0.0,2,0.0,"skin, upright wall 100 %"
+Link,"Lever Cover: skin, upright wall",after coupon,1.2 or more,1.4,1.25,1.55,1.4,1.247,1.549,0.004,0.0,0.004,2,0.01,"skin, upright wall 100 %"
+Link,"Spring Post: lower face of the lugs, over the bed",as printed,37.2 to 38,37.6,37.45,37.9,37.65,37.475,37.851,0.0,0.0,0.0,2,0.0,"lower face of the lugs, over the bed 100 %"
+Link,"Spring Post: lower face of the lugs, over the bed",after coupon,37.2 to 38,37.6,37.45,37.9,37.65,37.475,37.851,0.0,0.0,0.0,2,0.0,"lower face of the lugs, over the bed 100 %"
+Link,Spring Tube: bore for the post 13.5,as printed,0.15 to 1,0.7,-0.03,0.82,0.42,0.128,0.694,0.304,0.0,0.304,2,0.61,"post 13.5, printed 75 %, bore for the post 13.5 25 %"
+Link,Spring Tube: bore for the post 13.5,after coupon,0.15 to 1,0.7,0.4,0.95,0.66,0.471,0.852,0.0,0.0,0.0,2,0.0,"post 13.5, printed 59 %, bore for the post 13.5 41 %"
+Link,"Spring Tube: outside, in the spring",as printed,0.05 or more,0.79,-0.09,1.47,0.71,0.14,1.287,0.032,0.0,0.032,2,0.06,"spring inside, 24.77 less two wires 78 %, outside, in the spring 22 %"
+Link,"Spring Tube: outside, in the spring",after coupon,0.05 or more,0.79,0.13,1.45,0.79,0.262,1.325,0.002,0.0,0.002,2,0.0,"spring inside, 24.77 less two wires 92 %, outside, in the spring 8 %"
+Link,Pin Cap: disc in the pocket 8.0 of the arm,as printed,-0.6 to 0.3,0.0,-0.7,0.46,-0.12,-0.522,0.292,0.015,0.104,0.119,4,0.48,"disc in the pocket 8.0 of the arm 53 %, pocket 8.0 47 %"
+Link,Pin Cap: disc in the pocket 8.0 of the arm,after coupon,-0.6 to 0.3,0.0,-0.7,0.46,-0.12,-0.522,0.292,0.015,0.104,0.119,4,0.48,"disc in the pocket 8.0 of the arm 53 %, pocket 8.0 47 %"
+Link,Front and Back Shell: seat of the 688 bearing,as printed,0.02 to 0.15,0.1,-0.26,0.058,-0.096,-0.228,0.03,99.467,0.0,99.467,8,100.0,seat of the 688 bearing 100 %
+Link,Front and Back Shell: seat of the 688 bearing,after coupon,0.02 to 0.15,0.1,-0.05,0.208,0.064,-0.032,0.176,15.987,1.967,17.954,8,79.47,seat of the 688 bearing 100 %
+Link,Front and Back Shell: depth of the 688 seat,as printed,-0.25 to 0.5,0.2,0.08,0.44,0.26,0.126,0.394,0.0,0.0,0.0,8,0.0,"depth of the 688 seat 80 %, bearing 5.0 wide 20 %"
+Link,Front and Back Shell: depth of the 688 seat,after coupon,-0.25 to 0.5,0.2,0.08,0.44,0.26,0.126,0.394,0.0,0.0,0.0,8,0.0,"depth of the 688 seat 80 %, bearing 5.0 wide 20 %"
+Link,Front and Back Shell: depth of the 688 seat,"after the change: seat 4.90: its floor lies on a full layer, the arms get less end play (link_arms.md)",-0.25 to 0.5,0.0,-0.12,0.24,0.06,-0.074,0.194,0.0,0.0,0.0,8,0.0,"depth of the 688 seat 80 %, bearing 5.0 wide 20 %"
+Link,Front Shell: skin in front of the inner pins,as printed,0.55 or more,0.8,0.71,0.89,0.8,0.711,0.892,0.0,0.0,0.0,2,0.0,skin in front of the inner pins 100 %
+Link,Front Shell: skin in front of the inner pins,after coupon,0.55 or more,0.8,0.71,0.89,0.8,0.711,0.892,0.0,0.0,0.0,2,0.0,skin in front of the inner pins 100 %
+Link,Front Shell: skin in front of the inner pins,"after the change: skin 0.85, comes with the seats 4.90. It still prints 0.80",0.55 or more,0.8,0.71,0.89,0.8,0.711,0.892,0.0,0.0,0.0,2,0.0,skin in front of the inner pins 100 %
+Link,Front Shell: shoulder post in the ribs of its socket,as printed,-0.35 to 0.03,-0.1,-0.82,0.07,-0.34,-0.644,-0.057,45.753,0.0,45.753,2,70.57,"shoulder post in the ribs of its socket 70 %, three ribs in the Back Shell, inside 8.50 30 %"
+Link,Front Shell: shoulder post in the ribs of its socket,after coupon,-0.35 to 0.03,-0.1,-0.4,0.15,-0.14,-0.328,0.052,0.033,0.471,0.504,2,1.01,"shoulder post in the ribs of its socket 59 %, three ribs in the Back Shell, inside 8.50 41 %"
+Link,"Front Shell: lip along the parting line, room for it",as printed,0 to 0.6,0.25,-0.03,0.53,0.25,0.068,0.434,0.0,0.0,0.0,1,0.0,"lip along the parting line, room for it 50 %, groove in the Back Shell 50 %"
+Link,"Front Shell: lip along the parting line, room for it",after coupon,0 to 0.6,0.25,0.09,0.41,0.25,0.138,0.363,0.0,0.0,0.0,1,0.0,"lip along the parting line, room for it 50 %, groove in the Back Shell 50 %"
+Link,"Front Shell: lip, upright wall",as printed,0.7 or more,0.95,0.78,1.32,1.03,0.814,1.265,0.0,0.0,0.0,1,0.0,"lip, upright wall 100 %"
+Link,"Front Shell: lip, upright wall",after coupon,0.7 or more,0.95,0.8,1.1,0.95,0.798,1.099,0.0,0.0,0.0,1,0.0,"lip, upright wall 100 %"
+Link,Back Shell: three holes for the inserts of the motor plate,as printed,0.5 to 0.95,0.7,0.73,1.17,0.95,0.794,1.103,0.0,50.019,50.019,3,87.51,"three holes for the inserts of the motor plate 92 %, insert, outside 4.70 8 %"
+Link,Back Shell: three holes for the inserts of the motor plate,after coupon,0.5 to 0.95,0.7,0.57,0.95,0.77,0.633,0.897,0.0,0.0,0.0,3,0.0,"three holes for the inserts of the motor plate 89 %, insert, outside 4.70 11 %"
+Link,Rear Door: width in its opening,as printed,0.05 to 0.9,0.5,-0.504,0.952,0.259,-0.106,0.614,4.959,0.0,4.959,1,4.96,"width in its opening 51 %, opening in the Back Shell 21 %, shrinkage of the shell 14 %"
+Link,Rear Door: width in its opening,after coupon,0.05 to 0.9,0.5,-0.048,0.997,0.46,0.206,0.718,0.0,0.0,0.0,1,0.0,"width in its opening 33 %, opening in the Back Shell 23 %, shrinkage of the shell 22 %"
+Link,"Rear Door: lug, hole for the M3 insert",as printed,0.5 to 0.9,0.7,0.49,1.15,0.82,0.537,1.107,0.035,19.767,19.802,2,35.68,"lug, hole for the M3 insert 97 %"
+Link,"Rear Door: lug, hole for the M3 insert",after coupon,0.5 to 0.9,0.7,0.49,1.15,0.82,0.537,1.107,0.035,19.767,19.802,2,35.68,"lug, hole for the M3 insert 97 %"
+Link,"Rear Door: lug, hole for the M3 insert","after the change: hole 4.1, like the Nose of OLGA Rail",0.5 to 0.9,0.6,0.39,1.05,0.72,0.437,1.007,1.003,2.851,3.854,2,7.56,"lug, hole for the M3 insert 97 %"
+Link,Rim Guard: height between the two shells,as printed,0 or more,0.4,-0.07,1.07,0.48,0.093,0.877,0.016,0.0,0.016,1,0.02,"height between the two shells 55 %, room between the crown halves 45 %"
+Link,Rim Guard: height between the two shells,after coupon,0 or more,0.4,-0.05,0.85,0.4,0.067,0.732,0.028,0.0,0.028,1,0.03,"height between the two shells 80 %, room between the crown halves 20 %"
+both,"Shells: pocket of the foot for the Robot Plate, long side",as printed,0 to 0.6,0.4,-0.333,0.5,0.134,-0.11,0.356,5.42,0.0,5.42,1,5.42,"pocket of the foot for the Robot Plate, long side 50 %, shrinkage 33 %, Robot Plate 70.4 16 %"
+both,"Shells: pocket of the foot for the Robot Plate, long side",after coupon,0 to 0.6,0.4,-0.062,0.635,0.275,0.084,0.471,0.0,0.0,0.0,1,0.0,"pocket of the foot for the Robot Plate, long side 38 %, shrinkage 37 %, Robot Plate 70.4 24 %"
+both,"Shells: Foot Strip, how much it stands out",as printed,-0.4 to 0,-0.05,-0.37,0.29,-0.03,-0.243,0.179,0.0,33.995,33.995,1,33.99,"Foot Strip, 3.0 sheet 48 %, Foot Strip, how much it stands out 42 %, film of glue 10 %"
+both,"Shells: Foot Strip, how much it stands out",after coupon,-0.4 to 0,-0.05,-0.26,0.28,0.01,-0.173,0.193,0.0,56.332,56.332,1,56.33,"Foot Strip, 3.0 sheet 67 %, Foot Strip, how much it stands out 19 %, film of glue 14 %"
+both,"Shells: Foot Strip, how much it stands out",after the change: pocket 3.15 deep (body_foot.md also makes it 0.1 longer),-0.4 to 0,-0.15,-0.36,0.18,-0.09,-0.273,0.093,0.0,7.113,7.113,1,7.11,"Foot Strip, 3.0 sheet 67 %, Foot Strip, how much it stands out 19 %, film of glue 14 %"
+both,"Shells: USB window, room for the soft plug",as printed,-0.6 to 0.5,0.1,-0.6,0.56,-0.02,-0.434,0.388,0.004,0.009,0.013,1,0.01,"plug of the USB Flap, TPU 53 %, USB window, room for the soft plug 47 %"
+both,"Shells: USB window, room for the soft plug",after coupon,-0.6 to 0.5,0.1,-0.6,0.56,-0.02,-0.434,0.388,0.004,0.009,0.013,1,0.01,"plug of the USB Flap, TPU 53 %, USB window, room for the soft plug 47 %"
+both,Shells: hole for the anchor of the USB Flap,as printed,-0.3 to 1,0.4,-0.3,0.86,0.28,-0.137,0.697,0.003,0.0,0.003,1,0.0,"neck 3.0, TPU 53 %, hole for the anchor of the USB Flap 47 %"
+both,Shells: hole for the anchor of the USB Flap,after coupon,-0.3 to 1,0.4,-0.3,0.86,0.28,-0.137,0.697,0.003,0.0,0.003,1,0.0,"neck 3.0, TPU 53 %, hole for the anchor of the USB Flap 47 %"
+both,Shells: room for the board between ribs and rails,as printed,-0.25 to 0.2,0.0,-0.51,0.16,-0.16,-0.392,0.067,13.273,0.0,13.273,1,13.27,"room for the board between ribs and rails 54 %, board 1.6 46 %"
+both,Shells: room for the board between ribs and rails,after coupon,-0.25 to 0.2,0.0,-0.31,0.26,-0.04,-0.236,0.163,0.069,0.02,0.089,1,0.09,"board 1.6 62 %, room for the board between ribs and rails 38 %"
+both,"Centring Ring: outside, in the robot recess 31.5 H7",as printed,0 to 0.35,0.1,-0.27,0.421,0.079,-0.166,0.307,20.871,0.004,20.875,1,20.88,"outside, in the robot recess 31.5 H7 95 %, shrinkage 5 %"
+both,"Centring Ring: outside, in the robot recess 31.5 H7",after coupon,0 to 0.35,0.1,-0.066,0.369,0.15,-0.009,0.309,0.231,0.011,0.242,1,0.24,"outside, in the robot recess 31.5 H7 88 %, shrinkage 12 %"
+both,"Centring Ring 80 (UR20, UR30): outside, in the robot recess 50",as printed,0 to 0.4,0.1,-0.27,0.495,0.107,-0.151,0.354,14.352,0.008,14.36,1,14.36,"outside, in the robot recess 50 88 %, shrinkage 12 %"
+both,"Centring Ring 80 (UR20, UR30): outside, in the robot recess 50",after coupon,0 to 0.4,0.1,-0.075,0.425,0.172,0.001,0.344,0.126,0.005,0.131,1,0.13,"outside, in the robot recess 50 74 %, shrinkage 25 %"
+both,Cable Grommet: disc in the counterbore 12.2,as printed,-0.4 to 0.6,0.2,-0.46,0.45,0.0,-0.341,0.338,0.024,0.0,0.024,1,0.02,"disc in the counterbore 12.2 79 %, counterbore 12.2 21 %"
+both,Cable Grommet: disc in the counterbore 12.2,after coupon,-0.4 to 0.6,0.2,-0.25,0.6,0.16,-0.167,0.488,0.0,0.001,0.001,1,0.0,"disc in the counterbore 12.2 85 %, counterbore 12.2 15 %"
+both,TPU Pad 62: ribs in the grooves of the finger,as printed,-0.1 to 0.55,0.24,-0.41,0.54,0.08,-0.264,0.421,6.096,0.003,6.099,4,22.25,"ribs in the grooves of the finger 75 %, groove, 0.24 wider 25 %"
+both,TPU Pad 62: ribs in the grooves of the finger,after coupon,-0.1 to 0.55,0.24,-0.21,0.64,0.2,-0.121,0.523,0.238,0.065,0.303,4,1.21,"ribs in the grooves of the finger 85 %, groove, 0.24 wider 15 %"
+both,Hard Finger 62: key in the milled groove of the Jaw (Rail),as printed,0 to 0.25,0.175,-0.22,0.37,0.095,-0.142,0.313,15.902,3.791,19.693,2,35.51,key in the milled groove of the Jaw (Rail) 99 %
+both,Hard Finger 62: key in the milled groove of the Jaw (Rail),after coupon,0 to 0.25,0.175,-0.0,0.35,0.175,0.024,0.329,0.026,6.858,6.884,2,13.29,key in the milled groove of the Jaw (Rail) 97 %
+Rail,Front and Back Shell: flatness of the rail seat,as printed,0.035 or less,0.0,0.0,0.5,0.15,0.005,0.415,0.0,94.458,94.458,2,99.69,flatness of the rail seat 100 %
+Rail,Front and Back Shell: flatness of the rail seat,"sanded, foil under it",0.035 or less,0.0,0.0,0.1,0.04,0.004,0.087,0.0,58.928,58.928,2,83.13,flatness of the rail seat 100 %
+Rail,Front and Back Shell: groove for the rail 9.0,as printed,0.02 to 0.35,0.25,-0.15,0.3,0.09,-0.073,0.242,13.535,0.0,13.535,2,25.24,"groove for the rail 9.0 92 %, rail 9.0 8 %"
+Rail,Front and Back Shell: groove for the rail 9.0,after coupon,0.02 to 0.35,0.25,0.05,0.4,0.21,0.097,0.337,0.0,0.029,0.029,2,0.06,"groove for the rail 9.0 86 %, rail 9.0 14 %"
+Rail,Front and Back Shell: holes for the rail inserts,as printed,0.5 to 0.95,0.7,0.73,1.17,0.95,0.795,1.104,0.0,50.137,50.137,16,100.0,"holes for the rail inserts 92 %, insert, outside 4.70 8 %"
+Rail,Front and Back Shell: holes for the rail inserts,after coupon,0.5 to 0.95,0.7,0.57,0.95,0.77,0.634,0.897,0.0,0.0,0.0,16,0.0,"holes for the rail inserts 89 %, insert, outside 4.70 11 %"
+Rail,Front and Back Shell: depth of the holes for the rail inserts,as printed,0 to 0.35,0.1,-0.12,0.32,0.1,-0.055,0.257,2.738,0.0,2.738,16,35.87,"depth of the holes for the rail inserts 59 %, insert, 4.30 long 41 %"
+Rail,Front and Back Shell: depth of the holes for the rail inserts,after coupon,0 to 0.35,0.1,-0.12,0.32,0.1,-0.055,0.257,2.738,0.0,2.738,16,35.87,"depth of the holes for the rail inserts 59 %, insert, 4.30 long 41 %"
+Rail,Front and Back Shell: plastic behind the rail inserts,as printed,1.2 or more,1.4,1.31,1.49,1.4,1.31,1.491,0.0,0.0,0.0,16,0.0,plastic behind the rail inserts 100 %
+Rail,Front and Back Shell: plastic behind the rail inserts,after coupon,1.2 or more,1.4,1.31,1.49,1.4,1.31,1.491,0.0,0.0,0.0,16,0.0,plastic behind the rail inserts 100 %
+Rail,Front and Back Shell: holes for the dowels 3 m6,not drilled,-0.08 to 0.12,0.0,-0.428,-0.082,-0.255,-0.396,-0.113,100.0,0.0,100.0,8,100.0,holes for the dowels 3 m6 100 %
+Rail,Front and Back Shell: holes for the dowels 3 m6,drilled with 3.0,-0.08 to 0.12,0.0,-0.058,0.148,0.045,-0.054,0.145,0.009,1.255,1.264,8,9.68,holes for the dowels 3 m6 100 %
+Rail,Front and Back Shell: slot for the M3 nut,as printed,0.05 to 0.6,0.34,-0.1,0.43,0.18,-0.006,0.356,2.359,0.0,2.359,4,9.11,"slot for the M3 nut 79 %, nut, 5.32 to 5.50 21 %"
+Rail,Front and Back Shell: slot for the M3 nut,after coupon,0.05 to 0.6,0.34,0.1,0.53,0.3,0.159,0.452,0.0,0.0,0.0,4,0.0,"slot for the M3 nut 66 %, nut, 5.32 to 5.50 34 %"
+Rail,Front and Back Shell: holes for the M2 screws of the board,not drilled,1.6 to 1.85,1.7,1.3,1.86,1.58,1.303,1.858,58.841,0.199,59.04,4,97.19,holes for the M2 screws of the board 100 %
+Rail,Front and Back Shell: holes for the M2 screws of the board,drilled with 1.7,1.6 to 1.85,1.7,1.65,1.85,1.75,1.651,1.849,0.0,0.129,0.129,4,0.52,holes for the M2 screws of the board 100 %
+Rail,Nose: holes for the two inserts,as printed,0.4 to 0.9,0.6,0.39,1.05,0.72,0.441,1.006,0.033,2.803,2.836,4,10.87,holes for the two inserts 97 %
+Rail,Nose: holes for the two inserts,after coupon,0.4 to 0.9,0.6,0.39,1.05,0.72,0.441,1.006,0.033,2.803,2.836,4,10.87,holes for the two inserts 97 %
+Rail,"Spring Plug: hole for the insert, open on the bed",as printed,0.5 to 0.95,0.7,0.73,1.17,0.95,0.795,1.103,0.0,50.166,50.166,4,93.83,"hole for the insert, open on the bed 92 %, insert, outside 4.70 8 %"
+Rail,"Spring Plug: hole for the insert, open on the bed",after coupon,0.5 to 0.95,0.7,0.57,0.95,0.77,0.634,0.896,0.0,0.0,0.0,4,0.0,"hole for the insert, open on the bed 89 %, insert, outside 4.70 11 %"
+Rail,Spring Plug: thick core in the spring,as printed,-0.3 to 0.4,0.01,-0.56,0.38,-0.07,-0.393,0.238,1.904,0.0,1.904,4,7.4,"thick core in the spring 65 %, spring inside, 12.70 less two wires 35 %"
+Rail,Spring Plug: thick core in the spring,after coupon,-0.3 to 0.4,0.01,-0.34,0.36,0.01,-0.243,0.257,0.019,0.0,0.019,4,0.08,"spring inside, 12.70 less two wires 64 %, thick core in the spring 36 %"
+Rail,Spring Plug: thin core in the spring,as printed,-0.3 to 0.4,-0.03,-0.6,0.34,-0.111,-0.431,0.205,4.66,0.0,4.66,4,17.38,"thin core in the spring 65 %, spring inside, 7.95 less two wires 35 %"
+Rail,Spring Plug: thin core in the spring,after coupon,-0.3 to 0.4,-0.03,-0.38,0.32,-0.03,-0.276,0.223,0.057,0.0,0.057,4,0.23,"spring inside, 7.95 less two wires 64 %, thin core in the spring 36 %"
+Rail,Stop Closed: thickness,as printed,4.15 to 4.45,4.4,4.25,4.55,4.4,4.248,4.551,0.0,15.836,15.836,1,15.84,thickness 100 %
+Rail,Stop Closed: thickness,after coupon,4.15 to 4.45,4.4,4.25,4.55,4.4,4.248,4.551,0.0,15.836,15.836,1,15.84,thickness 100 %
+Rail,Stop Open: thickness,as printed,1.3 to 1.9,1.6,1.45,1.75,1.6,1.448,1.751,0.0,0.0,0.0,1,0.0,thickness 100 %
+Rail,Stop Open: thickness,after coupon,1.3 to 1.9,1.6,1.45,1.75,1.6,1.448,1.751,0.0,0.0,0.0,1,0.0,thickness 100 %
+Link,Cam Trial (tool): boss in the motor recess 15.0,as printed,0 to 0.25,0.1,-0.47,0.47,0.02,-0.298,0.33,42.965,1.663,44.628,1,44.63,"boss in the motor recess 15.0 65 %, recess of the motor 35 %"
+Link,Cam Trial (tool): boss in the motor recess 15.0,after coupon,0 to 0.25,0.1,-0.1,0.3,0.1,-0.055,0.257,2.882,0.211,3.093,1,3.09,"boss in the motor recess 15.0 90 %, recess of the motor 10 %"
+Link,Cam Trial (tool): groove for the roller,as printed,0.05 to 0.45,0.3,-0.05,0.308,0.144,-0.009,0.281,5.905,0.0,5.905,1,5.91,groove for the roller 100 %
+Link,Cam Trial (tool): groove for the roller,after coupon,0.05 to 0.45,0.3,0.15,0.408,0.264,0.168,0.375,0.0,0.0,0.0,1,0.0,groove for the roller 100 %
+Link,Arm Jig (tool): depth of the holes for the rear pins,as printed,5.7 to 6,5.8,5.68,5.92,5.8,5.68,5.921,0.592,0.0,0.592,1,0.59,depth of the holes for the rear pins 100 %
+Link,Arm Jig (tool): depth of the holes for the rear pins,after coupon,5.7 to 6,5.8,5.68,5.92,5.8,5.68,5.921,0.592,0.0,0.592,1,0.59,depth of the holes for the rear pins 100 %
+Link,Pin Gauge (tool): notch 0.30,as printed,0.2 to 0.4,0.3,0.13,0.67,0.38,0.164,0.614,1.348,41.144,42.492,1,42.49,notch 0.30 100 %
+Link,Pin Gauge (tool): notch 0.30,after coupon,0.2 to 0.4,0.3,0.15,0.45,0.3,0.147,0.449,2.29,2.211,4.501,1,4.5,notch 0.30 100 %
+Rail,Rack Gauge (tool): thickness,as printed,2.92 to 2.98,3.0,2.85,3.15,3.0,2.848,3.151,5.437,65.534,70.971,1,70.97,thickness 100 %
+Rail,Rack Gauge (tool): thickness,"as printed, tuned",2.92 to 2.98,3.0,2.85,3.15,3.0,2.848,3.151,5.437,65.534,70.971,1,70.97,thickness 100 %
+Link,Spring Block (tool): width,as printed,76.5 to 87,79.0,78.514,79.37,78.961,78.679,79.244,0.0,0.0,0.0,1,0.0,"width 74 %, shrinkage 26 %"
+Link,Spring Block (tool): width,after coupon,76.5 to 87,79.0,78.613,79.189,78.905,78.708,79.102,0.0,0.0,0.0,1,0.0,"width 54 %, shrinkage 46 %"
+Link,"Cam Disc: three countersunk holes 2.8 on circle 27, place",as drawn today,0.1 or less,0.0,-0.097,0.541,0.037,-0.073,0.198,0.0,9.818,9.818,1,9.82,"play of the thread 29 %, hole 2 x 6 %, radius of the partner circle 6 %"
+Link,"Cam Disc: three countersunk holes 2.8 on circle 27, place",with the mark proposed,0.1 or less,0.0,-0.097,0.278,-0.009,-0.084,0.102,0.0,0.161,0.161,1,0.16,"play of the thread 54 %, radius of the partner circle 27 %"
+Rail,"Hub: three countersunk holes 2.8 on circle 27, place",as drawn today,0.1 or less,0.0,-0.097,0.515,0.045,-0.069,0.211,0.0,12.857,12.857,1,12.86,"play of the thread 27 %, hole 2 x 8 %, hole 3 y 7 %"
+Rail,"Hub: three countersunk holes 2.8 on circle 27, place",with the mark proposed,0.1 or less,0.0,-0.097,0.278,-0.009,-0.084,0.101,0.0,0.16,0.16,1,0.16,"play of the thread 54 %, radius of the partner circle 27 %"
+Link,Motor Plate: three countersunk M2.5 on circle 47.5,as cut,0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
+Link,Motor Plate: three countersunk M2.5 on circle 47.5,"as cut, tightened in turns",0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
+Rail,Motor Plate: three countersunk M2.5 on circle 47.5,as cut,0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
+Rail,Motor Plate: three countersunk M2.5 on circle 47.5,"as cut, tightened in turns",0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
+Link,Motor Plate: three countersunk M3 over the inserts of the Back Shell,as printed,0.2 or less,0.0,-0.097,0.658,0.058,-0.07,0.234,0.0,0.7,0.7,1,0.7,"play of the thread 22 %, shrinkage of the shell 17 %, partner 2 x 10 %"
+Link,Motor Plate: three countersunk M3 over the inserts of the Back Shell,after coupon,0.2 or less,0.0,-0.097,0.615,0.048,-0.072,0.215,0.0,0.309,0.309,1,0.31,"play of the thread 25 %, shrinkage of the shell 11 %, partner 2 x 9 %"
+Link,Cam Disc: boss in the motor recess,size before the layer,0.03 to 0.2,0.1,-0.025,0.175,0.075,0.004,0.145,2.67,0.001,2.671,1,2.67,"boss in the motor recess 50 %, recess, measured 50 %"
+Link,Cam Disc: boss in the motor recess,size after the layer,0.03 to 0.2,0.1,0.05,0.2,0.125,0.069,0.181,0.0,0.004,0.004,1,0.0,"recess, measured 80 %, boss in the motor recess 20 %"
+Link,Cam Disc: finished groove,layer not specified,0.01 to 0.13,0.1,0.025,0.133,0.079,0.038,0.121,0.0,0.008,0.008,1,0.01,"hard layer on both walls 75 %, finished groove 25 %"
+Link,Cam Disc: finished groove,layer 0.05 as ordered,0.01 to 0.13,0.1,0.04,0.118,0.079,0.049,0.109,0.0,0.0,0.0,1,0.0,"finished groove 66 %, hard layer on both walls 32 %"
+Link,Lever Plate: hole for the 8 mm pin,as drawn today,0.01 to 0.1,0.0,0.005,0.054,0.03,0.009,0.05,0.208,0.0,0.208,2,0.42,hole for the 8 mm pin 95 %
+Link,Lever Plate: hole for the 8 mm pin,with the mark proposed,0.01 to 0.1,0.0,0.015,0.064,0.04,0.019,0.06,0.0,0.0,0.0,2,0.0,hole for the 8 mm pin 95 %
+Link,Lever Plate: hole for the 5 mm pin,as drawn today,0.01 to 0.1,0.0,0.004,0.052,0.028,0.007,0.049,0.436,0.0,0.436,2,0.87,hole for the 5 mm pin 96 %
+Link,Lever Plate: hole for the 5 mm pin,with the mark proposed,0.01 to 0.1,0.0,0.014,0.062,0.038,0.017,0.059,0.004,0.0,0.004,2,0.01,hole for the 5 mm pin 96 %
+Rail,Hub: stem in the bore of the gear 12 H7,as drawn today,0.01 to 0.12,0.035,0.02,0.078,0.049,0.027,0.071,0.0,0.0,0.0,1,0.0,"stem in the bore of the gear 12 H7 83 %, bore 12 H7 17 %"
+Rail,Hub: stem in the bore of the gear 12 H7,with the mark proposed,0.01 to 0.12,0.035,0.02,0.078,0.049,0.027,0.071,0.0,0.0,0.0,1,0.0,"stem in the bore of the gear 12 H7 83 %, bore 12 H7 17 %"
+Rail,Hub: boss in the motor recess,recess not measured,0.01 to 0.12,0.06,-0.16,0.28,0.06,-0.142,0.261,22.994,18.678,41.672,1,41.67,recess 15.0 99 %
+Rail,Hub: boss in the motor recess,recess measured,0.01 to 0.12,0.06,-0.01,0.13,0.06,0.006,0.114,0.249,0.037,0.286,1,0.29,"recess 15.0 86 %, boss in the motor recess 14 %"
+Rail,"Jaw: four countersinks of a block, place",as drawn today,0.1 or less,0.0,-0.097,0.391,0.019,-0.067,0.128,0.0,1.27,1.27,4,4.98,play of the thread 51 %
+Rail,"Jaw: four countersinks of a block, place",with the mark proposed,0.1 or less,0.0,-0.097,0.202,-0.019,-0.081,0.051,0.0,0.0,0.0,4,0.0,play of the thread 82 %
+Rail,"Jaw: three threads for the rack, place",as drawn today,0.25 or less,0.0,0.0,0.585,0.093,0.011,0.237,0.0,0.065,0.065,2,0.13,"hole 2 x 10 %, hole 2 y 8 %, hole 1 x 8 %"
+Rail,"Jaw: three threads for the rack, place",with the mark proposed,0.25 or less,0.0,0.0,0.285,0.045,0.005,0.114,0.0,0.0,0.0,2,0.0,"partner 2 x 10 %, partner 2 y 8 %, partner 1 x 8 %"
+both,Robot Plate: four holes 6.6 for the M6,as drawn today,0.3 or less,0.0,0.0,0.517,0.1,0.023,0.225,0.0,0.0,0.0,1,0.0,"hole 3 x 6 %, hole 4 y 6 %, hole 1 x 6 %"
+both,Robot Plate: four holes 6.6 for the M6,with the mark proposed,0.3 or less,0.0,0.0,0.201,0.034,0.007,0.083,0.0,0.0,0.0,1,0.0,radius of the partner circle 35 %
+both,UR Adapter: six holes 9.0 for the M8,as drawn today,0.5 or less,0.0,0.0,0.779,0.186,0.067,0.365,0.0,0.0,0.0,1,0.0,"hole 5 y 6 %, hole 2 y 6 %"
+both,UR Adapter: six holes 9.0 for the M8,with the mark proposed,0.5 or less,0.0,0.0,0.284,0.049,0.017,0.104,0.0,0.0,0.0,1,0.0,radius of the partner circle 23 %
+both,UR Adapter: slot 8.08 for the 8 mm dowel,as drawn today,0.03 to 0.15,0.08,0.065,0.124,0.094,0.069,0.12,0.0,0.0,0.0,1,0.0,slot 8.08 for the 8 mm dowel 97 %
+both,UR Adapter: slot 8.08 for the 8 mm dowel,with the mark proposed,0.03 to 0.15,0.08,0.065,0.124,0.094,0.069,0.12,0.0,0.0,0.0,1,0.0,slot 8.08 for the 8 mm dowel 97 %
+both,"Robot Plate: dowel hole, distance from the middle 25.0",as drawn today,-0.15 to 0.15,0.0,-0.25,0.25,0.0,-0.206,0.208,1.471,1.473,2.944,1,2.94,"dowel hole, distance from the middle 25.0 94 %, dowel hole of the robot, 25.0 6 %"
+both,"Robot Plate: dowel hole, distance from the middle 25.0",with the mark proposed,-0.15 to 0.15,0.0,-0.101,0.101,0.0,-0.072,0.071,0.0,0.0,0.0,1,0.0,"dowel hole, distance from the middle 25.0 51 %, dowel hole of the robot, 25.0 49 %"
+both,Robot Plate: dowel hole 6 H7,as printed,-0.016 to 0.01,0.0,-0.015,0.006,-0.005,-0.012,0.003,0.0,0.0,0.0,1,0.0,"dowel hole 6 H7 64 %, dowel 6 m6 36 %"
+both,Robot Plate: dowel hole 6 H7,after coupon,-0.016 to 0.01,0.0,-0.015,0.006,-0.005,-0.012,0.003,0.0,0.0,0.0,1,0.0,"dowel hole 6 H7 64 %, dowel 6 m6 36 %"
+Link,Motor Plate: flat,as cut,0.11 or less,0.0,0.0,0.45,0.226,0.001,0.449,0.0,75.712,75.712,1,75.71,flat 100 %
+Link,Motor Plate: flat,pressed flat by hand,0.11 or less,0.0,0.0,0.1,0.05,0.0,0.1,0.0,0.0,0.0,1,0.0,flat 100 %
+Rail,Motor Plate: flat,as cut,0.11 or less,0.0,0.0,0.45,0.226,0.001,0.449,0.0,75.712,75.712,1,75.71,flat 100 %
+Rail,Motor Plate: flat,pressed flat by hand,0.11 or less,0.0,0.0,0.1,0.05,0.0,0.1,0.0,0.0,0.0,1,0.0,flat 100 %
+Rail,Deck: flat,as cut,0.35 or less,0.0,0.0,1.13,0.567,0.001,1.128,0.0,69.19,69.19,1,69.19,flat 100 %
+Rail,Deck: flat,bent by hand,0.35 or less,0.0,0.0,0.3,0.15,0.0,0.3,0.0,0.0,0.0,1,0.0,flat 100 %

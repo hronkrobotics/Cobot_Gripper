@@ -19,8 +19,8 @@
 | Running parallelism | rail 125 to 200 long, class C / H / P | 0.015 / 0.009 / 0.004 mm | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
 | Play or preload | ZF / Z0 / Z1 | play 0.004 to 0.010 / 0 to 0.003 mm / light preload 0 to 0.02 C | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
 | Seat flatness needed, MGN9 | over 200 mm, ZF and Z0 | 0.035 mm; half of it with Z1 or with more than one rail on one face | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
-| Two rails side by side under ONE plate, MGN9 | ZF and Z0 / Z1 | parallel within 0.004 / 0.003 mm; height within 0.035 at 200 apart / 0.006 mm | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
-| The same for MGN12 | ZF and Z0 / Z1 | parallel 0.009 / 0.005 mm; height 0.050 / 0.012 mm | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
+| Two rails side by side under ONE plate, MGN9 | ZF and Z0 / Z1 | parallel within 0.004 / 0.003 mm; height within 0.014 / 0.0024 mm at 200 apart (0.7 and 0.12 x 10⁻⁴ x distance) | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
+| The same for MGN12 | ZF and Z0 / Z1 | parallel 0.009 / 0.005 mm; height 0.020 / 0.0048 mm at 200 apart | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
 | First hole to the end of the rail | MGN9 | +0.5/-1 mm | [HIWIN](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf) |
 | Cheap rail that states a class | HoneyBadger MGN9H, class H | height within 0.02 mm, parallel within 0.016 mm per m | [seller page](https://supplies3d.shop/products/honeybadger-mgn9h-stainless-steel-rails) |
 
