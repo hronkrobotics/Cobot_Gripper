@@ -85,7 +85,7 @@ Folder `bench/`, scripts in `tools.py`. They are printed once and do not belong 
 | Tool | g | What it is for |
 |---|---|---|
 | Arm Jig | 10 | holds both arms of one side while the glue sets, so that they get the same length. Two 5 mm rods are part of it |
-| Pin Gauge | 6 | steps for the pins: 5.85, 1.0 and 0.3 mm |
+| Pin Gauge | 6 | steps for the pins: 5.85, 4.6 and 0.3 mm |
 | Spring Block | 47 | wedge with a handle, 79 mm wide, holds the hand 78 mm open while the springs are turned |
 | Hold Block | 11 | 54 mm wide, holds the hand 50 mm open while the springs are locked |
 | Cam Trial | 35, with its supports 42 | the cam in plastic, see below |
@@ -134,7 +134,7 @@ Drawings and STEP files: `python cadkit/drawing.py link` writes `drawings/`. Rea
 |---|---|---|---|---|---|---|
 | Foot Strip | 4 | Aluminum 5052-H32 or 6061-T6, sheet 3 mm | Anodized black, or as cut | carries a side screw in the foot, same for OLGA Rail | 2 | 1, 8 |
 | Motor Plate | 1 | Aluminum 5052-H32 or 6061-T6, sheet 3 mm | As cut, edges broken | holds the motor, spreads its heat | 16 | 3 |
-| Lever Plate | 2 | Aluminum 7075-T6 | Bead blasted, anodized black | carries roller and front pivot pin. Two equal pieces, you cut the countersinks by hand, one as a left and one as a right | 12 | 4 |
+| Lever Plate Right, Lever Plate Left | 1 each | Aluminum 7075-T6 | Bead blasted, anodized black | carry roller and front pivot pin. A mirror pair with finished countersinks | 11 each | 4 |
 | Cam Disc | 1 | Aluminum 7075-T6 | Hard anodized black, layer 0.05 (0.025 per side grows outward) | opens and closes both arms | 72 | 6 |
 | Robot Plate | 1 | Aluminum 6061-T6 | As machined, no coating | stays on the robot, same for OLGA Rail | 57 | 14 |
 
@@ -186,7 +186,7 @@ The cam decides if the hand works. So:
 1. Print the Cam Trial. Its grooves are 13.3 wide, because printed walls are rough. It needs supports under the disc.
 2. Do steps 5 to 11 with it. Leave the two springs, posts and tubes out. Use at most 0.3 N m motor torque. Do not put a hard part between the fingers.
 3. Turn it by hand from closed to open and back. Nothing may rub or jam. Look at the rim guard, the lever plates and the shell. The front shell comes off again, its glued bearings slide off the pins.
-4. Measure the opening at closed, 70 and 140 mm. Both knuckles must stay equally far from the middle, within 1 mm.
+4. Measure the opening at closed, 70 and 140 mm. The distances of both knuckles from the middle may differ by 2 mm at most.
 5. Only then order the metal cam.
 
 The printed cam is not for work: with springs and full torque the rollers would press into the plastic.
@@ -218,7 +218,7 @@ It cannot be put together the wrong way round without being noticed:
 - The small dot on the cam stands at the top when the hand is closed. If the cam sits half a turn wrong, one knuckle runs ahead of the other.
 - The board has its USB socket on one side only. If it does not look out of the window, the board is turned round.
 - Right and left arms are mirror images. If you swap them, the bed for the lever plate is at the rear, away from the cam, and the lever plate has no place.
-- The two lever plates are equal until you cut the countersinks. Lay them down as a mirror pair first.
+- The two lever plates are a mirror pair. The countersinks belong to the front, the side of the covers.
 - **Not protected:** the two finger seats are equal, so fingers fit on both sides (that is wanted). The gripper also fits on the robot plate turned by 180 degrees. Rule: the cable leaves on the side of the robot plug.
 
 An assembly check in CAD (`assembly.py`) pulls every group out in this order. Nothing hits, except the rim guard, because the script still puts it in last and from above. In the build order it goes in from the front before the lever plates. That was moved in the CAD apart from the script, with the hand 45 to 55 mm open, and it is free.

@@ -37,12 +37,12 @@ from shapes2d import circle, hull, rect, rounded                        # noqa: 
 PLATE = dict(x=35.2, y=29.0, t=8.0, r=6.5)       # half sizes, thickness, corner radius of the robot plate (6061)
 PLAY = 0.2                                       # skirt to plate, every side
 FOOT_X = 40.0                                    # outside of the two narrow sides, flat from z = FOOT_Z0 to FOOT_Z1 over |y| <= FOOT_Y
-FOOT_Z0, FOOT_Z1, FOOT_Y = 0.2, 28.0, 24.0
+FOOT_Z0, FOOT_Z1, FOOT_Y = 0.4, 28.0, 24.0
 LEDGE_Z = 8.0                                    # the body rests here on the plate
 M6 = [(a * 17.678, b * 17.678) for a in (1, -1) for b in (1, -1)]
 M6_SEAT = 3.7                                    # z of the bearing face of the M6 low heads. M6 x 10 then goes 6.3 into the robot, UR allows 8 (M6 x 12 would be 8.3: too long)
 UR_M8 = [(40 * math.cos(math.radians(q)), 40 * math.sin(math.radians(q))) for q in (30, 90, 150, 210, 270, 330)]
-UR_SEAT, UR_T = 5.4, 12.0                        # M8 x 12 goes 6.6 into the UR20 / UR30 flange, UR allows 7. Heads end at 10.4
+UR_SEAT, UR_T = 5.6, 12.0                        # M8 x 12 goes 6.4 into the UR20 / UR30 flange, UR allows 7. Heads end at 10.6
 DOWEL_X = 25.0
 SIDE_Y = (12.0, -12.0)                            # M4 x 10 countersunk, two in each narrow side
 SIDE_SCREW = 'm4x10_csk'      # 5.3 mm of thread in the robot plate (6061), 1.3 x diameter
@@ -50,7 +50,7 @@ SIDE_Z = 5.0                                     # height of the threads in the 
 SIDE_UP = 0.1                                    # the holes in the body sit this much higher, so the screws pull the body down
 SIDE_D, SIDE_HEAD = 4.3, 8.8                      # close hole: the shank must help to carry (OLGA_SHARED.md, strength). Run a 4.3 drill through after printing
 SCREW_SINK = 0.1                                 # flat of the head below the side face
-STRIP = dict(l=23.8, h=9.4, t=3.0, gap=.1, glue=.05)      # Foot Strip, 3 mm aluminium glued flush into the foot round each side screw: length, height, thickness, play round it, room for the glue behind it
+STRIP = dict(l=23.8, h=9.4, t=3.0, gap=.2, glue=.15)      # Foot Strip, 3 mm aluminium glued flush into the foot round each side screw: length, height, thickness, play round it, room for the glue behind it
 
 # ---------------------------------------------------------------- the board
 BOARD = dict(x=35.0, y=25.0, t=1.6, r=1.5)       # half sizes
@@ -104,7 +104,7 @@ def _clip(a, b, y, least=0.4):
 
 def foot_pocket(p, board_y=0.0, y=(-33.5, 33.5), front_top=12.9, out='rear'):
     """room for the robot plate (0.2 play all round) and the ledges that rest on it at z = 8.0. First adds the ledges, then cuts the plate.
-    The skirt itself is the outside shape of the body, it must reach down to z = 0.2 and be solid from the pocket to the outside.
+    The skirt itself is the outside shape of the body, it must reach down to z = FOOT_Z0 and be solid from the pocket to the outside.
     front_top = height of the bar in front of the board, its stop"""
     px, py, by, r = PLATE['x'] + PLAY, PLATE['y'] + PLAY, BOARD_ROOM[1], PLATE['r']
     if out == 'down' and abs(board_y) > py - by:
@@ -303,7 +303,7 @@ def foot_strips(front=1, rear=1):
 # workshop drawings of the shared metal parts, for DRAW in table.py. One plate, one drawing: both grippers take this entry
 DRAW = {
     'Robot Plate': dict(material='Aluminium 6061-T6', finish='As machined, no coating', threads={3.3: 'M4'}, tol={6.0: 'H7', 31.6: '+0.1/0'},
-                        notes=['Outline 70.4 x 58 +/-0.1. The edges with the threaded holes: flat, and square to the back face, within 0.05.', 'Break all sharp edges 0.2 to 0.4.']),
+                        notes=['Outline 70.4 x 58 +/-0.1. The edges with the threaded holes: flat, and square to the back face, within 0.05. Their holes: 3.0 +/-0.05 below the front face, 24.0 +/-0.05 apart.', 'Dowel hole dia 6: 25.00 +/-0.05 from the middle of dia 31.6.', 'Break all sharp edges 0.2 to 0.4.']),
     'UR Adapter': dict(material='Aluminium 6061-T6', finish='As machined, no coating', threads={5.0: 'M6'}, tol={6.0: 'H7', 8.08: '+0.05/0', 50.1: '+0.1/0', 31.6: '+0.1/0'},
                        notes=['Front and back face parallel within 0.05.', 'The six M8 heads must sit fully below the front face.', 'Break all sharp edges 0.2 to 0.4.']),
     'Foot Strip': dict(material='Aluminium 5052-H32 or 6061-T6, 3.0 sheet', finish='Anodised black, or as cut', notes=['Four equal pieces. Laser cut, countersink M4 90 deg from one side, may be made by hand after cutting.', 'Can also be sawn from a flat bar 10 x 3.', 'Break all sharp edges 0.2.']),

@@ -112,7 +112,7 @@ def _drive_room(t):
     q = [box(a, k['z'][0], b, k['z'][1], 1.5) for a, b in k['mid'] if not any(a - 3 < x < b + 3 for x, y in P.MP_IN[t.b])] + [box(s * a, P.FLOOR_Z, s * b, k['z'][1], 1.5) for a, b in k['out'] for s in (1, -1)]
     t.cut('xz', q, P.CHEEK_Y - 1, k['y'], name='Pockets in the cheek, save weight')
     w = P.RAIL_W / 2
-    t.cut('xz', rect(-xi, P.RAIL_Z - w, xi, P.RAIL_Z + w), P.CHEEK_Y - 1, P.RAIL_Y, name='Groove of the rail')
+    t.cut('xz', rect(-xi, P.RAIL_Z - w, P.RAIL_END, P.RAIL_Z + w), P.CHEEK_Y - 1, P.RAIL_Y, name='Groove of the rail')
     # window for the own jaw, slot on top
     t.cut('yz', rounded([(-1, P.WIN_Z), (P.WIN_Y, P.WIN_Z, P.WIN_R), (P.WIN_Y, P.LIP_Z), (-1, P.LIP_Z)]), xi - 6, P.W + 1, name='Window for the jaw')
     t.cut('yz', rect(-1, P.DECK['z'][0] - P.DECK['c'], P.LIP_Y, P.TOP_Z + 1), -P.W - 1, P.W + 1, name='Slot on top')
@@ -127,12 +127,20 @@ def _drive_room(t):
 
 def _ends(t):
     """closed end wall: notch for the deck, edge of the window of the other jaw, hole for the screw of the springs"""
-    d, c = P.DECK, P.DECK['c']
+    d, c_ = P.DECK, P.DECK['c']
     t.cut('yz', rect(-1, P.WIN_Z, P.WIN_IN, d['z'][0]), -P.W - 1, -P.XI + 1, name='Edge of the window of the other jaw')
     x, y, r = P.CLICK
-    t.cut('xy', circle(-x, y, r), d['z'][0] - c, d['z'][1] + c, name='Notch for the tongue of the deck')
+    t.cut('xy', circle(-x, y, r), d['z'][0] - c_, d['z'][1] + c_, name='Notch for the tongue of the deck')
     y, z = P.SPRING
-    t.hole((-P.W, y, z), '+x', 3.4, 6.0, head=6.6, name='M3 countersunk, springs')
+    e, r, c = D.END_PAD, P.PAD_ROOM, P.HAUNCH['c'] - P.XI
+    q = t.tool('Thicker wall round the springs')
+    q.ext('xz', rounded([(-P.XI - .5, P.PAD_Z), (-P.XI, P.PAD_Z), (-P.XI + e, P.PAD_Z + e), (-P.XI + e, c + e), (-P.XI - .5, c - .5)]), P.WIN_IN, P.PAD_Y, NEW, name='Thicker wall')
+    q.cut('xy', rounded([(-P.XI, P.PAD_Y), (-P.XI + e + 1, P.PAD_Y - e - 1), (-P.XI + e + 1, P.PAD_Y + 1), (-P.XI, P.PAD_Y + 1)]), P.PAD_Z - 1, P.TOP_Z + 1, name='Starts at 45 degrees beside the rail, prints without support')
+    q.cut('yz', rounded([(-1, z - r), (y, z - r), (y, z + r), (-1, z + r)]), -P.XI, -P.XI + e + 1, name='Way in for plug and springs')
+    q.cut('yz', circle(y, z, r), -P.XI, -P.XI + e + 1, name='Room for plug and springs')
+    q.cut('yz', rect(-1, d['z'][0] - c_, P.LIP_Y, P.TOP_Z + 1), -P.XI - 1, -P.XI + e + 1, name='Slot on top')
+    t.combine(q, JOIN, 'Thicker wall round the springs')
+    t.hole((-P.W, y, z), '+x', 3.4, P.W - P.XI + .1, head=6.6, name='M3 countersunk, springs')
 
 
 def _cable(p):
@@ -182,7 +190,7 @@ def _shell(name, back):
     if back:
         p.hole([(x, -P.YO, z) for x, z in pos], '+y', 3.4, 40, head=6.6, name='M3 countersunk, long screws')
     else:
-        p.hole([(x, 0, z) for x, z in pos], '+y', 4.0, 4.2, name='M3 insert, long screws')
+        p.hole([(x, 0, z) for x, z in pos], '+y', 4.0, 4.7, name='M3 insert, long screws')
         for x, z in pos:
             p.spin([('M', (0, 3.5)), ('L', (1.65, 3.5)), ('L', (1.65, 5.6)), ('L', (P.COL_BORE, 5.6 + P.COL_BORE - 1.65)), ('L', (P.COL_BORE, P.Y_IN)), ('L', (0, P.Y_IN)), ('L', (0, 3.5))], (x, 0, z), '+y', CUT, name='Room for the tip, tube hollow')
     # foot and board
@@ -218,7 +226,8 @@ def _shell(name, back):
         x0, x1, y1, z1 = P.PLUG_GROOVE
         p.cut('xy', rect(min(x0, x1), P.Y_IN - 1, max(x0, x1), y1), -1, z1, name='Groove for the corner of the motor plug')
     S.side_screws(p, y=[q for q in S.SIDE_Y if (q < 0) == back], strip=True)
-    t.hole([(x, 0, z) for x, z in pins], '+y', 3.0, P.PIN_DEEP + .3, name='Dowel 3')
+    for q, d, n in ((pins[:2], 3.0, 'lower'), (pins[2:], 3.2 if back else 3.0, 'upper')):      # four tight dowels are too many: the upper two have 0.1 of air in the rear shell
+        t.hole([(x, 0, z) for x, z in q], '+y', d, P.PIN_DEEP + .3, name='Dowel 3, ' + n)
     # inserts
     t.hole([(x, P.RAIL_Y, P.RAIL_Z) for x in P.RAIL_X], '+y', 4.0, P.INSERT, name='M3 insert, rail')
     t.cut('xz', [circle(x, P.RAIL_Z, P.MOUTH[0]) for x in P.RAIL_X], P.RAIL_Y - 1, P.RAIL_Y + P.MOUTH[1], name='Room for melted plastic at the mouth')

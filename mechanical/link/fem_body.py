@@ -104,7 +104,7 @@ def body(o=0.0, load='short', grip=100.0, push=50.0, name=None, tied=True, one=N
         for y, part, nm in ((S.SIDE_Y[0], 'Front Shell', 'front '), (S.SIDE_Y[1], 'Back Shell', 'rear ')):       # each shell has its own pair of side screws
             st = 'Strip ' + nm + n
             m.add(st, strip[s > 0, y > 0] * geometry.solid('common/olga_shared_parts.py:Foot Strip'), '6061')
-            m.tie(Plane(x=s * x_in).of(st), Plane(x=s * (x_in - S.STRIP['glue'])).of(part), gap=.12, name='epoxy ' + nm + n)
+            m.tie(Plane(x=s * x_in).of(st), Plane(x=s * (x_in - S.STRIP['glue'])).of(part), gap=.22, name='epoxy ' + nm + n)
             z, r = S.SIDE_Z + S.SIDE_UP, S.SIDE_HEAD / 2 + .05                 # held at the cone of the screw head
             m.fix(Box(x=sorted((s * (x_in + .7), s * (S.FOOT_X - .06))), y=(y - r, y + r), z=(z - r, z + r)).of(st), 'M4 ' + nm + n)
             m.spring(Plane(z=S.LEDGE_Z).of(part) & Box(x=sorted((s * 30, s * 39))), (0, 0, 20000), name='robot plate ' + nm + n)

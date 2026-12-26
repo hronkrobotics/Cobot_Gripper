@@ -74,7 +74,7 @@ def main(ops):
             if (st in (9, 90)) != (o > 100):                                    # the guard goes in between the open arms, everything else with the hand nearly closed
                 continue
             mv = [k for k, (g, n, f, s) in enumerate(P) if (s == st or st == 90) and which(g, n)]
-            ob = [k for k, (g, n, f, s) in enumerate(P) if k not in mv and 1 <= s <= st and not hit(n, 'Rear Door', *COVER) and (s < st or (st == 7 and hit(n, 'Lever Plate') and 'M4' in title) or ('plug' in title and s == 3 and n != 'olga_cable_tie')) and not hit(n, 'm4x10_csk') and n not in ('Hard Finger 62', 'TPU Pad 62')]
+            ob = [k for k, (g, n, f, s) in enumerate(P) if k not in mv and 1 <= s <= st and not hit(n, 'Rear Door', *COVER) and (s < st or (st == 7 and hit(n, 'Lever Plate *') and 'M4' in title) or ('plug' in title and s == 3 and n != 'olga_cable_tie')) and not hit(n, 'm4x10_csk') and n not in ('Hard Finger 62', 'TPU Pad 62')]
             if st == 9:
                 ob = [k for k in ob if 'Front Shell' != P[k][1]] + [k for k in range(len(P)) if P[k][1] == 'Front Shell']
             if st == 90:                                                    # rear door, plug and the six motor screws are off

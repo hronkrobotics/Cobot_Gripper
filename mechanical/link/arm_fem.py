@@ -90,7 +90,7 @@ def inner(o=70.0, load='short', grip=100.0, push=50.0, name=None, **run):
     f = forces(o, grip)
     m = Model(f'Inner arm of OLGA Link, opening {o:g} mm, {load}')
     m.add('Arm', 'link/parts_arm.py:Inner Arm Right', 'petcf', layers='x', load=load, holes=0)
-    m.add('Lever Plate', 'link/parts_drive.py:Lever Plate', '6061', holes=2.6, **AL)
+    m.add('Lever Plate', 'link/parts_drive.py:Lever Plate Right', '6061', holes=2.6, **AL)
     y0, y1 = P.LEV_Y
     for i, z in enumerate(P.LEV_S):
         pts = [q[1] for q in hexagon(P.LEV_X, z, P.SLEEVE_AF, 30)[:6]]

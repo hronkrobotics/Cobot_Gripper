@@ -2,7 +2,7 @@
 
     Cam Disc       7075-T6, milled from both sides, hard anodised black 0.05. The printed trial cam is in tools.py: groove 13.3, without springs, at most 0.3 N m
     Motor Plate    6061 sheet 3, laser cut, countersunk and one thread by hand
-    Lever Plate    7075-T6 sheet 4, milled. One part, ordered twice. The builder cuts the countersinks by hand, one plate from each side: so one becomes the right plate, the other the left
+    Lever Plate Right, Lever Plate Left    7075-T6 sheet 4, milled, one of each with finished countersinks
     Stop Strip     rubber 1.6, cut with a knife, glued into the round ends of the grooves
 Tight: groove 13.10 +0.05/0 before anodising (it must never jam a 13.00 bearing), holes of the two pins 8 and 5: +0.01 to +0.03 after anodising (masked or reamed by hand), pins g6, they slide in and are bonded with Loctite 638: it opens only with heat."""
 from fx import *
@@ -17,7 +17,7 @@ DOT = (-5.8, 41.6)                                                       # mark 
 
 
 def cam_disc(name='Cam Disc', width=None):
-    """Two spiral grooves, 4.6 deep: each is calculated for its own arm, so they are not the same curve. The dot on the front stands at the top when the hand is closed. width = another groove, for the trial cam"""
+    """Two spiral grooves, 4.7 deep: each is calculated for its own arm, so they are not the same curve. The dot on the front stands at the top when the hand is closed. width = another groove, for the trial cam"""
     p = Part(name)
     y0, y1 = P.CAM_Y
     w = lambda q: [(x, z + P.MZ) for x, z in q]
@@ -54,10 +54,10 @@ def motor_plate():
     return p.done()
 
 
-def lever_plate(sink=False):
-    """Roller at the lower end, front pivot pin in the middle, three M4 in the arm. Drawn as the right one, front to +y. Two equal pieces are ordered: turned over it is the left one.
-    The three countersinks 90 degrees, dia 8.8, are cut by the builder, one plate from each side, only in front: the steel sleeves need the flat rear face. sink=True draws them, for the strength calculation"""
-    p = Part('Lever Plate')
+def _lever_plate(name, left):
+    """Roller at the lower end, front pivot pin in the middle, three M4 in the arm. Drawn as the right one, front to +y. The left one is the same outline with the countersinks on the other face:
+    it is turned over in the hand. Countersinks 90 degrees only in front, the steel sleeves need the flat rear face"""
+    p = Part(name)
     a, b = P.LEV_Y
     e = lever_end()
     p.ext('xz', hull([(0, 0, 8.8), (*e, 6.6)]), a, b, NEW, name='Lever')
@@ -67,16 +67,18 @@ def lever_plate(sink=False):
         p.chamfer(p.rim('y', y), 0.4, 'Soft edge', must=False)
     p.cut('xz', circle(0, 0, 4.0), a - 1, b + 1, name='Pivot pin 8, bonded')
     p.cut('xz', circle(*e, 2.5), a - 1, b + 1, name='Roller pin 5, bonded')
-    if sink:
-        p.hole([(P.LEV_X, b, z) for z in P.LEV_S], '-y', 4.4, 6, head=8.8, name='M4 countersunk')
-    else:
-        p.cut('xz', [circle(P.LEV_X, z, 2.2) for z in P.LEV_S], a - 1, b + 1, name='Three holes for M4, countersunk by hand')
-    p.hole((0, b, P.COVER_SCREW), '-y', 2.05, 6, name='M2.5 thread, cover')
+    front, into = (a, '+y') if left else (b, '-y')
+    p.hole([(P.LEV_X, front, z) for z in P.LEV_S], into, 4.4, 6, head=8.8, name='M4 countersunk')
+    p.hole((0, front, P.COVER_SCREW), into, 2.05, 6, head=3.4, name='M2.5 thread, cover')
     return p.done()
 
 
-def lever_plate_finished():
-    return lever_plate(True)
+def lever_plate_right():
+    return _lever_plate('Lever Plate Right', False)
+
+
+def lever_plate_left():
+    return _lever_plate('Lever Plate Left', True)
 
 
 def stop_strip():

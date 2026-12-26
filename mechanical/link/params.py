@@ -14,19 +14,19 @@ STROKE = 140.0
 YM = 12.4                               # turning face of the motor; fixed ring at YM - 1, rear cover at YM - 45.2
 YR = YM - 1.0                           # rear face of the motor plate
 MP_T = 3.0                              # motor plate 6061
-CAM_Y = (15.6, 22.4)                    # cam disc (the boss reaches back to YM)
-GROOVE_Y = 17.8                         # floor of the grooves
-ROLL_Y = 20.2                           # middle of the roller, 0.4 above the floor, 0.2 behind the front face
+CAM_Y = (15.6, 22.2)                    # cam disc (the boss reaches back to YM)
+GROOVE_Y = 17.5                         # floor of the grooves
+ROLL_Y = 20.2                           # middle of the roller, 0.7 above the floor, level with the front face
 LEV_Y = (23.2, 27.2)                    # lever plate, 7075-T6, 4 thick
 COVER_Y = (27.3, 28.7)                  # printed cover over it, flush with the arm
 CHEEK_F, CHEEK_B = 29.5, -29.5          # inside faces of the two cheeks of the body
 BRG_F, BRG_B = 32.1, -32.1              # centres of the 688 bearings in the cheeks
-COLLAR = 0.7                            # the arms stand this much toward each inner ring. 0.1 free at both ends: a bearing must never be pressed from both sides
+COLLAR = 0.7                            # the arms stand this much toward each inner ring. Drawn it just touches, whole layers and thin bearings leave about 0.4 of end play (tolerances/link_arms.md): a bearing must never be pressed from both sides
 ARM_F, ARM_B = 28.7, -28.7              # outside faces of the arms at the base
 TIP_Y = 20.9                            # outside faces of the arms at the tip
 TIP_IN = 14.3                           # inside faces of the arms at the tip
 KN_Y = 13.5                             # half depth of the knuckle
-KN_BED = 13.0                           # its flat side that lies on the bed, a shim 0.5 goes there
+KN_BED = 12.9                           # its flat side that lies on the bed, a shim 0.5 goes there. 13.5 + 12.9 = 26.4 = 132 full layers, 26.5 prints 26.6
 
 # ---- robot plate, board, motor (z)
 RP_T = 8.0
@@ -218,7 +218,7 @@ CAM_R = 44.7
 
 # ---- screws and small places (x, z)
 LEV_X, LEV_S = -0.9, (27.0, 39.5, 52.0)  # three M4 of the lever plate in the frame of the arm: across, along
-SLEEVE_AF, PIN_D, TIP_D = 7.25, 8.15, 13.2   # holes that print lying down come out small: sleeve pockets, pins 8 in the arms, seats of the 695 bearings
+SLEEVE_AF, PIN_D, TIP_D = 7.35, 8.15, 13.2   # holes that print lying down come out small: sleeve pockets, pins 8 in the arms, seats of the 695 bearings
 LEV_END, COVER_END = 58.0, 58.6         # upper ends of the lever plate and of its cover, along the link
 COVER_SCREW = 13.0                      # M2.5 of the cover, along the link
 WEB_IN, WEB_OUT = -4.0, 6.6             # inside of the backs of inner and outer arm

@@ -48,6 +48,7 @@ SLOT_Y = 14.4                           # half width of the slot between the two
 # ================================================================ along X, right jaw closed
 HALF_W = 80.0                           # half width of the head
 END_IN = 75.5                           # inside face of the end walls (RAIL BODY)
+END_PAD = 2.2                           # above the racks the closed end wall is thicker by this much, with a pocket for plug and springs: they pull on it all the time
 BLK_X = (-56.0, -16.0)                  # blocks, 40 apart
 BLK_HOLE = (5.0, 7.5)                   # M3 of the block, +/- x and z from its middle
 RAIL_L, RAIL_HOLES = 150.0, tuple(-70.0 + 20 * k for k in range(8))   # standard rail, not cut, x -75 to 75
@@ -102,7 +103,7 @@ DECK_X = 77.7
 DECK_CLICK = dict(x=76.7, y=-13.8, r=1.2, arm=32.0, t=2.0, slit=1.5)  # round bump on the tongue, right end rear and left end front: it stands out to 15.0. Notch in the closed end walls: circle r 1.5 round the same point, z of the deck + 0.1
 
 # ================================================================ stops (rubber)
-STOP_CLOSED_X = JAW_X[0] - 0.35         # -70.75: face of the rubber on the LEFT end wall, meets the end of the jaw plate at opening -0.7
+STOP_CLOSED_X = JAW_X[0] - 0.80         # -71.20: face of the rubber on the LEFT end wall, meets the end of the jaw plate at opening -1.6. The rubber is 4.2 thick, 21 full layers. The pads must meet first, in 99 of 100 hands they do when the shells have the right length (bom/fit/rail.md)
 STOP_OPEN_X = RACK_X + RACK_L / 2 + STROKE / 2 + 0.3      # 74.74: face of the rubber on the RIGHT end wall, meets the end of the rack at opening 140.6
 STOP_CLOSED = dict(y=(16.2, 19.6), z=(87.0, 99.0))         # size of the rubber blocks
 STOP_OPEN = dict(y=(12.4, 22.4), z=(74.4, 79.0), x1=76.3)  # it lies in a pocket low in the end wall, close to the solid floor: higher up the wall bends and gets twice the stress

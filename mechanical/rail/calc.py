@@ -126,7 +126,7 @@ def play(out):
     H = P.TIP_Z - P.RAIL_Z
     cl = (.0, .004, .012)                                                 # clearance of a Z0 block, its own preload takes most of it (assumed)
     grip = [('tilt of the two blocks', *cl, 2 * H / SPAN)]
-    drive = [('teeth, one shim step', .02, .05, .10, 1), ('gearbox of the motor', *[C.rad(a / 60) * R for a in (10, 14, 18)], 1)]
+    drive = [('teeth, shims set as BUILD.md says', .04, .25, .29, 1), ('gearbox of the motor', *[C.rad(a / 60) * R for a in (10, 14, 18)], 1)]
     side = [('roll of the blocks', *cl, 2 * H / 9.0), ('turn about z', *cl, 2 * (P.RAIL_Y - 5) / SPAN)]
     for n, q in (('grip direction, with springs', grip), ('grip direction, no springs', grip + drive), ('sideways', side)):
         w = C.wobble(q)
@@ -230,7 +230,7 @@ def motion(out):
     out.update(time_open=to, time_close=tc, turn=P.motor_deg(140), m_eff=m)
     head('CRASH into the rubber stops, full speed, motor still pushing with 2.43 N m')
     for n, w, area, t in (('open', 150, (P.STOP_OPEN['y'][1] - P.STOP_OPEN['y'][0]) * (P.STOP_OPEN['z'][1] - P.STOP_OPEN['z'][0]), P.STOP_OPEN['x1'] - P.STOP_OPEN_X),
-                          ('closed', 150, (P.STOP_CLOSED['y'][1] - P.STOP_CLOSED['y'][0]) * (P.STOP_CLOSED['z'][1] - P.STOP_CLOSED['z'][0]), P.END_IN + P.STOP_CLOSED_X)):
+                          ('closed', 150, (P.STOP_CLOSED['y'][1] - P.STOP_CLOSED['y'][0]) * (P.STOP_CLOSED['z'][1] - P.STOP_CLOSED['z'][0]), P.END_IN - P.END_PAD + P.STOP_CLOSED_X)):
         vv = 2 * pi * R * w / 60 / 1000
         E = .5 * m * vv ** 2
         x, e, F = 0.0, 0.0, 0.0
@@ -253,7 +253,7 @@ def motion(out):
     ok = [292 * min(lim / worst(n, '292 N', f, 'shell') for f, lim in (('along layers', 16), ('across layers', 8))) for n in ('fem_local_open', 'fem_local_closed') if worst(n, '292 N', 'along layers', 'shell')]
     out['stop_ok_N'] = min(ok) if ok else float('nan')
     line('plastic behind the stops', f"inside our own limits (16 MPa along, 8 across the layers) up to {out['stop_ok_N']:.0f} N (FE, fem_local.py), so {F:.0f} N are ok")
-    line('normal work', 'the firmware slows down before the ends; closed, the soft finger pads touch 0.35 mm before the stop')
+    line('normal work', 'the firmware slows down before the ends; closed, the pads touch 0.8 mm before the stop')
     head('POWER LOST while wide open, nothing in the way: the springs close the hand')
     for n, volts, ohm in (('motor turns freely', None, None), ('brake resistor works above 26 V', 26.0, 3.3 + RPH), ('motor wires shorted', 0.0, RPH)):
         x, vv, t, dt = 0.0, 0.0, 0.0, 1e-4
@@ -330,7 +330,7 @@ def care(out):
     n = 100e6 / (2 * 70)
     line('rails', f'a thin film of lithium grease or light oil in the two running grooves. Usual advice of rail makers is every 100 km, that is {n:.1g} full strokes; once a year is simpler. Way in: open the hand, push the deck out sideways')
     line('springs', 'change them after 400,000 full strokes, long before the number above. Keep one spare set')
-    line('tighten again', 'after one day and after one week: rail screws 0.4 N m, motor plate 0.3, side M4 1.0 by hand key, spring plugs 0.4. Plastic settles under a screw')
+    line('tighten again', 'after one day and after one week: rail screws 0.3 N m, motor plate 0.3, side M4 1.0 by hand key, spring plugs 0.4. Plastic settles under a screw')
     line('racks and pinion', 'a little grease with a brush when the hand is built and whenever the motor unit is out: then the teeth of both racks are free to see from below')
 
 
@@ -357,12 +357,14 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
              opens_note='seen from the fingertips the pinion turns clockwise when the hand opens; check the sign of the motor once with the springs out',
              loss=dict(efficiency=EFF, drag_Nm=round(BACK + 2 * RAIL_DRAG * R / 1000, 3)), torque_limit=[[float(o), 2.43] for o in (0, 70, 140)],
              torque_limit_why=f'metal parts, one finger alone included: teeth, jaw, blocks and screws take it, the jaw with a safety of {276 / max(out["one_2.43_jaw"], 1e-9):.1f} against yield; 4.4 N m for a second only when both fingers touch', torque_limit_one_printed_finger=lim,
-             torque_limit_one_printed_finger_why=f'one printed finger alone may see about {F16:.0f} N (16 MPa, PET-CF, short). A finger that is blocked alone gets the motor and both springs: the spring of the free jaw pushes on it through pinion and racks. 100 N with both fingers need only {need(0):.2f} N m closed and {need(140):.2f} open, so this limit can always be used',
+             torque_limit_one_printed_finger_why=f'one printed finger alone may see about {F16:.0f} N (16 MPa, PET-CF, short). A finger that is blocked alone gets the motor and both springs: the spring of the free jaw pushes on it through pinion and racks. The firmware always uses this limit, it can not know if one finger is alone. 100 N with both fingers need {need(0):.2f} N m closed and {need(140):.2f} open, so a closed hand stops a little below 100 N',
              grip=dict(max_N=100.0, long_N=long, long_why=f'force one finger may hold for hours, the smaller one of two: what the motor holds with {ever:.2f} N m (heat, simple calculated model) and 80 N for the printed finger (common/FINGERS.md)'),
              wait_opening_mm=float(out['wait_mm'] // 5 * 5), wait_opening_why='widest opening the motor may hold against the springs for ever, friction not counted',
              heat=dict(for_ever_Nm=ever, short=[[2.43, float(out['s243'])], [4.4, 1.0]], short_after_Nm=.84, why='plastic at the motor 60 C at 25 C room, simple calculated model. The time for 2.43 N m was calculated from a motor warm from 1.0 N m for ever, 0.84 is the choice of the firmware team'),
              near_the_stops=NEAR | dict(why=f"calculated: at full speed and full torque a jaw hits the rubber stop with {out['crash_open'][1]:.0f} N, the plastic behind it stays inside our own limits up to about {out['stop_ok_N']:.0f} N. With this rule it gets {out['near_N']:.0f} N"),
              give_side_50N_mm=round(out['flex_side'], 2), give_side_note=f"hand open, 50 N across, jaw + body + printed finger, calculated; add up to {out['side_play']:.1f} mm of play",
+             play_mm=round(out['play grip direction, no springs']['p50'], 2), play_note=f"one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is {out['play grip direction, with springs']['p50']:.2f}",
+             stiffness_N_mm=[[float(o), round(50 / out['flex_grip'], 0)] for o in (0, 140)], stiffness_note='one fingertip against the motor that holds, printed finger included, calculated for 50 N',
              moving_mass_g=dict(each_finger_side=round(M_JAW * 1000)), motor_inertia_note='AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10', output_inertia_kgm2=round(J, 6),
              tip_height_closed=P.TIP_Z, measured=False)
     if 'mass' in out:

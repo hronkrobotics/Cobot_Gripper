@@ -92,7 +92,7 @@ The two rails do not see each other. Each jaw runs on one rail only, so nothing 
 1. **Print.** The seat of the rail is parallel to the bed, all pads end in the same layer. Clean flat bed, brim at the ends, closed printer, leave the part on the bed until it is cold.
 2. **Check.** Lay the shell with its flat outside on a glass plate or a kitchen worktop. Put a steel ruler on edge along the rail seat. A paper strip (0.1) must not go under it anywhere.
 3. **Correct.** High spots: sandpaper 240 glued to a flat bar, a few strokes. Low spots: strips of kitchen foil (about 0.015 each) behind the rail.
-4. **Tighten** the eight M3 from the middle outward, first by hand, then 0.4 N m.
+4. **Tighten** the eight M3 from the middle outward, first by hand, then 0.3 N m.
 5. **Measure.** With a depth gauge from the parting plane down to the running face of the rail: 23.7 mm, at both ends and in the middle, all within 0.05. A printed bridge with an M3 screw as feeler does the same job: set the screw at one end, slide the bridge along, use foil to see the gap.
 6. After the halves are closed, push both jaws together. The two pads must touch over their full height.
 
@@ -102,8 +102,8 @@ One shim ring 3 x 6 x 0.1 lies on each block screw between jaw and block. Start 
 
 1. Put the halves together with the dowels, motor unit in from below, screws by hand.
 2. Push one jaw by hand over the whole stroke, fingers off the teeth. It must run free and quiet. Find the tightest place, there you decide.
-3. Heavy or rough anywhere: take all eight shims of this jaw out.
-4. The jaw rattles when you shake it: one more shim on all eight screws. One shim takes 0.07 mm of play. Play with one shim: 0.16 mm between the teeth, measured on the CAD. Three shims are too many, the teeth would jam.
+3. Loosen the four screws of the motor plate one turn, open and close five times, tighten them. Hold one jaw still, push the other one to and fro with about 1.5 kg and read its free way with a caliper, at the tightest place. 0.10 to 0.50 is good. Under 0.10: take all eight shims of one jaw out and measure again.
+4. Over 0.50: one more shim on all eight screws of one jaw, over 0.57 of both jaws, never more than two on a screw. The shims of one jaw take 0.07 mm of this free way. Play with one shim: 0.16 mm between the teeth, measured on the CAD. Three shims are too many, the teeth would jam.
 5. Always change all eight screws of a jaw, never single ones.
 
 The motor plate has 0.3 mm of play round its four screws. Leave them one turn loose, open and close the hand five times, then tighten with 0.3 N m: the gear finds the middle between the two racks by itself. Without springs you do this by hand. With springs in, use two loops of string and have the board plugged into the motor lead, see step 9. The four washers and the nuts must be in place, a screw without washer touches the end of its hole.
@@ -150,7 +150,7 @@ Drawings and STEP files: `python cadkit/drawing.py rail` writes `drawings/`. Rea
 | Robot Plate | 1 | Aluminum 6061-T6, milled, no coating | stays on the robot, same for OLGA Link | 57 | 14 |
 
 - **Jaw:** it needs four set-ups on the milling machine, that is most of its price. Four pieces cost much less each than two, so ask for both. The long pocket between the blocks only saves weight, it is milled in the same set-up as the countersinks.
-- **Hub:** the stem is 11.95 to 11.98 so that the gear slides on with room for the glue. Its lower boss is 14.94: measure the round recess in the disc of your motor first.
+- **Hub:** the stem is 11.94 to 11.98 so that the gear slides on with room for the glue. Its lower boss is 14.94: measure the round recess in the disc of your motor first.
 - **Robot Plate:** no coating, the threads and the pin hole stay true. Both hands use the same drawing.
 - **Motor Plate:** measure before you order how deep the thread in the outer ring of your motor is. The maker model shows 3 mm of clear hole and then only about 2 mm of thread. The three M2.5 x 8 get about 1.6 mm of it, so tighten them with 0.25 N m only. The small round notch in one long edge shows where the motor plug goes. One hole of 2.5 is a spare for a brake resistor.
 

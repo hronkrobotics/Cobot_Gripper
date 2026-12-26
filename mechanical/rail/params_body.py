@@ -57,7 +57,8 @@ CORNER_RIB = dict(x=32.6, t=2.4, y=19.5, z=(48.0, 60.0))                # deep r
 
 # ---- room of the drive (local)
 XI = D.END_IN                           # inside of the end walls
-CORNER_X = (-72.2, 71.0)                # beside the blocks the end walls are thicker, up to here (blocks reach -71.3 and 69.3 with overtravel)
+CORNER_X = (-72.8, 71.0)                # beside the blocks the end walls are thicker, up to here (blocks reach -71.5 and 69.3 with overtravel, clones of 29.9 length -72.0 and 69.8)
+RAIL_END = XI + 0.8                     # the groove of the rail runs this far into the end wall with the window. Rails up to 150.5 with the first hole 4.0 to 5.5 from the end fit, their longer end goes there
 CHEEK_Y = D.CHEEK_Y                     # behind the racks: solid from here to the outside
 CHEEK_Z = D.CHEEK_TOP                   # upper edge of the solid cheek, the blocks run 1.0 above it
 ROOM_Y = 28.6                           # wall beside the rail, 0.4 behind the blocks. Less than 0.8 is allowed here: the rail that guides the block sits on the same wall, 1.6 deeper
@@ -86,6 +87,7 @@ STOP = dict(x=D.STOP_OPEN['x1'], y=(D.STOP_OPEN['y'][0] - .1, D.STOP_OPEN['y'][1
 DECK = dict(z=D.DECK_Z, c=0.1)          # deck of RAIL DRIVE, it lies on the closed end walls
 CLICK = (D.DECK_CLICK['x'], abs(D.DECK_CLICK['y']), D.DECK_CLICK['r'] + .3)      # notch for the tongue of the deck in the closed end wall: x, distance from the middle, radius
 SPRING = (D.SPR_Y, D.SPR_Z)             # y, z of the countersunk M3 that holds the springs
+PAD_Z, PAD_Y, PAD_ROOM = 85.0, 23.2, 6.9             # thicker closed end wall: from this height up, 0.7 above the racks; up to this y, 0.5 before the rail; room round the springs (they are 6.35), open to the parting line
 
 # ---- the two shells are held together by four M3 x 40 from the rear, two of them near the ends of the head. At 100 N sideways they have to carry about 85 N together (calculated), the dowels carry the shear
 COLS = [(43.6, 57.0), (57.0, 67.6)]
@@ -98,7 +100,7 @@ PIN_R, PIN_BOSS, PIN_DEEP = 1.5, 3.8, 6.0                   # half of the pin in
 # ---- motor plate (local, both x)
 MP_IN = (D.MP_SCREWS[:2], [(-x, -y) for x, y in D.MP_SCREWS[2:]])       # screws of the motor plate: front shell, rear shell (seen in the frame of the front shell)
 MP_SLOT = dict(w=5.75, z=(D.MP_NUT['z'], D.MP_NUT['z'] + 2.7), deep=3.4, bump=.18)        # slot for the M3 nut, open to the room of the racks: width, height, how far behind the screw it ends, small ribs at the mouth that hold the nut
-MP_TIP = 8.9                            # hole for the tips of these screws, enough for M3 x 12
+MP_TIP = 9.3                            # hole for the tips of these screws, enough for M3 x 12
 MOTOR_OUT = 27.8                        # radius of the way out for the motor
 _q = 1 if math.cos(math.radians(D.PLUG_DIR)) > 0 else -1
 PLUG_WAY = (_q * 12.0, _q * 30.3, 33.2)                     # notch in the front ledge for the motor plug: x from, x to, y to. So the motor unit goes in only one way

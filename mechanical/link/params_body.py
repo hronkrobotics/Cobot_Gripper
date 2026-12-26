@@ -69,7 +69,7 @@ def cavity():
 
 # ---- pivots
 BRG_R = 8.05                            # seat of a 688 bearing (16 x 5), bonded
-BRG_D = 5.05                            # its depth
+BRG_D = 4.9                             # its depth. The floor then lies 1.6 over the print bed = 8 full layers. With 5.05 it printed 0.05 too deep in both shells and the arms had about 0.8 end play (tolerances/link_arms.md)
 BRG_FREE = 6.0                          # behind the inner ring
 PIV = [(s * q[0], q[1]) for s in (1, -1) for q in (D.A, D.B)]
 
@@ -91,7 +91,7 @@ CROWN_R = 28.4                          # it clears the motor by this radius
 CROWN_YB, CROWN_YF = 14.4, 24.4         # between them: the rim guard over the cam
 GUARD_R = (D.CAM_R + 0.8, D.CAM_R + 2.4)
 GUARD_A = 55.0                          # degrees to both sides: seen from above it hides the whole cam, also in the open hand
-GUARD_Y = (14.45, 22.5, 24.0)            # rear, front beside the crown (the lever plates pass there), front between the crown halves
+GUARD_Y = (14.45, 22.1, 24.0)            # rear, front beside the crown (the lever plates pass there), front between the crown halves
 LIP = 0.35                              # small lips of the shells that hold the soft guard down
 
 # ---- joint of the two shells

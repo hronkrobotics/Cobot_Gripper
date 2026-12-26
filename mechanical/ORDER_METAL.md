@@ -82,27 +82,20 @@ We describe [JLCCNC](https://jlccnc.com/cnc-machining-quote), because our prices
 5. **Set the finish** as in the table. "Bead blasted" is an extra choice beside "anodized". Anodizing is a thin hard layer that grows on aluminum. "As machined" means no finish.
 6. **Set the tolerance.** A tolerance says how far a size may be off. Pick the finest one that the page offers for parts with tight sizes, see [below](#which-sizes-are-tight).
 7. **Threads: yes,** when the table or the drawing shows threads. A STEP file has no threads, only the hole for them.
-8. **Quantity:** the pieces for one hand. The Jaw needs two. The Lever Plate needs one left and one right, see [below](#the-lever-plates-let-the-shop-cut-the-countersinks).
+8. **Quantity:** the pieces for one hand. The Jaw needs two. The Lever Plates are two different parts, one piece of each, see [below](#the-lever-plates-one-right-and-one-left).
 9. **Write a note for the staff:** "Please follow the PDF for threads, tolerances and finish. Please tell me before production if a tolerance cannot be held."
 10. **Compare page and drawing.** When they disagree, the web page wins. This is the most common way to get a wrong part.
 11. **Wait for the staff.** They look at the files and answer, often with a question. Answer it before you pay.
 
-### The Lever Plates: let the shop cut the countersinks
+### The Lever Plates: one right and one left
 
-For OLGA Link we recommend one LEFT and one RIGHT Lever Plate with finished countersinks. The plate is small and hard. On a drill press a countersink can grab it and spin it like a propeller.
+The two plates look alike, but they are a mirror pair, like a left and a right shoe. Each one has its own files, `lever_plate_right` and `lever_plate_left`, and all countersinks are in them.
 
-**The files do not show this yet.** The STEP file has plain holes, and note 9 on the drawing says "two equal pieces, no countersinks". So order like this:
+1. Upload both as two parts, **one piece each**.
+2. Write into the note for the staff: "These are two different parts, a mirror pair. Please pack them apart and mark them."
+3. Ask for a photo of both before they ship. The countersinks must be on opposite faces when the straight ends point the same way.
 
-1. Copy the STEP and the PDF twice. Name the copies `lever_plate_left` and `lever_plate_right`.
-2. Cross out note 9 in both PDF copies, and change the quantity from 2 to 1. Most PDF programs can draw and write on a page.
-3. Write into both copies: "3 countersinks 90 degrees, 8.8 mm wide, at holes D1, D2 and D3. 1 countersink 90 degrees, 3.4 mm wide, at hole C. They are not in the STEP file."
-4. Add in the LEFT copy: "All four on the face that you see in the view FRONT."
-5. Add in the RIGHT copy: "All four on the other face, the one behind the view FRONT."
-6. Upload them as two parts, one piece each.
-7. Write the same words into the note for the staff.
-8. Ask the shop to confirm both sides with a picture before you pay.
-
-You need one plate of each kind. This order costs more than two equal plates, and we have no quote for it. If the shop does not want to do it, cut them yourself, see [What you do at home](#what-you-do-at-home).
+Two single parts cost a little more than two equal ones. We have no quote for it. In return nobody has to hold a small hard plate under a drill, where the countersink can grab it and spin it like a propeller.
 
 **Flat parts** go to the [sheet metal page](https://jlccnc.com/sheet-metal-quote), with the DXF or STEP file: both Motor Plates, the Deck and the Foot Strips. It has only aluminum 5052, and that is fine for these parts. Sheet is laser cut and costs less than milling.
 
@@ -120,18 +113,21 @@ Most sizes may be off by 0.1 to 0.3 mm. Only these few decide if the hand works.
 |---|---|---|
 | **Cam Disc** | both grooves 13.10 +0.05/0 before anodizing, 13.05 to 13.10 when finished | A roller of 13.00 mm runs in them. Too narrow and the hand jams, too wide and the fingers have play |
 | | groove walls smooth (Ra 1.6) and square to the back | The rollers press on them with the whole grip force |
-| | boss 14.90 0/-0.05 | It sits in the motor and keeps the cam in the middle |
-| **Lever Plate** | pin holes 8 and 5, +0.01 to +0.03 | The pins are glued in. A loose pin stands crooked, a tight one does not go in |
-| | distance between the two holes, +/-0.03 | It sets when the finger opens. Both sides must be equal |
+| | boss 14.90 0/-0.05, after anodizing | It sits in the motor and keeps the cam in the middle |
+| | three screw holes on circle 27, place within dia 0.1 | All three screws must pull straight, else the cam sits beside the middle |
+| **Lever Plate Right and Left** | pin holes 8 and 5, +0.01 to +0.05 | The pins are glued in. A loose pin stands crooked, a tight one does not go in |
+| | distance between the two holes, +/-0.05 | It sets when the finger opens. Both sides must be equal |
 | **Jaw** | groove 6.05 +0.05/0 | The key of the finger sits in it |
 | | finger seat to rack face 22.2 +/-0.05 | It sets the play between gear and rack |
 | | plate behind the finger seat, thickness +/-0.05 and flat | It stands between rail and rack |
-| | the three threads for the rack, +/-0.1 to each other | The holes of the rack must meet them |
-| **Hub** | stem 12, -0.02 to -0.05 | The gear slides on and is glued |
+| | the four holes over each rail block, +/-0.1 to each other, their middle 11.1 +/-0.1 below the finger seat | All four heads must sit, and both fingertips must have the same height |
+| **Hub** | stem 11.94 to 11.98 | The gear slides on and is glued |
 | | boss 14.94 +/-0.02 | It keeps the gear in the middle of the motor |
 | | stem and boss in line within 0.03 | Else the gear binds once in every turn |
+| | three screw holes on circle 27, place within dia 0.1 | Else the gear sits beside the middle |
 | **Robot Plate** | hole 6 H7 (6.000 to 6.012) | The pin that stops the hand from turning on the robot |
 | | recess 31.6 +0.1/0 and outline 70.4 x 58 +/-0.1 | The ring and the foot of the hand fit here |
+| | side threads 3.0 +/-0.05 below the front face, 24.0 +/-0.05 apart. Hole 6 is 25.00 +/-0.05 from the middle | The strips in the foot are glued to match them. A second plate must fit the same hand |
 | **UR Adapter** | the same hole 6 H7, slot 8.08 +0.05/0, recesses 50.1 and 31.6 +0.1/0 | It centers the hand on the bigger flange |
 
 **Finish and size:** a coating makes a part bigger. All tight sizes count **after** anodizing, only the grooves of the Cam Disc also have a value before it.
@@ -148,7 +144,6 @@ You can leave some work out of the order. It makes the parts cheaper and is easy
 
 | Part | Work | How |
 |---|---|---|
-| Lever Plate, only if the shop did not do it | Three countersinks of 90 degrees, 8.8 mm wide, and a small one, 3.4 mm wide, in the M2.5 hole on the same face | Two equal plates become a left and a right one: one gets the countersinks on its front, one on its back. Lay them down like a pair of shoes first and mark the faces. Clamp each plate by its straight part in a drill vise, flat on a strip of wood. Drill press, slowest speed |
 | Foot Strip | One countersink M4 of 90 degrees | From one side, on all four. You can also saw the strips from a flat bar 10 x 3 mm |
 | Motor Plate | Countersinks, and the M3 threads of the one for OLGA Link | After laser cutting. Drill 2.5 for M3 |
 | All parts | Break sharp edges | A fine file, two strokes. Not on tight faces |
@@ -171,7 +166,7 @@ Measure before you glue or screw anything. A shop only takes back a part that no
 | Cam Disc | Roll a 13.00 mm bearing (695) through both grooves | It rolls the whole way without jamming and does not rattle |
 | Cam Disc, Hub | Put the boss into the motor | Goes in by hand, no play you can feel |
 | Lever Plate | Push the 8 mm and the 5 mm pin in | Go in by hand, do not fall out by themselves |
-| Lever Plate | Lay both on each other, pins through both | Both pins go through |
+| Lever Plate | Lay both on each other, countersinks outside, pins through both | Both pins go through, and countersinks show on both outer faces |
 | Jaw | Slide a finger into its groove | Slides in, hardly moves sideways |
 | Hub | Put the gear on without glue | Slides on, does not wobble |
 | Robot Plate | Push the 6 mm pin in | Firm thumb pressure |

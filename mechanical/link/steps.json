@@ -3,11 +3,12 @@
   {
    "step": 1,
    "title": "Get the back shell ready",
-   "text": "Roughen two foot strips and their pockets with sandpaper and glue them in at the bottom of the narrow sides, countersink outside, flush or 0.1 mm below the surface. Melt three M3 inserts into the lugs for the motor plate, flush and never deeper. Check each one with a ruler. Blacken the outer rings of two bearings with a marker, they go into the two inner seats behind the door. Glue four 688-2RS bearings into the rear seats, glue only on the outer ring. Then wait 24 hours, full load comes after 72 hours.",
+   "text": "Glue in all four foot strips first, two in each shell. Stand both empty shells, closed and dry, on the robot plate: if one ledge does not touch, file the other one. Put a little grease on the edges of the plate and on the four M4 x 10. Roughen the strips and their pockets with sandpaper and glue the strips in at the bottom of the narrow sides, countersink outside. Keep the glue 3 mm away from the parting line, so the shells do not stick together. Close the two shells again on the robot plate, press them down and put in the four M4 x 10 lightly. A strip must be flush or up to 0.3 mm below the surface. Wait 24 hours, then open the shells again. Melt three M3 inserts into the lugs for the motor plate, flush and never deeper. Check each one with a ruler. Blacken the outer rings of two bearings with a marker, they go into the two inner seats behind the door. Glue four 688-2RS bearings into the rear seats, glue only on the outer ring. Then wait 24 hours, full load comes after 72 hours.",
    "tools": [
     "soldering iron, 250 °C or less, with an M3 insert tip, tip and barrel at most 10 mm thick",
     "sandpaper 120",
     "slow two-part epoxy",
+    "robot plate, four M4 x 10 and grease",
     "black marker",
     "steel ruler",
     "nitrile gloves"
@@ -140,10 +141,9 @@
   {
    "step": 4,
    "title": "Pins and bearings into the arms",
-   "text": "Did the shop cut the countersinks, one LEFT and one RIGHT plate? Then go on with the arms. Only for two equal, plain plates, lay them down as a mirror pair, like a left and a right shoe, and mark the upper faces. Clamp one plate at a time in a drill vise. Cut three countersinks of 90 degrees, 8.8 mm wide, into the marked face. Cut a small one, 3.4 mm wide, into the M2.5 hole of the same face, else the screw of the cover gets tight on the metal and the cover stays loose. Run an 8 mm drill by hand through the front and the rear pin hole of every arm in one pass. Try the hex sleeves in their holes, they must slide in, else file the holes. Put on nitrile gloves. Glue three sleeves into each inner arm: screw the lever plate on lightly with its M4 screws, push an 8 mm rod through plate and rear pin hole, and let the epoxy set like this. Next day take the plates off and glue in their pins with Loctite 638: 8 x 12 stands 0.3 mm out at the rear, 5 x 10 stands 1.0 mm out in front, where the countersinks are. Glue the 8 x 24 pins into the arms on the arm jig: one into each inner arm, 5.85 mm out over the flat face of the arm (5.15 mm over the small collar), two into each outer arm down to the stop. Try the knuckle with one shim dry between the two bearings of every arm tip, it goes in by hand, else sand its flat side. Then glue two 695-2RS bearings into each arm tip and push a 5 mm rod through both. Leave both arms of one side on the jig for 24 hours.",
+   "text": "Lay the two lever plates down with the countersinks up. They are a mirror pair, like a left and a right shoe. Each one must lie flat in the bed of its arm with the countersinks in front, else the shop made two equal ones. Run an 8 mm drill by hand through the front and the rear pin hole of every arm in one pass. Try the hex sleeves in their holes, they must slide in, else file the holes. Put on nitrile gloves. Glue three sleeves into each inner arm: screw the lever plate on lightly with its M4 screws, push an 8 mm rod through plate and rear pin hole, and let the epoxy set like this. Next day take the plates off and glue in their pins with Loctite 638: 8 x 12 stands 0.3 mm out at the rear, 5 x 10 stands 4.6 mm out at the rear, the side of the roller. In front it may stand 0.9 to 1.9 mm out. Hold the gauge across the plate. Measure the two 8 x 12 pins first: 12.1 long or less is good, else grind one end. Glue the 8 x 24 pins into the arms on the arm jig: one into each inner arm, 5.85 mm out over the flat face of the arm (5.15 mm over the small collar), two into each outer arm down to the stop. Try the knuckle with one shim dry between the two bearings of every arm tip, it goes in by hand, else sand its flat side. Then glue two 695-2RS bearings into each arm tip and push a 5 mm rod through both. Leave both arms of one side on the jig for 24 hours.",
    "tools": [
     "arm jig and pin gauge (print them, folder link/bench)",
-    "only for plain plates: drill press at its slowest speed, 90 degree countersink, drill vise, safety glasses",
     "8 mm drill",
     "8 mm rod, 70 mm long",
     "two 5 mm rods",
@@ -152,7 +152,7 @@
     "2.5 mm hex key",
     "nitrile gloves for the glue"
    ],
-   "warn": "At the drill press wear glasses and no gloves, and never hold a plate by hand: the countersink grabs it and spins it. Give Loctite 638 a day before you go on. On aluminum it has about half of its best strength then, much more than these pins need. It opens only with heat, so check the pins with the gauge before it sets. Left and right arms are mirror images: the bed of the lever plate belongs to the front, the side of the cam.",
+   "warn": "Give Loctite 638 a day before you go on. On aluminum it has about half of its best strength then, much more than these pins need. It opens only with heat, so check the pins with the gauge before it sets. Left and right arms are mirror images: the bed of the lever plate belongs to the front, the side of the cam.",
    "check": "The gauge touches pin and face at the same time. Every bearing turns by hand, no glue on the seals",
    "minutes": 120,
    "view": [
@@ -162,7 +162,7 @@
    ],
    "open": 0,
    "parts": [
-    "Lever Plate",
+    "Lever Plate *",
     "dowel_8x12",
     "dowel_5x10"
    ],
@@ -175,7 +175,7 @@
     14
    ],
    "pull": {
-    "Lever Plate": [
+    "Lever Plate *": [
      0,
      45,
      0
@@ -204,7 +204,7 @@
   {
    "step": 5,
    "title": "Knuckles, arm sets into the shell",
-   "text": "This step has no springs, so nothing is under tension. Melt the M5 insert into each knuckle, flush and never deeper. When it is cold, turn a 5 mm drill by hand through both pin holes: only 0.3 mm of plastic lies between the insert and a pin hole, it can bulge. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then home. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle. Push both sets from the front into the rear bearings. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles. The hand now stands 50 mm open, that is the right place for the next two steps.",
+   "text": "This step has no springs, so nothing is under tension. Melt the M5 insert into each knuckle, flush and never deeper. When it is cold, turn a 5 mm drill by hand through both pin holes: only 0.3 mm of plastic lies between the insert and a pin hole, it can bulge. Put a shim with a little grease on each hole of its flat side and hold the knuckle between its two arms, flat side to the rear. Push both 5 x 36 pins in from the rear: first dry through the rear bearing, then a thin film of epoxy into the rear half of the knuckle hole, then until its rear end lies 2.9 mm deep in the arm, measured with the depth rod of the caliper. Close the holes with the soft caps, one drop of super glue under each disc, and wait 24 hours. Now you have two arm sets, each with an inner arm, an outer arm and a knuckle. Push both sets from the front into the rear bearings. Put the hold block between the knuckles, right below the faces for the fingers, and a rubber band round both knuckles. The hand now stands 50 mm open, that is the right place for the next two steps.",
    "tools": [
     "hold block (print it, folder link/bench)",
     "soldering iron with an M5 insert tip",
@@ -346,7 +346,7 @@
     "Rim Guard"
    ],
    "hide": [
-    "Lever Plate",
+    "Lever Plate *",
     "dowel_8x12",
     "dowel_5x10"
    ],
@@ -381,7 +381,7 @@
      "text": "In place, hand 50 mm open: the small dot is on the side of the USB window",
      "open": 50,
      "hide": [
-      "Lever Plate",
+      "Lever Plate *",
       "dowel_8x12",
       "dowel_5x10"
      ],
@@ -419,7 +419,7 @@
    ],
    "torque": "M4: 1.5 N m. M2.5 of the cover: only until the cover does not move, about 0.1 N m, with thread lock. In this first round everything comes apart again, so leave the thread lock out until step 12",
    "warn": "Do not press a plate in with force. If the roller does not drop into its groove, turn the cam a little.",
-   "check": "Turn the cam: both knuckles stay equally far from the middle, within 1 mm. If one runs ahead, the cam sits half a turn wrong. With the hand closed the dot stands at the top. Push each arm to the rear: 0.5 mm of air or more between lever plate and cam. Less: take one of the two shims off this roller pin",
+   "check": "Turn the cam until the hand is about half open. Measure from the middle of the shell to both knuckles: the two distances differ by 2 mm at most. If one runs ahead, the cam sits half a turn wrong. With the hand closed the dot stands at the top. Push each arm to the rear: 0.5 mm of air or more between lever plate and cam. Less: take one of the two shims off this roller pin",
    "minutes": 30,
    "view": [
     80,
@@ -453,7 +453,7 @@
      "text": "The roller, seen from the rear: plate, two shims, bearing",
      "open": 50,
      "show": [
-      "Lever Plate",
+      "Lever Plate *",
       "dowel_8x12",
       "dowel_5x10"
      ],
@@ -486,7 +486,7 @@
   {
    "step": 8,
    "title": "Front shell",
-   "text": "The day before: roughen and glue the two other foot strips into its lower ends, flush, countersink outside, and melt two M3 inserts into its posts, flush and never deeper. Try everything dry first, bearings and shell on: each arm may move 0.1 to 0.6 mm to front and rear. More than 0.6: lay paper rings, 12.5 mm inside and 15.8 mm outside, into the front bearing seats, one sheet is 0.1 mm. No steel shims there, they rub on the seal. Put on nitrile gloves. Then glue the four 688-2RS bearings in, glue only on the outer ring, and push the shell on at once: the four pins go into the bearings, the posts into their sockets. Put in the two M3 x 50 from the rear. Press the arms gently to the front and move the hand slowly over its whole way for the first minutes, so the bearings find their place. No spring is in, so nothing pulls on the soft glue. Then wait 24 hours, full load comes after 72 hours.",
+   "text": "The day before: melt two M3 inserts into its posts, flush and never deeper. Try everything dry first, bearings and shell on: each arm may move 0.1 to 0.6 mm to front and rear. More than 0.6: lay paper rings, 12.5 mm inside and 15.8 mm outside, into the front bearing seats, one sheet is 0.1 mm. No steel shims there, they rub on the seal. Put on nitrile gloves. Then glue the four 688-2RS bearings in, glue only on the outer ring, and push the shell on at once: the four pins go into the bearings, the posts into their sockets. Put in the two M3 x 50 from the rear. Press the arms gently to the front and move the hand slowly over its whole way for the first minutes, so the bearings find their place. No spring is in, so nothing pulls on the soft glue. Then wait 24 hours, full load comes after 72 hours.",
    "tools": [
     "2 mm hex key",
     "sandpaper 120",
@@ -532,7 +532,7 @@
   {
    "step": 9,
    "title": "Fingers, first check by hand",
-   "text": "Slide a soft pad into the grooves of each finger from its open side until it clicks. Put each finger on its knuckle with the key in the groove. One M5 x 16 with washer, from the tip side through the finger. Now move the hand by hand from closed to open and back, there is still no spring in it. Measure the opening between the pads when the hand is closed, about half open and fully open. Look at rim guard, lever plates and shell on the way, nothing may touch the moving parts.",
+   "text": "Slide a soft pad into the grooves of each finger from its open side until it clicks. Put each finger on its knuckle with the key in the groove. One M5 x 16 with washer, from the tip side through the finger. Close the hand until the pads touch lightly, press them together, and only then tighten the two M5. Is one end of the closed pads open more than 0.5 mm? Lay kitchen foil, folded to 0.1 mm, under one end of a finger foot. Tips apart: under the outer end. Lower ends apart: under the inner end. 0.1 mm moves the tip about 0.2 mm. Now move the hand by hand from closed to open and back, there is still no spring in it. Measure the opening between the pads when the hand is closed, about half open and fully open. Look at rim guard, lever plates and shell on the way, nothing may touch the moving parts.",
    "tools": [
     "4 mm hex key, long",
     "caliper",
@@ -540,7 +540,7 @@
    ],
    "torque": "M5: 0.55 N m, not more, again after one day",
    "warn": "Find every hard spot now. With springs in you cannot feel it any more, and the hand can hurt you.",
-   "check": "The two pads meet in the middle over their full length. Fully open the hand measures 139 to 142 mm. Both fingers always stand equally far from the middle, within 1 mm",
+   "check": "The two pads meet in the middle over their full length. Fully open the hand measures 138 to 142 mm. The distances of both fingers from the middle always differ by 2 mm at most",
    "minutes": 25,
    "view": [
     62,
@@ -759,7 +759,7 @@
       "finR/Knuckle Seat"
      ],
      "hide": [
-      "Lever Plate",
+      "Lever Plate *",
       "Lever Cover*",
       "b695zz",
       "dowel_8x12",
@@ -863,7 +863,7 @@
   {
    "step": 15,
    "title": "Gripper onto the robot plate",
-   "text": "Put the foot over the plate, cable to the rear. It must sit flat without force. Four M4 x 10 from the two narrow sides, with a small drop of low strength thread lock. Plug the cable in. The plug on the robot turns with the hand, so the cable needs no loop: lay the rest in a flat coil beside the foot and tie it there. Never tie it to the arm behind the last joint, it would wind up and tear. To change to OLGA Rail take out only these four screws and the robot plug. Tighten again after one day and after one week: these four, the two M3 x 8 of the door and the two M5 of the fingers, each at the value of its step.",
+   "text": "Put the foot over the plate, cable to the rear. It must sit flat without force. Look past each side screw: is there a gap between shell and plate? Slide in strips of aluminum foil until it is filled, else the screw bends the wall for as long as the hand is mounted. Four M4 x 10 from the two narrow sides, with a small drop of low strength thread lock. Plug the cable in. The plug on the robot turns with the hand, so the cable needs no loop: lay the rest in a flat coil beside the foot and tie it there. Never tie it to the arm behind the last joint, it would wind up and tear. To change to OLGA Rail take out only these four screws and the robot plug. Tighten again after one day and after one week: these four, the two M3 x 8 of the door and the two M5 of the fingers, each at the value of its step.",
    "tools": [
     "2.5 mm hex key",
     "Loctite 222",

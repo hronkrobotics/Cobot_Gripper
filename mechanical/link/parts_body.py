@@ -67,8 +67,8 @@ def seats(p, face, into):
     s = 1 if into == '+y' else -1
     p.hole([(x, face + s * P.BRG_D, z) for x, z in P.PIV if s < 0 or abs(x) > 40], into, 2 * P.BRG_FREE, 0.45, out=0.1, name='Free of the inner ring')
     if s > 0:
-        p.hole([(x, face + s * P.BRG_D, z) for x, z in P.PIV if abs(x) < 40], into, 2 * P.BRG_FREE, 0.45, out=0.1, name='Free of the inner ring, front skin 1.0')
-        p.hole([(x, face + s * P.BRG_D, z) for x, z in P.PIV if abs(x) < 40], into, 9.0, 0.75, out=0.1, name='Free of the pin, front skin 0.7')
+        p.hole([(x, face + s * P.BRG_D, z) for x, z in P.PIV if abs(x) < 40], into, 2 * P.BRG_FREE, 0.45, out=0.1, name='Free of the inner ring, front skin 1.15')
+        p.hole([(x, face + s * P.BRG_D, z) for x, z in P.PIV if abs(x) < 40], into, 9.0, 0.75, out=0.1, name='Free of the pin, front skin 0.85')
 
 
 def lip(p, y0, y1, op, d0, d1, z0):
@@ -147,7 +147,7 @@ def front_shell():
     for s in (1, -1):
         hub_room(p, s, P.POST_Y - 1, cf, '-y')
     seats(p, cf, '+y')
-    p.hole([(x, P.POST_Y, z) for x, z in P.SHOULDER], '+y', 4.0, 5.2, name='M3 insert, shoulder')
+    p.hole([(x, P.POST_Y, z) for x, z in P.SHOULDER], '+y', 4.0, 6.2, name='M3 insert, shoulder')
     # foot
     S.foot_pocket(p, P.BOARD_Y, y=(t['y'], cf + .2))
     for s in (1, -1):
@@ -212,8 +212,8 @@ def back_shell():
     for s in (1, -1):
         x, z = s * P.LUGS[0][0], P.LUGS[0][1]
         c = p.tool('Lug')
-        c.ext('xz', hull([(x, z, 5.2), (s * 46.5, z - 6, 1), (s * 52.0, z + 5, 1)]), D.YR - 22, D.YR, NEW, name='Lug of the motor plate')
-        c.cut('xy', rounded([(s * 30, D.YR - 23), (s * 56, D.YR - 23), (s * 56, D.YR - 22.6), (s * 51.5, D.YR - 22.6), (s * 34.4, D.YR - 5.5), (s * 30, D.YR - 5.5)]), z - 12, z + 12, name='45 degrees under the lug')
+        c.ext('xz', hull([(x, z, 5.2), (s * 44.5, z - 10, 1), (s * 57.0, z + 17, 1)]), D.YR - 22, D.YR, NEW, name='Lug of the motor plate')
+        c.cut('xy', rounded([(s * 30, D.YR - 23), (s * 62, D.YR - 23), (s * 62, D.YR - 22.6), (s * 51.5, D.YR - 22.6), (s * 34.4, D.YR - 5.5), (s * 30, D.YR - 5.5)]), z - 25, z + 25, name='45 degrees under the lug')
         c.ext('xz', rounded(P.outline(1.2)), 0 - 20, 20, COMMON, name='Lug stays inside the side wall')
         p.combine(c, JOIN, 'Lug of the motor plate')
     p.cut('xz', [circle(*q, 5.6) for q in P.LUGS[:2]], D.YR, y0 + 1, name='Room and way in for the ears of the motor plate')
@@ -270,7 +270,7 @@ def rear_door():
     p.ext('xz', rounded(P.door()), yb, yi, NEW, name='Plate')
     p.combine(e, COMMON, 'Soft outside edge of the body')
     p.chamfer(p.edges(lambda e, b: abs(b[1] - yb) < .01 and abs(b[4] - yb) < .01 and b[5] > 1), P.SEAM, 'Small chamfer all round')
-    p.cut('xz', [circle(s * D.A[0], D.A[1], P.BRG_R + .3) for s in (1, -1)], P.CB - P.BRG_D - .2, yi + 1, name='Room for the inner bearings')
+    p.cut('xz', [circle(s * D.A[0], D.A[1], P.BRG_R + .3) for s in (1, -1)], P.CB - P.BRG_D - .55, yi + 1, name='Room for the inner bearings and the ends of their pins')
     t = P.HOOK
     g, z0, z1 = P.HOOK_GAP, 85.9, t['z']                               # the lower inside corner is cut away: there the door swings past the rear edge of the motor
     c = p.tool('Root of the tongue')
@@ -286,7 +286,7 @@ def rear_door():
         c = p.tool('Lug')
         c.ext('xz', rounded([(s * x0, z - 4.0, .6), (s * x1, z - 4.0, .6), (s * x1, z + 3.6, .6), (s * x0, z + 3.6, .6)]), yi - .3, y + 3.6, NEW, name='Lug')
         p.combine(c, JOIN, 'Lug of the door')
-        p.hole((s * x1, y, z), '-x' if s > 0 else '+x', 4.0, x1 - x0 - .8, name='M3 insert, door')
+        p.hole((s * x1, y, z), '-x' if s > 0 else '+x', 4.1, x1 - x0 - .8, name='M3 insert, door')
     S.board_stop(p, P.BOARD_Y, yi)
     p.word('LINK', (0, yb, P.MZ), '-y', P.NAME_H)
     return p.done()

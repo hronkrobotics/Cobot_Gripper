@@ -113,7 +113,7 @@ These robots have a flange with six M8 holes. The hand needs four M6 on a circle
 |---|---|---|
 | UR Adapter | 1 | made to order, see the table |
 | Centring Ring 80 | 1 | printed |
-| M8 x 12, low head | 6 | 10 N m, crosswise. They go 6.6 mm into the flange |
+| M8 x 12, low head | 6 | 10 N m, crosswise. They go 6.4 mm into the flange |
 | Dowel pin 8 x 16 | 1 | stops the hand from turning |
 
 <!-- table options metal_parts -->

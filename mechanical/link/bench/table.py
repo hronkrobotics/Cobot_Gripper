@@ -10,9 +10,9 @@ NAME, DOC = 'bench', 'OLGA Link bench tools'
 OPENINGS = (0,)
 JOINTS, LINKS, DRIVE = [], [], None
 _t = lambda f, **k: dict(make='tools.' + f, kind='printed', mat='petcf', bom='print it: PETCF', **k)
-PARTS = {'Cam Trial': _t('cam_trial', up='y', support=True), 'Spring Block': _t('spring_block', up='z', fill=.4, walls=4),
+PARTS = {'Cam Trial': _t('cam_trial', up='y', support=True), 'Spring Block': _t('spring_block', up='z', fill=.4, walls=4), 'Hold Block': _t('hold_block', up='z', fill=.4, walls=4),
          'Arm Jig': _t('arm_jig', up='z', fill=.4, walls=4), 'Pin Gauge': _t('pin_gauge', up='z')}
-CH = [('body', 'Cam Trial', ((0.0, 58.8, 30.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0)), 1), ('body', 'Spring Block', at(-80, -20, 0), 1),
+CH = [('body', 'Cam Trial', ((0.0, 58.8, 30.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0)), 1), ('body', 'Spring Block', at(-170, -20, 0), 1), ('body', 'Hold Block', at(-40, -80, 0), 1),
       ('body', 'Arm Jig', at(80, -40, 0), 1), ('body', 'Pin Gauge', at(-90, 20, 0), 1)]
 FITS = []
 

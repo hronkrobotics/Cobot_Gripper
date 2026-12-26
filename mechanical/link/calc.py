@@ -178,6 +178,7 @@ FE_GIVE = {0: (.286, .555), 70: (.281, .547), 134: (.228, .393)}
 # 50 N sideways (along y) at one fingertip. Arms: N/mm of the inner and of the outer arm (arm_fem.py, line "side push"), they share the push. Shells: 2 x strain energy / 50 N of the case front (fem_body.py body 0 and 134)
 FE_SIDE = {0: (183.6, 109.9, .43), 134: (56.2, 9.74, .31)}
 FE_KNUCKLE, FE_FINGER = 1064.0, .05                    # N/mm (arm_fem.py knuckle), mm at 50 N (common/FINGERS.md, hard finger)
+FE_FINGER_GRIP = .16 / 2                                # mm at 50 N in the grip direction, hard finger 62 with its pad seat (common/FINGERS.md, 0.16 at 100 N)
 FE_STRESS = [('short 100 N', 'inner arm, 0 mm, edge of the rear wall', 9.7, 16, ''), ('short 100 N', 'inner arm, 70 mm, edge of the rear wall', 10.9, 16, ''), ('short 100 N', 'inner arm, 134 mm, edge of the rear wall', 12.3, 16, ''),
              ('held 70 N', 'inner arm, 70 mm, edge of the rear wall', 8.3, 10, ''), ('short 100 N', 'inner arm, across the layers, 70 mm', 3.7, 8, 'spring alone'),
              ('held 70 N', 'inner arm, across the layers, 70 mm', 3.7, 5, 'spring alone'), ('held 70 N', 'spring shelf, 1 mm beside its sharp corner', 4.1, 5, 'pull 1.8 and shear 3.1 together. In the corner itself the method has no true value (13 to 19)'),
@@ -185,8 +186,9 @@ FE_STRESS = [('short 100 N', 'inner arm, 0 mm, edge of the rear wall', 9.7, 16, 
 
 def give_table(out):
     print('\nGIVE of one fingertip at 50 N with the motor holding, mm. Front and rear: inner arm with lever plate, sleeves and pins from finite elements (arm_fem.py), the rest by formula')
-    row(('opening', 7), ('arm and lever, front', 20), ('rear', 6), ('roller', 6), ('bearings', 8), ('seats', 6), ('cheeks', 6), ('sum, middle', 11), ('front to rear', 13))
+    row(('opening', 7), ('arm and lever, front', 20), ('rear', 6), ('roller', 6), ('bearings', 8), ('seats', 6), ('cheeks', 6), ('finger', 6), ('sum, middle', 11), ('front to rear', 13))
     w = twist = 0
+    out['give_rows'] = []
     for o, (ff, fr) in FE_GIVE.items():
         th = P.theta(o)
         g, L, F = arms.gains(G, th), arms.loads(G, th, 50.0), 50.0
@@ -198,9 +200,10 @@ def give_table(out):
         piv = sum(ball(v / 2, d, z) * g[j] for j, v, d, z in (('eA', L['pin_C'], 2.381, 9), ('eB', L['follower'], 2.381, 9), ('eC', L['pin_C'], 2.0, 8), ('eD', L['follower'], 2.0, 8)))
         seat = sum(v / 2 / 20000 * g[j] for j, v in (('eA', L['pin_C']), ('eB', L['follower']), ('eC', L['pin_C']), ('eD', L['follower'])))
         cheek = L['follower'] / 2 / 25000 * (g['eA'] + g['eB'])
-        t = (ff + fr) / 2 + rol + piv + seat + cheek
+        t = (ff + fr) / 2 + rol + piv + seat + cheek + FE_FINGER_GRIP
+        out['give_rows'].append((o, t))
         w, twist = max(w, t), max(twist, abs(ff - fr))
-        row((o, 7), *((f'{v:.3f}', n) for v, n in ((ff, 20), (fr, 6), (rol, 6), (piv, 8), (seat, 6), (cheek, 6))), (f'{t:.2f}', 11), (f'{fr - ff:.2f}', 13))
+        row((o, 7), *((f'{v:.3f}', n) for v, n in ((ff, 20), (fr, 6), (rol, 6), (piv, 8), (seat, 6), (cheek, 6), (FE_FINGER_GRIP, 6))), (f'{t:.2f}', 11), (f'{fr - ff:.2f}', 13))
     print('  seats: 20 kN/mm for one bearing seat in PET-CF (the reviewers found 14 to 28), cheeks 25 kN/mm (assumed)')
     print(f'  front to rear is {twist:.2f} at most, {twist / (2 * 15.95) * 57.3:.2f} deg turn of the pad: MORE than the goal of 0.2. The outer arm holds against this turn too, that is not counted, so the real one is smaller')
     out['give_50N'], out['give_front_rear_50N'] = w, twist
@@ -303,7 +306,7 @@ def strength(out):
     rows += [('one finger, cap', 'front pin 8 in the lever plate, 7075', pin_press(q1 * 1.4, 8, 4.0, 32.1 - 25.2), 330), ('one finger, cap', 'roller pin 5 in the lever plate, 7075', pin_press(q1, 5, 4.0, 25.2 - P.ROLL_Y), 330),
              ('one finger, cap', 'lever plate, bending beside the pivot hole', q1 * P.LEV_R / (4 * (17.6 ** 3 - 8 ** 3) / 12 / 8.8), 250)]
     wall = q1 / (8.0 * 2.0)                                                 # push of the roller on the thinnest wall, spread over 8 mm
-    rows += [('one finger, cap', 'cam wall, bending at the groove floor', q1 * 2.4 * 6 / (14 * P.RIM ** 2), 330)]
+    rows += [('one finger, cap', 'cam wall, bending at the groove floor', q1 * (P.ROLL_Y - P.GROOVE_Y) * 6 / (14 * P.RIM ** 2), 330)]
     for n, t, s, lim in rows:
         row((n, 16), (t.ljust(46), 46), (f'{s:.1f} MPa', 9), (f'of {lim}', 7), ('ok' if s <= lim else 'TOO HIGH', 8))
     out['strength_worst'] = max((s / lim, t) for n, t, s, lim in rows)
@@ -510,6 +513,8 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
              grip=dict(max_N=GRIP_MAX, motor_grips_up_to_mm=GRIP_TO, why='wider open the cam ramps down to its parking place, there only the springs grip', long_N=long_N,
                       long_why=f'force one finger may hold for hours, the smallest of three: what the motor can close with at its heat limit of {math.floor(t * 20) / 20:.2f} N m, {GRIP_LONG:.0f} N, and {GRIP_LONG_WIDE[1]:.0f} N from {GRIP_LONG_WIDE[0]:.0f} mm on (front shell, plastic creeps). Wider than {GRIP_TO:.0f} mm only the springs. A reason to warn, not to let go'),
              heat=dict(for_ever_Nm=round(math.floor(t * 20) / 20, 2), short_after_Nm=1.0, short=[[2.43, float(out['short_243_s'] or 0)]], why='motor skin 60 C at 25 C room, simple calculated model'),
+             play_mm=round(out['play_no_springs'][0], 2), play_note='one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is ' + f'{out["play_typical_high"][0]:.2f}',
+             stiffness_N_mm=[[float(o), round(50 / t, 0)] for o, t in out['give_rows']], stiffness_note='one fingertip against the motor that holds, printed finger included, calculated for 50 N',
              moving_mass_g=dict(each_finger_side=M_FIN * 1000), motor_inertia_note='AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10', output_inertia_kgm2=round(J_ROT + J_CAM, 6),
              tip_height_closed=round(P.TIP_Z, 1), measured=False)
     with open(path, 'w', encoding='utf8', newline='\n') as f:

@@ -110,7 +110,7 @@ To make the print files:
 - Hex keys 1.5, 2, 2.5 and 4 mm. The 4 mm key must be long.
 - A small torque screwdriver, 0.2 to 1.2 N m. Two kinds of screws need more: 1.5 N m (M4 of the lever plates) is a push of 15 N, 100 mm away from the screw, 5 N m (M6 of the robot plate) is a push of 50 N there. A luggage scale shows you these forces.
 - Soldering iron at 250 °C or less, with tips for M3 and M5 inserts. An insert is a brass thread that you melt into the plastic.
-- Drills 5 and 8 mm. A drill press with a drill vise and a 90 degree countersink only when the lever plates come plain. Order them with the countersinks cut, as one LEFT and one RIGHT plate, then you do not need it.
+- Drills 5 and 8 mm. The countersinks in the foot strips and in the motor plate need a 90 degree countersink and a slow drill, or order the parts with the countersinks cut.
 - A straight rod of 8 mm and two of 5 mm, about 70 mm long.
 - Vise that opens at least 115 mm, two small flat screwdrivers with blade and shaft 2 mm thick, steel ruler, side cutter, wire stripper, caliper, luggage scale, multimeter.
 - Slow two-part epoxy, Loctite 638, 243 and 222, super glue, grease, clear varnish.

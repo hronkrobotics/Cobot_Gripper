@@ -46,7 +46,8 @@ TURN = mul(at(0, P.LEV_Y[0] + P.LEV_Y[1], 0), FLIP)                       # the 
 PARTS = {
     'Cam Disc': mil('cam_disc', '6061', 'JLCCNC 7075-T6, milled from two sides, hard anodised black', col=ANO),
     'Motor Plate': mil('motor_plate', '6061', 'laser cut 6061, 3 mm'),
-    'Lever Plate': mil('lever_plate', '6061', 'JLCCNC 7075-T6, 4 mm, anodised black, two equal pieces', col=ANO),
+    'Lever Plate Right': mil('lever_plate_right', '6061', 'JLCCNC 7075-T6, 4 mm, anodised black, countersinks finished', col=ANO),
+    'Lever Plate Left': mil('lever_plate_left', '6061', 'JLCCNC 7075-T6, 4 mm, anodised black, countersinks finished', col=ANO),
     'Stop Strip': dict(make='parts_drive.stop_strip', kind='bought', mat='tpu', bom='McMaster 1376N13, neoprene 60A, 1/16 inch (1.6), self adhesive: cut 4.4 x 7', col=(.05, .05, .05)),
     'Inner Arm Right': own('inner_arm_right', up='x'), 'Inner Arm Left': own('inner_arm_left', up='-x'),
     'Outer Arm Right': own('outer_arm_right', up='-x'), 'Outer Arm Left': own('outer_arm_left', up='x'),
@@ -82,7 +83,7 @@ for x, z in P.round3(13.5, P.HUB_A):
 for s in (1, -1):
     for x, z, d in groove_ends(s):
         a = math.radians(d)
-        C('Stop Strip', ((x, 20.05, z), (math.cos(a), 0.0, math.sin(a)), (0.0, 1.0, 0.0), (-math.sin(a), 0.0, math.cos(a))), 6)
+        C('Stop Strip', ((x, (P.GROOVE_Y + P.CAM_Y[1]) / 2, z), (math.cos(a), 0.0, math.sin(a)), (0.0, 1.0, 0.0), (-math.sin(a), 0.0, math.cos(a))), 6)
 # 4 arms, 5 into the shell (table.py), 7 levers and covers
 ROLL = lever_end()
 for s, n in ((1, 'R'), (-1, 'L')):
@@ -94,9 +95,9 @@ for s, n in ((1, 'R'), (-1, 'L')):
         I('standoff_m4_8', frame((s * P.LEV_X, P.LEV_Y[0], q), YM, ZP), 4)
         I('m4x10_csk', frame((s * P.LEV_X, P.LEV_Y[1] - SC, q), YM), 7)
     I('dowel_8x24', frame((0, -22.55, 0), YM), 4)
-    I('Lever Plate', at() if s > 0 else TURN, 7)
+    I('Lever Plate ' + side, at() if s > 0 else TURN, 7)
     I('dowel_8x12', frame((0, 28.9, 0), YP), 7)
-    I('dowel_5x10', frame((s * ROLL[0], 23.2, ROLL[1]), YP), 7)
+    I('dowel_5x10', frame((s * ROLL[0], 23.6, ROLL[1]), YP), 7)
     I('b695zz', frame((s * ROLL[0], P.ROLL_Y, ROLL[1]), YP), 7)
     for y in (22.2, 22.7):
         I('shim_5x7x0.5', frame((s * ROLL[0], y, ROLL[1]), YP), 7)
@@ -118,15 +119,15 @@ for s, n in ((1, 'R'), (-1, 'L')):
         CH.append((f, 'shim_5x7x0.5', mul(fl, frame((x, -P.KN_Y, z), YP)), 5))
 
 FITS = [
-    ('m3x8_csk', 'insert_m3', 'thread'), ('m4x10_csk', 'standoff_m4_8', 'thread'), ('m2.5x*', 'ak45_10', 'thread in the motor'), ('m2.5x5_csk', 'Lever Plate', 'M2.5 thread in the plate'),
+    ('m3x8_csk', 'insert_m3', 'thread'), ('m4x10_csk', 'standoff_m4_8', 'thread'), ('m2.5x*', 'ak45_10', 'thread in the motor'), ('m2.5x5_csk', 'Lever Plate *', 'M2.5 thread in the plate'),
     ('m5x16_cap', 'insert_m5', 'thread'), ('insert_m5', 'Knuckle Seat', 'insert melted into plastic'),
-    ('dowel_*', 'b6*', 'pin in the bearing bore'), ('dowel_8x24', '* Arm *', 'pin bonded in the arm'), ('dowel_*', 'Lever Plate', 'pin bonded in the plate'), ('dowel_5x36', 'Knuckle Seat', 'pin bonded in the knuckle'),
+    ('dowel_*', 'b6*', 'pin in the bearing bore'), ('dowel_8x24', '* Arm *', 'pin bonded in the arm'), ('dowel_*', 'Lever Plate *', 'pin bonded in the plate'), ('dowel_5x36', 'Knuckle Seat', 'pin bonded in the knuckle'),
     ('dowel_5x*', 'shim_5x7x0.5', 'pin through the shims'), ('shim_5x7x0.5', 'Knuckle Seat', 'shim on the flat side of the knuckle'), ('b695*', 'shim_5x7x0.5', 'shim on the inner ring'), ('b695_2rs', '* Arm *', 'bearing bonded in its seat'), ('b695_2rs', 'Knuckle Seat', 'the inner ring touches the knuckle'),
     ('b695zz', 'Cam Disc', 'roller runs in its groove, 0.04 play per side'), ('b688_2rs', '* Arm *', 'the collar touches the inner ring'), ('b688_2rs', 'Lever Cover *', 'the collar touches the inner ring'),
     ('ak45_10', 'Cam Disc', 'the cam is screwed to the turning disc of the motor'), ('ak45_10', 'Motor Plate', 'the motor is screwed to the plate'), ('Stop Strip', 'Cam Disc', 'glued into the end of the groove'),
-    ('standoff_m4_8', 'Inner Arm *', 'steel sleeve bonded in the arm'), ('standoff_m4_8', 'Lever Plate', 'the screw pulls plate and sleeve together'), ('spring_9657k517', 'Spring *', 'the spring presses on the flange'),
+    ('standoff_m4_8', 'Inner Arm *', 'steel sleeve bonded in the arm'), ('standoff_m4_8', 'Lever Plate *', 'the screw pulls plate and sleeve together'), ('spring_9657k517', 'Spring *', 'the spring presses on the flange'),
     ('Spring Post', 'Inner Arm *', 'flange on its seat, it rocks'), ('Spring Tube', 'Outer Arm *', 'flange on its seat, it rocks'), ('Pin Cap', '* Arm *', 'soft plug'), ('Lever Cover *', 'Inner Arm *', 'the cover hooks under the skin of the arm'),
-    ('dowel_8x12', 'Lever Cover *', 'the cover sits on the pin'), ('m4x10_csk', 'Lever Plate', 'the builder cuts this countersink, it is not in the shop part'),
+    ('dowel_8x12', 'Lever Cover *', 'the cover sits on the pin'),
 ]
 DRAW = {}
 PARTS_D, CH_D, FITS_D = PARTS, CH, FITS                                  # the names of the task sheet

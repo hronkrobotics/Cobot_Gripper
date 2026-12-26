@@ -88,7 +88,7 @@ def outside(p, kind):
     if kind == 'outer':                                                  # back at x = +9
         q = below(e, 7.4, b, 1) + [(b, r + k - b, 3.5), (k - e, r + e, (k - e) / .4145), (-e, r + e, e - .01), (-e, r - 5, 25), (f, r - 13, 25), (f, 13, 25), (-e, 5, 25)]
     else:                                                                # back at x = -9
-        tip = [(-b, r + k - b, 3.5), (e - k, r + e, (k - e) / .4145), (e, r + e, e - .01), (e, 63.5, 8), (f, 59.5, 8)]                    # wide from the spring shelf on: the shelf hangs between the walls, not in front of them
+        tip = [(-b, r + k - b, 3.5), (e - k, r + e, (k - e) / .4145), (e, r + e, e - .01), (e, 55.0, 8), (f, 51.0, 8)]                    # wide from below the spring shelf on: the shelf hangs between the walls, not in front of them
         q = below(h, 6.7, b, -1) + tip + [(f, 13, 30), (h, 5, 30)] if kind == 'inner' else below(h, 6.6, f, 1) + tip[::-1] + [(-b, 6.5, 12), (-h, 1.5, 12)]
     p.ext('xz', rounded(q), P.ARM_B, P.ARM_F, NEW, name='Arm')
     p.ext('yz', side_view(P.ARM_B, P.ARM_F, -P.TIP_Y, P.TIP_Y), -20, 20, COMMON, name='Slim toward the tip')
@@ -109,15 +109,15 @@ def _inner(s):
     line = lambda x: KN + 1.2 - 0.386 * x                                # 0.8 below the knuckle of the closed hand
     c = p.tool('Spring shelf')
     c.ext('xz', rounded([(-7, SHELF), (16, SHELF, .6), (16, line(16), .6), (0, line(0)), (-7, line(0))]), -17, 17, NEW, name='Shelf runs into both walls')
-    c.ext('xy', rounded([(-8, -17), (5.4, -17), (8.2, -13.2, 2.5), (19, -13.2, 1), (19, 13.2, 1), (8.2, 13.2, 2.5), (5.4, 17), (-8, 17)]), SHELF - 1, SHELF + 12, COMMON, name='It leaves the free edges of the walls alone')
+    c.ext('xy', rounded([(-8, -17), (7.4, -17), (9.4, -14.2, .8), (9.9, -13.2, 1.5), (19, -13.2, 1), (19, 13.2, 1), (9.9, 13.2, 1.5), (9.4, 14.2, .8), (7.4, 17), (-8, 17)]), SHELF - 1, SHELF + 12, COMMON, name='It runs into the walls up to their free edge')
     p.combine(c, JOIN)
     p.cut('xz', rect(-20, KN, 20, 120), -P.TIP_IN, P.TIP_IN, name='Room for the knuckle')
     p.fillet(p.edges(lambda e, q: abs(q[2] - SHELF) < .01 and abs(q[5] - SHELF) < .01 and abs(q[0] - P.WEB_IN) < .01 and abs(q[3] - P.WEB_IN) < .01 and q[4] - q[1] > 20), 2.0, 'Shelf corner', must=False)
-    w, q, f1 = P.TIP_IN + .1, 2.2, P.FACE_IN - .03
+    w, q, f1 = P.TIP_IN + .1, 3.6, P.FACE_IN - .03                       # q: the round under the shelf. The springs pull here all the time, with 2.2 it was 1.8 times over our limit
     for k in (1, -1):
         c = p.tool('Shelf runs into the wall')
         c.ext('yz', [('M', (k * (w + 1), SHELF + .5)), ('L', (k * (w + 1), SHELF - q)), ('L', (k * w, SHELF - q)), ('A', (k * (w - q * .293), SHELF - q * .293), (k * (w - q), SHELF)), ('L', (k * (w - q), SHELF + .5)), ('L', (k * (w + 1), SHELF + .5))], P.WEB_IN - 1, 12, NEW, name='Round under the shelf')
-        c.ext('xz', rounded([(-20, 50), (f1, 50), (f1, 59.5, 8), (P.EYE_IN - .03, 63.5, 8), (P.EYE_IN - .03, 70), (-20, 70)]), -30, 30, COMMON, name='It ends with the wall')
+        c.ext('xz', rounded([(-20, 40), (f1, 40), (f1, 51.0, 8), (P.EYE_IN - .03, 55.0, 8), (P.EYE_IN - .03, 70), (-20, 70)]), -30, 30, COMMON, name='It ends with the wall')
         p.combine(c, JOIN)
         p.ext('yz', [('M', (k * (w + .5), KN - 3)), ('L', (k * (w - .8), KN - 3)), ('L', (k * (w - .8), KN - 1.5)), ('L', (k * w, KN - .1)), ('L', (k * (w + .5), KN - .1)), ('L', (k * (w + .5), KN - 3))], P.WEB_IN - 1, 7.6, JOIN, name='Upper corner of the shelf')
     p.cut('xz', crown(*P.SPR_IN, 1, P.CROWN_IN), -12.6, 12.6, name='Round seat, the post rolls on it')
@@ -133,7 +133,7 @@ def _inner(s):
     # front half: free of the cam, flat for the lever plate, steel sleeves
     p.cut('xz', cam_edge(), CAM_D[0], 40, name='Room for the cam')
     a, b = P.LEV_Y
-    p.cut('xz', rounded([(-7.25, -30), (20, -30), (20, P.LEV_END + .15), (-7.25, P.LEV_END + .15, 3.1)]), a, 40, name='Bed of the lever plate, open to the upper side')
+    p.cut('xz', rounded([(-7.4, -30), (20, -30), (20, P.LEV_END + .15), (-7.4, P.LEV_END + .15, 3.1)]), a, 40, name='Bed of the lever plate, open to the upper side')
     c, t = P.COVER_END + .2, P.COVER_Y[0] - .1
     p.cut('xz', rect(5.5, 50, 20, c), a, 40, name='Room for the rim of the cover: rim and skin end at one height')
     p.ext('yz', [('M', (t, -40)), ('L', (40, -40)), ('L', (40, c)), ('L', (P.ARM_F, c)), ('L', (t, c + P.ARM_F - t)), ('L', (t, -40))], -20, 20, CUT, name='Bed of the cover, its upper edge hooks under the skin')
@@ -208,7 +208,7 @@ def _outer(s):
     p.ext('xz', rounded([(e, t - 1), (w - .5, t - 1), (w - .5, 13), (e, 13)]), -CHAN - 1, CHAN + 1, JOIN, name='Back runs into the shelf')
     p.cut('xy', circle(P.SPR_OUT[0], 0, 12.9), t, t + 8, name='Seat of the spring tube')
     p.cut('xz', crown(*P.SPR_OUT, -1, P.CROWN_OUT), -12.6, 12.6, name='Round seat, the tube rolls on it')
-    p.ext('xy', stud(P.SPR_OUT[0], 6.6, -1), t - 1, t + STUD, JOIN, name='Stud in the spring tube')
+    p.ext('xy', stud(P.SPR_OUT[0], 4.6, -1), t - 1, t + STUD, JOIN, name='Stud in the spring tube, as wide as the one of the inner arm: the spring may go in either way round')
     collar(p, P.ARM_B, -1)
     collar(p, P.ARM_F, 1)
     p.hole((0, P.ARM_B - 0.8, 0), '+y', P.PIN_D, 29.5 - 10.5, name='Pin 8 x 24, rear')
@@ -279,8 +279,8 @@ def pin_cap():
 
 # ================================================================ spring cartridge
 FL = P.FLANGE                                                            # flange under each end of the spring
-POST_L, TUBE_L = 40.5, 39.6                                              # over all, from the seat
-LUG = (4.0, 3.0, 8.3)                                                    # width, height, radius
+POST_L, TUBE_L = 42.0, 39.6                                              # over all, from the seat
+LUG = (4.0, 4.5, 8.3)                                                    # width, height, radius. The lower face carries the locked spring, 37.5 over the seat
 # seat to seat: longest, shortest, locked short. At 0 mm the seats are 66.0 apart, at 140 mm 47.3
 FREE_L, WORK_L, LOCK_L = 67.5, 46.6, 58.3
 # the post can turn only at these lengths. LOCK to WORK: that is the hand at 74 to 88 mm. LOCK to the way out: 1.5 mm shorter, only a vise gets there. So a locked spring cannot fly apart when somebody bumps it
@@ -289,7 +289,7 @@ TURN_L, OUT_L = (54.6, 56.6), (52.6, 53.1)
 
 def _flange(p):
     p.ext('xy', circle(0, 0, 12.4), 0, FL, NEW, name='Flange')
-    p.rcut(rounded([(11.0, -1), (13, -1), (13, .6), (11.0, 0)]), name='Soft lower edge, 45 degrees')
+    p.rcut(rounded([(10.4, -1), (13, -1), (13, 1.0), (10.4, 0)]), name='Flat cone on the edge: free of the round under the shelf of the arm')
     p.cut('xy', sector(11.3, 14, 15, 6.5, 12), -1, FL + 1, name='Notches: turn it with a small screwdriver')
 
 
@@ -311,7 +311,7 @@ def spring_post():
     p.spin(rounded([(0, 1), (9.5, 1), (9.5, FL + .3, .5), (8.3, FL + 1.6, 3), (6.75, FL + 3.8, 4), (6.75, FL + 6), (0, FL + 6)]), (0, 0, 0), '+z', JOIN, 'Thick neck: the flange stands on a line and wants to bend there')
     p.ext('xy', sector(5.5, LUG[2], 0, 13.5, 2), POST_L - LUG[1], POST_L, JOIN, name='Two lugs')
     n = 3.0
-    p.rcut(rounded([(0, -1), (5, -1), (5, 3.4), (n, 5.4), (n, 11.0), (5, 13.0), (5, POST_L + 1), (0, POST_L + 1)]), name='Hollow, sits on the stud')
+    p.rcut(rounded([(0, -1), (5, -1), (5, 3.4), (n, 5.4), (n, POST_L + 1), (0, POST_L + 1)]), name='Hollow, sits on the stud. Thick wall behind the lugs')
     _marks(p, -60, 1, 'One line')
     return p.done()
 
@@ -322,7 +322,7 @@ def spring_tube():
     _flange(p)
     p.ext('xy', circle(0, 0, 9.55), 0, TUBE_L, JOIN, name='Tube')
     p.chamfer(p.rim('z', TUBE_L), .8, 'Lead-in for the spring', must=False)
-    p.cut('xy', circle(0, 0, 7.1), -1, TUBE_L + 1, name='Bore')
+    p.rcut(rounded([(0, -1), (5.1, -1), (5.1, 3.2), (7.1, 3.9), (7.1, TUBE_L + 1), (0, TUBE_L + 1)]), name='Bore, with a floor: the flange stands on a line and wants to bend there')
     top = lambda L: L - POST_L + LUG[1]                                  # upper face of the lugs over the seat of the tube, L = seat to seat
     q = LUG[2] + .3
     a, b = top(TURN_L[0]) - LUG[1], top(TURN_L[1])
