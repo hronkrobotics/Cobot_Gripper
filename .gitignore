@@ -36,6 +36,7 @@ mechanical/*/build_it.json
 
 # Finished website, dev/site/build.py writes it
 dev/site/_site/
+dev/site/.wrangler/
 
 # Pictures of the work on the CAD stay out. The strength results that mechanical/rail/calc.py reads stay in
 !mechanical/rail/shots/
