@@ -1,7 +1,7 @@
 ﻿# test=T21
 # gripper=link
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,cycles,repeat,play_left_mm,play_right_mm,force_scale_g,lever_ratio,stroke_s,friction_A,loose_screws,note
 1,0,1,0.06,0.166,1695,3,0.69,0.114,0,made up
 2,0,2,0.051,0.142,1670,3,0.7,0.119,0,made up

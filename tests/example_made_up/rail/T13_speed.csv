@@ -1,29 +1,29 @@
 ﻿# test=T13
 # gripper=rail
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,speed_pct,way,time_s,peak_supply_A,note
 1,100,opening,0.7,0.86,made up
 2,100,closing,1.55,0.89,made up
 3,50,opening,1.31,0.57,made up
 4,25,closing,2.38,0.38,made up
-5,50,opening,1.29,0.6,made up
-6,25,opening,2.44,0.35,made up
+5,50,opening,1.3,0.6,made up
+6,25,opening,2.46,0.35,made up
 7,100,opening,0.71,0.86,made up
 8,25,closing,2.41,0.39,made up
 9,50,closing,1.47,0.55,made up
-10,50,opening,1.26,0.58,made up
+10,50,opening,1.27,0.58,made up
 11,100,opening,0.7,0.91,made up
 12,100,closing,1.5,0.86,made up
-13,25,opening,2.45,0.38,made up
+13,25,opening,2.47,0.38,made up
 14,100,opening,0.72,0.89,made up
 15,25,closing,2.4,0.38,made up
 16,50,closing,1.43,0.6,made up
-17,25,opening,2.47,0.33,made up
-18,25,opening,2.41,0.39,made up
+17,25,opening,2.49,0.33,made up
+18,25,opening,2.42,0.39,made up
 19,50,closing,1.47,0.57,made up
 20,25,closing,2.45,0.42,made up
 21,50,closing,1.39,0.61,made up
-22,50,opening,1.25,0.52,made up
+22,50,opening,1.26,0.52,made up
 23,100,closing,1.51,0.9,made up
 24,100,closing,1.54,0.85,made up

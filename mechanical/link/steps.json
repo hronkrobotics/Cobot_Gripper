@@ -763,23 +763,14 @@
      ]
     },
     {
-     "text": "The arm set with its locked spring. The post sits on the stud of the inner arm, the tube on the stud of the outer arm",
+     "text": "The arm set with its locked spring. The inner arm is left out of the picture: the post sits on its stud. The tube sits on the stud of the outer arm",
      "open": 50,
      "show": [
-      "inR/*",
       "outR/*",
       "finR/Knuckle Seat"
      ],
      "hide": [
-      "Lever Plate *",
-      "Lever Cover*",
-      "b695zz",
-      "dowel_8x12",
-      "dowel_5x10",
-      "m4x10_csk",
-      "m2.5x5_csk",
-      "spr*L/*",
-      "Inner Arm*"
+      "spr*L/*"
      ],
      "photo": [
       90,

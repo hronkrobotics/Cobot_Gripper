@@ -1,7 +1,7 @@
 ﻿# test=T03
 # gripper=rail
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,state,repeat,std_current_A,std_speed_rad_s,log_file,note
 1,"still, holding",2,,,,
 2,moving 10 mm/s,3,,,,

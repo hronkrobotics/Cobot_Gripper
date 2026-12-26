@@ -1,7 +1,7 @@
 ﻿# test=T09
 # gripper=link
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,finger,opening_mm,repeat,at_0N_mm,at_10N_mm,at_20N_mm,at_30N_mm,at_40N_mm,at_50N_mm,back_at_0N_mm,says_at_0N_mm,says_at_50N_mm,note
 1,left,130,2,,,,,,,,,,
 2,left,130,1,,,,,,,,,,

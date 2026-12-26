@@ -1,7 +1,7 @@
 ﻿# test=T22
 # gripper=link
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,bar,printed,span_mm,width_mm,thickness_mm,sag_at_20N_mm,break_N,note
 1,1,flat,64,,,,,
 2,2,flat,64,,,,,

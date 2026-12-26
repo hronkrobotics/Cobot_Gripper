@@ -1,7 +1,7 @@
 ﻿# test=T15
 # gripper=rail
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,finger,pad,fitted,part,grip_N,pull_N,note
 1,soft,rubber,2,cardboard,30,,
 2,soft,rubber,2,plastic,30,,

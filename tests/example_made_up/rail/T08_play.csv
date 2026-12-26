@@ -1,7 +1,7 @@
 ﻿# test=T08
 # gripper=rail
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,finger,opening_mm,repeat,at_minus5N_mm,at_minus2N_mm,at_plus2N_mm,at_plus5N_mm,note
 1,left,10,6,2.777,2.795,2.859,2.881,made up
 2,left,10,3,2.556,2.575,2.638,2.643,made up

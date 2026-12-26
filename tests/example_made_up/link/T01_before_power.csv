@@ -1,7 +1,7 @@
 ﻿# test=T01
 # gripper=link
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,item,how,unit,low,high,reading,note
 1,A1. Motor label says AK45-10 V3.0 KV75 and 24 V,"read it, take a photo",1 = yes,1,1,1,made up
 2,A2. Depth of the threaded holes in the outer ring of the motor,thin rod and caliper,mm,4.9,,6.8,made up

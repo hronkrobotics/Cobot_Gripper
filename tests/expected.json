@@ -1,6 +1,6 @@
 {
  "_about": "Expected values and stop limits of all tests, written by update_expected.py. Do not edit: change the source or the script and run it again. value = calculated, accept = how far a measurement may be away and still count as the same, stop = something is wrong, good = low or high: better in that direction is fine too. kind says where a number comes from, \"text\" = read from a sentence, no file holds it as a number.",
- "_date": "2026-12-25",
+ "_date": "2026-12-26",
  "_status": "Everything calculated or simulated from the CAD, the board and the firmware of that day. Nothing was measured.",
  "limits": {
   "cut_from_mm": {
@@ -203,7 +203,7 @@
     "accept": 0.04,
     "stop": 0.3,
     "kind": "calculated",
-    "source": "mechanical/link/calc.py, 95 of 100 hands are better. The springs press the gears to one side"
+    "source": "mechanical/link/calc.py, 95 of 100 hands are better. The springs press the rollers against one side of the groove"
    }
   },
   "flex_50": {
@@ -220,11 +220,11 @@
     "source": "mechanical/rail/calc.py, jaw, rails, body, teeth and finger"
    },
    "link": {
-    "value": 0.7,
-    "accept": 0.23,
-    "stop": 1.4,
+    "value": 0.75,
+    "accept": 0.25,
+    "stop": 1.5,
     "kind": "calculated",
-    "source": "mechanical/link/calc.py 0.62 + hard finger 0.08 (common/FINGERS.md)"
+    "source": "mechanical/link/calc.py 0.67 + hard finger 0.08 (common/FINGERS.md)"
    }
   },
   "repeat_3s": {
@@ -746,7 +746,7 @@
     "accept": 10,
     "stop": 75,
     "kind": "simulated",
-    "source": "simulation/mujoco, share of grips that worked, other parts, study version, not the final design. A rough hint only"
+    "source": "simulation/mujoco, share of grips that worked, other parts, design in mechanical/rail as it was on 2026-12-25 17:21. A rough hint only"
    },
    "link": {
     "value": 100,
@@ -1840,18 +1840,18 @@
     "item": "D1. Mass with hard fingers, board and cable end, without camera",
     "how": "kitchen scale",
     "unit": "g",
-    "low": 1190.0,
-    "high": 1340.0,
-    "source": "CAD (table.py through cad_values.py), 1268 g",
+    "low": 1210.0,
+    "high": 1360.0,
+    "source": "CAD (table.py through cad_values.py), 1285 g",
     "only": "link"
    },
    {
     "item": "D2. Center of mass over the robot face, closed",
     "how": "hang it on a string from two points, see step 6",
     "unit": "mm",
-    "low": 79,
-    "high": 87,
-    "source": "CAD, 83.3 mm. The other two are 0 and 0.9 from the middle",
+    "low": 80,
+    "high": 88,
+    "source": "CAD, 83.7 mm. The other two are 0 and 0.9 from the middle",
     "only": "link"
    },
    {
@@ -1884,7 +1884,7 @@
     "item": "D6. Largest opening",
     "how": "caliper between the pads",
     "unit": "mm",
-    "low": 139,
+    "low": 138,
     "high": 142,
     "source": ""
    }
@@ -1985,7 +1985,7 @@
    "test": "T08",
    "text": "Play if the springs did not press",
    "unit": "mm",
-   "rail": 0.16,
+   "rail": 0.34,
    "link": 0.62,
    "kind": "calculated",
    "source": "calc.py of the gripper"
@@ -2066,7 +2066,7 @@
    "test": "T20",
    "text": "Parts that came out of the bin at all",
    "unit": "%",
-   "rail": 84,
+   "rail": 79,
    "link": 78,
    "kind": "simulated",
    "source": "simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above"
@@ -2092,60 +2092,60 @@
  ],
  "_simulated": {
   "rail": {
-   "homing_s": 13.31,
-   "after_homing_mm": 91.8745,
+   "homing_s": 13.33,
+   "after_homing_mm": 91.8703,
    "friction_Nm": 0.1424,
-   "lost_motion_mm": 0.1111,
-   "stop_error_mm": 0.1383,
+   "lost_motion_mm": 0.1122,
+   "stop_error_mm": 0.113,
    "gives_way_50N_mm_10": 0.2215,
-   "gives_way_50N_mm_70": 0.2237,
-   "gives_way_50N_mm_130": 0.2255,
-   "open_s_25": 2.255,
+   "gives_way_50N_mm_70": 0.2243,
+   "gives_way_50N_mm_130": 0.2256,
+   "open_s_25": 2.268,
    "close_s_25": 2.241,
-   "open_s_50": 1.174,
+   "open_s_50": 1.181,
    "close_s_50": 1.353,
    "open_brake_A": 0.0,
-   "open_peak_A": 0.8775,
-   "open_s_100": 0.678,
+   "open_peak_A": 0.8758,
+   "open_s_100": 0.681,
    "close_brake_A": 0.0,
-   "close_peak_A": 0.2761,
+   "close_peak_A": 0.2753,
    "close_s_100": 1.35,
-   "open_s_brake1_25": 2.255,
+   "open_s_brake1_25": 2.268,
    "close_s_brake1_25": 2.241,
-   "open_s_brake1_50": 1.174,
-   "close_s_brake1_50": 1.171,
+   "open_s_brake1_50": 1.181,
+   "close_s_brake1_50": 1.17,
    "open_brake_A_brake1": 0.0,
-   "open_peak_A_brake1": 0.8775,
-   "open_s_brake1_100": 0.678,
-   "close_brake_A_brake1": 0.0226,
-   "close_peak_A_brake1": 0.2761,
+   "open_peak_A_brake1": 0.8768,
+   "open_s_brake1_100": 0.681,
+   "close_brake_A_brake1": 0.0227,
+   "close_peak_A_brake1": 0.2755,
    "close_s_brake1_100": 1.077,
    "peak_worst_N_25": 10.4786,
    "peak_mean_N_25": 10.4229,
    "peak_worst_N_50": 14.6718,
    "peak_mean_N_50": 14.0489,
    "peak_worst_N_100": 25.3156,
-   "peak_mean_N_100": 24.3551,
+   "peak_mean_N_100": 24.3552,
    "hold_A_50": 0.1459,
    "hold_Nm_50": 0.4802,
    "hold_A_70": 0.2109,
    "hold_Nm_70": 0.9725,
-   "after_cut_N_15": 31.1021,
-   "after_cut_N_25": 25.3666,
-   "after_cut_N_45": 31.89,
+   "after_cut_N_15": 31.1058,
+   "after_cut_N_25": 25.3668,
+   "after_cut_N_45": 31.8899,
    "after_cut_N_70": 27.3946,
    "heat_warning_min": 1.05,
    "after_10min_N": 83.1257,
    "can_out_way_mm": 1.0464,
    "can_out_mm_s": 271.6433,
    "cut_open_s_2": 1.315,
-   "cut_open_mm_s_2": 58.5679,
+   "cut_open_mm_s_2": 58.5673,
    "cut_open_A_2": 0.8803,
-   "cut_open_s_3": 1.105,
-   "cut_open_mm_s_3": 67.9423,
+   "cut_open_s_3": 1.104,
+   "cut_open_mm_s_3": 67.9417,
    "cut_open_A_3": 0.8785,
    "cut_open_s_4": 0.953,
-   "cut_open_mm_s_4": 77.3163,
+   "cut_open_mm_s_4": 77.3157,
    "cut_open_A_4": 0.8767
   },
   "link": {
@@ -2209,7 +2209,7 @@
  "_cad": {
   "rail": {
    "name": "rail",
-   "mass": 1399.485634686146,
+   "mass": 1399.1960429663466,
    "centre": [
     -0.1,
     -0.4,
@@ -2261,16 +2261,16 @@
   },
   "link": {
    "name": "link",
-   "mass": 1267.6927746542938,
+   "mass": 1284.9125898755892,
    "centre": [
     -0.0,
     -0.9,
-    83.3
+    83.7
    ],
    "centre_open": [
     -0.0,
     -0.9,
-    78.6
+    78.9
    ],
    "tips": [
     "finR",

@@ -1,7 +1,7 @@
 ﻿# test=T24
 # gripper=link
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,print,drawn_mm,measured_mm,fit,sink_mm,note
 1,1,16.0,15.89,press,,made up
 2,1,16.05,15.93,press,,made up

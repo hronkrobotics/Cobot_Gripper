@@ -1,7 +1,7 @@
 ﻿# test=T13
 # gripper=link
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,speed_pct,way,time_s,peak_supply_A,note
 1,100,opening,0.67,0.93,made up
 2,100,closing,1.22,0.98,made up

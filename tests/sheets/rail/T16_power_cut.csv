@@ -1,7 +1,7 @@
 ﻿# test=T16
 # gripper=rail
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,kind,set_N,opening_mm,lever_ratio,before_g,after_g,after_10min_g,dropped,note
 1,force block,70,40,3,,,,,
 2,force block,70,40,3,,,,,

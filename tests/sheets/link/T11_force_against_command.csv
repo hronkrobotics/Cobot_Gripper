@@ -1,7 +1,7 @@
 ﻿# test=T11
 # gripper=link
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,opening_mm,command_N,way,lever_ratio,scale_g,gripper_says_N,note
 1,40,10,from below,3,,,
 2,40,10,from below,3,,,

@@ -629,7 +629,7 @@ The spring in its cartridge, left the tube, right the post. In the vise: press, 
 
 ![Step 12](guide/step_12b.jpg)
 
-The arm set with its locked spring. The post sits on the stud of the inner arm, the tube on the stud of the outer arm:
+The arm set with its locked spring. The inner arm is left out of the picture: the post sits on its stud. The tube sits on the stud of the outer arm:
 
 ![Step 12](guide/step_12c.jpg)
 

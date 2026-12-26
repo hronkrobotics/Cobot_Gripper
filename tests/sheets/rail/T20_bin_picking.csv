@@ -1,7 +1,7 @@
 ﻿# test=T20
 # gripper=rail
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,round,finger,pad,speed,battery_AA,marker_pen,bolt_M12x60,soap_bar,card_deck,paper_tube,tennis_ball,drink_can,rice_bag_500g,spoon,minutes,note
 1,1,hard,plain,fast,,,,,,,,,,,,
 2,1,soft,plain,slow,,,,,,,,,,,,

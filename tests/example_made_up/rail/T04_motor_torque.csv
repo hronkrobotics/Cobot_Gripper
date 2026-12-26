@@ -1,7 +1,7 @@
 ﻿# test=T04
 # gripper=rail
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,command_Nm,way,lever_mm,scale_g,motor_A,supply_A,note
 1,2.0,up,100,1745,1.771,0.425,made up
 2,0.5,down,100,592,0.44,0.084,made up

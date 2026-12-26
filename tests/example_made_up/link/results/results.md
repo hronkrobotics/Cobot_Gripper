@@ -18,10 +18,10 @@ Everything calculated or simulated from the CAD, the board and the firmware of t
 | T06 | All springs, plug pulled: time to close | 0.632 s | 0.600 to 0.664 | 5 | 0.73 +/-0.17 | as calculated |
 | T06 | All springs, plug stays in and the supply is switched off: time to close | 0.454 s | 0.447 to 0.461 | 5 | 0.49 +/-0.23 | as calculated |
 | T07 | Checklist: 24 good, 0 not good, 0 still to do |  |  | 24 |  | all good |
-| T08 | Play of one fingertip, worst place (worst place: right finger at 70 mm) | 0.163 mm | 0.154 to 0.172 | 6 | 0.07 +/-0.04 | differs |
-| T08 | Play of one fingertip, mean of all places | 0.107 mm | 0.049 to 0.166 | 6 |  | measured |
-| T08 | Give of one fingertip | 10.8 um/N | 10.3 to 11.3 | 36 |  | measured |
-| T09 | Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out (worst place: right finger at 130 mm) | 0.579 mm | 0.570 to 0.588 | 4 | 0.7 +/-0.23 | as calculated |
+| T08 | Play of one fingertip, worst place (worst place: right finger at 70 mm) | 0.164 mm | 0.155 to 0.173 | 6 | 0.07 +/-0.04 | differs |
+| T08 | Play of one fingertip, mean of all places | 0.108 mm | 0.049 to 0.166 | 6 |  | measured |
+| T08 | Give of one fingertip | 11.6 um/N | 11.0 to 12.1 | 36 |  | measured |
+| T09 | Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out (worst place: right finger at 130 mm) | 0.620 mm | 0.612 to 0.629 | 4 | 0.75 +/-0.25 | as calculated |
 | T09 | The motor gives way under 50 N (taken out of the bend above. Not a fault, the motor holds like a spring) | 0.250 mm | 0.250 to 0.250 | 24 |  | measured |
 | T09 | Does not come back after 50 N (friction and joints that slip) | 0.011 mm | 0.009 to 0.014 | 24 |  | measured |
 | T10 | Repeatability of the opening, 3 x standard deviation (inside one target and one direction) | 0.056 mm | 0.047 to 0.068 | 60 | 0.06 +/-0.04 | as calculated |

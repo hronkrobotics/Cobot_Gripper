@@ -1,7 +1,7 @@
 ﻿# test=T07
 # gripper=rail
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,item,how,unit,low,high,reading,note
 1,A1. Homing takes,"`home rail`, hands away, nothing between the fingers",s,9,20,12.7,made up
 2,"A2. `status`: springs, times the drawing",`status`,x,0.7,1.3,1.09,made up
@@ -23,4 +23,4 @@ run,item,how,unit,low,high,reading,note
 18,"D3. Fingertip above the robot face, closed",caliper or steel rule,mm,167.0,170.0,169.0,made up
 19,"D4. Fingertip height over the stroke, highest minus lowest",indicator,mm,0,0.2,0.111,made up
 20,D5. Gap between the pads at the foot when the tips just touch,feeler gauge,mm,0,0.3,0.153,made up
-21,D6. Largest opening,caliper between the pads,mm,139,142,140.0,made up
+21,D6. Largest opening,caliper between the pads,mm,138,142,139.0,made up

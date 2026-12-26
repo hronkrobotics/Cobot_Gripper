@@ -1,7 +1,7 @@
 ﻿# test=T02
 # gripper=rail
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,item,how,unit,low,high,reading,note
 1,"A1. **Nothing connected.** Turn the output by hand, one turn in a second: volts on the two big contacts of the motor plug","multimeter, DC. The most important minute of this whole plan",V,2.6,13.2,,
 2,"A2. Which contact was plus? 1 = the one far from the two CAN pins, 2 = the one next to them",the red probe is on plus when the meter shows no minus. Mark it with paint,1 or 2,,,,

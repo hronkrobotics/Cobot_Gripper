@@ -1,7 +1,7 @@
 ﻿# test=T03
 # gripper=link
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,state,repeat,std_current_A,std_speed_rad_s,log_file,note
 1,moving 10 mm/s,3,0.0621,0.0129,,made up
 2,"still, motor off",1,0.0269,0.0045,,made up

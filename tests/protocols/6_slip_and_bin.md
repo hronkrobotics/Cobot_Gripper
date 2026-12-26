@@ -82,9 +82,9 @@
 
 | Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
-| Parts picked at the first try | % | 99 +/-10 | 100 +/-10 | below 75 | Simulated. Rail: simulation/mujoco, share of grips that worked, other parts, study version, not the final design. A rough hint only. Link: simulation/mujoco, share of grips that worked, other parts, design in mechanical/link as it was on 2026-12-25 16:20. A rough hint only |
+| Parts picked at the first try | % | 99 +/-10 | 100 +/-10 | below 75 | Simulated. Rail: simulation/mujoco, share of grips that worked, other parts, design in mechanical/rail as it was on 2026-12-25 17:21. A rough hint only. Link: simulation/mujoco, share of grips that worked, other parts, design in mechanical/link as it was on 2026-12-25 16:20. A rough hint only |
 
 | Good to know before you start | Unit | Rail | Link | Where from |
 |---|---|---|---|---|
-| Parts that came out of the bin at all | % | 84 | 78 | Simulated. simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above |
+| Parts that came out of the bin at all | % | 79 | 78 | Simulated. simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above |
 <!-- end -->

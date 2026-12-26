@@ -31,11 +31,11 @@ The springs press the gears to one side with more than 5 N, so play between the 
 
 | Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
-| Play of one fingertip, worst place | mm | 0.04 +/-0.03 | 0.07 +/-0.04 | above 0.3 | Calculated. Rail: mechanical/rail/calc.py, 95 of 100 hands are better. The springs press the gears to one side. Link: mechanical/link/calc.py, 95 of 100 hands are better. The springs press the gears to one side |
+| Play of one fingertip, worst place | mm | 0.04 +/-0.03 | 0.07 +/-0.04 | above 0.3 | Calculated. Rail: mechanical/rail/calc.py, 95 of 100 hands are better. The springs press the gears to one side. Link: mechanical/link/calc.py, 95 of 100 hands are better. The springs press the rollers against one side of the groove |
 
 | Good to know before you start | Unit | Rail | Link | Where from |
 |---|---|---|---|---|
-| Play if the springs did not press | mm | 0.16 | 0.62 | Calculated. calc.py of the gripper |
+| Play if the springs did not press | mm | 0.34 | 0.62 | Calculated. calc.py of the gripper |
 | Torque of the motor to hold 130 mm open. For ever it may give | N m | 1.27, 1.05 | 1.52, 1.25 | Calculated. motion.json |
 <!-- end -->
 
@@ -62,7 +62,7 @@ The springs press the gears to one side with more than 5 N, so play between the 
 
 | Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
-| Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out | mm | 0.21 +/-0.07 | 0.7 +/-0.23 | Rail above 0.42, Link above 1.4 | Calculated. Rail: mechanical/rail/calc.py, jaw, rails, body, teeth and finger. Link: mechanical/link/calc.py 0.62 + hard finger 0.08 (common/FINGERS.md) |
+| Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out | mm | 0.21 +/-0.07 | 0.75 +/-0.25 | Rail above 0.42, Link above 1.5 | Calculated. Rail: mechanical/rail/calc.py, jaw, rails, body, teeth and finger. Link: mechanical/link/calc.py 0.67 + hard finger 0.08 (common/FINGERS.md) |
 
 | Good to know before you start | Unit | Rail | Link | Where from |
 |---|---|---|---|---|

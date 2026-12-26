@@ -1,7 +1,7 @@
 ﻿# test=T24
 # gripper=rail
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,print,drawn_mm,measured_mm,fit,sink_mm,note
 1,1,16.0,,,,
 2,1,16.05,,,,

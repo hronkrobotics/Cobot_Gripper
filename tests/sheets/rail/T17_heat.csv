@@ -1,7 +1,7 @@
 ﻿# test=T17
 # gripper=rail
 # data=measured
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,time_min,motor_C,motor_plate_C,housing_C,driver_C,room_C,supply_A,note
 1,0,,,,,,,
 2,5,,,,,,,

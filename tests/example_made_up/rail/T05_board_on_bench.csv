@@ -1,7 +1,7 @@
 ﻿# test=T05
 # gripper=rail
 # data=made up
-# expected=expected.json of 2026-12-25
+# expected=expected.json of 2026-12-26
 run,item,how,unit,low,high,reading,note
 1,A1. J1 pin 1 (24V) to GND,"no power, XIAO, U2 and U4 out, ohms",kohm,3.0,6.0,4.11,made up
 2,"A2. J2 pin 6 (24V) to GND, when it has stopped climbing",ohms,kohm,1.0,,1.64,made up
