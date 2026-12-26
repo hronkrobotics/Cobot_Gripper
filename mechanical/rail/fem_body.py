@@ -95,7 +95,7 @@ def crash(name='fem_crash', **run):
     for s in (1, -1):
         m.remote(pocket(s), point=(s * P.STOP['x'], s * sum(y) / 2, sum(z) / 2), F=(s * F, 0, 0), case=A, name='stop')
         m.remote(patches(s, 140), point=(s * 34, s * 25, D.RAIL_Z), M=(0, 0, F * 5.4), case=A, name='blocks')
-        m.force(Rect('x', on=-s * P.XI, y=sorted((s * y1[0], s * y1[1])), z=z1), (-s * F, 0, 0), case=B, name='stop')
+        m.force(Rect('x', on=-s * (P.XI - D.END_PAD), y=sorted((s * y1[0], s * y1[1])), z=z1), (-s * F, 0, 0), case=B, name='stop')
         m.remote(patches(s, 0), point=(-s * 36, s * 25, D.RAIL_Z), M=(0, 0, -F * 5.9), case=B, name='blocks')
     for s in (1, -1):                                                                             # the gear makes both jaws hit at the same time
         m.remote(pocket(s), point=(s * P.STOP['x'], s * sum(y) / 2, sum(z) / 2), F=(s * 680, 0, 0), case='both jaws hit the open stops, 680 N each', name='stop')

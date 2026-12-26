@@ -102,7 +102,7 @@ You need this for step 7. Wear glasses for all of it. Both springs come as long 
 - A small torque screwdriver, 0.2 to 1.2 N m. Only the M6 of the robot plate need more: 5 N m is a push of 50 N, 100 mm away from the screw. A luggage scale shows you this force.
 - Soldering iron at 240 °C, with a tip for M3 inserts. An insert is a brass thread that you melt into the plastic.
 - A small flat steel bar and a thick metal plate. Both stay cold.
-- A steel ruler with a straight edge, sandpaper 240 and 1000, kitchen foil (0.015 mm thick) for shims.
+- A steel ruler with a straight edge, sandpaper 120, 240 and 1000, kitchen foil (0.015 mm thick) for shims.
 - A sheet of glass or a mirror, about 200 x 200 mm, as a flat table.
 - Small cut-off wheel, wire stripper, side cutter, caliper, luggage scale, multimeter.
 - Loctite 638, 243 and 222, super glue, slow two-part epoxy, light grease.
@@ -110,6 +110,7 @@ You need this for step 7. Wear glasses for all of it. Both springs come as long 
 - A second M8 cable with pins, E37 in the parts list. In step 13 it joins the bench supply to the round plug of the finished hand.
 - A flat piece of wood, 40 x 20 mm and 5 to 6 mm thick, strong string, foam, a towel, dry cardboard.
 - Long pliers. They reach where your fingers must not go.
+- Drills 3.0 and 3.2 mm, needle file, small screwdrivers, tweezers, shrink tube, polyimide tape, alcohol.
 - Safety glasses, a dust mask, nitrile gloves for epoxy and Loctite.
 - A second person for steps 7, 12 and 13. Alone, tie one string to a fixed hook.
 
@@ -122,8 +123,8 @@ These sizes are not published, or differ from maker to maker. Ten minutes with a
 | Measure | Good | If not |
 |---|---|---|
 | Length of the rails | 149.5 to 150.5 mm | A little too long: grind one end. More than 151 mm: the rail seat in both shells must change |
-| First hole of the rail to its end | 4.8 to 5.2 mm, with 8 holes in all | Turn the rail around and measure again. Then change the drawing of the shells |
-| Depth of the threaded holes in the front ring of the motor, with a thin rod | 4.8 mm or more, 5.0 by the drawing of the maker. Put your screws through the motor plate later: they must stand out 0.1 mm less than this depth | Grind the tips of the screws. Under 4.5 mm: ask for help before you order the motor plate |
+| First hole of the rail to its end, at both ends | 4.0 to 5.5 mm, with 8 holes in all. The longer end goes to the side with the window | Over 5.5 mm: grind that end. Under 4.0 mm: the drawing of the shells must change |
+| Depth of the threaded holes in the front ring of the motor, with a thin rod | 4.9 mm or more, 5.0 by the drawing of the maker. Put your screws through the motor plate later: they must stand out 0.1 mm less than this depth | Grind the tips of the screws. Under 4.5 mm: ask for help before you order the motor plate |
 | Turns of an M2.5 screw in these holes, by hand | 3.5 turns or more | The same. Only the last 1.6 mm have a thread |
 | Round recess in the turning disc of the motor | 15 mm | Tell the shop the real size for the round boss of the hub |
 | Depth of the M6 threads in the flange of your robot | 7.0 mm or more. CR3, UR3e and UR5e have 8 by their manuals | The screws go 6.3 mm in, a long one 6.9. An older UR5 (CB3) has only 6 mm: grind the four screws to 9.0 mm |
@@ -132,7 +133,7 @@ These sizes are not published, or differ from maker to maker. Ten minutes with a
 
 ## Five rules for the whole build
 
-1. **Inserts: 240 °C, slow, and stop early.** Lay the shell with its outside flat on the thick metal plate. The plate keeps the outside from getting soft. Stop 0.2 mm before the brass is flush, then press it home with the cold steel bar. Every insert ends flush with the face, never deeper. Check with a steel ruler. An insert that stands out under a rail bends the rail.
+1. **Inserts: 240 °C, slow, and stop early.** Lay the shell with its outside flat on the thick metal plate. The plate keeps the outside from getting soft. Stop 0.2 mm before the brass is flush, then press it home with the cold steel bar. Every insert ends flush with the face or up to 0.1 mm below it, never proud. Check with a steel ruler. An insert that stands out under a rail bends the rail.
 2. **Glue: only the gear, the foot strips and the rubber stops.** Clean both faces with alcohol. Try every glued part dry first. Loctite 638 opens again only with heat.
 3. **Torque: use the value of the step, never more.** Plastic under a screw head creeps, which means that it slowly gives way. Tighten the rails from the middle outward, a little at a time.
 4. **Threadlocker: only metal in metal.** Loctite 243 (blue) goes on the screws of motor, hub, racks and blocks. Loctite 222 (purple) goes on the four side screws of the foot, because they come out again. Use none on screws in plastic inserts, also not on the four long ones: it can crack plastic.

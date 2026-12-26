@@ -69,7 +69,7 @@ def stop(which, **params):
     m.fix(Plane(x=48 if o else -48), name='cut')
     q = params.get('params.STOP_OPEN' if o else 'params.STOP_CLOSED', D.STOP_OPEN if o else D.STOP_CLOSED)
     x = params['params_body.STOP']['x'] if 'params_body.STOP' in params else P.STOP['x']
-    m.force(Rect('x', on=x if o else -P.XI, y=q['y'], z=q['z']), (292.0 if o else -292.0, 0, 0), case='292 N')
+    m.force(Rect('x', on=x if o else D.END_PAD - P.XI, y=q['y'], z=q['z']), (292.0 if o else -292.0, 0, 0), case='292 N')
     m.combine('118 N', **{'292 N': 118 / 292})
     r = m.run(size=2.2, meshes=2, max_dof=260000)
     show(r, 'fem_local_' + which)

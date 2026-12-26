@@ -265,7 +265,7 @@ def shared(board_y=0.0, cable=CABLE_LINK, gripper='link', y_out=-36.0, wall=2.6,
     B = lambda n, f=I, s=step: CH.append(('body', n, f, s))
     B('Centring Ring')
     B('Robot Plate')
-    B('dowel_6x12', at(DOWEL_X, 0, 0))
+    B('dowel_6x12', at(DOWEL_X, 0, .75))                                 # 5.25 out on the side of the robot: its hole in the flange can be only 6 deep
     for x, y in M6:
         B('m6x10_low', frame((x, y, M6_SEAT), ZM))
     B('Board', at(0, board_y, BOARD_TOP), late)

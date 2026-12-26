@@ -12,6 +12,7 @@ We calculated how strong the hands are, how the soft finger bends, and how well 
 |---|---|---|
 | How hard does it grip, how much play, how warm, how fast? | formulas in Python | `calc.py` in [mechanical/link](../mechanical/link/) and [mechanical/rail](../mechanical/rail/) |
 | Do the parts hold, how far do they bend? | finite elements | [fea](fea/README.md) |
+| Which size matters, and did we choose good values? | designed experiments with both tools above | [experiments/link](experiments/link/README.md), [experiments/rail](experiments/rail/README.md) |
 | How does the soft finger bend round a part? | beam model | [finray](finray/README.md) |
 | How many parts can it pick out of a bin? | MuJoCo, a physics engine | [mujoco](mujoco/README.md) |
 | Where do I get a model of the hand for my own simulation? | MuJoCo and URDF files | [robots](robots/README.md) |

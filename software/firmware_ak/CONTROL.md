@@ -208,8 +208,8 @@ The peaks come when commands turn round within ms, when fingers bounce, and afte
 4. **The heat numbers are a simple calculation.** Nobody has measured the motor in its plastic body.
 5. **A broken spring holds nothing** when the power fails. Homing measures the springs, and `status` shows them.
 6. Force is calculated from current. Below about 10 N, friction is as large as the force. Wide parts on OLGA Link: up to 8 % too high above 134 mm.
-7. **Very soft pads on OLGA Rail:** its closed stop stands 0.7 mm behind the pads. Pads that give way further are pressed with only about 3 N when it closes on nothing. A grip on a part is not affected.
-8. OLGA Rail uses 337 of 360 deg. Pads that meet more than 5 mm late are refused at homing, because the angle could then be read a whole turn wrong. A motor that was taken off and mounted again is not noticed: home it.
+7. **Very soft pads on OLGA Rail:** its closed stop stands 1.6 mm of opening behind the pads. Pads that give way further are pressed with only about 3 N when it closes on nothing. A grip on a part is not affected.
+8. OLGA Rail uses 339 of 360 deg. Pads that meet more than 5 mm late are refused at homing, because the angle could then be read a whole turn wrong. A motor that was taken off and mounted again is not noticed: home it.
 9. **Soft fingers and thin parts:** the opening is corrected by the bending of the fingers, `fingerStiffness` in `controller.h`. Fingers of 9 N/mm instead of 20 can hold a part of 8 mm and still report that they closed on nothing. Measure the stiffness.
 10. **The motor moved to the other gripper keeps the old homing.** Home again after every change.
 11. This is not a safety function.

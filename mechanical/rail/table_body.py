@@ -46,7 +46,7 @@ PARTS.pop('olga_cable_tie')
 PARTS['tie_saddle'] = buy('tie_saddle', 'pom', 'DigiKey PLT1M-C0 (Panduit, 2.5 x 99)', g=.3, col=BLACK)
 B('tie_saddle', frame((P.CABLE[0], -P.Y_IN + P.SADDLE['tie'], P.CABLE[1]), YP, XP), CLOSE)
 PARTS['tie_stop'] = buy('tie_stop', 'pom', 'DigiKey PLT1M-C0 (Panduit, 2.5 x 99)', g=.3, col=BLACK)
-B('tie_stop', frame((P.CABLE[0], -P.Y_IN + P.SADDLE['stop'], P.CABLE[1]), YP, XM), WIRES)
+B('tie_stop', frame((P.CABLE[0], -P.Y_IN + P.SADDLE['stop'], P.CABLE[1]), YP, (.70710678, 0.0, .70710678)), WIRES)    # head toward side wall and foot: straight to the wall it cuts into the shell, toward the middle it is in the way of the hex key
 FITS += [q for q in c if q[0] != 'USB Flap'] + [                         # the flap has air all round: every overlap is a real mistake (a filled anchor hole was hidden here once)
     ('m4x10_csk', 'Robot Plate', 'M4 thread in the plate'), ('m3x12_cap', 'nut_m3', 'thread'), ('insert_m3', '* Shell', 'melted into plastic'), ('dowel_3x12', '* Shell', 'dowel, light press fit'), ('m3x40_csk', 'insert_m3', 'thread'), ('m3x40_csk', 'Back Shell', 'cone seat'),
     ('tie_*', 'olga_robot_cable', 'pulled tight'), ('plug_rail', 'ak45_10', 'plug in its socket'), ('Robot Plate', '* Shell', 'the body rests on the plate'),

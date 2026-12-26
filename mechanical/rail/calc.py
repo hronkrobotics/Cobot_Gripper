@@ -230,11 +230,11 @@ def motion(out):
     out.update(time_open=to, time_close=tc, turn=P.motor_deg(140), m_eff=m)
     head('CRASH into the rubber stops, full speed, motor still pushing with 2.43 N m')
     for n, w, area, t in (('open', 150, (P.STOP_OPEN['y'][1] - P.STOP_OPEN['y'][0]) * (P.STOP_OPEN['z'][1] - P.STOP_OPEN['z'][0]), P.STOP_OPEN['x1'] - P.STOP_OPEN_X),
-                          ('closed', 150, (P.STOP_CLOSED['y'][1] - P.STOP_CLOSED['y'][0]) * (P.STOP_CLOSED['z'][1] - P.STOP_CLOSED['z'][0]), P.END_IN - P.END_PAD + P.STOP_CLOSED_X)):
+                          ('closed', 150, (P.STOP_CLOSED['y'][1] - P.STOP_CLOSED['y'][0]) * (P.STOP_CLOSED['z'][1] - P.STOP_CLOSED['z'][0]), P.END_IN - P.END_PAD - .1 + P.STOP_CLOSED_X)):      # 0.1 of glue
         vv = 2 * pi * R * w / 60 / 1000
         E = .5 * m * vv ** 2
         x, e, F = 0.0, 0.0, 0.0
-        while e < E + (rack(2.43) - (F_spr(140) if n == 'open' else 0)) * x / 1000 and x < .8 * t:
+        while e < E + (rack(2.43) + (-F_spr(140) if n == 'open' else F_spr(0))) * x / 1000 and x < .8 * t:
             x += .002
             F = 45.0 * area * (x / t) * (1 + 1.5 * x / t)                 # TPU 95A, 45 MPa at small strain, gets stiffer (assumed)
             e += F * .002 / 1000
@@ -250,9 +250,10 @@ def motion(out):
         e += F * .002 / 1000
     line('rule for the firmware', f"in the last {NEAR['mm']} mm before both ends {NEAR['rpm']} rpm and {NEAR['Nm']} N m at most, homing with {NEAR['homing_rpm']} rpm. Then the open stop gets {F:.0f} N instead of {out['crash_open'][1]:.0f}. A full speed hit is more than the peak of the motor (7 N m, 292 N at the rack)")
     out['near_N'] = F
-    ok = [292 * min(lim / worst(n, '292 N', f, 'shell') for f, lim in (('along layers', 16), ('across layers', 8))) for n in ('fem_local_open', 'fem_local_closed') if worst(n, '292 N', 'along layers', 'shell')]
-    out['stop_ok_N'] = min(ok) if ok else float('nan')
-    line('plastic behind the stops', f"inside our own limits (16 MPa along, 8 across the layers) up to {out['stop_ok_N']:.0f} N (FE, fem_local.py), so {F:.0f} N are ok")
+    for n in ('open', 'closed'):
+        q = 'fem_local_' + n
+        out[f'stop_ok_{n}_N'] = 292 * min(lim / worst(q, '292 N', f, 'shell') for f, lim in (('along layers', 16), ('across layers', 8))) if worst(q, '292 N', 'along layers', 'shell') else float('nan')
+    line('plastic behind the stops', f"inside our own limits (16 MPa along, 8 across the layers) up to {out['stop_ok_open_N']:.0f} N at the open stop and {out['stop_ok_closed_N']:.0f} N at the closed one (FE, fem_local.py: one shell alone, cut off. Both shells with the rails take 235 N at the closed stop, simulation/fea/olga), so {F:.0f} N at the open stop are ok")
     line('normal work', 'the firmware slows down before the ends; closed, the pads touch 0.8 mm before the stop')
     head('POWER LOST while wide open, nothing in the way: the springs close the hand')
     for n, volts, ohm in (('motor turns freely', None, None), ('brake resistor works above 26 V', 26.0, 3.3 + RPH), ('motor wires shorted', 0.0, RPH)):
@@ -361,7 +362,7 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
              grip=dict(max_N=100.0, long_N=long, long_why=f'force one finger may hold for hours, the smaller one of two: what the motor holds with {ever:.2f} N m (heat, simple calculated model) and 80 N for the printed finger (common/FINGERS.md)'),
              wait_opening_mm=float(out['wait_mm'] // 5 * 5), wait_opening_why='widest opening the motor may hold against the springs for ever, friction not counted',
              heat=dict(for_ever_Nm=ever, short=[[2.43, float(out['s243'])], [4.4, 1.0]], short_after_Nm=.84, why='plastic at the motor 60 C at 25 C room, simple calculated model. The time for 2.43 N m was calculated from a motor warm from 1.0 N m for ever, 0.84 is the choice of the firmware team'),
-             near_the_stops=NEAR | dict(why=f"calculated: at full speed and full torque a jaw hits the rubber stop with {out['crash_open'][1]:.0f} N, the plastic behind it stays inside our own limits up to about {out['stop_ok_N']:.0f} N. With this rule the open stop gets {out['near_N']:.0f} N. The closed stop has 2.0 rubber and the springs push along: up to 280 N from a jaw without fingers, about 235 N are inside our limits (simulation/fea/olga). So a hand without fingers gets 80 N of grip or less"),
+             near_the_stops=NEAR | dict(why=f"calculated: at full speed and full torque a jaw hits a rubber stop with {out['crash_open'][1]:.0f} N. The plastic behind it is inside our own limits up to about {out['stop_ok_open_N'] // 5 * 5:.0f} N at the open end and 235 N at the closed end. With this rule the open stop gets {out['near_N']:.0f} N. The closed stop gets up to 280 N, because the springs push along, but only from a hand without fingers and a program that keeps pushing. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.8 N m at most, better 1.5 (simulation/experiments/rail)"),
              give_side_50N_mm=round(out['flex_side'], 2), give_side_note=f"hand open, 50 N across, jaw + body + printed finger, calculated; add up to {out['side_play']:.1f} mm of play",
              play_mm=round(out['play grip direction, no springs']['p50'], 2), play_note=f"one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is {out['play grip direction, with springs']['p50']:.2f}",
              stiffness_N_mm=[[float(o), round(50 / out['flex_grip'], 0)] for o in (0, 140)], stiffness_note='one fingertip against the motor that holds, printed finger included, calculated for 50 N',

@@ -4,7 +4,9 @@
     python experiments.py body       both shells: 9 bodies, hand open, six load cases              (about 10 minutes, 3 GB of memory)
     python experiments.py fine       finer steps of the body depth                                  (about 4 minutes, 3 GB)
     python experiments.py side       single questions: mesh, corner, wall, preload, bigger rail      (about 8 minutes, 3 GB)
+    python experiments.py close      closer to screws and joints: stress counts from 1.0 mm on, as in simulation/fea/olga    (about 4 minutes, 3 GB)
     python experiments.py drive      grip, torque, time, play, give and margins of all runs         (1 minute)
+    python experiments.py stop       the real firmware closes a simulated hand without fingers     (1 minute, needs a C++ compiler, see software/firmware_ak/tools/run_tests.py)
     python experiments.py report     effects, tables and charts                                  (seconds)
 
 Files in mechanical/ are only read: the numbers are changed while the scripts are loaded. Results: data/*.csv. A finished row is not calculated again.
@@ -17,8 +19,10 @@ import csv
 import importlib.util
 import io
 import itertools
+import json
 import math
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -79,7 +83,8 @@ def body_changes(p):
     q = {'params_body.YO': p['DEPTH'] / 2}
     if p['BLOCK'] > 9:
         q.update({'params.' + k: v for k, v in changes(p).items() if k in ('RAIL_Z', 'SEAT_Z', 'LIP_Z', 'RAIL_Y', 'BLOCK_Y', 'RAIL_FRONT')})
-        q.update({'params_body.YO': p['DEPTH'] / 2 + 3, 'params_body.TOP_Z': 116.5, 'params_body.ROOM_Y': 30.6, 'params_body.RAIL_W': 12.25, 'params_body.LIP_ROOT': (23.9, 113.05), 'params_body.CORNER_X': (-75.1, 73.9), 'params_body.HAUNCH.c': 181.9})
+        q.update({'params_body.YO': p['DEPTH'] / 2 + 3, 'params_body.TOP_Z': 116.5, 'params_body.ROOM_Y': 30.6, 'params_body.RAIL_W': 12.25, 'params_body.LIP_ROOT': (23.9, 113.05), 'params_body.CORNER_X': (-75.5, 73.9), 'params_body.HAUNCH.c': 181.9,
+                  'params_body.PAD_Y': 20.6})                           # the thicker end wall must stay clear of the longer block. It ends with a 45 degree slope: at the face of the block (y 20.2) only 0.4 of its 2.2 is left. As designed it reaches to 23.2. The rubber stop would have to get narrower
     return q
 
 
@@ -155,14 +160,15 @@ def _fine_jaw(BLOCK):
     return [((-16.0 + hx, 16.2, zc + hz + 1.7), 3.0, .7), ((.2, 20.3, 85.2), 2.5, .7), ((.2, 13.6, 106.3 + up), 2.5, .8)]
 
 
-def jaw(OPEN, PLATE, SPACING, BLOCK, max_dof=170000, meshes=1, size=1.8, k=None):
-    """one jaw with both finger lengths, smaller elements at the three places of the highest stress. The shape and the supports are those of fem_jaw.py, only the numbers of the block are changed"""
+def jaw(OPEN, PLATE, SPACING, BLOCK, max_dof=170000, meshes=1, size=1.8, k=None, near=None):
+    """one jaw with both finger lengths, smaller elements at the three places of the highest stress. The shape and the supports are those of fem_jaw.py, only the numbers of the block are changed.
+    near: stress closer than this to a joint or a sharp inside corner does not count, 1.8 when nothing is given"""
     p, z = dict(BASE, PLATE=PLATE, SPACING=SPACING, BLOCK=BLOCK), SIZE[BLOCK]
     q = changes(p)
     q.pop('RP'), q.pop('RACK_Y')                                       # the rack stays at its place, the gear is looked at in "drive"
     _load('params', q)
     F = _load('fem_jaw', {'K_BLOCK': k or z['k']}, [
-        ('meshes=meshes, max_dof=max_dof)', f'meshes=meshes, max_dof=max_dof, refine={_fine_jaw(BLOCK)!r})'),
+        ('meshes=meshes, max_dof=max_dof)', f'meshes=meshes, max_dof=max_dof, near={near}, refine={_fine_jaw(BLOCK)!r})'),
         ("m.add('jaw', source, '6061')", f"m.add('jaw', source, '6061', params={ {'params.' + k: v for k, v in q.items() if not k.startswith('SPR')}!r})"),
         ('B(x - 9.45, x + 9.45, ya, ya + 8, zc - 10, zc + 10) - B(x - 10, x + 10, ya + 3.5, ya + 9, zc - 4.6, zc + 4.6)',
          f"B(x - {z['l']}, x + {z['l']}, ya, ya + 8, zc - {z['w']}, zc + {z['w']}) - B(x - 12, x + 12, ya + 3.5, ya + 9, zc - {z['row']}, zc + {z['row']})"),
@@ -189,13 +195,13 @@ def jaw(OPEN, PLATE, SPACING, BLOCK, max_dof=170000, meshes=1, size=1.8, k=None)
 # ================================================================ strength of the shells: model of mechanical/rail/fem_body.py
 LARGEST = 299000                                                        # unknowns, 3 GB of memory
 # small details that cost many elements and carry nothing in this comparison: (text in parts_body.py that gets switched off)
-_OFF = ["t.hole([(x, P.RAIL_Y, P.RAIL_Z) for x in P.RAIL_X]", "t.cut('xz', [circle(x, P.RAIL_Z, P.MOUTH[0])", "t.hole([(x, y, P.FLOOR_Z) for x, y in P.MP_IN[back]]", "t.cut('xy', [rounded([(x - h, yc - 1)", "t.hole([(x, 0, z) for x, z in pins]",
+_OFF = ["t.hole([(x, P.RAIL_Y, P.RAIL_Z) for x in P.RAIL_X]", "t.cut('xz', [circle(x, P.RAIL_Z, P.MOUTH[0])", "t.hole([(x, y, P.FLOOR_Z) for x, y in P.MP_IN[back]]", "t.cut('xy', [rounded([(x - h, yc - 1)", "t.hole([(x, 0, z) for x, z in q]",
         "_cable(p)\n    x, y1, z1", "t.hole((-P.W, y, z), '+x'", "p.cut('xy', rect(min(x0, x1), P.Y_IN - 1", "p.hole([(x, -P.YO, z) for x, z in pos]", "p.hole([(x, 0, z) for x, z in pos]", "p.spin([('M', (0, 3.5))", "p.cut('xy', [circle(x, y, 3.1) for x, y in q]",
         "t.cut('xy', circle(-x, y, r), d['z'][0] - c"]
 PLAIN = [('parts_body', q, '0 and ' + q) for q in _OFF] + [('parts_body', 'h, n = P.HAUNCH, 4', 'h, n = P.HAUNCH, 1')]
 
 
-def body(DEPTH, SPACING, BLOCK=9.0, OPEN=140.0, sizes=(7.0, 7.2, 7.5, 8.0, 8.5), fine=1.0, change=None):
+def body(DEPTH, SPACING, BLOCK=9.0, OPEN=140.0, sizes=(7.0, 7.2, 7.5, 8.0, 8.5), fine=1.0, change=None, near=3.0):
     """both shells, rails, motor plate, foot strips. Hand open. The first element size of the list that stays below LARGEST is taken"""
     p = dict(BASE, DEPTH=DEPTH, SPACING=SPACING, BLOCK=BLOCK)
     cad = {**body_changes(p), **(change or {})}
@@ -229,7 +235,7 @@ def body(DEPTH, SPACING, BLOCK=9.0, OPEN=140.0, sizes=(7.0, 7.2, 7.5, 8.0, 8.5),
             break
     else:
         raise RuntimeError('every mesh is too big')
-    r = m.run(size=size, near=3.0, meshes=1, max_dof=230000, **kw)
+    r = m.run(size=size, near=near, meshes=1, max_dof=230000, **kw)
     D = r.data['cases']
     out = dict(unknowns=r.data['meshes'][-1]['unknowns'], size=r.data['meshes'][-1]['size_mm'], shells_g=sum(b['mass_g'] for n, b in r.data['bodies'].items() if n.endswith('Shell')))
     for c, v in D.items():
@@ -247,13 +253,19 @@ def body(DEPTH, SPACING, BLOCK=9.0, OPEN=140.0, sizes=(7.0, 7.2, 7.5, 8.0, 8.5),
 
 # ================================================================ grip, torque, time, play, give, margins (calc.py)
 FINGER = {62.0: dict(grip=.155, side=.051, along=7.707, across=3.285, g=38.0 + 4.0), 80.0: dict(grip=.217, side=.081, along=7.735, across=3.706, g=52.0 + 5.0)}       # simulation/finray/results/hard_final.csv: mm and MPa at 100 N grip, mm at 50 N sideways; weight with pad
-MASS = 1399.0                                                           # motion.json
+with open(os.path.join(RAIL, 'motion.json'), encoding='utf8') as _h:
+    MASS = json.load(_h)['mass_g']                                      # the whole hand as designed
+
+
+def rubber(P, which):
+    """thickness of a rubber stop. The closed one sits on the thicker part of the end wall, on 0.1 of glue. The end wall moves with a longer jaw"""
+    return P.STOP_OPEN['x1'] - P.STOP_OPEN_X if which == 'open' else P.END_IN - P.END_PAD - .1 + P.STOP_CLOSED_X - 56 - P.BLK_X[0]
 
 
 def hit(C, P, which, rpm, Nm, more=0.0):
     """largest force on a rubber stop, the same sum as in calc.py. The springs hold back at the open stop and push at the closed one. Nm: torque from the first moment of the contact on"""
     s = P.STOP_OPEN if which == 'open' else P.STOP_CLOSED
-    area, t = (s['y'][1] - s['y'][0]) * (s['z'][1] - s['z'][0]), more + (P.STOP_OPEN['x1'] - P.STOP_OPEN_X if which == 'open' else P.END_IN - 40 - sum(P.BLK_X[:1]) - 16 + P.STOP_CLOSED_X)      # the end wall moves with a longer jaw
+    area, t = (s['y'][1] - s['y'][0]) * (s['z'][1] - s['z'][0]), more + rubber(P, which)
     v = 2 * math.pi * C.R * rpm / 60 / 1000
     E, F0 = .5 * (C.J / (C.R / 1000) ** 2 / 2 + C.M_JAW) * v * v, C.rack(Nm) + (-C.F_spr(140) if which == 'open' else C.F_spr(0))
     x = e = F = 0.0
@@ -270,15 +282,11 @@ def slow_end(C, v, a, way=70.0, zone=2.5, rpm=30):
     return v / a + (way - zone - v * v / 2 / a - (v * v - s * s) / 2 / a) / v + (v - s) / a + zone / s
 
 
-# play between the teeth with one shim, measured on the CAD (0.08 with two shims, 0.23 without). calc.py takes 0.02 to 0.10
-TEETH = ("('teeth, one shim step', .02, .05, .10, 1)", "('teeth, one shim', .08, .16, .23, 1)")
-
-
 def drive(p, jaws=(), shells=None, q=(), patch=()):
     """all answers for one set of numbers. jaws: rows of data/jaw.csv (closed, open), shells: row of data/body.csv. q: more names of params.py"""
     z, f, L = SIZE[p['BLOCK']], FINGER[p['FINGER']], int(p['FINGER'])
     P = _load('params', {**changes(p), **dict(q)})
-    C = _load('calc', {}, [('2 * H / 9.0)', f"2 * H / {z['web']})"), TEETH, *patch])
+    C = _load('calc', {}, [('2 * H / 9.0)', f"2 * H / {z['web']})"), *patch])
     out = {}
     with contextlib.redirect_stdout(io.StringIO()):
         C.springs(out), C.force(out), C.play(out), C.motion(out)
@@ -293,7 +301,6 @@ def drive(p, jaws=(), shells=None, q=(), patch=()):
     w = lambda o: 2 * C.F_spr(o) * R / 1000
     a = dict(grip_hours_N=min(80.0, C.pad(ever, 0)), grip_short_N=C.pad(2.43, 0), need_100N_Nm=need, no_power_N=C.F_spr(0), no_power_open_N=C.F_spr(140), wait_open_Nm=w(140),
              wait_mm=max((o for o in range(141) if w(o) <= ever), default=0), stroke_s=max(out['time_open'], out['time_close']), stroke_slow_end_s=slow_end(C, 4 * math.pi * R, a_max), stroke_firmware_s=slow_end(C, min(125.0, 4 * math.pi * R), 1250.0),      # 125 mm/s and 1250 mm/s2 for one finger: controller.h
-            
              play_grip_mm=out['play grip direction, no springs']['p50'], play_side_mm=out['play sideways']['p50'], play_side_high_mm=out['play sideways']['p95'],
              stop_open_N=hit(C, P, 'open', 30, 2.4), stop_closed_N=hit(C, P, 'closed', 30, 2.4), stop_full_N=out['crash_open'][1],
              width_mm=160 + 2 * (p['SPACING'] - 40), depth_mm=p['DEPTH'] + 2 * (R - 12) + (6 if p['BLOCK'] > 9 else 0), height_mm=P.TIP_Z,
@@ -334,7 +341,19 @@ def rows_drive():
 FINE = dict(DEPTH=(70.0, 72.0, 74.0, 76.0, 78.0, 80.0), PINION=(20.0, 22.0, 24.0, 26.0, 28.0), COILS=(46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0, 60.0))
 SIDE = {'finer mesh': dict(fine=.6, sizes=(8.0, 9.0)), 'window corner r 3.5 instead of 2.5': dict(change={'params_body.WIN_R': 3.5}), 'front and rear wall 3.0 instead of 2.4': dict(change={'params_body.SKIN': 3.0}),
         'MGN12C instead of MGN9C': dict(BLOCK=12.0)}
+CLOSE = [dict(PLATE=t, BLOCK=b) for t, b in ((4.6, 9.0), (5.2, 9.0), (5.8, 9.0), (5.2, 12.0))]
 SIDE_JAW = {'finer mesh': dict(meshes=2, max_dof=205000), 'blocks with more preload, Z1 instead of Z0': dict(k=48e3), 'MGN12C instead of MGN9C': dict(BLOCK=12.0)}
+
+
+def rows_stop():
+    """closed_stop.cpp with the real controller of the firmware"""
+    from pathlib import Path
+    sys.path.insert(0, os.path.join(ROOT, 'software', 'firmware_ak', 'tools'))
+    import run_tests
+    text = subprocess.run([str(run_tests.build([Path(HERE) / 'closed_stop.cpp'], 'closed_stop'))], capture_output=True, text=True, check=True).stdout
+    rows = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(io.StringIO(text))]
+    write('closed_stop', rows)
+    print('complete: closed_stop,', len(rows), 'runs, peak', min(r['peak_N'] for r in rows), 'to', max(r['peak_N'] for r in rows), 'N, later at most', max(r['later_N'] for r in rows), 'N, still pressing in', sum(r['still_pressing'] for r in rows))
 
 
 # ================================================================ effects, tables, charts
@@ -402,7 +421,7 @@ def chart_side(plt):
     ax.grid(axis='y', visible=False)
     ax.spines['left'].set_visible(False)
     ax.set_xlabel('change of the give at the fingertip, mm (to the left: stiffer)')
-    ax.set_xlim(min(e.values()) - .13, max(e.values()) + .13)
+    ax.set_xlim(min(e.values()) - .22, max(e.values()) + .13)
     fig.tight_layout(rect=(0, 0, 1, .86))
     now = next(q for q in read('drive') if q['run'] == 0)['give_side_mm']
     heads(fig, 'A longer finger is the worst for side stiffness', f'50 N from the side on one fingertip, hand open. As designed {now:.2f} mm. Calculated, 16 runs')
@@ -478,8 +497,8 @@ def rows_fine():
     write('fine_drive', out)
     P = _load('params', changes(BASE))                                   # rubber stops: thickness, speed and torque
     C = _load('calc')
-    write('stops', [dict(stop=w, rubber_mm=t + (1.56 if w == 'open' else 4.75), rpm=n, Nm=T, peak_N=hit(C, P, w, n, T, t), standing_N=max(0.0, C.rack(T) + (-C.F_spr(140) if w == 'open' else C.F_spr(0))))
-                    for w in ('open', 'closed') for t in (-.6, 0.0, 1.0, 2.0) for n, T in ((30, 2.4), (30, 2.07), (30, 1.2), (30, 0.0), (10, 2.4), (150, 2.43))])
+    write('stops', [dict(stop=w, rubber_mm=t + rubber(P, w), rpm=n, Nm=T, peak_N=hit(C, P, w, n, T, t), standing_N=max(0.0, C.rack(T) + (-C.F_spr(140) if w == 'open' else C.F_spr(0))))
+                    for w in ('open', 'closed') for t in (-.6, 0.0, 1.0, 2.0) for n, T in ((30, 2.4), (30, 2.07), (30, 1.8), (30, 1.5), (30, 1.2), (30, 1.0), (30, 0.0), (10, 2.4), (150, 2.43))])
     print('complete: fine_drive, stops')
 
 
@@ -494,9 +513,14 @@ if __name__ == '__main__':
         elif a == 'side':
             do('side_body', [dict(WHAT=k) for k in SIDE], lambda WHAT: body(**{**dict(DEPTH=72.0, SPACING=40.0, BLOCK=9.0), **SIDE[WHAT]}))
             do('side_jaw', [dict(WHAT=k) for k in SIDE_JAW], lambda WHAT: jaw(**{**dict(OPEN=0.0, PLATE=5.2, SPACING=40.0, BLOCK=9.0), **SIDE_JAW[WHAT]}))
+        elif a == 'close':
+            do('close_jaw', CLOSE, lambda PLATE, BLOCK: jaw(0.0, PLATE, 40.0, BLOCK, near=1.0))
+            do('close_body', [dict(DEPTH=72.0)], lambda DEPTH: body(DEPTH, 40.0, near=1.0))
         elif a == 'drive':
             rows_drive()
             rows_fine()
+        elif a == 'stop':
+            rows_stop()
         elif a == 'report':
             report()
         else:
