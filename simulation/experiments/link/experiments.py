@@ -286,7 +286,7 @@ def arm(kind, p, layers='x', mesh=None, plate='7075'):
     m = Model(f'{kind} arm')
     if kind == 'inner':
         m.add('Arm', 'link/parts_arm.py:Inner Arm Right', 'petcf', layers=layers, holes=0, params=q)
-        m.add('Lever Plate', 'link/parts_drive.py:Lever Plate', '6061', holes=2.6, params={k: v for k, v in q.items() if k.startswith('params.')},
+        m.add('Lever Plate', 'link/parts_drive.py:Lever Plate Right', '6061', holes=2.6, params={k: v for k, v in q.items() if k.startswith('params.')},
               patch=[('parts_drive', 'q[4] - q[1] > 3.9 and', 'q[4] - q[1] > 2.9 and')], **(dict(AF.AL, yield_=503.0, allow=200.0) if plate == '7075' else dict(E=205000.0, yield_=345.0, allow=160.0)))      # the script looks for edges of a 4 mm plate
         y0, y1 = P.LEV_Y
         for i, z in enumerate(P.LEV_S):
@@ -502,7 +502,7 @@ def shell(cases, change=None, rings='glued', fine=None, size=7.0, plus={}):
         for y, part, nm in ((S.SIDE_Y[0], 'Front Shell', 'front '), (S.SIDE_Y[1], 'Back Shell', 'rear ')):
             st = 'Strip ' + nm + n
             m.add(st, strips[s > 0, y > 0] * GEO.solid('common/olga_shared_parts.py:Foot Strip'), '6061')
-            m.tie(Plane(x=s * x_in).of(st), Plane(x=s * (x_in - S.STRIP['glue'])).of(part), gap=.12, name='epoxy ' + nm + n)
+            m.tie(Plane(x=s * x_in).of(st), Plane(x=s * (x_in - S.STRIP['glue'])).of(part), gap=.22, name='epoxy ' + nm + n)
             z, r = S.SIDE_Z + S.SIDE_UP, S.SIDE_HEAD / 2 + .05
             m.fix(Box(x=sorted((s * (x_in + .7), s * (S.FOOT_X - .06))), y=(y - r, y + r), z=(z - r, z + r)).of(st), 'M4 ' + nm + n)
             m.spring(Plane(z=S.LEDGE_Z).of(part) & Box(x=sorted((s * 30, s * 39))), (0, 0, 20000), name='robot plate ' + nm + n)

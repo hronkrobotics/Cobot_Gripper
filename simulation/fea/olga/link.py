@@ -222,7 +222,7 @@ def body(patch=()):
             nm += ' right' if s > 0 else ' left'
             st = 'Strip ' + nm
             m.add(st, strip[s > 0, y > 0] * geometry.solid('common/olga_shared_parts.py:Foot Strip'), '6061', **AL5)
-            m.tie(Plane(x=s * x_in).of(st), Plane(x=s * (x_in - S.STRIP['glue'])).of(part), gap=.12, name='epoxy ' + nm)
+            m.tie(Plane(x=s * x_in).of(st), Plane(x=s * (x_in - S.STRIP['glue'])).of(part), gap=.22, name='epoxy ' + nm)
             z, r = S.SIDE_Z + S.SIDE_UP, S.SIDE_HEAD / 2 + .05
             m.fix(Box(x=sorted((s * (x_in + .7), s * (S.FOOT_X - .06))), y=(y - r, y + r), z=(z - r, z + r)).of(st), 'M4 ' + nm)
     for (k, s), (x, z) in PIV.items():
@@ -276,14 +276,14 @@ def _arm(m, kind):
 
 
 def inner(patch=None, line=False):
-    """right inner arm with its lever plate (countersunk as the builder does it), steel sleeves and pins. Frame of the arm"""
+    """right inner arm with its lever plate, steel sleeves and pins. Frame of the arm"""
     from build123d import Plane as BP, Polygon, extrude
     from fea import Cyl, Model
     from shapes2d import hexagon
     import arm_fem as AF
     m = Model('Inner arm of OLGA Link')
     m.add('Inner Arm', 'link/parts_arm.py:Inner Arm Right', 'petcf', layers='x', patch=patch)
-    m.add('Lever Plate', 'link/parts_drive.py:Lever Plate', '6061', holes=2.6, patch=[('parts_drive', 'def lever_plate(sink=False)', 'def lever_plate(sink=True)')], **AL7)
+    m.add('Lever Plate', 'link/parts_drive.py:Lever Plate Right', '6061', holes=2.6, **AL7)
     y0, y1 = D.LEV_Y
     for i, z in enumerate(D.LEV_S):
         pts = [q[1] for q in hexagon(D.LEV_X, z, D.SLEEVE_AF, 30)[:6]]

@@ -725,11 +725,11 @@
   "checked_by_second_buyer": "2026-12-25"
  },
  {
-  "cad": "Lever Plate",
+  "cad": "Lever Plate Right, Lever Plate Left",
   "id": "CU05",
   "group": "custom metal",
-  "name": "Lever Plate, two equal pieces",
-  "spec": "7075-T6, 4 mm, 18.7 x 91.2, 11.5 g each",
+  "name": "Lever Plate, one right and one left",
+  "spec": "7075-T6, 4 mm, 18.7 x 91.2, 11 g each, countersinks finished",
   "unit": "pc",
   "status": "required",
   "owner_has": false,
@@ -740,7 +740,7 @@
    "description": "CNC milling",
    "option": "Aluminum 7075, anodize black",
    "link": "https://jlccnc.com/cnc-machining-quote",
-   "price": 17,
+   "price": 22,
    "currency": "USD",
    "pack": 1,
    "stock_text": "made to order, Standard is 6 days on the quote page, Expedited 3 days costs more",
@@ -749,10 +749,10 @@
    "seen": false,
    "checked": "supplier pages opened by both buyers; the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded",
    "price_kind": "estimate, no quote",
-   "price_low": 9,
-   "price_likely": 17,
-   "price_high": 32,
-   "price_more_pieces": "5 pieces about US$9 to 12 each (estimate)"
+   "price_low": 12,
+   "price_likely": 22,
+   "price_high": 40,
+   "price_more_pieces": "not looked at, two single pieces (estimate)"
   },
   "second": null,
   "other": [
@@ -769,7 +769,7 @@
    }
   ],
   "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
-  "best_quantity": "2 equal pieces, one part number. The builder turns one over and cuts the three M4 countersinks at home, so left and right come from the same part",
+  "best_quantity": "one piece of each. They are a mirror pair with two file names, so the shop sets up twice",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. Pin holes 8 and 5 need +0.01 to +0.03 after anodizing: order them small and ream at home, or mark 0.02",
   "finish": "bead blast + black anodize (mat), hard anodize black, natural, none. Bead blasting must be chosen, it is not included in plain anodizing",

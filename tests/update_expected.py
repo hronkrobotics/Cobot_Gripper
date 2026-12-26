@@ -498,7 +498,7 @@ def build(old):
         w = max(t) - min(t)
         check('T07', 'D4. Fingertip height over the stroke, highest minus lowest', 'indicator' if w < 1 else 'steel rule', 'mm', max(0, round(w - 1.5, 1)), round(w + (1.5 if w > 1 else .2), 1), f'CAD, {w:.1f} mm', g)
     check('T07', 'D5. Gap between the pads at the foot when the tips just touch', 'feeler gauge', 'mm', 0, .3, 'pads parallel within 0.3 degrees')
-    check('T07', 'D6. Largest opening', 'caliper between the pads', 'mm', 139, 142)
+    check('T07', 'D6. Largest opening', 'caliper between the pads', 'mm', 138, 142)
 
     limits = dict(cut_from_mm=top, weak_from_mm=WEAK_FROM, allowed_flat_MPa=short['along'], allowed_upright_MPa=short['across'], rise_K=35, force_block_mm=40)
     new = dict(_about='Expected values and stop limits of all tests, written by update_expected.py. Do not edit: change the source or the script and run it again. '

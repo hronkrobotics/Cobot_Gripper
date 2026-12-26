@@ -500,7 +500,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Link step 4: three countersinks 8.8 mm wide in each lever plate",
+  "use": "Both hands: the M4 countersinks in the foot strips, if you cut them yourself",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005005185448605",
@@ -533,7 +533,7 @@
   },
   "other": [],
   "drawing": null,
-  "notes": "It must say 90 degrees. The common 82 degree tools are for inch screws and do not fit. It wants a slow drill press, line E102. If you have none, order the plates with the countersinks made.",
+  "notes": "It must say 90 degrees. The common 82 degree tools are for inch screws and do not fit. It wants a slow drill, line E102. If you have none, order the strips with the countersinks made. The motor plates have smaller ones, 6 mm wide: this tool makes them, too, just stop earlier.",
   "qty_link": 1,
   "qty_rail": 0
  },
@@ -1925,7 +1925,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Link step 4 and the metal order page: countersinks 8.8 mm wide in aluminum 3 mm thick, with E73, at the slowest speed",
+  "use": "The metal order page: countersinks in the foot strips and motor plates, with E73, at the slowest speed",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "28015A51",
@@ -1989,7 +1989,7 @@
    }
   ],
   "drawing": null,
-  "notes": "Buy it only if you have none and can not borrow one. About 600 rpm or less is right for this countersink. The page of the drill press gives only the top speed, 3,070 rpm. A press with the same figures from another shop (Palmgren 80110: 10 in, 1/3 hp, 5 speeds) starts at 570 rpm, so this one will very likely be slow enough. Ask before you order. A hand drill does the job too: clamp the plate on wood, impact off, pull the trigger only a little, hold it upright, and look at the width after each short cut. Try it in scrap first. The cheap green drill presses on AliExpress are for 220 V, or their page gives no speed. You can also order the plates with the countersinks made.",
+  "notes": "Buy it only if you have none and can not borrow one. About 600 rpm or less is right for this countersink. The page of the drill press gives only the top speed, 3,070 rpm. A press with the same figures from another shop (Palmgren 80110: 10 in, 1/3 hp, 5 speeds) starts at 570 rpm, so this one will very likely be slow enough. Ask before you order. A hand drill does the job too: clamp the part on wood, impact off, pull the trigger only a little, hold it upright, and look at the width after each short cut. Try it in scrap first. The cheap green drill presses on AliExpress are for 220 V, or their page gives no speed. You can also order the parts with the countersinks made.",
   "qty_link": 1,
   "qty_rail": 1
  },
