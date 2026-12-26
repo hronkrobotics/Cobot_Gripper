@@ -13,7 +13,11 @@ local function call(name, ...)
 end
 
 function ModbusCreate(...) local r = call("ModbusCreate", ...) return r[1], r[2] end
-function GetHoldRegs(...) return call("GetHoldRegs", ...) end
+function GetHoldRegs(...)
+  local r = call("GetHoldRegs", ...)
+  if r[1] == -1 and #r == 1 then return -1 end      -- as a plain number, see test_no_answer_as_a_number
+  return r
+end
 function SetHoldRegs(...) call("SetHoldRegs", ...) end
 function ModbusClose(...) return call("ModbusClose", ...)[1] end
 function SetToolPower(...) call("SetToolPower", ...) end

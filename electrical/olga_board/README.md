@@ -302,7 +302,7 @@ At the end close fast ten times in a row and measure the metal of Q1 with a ther
 ## USB
 
 **Unplug the robot cable (J1) before you plug in USB.** The 5 V pin of the XIAO is wired straight to its USB socket. With both supplies on, the board pushes about 4.6 V into the computer.
-USB alone is fine for flashing. The diode D3 keeps USB power out of the converter and the motor stays off.
+USB alone is fine for flashing. The diode D3 keeps USB power out of the converter and the motor stays off. An ESP32-S3 that already has our firmware needs the text command `flash` before each upload: [Flash it](../../software/firmware_ak/README.md#1-flash-it).
 
 ## For the firmware
 

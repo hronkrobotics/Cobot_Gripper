@@ -82,7 +82,7 @@ void health(app::Port& out) {
   out.print(app::Line("  CAN       bus failed ").n(static_cast<long>(can.failures())).s(" times").str());
 }
 
-app::Console console(gripper, usb, health);
+app::Console console(gripper, usb, health, UsbPort::LOADER);
 
 float readVolts(uint8_t pin) { return static_cast<float>(analogReadMilliVolts(pin)) * 0.001f; }
 
@@ -123,13 +123,13 @@ void startBus() {
 
 void setup() {
   esp_log_level_set("*", ESP_LOG_NONE);          // messages of the system would disturb Modbus on USB
+  usb.begin();                                   // first of all: from here on no program on the PC can restart an ESP32-S3
   gpio_set_level(static_cast<gpio_num_t>(PIN_BUTTON), 1);
   pinMode(PIN_BUTTON, OUTPUT_OPEN_DRAIN | PULLUP);
   board.begin();
   gripper.begin();                               // the motor stays off until somebody activates
   can.begin(PIN_CAN_TX, PIN_CAN_RX);
   startBus();
-  usb.begin();
   const esp_task_wdt_config_t watchdog = {.timeout_ms = 2000, .idle_core_mask = 0, .trigger_panic = true};
   esp_task_wdt_reconfigure(&watchdog);           // a task that hangs restarts the board. Then nothing moves until somebody activates
   enableLoopWDT();

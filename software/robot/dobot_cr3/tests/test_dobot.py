@@ -3,8 +3,9 @@ import threading
 import time
 
 import pytest
-from cobot_gripper import BrakeBroken, Gripper, GripperError
+from cobot_gripper import BoardSilent, BrakeBroken, Gripper, GripperError
 from cobot_gripper.geometry import tip_move
+import dobot_gripper
 from dobot_gripper import Dashboard, DobotBus, DobotError, demo, main
 from fake_dobot import FakeDobot, FakeServer
 
@@ -106,10 +107,120 @@ def test_links_left_over_from_a_crash(robot):
     assert not Gripper(DobotBus('127.0.0.1', robot.port)).status().ready
 
 
-def test_no_tool_power(robot):
-    robot.sim.power(False)
-    with pytest.raises(DobotError, match='tool power'):
-        Gripper(DobotBus('127.0.0.1', robot.port)).status()
+SILENT = r'SWITCH THE 24 V OF THE GRIPPER OFF NOW.*only the springs hold it.*SetToolPower\(1\).*robot controller off'
+
+
+def holds(robot):
+    g = Gripper(DobotBus('127.0.0.1', robot.port))
+    g.activate()
+    g.open(100)
+    assert g.close(width=60).holding
+    return g
+
+
+@pytest.mark.parametrize('fault', ['hung', 'no power'])
+def test_silent_for_ever_while_holding(clock, robot, fault):
+    """No V3 command switches the tool power, so a person has to. After that every call fails at once."""
+    g = holds(robot)
+    robot.sim.hung = True
+    if fault == 'no power':
+        robot.sim.power(False)
+    start = clock[0]
+    with pytest.raises(BoardSilent, match=SILENT):
+        g.status()
+    assert 4 <= clock[0] - start < 5
+    robot.sim.power(True)                                                # nobody has looked after it yet
+    asked = len(robot.log)
+    for action in (g.status, g.open, g.activate, g.stop):
+        with pytest.raises(BoardSilent):
+            action()
+    assert len(robot.log) == asked
+
+
+def test_silent_in_a_move(clock, robot):
+    robot.sim.part = None
+    g = Gripper(DobotBus('127.0.0.1', robot.port))
+    g.activate()
+    g.open()
+    handle = robot.handle
+
+    def hangs(text):
+        robot.sim.hung = robot.sim.hung or robot.sim.mm < 70
+        return handle(text)
+    robot.handle = hangs
+    with pytest.raises(BoardSilent, match=SILENT):
+        g.close()
+
+
+@pytest.mark.parametrize('lost', [1, 2, 5])
+def test_some_lost_answers_change_nothing(clock, robot, lost):
+    g = holds(robot)
+    handle, left = robot.handle, [lost]
+
+    def loses(text):
+        robot.sim.hung = left[0] > 0
+        left[0] -= 1
+        return handle(text)
+    robot.handle = loses
+    assert g.status().holding and left[0] < 0
+
+
+def test_a_board_that_restarts(clock, robot):
+    g = holds(robot)
+    robot.sim.hung = True
+    handle, back = robot.handle, clock[0] + 3
+
+    def restarts(text):
+        if robot.sim.hung and clock[0] > back:
+            robot.sim.power(False)
+            robot.sim.power(True)
+        return handle(text)
+    robot.handle = restarts
+    s = g.status()
+    assert not s.ready and not s.holding
+    with pytest.raises(GripperError, match='not activated'):
+        g.open()
+    g.activate()
+    assert g.details()['HOLDING']
+
+
+def test_the_controller_waits_longer_than_we_do(robot, monkeypatch):
+    """No answer from the controller to a question for the gripper, but it is there: then the gripper is silent."""
+    g = holds(robot)
+    handle, wait = robot.handle, threading.Event()
+    monkeypatch.setattr(dobot_gripper, 'PATIENCE', 1)
+    g.bus.dash.timeout = 1
+    g.bus.dash.close()
+
+    def slow(text):
+        if text.startswith('GetHoldRegs'):
+            wait.wait(3)
+        return handle(text)
+    robot.handle = slow
+    with pytest.raises(BoardSilent, match=SILENT):
+        g.status()
+    wait.set()
+
+
+def test_controller_gone(robot):
+    """That is no silent board, so no false alarm."""
+    g = holds(robot)
+    robot.server.shutdown()
+    robot.server.server_close()
+    g.bus.dash.close()
+    with pytest.raises(DobotError, match='cannot connect'):
+        g.status()
+
+
+def test_demo_shouts(clock, robot, capsys):
+    handle = robot.handle
+
+    def hangs(text):
+        robot.sim.hung = robot.sim.hung or robot.sim.holding
+        return handle(text)
+    robot.handle = hangs
+    assert main(['127.0.0.1', '--port', str(robot.port)]) == 2
+    assert 'SWITCH THE 24 V OF THE GRIPPER OFF NOW' in capsys.readouterr().err
 
 
 def test_a_late_reply_is_not_taken_for_the_next_one():

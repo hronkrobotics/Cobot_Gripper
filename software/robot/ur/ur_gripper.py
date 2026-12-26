@@ -8,6 +8,7 @@ CB3, or any arm with a USB-RS485 adapter on the PC:
 No robot:
     python ur_gripper.py --fake           (--fake link: link gripper)
 Home the gripper before, once after the assembly (software/host).
+BoardSilent and BrakeBroken mean: switch the tool 24 V off at once. This program cannot do that, see the README.
 """
 import argparse
 import sys
@@ -18,8 +19,17 @@ try:
     import cobot_gripper  # noqa: F401
 except ImportError:                       # not installed: use the copy in this repository
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'host'))
-from cobot_gripper import Gripper, GripperError
+from cobot_gripper import PATIENCE, BoardSilent, BrakeBroken, Gripper, GripperError
 from cobot_gripper.geometry import tip_move
+
+
+HOW_OFF = ('On an e-Series arm: tab I/O on the teach pendant, Tool Output, Voltage 0. Not at hand, or the voltage cannot be changed there: press the '
+           'emergency stop, it cuts the tool 24 V too. On a CB3 arm use the tab I/O, or switch the arm off')
+
+
+def connect(port):
+    """Use it like Gripper(port). If the board gives no good answer for 4 s, it raises BoardSilent, which says what a person has to do."""
+    return Gripper(port, patience=PATIENCE, how_off=HOW_OFF)
 
 
 def latency(g, n=50):
@@ -58,8 +68,11 @@ def main(argv=None):
     if not a.port:
         ap.error('give a port or --fake')
     try:
-        with Gripper(a.port) as g:
+        with connect(a.port) as g:
             demo(g)
+    except (BoardSilent, BrakeBroken) as e:
+        print(f'\n*** {e}\n' + ('' if isinstance(e, BoardSilent) else f'*** {HOW_OFF}\n'), file=sys.stderr)
+        return 2
     except (OSError, GripperError) as e:
         print('error:', e, file=sys.stderr)
         return 1

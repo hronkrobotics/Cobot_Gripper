@@ -1,0 +1,8 @@
+{
+ "rail.shut_speed_low_mm_s": [41, 0],
+ "rail.shut_speed_high_mm_s": [60, 0],
+ "rail.snap_speed_mm_s": [277, 0],
+ "link.shut_speed_low_mm_s": [58, 0],
+ "link.shut_speed_high_mm_s": [81, 0],
+ "link.snap_speed_mm_s": [348, 0]
+}

@@ -629,6 +629,88 @@ TEST(motor_setup_asks_twice_and_writes_once) {
   CHECK_EQ(r.m.flashWrites, 1u);               // never while it is active
 }
 
+// The command before an upload. The motor hears nothing while new firmware is written, so the hand must be closed and empty, or parked.
+TEST(flash_command_only_with_a_hand_that_is_off_and_empty) {
+  for (bool link : {false, true}) {
+    Rig r(worldOf(link));
+    const auto tries = [&r](const char* answer) {
+      restartsForFlash = 0;
+      r.screen().lines.clear();
+      r.type("flash");
+      CHECK(r.screen().shows(answer));
+      r.run(1000);
+      return restartsForFlash;
+    };
+    r.run(100);
+    CHECK_EQ(tries("Nobody knows where the fingers are"), 0);        // new hand, not homed: a person has to look
+    r.type("yes");
+    CHECK(r.screen().shows("the board restarts"));
+    r.run(1000);
+    CHECK_EQ(restartsForFlash, 1);
+    r.run(2000);
+    CHECK_EQ(restartsForFlash, 1);                                    // once
+    CHECK_EQ(tries("Type yes"), 0);
+    r.run(20000);
+    r.type("yes");                                                    // too late
+    r.run(1000);
+    CHECK_EQ(restartsForFlash, 0);
+    CHECK(r.home(link ? 2 : 1));
+    CHECK_EQ(tries("not now"), 0);                                    // active
+    r.move(100, 60, 30);
+    CHECK_EQ(tries("not now"), 0);                                    // moves
+    r.m.w.part = 60;
+    r.move(0, 60, 40);
+    r.wait();
+    CHECK_EQ(tries("not now"), 0);                                    // holds a part
+    CHECK_NEAR(r.m.padForce, 40, 5);
+    r.type("off");
+    r.run(2000);
+    CHECK_EQ(tries("a part is in it"), 0);                            // off, but the springs hold it
+    r.m.w.part = -1;
+    r.type("on");
+    r.run(9000);
+    r.type("goto 100 60");
+    r.run(5000);
+    r.type("off");
+    CHECK_EQ(tries("error"), 0);                                      // the springs are closing it
+    r.run(15000);
+    CHECK_EQ(tries("the board restarts"), 1);                         // closed and empty
+    r.type("flash");
+    r.type("status");                                                 // another line stops it
+    r.run(1000);
+    CHECK_EQ(restartsForFlash, 1);
+    r.type("flash");
+    r.write(1000, {0});                                               // a robot is faster than the restart
+    r.write(1000, {256});
+    r.run(1000);
+    CHECK_EQ(restartsForFlash, 1);
+    CHECK(r.screen().shows("somebody has just moved the hand"));
+    if (link) {
+      r.run(9000);
+      r.type("goto 140 80");
+      r.run(6000);
+      r.type("off");
+      r.run(500);
+      CHECK_EQ(tries("the board restarts"), 1);                       // parked: it stays open without the motor
+      CHECK(r.m.opening() > 139.5);
+    }
+    r.m.cutPower();                                                   // only the USB cable feeds the board
+    r.run(1500);
+    CHECK_EQ(tries("the board restarts"), 1);
+  }
+  Rig r;
+  r.needsCommand = false;
+  r.reset();
+  CHECK(r.home(1));
+  r.type("flash");
+  CHECK(r.screen().shows("not now"));
+  r.type("off");
+  r.run(20000);
+  r.screen().lines.clear();
+  r.type("flash");
+  CHECK(r.screen().shows("this chip needs no command"));
+}
+
 TEST(button_opens_closes_and_never_homes) {
   Rig r;
   const auto press = [&r](int ms) { r.pressed = true; r.run(ms); r.pressed = false; r.run(60); };

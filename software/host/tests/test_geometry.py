@@ -121,6 +121,11 @@ def test_texts_fit_the_numbers():
     assert make_geometry.texts(check=True) == []
 
 
+def test_closing_speeds_fit_the_test_plan():
+    """If this fails: python make_geometry.py --no-cad, then python tools/text_numbers.py"""
+    assert make_geometry.CLOSING.read_text(encoding='utf-8') == make_geometry.closing_text()
+
+
 def test_generator(monkeypatch, capsys):
     """If it fails: python make_geometry.py --no-cad. A gripper whose CAD cannot be read keeps its numbers, and nobody is told that all is well."""
     text = make_geometry.data_text(geo.NUMBERS, make_geometry.drives())

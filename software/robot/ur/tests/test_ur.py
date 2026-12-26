@@ -1,11 +1,12 @@
 import re
+from bisect import insort
 from pathlib import Path
 
 import pytest
 from cobot_gripper import gripper_registers as reg
 from cobot_gripper import modbus
 from cobot_gripper.geometry import drive, tip_move
-from cobot_gripper.modbus import crc16, write_frame
+from cobot_gripper.modbus import crc16, frame, write_frame
 from cobot_gripper.sim import SimGripper
 from ur_gripper import main
 from urscript import Halt, Robot, load
@@ -210,7 +211,7 @@ def test_damaged_replies_are_asked_again(ur):
 
     def noisy(n):
         data = read(n)
-        return bytes([data[0], data[1] ^ 1]) + data[2:] if bad and bad.pop() else data
+        return bytes([data[0], data[1] ^ 1]) + data[2:] if len(data) > 1 and bad and bad.pop() else data
     ur.sim.read = noisy
     assert ur.mm() == 0 and not bad
 
@@ -238,10 +239,205 @@ def test_rest_of_a_damaged_reply_is_dropped(ur, clock):
     assert ur.mm() == 0 and not damage
 
 
-def test_no_reply(ur):
+SILENT = 'No reply from the gripper board.*24 V were switched off.*HANDS AWAY.*only the springs hold it'
+
+
+def test_no_reply(ur, clock):
+    """It never answered, for example because A and B are swapped."""
     ur.sim.slave = 1
-    with pytest.raises(Halt, match='No reply'):
+    ur.robot.setup.clear()
+    start = clock[0]
+    with pytest.raises(Halt, match=SILENT):
         ur.activate()
+    assert ur.robot.setup == [0] and 4 <= clock[0] - start < 5 and ur.robot.logged == [ur.robot.message]
+
+
+def grips(ur):
+    ur.activate()
+    ur.open()
+    ur.sim.part = 60
+    ur.close()
+    ur.robot.setup.clear()
+
+
+def test_silent_for_ever_while_holding(ur, clock):
+    grips(ur)
+    ur.sim.hung = True
+    start = clock[0]
+    with pytest.raises(Halt, match=SILENT):
+        ur.is_holding()
+    assert ur.robot.setup == [0] and 4 <= clock[0] - start < 5
+    for action in (ur.is_holding, ur.open, ur.activate, ur.stop):              # nothing but gripper_connect() switches them on again
+        with pytest.raises(Halt, match=SILENT):
+            action()
+    assert set(ur.robot.setup) == {0}
+
+
+def test_silent_in_a_move(ur, clock):
+    ur.activate()
+    ur.open()
+    ur.robot.setup.clear()
+    handle = ur.sim.handle
+
+    def hangs(request):
+        ur.sim.hung = ur.sim.hung or ur.sim.mm < 70
+        return handle(request)
+    ur.sim.handle = hangs
+    with pytest.raises(Halt, match=SILENT):
+        ur.close()
+    assert ur.robot.setup == [0]
+
+
+@pytest.mark.parametrize('lost', [1, 2, 5])
+def test_some_lost_answers_change_nothing(ur, lost):
+    grips(ur)
+    handle, left = ur.sim.handle, [lost]
+
+    def loses(request):
+        reply = handle(request)
+        left[0] -= 1
+        return b'' if left[0] >= 0 else reply
+    ur.sim.handle = loses
+    assert ur.is_holding() and left[0] < 0 and ur.robot.setup == []
+
+
+@pytest.mark.parametrize('seconds', [.5, 2, 3.5])
+def test_a_board_that_restarts_keeps_its_power(ur, clock, seconds):
+    """It answers again before the patience ends. It is off then, and the program must not think that all is well."""
+    grips(ur)
+    ur.sim.hung = True
+    handle, back = ur.sim.handle, clock[0] + seconds
+
+    def restarts(request):
+        if ur.sim.hung and clock[0] > back:
+            ur.sim.power(False)
+            ur.sim.power(True)
+        return handle(request)
+    ur.sim.handle = restarts
+    with pytest.raises(Halt, match='it started again.*Only the springs hold a part.*gripper_activate'):
+        ur.is_holding()
+    assert ur.robot.setup == [] and ur.sim.command[0] == 0
+    ur.activate()                                   # a person starts the program again
+    assert ur.is_holding()
+
+
+def test_the_board_needs_some_seconds_after_power_on(clock):
+    program = Program()
+    program.sim.hung = True
+    program.connect()
+    handle, awake = program.sim.handle, clock[0] + 2.5
+
+    def wakes(request):
+        program.sim.hung = clock[0] < awake
+        return handle(request)
+    program.sim.handle = wakes
+    program.activate()
+    assert program.mm() == 0 and program.robot.setup[0] == 24 and 0 not in program.robot.setup
+
+
+def test_power_already_off(ur):
+    grips(ur)
+    ur.sim.power(False)
+    with pytest.raises(Halt, match=SILENT):
+        ur.is_holding()
+    assert ur.robot.setup == [0]
+
+
+class Line:
+    """A serial line in fake time. Bytes that nobody has read stay on it, a new socket does not empty it."""
+
+    def __init__(self, sim, clock, delay=lambda: .002, noise=0):
+        self.sim, self.clock, self.delay, self.bytes = sim, clock, delay, []
+        self.noise, self.noisy_at = noise, clock[0]          # a wrong byte every so many s
+
+    def write(self, data):
+        self.sim.write(data)
+        start = self.clock[0] + self.delay()
+        self.bytes += [(start + i * 10 / 115200, b) for i, b in enumerate(self.sim.read(300), 1)]
+        self.bytes.sort(key=lambda b: b[0])
+
+    def read(self, n):
+        while self.noise and self.noisy_at < self.clock[0]:
+            self.noisy_at = max(self.noisy_at + self.noise, self.clock[0] - .1)
+            insort(self.bytes, (self.noisy_at, 0x55))
+        del self.bytes[:-200]                       # what nobody reads is lost at some time
+        data = bytes(b for t, b in self.bytes[:n] if t <= self.clock[0])
+        del self.bytes[:len(data)]
+        return data
+
+
+def on_line(ur, clock, **how):
+    """Puts the line between the script and the gripper. A read waits in small steps, like the real one."""
+    line = Line(ur.sim, clock, **how)
+    ur.robot.connect, ur.robot.link = lambda host, port: line, line
+
+    def read(n, name, timeout):
+        got, end = b'', clock[0] + timeout
+        while len(got) < n and clock[0] < end:
+            got += line.read(n - len(got))
+            clock[0] += .001
+        return [n, *got] if len(got) == n else [0] + [-1] * n
+    ur.call['socket_read_byte_list'] = read
+    return line
+
+
+def test_late_answers(ur, clock):
+    """Three answers come 0.35 s late, when the next question is out already. None of them may be taken for the answer to another question."""
+    grips(ur)
+    delays = [.35, .35, .35]
+    line = on_line(ur, clock, delay=lambda: delays.pop() if delays else .002)
+    for _ in range(3):
+        assert ur.is_holding() and ur.mm() == 57 and not ur.is_limited()
+    assert ur.robot.setup == [] and line.bytes == [] and not delays
+
+
+def test_a_burst_of_garbage(ur, clock):
+    grips(ur)
+    line = on_line(ur, clock)
+    line.bytes = [(clock[0] + i * .0001, 0x55 + i % 3) for i in range(60)]
+    assert ur.is_holding() and ur.mm() == 57 and ur.robot.setup == []
+
+
+@pytest.mark.parametrize('noise', [.0001, .0005, .005, .019, .059])
+def test_garbage_for_ever(ur, clock, noise):
+    """The board is dead and something babbles on the line all the time. Slow noise once stretched the 4 s to 45 s."""
+    grips(ur)
+    on_line(ur, clock, noise=noise)
+    ur.sim.hung = True
+    start = clock[0]
+    with pytest.raises(Halt, match=SILENT):
+        ur.is_holding()
+    assert ur.robot.setup == [0] and 4 <= clock[0] - start < 10
+
+
+@pytest.mark.parametrize('noise', [.0001, .005, .019])
+def test_a_noisy_restart_keeps_the_power(ur, clock, noise):
+    """The line may babble as long as the board is away. What it left behind must not cost the time that is left."""
+    grips(ur)
+    line, back = on_line(ur, clock, noise=noise), clock[0] + 3.5
+    ur.sim.hung, handle = True, ur.sim.handle
+
+    def restarts(request):
+        ur.sim.hung = clock[0] < back
+        line.noise = noise if ur.sim.hung else 0
+        return handle(request)
+    ur.sim.handle = restarts
+    assert ur.is_holding() and ur.robot.setup == []
+
+
+def test_somebody_else_answers(ur, clock):
+    grips(ur)
+    handle = ur.sim.handle
+    ur.sim.handle = lambda request: frame(5, 3, handle(request)[2:-2])
+    start = clock[0]
+    with pytest.raises(Halt, match=SILENT):
+        ur.is_holding()
+    assert ur.robot.setup == [0] and 4 <= clock[0] - start < 6
+
+
+def test_only_connect_switches_the_power_on():
+    text = SCRIPT.read_text(encoding='utf-8')
+    assert re.findall(r'^ *set_tool_voltage\((\d+)\)', text, re.M) == ['0', '24'] and text.index('voltage(24)') > text.index('def gripper_connect')
 
 
 def test_no_urcap(clock):
@@ -249,6 +445,22 @@ def test_no_urcap(clock):
     program.robot.connect = lambda host, port: None
     with pytest.raises(Halt, match='54321'):
         program.connect()
+
+
+def test_python_example_shouts_when_the_board_is_silent(clock, capsys, monkeypatch):
+    """A PC cannot switch the 24 V off. So it tells the person how, and ends."""
+    sim = SimGripper('rail', part=60)
+    monkeypatch.setattr(modbus, 'open_port', lambda *_: sim)
+    handle = sim.handle
+
+    def hangs(request):
+        sim.hung = sim.hung or sim.holding
+        return handle(request)
+    sim.handle = hangs
+    start = clock[0]
+    assert main(['COM9']) == 2 and clock[0] - start < 12
+    text = capsys.readouterr().err
+    assert 'SWITCH THE 24 V OF THE GRIPPER OFF NOW' in text and 'Tool Output, Voltage 0' in text and 'emergency stop' in text
 
 
 def test_python_example(capsys, monkeypatch):

@@ -4,6 +4,9 @@
 -- Home the gripper on a PC first, once after the assembly: cobot-gripper home rail (or link)
 -- Before you switch the robot off or press the stop button on purpose: GripperPark(). Without power the springs close open fingers,
 -- only a parked OLGA Link stays open.
+-- If the brake on the gripper board is broken, or the board gives no answer for GRIPPER_PATIENCE, these functions switch the tool power off and
+-- stop the program. An open hand then closes by its springs, a held part stays in the springs. Nothing here switches the power on again, only
+-- a person who starts the program again.
 
 -- numbers, written by make_geometry.py in software/host, do not edit
 GRIPPER_ID = 9                 -- Modbus slave id
@@ -14,7 +17,13 @@ GRIPPER_WAIT = 90              -- mm, Rail may wait for ever up to here. Link wa
 GRIPPER_TIPS = {0, 0.9, 1.5, 1.7, 1.6, 1.2, 0.5, -0.5, -2, -3.7, -5.9, -8.6, -11.7, -15.4, -19.7}      -- Link, mm, every 10 mm of opening. Below 0 = nearer to the robot
 -- end of numbers
 
+GRIPPER_PATIENCE = 4000        -- ms. A hung board restarts by itself after 2 s and gets 1.5 s to start, so 4 s without an answer is no hiccup
+gripper_off = false            -- true after these functions have switched the tool power off
+
 function GripperConnect()
+  if gripper_off then
+    error("gripper: the tool power was switched off because of a fault. Find the cause, then start the program again")
+  end
   SetToolPower(0)              -- V3 firmware: 0 = ON, 1 = OFF. V4 is the other way round.
   ToolAnalogMode(0)            -- pins 1 and 2 are RS485, not analog inputs
   Sleep(1500)                  -- the gripper board starts up
@@ -29,15 +38,29 @@ function GripperDisconnect()   -- the gripper keeps holding
   ModbusClose(gripper)
 end
 
-function GripperRead(first, count)
-  for try = 1, 3 do
+function GripperPowerOff(text)  -- for faults that cannot wait
+  gripper_off = true
+  SetToolPower(1)              -- V3 firmware: 1 = OFF. V4 is the other way round.
+  error(text)
+end
+
+function GripperRead(first, count)      -- asks three times at once, then every 0.2 s
+  local start = os and os.time and os.time()      -- whole seconds. Nobody says how long the controller itself waits for an answer
+  local try, slept = 0, 0
+  while true do
     local r = GetHoldRegs(gripper, first, count, "U16")
-    if r and r[count] then
+    if type(r) == "table" and r[count] and r[count] >= 0 then      -- the guide does not say what comes back without an answer. The TCP commands say -1
       return r
     end
-    Sleep(20)
+    try = try + 1
+    if try >= 3 and (slept >= GRIPPER_PATIENCE or start and os.time() - start > GRIPPER_PATIENCE / 1000) then
+      GripperPowerOff("gripper: no reply from the board. The tool power was switched off, look that it is. HANDS AWAY, an open hand closes now. Support the part, only the springs hold it. "
+        .. "Leave the power off until you know why: plug, A and B wires, id 9, 115200 baud, or a broken board")
+    end
+    local pause = try < 3 and 20 or 200
+    Sleep(pause)
+    slept = slept + pause
   end
-  error("gripper: no reply. Check tool power, wires, id and baud rate")
 end
 
 function GripperStatus()       -- table: ready, going, moving, holding, blocked, fault, mm (nil = not known, activate first)
@@ -57,13 +80,12 @@ function GripperStatus()       -- table: ready, going, moving, holding, blocked,
 end
 
 function GripperBrakeFault()   -- the brake on the gripper board is broken, a resistor there gets very hot
-  SetToolPower(1)              -- V3 firmware: 1 = OFF. V4 is the other way round.
-  error("gripper: BRAKE BROKEN, detail 15. The tool power was switched off, look that it is. Support the part, only the springs hold it. Repair the board")
+  GripperPowerOff("gripper: BRAKE BROKEN, detail 15. The tool power was switched off, look that it is. Support the part, only the springs hold it. Repair the board")
 end
 
 function GripperHelp(s)        -- why the gripper takes no commands. Register 2006 knows more than the fault number
   if s.fault == 0 or s.fault == 7 then
-    return "gripper: not activated. Call GripperActivate first"
+    return "gripper: not activated. The board has just got its power, or it started again. Only the springs hold a part. Call GripperActivate first"
   end
   local detail = GripperRead(GRIPPER_DETAIL, 1)[1]
   if detail == 15 then
@@ -150,7 +172,10 @@ function GripperFlags()        -- table of what register 2007 says. Switches the
 end
 
 function GripperHolding()      -- true while a part is held, also right after an activation. Ask now and then while you carry it
-  return GripperFlags().holding
+  if GripperFlags().holding then return true end
+  local s = GripperStatus()    -- a board that started again knows of no part, although the springs may hold one
+  if not s.ready then error(GripperHelp(s)) end
+  return false
 end
 
 function GripperReserve()      -- table: heat in %, wait in mm (nil = not homed), force in N possible now (nil = not activated), brake in A

@@ -66,6 +66,8 @@ inline Bytes writeFrame(uint16_t first, const std::vector<uint16_t>& v, uint8_t 
   return withCrc(b);
 }
 
+inline int restartsForFlash = 0;               // how often the board would have restarted to wait for new firmware
+
 // Everything that is gone after a reset. The Machine and the flash stay.
 struct Brain {
   app::App app;
@@ -73,7 +75,7 @@ struct Brain {
   Screen screen;
   app::Console console;
   app::ButtonLed button;
-  Brain(app::Platform& p, float brakeWatts) : app(p, brakeWatts), bus(app), console(app, screen), button(app) { app.begin(); }
+  Brain(app::Platform& p, float brakeWatts, bool needsCommand = true) : app(p, brakeWatts), bus(app), console(app, screen, nullptr, needsCommand ? +[] { restartsForFlash++; } : nullptr), button(app) { app.begin(); }
 };
 
 class Rig : public app::CanBus {
@@ -83,10 +85,11 @@ class Rig : public app::CanBus {
   std::unique_ptr<Brain> brain;
   bool pressed = false, light = false;
   float brakeWatts = 0;
+  bool needsCommand = true;                    // the ESP32-S3 does, the ESP32-C3 does not
   explicit Rig(const sim::World& w = {}, double opening = 1, double zero = 0.7) : m(w, opening, zero) { m.w.steps = 20; reset(); }
   app::App& app() { return brain->app; }
   Screen& screen() { return brain->screen; }
-  void reset() { brain = std::make_unique<Brain>(board, brakeWatts); }
+  void reset() { brain = std::make_unique<Brain>(board, brakeWatts, needsCommand); }
 
   void step() {
     m.before();

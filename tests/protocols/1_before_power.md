@@ -156,7 +156,7 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 
 **Steps**
 1. **A, no power.** The three small modules (XIAO, U2, U4) are out. Measure the ohms.
-2. **B, the plug of the robot cable alone,** not in the board yet. First without power: beep from pin 1 of this plug to the gray wire. No beep means that the thermal fuse in the lead is open. First without power: beep from pin 1 of this plug to pin 5 (gray) of the round plug. No beep means that the thermal fuse in the lead is open.
+2. **B, the plug of the robot cable alone,** not in the board yet. First without power: beep from pin 1 of this plug to pin 5 (gray) of the round plug. No beep means that the thermal fuse in the lead is open.
 3. **C, first power,** modules still out, 24 V with a limit of 0.1 A. If the supply goes into its limit, switch off and look for the short. Q1 must stay cold.
 4. **D, modules one after the other.** Switch off and wait 10 seconds before each one.
 5. **E, brake without a motor.** Robot plug out, motor plug out. Plus of the supply on J2 pin 6, minus on J2 pin 3, limit 0.3 A. Turn the voltage up from 0, not above 8 V. The transistor Q1 must switch on by itself. It gets warm, about 1 W, so only a few seconds.
@@ -168,8 +168,6 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 **If G2 does not feel heavier, do not put springs into the gripper.**
 
 **What gets hot:** Q1 in part E. If Q1 is broken, the resistor R11 gets very hot and the board goes dark. Then switch off, do not touch.
-
-**Once, away from the board: open a thermal fuse on purpose.** You need a spare fuse (E105) and a spare R11 (E33). Work on a ceramic tile, with the window open and glasses on. Bind the fuse onto the resistor with polyimide tape. Connect both in series to the bench supply, 24 V with a limit of 2 A. The fuse must open and stay open when it is cold. Write down the time. Not open after 2 minutes: switch off, the test has failed. The [board page](../../electrical/olga_board/README.md#the-thermal-fuse-in-the-robot-lead) has the details.
 
 **Once, away from the board: open a thermal fuse on purpose.** You need a spare fuse (E105), a second resistor R11 (E33) and polyimide tape (E95). Glasses on, window open, work on a ceramic tile. Bind the fuse onto the resistor as the [board page](../../electrical/olga_board/README.md#the-thermal-fuse-in-the-robot-lead) shows. Connect both in series to the bench supply, 24 V with a limit of 2 A. The fuse must open and stay open when it is cold. Write down the time. Not open after 2 minutes: switch off, the test has failed. Let everything cool for 10 minutes before you touch it.
 

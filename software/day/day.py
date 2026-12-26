@@ -138,7 +138,7 @@ end'''
         if not t.LUA:
             raise SystemExit('dobot-lua needs lua or texlua on the PATH, or its path in LUA')
         t.SimGripper = lambda kind, part: PowerPort(device, RS485, .3)
-        self.robot, folder = t.Robot(), tempfile.mkdtemp()
+        self.robot, folder, self.library = t.Robot(), tempfile.mkdtemp(), t.FILES[0].as_posix()
         with open(folder + '/loop.lua', 'w') as f:
             f.write(self.LOOP)
         self.lua = subprocess.Popen([t.LUA, str(t.HERE / 'dobot_api.lua'), str(t.FILES[0]), folder + '/loop.lua'], text=True,
@@ -166,7 +166,9 @@ end'''
         self.lua.stdin.write(line + '\n')
         self.lua.stdin.flush()
 
-    def start(self): self.do('GripperConnect()')
+    def start(self):                                                            # every start of a script project runs global.lua anew
+        self.do(f'dofile([[{self.library}]]) GripperConnect()')
+
     def activate(self): self.do('GripperActivate()')
     def open(self, mm): self.do(f'GripperOpen({mm})')
     def close(self, width, force, speed): self.do(f'GripperClose({width}, {force}, {speed})')

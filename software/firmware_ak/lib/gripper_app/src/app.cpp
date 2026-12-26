@@ -17,6 +17,7 @@ constexpr float LOW_VOLTS = 18.0f;
 constexpr uint32_t DYING_MS = 1000;                        // no 24 V for longer than this and still alive: the USB cable feeds the board
 constexpr int SILENCE_MIN = 200, SILENCE_MAX = 3000;        // ms
 constexpr float SILENCE_ROOM = 80.0f;                      // mm, less gives no even motion before the fingers meet the foam
+constexpr float CLOSED_ROOM = 3.0f, STILL_SPEED = 1.0f;     // mm, and mm/s: the pads touch each other, or nearly
 constexpr float STANDBY_WATTS = 2.0f;                      // what our own electronics take from the 24 V side
 
 class Guard {
@@ -217,6 +218,16 @@ bool App::setUpMotor() {
   if (c_.state() != State::OFF || drive_.link.silent(now_)) return false;
   setUpMotor_ = true;
   return true;
+}
+
+App::Rest App::rest() {
+  Guard g(platform_);
+  if (volts_ < LOW_VOLTS && now_ - poweredAt_ > DYING_MS) return Rest::YES;               // no 24 V: the board is not in charge of the motor
+  if (saving_ || (action_ & ACT) || c_.state() != State::OFF) return Rest::BUSY;
+  if (!c_.located()) return Rest::UNKNOWN;
+  if (std::fabs(c_.speed()) > STILL_SPEED) return Rest::BUSY;
+  const bool parked = c_.gripper().parks() && c_.opening() > regs::STROKE - 0.5f;          // off, and it stands there without the motor
+  return parked || c_.opening() < CLOSED_ROOM ? Rest::YES : Rest::OPEN;
 }
 
 // ---- writing -------------------------------------------------------------------------------------------------------

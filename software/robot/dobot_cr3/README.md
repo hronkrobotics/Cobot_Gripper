@@ -20,7 +20,7 @@ Try it without a robot:
 2. Wire it (section 1), enter load and tool center (section 2).
 3. Switch the tool power on (section 3).
 4. `python dobot_gripper.py 192.168.5.1` (section 4). Only the fingers move, the arm stands still.
-5. Write your program with Python or Lua (section 5). First runs: 10 % speed, one hand at the stop button.
+5. Write your program with Python or Lua (section 5). First runs: 10 % speed, one hand at the stop button. Before that set the collision detection to level 5, the most sensitive one. Even this can be more than the 50 N from the side that the hand is made for. Do the first bumps against foam and never stand under the hand.
 
 ## 1. Wire by pin number
 
@@ -144,6 +144,30 @@ What goes over the wire (gripper id 9, at most 4 registers per command):
 
 Arm moves are queued and Modbus is not. `GripperMove` calls `Sync()` first, so the arm has stopped before the fingers move.
 
+## If the board does not answer
+
+Lua and Python ask again: three times at once, then every 0.2 s. If no good answer comes for **4 s**, that counts as a silent board. A normal answer takes some ms, and a board that hangs restarts by itself after 2 s and gets 1.5 s to start: so one bad message or a restart is over before the 4 s end, and a longer silence is a real fault. If the controller itself waits long for each answer, it can take some seconds more.
+
+**They only notice it when they ask.** While the arm moves, nobody asks. So call `GripperHolding()` or `g.is_holding()` after each arm move with a part. In Python `False` can also mean that the board has started again, then `g.status().ready` is false too.
+
+| | Lua | Python on a PC |
+|---|---|---|
+| What it does | `SetToolPower(1)`, that is OFF in V3, then an error that stops the program | stops with `BoardSilent`, every later call fails at once. **It cannot switch the power off** |
+| What you do | look that the power is really off, support the part | **switch the power off now**, see below |
+
+**When Python says SWITCH THE 24 V OF THE GRIPPER OFF NOW:**
+
+1. Hands away from the fingers.
+2. In DobotStudio Pro leave the TCP/IP mode (Settings > Remote Control) and run a script with the one line `SetToolPower(1)`. Make this script before the first run, so that it is ready.
+3. Not ready, or in doubt: switch the robot controller off. The emergency stop counts only if you have tried that it cuts the tool power.
+
+- **Why off:** nobody commands the motor any more, and with a broken brake a resistor on the board gets very hot.
+- **A held part** then hangs in the springs alone. The motor has probably let go before, because it gets no commands. How much the springs keep: [how heavy a part may be](../../../SAFETY.md#how-heavy-a-part-may-be). Support the part, never stand under it.
+- **An open hand** closes slowly by its springs. If the motor let go before the 24 V went off, it has already snapped shut. Only a parked OLGA Link stays open.
+- **Nothing switches the power on again by itself.** In Lua only `GripperConnect()` does, and after such a fault it refuses until a person starts the program again. Find the reason first. Then the springs still hold the part, and `GripperActivate()` takes it over.
+- **Right after power on** the board needs a moment. `GripperConnect()` waits 1.5 s, and the first question may take 4 s more.
+- **If the board restarted** and answers again within the 4 s, the power stays on. The board does not move anything by itself then. Lua stops at the next `GripperHolding()` or move with "not activated". In Python the next move fails, and `g.status().ready` is false. Also then only the springs hold a part.
+
 ## Fingertips of the link gripper
 
 **Fully open they are about 20 mm nearer to the robot than closed.** With the gripper pointing down: opening lifts the tips, closing pushes them toward the table.
@@ -156,9 +180,10 @@ The rail gripper needs none of this.
 
 ## Good to know
 
-* Without power the springs hold the part, more for wide parts than for thin ones ([table](../../host/README.md)). If the 24 V go away, **open fingers close**: a brake on the board slows them down. OLGA Rail takes <!--=rail.shut_off_s-->0.82<!--/--> to <!--=rail.shut_time_s-->1.22<!--/--> s from fully open, and OLGA Link <!--=link.shut_off_s-->0.49<!--/--> to <!--=link.shut_time_s-->0.73<!--/--> s from 130 mm, because fully open it parks. The long time counts when the cable is pulled, then a finger ends with 41 to 60 mm/s (Rail) or 58 to 81 mm/s (Link). Calculated, the board is not built yet. Keep hands out. When the 24 V come back, the fingers do not open. Call activate, then a held part is still held.
+* Without power only the springs hold the part, more for wide parts than for thin ones ([table](../../host/README.md)). When the arm brakes hard at the same time, OLGA Rail keeps only 0.3 to 0.7 kg and OLGA Link 0.5 to 0.9 kg: [how heavy a part may be](../../../SAFETY.md#how-heavy-a-part-may-be). If the 24 V go away, **open fingers close**: a brake on the board slows them down. OLGA Rail takes <!--=rail.shut_off_s-->0.82<!--/--> to <!--=rail.shut_time_s-->1.22<!--/--> s from fully open, and OLGA Link <!--=link.shut_off_s-->0.49<!--/--> to <!--=link.shut_time_s-->0.73<!--/--> s from 130 mm, because fully open it parks. The long time counts when the cable is pulled, then a finger ends with <!--=rail.shut_speed_low_mm_s-->41<!--/--> to <!--=rail.shut_speed_high_mm_s-->60<!--/--> mm/s (Rail) or <!--=link.shut_speed_low_mm_s-->58<!--/--> to <!--=link.shut_speed_high_mm_s-->81<!--/--> mm/s (Link). Calculated, the board is not built yet. Keep hands out. When the 24 V come back, the fingers do not open. Call activate, then a held part is still held.
 * **Park before you switch the robot off or press the stop button on purpose:** `GripperPark()` in Lua, `g.park()` in Python. OLGA Link then stays open, also without power. OLGA Rail closes when the power goes.
 * **Brake fault, detail 15:** a resistor on the gripper board gets very hot, the tool power must go off at once. The Lua functions do that themselves, with `SetToolPower(1)`. The V3 text commands cannot do it: the Python program stops with `BrakeBroken` and asks you. Press the emergency stop only if you know that it cuts the tool power, else switch the controller off.
+* **No answer for 4 s:** the power must go off too, see [If the board does not answer](#if-the-board-does-not-answer).
 * **Warm motor:** `GripperWarnings()` or `g.warnings()` say when. Grips of 60 N or less can stay for hours, stronger ones get weaker after one to five minutes.
 * The Dobot manual does not say whether an emergency stop cuts the tool power, so expect it.
 * The V3 Lua guide lists slave ids 0 to 4. Dobot's own [plugin example](https://toadyokai.github.io/dobotplus/examples/Basic/grip) uses id 9 with the same call. Not tried on a real controller yet.
@@ -168,7 +193,9 @@ The rail gripper needs none of this.
 |---|---|
 | `no full reply` or `cannot connect` | TCP/IP mode, IP address, network cable |
 | `command does not exist (-10000)` | controller firmware too old |
-| `GetHoldRegs ... failed (-1)` | tool power (section 3), swap A and B, id 9, 115200 baud |
+| **SWITCH THE 24 V OF THE GRIPPER OFF NOW** (Python), `no reply from the board` (Lua) | power off, see [If the board does not answer](#if-the-board-does-not-answer). Then check the plug, swap A and B, id 9, 115200 baud, and that somebody had switched the tool power on (section 3) |
+| `The gripper answers, but it refused this` | the command does not fit now: `g.details()` says why |
+| `not activated` | after power on, or the board started again. Look why, then activate |
 | `not homed`, `home it first` | home it on a PC: `cobot-gripper home rail` or `home link` |
 | `no messages from the motor` | its plug (24 V and data together), then activate again |
 | **SWITCH THE 24 V OFF** (detail 15) | do it now, support the part. The board has to be repaired |

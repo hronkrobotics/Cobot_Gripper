@@ -80,7 +80,9 @@ OLGA Link then stays open without power. OLGA Rail cannot do that, its fingers c
     gripper_open(100)
     gripper_close(60, 20)
 
-First moves with the arm: slow, one hand at the stop button.
+First moves with the arm: 10 % speed, one hand at the stop button, and first do what "First grip" on the page of your robot says about the force limit.
+
+**If the board gives no answer for 4 s,** the UR and Lua scripts switch the tool 24 V off and stop. A Python program on a PC cannot, it tells you to do it at once: [rule 9](robot/README.md).
 
 ## What has only been simulated
 
@@ -107,6 +109,7 @@ All of it. This is how far each part got:
 - **24 V off at 100 mm:** the fingers close, the brake on the board slows them down
 - **100 N for ten minutes:** the heat warning comes first, then the force gets slowly less, and the part stays
 - **100 N on a part of 138 mm:** the program must say so if it gets less than it asked for
+- **24 V off while it holds a part:** the board is silent, so every robot program must stop with a clear message
 - **brake fault:** the robot scripts must switch the 24 V off themselves, the PC programs must stop and say it
 
     pip install pyserial pytest

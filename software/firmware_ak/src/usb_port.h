@@ -1,6 +1,6 @@
 // The USB port. Everything goes through a buffer here, so nothing ever waits for the computer.
 #pragma once
-#include "text.h"
+#include "console.h"
 
 class UsbPort : public app::Port {
  public:
@@ -9,6 +9,7 @@ class UsbPort : public app::Port {
   void tick();                                                 // sends what waits in the buffer
   void print(const char* line) override;
   void send(const uint8_t* data, size_t size) override;
+  static const app::Console::Loader LOADER;                    // starts the chip so that it waits for new firmware. nullptr = not needed
 
  private:
   static constexpr size_t SIZE = 8192;

@@ -2,12 +2,33 @@
 
 #include <Arduino.h>
 
+#if ARDUINO_USB_MODE                             // the built-in port of the chip (ESP32-C3)
+
 void UsbPort::begin() {
   Serial.setRxBufferSize(1024);
   Serial.setTxBufferSize(1024);
   Serial.begin(115200);
   Serial.setTxTimeoutMs(0);
 }
+
+// Nothing to switch: a program on the PC can restart this chip through DTR and RTS at any time. Good for an upload, bad for a grip.
+const app::Console::Loader UsbPort::LOADER = nullptr;
+
+#else                                            // the port that runs in software (ESP32-S3)
+
+#include <esp32-hal-tinyusb.h>
+
+void UsbPort::begin() {
+  Serial.enableReboot(false);                    // else DTR and RTS, or opening the port with 1200 baud, restart the chip
+  Serial.setRxBufferSize(1024);
+  Serial.begin(115200);
+  Serial.setTxTimeoutMs(0);
+}
+
+// Goes back to the built-in port and waits there for new firmware. Power off and on, or the button RESET, starts the old firmware again.
+const app::Console::Loader UsbPort::LOADER = [] { usb_persist_restart(RESTART_BOOTLOADER); };
+
+#endif
 
 int UsbPort::read() { return Serial.available() > 0 ? Serial.read() : -1; }
 

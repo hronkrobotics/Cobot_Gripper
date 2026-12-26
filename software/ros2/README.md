@@ -64,6 +64,8 @@ A goal succeeds when the fingers reach the opening (`reached_goal`) or hold a pa
 
 **Level ERROR with the text "SWITCH THE 24 V OF THE GRIPPER OFF NOW":** the brake on the gripper board is broken and gets very hot. The node cannot switch the 24 V. Let your robot program do it when it sees `switch_off_24v` = `yes`, for example with the `set_io` service of the UR driver.
 
+**"no reply from the gripper" for more than 4 s** needs the same: switch the 24 V off. Nobody commands the motor any more then. The node only reports it and goes on asking, so your robot program has to watch it. Why 4 s: [rule 9](../robot/README.md).
+
 All parameters with their units are in `cobot_gripper_driver/config/gripper.yaml`.
 
 ## On a robot arm

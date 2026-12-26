@@ -52,6 +52,7 @@ class SimGripper:
     def __init__(self, kind='rail', part=None, homed=True, slave=reg.SLAVE_ID, clock=None):
         self.kind = as_type(kind)          # what it really is
         self.drive = drive(self.kind)
+        self.hung = False                  # the program of the board hangs: no answer to anything, until the 24 V go off and on
         self.brake_broken = False          # the transistor of the brake lets a current through all the time
         self.part = part                   # width of a part between the pads in mm, None = nothing there
         self.wall = reg.STROKE             # opening where something stops the opening fingers
@@ -95,7 +96,7 @@ class SimGripper:
 
     # ---- inside
     def _power_on(self):
-        self.powered, self.slave = True, self.settings[0]
+        self.powered, self.hung, self.slave = True, False, self.settings[0]
         self.command = [0] * 3
         self.goal, self.regrip = (reg.STROKE, float(reg.SPEED_MIN), float(reg.FORCE_MIN), 0.0), False        # mm, mm/s, N, mm
         self.force = self.wanted = 0.0     # N on the part now and later
@@ -435,7 +436,7 @@ class SimGripper:
         """One RTU frame in, the reply out. Silent on a wrong check sum, another id or an unknown function, or without power."""
         with self._lock:
             self._advance()
-            if len(request) < 8 or crc16(request) or request[0] != self.slave or not self.powered or request[1] not in (3, 4, 6, 16, 23):
+            if len(request) < 8 or crc16(request) or request[0] != self.slave or not self.powered or self.hung or request[1] not in (3, 4, 6, 16, 23):
                 return b''
             if self.fault != F.NO_HOST:
                 self.heard = self._t

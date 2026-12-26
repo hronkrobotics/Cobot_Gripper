@@ -179,9 +179,123 @@ def test_tip_move_is_the_same_as_in_python(clock, tmp_path, kind):
     assert [float(v) for v in robot.printed] == pytest.approx([tip_move(kind, a, b) for a, b in pairs])
 
 
+SILENT = 'gripper: no reply from the board. The tool power was switched off'
+
+
+class Moody(Robot):
+    """when(robot) is asked before every read and may do something to the gripper."""
+
+    def __init__(self, when, **options):
+        super().__init__(**options)
+        self.when, self.reads, self.log = when, 0, []
+
+    def GetHoldRegs(self, *a):
+        self.reads += 1
+        self.when(self)
+        return super().GetHoldRegs(*a)
+
+    def SetToolPower(self, status):
+        self.log.append((status, time.perf_counter()))
+        return super().SetToolPower(status)
+
+
+HOLD = 'GripperActivate() GripperOpen(80) GripperClose(60) print("held") '
+
+
+@pytest.mark.parametrize('fault', ['hung', 'no power'])
+def test_silent_for_ever_while_holding(clock, tmp_path, fault):
+    since = []
+
+    def when(robot):
+        if robot.printed and not since:
+            since.append(clock[0])
+            robot.sim.hung = True
+            if fault == 'no power':
+                robot.sim.power(False)
+    robot = Moody(when, part=60)
+    assert not script(tmp_path, robot, HOLD + 'while true do GripperHolding() Sleep(100) end')
+    assert SILENT in ' '.join(robot.printed) and robot.printed[0] == 'held'
+    assert [s for s, _ in robot.log] == ['0', '1'] and 4 <= robot.log[1][1] - since[0] < 5 and robot.calls[-1] == 'SetToolPower'
+
+
+def test_no_answer_as_a_number(clock, tmp_path):
+    """Nobody says what GetHoldRegs gives back without an answer. A -1 once stopped the script with the power still on."""
+    class Number(Robot):
+        def GetHoldRegs(self, *a):
+            self.sim.hung = True
+            return super().GetHoldRegs(*a) or [-1]
+    robot = Number(part=60)
+    assert not script(tmp_path, robot, 'GripperActivate()')
+    assert SILENT in ' '.join(robot.printed) and not robot.sim.powered
+
+
+def test_silent_in_a_move(clock, tmp_path):
+    def when(robot):
+        robot.sim.hung = robot.sim.hung or robot.sim.command[0] and 20 < robot.sim.mm < 70
+    robot = Moody(when)
+    assert not script(tmp_path, robot, 'GripperActivate() GripperOpen(80) GripperClose()')
+    assert SILENT in ' '.join(robot.printed) and [s for s, _ in robot.log] == ['0', '1']
+
+
+@pytest.mark.parametrize('lost', [1, 2, 5])
+def test_some_lost_answers_change_nothing(clock, tmp_path, lost):
+    left = [lost]
+
+    def when(robot):
+        robot.sim.hung = bool(robot.printed) and left[0] > 0
+        left[0] -= bool(robot.printed)
+    robot = Moody(when, part=60)
+    assert script(tmp_path, robot, HOLD + 'print(GripperHolding())'), robot.printed
+    assert robot.printed == ['held', 'true'] and [s for s, _ in robot.log] == ['0'] and left[0] < 0
+
+
+def test_a_board_that_restarts_keeps_its_power(clock, tmp_path):
+    back = []
+
+    def when(robot):
+        if robot.printed and not back:
+            back.append(clock[0] + 3)
+            robot.sim.hung = True
+        if robot.sim.hung and clock[0] > back[0]:
+            robot.sim.power(False)
+            robot.sim.power(True)
+    robot = Moody(when, part=60)
+    assert not script(tmp_path, robot, HOLD + 'while true do GripperHolding() Sleep(100) end')
+    assert 'it started again. Only the springs hold a part' in ' '.join(robot.printed) and [s for s, _ in robot.log] == ['0'] and robot.sim.powered
+
+
+def test_the_board_needs_some_seconds_after_power_on(clock, tmp_path):
+    awake = clock[0] + 4
+
+    def when(robot):
+        robot.sim.hung = clock[0] < awake
+    robot = Moody(when)
+    assert script(tmp_path, robot, 'GripperActivate() print(GripperStatus().mm)'), robot.printed
+    assert robot.printed == ['0.0'] and [s for s, _ in robot.log] == ['0']
+
+
+def test_late_and_wrong_answers(clock, tmp_path):
+    """The controller checks the messages. What it cannot use comes back as an empty table, or shorter than asked."""
+    class Odd(Robot):
+        odd = [[], [7], [], [7, 7]]
+
+        def GetHoldRegs(self, *a):
+            good = super().GetHoldRegs(*a)
+            return self.odd.pop() if self.printed and self.odd else good
+    robot = Odd(part=60)
+    assert script(tmp_path, robot, HOLD + 'print(GripperStatus().mm)'), robot.printed
+    assert robot.printed == ['held', '57.0'] and not robot.odd and robot.sim.powered
+
+
+def test_nothing_switches_the_power_on_again(clock, tmp_path):
+    robot = Moody(lambda robot: setattr(robot.sim, 'hung', bool(robot.printed)), part=60)
+    assert script(tmp_path, robot, HOLD + '''print(pcall(GripperHolding)) print(pcall(GripperOpen)) print(pcall(GripperActivate)) print(pcall(GripperConnect))''')
+    assert [s for s, _ in robot.log] == ['0', '1', '1', '1'] and 'start the program again' in robot.printed[-1]
+
+
 @pytest.mark.parametrize('lines, text', [
     ('GRIPPER_ID = 1 GripperConnect() GripperActivate()', 'gripper: no reply'),
-    ('GripperClose()', 'not activated. Call GripperActivate first'),
+    ('GripperClose()', 'Only the springs hold a part. Call GripperActivate first'),
     ('GripperActivate() GripperMove(141)', 'gripper: allowed are 0 to 140 mm'),
     ('GripperActivate() GripperMove(50, 50, 101)', 'gripper: allowed are 0 to 140 mm'),
     # the gripper ends a move by itself if it is too hot or was left alone for too long

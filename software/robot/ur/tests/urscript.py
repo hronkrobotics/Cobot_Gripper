@@ -41,11 +41,11 @@ class Robot:
     """The controller functions the script calls. connect(host, port) returns an object with write and read."""
 
     def __init__(self, connect):
-        self.connect, self.link, self.message, self.setup, self.syncs = connect, None, None, [], 0
+        self.connect, self.link, self.message, self.setup, self.syncs, self.logged = connect, None, None, [], 0, []
 
     def functions(self):
         names = ('set_tool_voltage set_tool_communication socket_open socket_close socket_send_byte '
-                 'socket_read_byte_list integer_to_binary_list binary_list_to_integer sync popup halt')
+                 'socket_read_byte_list integer_to_binary_list binary_list_to_integer sync popup textmsg halt')
         return {n: getattr(self, n) for n in names.split()} | {
             'by_value': by_value, 'floor': math.floor, 'to_str': str, 'sleep': time.sleep}
 
@@ -92,6 +92,9 @@ class Robot:
 
     def popup(self, text, title, warning, error, blocking):
         self.message = text
+
+    def textmsg(self, text):
+        self.logged.append(text)
 
     def halt(self):
         raise Halt(self.message)

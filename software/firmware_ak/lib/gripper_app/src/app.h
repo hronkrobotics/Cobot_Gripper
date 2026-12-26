@@ -69,6 +69,9 @@ class App : public RegisterBank {
   grip::Silence silenceResult();
   bool inTrial();
   bool setUpMotor();                    // writes to the flash of the MOTOR. false = not now
+  // May the board stop talking to the motor now, for new firmware? Only YES if the hand is off, empty and closed, or parked
+  enum class Rest : uint8_t { YES, UNKNOWN, OPEN, BUSY };
+  Rest rest();
 
  private:
   static constexpr int SETTINGS = regs::SETTINGS.count;

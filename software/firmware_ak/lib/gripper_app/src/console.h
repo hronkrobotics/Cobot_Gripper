@@ -10,7 +10,8 @@ namespace app {
 class Console {
  public:
   using Health = void (*)(Port&);       // prints what only the board knows
-  Console(App& app, Port& port, Health health = nullptr) : app_(app), port_(port), health_(health) {}
+  using Loader = void (*)();            // restarts the chip so that it waits for new firmware
+  Console(App& app, Port& port, Health health = nullptr, Loader loader = nullptr) : app_(app), port_(port), health_(health), loader_(loader) {}
   void receive(uint8_t byte);
   void tick(uint32_t now);              // every ms
   void run(char* line);                 // one text command
@@ -19,13 +20,17 @@ class Console {
   App& app_;
   Port& port_;
   Health health_;
+  Loader loader_;
   uint8_t in_[RTU_MAX], last_ = 0;
   size_t n_ = 0;
   uint32_t now_ = 0, byteAt_ = 0, askedAt_ = 0, lookAt_ = 0, logAt_ = 0, listenAt_ = 0, frames_ = 0;
   int trials_ = 0, silences_ = 0;
   uint32_t logEvery_ = 0;               // ms, 0 = off
   int questions_ = 0;                   // answers still needed before the motor setup or the silent line
-  int silentMs_ = 0;                    // the question is about a silent line of so many ms, 0 = about the motor setup
+  enum class Ask : uint8_t { MOTOR_SETUP, SILENT, FLASH } ask_ = Ask::MOTOR_SETUP;       // what the question is about
+  int silentMs_ = 0;                    // for so many ms
+  bool sure_ = false;                   // somebody has looked that the hand is closed
+  uint32_t flashAt_ = 0;                // 0 = no, else the restart for new firmware comes then
   bool binary_ = false, tooLong_ = false, talk_ = false, listen_ = false;
   uint16_t seen_[regs::STATUS.count] = {};
 
@@ -36,6 +41,8 @@ class Console {
   void set(const char* name, const char* value);
   void motorSetup(bool yes);
   void silent(const char* ms);
+  void flash(bool sure);
+  void restart();
   void silentResult(const grip::Silence& s, const char* mark);
   void listenLine();
   void logLine();

@@ -182,7 +182,7 @@ It still worked with half and 1.5 times the friction, no play and double play, 2
 | Asked 100 N, parts of 120 to 140 mm | 98 to 97 N, shown 101 | 97 to 89 N, shown 101 to 95 |
 | Left after a power cut at 30 N, parts of 5, 60, 130 mm | 28, 30, 54 N | 31, 30, 46 N |
 | Way after the CAN cable breaks at 50 mm/s | 2.1 mm | 2.0 mm |
-| Power cut with open fingers, cable pulled, brake works: speed of a finger at the end (calculated for test T06) | 41 to 60 mm/s | 58 to 81 mm/s |
+| Power cut with open fingers, cable pulled, brake works: speed of a finger at the end (calculated for test T06) | <!--=rail.shut_speed_low_mm_s-->41<!--/--> to <!--=rail.shut_speed_high_mm_s-->60<!--/--> mm/s | <!--=link.shut_speed_low_mm_s-->58<!--/--> to <!--=link.shut_speed_high_mm_s-->81<!--/--> mm/s |
 | Current through a good brake in normal use | up to 0.22 A | up to 0.12 A |
 
 **The torque limit in numbers.** All from the simulation, "over" means more than the drawing allows at this opening.
@@ -202,7 +202,7 @@ The peaks come when commands turn round within ms, when fingers bounce, and afte
 
 ## Weak spots
 
-1. **An open hand can still snap shut while the 24 V are on**, if the motor lets go: a motor fault, a broken CAN cable after the timeout of the motor, a crashed or restarted board. The brake then waits until the motor side is above the 24 V. Then a finger ends with 277 mm/s after <!--=rail.snap_time_s-->0.26<!--/--> s (Rail) or 348 mm/s after <!--=link.snap_time_s-->0.18<!--/--> s (Link), calculated for test T06. A parked OLGA Link stays open. So park, and keep hands away.
+1. **An open hand can still snap shut while the 24 V are on**, if the motor lets go: a motor fault, a broken CAN cable after the timeout of the motor, a crashed or restarted board. The brake then waits until the motor side is above the 24 V. Then a finger ends with <!--=rail.snap_speed_mm_s-->277<!--/--> mm/s after <!--=rail.snap_time_s-->0.26<!--/--> s (Rail) or <!--=link.snap_speed_mm_s-->348<!--/--> mm/s after <!--=link.snap_time_s-->0.18<!--/--> s (Link), calculated for test T06. A parked OLGA Link stays open. So park, and keep hands away.
 2. **If the brake does not work** (broken, not fitted, or the motor does not feed its plug without power), a power cut slams the fingers of OLGA Rail together with about 900 mm/s and 62 N. So the first test is with weak springs and without any power, [T06, stage 1](../../tests/protocols/2_brake_and_size.md#t06-closing-without-power), before the other springs go in and before the first homing.
 3. **The springs push energy back into the 24 V line while closing**: up to 1.9 J (Rail) or 1.3 J (Link) for each stroke. The controller closes slowly enough, so that the brake has nothing to do. `BRAKE_WATTS` in `src/board.h` gives a part of the speed back.
 4. **The heat numbers are a simple calculation.** Nobody has measured the motor in its plastic body.

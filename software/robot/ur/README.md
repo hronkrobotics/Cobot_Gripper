@@ -18,7 +18,7 @@ Try it without a robot:
 1. On a PC, over a USB to RS485 adapter or a USB cable with its 5 V wire cut: home the gripper, set the current limit (section 2), try it. See [../../host](../../host/README.md).
 2. Find out which connector your arm has and wire it (section 1).
 3. Tool I/O, load and tool center on the teach pendant (section 2).
-4. Script lines of section 3. Only the fingers move. First runs with the arm: reduced speed, one hand at the stop button.
+4. Script lines of section 3. Only the fingers move. First runs with the arm: 10 % speed, one hand at the stop button. Before that set the lowest force limit: Installation > Safety > Robot Limits > Factory Presets, slider all the way to Most Restricted. Even this can be more than the 50 N from the side that the hand is made for. Do the first bumps against foam and never stand under the hand.
 
 ## 1. Which arm do you have
 
@@ -99,11 +99,31 @@ All functions are listed on top of the file. Order of the values: `gripper_move(
 
 Every function waits until the fingers stop. One status poll takes about 0.07 s (calculated): the CRC is computed in URScript, which gives time back to the arm controller after each byte.
 
+### If the board does not answer
+
+The script asks again: three times at once, then every 0.2 s, or every 0.5 s if rubbish comes back. If no good answer comes for **4 s**, it switches the tool 24 V off, shows "No reply from the gripper board" and stops the program. A normal answer takes some ms, and a board that hangs restarts by itself after 2 s and gets 1.5 s to start: so one bad message or a restart is over before the 4 s end, and a longer silence is a real fault. The time is `gripper_patience` on top of the file. The script counts only the time it waits, so the real time is a little longer: 4.5 to 5 s, and up to about 10 s if the line is full of noise (simulated).
+
+- **It only notices when it asks.** While the arm moves, nobody asks. So call `gripper_is_holding()` after each arm move with a part.
+- **Why off:** nobody commands the motor any more, and with a broken brake a resistor on the board gets very hot.
+- **A held part** then hangs in the springs alone. The motor has probably let go before, because it gets no commands. How much the springs keep: [how heavy a part may be](../../../SAFETY.md#how-heavy-a-part-may-be). Support the part, never stand under it.
+- **An open hand** closes slowly by its springs. If the motor let go before the 24 V went off, it has already snapped shut. Only a parked OLGA Link stays open.
+- **The script never switches the 24 V on again by itself.** Only `gripper_connect()` does, so only a person who starts the program again. A restart of the arm may do it too, because 24 V is set in the Installation. So leave the program off and find the reason first. Then start it: the springs still hold the part, and `gripper_activate()` takes it over.
+- **Right after power on** the board needs a moment. `gripper_connect()` waits 1.5 s, and the first question may take 4 s more.
+- **If the board restarted** and answers again within the 4 s, the 24 V stay on. The board does not move anything by itself then, and the program stops with "Not activated". Also then only the springs hold a part.
+
 ## 4. Python on a PC
 
     python ur_gripper.py socket://192.168.0.10:54321
 
 This needs only the URCap. The program prints how long one status read takes. Universal Robots states 2 to 4 ms of extra delay for the tool port.
+
+In your own code: `from ur_gripper import connect`, then `with connect('socket://192.168.0.10:54321') as g:`. It asks a silent board for 4 s, like the script, and then stops with `BoardSilent`. The same if the network or the adapter is gone for 4 s. **A PC cannot switch the 24 V off. When it says SWITCH THE 24 V OF THE GRIPPER OFF NOW, do it by hand:**
+
+1. e-Series: tab I/O on the teach pendant, Tool Output, Voltage 0. The field works only when the tool output is controlled by User (section 2).
+2. Not at hand, or the field is gray: press the emergency stop. On e-Series arms it cuts the tool 24 V.
+3. CB3: tab I/O, or switch the arm off. With an own supply: switch that off.
+
+`Gripper(port)` alone gives up after three tries with a normal error. Use it on a bench, not with an arm.
 
 If a program insists on a serial device, make one (Linux):
 
@@ -137,16 +157,18 @@ The rail gripper needs none of this.
 
 ## Good to know
 
-* On e-Series arms an emergency stop switches the tool 24 V off, a safeguard stop does not. For CB3 arms the manual does not say. Without power the springs hold the part, more for wide parts than for thin ones ([table](../../host/README.md)). If the 24 V go away, **open fingers close**: a brake on the board slows them down. OLGA Rail takes <!--=rail.shut_off_s-->0.82<!--/--> to <!--=rail.shut_time_s-->1.22<!--/--> s from fully open, and OLGA Link <!--=link.shut_off_s-->0.49<!--/--> to <!--=link.shut_time_s-->0.73<!--/--> s from 130 mm, because fully open it parks. The long time counts when the cable is pulled, then a finger ends with 41 to 60 mm/s (Rail) or 58 to 81 mm/s (Link). Calculated, the board is not built yet. Keep hands out.
+* On e-Series arms an emergency stop switches the tool 24 V off, a safeguard stop does not. For CB3 arms the manual does not say. Without power only the springs hold the part, more for wide parts than for thin ones ([table](../../host/README.md)). When the arm brakes hard at the same time, OLGA Rail keeps only 0.3 to 0.7 kg and OLGA Link 0.5 to 0.9 kg: [how heavy a part may be](../../../SAFETY.md#how-heavy-a-part-may-be). If the 24 V go away, **open fingers close**: a brake on the board slows them down. OLGA Rail takes <!--=rail.shut_off_s-->0.82<!--/--> to <!--=rail.shut_time_s-->1.22<!--/--> s from fully open, and OLGA Link <!--=link.shut_off_s-->0.49<!--/--> to <!--=link.shut_time_s-->0.73<!--/--> s from 130 mm, because fully open it parks. The long time counts when the cable is pulled, then a finger ends with <!--=rail.shut_speed_low_mm_s-->41<!--/--> to <!--=rail.shut_speed_high_mm_s-->60<!--/--> mm/s (Rail) or <!--=link.shut_speed_low_mm_s-->58<!--/--> to <!--=link.shut_speed_high_mm_s-->81<!--/--> mm/s (Link). Calculated, the board is not built yet. Keep hands out.
 * **Park before you switch the arm off or press the emergency stop on purpose:** `gripper_park()`. OLGA Link then stays open, also without power. OLGA Rail closes when the power goes.
 * **Brake fault, detail 15:** a resistor on the gripper board gets very hot, the tool power must go off at once. The script does it itself with `set_tool_voltage(0)` and then stops the program.
+* **No answer for 4 s:** the script switches the tool 24 V off too, see [If the board does not answer](#if-the-board-does-not-answer).
 * **Warm motor:** `gripper_heat()` gives the heat in %, `gripper_is_limited()` says if the grip is weaker than asked, `gripper_is_held_too_long()` if it is too strong for hours. Grips of 60 N or less can stay for hours, stronger ones get weaker after one to five minutes.
 * When the 24 V come back, the functions refuse to move until you call `gripper_activate()`. It does not open the fingers, so a held part is still held.
 * This gripper is not a safety device.
 
 | Message | Meaning |
 |---|---|
-| No reply | 24 V, tool I/O settings, swap A and B |
+| No reply from the gripper board | no good answer for 4 s, the script has switched the tool 24 V off. Hands away, support the part. Then check plug, tool I/O settings, swap A and B |
+| Not activated | after power on, or the board started again. Only the springs hold a part. Look why, then `gripper_activate()` |
 | Fault 7 | not activated |
 | Fault 8, or error 6 while closing | motor driver too hot, wait. Opening works |
 | Fault 9 | no messages for 1.25 s |
@@ -155,6 +177,7 @@ The rail gripper needs none of this.
 | "not homed" | `cobot-gripper home rail` or `home link` on a PC |
 | "no messages from the motor" | its plug (24 V and data together), then `gripper_activate()` |
 | "BRAKE BROKEN" (detail 15) | the script has switched the tool 24 V off. Leave it off, support the part, repair the board |
+| SWITCH THE 24 V OF THE GRIPPER OFF NOW (Python) | the same as "No reply", but a PC cannot switch: do it now, see section 4 |
 | Any other fault with a detail number | [list of the details](../../registers/README.md) |
 | Fault 15 | automatic release done, activate again |
 

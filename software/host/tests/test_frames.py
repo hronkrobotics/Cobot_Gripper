@@ -125,3 +125,110 @@ def test_split_frames():
     one, two = modbus.read_frame(9, 0x07D0, 3), modbus.write_frame(9, 0x03E8, [1, 2, 3])
     assert split_frames(one + two + one[:3]) == ([one, two], one[:3])
     assert split_frames(modbus.CLEAR + b'noise' + one) == ([one], b'')
+
+
+# ---- a board that says nothing any more
+def test_patience_then_a_loud_message(clock):
+    sim = SimGripper()
+    bus = modbus.RtuBus(sim, patience=modbus.PATIENCE, how_off='Pull the plug')
+    assert bus.read(reg.STATUS, 1)
+    sim.hung, start = True, clock[0]
+    with pytest.raises(modbus.BoardSilent, match='SWITCH THE 24 V OF THE GRIPPER OFF NOW.*Hands away.*only the springs hold it. Pull the plug. Leave the 24 V off'):
+        bus.read(reg.STATUS, 1)
+    assert 4 <= clock[0] - start < 5
+    sim.power(True)                                  # the program stays stopped, somebody has to look first
+    with pytest.raises(modbus.BoardSilent):
+        bus.read(reg.STATUS, 1)
+
+
+def test_without_patience_only_an_error(clock):
+    sim = SimGripper()
+    bus = modbus.RtuBus(sim)
+    sim.hung = True
+    with pytest.raises(modbus.ModbusError, match='no reply') as e:
+        bus.read(reg.STATUS, 1)
+    assert not isinstance(e.value, modbus.BoardSilent)
+    sim.power(True)
+    assert bus.read(reg.STATUS, 1)
+
+
+def test_a_restart_is_no_silent_board(clock):
+    sim = SimGripper()
+    bus = modbus.RtuBus(sim, patience=modbus.PATIENCE)
+    sim.hung, handle, back = True, sim.handle, clock[0] + 3.5
+
+    def restarts(request):
+        sim.hung = sim.hung and clock[0] < back
+        return handle(request)
+    sim.handle = restarts
+    assert bus.read(reg.STATUS, 1)
+
+
+def test_the_port_goes_away(clock):
+    """A pulled cable or a closed connection. With patience it is opened again, and after 4 s a person has to act."""
+    class Fragile(SimGripper):
+        away = 0
+
+        def write(self, data):
+            if self.away:
+                raise OSError('port gone')
+            super().write(data)
+
+        def open(self):
+            self.away = max(0, self.away - 1)
+
+        def close(self):
+            pass
+    port = Fragile()
+    bus = modbus.RtuBus(port, patience=modbus.PATIENCE)
+    port.away = 2
+    assert bus.read(reg.STATUS, 1)
+    port.away, start = 10 ** 6, clock[0]
+    with pytest.raises(modbus.BoardSilent):
+        bus.read(reg.STATUS, 1)
+    assert 4 <= clock[0] - start < 5
+    port.away = 1
+    with pytest.raises(OSError, match='port gone'):
+        modbus.RtuBus(port).read(reg.STATUS, 1)
+
+
+# ---- the USB port that is built into the ESP32-C3 restarts the chip when RTS is on and DTR is off
+class Port:
+    def __init__(self, log):
+        self.log, self.is_open = log, False
+        self.lines = {'dtr': True, 'rts': True}
+
+    def __setattr__(self, name, value):
+        if name in ('dtr', 'rts'):
+            self.lines[name] = value
+            self.log.append((self.is_open, self.lines['dtr'], self.lines['rts']))
+        else:
+            super().__setattr__(name, value)
+
+    def open(self):
+        self.is_open = True
+        self.log.append((True, self.lines['dtr'], self.lines['rts']))
+
+    def close(self):
+        self.is_open = False
+
+
+@pytest.mark.parametrize('system, ids, lines', [
+    ('nt', (0x303A, 0x1001), (True, False, False)),          # Windows and ESP32-C3: both stay off
+    ('nt', (0x2886, 0x0056), (True, True, True)),            # ESP32-S3 in software: only answers with DTR on
+    ('nt', (0x0403, 0x6001), (True, True, True)),            # some RS485 adapter
+    ('posix', (0x303A, 0x1001), (True, True, True)),         # Linux and macOS switch both on at once, switching them off would do the harm
+])
+def test_opening_and_closing_never_restarts_the_board(monkeypatch, system, ids, lines):
+    serial = pytest.importorskip('serial')
+    from types import SimpleNamespace
+
+    from serial.tools import list_ports
+    log = []
+    monkeypatch.setattr(serial, 'serial_for_url', lambda *a, do_not_open=False, **k: Port(log))
+    monkeypatch.setattr(list_ports, 'comports', lambda: [SimpleNamespace(device='COM7', vid=ids[0], pid=ids[1])])
+    monkeypatch.setattr(modbus, 'os', SimpleNamespace(name=system))
+    bus = modbus.RtuBus('com7')
+    assert log[-1] == lines
+    bus.close()
+    assert not [state for state in log if state == (True, False, True)]      # port open, DTR off, RTS on

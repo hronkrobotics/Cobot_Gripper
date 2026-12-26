@@ -33,11 +33,11 @@
 
 <!-- source: times: tests/protocols/2_brake_and_size.md, T06, and electrical/olga_board/README.md, How the brake works. Stops of the UR: software/robot/ur/README.md. Restart by USB: software/firmware_ak/README.md, part 6 -->
 
-These times are calculated, from fully open. The short time counts when the plug stays in, the long one when it is pulled. Then a finger ends with 58 to 81 mm/s (OLGA Link) or 41 to 60 mm/s (OLGA Rail).
+These times are calculated, from fully open. The short time counts when the plug stays in, the long one when it is pulled. Then a finger ends with <!--=link.shut_speed_low_mm_s-->58<!--/--> to <!--=link.shut_speed_high_mm_s-->81<!--/--> mm/s (OLGA Link) or <!--=rail.shut_speed_low_mm_s-->41<!--/--> to <!--=rail.shut_speed_high_mm_s-->60<!--/--> mm/s (OLGA Rail).
 
 Dobot does not say if an emergency stop of the CR3 cuts the tool power. Expect it, and find out with an empty hand.
 
-**A known limit of this board:** it cannot switch its own 24 V off. The next version gets a switch that opens when the controller or the motor data line goes silent. First the bench test must show that a motor without power feeds its own plug.
+**A known limit of this board:** it cannot switch its own 24 V off. If it gives no answer for about 4 s, the scripts for UR and for the Dobot (Lua) switch the tool power off and stop. They notice it only when they ask, so ask after each arm move with a part. A Python program on a PC cannot switch: it tells you to do it at once. The next version gets a switch that opens when the controller or the motor data line goes silent. First the bench test must show that a motor without power feeds its own plug.
 
 ## How heavy a part may be
 
@@ -63,7 +63,7 @@ When the 24 V go off, only the springs hold the part. In the same moment the arm
 3. Use a supply with a current limit. The limits for each step are on the [board page](electrical/olga_board/README.md#first-power-on-in-safe-steps).
 4. Measure before you plug in: +24 V on pin 5 and GND on pin 8 of the robot cable. Then switch the 24 V off, wait 10 seconds, and only then plug in. Do the same with the motor lead: find plus and minus first, switch off, wait, plug in. The maker of the motor does not publish which contact is plus.
 5. Never connect 24 V and a normal USB cable at the same time. A cable with its 5 V wire cut works, or a USB to RS485 adapter.
-6. Plugging in USB can restart the board. Then an open hand can snap shut. Close the hand first.
+6. Plugging in USB can restart the board. On an ESP32-C3 a program on the PC can do it too, when it opens the USB port. Then an open hand can snap shut. Close the hand first.
 7. Do the first run without springs. Then do the first [brake test](tests/protocols/2_brake_and_size.md) with weak springs, without any power, with foam below and nobody near. Only then put all springs in, home the hand, and pull the power.
 8. The motor has one plug for 24 V and data together. Never pull it to test a broken data line. Use the command `silent`, see [first start](software/firmware_ak/README.md#2-first-start-in-safe-steps).
 9. To work between the fingers, put a block of wood in that is 5 mm smaller than the opening. Hold it with pliers. Then switch off. Then reach in. When you are done, take your hands out first. Then pull the block out with pliers. The hand closes when the block is gone.

@@ -23,9 +23,12 @@
 # Before you switch the arm off or press the emergency stop on purpose: gripper_park(). Without power the springs close open fingers,
 # only a parked OLGA Link stays open.
 # If the brake on the gripper board breaks, a resistor there gets very hot. Then this script switches the tool 24 V off and stops.
+# The same when the board gives no good answer for gripper_patience seconds: then nobody commands the motor any more. An open hand closes
+# by its springs, a held part stays in the springs. Only gripper_connect() switches the 24 V on, so only a person who starts the program again.
 
 global gripper_host = "127.0.0.1"     # this robot. Use the address of a PC for a CB3 arm, see the README
 global gripper_port = 54321
+global gripper_patience = 4           # s. A hung board restarts by itself after 2 s and gets 1.5 s to start, so 4 s without an answer is no hiccup
 
 # numbers, written by make_geometry.py in software/host, do not edit
 global gripper_id = 9
@@ -63,7 +66,7 @@ end
 
 def gripper_exchange(data, count, reply_count):
   # sends one message, returns the reply as [n, byte 1, byte 2, ...]
-  # n is 0 if it was missing or damaged, and 5 if the gripper refused, byte 3 is then the reason
+  # n is 0 if it was missing or damaged, byte 1 is then the time lost with waiting in 0.1 s. n is 5 if the gripper refused, byte 3 is then the reason
   local crc = gripper_crc(data, 0, count)
   local i = 0
   while i < count:
@@ -73,21 +76,25 @@ def gripper_exchange(data, count, reply_count):
   socket_send_byte(crc % 256, "gripper")
   socket_send_byte(floor(crc / 256), "gripper")
   local r = socket_read_byte_list(5, "gripper", 0.3)
-  if r[0] != 5 or r[1] != gripper_id:
-    r[0] = 0
-    return r
+  if r[0] != 5:
+    return [0, 3, 0, 0, 0, 0]
+  end
+  if r[1] != gripper_id or r[2] % 128 != data[1]:
+    return [0, 0, 0, 0, 0, 0]
   end
   if r[2] >= 128:                     # a refusal is only 5 bytes long
     if gripper_crc(r, 1, 5) != 0:
-      r[0] = 0
+      return [0, 0, 0, 0, 0, 0]
     end
     return r
+  end
+  if r[2] == 3 and r[3] != reply_count - 5:     # a late reply to an older question
+    return [0, 0, 0, 0, 0, 0]
   end
   local t = socket_read_byte_list(reply_count - 5, "gripper", 0.3)
   local whole = [reply_count, r[1], r[2], r[3], r[4], r[5], 0, 0, 0, 0, 0, 0, 0, 0]
   if t[0] != reply_count - 5:
-    whole[0] = 0
-    return whole
+    return [0, 3, 0, 0, 0, 0]
   end
   i = 1
   while i <= t[0]:
@@ -95,7 +102,7 @@ def gripper_exchange(data, count, reply_count):
     i = i + 1
   end
   if gripper_crc(whole, 1, reply_count) != 0:
-    whole[0] = 0
+    return [0, 0, 0, 0, 0, 0]
   end
   return whole
 end
@@ -105,28 +112,65 @@ def gripper_fail(text):
   halt
 end
 
+def gripper_power_off(text):
+  # for faults that cannot wait. The popup does not block, so that halt stops the other threads at once too. The text also goes to the log
+  set_tool_voltage(0)
+  textmsg(text)
+  popup(text, "Gripper", False, True, False)
+  halt
+end
+
+def gripper_drain(quiet, most):
+  # the rest of a damaged or late reply must not count as the next one. First whole blocks, a burst of noise can leave many bytes.
+  # Then byte by byte until nothing comes for so many seconds, or most bytes are read: a line full of noise never gets quiet
+  local block = socket_read_byte_list(30, "gripper", 0.02)
+  local i = 0
+  while block[0] == 30 and i < 20:
+    block = socket_read_byte_list(30, "gripper", 0.02)
+    i = i + 1
+  end
+  local r = [0, 0]
+  i = 0
+  while i < most:
+    r = socket_read_byte_list(1, "gripper", quiet)
+    i = i + 1
+    if r[0] != 1:
+      i = most
+    end
+  end
+end
+
 def gripper_ask(data, count, reply_count):
-  # like gripper_exchange, but tries three times
+  # like gripper_exchange, but asks again: three times at once, then every 0.2 s, or 0.5 s after rubbish. After gripper_patience seconds without a good answer the 24 V go off
   local r = gripper_exchange(data, count, reply_count)
   local tries = 1
-  local i = 0
+  local waited = 0                    # 0.1 s
+  local pause = 0                     # 0.1 s
   while r[0] == 0:
-    if tries == 3:
-      gripper_fail("No reply. Check 24 V, the A and B wires and the tool I/O settings.")
-    end
-    # the rest of a damaged reply must not count as the next one: read until nothing comes any more
-    i = 0
-    while i < 300:
-      r = socket_read_byte_list(1, "gripper", 0.02)
-      i = i + 1
-      if r[0] != 1:
-        i = 300
+    waited = waited + r[1]
+    if tries >= 3:
+      if waited >= gripper_patience * 10:
+        gripper_power_off("No reply from the gripper board. The tool 24 V were switched off. HANDS AWAY, an open hand closes now. Support the part, only the springs hold it. Leave the 24 V off until you know why: plug, A and B wires, tool I/O settings, or a broken board.")
       end
+      pause = 2
+      if r[1] == 0:                   # rubbish on the line. Reading it takes time that nobody counts, so do it less often
+        pause = 5
+      end
+      sleep(pause / 10.0)
+      waited = waited + pause
     end
+    gripper_drain(0.02, 20)
     socket_close("gripper")
-    socket_open(gripper_host, gripper_port, "gripper")
-    r = gripper_exchange(data, count, reply_count)
+    if socket_open(gripper_host, gripper_port, "gripper"):
+      r = gripper_exchange(data, count, reply_count)
+    else:
+      sleep(0.3)
+      r = [0, 3, 0, 0, 0, 0]
+    end
     tries = tries + 1
+  end
+  if tries > 1:
+    gripper_drain(0.5, 40)            # the answers to the first tries may still come
   end
   return r
 end
@@ -153,14 +197,13 @@ def gripper_status():
 end
 
 def gripper_brake_fault():
-  set_tool_voltage(0)
-  gripper_fail("BRAKE BROKEN. The tool 24 V were switched off, leave them off. Support the part, only the springs hold it. Repair the board.")
+  gripper_power_off("BRAKE BROKEN. The tool 24 V were switched off, leave them off. Support the part, only the springs hold it. Repair the board.")
 end
 
 def gripper_help(fault):
   # why the gripper takes no commands. Register 2006 knows more than the fault number
   if fault == 0 or fault == 7:
-    gripper_fail("Not activated. Call gripper_activate() first.")
+    gripper_fail("Not activated. The board has just got its power, or it started again. Only the springs hold a part. Call gripper_activate() first.")
   end
   local r = gripper_read(gripper_detail_register, 1)
   if r[5] == 15:
@@ -258,7 +301,14 @@ def gripper_flag(value):
 end
 
 def gripper_is_holding():
-  return gripper_flag(2)
+  if gripper_flag(2):
+    return True
+  end
+  local s = gripper_status()          # a board that started again knows of no part, although the springs may hold one
+  if s[0] != 3:
+    gripper_help(s[3])
+  end
+  return False
 end
 
 def gripper_is_limited():

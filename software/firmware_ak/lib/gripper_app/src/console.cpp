@@ -9,7 +9,7 @@ using regs::Reply;
 
 namespace {
 
-constexpr uint32_t RTU_GAP = 50, ANSWER_TIME = 20000, LISTEN = 500, LOOK = 20;              // ms
+constexpr uint32_t RTU_GAP = 50, ANSWER_TIME = 20000, LISTEN = 500, LOOK = 20, LAST_WORDS = 300;              // ms
 constexpr uint16_t ON = regs::rACT.mask();
 
 bool isFunction(uint8_t b) { return b == 3 || b == 4 || b == 6 || b == 16 || b == 23; }
@@ -44,6 +44,7 @@ constexpr Entry COMMANDS[] = {
     {"stop", "stop and stand. A grip stays a grip"},
     {"log <ms>", "prints a CSV line every so many ms, 0 = off"},
     {"set [name value]", "shows or changes the four settings. Only while it is off"},
+    {"flash", "before an upload of new firmware. Only while it is off and the hand is closed and empty, or parked"},
 };
 
 constexpr const char* SETTING_NAMES[] = {"id", "silence", "current", "scale"};
@@ -111,6 +112,7 @@ void Console::tick(uint32_t now) {
     questions_ = 0;
     port_.print("no answer, nothing was done");
   }
+  if (flashAt_ != 0 && static_cast<int32_t>(now - flashAt_) >= 0) restart();
   if (listen_ && now - listenAt_ >= LISTEN) listenLine();
   if (logEvery_ > 0 && now - logAt_ >= logEvery_) logLine();
   if (now - lookAt_ >= LOOK) report();
@@ -263,6 +265,7 @@ void Console::set(const char* name, const char* value) {
 void Console::motorSetup(bool yes) {
   if (!yes) {
     questions_ = 2;
+    ask_ = Ask::MOTOR_SETUP;
     port_.print("This switches the fine angle of the motor on (0.01 deg instead of 0.1). It writes to the flash of the MOTOR.");
     port_.print("Once for each motor is enough. Go on? Type yes");
   } else if (questions_ == 0) {
@@ -283,6 +286,7 @@ void Console::silent(const char* ms) {
   if (app_.inTrial())
     return port_.print(app_.silence(static_cast<int>(x)) == Reply::OK ? "ok, the motor gets no command as soon as the hand opens evenly. off cancels it" : "error: not now, one test runs already");
   silentMs_ = static_cast<int>(x);
+  ask_ = Ask::SILENT;
   questions_ = 1;
   askedAt_ = now_;
   port_.print("The hand closes with 50 mm/s and 30 N, and on the way the motor gets no command. THE FINGERS MAY SNAP SHUT.");
@@ -306,6 +310,33 @@ void Console::silentResult(const grip::Silence& q, const char* mark) {
   port_.print(Line(mark).s("The fault is the same as after a broken cable. off clears it").str());
 }
 
+// New firmware starts the chip again, and then the motor hears nothing for some seconds: an open hand would snap shut, a part would
+// only have the springs. So it asks App first, and once more right before the restart, because a robot may have sent a command since.
+void Console::flash(bool sure) {
+  const App::Rest r = app_.rest();
+  if (r == App::Rest::BUSY) return port_.print("error: not now. Take the part out, type off, and wait until the fingers stand still");
+  if (r == App::Rest::OPEN) return port_.print("error: the hand is open, or a part is in it. Take the part out and let the springs close the hand. Then flash again");
+  if (r == App::Rest::UNKNOWN && !sure) {
+    ask_ = Ask::FLASH;
+    questions_ = 1;
+    askedAt_ = now_;
+    return port_.print("Nobody knows where the fingers are, and AN OPEN HAND SNAPS SHUT now. Is it closed and empty? Type yes");
+  }
+  if (loader_ == nullptr) return port_.print("ok, this chip needs no command. Click Upload now");
+  port_.print("ok, the board restarts and waits for new firmware. Close this monitor, wait 5 s, then click Upload");
+  port_.print("Changed your mind? Button RESET, or power off and on");
+  flashAt_ = now_ + LAST_WORDS;
+  if (flashAt_ == 0) flashAt_ = 1;
+  sure_ = sure;
+}
+
+void Console::restart() {
+  flashAt_ = 0;
+  const App::Rest r = app_.rest();
+  if (r == App::Rest::YES || (r == App::Rest::UNKNOWN && sure_)) loader_();
+  else port_.print("error: somebody has just moved the hand, no restart");
+}
+
 void Console::run(char* line) {
   for (char* p = line; *p; p++)
     if (*p >= 'A' && *p <= 'Z') *p = static_cast<char>(*p + 32);
@@ -318,13 +349,19 @@ void Console::run(char* line) {
   const auto is = [&word](const char* name) { return strcmp(word[0], name) == 0; };
   const auto second = [&word](const char* name) { return word[1] != nullptr && strcmp(word[1], name) == 0; };
 
-  if (is("yes") && questions_ > 0 && silentMs_ > 0) {
+  flashAt_ = 0;                                              // any other line stops the restart
+  if (is("yes") && questions_ > 0 && ask_ == Ask::FLASH) {
+    questions_ = 0;
+    return flash(true);
+  }
+  if (is("yes") && questions_ > 0 && ask_ == Ask::SILENT) {
     questions_ = 0;
     return port_.print(app_.silence(silentMs_) == Reply::OK ? "ok, it closes" : "error: not now. Home it, type on, and open it to 80 mm or more. It must hold nothing");
   }
   if (is("yes")) return motorSetup(true);
-  questions_ = silentMs_ = 0;
+  questions_ = 0;
   if (is("silent")) return silent(word[1]);
+  if (is("flash")) return flash(false);
   if (is("motor") && second("setup")) return motorSetup(false);
   if (is("help") || is("?")) return help();
   if (is("version")) return version();

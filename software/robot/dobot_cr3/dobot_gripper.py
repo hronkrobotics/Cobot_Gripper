@@ -6,7 +6,7 @@
     python dobot_gripper.py --fake            same demo against a fake controller, no robot needed (--fake link: link gripper)
 
 The demo moves only the gripper, never the arm. Home the gripper on a PC before, once after the assembly (software/host).
-Call park() before you switch the robot off or press the stop button on purpose. BrakeBroken means: switch the tool power off at once.
+Call park() before you switch the robot off or press the stop button on purpose. BrakeBroken and BoardSilent mean: switch the tool power off at once.
 The V3 text commands cannot do that, see the README.
 """
 import argparse
@@ -14,22 +14,30 @@ import re
 import socket
 import sys
 import threading
+import time
 from pathlib import Path
 
 try:
     import cobot_gripper  # noqa: F401
 except ImportError:                       # not installed: use the copy in this repository
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'host'))
-from cobot_gripper import Gripper, GripperError
+from cobot_gripper import PATIENCE, BoardSilent, BrakeBroken, Gripper, GripperError
 from cobot_gripper.geometry import tip_move
-from cobot_gripper.gripper_registers import BAUD, SLAVE_ID
+from cobot_gripper.gripper_registers import BAUD, SLAVE_ID, STATUS
+from cobot_gripper.modbus import PAUSE
 
 ERRORS = {-1: 'failed', -10000: 'command does not exist', -20000: 'wrong number of parameters',
           -3: 'wrong type of parameter', -4: 'parameter out of range'}
+HOW_OFF = ('In DobotStudio Pro leave the TCP/IP mode and run a script with the one line SetToolPower(1), that is OFF with V3 firmware. Not at hand: '
+           'switch the robot controller off')
 
 
 class DobotError(OSError):
-    """The controller answered with an error code."""
+    """The controller answered with an error code, or not at all (code None)."""
+
+    def __init__(self, text, code=None):
+        super().__init__(text)
+        self.code = code
 
 
 class Dashboard:
@@ -69,7 +77,7 @@ class Dashboard:
         code = int(m[1])
         if code:
             text = ERRORS.get(code) or ERRORS.get(-(-code // 10000)) or 'error'
-            raise DobotError(f'{command}: {text} ({code})')
+            raise DobotError(f'{command}: {text} ({code})', code)
         return [v.strip() for v in m[2].split(',') if v.strip()]
 
     def close(self):
@@ -82,7 +90,7 @@ class DobotBus:
     """Register access for Gripper(DobotBus(ip)). The controller moves at most 4 registers per command."""
 
     def __init__(self, ip, port=29999, slave=SLAVE_ID, baud=BAUD):
-        self.dash = Dashboard(ip, port)
+        self.dash, self.silent = Dashboard(ip, port), False
         if baud:                                             # needs controller V3.5.7, frame is fixed at 8N1
             self.dash.ask(f'SetTerminal485({baud})')
         create = f'ModbusCreate(127.0.0.1,60000,{slave},1)'  # this address means the wrist connector
@@ -119,13 +127,38 @@ class DobotBus:
         self.dash.close()
 
     def _retry(self, command, times=3):
-        while True:
+        if self.silent:
+            raise BoardSilent(HOW_OFF)
+        start = time.perf_counter()
+        for i in range(times):
             try:
                 return self.dash.ask(command)
             except DobotError as e:
-                times -= 1
-                if not times:
-                    raise DobotError(f'{e}. Check tool power, the A and B wires, slave id and baud rate') from None
+                problem = e
+        self._listen(start, problem)                         # the controller says -1 for a refusal and for no answer
+        for i in range(times):                               # three again, one more lost answer is no refusal
+            try:
+                return self.dash.ask(command)
+            except DobotError as e:
+                problem = e
+        raise DobotError(f'{problem}. The gripper answers, but it refused this', problem.code)
+
+    def _listen(self, start, problem):
+        """Until the gripper answers a simple question. If it does not in PATIENCE seconds, a person has to act."""
+        while True:
+            if problem.code is None:                         # the controller waits longer for the gripper than we do for it, or it is away itself
+                self.dash.ask('RobotMode()')
+            elif problem.code != -1:
+                raise problem
+            try:
+                self.dash.ask(f'GetHoldRegs({self.index},{STATUS},1,U16)')
+                return
+            except DobotError as e:
+                problem = e
+            if time.perf_counter() - start >= PATIENCE:
+                self.silent = True
+                raise BoardSilent(HOW_OFF)
+            time.sleep(PAUSE)
 
 
 def demo(g):
@@ -154,6 +187,9 @@ def main(argv=None):
     try:
         with Gripper(DobotBus(a.ip, a.port)) as g:
             demo(g)
+    except (BoardSilent, BrakeBroken) as e:
+        print(f'\n*** {e}\n' + ('' if isinstance(e, BoardSilent) else f'*** {HOW_OFF}\n'), file=sys.stderr)
+        return 2
     except (OSError, GripperError) as e:
         print('error:', e, file=sys.stderr)
         return 1
