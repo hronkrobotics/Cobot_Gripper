@@ -56,4 +56,7 @@ DRAW = {                                                               # the GD&
 for _n, _g in gdt_metal.GDT.items():
     DRAW[_n] = {**DRAW[_n], 'gdt': _g}
 DRAW |= gdt_link_printed.GDT                                           # GD&T of the printed parts
+# for printing.py: parts that must shrink the same way. Reasons: tolerances/README.md
+TOGETHER = [('Hard Finger 62',), ('Inner Arm Right', 'Outer Arm Right'), ('Inner Arm Left', 'Outer Arm Left')]
+ONE_PRINTER = ('Back Shell', 'Front Shell')
 DRAW.update(getattr(TD, 'DRAW', {}))

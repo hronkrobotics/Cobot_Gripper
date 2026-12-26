@@ -11,6 +11,8 @@ of a printed part in PARTS are used when they are there. Directions are 'x', '-y
     nozzle=0.6   default 0.4                                      support=True  print with supports
     walls=4, fill=0.4   less than solid (fill is also used by asm.py for the mass)
     brim=0       width of the brim in mm, else the tool decides
+Optional in table.py itself: TOGETHER = [('Part A', 'Part B')] puts these onto one plate (two equal parts turned by 90 degrees to each other),
+ONE_PRINTER = ('Part A', 'Part B') gives their plates to the same printer, so that they shrink the same way.
 Without up= the tool looks for words like "y = -13.5 on the bed" or "printed on its front face" (front = +Y) in the part script, then it tries all six sides and takes the best one.
 """
 import fnmatch
@@ -703,8 +705,9 @@ def slicer(things, mat, nozzle, keep=None):
 
 
 # ================================================================ plates
-def pack(items, plates, room):
-    """longest print first, always onto the plate with the least work that still has room. 1 mm raster, 5 mm between parts"""
+def pack(items, plates, room, together=()):
+    """longest print first, always onto the plate with the least work that still has room. 1 mm raster, 5 mm between parts.
+    together = groups of part names that go onto one plate, so that they shrink the same way. A second equal part of a group is turned by 90 degrees"""
     from scipy.ndimage import binary_dilation
     from scipy.signal import fftconvolve
     N = PLATE
@@ -718,13 +721,16 @@ def pack(items, plates, room):
         turns = [a for a in (0, 90) if a % 90 in it['angles'] or 0 in it['angles']] or [it['angles'][0]]
         forms = [(a, *mask(affinity.rotate(it['shadow'], a, origin=(0, 0)).buffer(it['margin']))) for a in turns]
         done = False
-        for p in sorted(out, key=lambda q: q['load']) + [None]:
+        group = next((set(g) for g in together if it['part'] in g), set())
+        mates = lambda p: [(i['part'], q[0]) for i, q in zip(p['items'], p['pos']) if i['part'] in group]
+        for p in sorted(out, key=lambda q: (not mates(q), q['load'])) + [None]:
             if p is None:
                 p = dict(items=[], pos=[], load=0.0, occ=np.zeros((N, N), np.float32))
                 out.append(p)
             grown = binary_dilation(p['occ'] > 0, iterations=room).astype(np.float32)
             best = None
-            for a, m, (x0, y0) in forms:
+            used = {a for n, a in mates(p) if n == it['part']}
+            for a, m, (x0, y0) in [f for f in forms if f[0] not in used] or forms:
                 if m.shape[0] > N or m.shape[1] > N:
                     continue
                 hit = fftconvolve(grown, m[::-1, ::-1], mode='valid') > .5
@@ -906,7 +912,7 @@ def plates_job(A, items, missing, out, printers):
     for (mat, noz), its in sorted(groups.items(), key=lambda g: -sum(i['minutes'] for i in g[1])):
         total = sum(i['minutes'] for i in its)
         want = min(printers, max(1, math.ceil(total / 150)))           # a plate under 2.5 hours is not worth a second printer
-        for p in pack(its, want if mat in STIFF else 1, 5):
+        for p in pack(its, want if mat in STIFF else 1, 5, getattr(A.T, 'TOGETHER', ())):
             plates.append(dict(p, mat=mat, nozzle=noz))
     free = {f'5M no. {k + 1}': 0.0 for k in range(printers)} | {'A1': 0.0}
     rows = []
@@ -922,7 +928,8 @@ def plates_job(A, items, missing, out, printers):
             print(f'   plate {k}: {e}\n   plate {k}: no 3MF, time and grams are the sum of its parts')
             p['minutes'], p['grams'] = p['load'], sum(i['grams'] for i in p['items'])
         kind, _, _, fn = setup(p['mat'], p['nozzle'])
-        who = 'A1' if kind == 'A1' else min((q for q in free if q != 'A1'), key=lambda q: free[q])
+        same = [q['who'] for q in plates[:k - 1] if {i['part'] for i in q['items']} & set(getattr(A.T, 'ONE_PRINTER', ())) and {i['part'] for i in p['items']} & set(A.T.ONE_PRINTER)]
+        who = p['who'] = same[0] if same else 'A1' if kind == 'A1' else min((q for q in free if q != 'A1'), key=lambda q: free[q])
         second = free[who] > 0
         free[who] += p['minutes'] + 15
         price = float(profile(kind, 'filament', fn)['filament_cost'][0])
@@ -941,6 +948,8 @@ def plates_job(A, items, missing, out, printers):
             'The plates are in `plates/` as 3MF projects with all settings inside. Open them in Flash Studio (Flashforge) or Bambu Studio (A1).', '',
             '| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(map(str, r)) + ' |' for r in rows + [tot]]
     text += ['', f"With all printers running, everything takes about {hm(max(free.values()))}, with 15 minutes for heating and changing per plate."]
+    if getattr(A.T, 'ONE_PRINTER', ()):
+        text += ['', f"**One printer, one spool:** print {' and '.join(A.T.ONE_PRINTER)} one after the other on the same printer, then both shrink the same way and fit to each other. In a hurry take two printers and measure both parts before you go on."]
     if missing:
         text += ['', '**Not on any plate:**', ''] + ['- ' + q for q in missing]
     fix = [f"- {i['part']}: {'; '.join(q for _, q in i['r']['problems'])}" for i in items if i['verdict'] == 'FIX']

@@ -1,12 +1,12 @@
 part,pieces,material,nozzle_mm,up,direction_from,size_x_mm,size_y_mm,size_z_mm,first_layer_mm2,warp_risk,steep_mm2,longest_bridge_mm,height_to_width,walls,fill,brim_mm,supports,result,remarks,minutes_each,grams_each,grams_solid_cad
-Hard Finger 62,2,PET-CF,0.4,+y,script,34.0,63.9,27.0,1116,low,236,4.6,0.8,,1.0,0,False,ok,,,,37.3
-TPU Pad 62,2,TPU 95A,0.4,+x,script,27.0,61.6,3.7,1101,none,265,0,0.1,,1.0,0,False,ok,,,,3.8
-Nose,2,PET-CF,0.4,-x,table,15.1,14.0,28.0,119,low,30,0,2.5,,1.0,0,False,LOOK,"main load runs 90 degrees out of the layers, only half the strength there; wall 1.25 mm thin (4 mm long, height 2.5 to 4.4) and 1 more places, limit 1.6",,,2.8
-Spring Plug,4,PET-CF,0.4,+z,table,11.0,11.0,9.3,58,low,10,0,1.0,,1.0,0,False,LOOK,"main load runs 90 degrees out of the layers, only half the strength there; wall 1.40 mm thin (15 mm long, height 5.3 to 9.2), limit 1.6",,,0.6
-Stop Closed,2,TPU 95A,0.4,+x,table,3.4,12.0,4.7,40,none,0,0,1.4,,1.0,0,False,ok,,,,0.2
-Stop Open,2,TPU 95A,0.4,+x,table,10.0,4.6,1.6,45,none,0,0,0.3,,1.0,0,False,ok,,,,0.1
-Front Shell,1,PET-CF,0.4,-y,table,160.0,109.3,36.0,10907,high,1004,6.2,0.3,,1.0,5,False,LOOK,"long first layer (150 x 104), corners may lift: brim, clean plate, covered printer; wall 1.55 mm thin (9 mm long, height 26.0 to 36.0) and 3 more places, limit 1.6",,,152.0
-Back Shell,1,PET-CF,0.4,+y,table,160.0,109.3,36.0,10725,high,988,7.9,0.3,,1.0,5,False,LOOK,"long first layer (150 x 104), corners may lift: brim, clean plate, covered printer; wall 1.44 mm thin (8 mm long, height 0.1 to 0.6) and 4 more places, limit 1.6",,,154.5
-Centring Ring,1,PET-CF,0.4,+z,table,31.4,31.4,6.6,242,low,0,0,0.2,,1.0,0,False,ok,,,,2.5
-USB Flap,1,TPU 95A,0.4,-x,table,26.5,10.2,4.4,260,none,13,0,0.4,,1.0,0,False,ok,,,,0.6
-Cable Grommet,1,TPU 95A,0.4,+z,table,12.0,12.0,4.6,91,none,32,0,0.4,,1.0,0,False,ok,,,,0.3
+Hard Finger 62,2,PET-CF,0.4,+y,script,34.0,63.9,27.0,1116,low,236,4.6,0.8,,1.0,0,False,ok,,125.7,38.0,37.3
+TPU Pad 62,2,TPU 95A,0.4,+x,script,27.0,61.6,3.7,1101,none,265,0,0.1,,1.0,0,False,ok,,35.3,3.9,3.8
+Nose,2,PET-CF,0.4,-x,table,15.1,14.0,28.0,119,low,30,0,2.5,,1.0,0,False,LOOK,"main load runs 90 degrees out of the layers, only half the strength there; wall 1.25 mm thin (4 mm long, height 2.5 to 4.4) and 1 more places, limit 1.6",23.9,2.8,2.8
+Spring Plug,4,PET-CF,0.4,+z,table,11.0,11.0,9.3,58,low,10,0,1.0,,1.0,0,False,LOOK,"main load runs 90 degrees out of the layers, only half the strength there; wall 1.40 mm thin (15 mm long, height 5.3 to 9.2), limit 1.6",7.1,0.7,0.6
+Stop Closed,2,TPU 95A,0.4,+x,table,3.4,12.0,2.0,40,none,0,0,0.6,,1.0,0,False,ok,,8.7,0.2,0.1
+Stop Open,2,TPU 95A,0.4,+x,table,10.0,4.6,1.6,45,none,0,0,0.3,,1.0,0,False,ok,,8.4,0.1,0.1
+Front Shell,1,PET-CF,0.4,-y,table,160.0,109.1,36.0,10894,high,1005,6.2,0.3,,1.0,5,False,LOOK,"long first layer (150 x 104), corners may lift: brim, clean plate, covered printer; wall 1.45 mm thin (9 mm long, height 26.0 to 36.0) and 3 more places, limit 1.6",559.3,151.7,152.0
+Back Shell,1,PET-CF,0.4,+y,table,160.0,109.1,36.0,10711,high,989,7.9,0.3,,1.0,5,False,LOOK,"long first layer (150 x 104), corners may lift: brim, clean plate, covered printer; wall 1.44 mm thin (8 mm long, height 0.1 to 0.6) and 4 more places, limit 1.6",570.4,154.3,154.4
+Centring Ring,1,PET-CF,0.4,+z,table,31.4,31.4,6.6,242,low,0,0,0.2,,1.0,0,False,ok,,8.1,2.5,2.5
+USB Flap,1,TPU 95A,0.4,-x,table,26.5,10.2,4.4,260,none,13,0,0.4,,1.0,0,False,ok,,12.9,0.7,0.6
+Cable Grommet,1,TPU 95A,0.4,+z,table,12.0,12.0,4.6,91,none,32,0,0.4,,1.0,0,False,ok,,11.0,0.4,0.3
