@@ -1,6 +1,6 @@
 # Fit check: electronics, wires, robot side, camera
 
-**162 joints checked: 87 fit, 72 are tight, 3 are wrong.** All 162 rows with sizes and sources are in [electronics.csv](electronics.csv).
+**166 joints checked: 94 fit, 69 are tight, 3 are wrong.** All 166 rows with sizes and sources are in [electronics.csv](electronics.csv).
 
 > **Status: calculated, nothing built, nothing measured on a real part.** Sizes are in mm, currents in A. A minus in front of a gap means that the parts press. "Tight" means: it can work, but look at it on the bench first. It also stands for every number that no maker gives.
 
@@ -44,48 +44,43 @@ The board fits both hands. The three wrong ones have a simple way out, and none 
 | 60 | both | electric | ESD | not proved | no damage | Touch the metal of the robot plate or a heater before you touch the board. Fit XIAO and chips last. PET-CF has carbon in it: no bare solder joint may touch the shell (nearest 2.2 mm). |
 | 63 | both | 2 or 5 | motor plug: which contact is plus | not known | plus on plus | Do test 6 of the board README with the lead before it goes on the motor. Mark plus with red tape. The wrong way round kills the board or the motor. |
 | 64 | Link | 3 | ready made plug (molded, not in the list any more) in OLGA Link | not known | head at most 15.5 x 7.5, and at most 5 longer than the bare housing, so that the wires still bend | Measure the head. More than 5 longer than the bare housing: the wires can not bend to the tie any more, use the bare plug. |
-| 66 | both | 2 or 5 | wire gauge in the motor lead | no fit without a joint to  | a joint in every wire | With the bare plug no joint is needed: two 22 AWG wires into each power cup, one into each small cup. |
+| 66 | both | 2 or 5 | wire gauge in the motor lead | no fit without a joint | a joint in every wire | With the bare plug no joint is needed: two 22 AWG wires into each power cup, one into each small cup. |
 | 67 | Rail | 5 | joints inside the motor lead | 10.00 to 19.00 | 12 for a joint and all of them side by side | Solder the E15 half leads straight to the bare plug. Then there is no joint in the 50 mm. |
 | 69 | Link | 3 | drawn motor plug to the cable tie at the wedge | 0.29 to 0.89 | 0.2 | Head of the tie to the rear as the step says, cut it flush. Pull the plug in and out once after you close the tie. |
 | 70 | Rail | 9 | drawn motor plug to the wall | 0.08 to 0.58 | 0.2 | Sleeve on the plug at most 4 mm. If the wires rub on the wall, sand the shallow groove in the front shell 0.3 deeper. |
-| 72 | Link | 10 | length of the motor lead, board on the bench side | -1.00 to 11.00 | 5 to push the plug in | Make it 105 long. Measure from the back of the plug to the top of the white housing. Plug it in before the board slides in. |
 | 73 | Rail | 10 | length of the motor lead, board below the hand | -3.00 to 7.00 | housing of J2 reachable from below | Hold the board with the J2 corner up. 50 is enough until the white housing stands about 3 below the foot. Do not make it longer than 55. |
 | 74 | Rail | 10 | rest of the motor lead when the board is in | 0.50 to 1.50 | one bend, no wire over the middle of the board | Bend the wires flat over J2 toward the wall. Look from below with a lamp that none lies on the converter. |
 | 79 | both | electric | current in the cable pins | -1.00 to 0.50 | steady current below the limit | Leave peak_current at 1.0 A or lower. Steady current is 0.6 A. |
 | 80 | both | electric | port current: CR3 | not known |  | Ask Dobot, or start with peak_current 0.6 A and go up while you watch the 24 V. |
 | 81 | both | electric | port current: UR3e, CB3 | 0.00 | at or below 0.6 | Set peak_current 0.6 on the PC before the hand goes on. |
 | 88 | Rail | 10 | robot wires in the room above J1 | 0.20 to 1.00 | no wire between board and motor | Cut the four spare cores to 10 mm and insulate each. Lay the rest in one flat bend along the left wall. |
-| 89 | Link | 2 and 10 | robot wires in the room above J1 | 0.20 to 0.80 | no wire between door and motor | Do it as in OLGA Rail: take 45 of the jacket off, not 70, and cut the half leads for J1 to 40. That makes 85 for a way of 64 with the board 42 out. The build page now gives 220. |
+| 89 | Link | 2 and 10 | robot wires in the room above J1 | 0.20 to 0.80 | no wire between door and motor | Take 45 of the jacket off and cut the half leads for J1 to 40, as step 2 says. That makes 85 for a way of 64 with the board 42 out. Lay the rest in one flat bend, away from the rear door. |
 | 95 | Rail | 10 | robot cable beside the motor | -0.22 to 0.38 | 0 or more, both stand still | A light touch is no danger, nothing moves here. Tie the cable tight up into the saddle. The jacket stands 80 C, the motor housing must stay below that. |
 | 96 | Link | 2 | pull of 50 N on the cable | 6.00 to 62.00 | more than 0 | Pull with the luggage scale, 5.1 kg. If it slips: rough up the jacket with sandpaper 120. |
-| 98 | both | 15 | bend of the robot cable outside | 5 x dia to  | 5 x dia for a cable that lies still | Do not bend it tighter than a 50 mm circle. No kink at the grommet. |
+| 98 | both | 15 | bend of the robot cable outside | 5 x dia | 5 x dia for a cable that lies still | Do not bend it tighter than a 50 mm circle. No kink at the grommet. |
 | 99 | both | 15 | length of the robot cable | 650 spare | no loose loop | Shorten it to about 450 before step 2 or tie the rest in a flat coil on the foot side. The port turns with the hand, so no loop for the last joint is needed. |
 | 101 | both | 15 | right angle M8 plug beside the foot, UR5 CB3 | 3.20 to 10.80 | 2 | Plug the cable in before the hand goes on. The side screws are behind it: tighten them first. |
 | 102 | both | 15 | right angle M8 plug beside the foot, UR5e | 7.90 to 18.20 | 2 | As CB3. Look that the cable does not lie on the heads of the side screws. |
-| 105 | Link | 10 | board between rear door and front bar | -0.15 to 0.95 | 0 to 0.6 | Try the bare board with the door on, before you solder. Too tight: sand the two ribs of the door. Rattles: one layer of Kapton tape on the ribs. |
-| 106 | Link | 10 | board in its rails, thickness | -0.31 to 0.31 | press 0.2 to play 0.2 | Slide the bare board in first. File the four thin ribs until it goes in with a push of the thumb. Never press on the parts. |
+| 105 | Link | 10 | board between rear door and front bar | -0.27 to 1.02 | 0 to 0.8. Usual 0.00 to 0.71 (99.7 %) | Try the bare board with the door on, before you solder. Too tight: sand the two ribs of the door. Rattles: one layer of Kapton tape on the ribs. |
+| 106 | Link | 10 | board in its rails, thickness | -0.31 to 0.26 | press 0.25 to play 0.2. Usual -0.24 to 0.16 (99.7 %) | Slide the bare board in first. File the four thin ribs until it goes in with a push of the thumb. Never press on the parts. |
 | 107 | Link | 10 | board on its way in, past the robot cable | -0.25 to -0.05 | cable moves aside | Hold the robot cable to the left while the board goes in. |
-| 109 | Rail | 10 | M2 holes against the posts | -0.20 to 0.40 | screw goes in straight | Put all four screws in loose, then tighten. If one stands off, open that hole of the board to 2.5. |
-| 113 | Link | 10 | Q1 to the Cam Disc | -0.01 to 1.44 | 0.3 when it turns | Solder Q1 back as far as the holes let it. With the board in, push it to the front and turn the cam once round: a strip of 0.3 paper must pass. |
-| 114 | Link | 10 | board edge to the Cam Disc | 0.20 to 1.30 | 0.3 when it turns | Same test. Varnish the edge as the step says. |
+| 109 | Rail | 10 | M2 holes against the posts | -0.34 to 0.16 | -0.1 or more, so that the screw goes in straight. Usual -0.11 to 0.11 (99.7 %) | Put all four screws in loose, then tighten. If one stands off, open that hole of the board to 2.5. |
+| 113 | Link | 10 | Q1 to the Cam Disc | -0.08 to 1.46 | 0.3 when it turns. Usual 0.28 to 1.10 (99.7 %) | Solder Q1 back as far as the holes let it. With the board in, push the board to the rear and turn the cam once round: a 0.3 feeler must pass on the whole way. |
+| 114 | Link | 10 | board edge to the Cam Disc | -0.47 to 1.80 | 0.3 when it turns. Usual 0.07 to 1.27 (99.7 %) | The same feeler, on the whole way. About 3 of 100 boards come too close (calculated), nearly always because the board is bent: lay the bare boards on glass and take the flattest one. Varnish the edge as the step says. |
 | 115 | Link | 10 | wires of J1 to the Rear Door | 0.20 to 0.80 | 0.2 | Bend the wires of J1 away from the door before you close it. |
 | 116 | Rail | 10 | wires of J1 to the robot cable | -0.05 to 0.35 | 0 | They may touch, nothing moves. Do not pinch them under the saddle. |
 | 119 | Link | repair | motor plug out for repair |  | motor unit out | Unplug at J2, not at the motor. Give the motor lead its test before step 4. |
-| 120 | both | 10 or 11 | USB plug through the window, sideways | -0.30 to 0.80 | 0.05 a side | Buy a cable with a body of 11.5 x 6.5 or less (0.16 to the corners even when it is sharp). Measure E59 before you close the hand. |
-| 122 | both | 10 or 11 | USB plug goes in all the way | 5.70 to 6.70 | plug body no wider than the window for the first 7 mm | A plug with a step or a thick grip right behind the metal does not go in. Test the cable before step 10. |
 | 123 | both | 11 | USB flap in its step | -0.18 to 0.42 | flush, 0 to 0.4 | TPU can be cut: trim the edge with a sharp knife. The test coupon has this fit. |
 | 124 | both | 11 | pin of the flap in its hole | -1.75 to -1.20 | press through, then hold | A drop of soap water, push with a blunt 2 mm rod. If it does not go, open the hole to 3.6. |
-| 130 | both | 14 | 6 mm pin in the robot flange, across | -0.01 to 0.01 | slides in by hand | Do not press it into the robot, it is hard to pull out of a blind hole. Rub it down with 1000 paper until it slides. Press it into the plate, that hole goes through. |
+| 130 | both | 14 | 6 mm pin in the robot flange, across | -0.015 to 0.014 | slides in by hand | Do not press it into the robot, it is hard to pull out of a blind hole. Rub it down with 1000 paper until it slides. Press it into the plate, that hole goes through. |
 | 132 | both | 14 | 6 mm pin, depth in the robot | -0.50 to 0.50 | 0.3 to the bottom | Set the pin 5.0 to 5.5 out of the plate. Then it can not lift the plate off the flange. |
-| 133 | both | 14 | ring in the robot recess, across | -0.05 to 0.38 | slides in, 0.4 of play at most | Sand it until it goes in by hand. Do not press it into the robot. |
-| 137 | UR20, UR30 | option | M8 x 12 in the flange | -0.15 to 0.95 | below 7 | Measure how far each screw stands out of the disc: 6.8 at most. Longer: file it. |
-| 139 | UR20, UR30 | option | 8 mm pin, across | -0.01 to 0.12 | slides in by hand | As the 6 mm pin: rub it down, do not press it into the robot. |
+| 133 | both | 14 | ring in the robot recess, across | -0.07 to 0.37 | slides in, 0.4 of play at most. Usual -0.01 to 0.31 (99.7 %) | Sand it until it goes in by hand. Do not press it into the robot. |
+| 139 | UR20, UR30 | option | 8 mm pin, across | -0.015 to 0.12 | slides in by hand | As the 6 mm pin: rub it down, do not press it into the robot. |
 | 140 | UR20, UR30 | option | 8 mm pin, depth | -0.20 to 1.20 | 0.2 | With the pin at the bottom it may stand out 8.2 at most. Longer: grind it. |
 | 141 | UR20, UR30 | option | ring in the UR recess | -0.05 to 0.43 | slides in | Sand it until it goes in by hand. |
-| 144 | both | camera | bracket over the foot | -0.35 to 0.70 | slides on, legs bend a little | Sand the foot side of the legs. The screws pull the last 0.3 together. |
-| 145 | both | camera | M4 x 16 through the bracket | -0.15 to 1.05 | 0.2 to the end of the thread | Try each screw in the bare plate: it must turn in 7.8 by hand. If not, cut 0.5 off. |
+| 145 | both | camera | M4 x 16 through the bracket | -0.41 to 1.18 | 0 to the end of the thread. The screw goes 6.95 to 7.77 in (99.7 %), the thread is 7.75 deep | Try each screw in the bare plate: it must turn in 7.8 by hand. If not, cut 0.5 off. |
 | 147 | both | camera | M5 lock nut in the channel of the mast | 0.00 to 0.57 | slides, does not turn | File the channel if the nut sticks. |
-| 148 | both | camera | M5 x 20 for the tilt, lock nut | -0.37 to 0.97 | end of the screw level with the nut or more | No washer here, both washers belong to the height screw. The table on the options page can be read as one washer each: then the nut does not lock. |
+| 148 | both | camera | M5 x 20 for the tilt, lock nut | -0.37 to 0.97 | end of the screw level with the nut or more | No washer here, both washers belong to the height screw. |
 | 149 | both | camera | M5 lock nut in the pocket of the slide | -0.05 to 0.52 | goes in by hand, does not turn | Pull it in with the screw if it sticks. |
 | 150 | both | camera | head prongs in the slide | 0.00 to 0.60 | 0.1 to 0.6 | Sand the prongs until they move by hand. |
 | 151 | both | camera | GoPro in the slide | 0.10 to 0.50 | 0.1 to 0.6 | Measure your camera or its frame first. |
@@ -93,21 +88,25 @@ The board fits both hands. The three wrong ones have a simple way out, and none 
 | 153 | both | camera | USB camera FIT0892 on the holder, holes | -0.40 to 0.40 | M2 goes in straight | Measure the four holes of the real board before you print the holder. |
 | 155 | both | camera | USB plug of the FIT0892 | not known | plug goes in with the board on | Plug it in before the four screws. Measure the cable, E43 makes it 3 m longer. |
 | 156 | both | camera | 1/4-20 x 3/8 through the Tripod Shelf | 3.60 to 4.70 | 4.0 to 4.8 | Measure 4.0 to 4.8. A RealSense D405 takes 5.0 at most. |
-| 161 | both | camera | cable tie for the camera cable | -0.05 to 0.25 | tie lies below the foot side | Scrape the groove with a knife if the tie holds the leg off. Two more ties than in the list. |
+| 161 | both | camera | cable tie for the camera cable | -0.05 to 0.25 | tie lies below the foot side | Scrape the groove with a knife if the tie holds the leg off. |
+| 163 | Link | 10 | folded lead of the thermal fuse to the Cam Disc | -0.37 to 2.17 | 0.3 when it turns, the fold carries 24 V. Usual about 0.29 to 1.59 (own estimate) | Push the fuse toward row 1 until the fold does not reach the middle of the holes in row 18. Then the 0.3 feeler, as at Q1. One layer of polyimide tape must cover the fold. |
+| 166 | Rail | 10 | wires of the thermal fuse below the motor | 0.14 to 1.71 | 0.5. Usual 0.54 to 1.31 (own estimate) when nothing stands over 12 | Lay a ruler over the board before it goes in: nothing may stand higher than 12 above it. Tape down a wire that springs up. |
 
 ## The long chains
 
-Worst case adds every tolerance. "Likely" is the square root of the sum of squares: about what you see in most hands.
+Worst case adds every tolerance. "Likely" is the square root of the sum of squares: about what you see in most hands. Lines with a star come from the [tolerance work](../../mechanical/tolerances/README.md): there it is the range of 997 of 1000 hands. "Usual" in the tables means the same.
 
 | Chain | Drawn | Worst case | Likely | Limit |
 |---|---|---|---|---|
-| Link: board between rear door and front bar (board 0.2, door and shells 0.35) | 0.40 | -0.15 to 0.95 | 0.00 to 0.80 | 0 to 0.6 |
-| Link: board thickness in its rails (board 0.16, slot 0.15) | 0.00 | -0.31 to 0.31 | -0.22 to 0.22 | press 0.2 to play 0.2 |
-| Link: Q1 to the turning cam (board play 0.15, Q1 0.2, bar 0.15, cam 0.15), board in the middle of its play | 0.64 | -0.01 to 1.29 | 0.31 to 0.97 | 0.3 |
-| USB plug of 12.5 beside the window, each side (window 0.08, board 0.2, holes 0.1, sockets 0.1, socket of the XIAO 0.08) | 0.25 | -0.31 to 0.81 | -0.02 to 0.52 | 0.05 |
-| The same with a plug of 11.5 | 0.75 | 0.19 to 1.31 | 0.48 to 1.02 | 0.05 |
-| M6 x 10 into the robot (screw 0.29, plate 0.2, counterbore 0.1) | 6.30 | 5.71 to 6.89 | 5.93 to 6.67 | 7 at 8 deep, 5.5 at 6 deep |
-| M8 x 12 into a UR20 (screw 0.35, seat 0.2) | 6.60 | 6.05 to 7.15 | 6.20 to 7.00 | 7 |
+| Link: board between rear door and front bar * | 0.30 | -0.27 to 1.02 | 0.00 to 0.71 | 0 to 0.8 |
+| Link: board thickness in its rails * | 0.00 | -0.31 to 0.26 | -0.24 to 0.16 | press 0.25 to play 0.2 |
+| Link: Q1 to the turning cam * | 0.79 | -0.08 to 1.46 | 0.28 to 1.10, with the board pushed to the rear 0.50 to 1.18 | 0.3 |
+| Link: front edge of the board to the turning cam * | 0.90 | -0.47 to 1.80 | 0.07 to 1.27 | 0.3 |
+| USB plug of 12.5 in the window, worse side, OLGA Link * | 0.33 | -0.42 to 0.85 | -0.16 to 0.59 | 0 |
+| The same in OLGA Rail * | 0.33 | -0.22 to 0.87 | 0.03 to 0.62 | 0 |
+| Plug of 11.5, OLGA Link *. The cable of the list has 10.4 and 0.5 more air | 0.76 | 0.01 to 1.27 | 0.27 to 1.01 | 0 |
+| M6 x 10 into the robot * | 6.30 | 5.71 to 6.89 | 5.94 to 6.67 | 7 at 8 deep, 5.5 at 6 deep |
+| M8 x 12 into a UR20 (screw 0.35, seat 0.1) | 6.40 | 5.95 to 6.85 | 6.04 to 6.76 | 7 |
 
 PET-CF gets 0.3 to 0.4 % smaller. On the 70.8 of the board room that is 0.25, on the 80.3 of the camera bracket 0.28. Set the shrink in the slicer with the test coupon.
 
@@ -125,7 +124,7 @@ PET-CF gets 0.3 to 0.4 % smaller. On the 70.8 of the board room that is 0.25, on
 | Motor plug, if you have a ready cable | head behind the bare housing | Rail: use the bare plug. Link: at most 15.5 x 7.5 and 5 long |
 | Zener Z1 | length of the glass | 4.1 or less lies flat, longer stands upright |
 | Motor plug | which contact is plus | test 6 of the board README, before it goes on the motor |
-| USB cable | plastic body | 11.5 x 6.5 or less, straight for the first 7. A body of 12.5 x 6.6 with sharp corners touches the round corners of the window |
+| USB cable, if it is not E59 | plastic body | 11.5 x 6.5 or less, straight for the first 7. A body of 12.5 x 6.6 with sharp corners touches the round corners of the window |
 | Bare board | outline and thickness | 69.8 to 70.2, 49.8 to 50.2, 1.45 to 1.75 |
 | Perfboard | outline, corner holes, small holes | 70 x 50, open to 2.2, open to 1.1 for J1, J2, Q1 and the pin strips |
 | XIAO pins | length below the plastic | 2.2 to 2.9 |
@@ -173,7 +172,6 @@ Lengths: motor lead 105 for OLGA Link, 50 for OLGA Rail. Robot half leads 40 for
 * **E15:** the second choice of 152 mm gives halves of 76. That is too short for the motor lead of OLGA Link.
 * **S22:** the USB camera needs four M2 x 6. The list counts none for OLGA Link and none for the camera in OLGA Rail. One pack of 25 is enough for everything.
 * **Camera:** the two cable ties (E38) are in the camera set, the two straps of 20 mm for the Strap Shelf are line SP31, and the 3/16 inch key for the 1/4-20 screw is line E100.
-* **S13:** its text says it replaces M4 x 12. It replaces M4 x 10.
 * **SP09** stands at 0 while its six screws S21 stand at 6. Both belong to the UR20 and UR30 disc.
 * **Not needed for a first hand:** E49, E50, E51 (sensor) have no place in the drawing.
 
@@ -185,9 +183,10 @@ Lengths: motor lead 105 for OLGA Link, 50 for OLGA Rail. Robot half leads 40 for
 
 ## Not calculated, or weak
 
-* Never measured: the head of the molded plug, the USB cable E59, the direction of the M8 plug, plus and minus of the motor, the current of the CR3 port.
-* From memory, not from a file in the project: hole tolerance of the board shop, length tolerance of pins and inch screws, voltage limits of the bus chips, heat of a TO-220 without a heat sink, voltage of D1 at 2 A, the 0.1 rule for 24 V.
+* Never measured: the head of the molded plug, the direction of the M8 plug, plus and minus of the motor, the current of the CR3 port.
+* From memory, not from a file in the project: length tolerance of inch screws, voltage limits of the bus chips, heat of a TO-220 without a heat sink, voltage of D1 at 2 A, the 0.1 rule for 24 V.
 * The pull of 50 N rests on a guessed friction of 0.35 and 40 N in each tie. Only the test with the luggage scale shows it.
 * The M8 plug was checked with the reference sizes of the maker sheet and with the robot sizes read from the flange drawings. How far the nut goes over the port (5 to 6.4) is a guess.
 * The lengths of the motor lead come from the shortest free way in a grid of 1 mm. A real bend can take a few mm more.
 * The life of the cable and of the solder joints under vibration.
+* The rows of the thermal fuse stand on the sizes in the board README. The lead was laid by hand in the 3D model only, and the length of its wires was not checked on the way through the hand.

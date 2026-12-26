@@ -2,11 +2,11 @@
 
 Calculated and measured in the CAD. Nothing is built yet, no real part was measured.
 
-**Result: 102 joints checked. 60 fit, 40 are tight, 2 are wrong.** No part has to be thrown away. One wrong joint needs another order of work and a small cut in a rubber strip, the other one shorter screws on an older UR5.
+**Result: 119 joints checked. 79 fit, 38 are tight, 2 are wrong.** No part has to be thrown away. One wrong joint needs a small cut in a rubber strip, the other one shorter screws on an older UR5.
 
-Checked against the CAD of 25 December 2026, 15:11, and the parts list of 15:29. The big numbers were worked out twice, in two different ways.
+Checked against the CAD of 25 December 2026 after the [tolerance work](../../mechanical/tolerances/README.md), 19:39, and the parts list of the same evening. The long chains come from that work.
 
-All rows with sizes and sources: [link.csv](link.csv). Gaps are the worst case, plus means air, minus means press or clash. "Usual" means 997 of 1000 hands, calculated with random sizes. Printed parts are counted with +/-0.15 mm and up to 0.4 % of shrinkage, because the print guide corrects shrinkage only above 0.3 %. Rows about board, cables and plugs agree with [electronics.csv](electronics.csv).
+All rows with sizes and sources: [link.csv](link.csv). Gaps are the worst case, plus means air, minus means press or clash. "Usual" means 997 of 1000, calculated with random sizes and with a printer that was tuned with the coupon. Where a row says it, the usual gap decides between "fits" and "tight", because in the worst case every error is at its limit at the same time. Printed parts in the short rows are counted with +/-0.15 mm. Rows about board, cables and plugs agree with [electronics.csv](electronics.csv).
 
 ## Wrong
 
@@ -19,61 +19,55 @@ All rows with sizes and sources: [link.csv](link.csv). Gaps are the worst case, 
 
 | No. | Step | Joint | Gap, mm | Needed | What to do |
 |---|---|---|---|---|---|
-| 1 | 1 | Foot strip in the pocket of the shells (4) | -0.25 to +0.30 | glue gap 0.05 to 0.2, flush or 0.1 below | Try it dry. File the strip or the pocket until it drops in, then glue. It must not stand out. |
+| 1 | 1 | Foot strip in the pocket of the shells (4) | -0.29 to +0.43 | flush or up to 0.3 below. Usual 0.13 proud to 0.27 below (99.7 %). Lengthwise front and rear strip together: usual 0.02 to 0.67 of air, worst case -0.44 to +1.12 | Glue all four with both shells closed on the robot plate, the four M4 x 10 lightly in, 24 hours. Keep glue off the parting line. About 4 of 100 strips stand out by more than 0.05 (calculated): sand them flush. |
 | 3 | 1 | Iron at these 3 lugs | +0.50 to +0.70 | 0.3 beside the barrel | Measure the barrel of the bought tip. Over 10.5 mm it burns the wall. |
-| 4 | 1 | Bearing 688 outside in its seat (4 rear, 4 front) | -0.05 to +0.16 | 0.02 to 0.15 for glue | Print the coupon first. Correct the slicer until 16.10 takes the bearing with firm thumbs. |
+| 4 | 1 | Bearing 688 outside in its seat (4 rear, 4 front) | -0.05 to +0.21 | 0.02 to 0.15 for glue. Usual -0.03 to 0.18 (99.7 %) | Print the coupon first and correct the slicer. Then try every bearing dry in every seat: about 18 of 100 are too tight (calculated). Sand the seat until the bearing drops in by its own weight. |
 | 6 | 1 | Rear inner 688 seats, wall round the bearing (2) | 82 % to 91 % | more than 50 %, so the bearing can not leave sideways | Look at the thin edges after printing. Glue all round, do not press with a vise. |
-| 12 | 2 | Robot wires from the jacket to J1 | +5.00 to +65.00 | plug goes in with the board outside, no big loop inside | 70 mm of jacket off and half leads of 152 leave far too much wire. Take 45 mm of the jacket off and cut the leads to 40. See electronics.csv, row 89. |
-| 14 | 3 | M2.5 x 8 in the front ring of the motor, thread in use (3) | +1.05 to +2.00 | 1.5 (3.5 turns) | Count the turns by hand: 3.5 or more. 0.25 N m, never more. |
-| 15 | 3 | M2.5 x 8 in the motor, room at the bottom of the hole (3) | -0.32 to +0.67 | 0.1 or more | Measure each hole and each screw. Depth in the motor = length minus 3.25. It must be 0.1 less than the hole. Grind the screw if not. A screw that touches the bottom feels tight and holds nothing. |
+| 12 | 2 | Robot wires from the jacket to J1 | +15.00 to +55.00 | plug goes in with the board outside, no big loop inside | Take 45 mm of the jacket off and cut the leads to 40, as step 2 says. Lay the spare wire in one flat bend, away from the rear door. |
+| 14 | 3 | M2.5 x 8 in the front ring of the motor, thread in use (3) | +1.28 to +2.00 | 1.5 (3.5 turns) | Count the turns by hand: 3.5 or more. 0.25 N m, never more. |
+| 15 | 3 | M2.5 x 8 in the motor, room at the bottom of the hole (3) | -0.47 to +0.82 | 0.1 or more | Measure each hole and each screw. Depth in the motor = length minus 3.25. It must be 0.1 less than the hole. Grind the screw if not. A screw that touches the bottom feels tight and holds nothing. |
 | 18 | 3 | Motor plate on the lugs, holes | +0.00 to +0.40 | takes the place error of the lugs | Put all three screws in loose, then center the motor (gap 0.7 all round), then tighten. |
-| 20 | 3 | Rear end of the motor to the rear door | +0.00 to +1.00 | 0.2, or the door presses on the motor | Measure the motor: 45.3 or less is good. If it is longer sand the inside of the door. |
-| 22 | 3 | Motor lead to J2 | -1.00 to +11.00 | 5, so that the plug goes in by hand | Make the lead 105 long, not 100. |
-| 24 | 4 | Countersinks in the lever plates (6) | +0.00 to +0.40 | head 0 to 0.4 below the face, a cone under 8.2 touches the cover | Test with a screw: the head must lie below the face in all three holes. Cut the plates as a mirror pair. |
-| 26 | 4 | Hex sleeve flush with the bed | -0.15 to +0.25 | the plate should pull on the sleeve and lie on the bed | The lever plate must lie on its bed without rocking. File a sleeve that stands out more than 0.05. |
-| 30 | 4 | Lever plate in its bed in the arm | -0.15 to +0.35 | goes in by hand | Try it dry before the sleeves are glued. Sand the bed, not the plate. |
-| 31 | 4 | Bearing 695-2RS in the arm tips (8) | -0.05 to +0.21 | 0.02 to 0.2 for epoxy | Try it in the test block. Use the 5 mm rod so both bearings stand in one line. |
-| 32 | 4 | Distance of the two bearings in a tip to the knuckle with shims (4) | -0.51 to +0.95 | 0.02 to 0.3. Usual -0.12 to 0.52 (99.7 %) | About 3 to 5 of 100 will not go in (calculated). Try the knuckle with one shim in each arm tip before the pins are glued. If it is tight sand its flat side, or the two small round collars on its front side. Do not press it in. |
+| 20 | 3 | Rear end of the motor to the rear door | -0.15 to +1.10 | 0.1, or the door presses on the motor. Usual 0.07 to 0.84 (99.7 %) | Measure the motor: 45.3 or less is good. If it is longer sand the inside of the door. |
+| 25 | 4 | Hex sleeve in the inner arm (6) | -0.20 to +0.68 | 0 to 0.5 glue gap. Usual -0.07 to 0.44 (99.7 %) | Try every sleeve dry before you mix glue, about 1 of 100 sticks (calculated). File the wall of the pocket, not the sleeve. |
+| 26 | 4 | Hex sleeve flush with the bed | -0.30 to +0.40 | the plate should pull on the sleeve and lie on the bed. Usual -0.20 to 0.30 (99.7 %) | The lever plate must lie on its bed without rocking. File a sleeve that stands out more than 0.05. |
+| 27 | 4 | Pin 8 x 24 in the arms (6) | -0.05 to +0.16 | 0.02 to 0.15 for epoxy. Usual -0.04 to 0.16 (99.7 %) | Run an 8 mm drill by hand through both pin holes of an arm in one pass. A pin that does not slide in by hand: turn the drill through once more. |
+| 31 | 4 | Bearing 695-2RS in the arm tips (8) | 0.00 to +0.31 | 0.02 to 0.2 for epoxy. Usual 0.00 to 0.28 (99.7 %) | Try it in the test block. Use the 5 mm rod so both bearings stand in one line. |
+| 33 | 5 | M5 insert in the knuckle (2) | -1.16 to -0.50 | 0.5 to 1.0 of melted press; 0.13 room at the bottom. Usual 0.55 to 1.12 (99.7 %) | Push it in slowly, so that the plastic can flow. Then turn the 5 mm drill through both pin holes, see row 34. |
 | 34 | 5 | Wall between M5 insert and pin hole | +0.18 to +0.38 | more than 0 | Turn a 5 mm drill through both pin holes after the insert is cold, as step 5 says. |
-| 35 | 5 | Pin 5 x 36 in the knuckle (4) | -0.016 to +0.09 | 0.01 to 0.1 for epoxy | Drill with 5.0. The pin must slide in by hand. |
+| 35 | 5 | Pin 5 x 36 in the knuckle (4) | -0.05 to +0.16 | 0.01 to 0.15 for epoxy. Usual -0.04 to 0.16 (99.7 %) | Turn the 5 mm drill through by hand. The pin must slide in by hand. |
 | 37 | 5 | Shim 5 x 7 x 0.5 on the pin, beside the seal (4) | +0.00 to +0.15 | shim does not rub on the seal | Turn the bearing with the shim pressed on. If it drags sand the shim to 6.6. |
-| 39 | 5 | Pin Cap in its pocket (4) | -0.30 to +0.30 | a light press on the disc, the plug itself is loose | One drop of super glue under the disc. |
-| 41 | 12 | Spring beside the outer arm, shifted and pressed | -0.13 to +0.60 | 0, a light rub does no harm | Look for shiny marks after 100 grips. Round the edge of the arm if it rubs. |
+| 39 | 5 | Pin Cap in its pocket (4) | -0.70 to +0.46 | a light press on the disc, the plug itself is loose. Usual -0.52 to 0.29 (99.7 %) | One drop of super glue under the disc. |
+| 41 | 12 | Spring beside the outer arm, shifted and pressed | -0.64 to +0.86 | 0, a light rub does no harm | Measure all six springs and take the two thinnest, 24.9 or less. Look for shiny marks after 100 grips. Round the edge of the arm if it rubs. |
 | 44 | 12 | Cable tie round both flanges of the locked spring | +100.00 to +110.00 | loop must close | Only the long tie E99 goes round, the 2.5 x 99 tie is about 65 mm too short. Lay it beside the hole of the flanges, on the side that later points away from the middle of the hand, running from front to rear. There the seats of the arms leave room for it, in the middle the studs are in the way. |
 | 45 | 12 | Locked spring between the arms of one set | -0.20 to +5.20 | 2.6: the tie is 1.3 thick at each end | Swing the outer arm away, lay the spring on its stud and swing the arm back. Do it with the arms 20 to 30 open, as step 12 says: at 60 there is only 0.1 of air and no room for the tie. |
-| 47 | 5 | Rear end of pin 8 x 24 to the shell | -0.10 to +0.95 | 0.1 | Set the pins with the gauge. Too long means the arm can not go to the rear: file the pin. |
-| 48 | 5 | End play of the arms between front and rear 688 (4) | -0.19 to +1.33 | 0.1 to 0.6. Usual 0.13 to 0.96 (99.7 %) | Step 8 asks for 0.1 at most, nearly every hand has more (drawn 0.30). Put the front shell on dry with its four bearings and measure. Over 0.6 lay paper rings, 12.5 inside and 15.8 outside, on the floor of the front seats, one sheet is 0.1. No steel shim beside the bearing: over 9.6 outside it rubs on the rubber seal. |
-| 57 | 7 | Roller to the floor of the groove | -0.75 to +1.30 | 0.1. Usual -0.21 to 0.45 with the arm pushed fully to the rear (99.7 %) | Push the arm to the rear and measure lever plate to cam with a feeler gauge. 0.5 or more is good (drawn 0.8, then 0.1 is left under the roller). Below 0.5 take one of the two shims off this roller pin, that gives 0.5 more. |
-| 61 | 7 | M2.5 x 5 in the cover: cone on the plate (2) | -0.30 to +0.05 | head sits on the cover, not on the plate | Countersink the M2.5 hole to 3.4 wide on the bench, in the same face as the three M4 countersinks. Without it the screw gets tight on the metal and the cover stays loose. |
-| 63 | 7 | Cover to the heads of the M4 screws | -0.20 to +0.40 | 0 | See the countersinks in step 4. A head that stands out lifts the cover. |
-| 66 | 8 | M3 x 50, room under the tip (2) | -0.30 to +1.35 | 0.2. Usual 0.14 to 1.21 (99.7 %) | Measure the screws, 50.2 or less is good. Else grind the tip. A screw on the bottom pushes the shells apart. |
-| 67 | 8 | Post of the front shell in its socket (2) | -0.20 to +0.15 | centers the shells without force | Scrape the three ribs if the shell does not close by hand. |
+| 47 | 5 | Ends of the pins 8 x 24 to the shells | -0.26 to +0.64 | 0 or more. Usual -0.04 to 0.41 (99.7 %) | Set the pins with the arm jig, one arm on the table and one on top. If an arm does not go to the rear, about 1 of 200 (calculated), file the end of its pin. |
+| 48 | 5 | End play of the arms between front and rear 688 (4) | -0.78 to +1.66 | 0.1 to 0.6. Usual 0.01 to 0.80 for an outer, -0.03 to 0.83 for an inner arm (99.7 %) | Put the front shell on dry with its four bearings, then push and pull each arm. About 1 of 10 arms is outside (calculated). Over 0.6 lay paper rings, 12.5 inside and 15.8 outside, on the floor of the front seat, one sheet is 0.1. Under 0.1 sand the small round collar of that arm. No steel shim beside the bearing: over 9.6 outside it rubs on the rubber seal. |
+| 54 | 6 | Cam disc to the shells and the board | -0.87 to +2.55 | 0.1 at the shells, 0.3 at the board. Usual 0.36 to 0.97 at the shells, 0.07 to 1.27 at the board (99.7 %) | In step 10 pass a 0.3 feeler between cam and board on the whole way. About 3 of 100 boards come too close (calculated), nearly always because the board is bent: lay the bare boards on glass and take the flattest one. |
+| 56 | 7 | Roller 695ZZ in the cam groove (2) | -0.12 to +0.12 | 0.01 to 0.12. Usual -0.01 to 0.10 (99.7 %) | When the metal cam arrives roll one of the two rollers through both grooves. If it sticks anywhere, about 1 of 100 (calculated), send the cam back. |
+| 57 | 7 | Roller to the floor of the groove | -1.43 to +2.00 | 0. Usual -0.13 to 0.85, after the check on the right 0.04 to 0.88 (99.7 %) | Push each arm to the rear and measure lever plate to cam with a feeler gauge, drawn 1.0. Below 0.5, about 1 of 5 arms (calculated), take one of the two shims off this roller pin. If the lever plate itself has less than about 0.4 lay a paper ring of 0.1 over the rear pin. |
+| 67 | 8 | Post of the front shell in its socket (2) | -0.40 to +0.15 | centers the shells without force. Usual -0.33 to 0.05 at the ribs (99.7 %) | Scrape the three ribs if the shell does not close by hand. |
 | 70 | 8 | Front pins in the 688 (4) | -0.003 to +0.014 | all four slide in while the glue is wet | Try the shell dry with the bearings on the pins before the glue. Seats 16.10 give 0.05 each side to find their place, so do not make them tighter. |
-| 71 | 8 | Front end of pin 8 x 12 to the front shell (2) | -0.10 to +0.90 | 0.1 | Set the pin with the gauge. No contact when you push the arm to the front. |
-| 75 | 10 | Board thickness between ribs and rail | -0.36 to +0.26 | light press on the ribs | Scrape the ribs if the board needs more than thumb force. |
-| 78 | 10 | USB-C plug through the side window | -0.20 to +0.60 | goes in without force | Take a cable with a body of 11.5 x 6.5 or less, straight for the first 7 mm, or sand the plug. |
-| 79 | 11 | Rear door in its opening | +0.00 to +0.50 | 0.1 | Sand the edge of the door if it does not drop in. Do not pull it in with the screws. |
-| 81 | 11 | M3 insert in the lug of the door (2) | +1.15 to +1.35 | wall 1.6 is better | Go slowly, 250 C. Look for a bulge on the lug, sand it off. |
-| 85 | 9 | Key of the finger in the knuckle (2) | -0.05 to +0.35 | 0.05 to 0.2 | File the key until it goes in without force. It must not rattle, or the tips turn. |
-| 89 | 9 | Two pads meet over their full length | +0.00 to +2.10 | 0.5 at the tip. Usual 0 to 0.8 (99.7 %) | Measure at the tip with a feeler gauge. Over 0.5 put foil under one end of the finger foot: 0.1 mm moves the tip by about 0.2. |
-| 93 | 14 | Pin 6 x 12 in the robot flange | -0.015 to +0.014 | the pin must come out of the robot again | Step 14 says press it into the robot. Do not, its hole has a floor. Press it into the plate (hole goes through) until 5.5 stands out, then put the plate on. |
-| 98 | 15 | Foot over the robot plate, side to side | -0.13 to +0.65 | 0 to 0.4. Usual 0 to 0.5 (99.7 %) | Try the plate in the foot before the shells are glued. If it sticks sand the pocket. It must slide in by hand. |
-| 102 | 15 | M4 holes of foot and plate in one line | -0.10 to +0.50 | all four screws start by hand | Glue the strips with the plate and the four screws in place as a gauge. |
+| 71 | 8 | Ends of pin 8 x 12 to the front shell and the cam (2) | -0.88 to +1.36 | 0 or more. Usual -0.33 to 0.81 in front, -0.20 to 0.75 at the cam (99.7 %) | Measure the pins: 12.1 or less. Grind one end of a longer one. Set them with the pin gauge. About 1 of 10 arms still touches in front (calculated): push each arm to the front, and grind the pin if it touches. |
+| 75 | 10 | Board thickness between ribs and rail | -0.31 to +0.26 | light press on the ribs, -0.25 to 0.2. Usual -0.24 to 0.16 (99.7 %) | Scrape the ribs if the board needs more than thumb force. |
+| 81 | 11 | M3 insert in the lug of the door (2) | -1.05 to -0.39 | 0.5 to 0.9 of melted press. Usual 0.44 to 1.01 (99.7 %). The wall is only 1.25 | Slowly, 250 C. Look for a bulge on the lug and sand it off. |
+| 84 | 9 | Pad in the grooves of the finger (2) | -0.21 to +0.64 | slides in with a push, clicks. Usual -0.12 to 0.52 (99.7 %) | The coupon has this fit. A drop of soap water helps. Too loose: one thin drop of super glue at the lower end. |
+| 85 | 9 | Key of the finger in the knuckle (2) | -0.20 to +0.40 | 0 to 0.2. Usual -0.10 to 0.31 (99.7 %) | File the key until it goes in without force, about 8 of 100 need it (calculated). It must not rattle, or the tips turn. |
+| 89 | 9 | Two pads meet over their full length | -8.41 to +8.99 | 0.5 at the tip. Usual -1.1 to 1.1, with foil -0.15 to 0.15 (99.7 %) | Press the two pads together while you tighten the M5. Then measure at the tip with a feeler gauge. Over 0.5, about 1 of 6 hands (calculated), put foil under one end of the finger foot: 0.1 mm moves the tip by about 0.2. |
+| 90 | 9 | Two fingertips at the same height | -3.70 to +3.67 | 0.5 closed. Usual -0.61 to 0.61 closed, up to 1.8 at 140 open (99.7 %) | Closed: over 0.5, about 1 of 100 hands (calculated), sand the top of the longer finger. More at 140 open is normal (calculated). |
+| 92 | 14 | Robot plate on the CR3 and UR flange, centering ring | -0.07 to +0.37 | 0 to 0.35, it only helps to find the middle. Usual -0.01 to 0.31 (99.7 %) | Sand the ring until it goes in by hand. Do not press it into the robot. |
+| 93 | 14 | Pin 6 x 12 in the robot flange | -0.015 to +0.014 | the pin must come out of the robot again | Do not press it into the robot, its hole has a floor. Press it into the plate (that hole goes through) until 5.0 to 5.5 stand out, rub it with 1000 grit paper until it slides into the flange, then put the plate on. |
+| 110 | 8 | Lower tab of the shell against the end of its room | -0.25 to +0.65 | 0 or more, or the parting line stays open. Usual -0.10 to 0.50 (99.7 %) | Close the bare shells first. If a gap stays at the bottom, about 3 of 100 hands (calculated), file the end of the tab. |
 
-## Change these in the drawings, the guide or the order
+## Look at these when you build
 
-None of these needs a new shape of a metal part.
+The build steps have most of the checks of the table above. These are not in them yet, so look here:
 
-1. **Rubber strips, step 6.** Screw the cam on first, glue the strips after that, and cut about 1.5 mm off the corner of the strip that lies over a screw. The cam has to come off again for the second spring.
-2. **Older UR5 (CB3), step 14.** Its threads are only 6 mm deep, our screws go 6.3 in. Grind them to 9.0 for this robot. CR3, UR3e and UR5e are 8 deep, there they fit.
-3. **Pin 6 x 12, step 14.** The step presses it into the robot. Press it into the robot plate until 5.5 stands out, then slide the plate onto the robot.
-4. **Lever plate, M2.5 hole, step 4.** Add this hole to the three countersinks you cut by hand: 90 degrees, 3.4 mm wide, same face. Without it the head of the cover screw gets tight on the metal and not on the cover. The ordered part stays as it is. A shop that cuts the countersinks must get two different plates, a left and a right one.
-5. **Locked springs, step 12.** Name the long tie E99 in the step. Lay it beside the hole of the flanges, on the side away from the middle of the hand. Put the spring in with the arms 20 to 30 mm open, not 60.
-6. **End play of the arms, step 8.** The guide asks for 0.1 mm at most. The CAD has 0.30, the usual hand 0.13 to 0.96. A good hand would fail this check. 0.6 is a better limit. About 4 of 10 hands need a paper ring in the front seats (calculated).
-7. **Rollers, step 7.** Add a check: with the arm pushed to the rear, 0.5 mm or more between lever plate and cam. If there is less, take one of the two shims off the roller pin.
-8. **Depth of the threaded holes in the motor ring, step 3 and test A2.** The limit 4.8 in the test is too low: a real screw goes 4.75 in, a long one 5.0. Compare each screw with its hole.
-9. **Motor lead 105 mm, step 2,** not 100. Leads for the robot plug short, see row 12.
-10. **Hole for the M3 x 50 in the posts of the front shell.** Only if you change the shell anyway: 6.2 deep instead of 5.2, then every screw fits. Else measure the two screws.
+1. **Bearing seats, step 1.** (row 4) Try every 688 dry in every seat. Sand a tight one until the bearing drops in by its own weight.
+2. **Motor length, step 3.** (row 20) 45.3 or less, else sand the inside of the door before you glue anything.
+3. **Front shell dry, step 8.** (rows 48 and 67) An arm with less than 0.1 of end play: sand its small round collar. A shell that does not close by hand: scrape the three ribs in the sockets of the shoulder posts.
+4. **Fingers, step 9.** (rows 85 and 90) File the key until it goes in without force. Closed fingertips that differ by more than 0.5 in height: sand the longer one.
+5. **Bare board, step 10.** (row 75) Slide it in once before you solder. It needs more than your thumb: scrape the ribs.
+6. **Rear door, step 11.** (rows 79 and 81) Melt its two inserts in slowly, the wall is only 1.25 there. Sand a bulge off, and the edge of the door if it does not drop in.
 
 ## Can it be put together, and taken apart again
 
@@ -92,9 +86,9 @@ Checked by moving the parts in the CAD:
 | 11 Rear door | swings to 8 degrees, then goes down 1 to 2 mm. Take the hand off the robot plate first |
 | Motor out for repair | free to the rear. The third ring screw needs the right lever plate off and the hand 69 to 70 mm open |
 
-Before the second spring goes in, the rim guard has to come off too, as step 13 says. Glue on the pins is not a problem here: the front bearings stay in the front shell and slide off the pins.
+Glue on the pins is not a problem when the front shell comes off for the second spring: the front bearings stay in the shell and slide off the pins.
 
-The parts were moved once in the CAD, this was not done a second time.
+The parts were moved in the CAD once, before the last small changes of the sizes. The gaps were measured again after them, at 0, 50 and 140 mm open, the ways were not.
 
 The wires were not moved in the CAD, only their lengths were compared.
 
@@ -107,21 +101,22 @@ The wires were not moved in the CAD, only their lengths were compared.
 | Motor | recess in the disc | 14.95 to 15.05 | give the shop the real size for the cam |
 | Motor | length over all | 45.3 or less | sand the inside of the door |
 | M2.5 x 8 screws | length | 8.1 or less | pick shorter ones or grind |
-| M3 x 50 screws | length | 50.2 or less | grind the tip |
 | 688 bearings | outside | 15.99 to 16.00 | print the coupon again |
 | 695 bearings | outside and width | 12.99 to 13.00, 3.88 to 4.00 | take others |
-| Rollers in the cam | rolls through the whole groove | play 0.05 to 0.11 | send the cam back |
-| Pins 8 mm | diameter and length | 7.986 to 7.995 (or up to 8.000 for h6), 24.0 +/-0.25 | file the length |
-| End play of the arms, front shell on dry | push and pull each arm | 0.1 to 0.6 | paper rings 12.5 x 15.8 in the front seats |
+| Metal cam | over all thickness | 11.2. A cam of 11.4 comes from an old file | send it back |
+| Metal cam | a roller through both grooves | rolls everywhere, play up to 0.12 | send it back |
+| Pins 8 mm | diameter and length | 7.986 to 7.995 (or up to 8.000 for h6), 24.0 +/-0.5, the short ones 12.1 or less | grind one end |
+| End play of the arms, front shell on dry | push and pull each arm | 0.1 to 0.6 | over: paper rings 12.5 x 15.8 in the front seats. Under: sand the collar of the arm |
 | Lever plate to cam, arm pushed to the rear | feeler gauge | 0.5 or more | take one shim off that roller |
 | Shims 5 x 7 x 0.5 | outside, thickness | 7.0 or less, 0.45 to 0.55 | sand |
 | Hex sleeves | length, width | 7.9 to 8.05, 7.0 or less | file |
-| Lever plates | holes, distance of the holes | 8.01 to 8.03, 5.01 to 5.03, 26.85 +/-0.03 | send them back |
+| Lever plates | holes, distance of the holes | 8.01 to 8.05, 5.01 to 5.05, 26.85 +/-0.05 | send them back |
+| Lever plates | look | one right and one left, three countersinks of 8.8 and one of 3.4 on the front face | send them back |
 | Robot plate | outline | 70.3 to 70.5 x 57.9 to 58.1 | file |
 | Rubber strip | thickness | 1.2 to 2.0 | above 2.0 the hand opens less |
-| Spring | outside, inside | 25.0 or less, 19.4 or more | take another one |
+| Spring | outside, inside | 24.9 or less, 19.4 or more | take another of the six. Usual limits are 24.26 to 25.28 |
 | Motor plug, only if you use a ready cable | length of the head | at most 5 longer than the bare plug | bare XT30(2+2) plug with short sleeves |
-| USB-C cable | plug body | 11.5 x 6.5 or less, straight for the first 7 mm | other cable |
+| USB-C cable, if it is not E59 | plug body | 11.5 x 6.5 or less, straight for the first 7 mm | other cable |
 | Insert tip of the iron | width of the barrel | 10.5 or less | slimmer tip |
 | Robot flange | depth of the M6 threads | 7.4 or more | grind the screws. The makers say 8 for CR3, UR3e, UR5e and 6 for the older UR5 (CB3) |
 
@@ -134,13 +129,12 @@ Every bought part of the CAD has a line, with the right number of pieces, and th
 - **Test print:** it uses up one 688, one pin 8 x 24, one foot strip, two M3 inserts and one M5 insert. The packs in the list are big enough, five foot strips are ordered.
 - **Long hex bits E66:** the note says the finger screw lies in a hole of 6 mm. That is only true for the soft finger. In the hard finger the channel is 10.6 wide. The bit fits both.
 - **Other order numbers:** M5 x 16 is 91290A232 in the CAD table and 95263A374 in the list, both fit. M3 x 50 is black from AliExpress in the CAD table and bright from McMaster in the list, both fit.
-- **Names:** "Cam Trial" in the print table is the "Trial Cam" of the text.
 
 ## What this check can not tell
 
 - The sellers of the bearings, shims, sleeves and pins give no tolerance for some sizes. There the usual standard was used.
 - The real hole sizes of your printer. The coupon decides.
-- The USB cable, the insert tip and the bit holder have no drawing.
+- The insert tip and the bit holder have no drawing.
 - Printed heights were rounded to layers of 0.2 mm. Another slicer or another first layer moves them by up to 0.1 mm.
-- "Usual" stands on assumed spreads, 0.10 to 0.15 mm for a printed size. The test print shows the real ones.
-- The hand-cut countersinks were counted with +/-0.15 mm, that is a guess.
+- "Usual" stands on assumed spreads, they are listed in the [tolerance work](../../mechanical/tolerances/README.md). The test print shows the real ones.
+- The two rear pins of the inner arms were measured (0.30 to the back shell), but their usual gap was not calculated.
