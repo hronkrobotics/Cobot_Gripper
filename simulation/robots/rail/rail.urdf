@@ -1,23 +1,30 @@
 <?xml version="1.0"?>
 <!-- Design: Haroon Khalid, HRONK Robotics. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
-     Rail gripper. Metres, kilograms, rad. All joints are 0 at opening 0 mm. Leading joint: jawR_joint
+     rail. Metres, kilograms, rad. All joints are 0 at opening 0 mm. Leading joint: jawR_joint
      Every other joint follows with mimic. -->
 <robot name="rail_gripper">
   <link name="flange"/>
   <joint name="flange_fixed" type="fixed"><parent link="flange"/><child link="grip_base"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="grip_base">
-    <inertial><origin xyz="6.888233e-05 -0.0257312369 0.04541486"/><mass value="1.16861959"/><inertia ixx="0.00145857726" iyy="0.00371580705" izz="0.00361804316" ixy="-0.00013873961" ixz="6.61132891e-05" iyz="0.000239969081"/></inertial>
+    <inertial><origin xyz="-0.000126880253 -0.000550748054 0.0573597186"/><mass value="0.901239029"/><inertia ixx="0.00136547163" iyy="0.00201944306" izz="0.0015653816" ixy="-3.34011021e-06" ixz="-4.01928226e-06" iyz="-1.85634217e-05"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_0d_59_33"><color rgba="0.05 0.35 0.2 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_1f_1f_21"><color rgba="0.12 0.12 0.13 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2e_33"><color rgba="0.17 0.18 0.2 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_38_3d_45"><color rgba="0.22 0.24 0.27 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_1f_1a"><color rgba="0.6 0.12 0.1 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_6.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_7.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_c7_cc_d1"><color rgba="0.78 0.8 0.82 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_8.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_cc_a6_4c"><color rgba="0.8 0.65 0.3 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_9.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_d6_61_21"><color rgba="0.84 0.38 0.13 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_10.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_f0_80_29"><color rgba="0.94 0.5 0.16 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_1a_1a_1c"><color rgba="0.1 0.1 0.11 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_1f_1f_21"><color rgba="0.12 0.12 0.13 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_21_24_26"><color rgba="0.13 0.14 0.15 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_21_24_29"><color rgba="0.13 0.14 0.16 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_6.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_7.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_30"><color rgba="0.17 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_8.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_38_38_3d"><color rgba="0.22 0.22 0.24 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_9.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_3d_40_45"><color rgba="0.24 0.25 0.27 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_10.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_57_5e"><color rgba="0.33 0.34 0.37 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_11.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_12.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_9e_a3_ab"><color rgba="0.62 0.64 0.67 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_13.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_ad_b0_b5"><color rgba="0.68 0.69 0.71 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_14.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_bf_40_1a"><color rgba="0.75 0.25 0.1 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_15.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_c7_cc_d1"><color rgba="0.78 0.8 0.82 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_16.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_cc_a6_4c"><color rgba="0.8 0.65 0.3 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_grip_base_17.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_f0_80_29"><color rgba="0.94 0.5 0.16 1"/></material></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_grip_base_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_grip_base_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_grip_base_2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
@@ -39,30 +46,31 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_grip_base_18.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_grip_base_19.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_grip_base_20.stl" scale="0.001 0.001 0.001"/></geometry></collision>
-    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_grip_base_21.stl" scale="0.001 0.001 0.001"/></geometry></collision>
   </link>
   <link name="jawR">
-    <inertial><origin xyz="-0.0411451278 -0.00523723148 0.0766088575"/><mass value="0.190292086"/><inertia ixx="3.61598716e-05" iyy="0.000276350383" izz="0.000266522818" ixy="6.97755293e-06" ixz="-5.35619192e-05" iyz="1.41326633e-06"/></inertial>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_54_59"><color rgba="0.33 0.33 0.35 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_c7_cc_d1"><color rgba="0.78 0.8 0.82 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_cc_a6_4c"><color rgba="0.8 0.65 0.3 1"/></material></visual>
+    <inertial><origin xyz="-0.0222287662 0.0170659384 0.0891903784"/><mass value="0.158132548"/><inertia ixx="2.34900547e-05" iyy="0.000163080512" izz="0.000155419249" ixy="1.42457838e-05" ixz="-1.55687938e-05" iyz="2.15698851e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_26_26_29"><color rgba="0.15 0.15 0.16 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_30"><color rgba="0.17 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_3d_40_45"><color rgba="0.24 0.25 0.27 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_ad_b0_b5"><color rgba="0.68 0.69 0.71 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawR_6.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_cc_a6_4c"><color rgba="0.8 0.65 0.3 1"/></material></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawR_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawR_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawR_2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawR_3.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawR_4.stl" scale="0.001 0.001 0.001"/></geometry></collision>
-    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawR_5.stl" scale="0.001 0.001 0.001"/></geometry></collision>
-    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawR_6.stl" scale="0.001 0.001 0.001"/></geometry></collision>
   </link>
   <link name="jawL">
-    <inertial><origin xyz="0.0152884917 0.0020390142 0.0405309842"/><mass value="0.298303355"/><inertia ixx="0.000182304904" iyy="0.00038396718" izz="0.00025189531" ixy="2.25660659e-05" ixz="0.000101595203" iyz="-1.2921926e-05"/></inertial>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_54_59"><color rgba="0.33 0.33 0.35 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_c7_cc_d1"><color rgba="0.78 0.8 0.82 1"/></material></visual>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_cc_a6_4c"><color rgba="0.8 0.65 0.3 1"/></material></visual>
+    <inertial><origin xyz="-0.0222287662 0.0170659384 0.0891903784"/><mass value="0.158132548"/><inertia ixx="2.34900547e-05" iyy="0.000163080512" izz="0.000155419249" ixy="1.42457838e-05" ixz="-1.55687938e-05" iyz="2.15698851e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_26_26_29"><color rgba="0.15 0.15 0.16 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_30"><color rgba="0.17 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_3d_40_45"><color rgba="0.24 0.25 0.27 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_ad_b0_b5"><color rgba="0.68 0.69 0.71 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_jawL_6.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_cc_a6_4c"><color rgba="0.8 0.65 0.3 1"/></material></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
@@ -70,11 +78,9 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_4.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_5.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_6.stl" scale="0.001 0.001 0.001"/></geometry></collision>
-    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_7.stl" scale="0.001 0.001 0.001"/></geometry></collision>
-    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_jawL_8.stl" scale="0.001 0.001 0.001"/></geometry></collision>
   </link>
   <link name="finR">
-    <inertial><origin xyz="0.0123283657 0 0.0208827"/><mass value="0.0425699464"/><inertia ixx="1.52268624e-05" iyy="1.57320459e-05" izz="5.64474209e-06" ixy="0" ixz="3.27812896e-06" iyz="0"/></inertial>
+    <inertial><origin xyz="0.0137222986 -4.519881e-06 0.0196699508"/><mass value="0.0459807086"/><inertia ixx="1.43335374e-05" iyy="1.56914022e-05" izz="6.79223197e-06" ixy="-2.27800839e-09" ixz="3.42199498e-06" iyz="3.23679419e-09"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_finR_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_finR_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_finR_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_f0_80_29"><color rgba="0.94 0.5 0.16 1"/></material></visual>
@@ -83,7 +89,7 @@
     <collision name="pad_r"><origin xyz="0.0015 0 0.0312" rpy="0 0 0"/><geometry><box size="0.003 0.027 0.0616"/></geometry></collision>
   </link>
   <link name="finL">
-    <inertial><origin xyz="-0.0123283657 0 0.0208827"/><mass value="0.0425699464"/><inertia ixx="1.52268624e-05" iyy="1.57320459e-05" izz="5.64474209e-06" ixy="0" ixz="-3.27812896e-06" iyz="0"/></inertial>
+    <inertial><origin xyz="-0.0137222986 4.519881e-06 0.0196699508"/><mass value="0.0459807086"/><inertia ixx="1.43335374e-05" iyy="1.56914022e-05" izz="6.79223197e-06" ixy="-2.27800839e-09" ixz="-3.42199498e-06" iyz="-3.23679419e-09"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_finL_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_finL_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_finL_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_f0_80_29"><color rgba="0.94 0.5 0.16 1"/></material></visual>
@@ -92,48 +98,63 @@
     <collision name="pad_l"><origin xyz="-0.0015 0 0.0312" rpy="0 0 0"/><geometry><box size="0.003 0.027 0.0616"/></geometry></collision>
   </link>
   <link name="pinion">
-    <inertial><origin xyz="-6.54364538e-09 -0.0133898588 -2.08556714e-09"/><mass value="0.0869925841"/><inertia ixx="2.06424406e-05" iyy="6.82033985e-06" izz="2.06424315e-05" ixy="-3.05132317e-12" ixz="7.22902959e-12" iyz="-1.18445811e-11"/></inertial>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_pinion_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_54_59"><color rgba="0.33 0.33 0.35 1"/></material></visual>
+    <inertial><origin xyz="-5.76441566e-09 8.59711067e-09 0.0778463716"/><mass value="0.0351601049"/><inertia ixx="2.22514027e-06" iyy="2.22514037e-06" izz="3.37846831e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_pinion_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_pinion_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_pinion_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_c7_cc_d1"><color rgba="0.78 0.8 0.82 1"/></material></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_pinion_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/c_pinion_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
   </link>
   <link name="sprR">
-    <inertial><origin xyz="0.0515034726 -0.0277151511 0.0888128197"/><mass value="0.0253225173"/><inertia ixx="2.97757633e-06" iyy="2.23367916e-05" izz="2.46474607e-05" ixy="1.95943857e-08" ixz="2.29725021e-08" iyz="-9.46599086e-10"/></inertial>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_sprR_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
+    <inertial><origin xyz="0.0521499997 0.00775000536 0.0911499999"/><mass value="0.0185732241"/><inertia ixx="6.17550209e-07" iyy="1.71428035e-05" izz="1.71428029e-05" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_sprR_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_73_75_7a"><color rgba="0.45 0.46 0.48 1"/></material></visual>
+  </link>
+  <link name="sprRi">
+    <inertial><origin xyz="0.0470500009 0.00775000113 0.09115"/><mass value="0.0087119735"/><inertia ixx="1.09458392e-07" iyy="6.48270144e-06" izz="6.48270139e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_sprRi_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_9e_a1_a8"><color rgba="0.62 0.63 0.66 1"/></material></visual>
   </link>
   <link name="sprL">
-    <inertial><origin xyz="0.0515034726 -0.0140151511 0.0630128197"/><mass value="0.0253225173"/><inertia ixx="3.09760506e-06" iyy="2.47677532e-05" izz="2.23365278e-05" ixy="1.95943857e-08" ixz="2.29725021e-08" iyz="-9.46599086e-10"/></inertial>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_sprL_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
+    <inertial><origin xyz="0.0521499997 0.00775000536 0.0911499999"/><mass value="0.0185732241"/><inertia ixx="6.17550209e-07" iyy="1.71428035e-05" izz="1.71428029e-05" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_sprL_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_73_75_7a"><color rgba="0.45 0.46 0.48 1"/></material></visual>
+  </link>
+  <link name="sprLi">
+    <inertial><origin xyz="0.0470500009 0.00775000113 0.09115"/><mass value="0.0087119735"/><inertia ixx="1.09458392e-07" iyy="6.48270144e-06" izz="6.48270139e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/v_sprLi_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_9e_a1_a8"><color rgba="0.62 0.63 0.66 1"/></material></visual>
   </link>
   <joint name="jawR_joint" type="prismatic">
     <parent link="grip_base"/><child link="jawR"/><origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/><limit lower="0" upper="0.07" effort="202.5" velocity="0.1885"/>
   </joint>
   <joint name="jawL_joint" type="prismatic">
-    <parent link="grip_base"/><child link="jawL"/><origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/><limit lower="-0.07" upper="0" effort="202.5" velocity="0.1885"/>
+    <parent link="grip_base"/><child link="jawL"/><origin xyz="0 0 0" rpy="0 0 3.14159265"/>
+    <axis xyz="-1 0 0"/><limit lower="-0.07" upper="0" effort="202.5" velocity="0.1885"/>
     <mimic joint="jawR_joint" multiplier="-1" offset="0"/>
   </joint>
   <joint name="pinion_joint" type="revolute">
-    <parent link="grip_base"/><child link="pinion"/><origin xyz="-0.024 0 0.053" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/><limit lower="0" upper="5.83333338" effort="2.43" velocity="15.71"/>
-    <mimic joint="jawR_joint" multiplier="83.333334" offset="0"/>
+    <parent link="grip_base"/><child link="pinion"/><origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-5.83333333" upper="0" effort="2.43" velocity="15.71"/>
+    <mimic joint="jawR_joint" multiplier="-83.3333333" offset="0"/>
   </joint>
   <joint name="sprR_fixed" type="fixed">
-    <parent link="grip_base"/><child link="sprR"/><origin xyz="-0.098 0 0" rpy="0 0 0"/>
+    <parent link="grip_base"/><child link="sprR"/><origin xyz="-0.0754 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="sprRi_fixed" type="fixed">
+    <parent link="grip_base"/><child link="sprRi"/><origin xyz="-0.0703 0 0" rpy="0 0 0"/>
   </joint>
   <joint name="sprL_fixed" type="fixed">
-    <parent link="grip_base"/><child link="sprL"/><origin xyz="0.098 0 0" rpy="0 0 3.14159265"/>
+    <parent link="grip_base"/><child link="sprL"/><origin xyz="0.0754 0 0" rpy="0 0 3.14159265"/>
+  </joint>
+  <joint name="sprLi_fixed" type="fixed">
+    <parent link="grip_base"/><child link="sprLi"/><origin xyz="0.0703 0 0" rpy="0 0 3.14159265"/>
   </joint>
   <joint name="finR_fixed" type="fixed">
-    <parent link="jawR"/><child link="finR"/><origin xyz="0 0 0.1055" rpy="0 0 0"/>
+    <parent link="jawR"/><child link="finR"/><origin xyz="0 0 0.1065" rpy="0 0 0"/>
   </joint>
   <joint name="finL_fixed" type="fixed">
-    <parent link="jawL"/><child link="finL"/><origin xyz="0 0 0.1055" rpy="0 0 0"/>
+    <parent link="jawL"/><child link="finL"/><origin xyz="0 0 0.1065" rpy="0 0 -3.14159265"/>
   </joint>
   <link name="camera_optical"/>
-  <joint name="camera_optical_fixed" type="fixed"><parent link="grip_base"/><child link="camera_optical"/><origin xyz="0 0.0541 0.0612" rpy="-0.471238898 0 3.14159265"/></joint>
+  <joint name="camera_optical_fixed" type="fixed"><parent link="grip_base"/><child link="camera_optical"/><origin xyz="0 0.066 0.0631" rpy="-0.523598776 0 3.14159265"/></joint>
   <link name="tcp"/>
-  <joint name="tcp_fixed" type="fixed"><parent link="grip_base"/><child link="tcp"/><origin xyz="0 0 0.1675" rpy="0 0 0"/></joint>
+  <joint name="tcp_fixed" type="fixed"><parent link="grip_base"/><child link="tcp"/><origin xyz="0 0 0.1685" rpy="0 0 0"/></joint>
 </robot>

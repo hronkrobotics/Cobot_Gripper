@@ -53,10 +53,10 @@ UR20 and UR30 have a bigger flange pattern (80 mm, M8) and need an adapter plate
 <!-- numbers, written by make_geometry.py in software/host, do not edit -->
 | Enter | Rail, 62 mm fingers | Rail, 80 mm fingers | Rail, soft fingers | Link, 62 mm fingers | Link, 80 mm fingers | Link, soft fingers |
 |---|---|---|---|---|---|---|
-| Mass, kg | 1.40 | 1.43 | 1.37 | 1.27 | 1.30 | 1.24 |
+| Mass, kg | 1.40 | 1.43 | 1.37 | 1.28 | 1.31 | 1.26 |
 | Center of mass X, mm | 0 | 0 | 0 | 0 | 0 | 0 |
 | Center of mass Y, mm | 0 | 0 | 0 | -1 | -1 | -1 |
-| Center of mass Z, mm | 71 | 73 | 70 | 83 | 86 | 81 |
+| Center of mass Z, mm | 71 | 73 | 70 | 84 | 87 | 81 |
 | Tool center X, Y, mm | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
 | Tool center Rx, Ry, Rz | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
 

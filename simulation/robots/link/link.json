@@ -7,8 +7,8 @@
   0.0,
   140.0
  ],
- "mass_kg": 1.27088,
- "mass_table_kg": 1.27088,
+ "mass_kg": 1.28491,
+ "mass_table_kg": 1.28491,
  "motor": {
   "name": "AK45-10 V3.0 KV75",
   "hold": 2.43,
@@ -42,19 +42,19 @@
   "sprL": "sprL"
  },
  "group_mass_kg": {
-  "body": 0.65964,
-  "cam": 0.07108,
-  "finR": 0.071,
-  "finL": 0.071,
-  "inR": 0.08854,
-  "outR": 0.06599,
-  "sprAR": 0.00436,
-  "sprBR": 0.0065,
+  "body": 0.65566,
+  "cam": 0.06954,
+  "finR": 0.07449,
+  "finL": 0.07449,
+  "inR": 0.09227,
+  "outR": 0.0656,
+  "sprAR": 0.00759,
+  "sprBR": 0.0062,
   "sprR": 0.0337,
-  "inL": 0.08854,
-  "outL": 0.06599,
-  "sprAL": 0.00436,
-  "sprBL": 0.0065,
+  "inL": 0.09227,
+  "outL": 0.0656,
+  "sprAL": 0.00759,
+  "sprBL": 0.0062,
   "sprL": 0.0337
  },
  "joints": {
@@ -63,7 +63,7 @@
    "parent": "grip_base",
    "limits": [
     0.0,
-    4.581535722287993
+    4.569344804022769
    ],
    "lead": false,
    "mimic": false
@@ -132,8 +132,8 @@
    "kind": "turn",
    "parent": "inR",
    "limits": [
-    -0.026190947294585574,
-    0.03958331133964219
+    -0.025797881585313303,
+    0.03900106148139462
    ],
    "lead": false,
    "mimic": false
@@ -142,8 +142,8 @@
    "kind": "turn",
    "parent": "outR",
    "limits": [
-    -0.026190947294585574,
-    0.03958331133964219
+    -0.025797881585313303,
+    0.03900106148139462
    ],
    "lead": false,
    "mimic": false
@@ -152,8 +152,8 @@
    "kind": "turn",
    "parent": "inL",
    "limits": [
-    -0.03958331133964219,
-    0.026190947294585574
+    -0.03900106148139462,
+    0.025797881585313303
    ],
    "lead": false,
    "mimic": false
@@ -162,8 +162,8 @@
    "kind": "turn",
    "parent": "outL",
    "limits": [
-    -0.03958331133964219,
-    0.026190947294585574
+    -0.03900106148139462,
+    0.025797881585313303
    ],
    "lead": false,
    "mimic": false
@@ -178,7 +178,7 @@
   "cam": [
    0.0,
    0.0,
-   -0.0
+   0.0
   ],
   "finR": [
    -10.4,
@@ -211,7 +211,7 @@
    -0.0
   ],
   "sprR": [
-   0.0,
+   -0.0,
    0.0,
    0.0
   ],
@@ -253,40 +253,77 @@
   "curves": [
    {
     "joint": "inR_joint",
-    "error": 2.06179
+    "helpers": [
+     "inR_help1_joint",
+     "inR_help2_joint"
+    ],
+    "error": 0.07613,
+    "slope_error_percent": 9.45
    },
    {
     "joint": "sprAR_joint",
-    "error": 0.69705
+    "helpers": [
+     "sprAR_help1_joint",
+     "sprAR_help2_joint"
+    ],
+    "error": 0.01825,
+    "slope_error_percent": 13.14
    },
    {
     "joint": "sprBR_joint",
-    "error": 0.69705
+    "helpers": [
+     "sprBR_help1_joint",
+     "sprBR_help2_joint"
+    ],
+    "error": 0.01825,
+    "slope_error_percent": 13.14
    },
    {
     "joint": "sprAL_joint",
-    "error": 0.69705
+    "helpers": [
+     "sprAL_help1_joint",
+     "sprAL_help2_joint"
+    ],
+    "error": 0.01825,
+    "slope_error_percent": 13.14
    },
    {
     "joint": "sprBL_joint",
-    "error": 0.69705
+    "helpers": [
+     "sprBL_help1_joint",
+     "sprBL_help2_joint"
+    ],
+    "error": 0.01825,
+    "slope_error_percent": 13.14
    }
   ]
  },
+ "helpers": [
+  "inR_help1_joint",
+  "inR_help2_joint",
+  "sprAR_help1_joint",
+  "sprAR_help2_joint",
+  "sprBR_help1_joint",
+  "sprBR_help2_joint",
+  "sprAL_help1_joint",
+  "sprAL_help2_joint",
+  "sprBL_help1_joint",
+  "sprBL_help2_joint"
+ ],
  "drag_N": 1.5,
  "slides": [],
  "springs": [
   {
    "joint": "inR_joint",
-   "stiffness": 0.7712855978400613,
-   "ref": -3.0441230865751527,
-   "worst_error_percent": 11.89
+   "stiffness": 0.7068118976540739,
+   "ref": -3.364628379873064,
+   "worst_error_percent": 9.34
   },
   {
    "joint": "inL_joint",
-   "stiffness": 0.7712855978400622,
-   "ref": 3.044123086575148,
-   "worst_error_percent": 11.89
+   "stiffness": 0.7068118976540706,
+   "ref": 3.3646283798730816,
+   "worst_error_percent": 9.34
   }
  ],
  "tcp_mm": 230.77784737392636,
@@ -332,22 +369,22 @@
   "cam": 2,
   "finR": 3,
   "finL": 3,
-  "inR": 7,
-  "outR": 8,
+  "inR": 8,
+  "outR": 9,
   "sprAR": 2,
   "sprBR": 2,
   "sprR": 0,
-  "inL": 7,
-  "outL": 8,
+  "inL": 8,
+  "outL": 9,
   "sprAL": 2,
   "sprBL": 2,
   "sprL": 0
  },
- "biggest_mesh_kB": 278.2,
+ "biggest_mesh_kB": 286.6,
  "notes": [
   "group sprR is a stretched spring: the models show it at its first length, it sits still on sprBR",
   "group sprL is a stretched spring: the models show it at its first length, it sits still on sprBL",
-  "closing spring on inR turn: the straight line in the model is up to 12 % off the wanted force",
-  "closing spring on inL turn: the straight line in the model is up to 12 % off the wanted force"
+  "closing spring on inR turn: the straight line in the model is up to 9 % off the wanted force",
+  "closing spring on inL turn: the straight line in the model is up to 9 % off the wanted force"
  ]
 }

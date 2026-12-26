@@ -6,9 +6,9 @@ NUMBERS = {'rail': {'source': 'mechanical/rail/table.py',
                       '80': {'tip': 186.5, 'mass': 1.43, 'com': (-0.1, -0.3, 72.7)},
                       'soft': {'tip': 168.5, 'mass': 1.37, 'com': (-0.1, -0.4, 69.7)}}},
  'link': {'source': 'mechanical/link/table.py',
-          'fingers': {'62': {'tip': 230.8, 'mass': 1.27, 'com': (0.0, -0.9, 83.3)},
-                      '80': {'tip': 248.8, 'mass': 1.3, 'com': (0.0, -0.9, 86.4)},
-                      'soft': {'tip': 230.8, 'mass': 1.24, 'com': (0.0, -1.0, 80.8)}}}}
+          'fingers': {'62': {'tip': 230.8, 'mass': 1.28, 'com': (0.0, -0.9, 83.6)},
+                      '80': {'tip': 248.8, 'mass': 1.31, 'com': (0.0, -0.9, 86.6)},
+                      'soft': {'tip': 230.8, 'mass': 1.26, 'com': (0.0, -0.9, 81.1)}}}}
 
 # curve: opening mm, mm for one rad of the motor, spring N on each finger. limits: opening mm, N m closing, N m opening
 # drag, ever, warm: N m. most: N. time: s. wait: mm

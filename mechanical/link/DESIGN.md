@@ -74,7 +74,7 @@ The whole hand on the final parts, finite elements ([all tables](../../simulatio
 
 **Do not press a part against one finger for a long time.** Let the robot center the part, so that both fingers carry the same.
 
-**Give.** In the grip direction a fingertip gives 0.59 to 0.62 mm at 50 N. The front edge of a pad gives up to 0.27 mm more than its rear edge, that is a turn of half a degree. Sideways the hand is soft: 50 N move the fingertip about 0.7 mm closed and 1.2 mm wide open, most of it in the outer arms and the shells. The play of the bearings comes on top (`calc.py`).
+**Give.** At 50 N grip a fingertip gives about 2.2 mm, measured at the very tip with all parts together (run of the whole hand, [strength table](../../simulation/fea/olga/results/link.md)). About two thirds of that are the bearings that tilt a little in the plastic, and for this we only have an estimate. In the middle of the pad, without that tilt, it is 0.65 to 0.67 mm (`calc.py`), and this number is in `motion.json`. The front edge of a pad gives up to 0.22 mm more than its rear edge. Sideways 50 N move the fingertip by about 1.7 mm. The play of the bearings comes on top. **Easy test on the real hand:** push 50 N on one tip and measure.
 
 The lip along the parting line and the rear door are not in the calculation. They make the real body a little stiffer.
 

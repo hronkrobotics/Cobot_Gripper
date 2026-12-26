@@ -45,10 +45,10 @@ The robot port has male pins, so the cable needs female sockets. If the gripper 
 <!-- numbers, written by make_geometry.py in software/host, do not edit -->
 | Enter | Rail, 62 mm fingers | Rail, 80 mm fingers | Rail, soft fingers | Link, 62 mm fingers | Link, 80 mm fingers | Link, soft fingers |
 |---|---|---|---|---|---|---|
-| Mass, kg | 1.40 | 1.43 | 1.37 | 1.27 | 1.30 | 1.24 |
+| Mass, kg | 1.40 | 1.43 | 1.37 | 1.28 | 1.31 | 1.26 |
 | Center of mass X, mm | 0 | 0 | 0 | 0 | 0 | 0 |
 | Center of mass Y, mm | 0 | 0 | 0 | -1 | -1 | -1 |
-| Center of mass Z, mm | 71 | 73 | 70 | 83 | 86 | 81 |
+| Center of mass Z, mm | 71 | 73 | 70 | 84 | 87 | 81 |
 | Tool center X, Y, mm | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
 | Tool center Rx, Ry, Rz | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
 
@@ -76,9 +76,9 @@ The CR3 manual allows 3 kg with the center of mass up to 80 mm in front of the f
 | Rail, 62 mm fingers | 71 mm | 0.80 kg | 0.10 kg |
 | Rail, 80 mm fingers | 73 mm | 0.70 kg | 0.05 kg |
 | Rail, soft fingers | 70 mm | 0.85 kg | 0.15 kg |
-| Link, 62 mm fingers | 83 mm | 0.55 kg | none |
-| Link, 80 mm fingers | 86 mm | 0.50 kg | none |
-| Link, soft fingers | 81 mm | 0.60 kg | none |
+| Link, 62 mm fingers | 84 mm | 0.55 kg | none |
+| Link, 80 mm fingers | 87 mm | 0.50 kg | none |
+| Link, soft fingers | 81 mm | 0.55 kg | none |
 
 This is a part held at the fingertips with the gripper level, the worst case. Calculated, not tried. Gripper and part together must stay below 3 kg in every position. Ask Dobot before you go to the limit.
 <!-- end of numbers -->

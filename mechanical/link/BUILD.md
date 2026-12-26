@@ -79,27 +79,27 @@ Plates, settings and printing order are on the page [Print the parts](../PRINT.m
 
 | Part | Pieces | Material | Nozzle | Time each | Grams each | Plate |
 |---|---|---|---|---|---|---|
-| [Back Shell](print/stl/Back_Shell.stl) | 1 | PET-CF | 0.4 | 5 h 46 | 89 | 1 |
-| [Front Shell](print/stl/Front_Shell.stl) | 1 | PET-CF | 0.4 | 4 h 42 | 80 | 2 |
-| [Inner Arm Right](print/stl/Inner_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 30 | 42 | 3 |
-| [Inner Arm Left](print/stl/Inner_Arm_Left.stl) | 1 | PET-CF | 0.4 | 2 h 30 | 42 | 4 |
-| [Outer Arm Right](print/stl/Outer_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 36 | 43 | 3 |
-| [Outer Arm Left](print/stl/Outer_Arm_Left.stl) | 1 | PET-CF | 0.4 | 2 h 36 | 42 | 4 |
-| [Hard Finger 62](print/stl/Hard_Finger_62.stl) | 2 | PET-CF | 0.4 | 2 h 06 | 38 | 2, 4 |
-| [Rear Door](print/stl/Rear_Door.stl) | 1 | PET-CF | 0.4 | 1 h 14 | 20 | 3 |
-| [Knuckle Seat](print/stl/Knuckle_Seat.stl) | 2 | PET-CF | 0.4 | 1 h 04 | 17 | 1, 3 |
-| [Spring Post](print/stl/Spring_Post.stl) | 2 | PET-CF | 0.4 | 41 min | 5.4 | 3, 4 |
-| [Spring Tube](print/stl/Spring_Tube.stl) | 2 | PET-CF | 0.4 | 44 min | 5.8 | 1, 2 |
-| [Centring Ring](print/stl/Centring_Ring.stl) | 1 | PET-CF | 0.4 | 8 min | 2.5 | 2 |
-| [Lever Cover Right](print/stl/Lever_Cover_Right.stl) | 1 | PET-CF | 0.4 | 17 min | 1.9 | 2 |
-| [Lever Cover Left](print/stl/Lever_Cover_Left.stl) | 1 | PET-CF | 0.4 | 17 min | 1.9 | 1 |
+| [Back Shell](print/stl/Back_Shell.stl) | 1 | PET-CF | 0.4 | 6 h 05 | 94 | 1 |
+| [Front Shell](print/stl/Front_Shell.stl) | 1 | PET-CF | 0.4 | 4 h 48 | 82 | 2 |
+| [Inner Arm Right](print/stl/Inner_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 46 | 47 | 4 |
+| [Inner Arm Left](print/stl/Inner_Arm_Left.stl) | 1 | PET-CF | 0.4 | 2 h 46 | 47 | 3 |
+| [Outer Arm Left](print/stl/Outer_Arm_Left.stl) | 1 | PET-CF | 0.4 | 2 h 38 | 43 | 3 |
+| [Outer Arm Right](print/stl/Outer_Arm_Right.stl) | 1 | PET-CF | 0.4 | 2 h 39 | 43 | 4 |
+| [Hard Finger 62](print/stl/Hard_Finger_62.stl) | 2 | PET-CF | 0.4 | 2 h 06 | 38 | 2 |
+| [Rear Door](print/stl/Rear_Door.stl) | 1 | PET-CF | 0.4 | 1 h 14 | 19 | 3 |
+| [Knuckle Seat](print/stl/Knuckle_Seat.stl) | 2 | PET-CF | 0.4 | 1 h 03 | 17 | 1, 4 |
+| [Spring Post](print/stl/Spring_Post.stl) | 2 | PET-CF | 0.4 | 47 min | 7.5 | 3, 4 |
+| [Spring Tube](print/stl/Spring_Tube.stl) | 2 | PET-CF | 0.4 | 44 min | 6.1 | 1, 4 |
+| [Centring Ring](print/stl/Centring_Ring.stl) | 1 | PET-CF | 0.4 | 8 min | 2.5 | 1 |
+| [Lever Cover Right](print/stl/Lever_Cover_Right.stl) | 1 | PET-CF | 0.4 | 18 min | 2.1 | 3 |
+| [Lever Cover Left](print/stl/Lever_Cover_Left.stl) | 1 | PET-CF | 0.4 | 18 min | 2.1 | 3 |
 | [TPU Pad 62](print/stl/TPU_Pad_62.stl) | 2 | TPU 95A | 0.4 | 35 min | 3.9 | 5 |
 | [Rim Guard](print/stl/Rim_Guard.stl) | 1 | TPU 95A | 0.4 | 20 min | 1.5 | 5 |
 | [USB Flap](print/stl/USB_Flap.stl) | 1 | TPU 95A | 0.4 | 13 min | 0.7 | 5 |
 | [Cable Grommet](print/stl/Cable_Grommet.stl) | 1 | TPU 95A | 0.4 | 11 min | 0.4 | 5 |
 | [Pin Cap](print/stl/Pin_Cap.stl) | 4 | TPU 95A | 0.4 | 9 min | 0.1 | 5 |
 
-All plates together: 31 h 28, 506 g. With all printers running, everything takes about 7 h 54, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
+All plates together: 32 h 40, 528 g. With all printers running, everything takes about 17 h 10, with 15 minutes for heating and changing per plate. [All plates](print/PLATES.md).
 
 ### Metal parts
 
@@ -110,8 +110,8 @@ How to order and measure them is on the page [Order the metal parts](../ORDER_ME
 | Cam Disc | 1 | Aluminum 7075-T6 | Hard anodized black, layer 0.05 +/-20 %, half of it grows outward | 89.4 x 89.4 x 11.2 | [STEP](drawings/cam_disc.step), [PDF](drawings/cam_disc.pdf), [DXF](drawings/cam_disc.dxf) | US$80 (40 to 200), list no. CU04 |
 | Robot Plate | 1 | Aluminum 6061-T6 | As machined, no coating | 70.4 x 58 x 8 | [STEP](drawings/robot_plate.step), [PDF](drawings/robot_plate.pdf), [DXF](drawings/robot_plate.dxf) | US$35 (18 to 80), list no. CU01 |
 | Motor Plate | 1 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | As cut, edges broken | 90.4 x 70.6 x 3 | [STEP](drawings/motor_plate.step), [PDF](drawings/motor_plate.pdf), [DXF](drawings/motor_plate.dxf) | US$14 (5 to 35), list no. CU06 |
-| Lever Plate Left | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | 91.24 x 18.72 x 4 | [STEP](drawings/lever_plate_left.step), [PDF](drawings/lever_plate_left.pdf), [DXF](drawings/lever_plate_left.dxf) | - |
-| Lever Plate Right | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | 91.24 x 18.72 x 4 | [STEP](drawings/lever_plate_right.step), [PDF](drawings/lever_plate_right.pdf), [DXF](drawings/lever_plate_right.dxf) | - |
+| Lever Plate Left | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | 91.24 x 18.72 x 4 | [STEP](drawings/lever_plate_left.step), [PDF](drawings/lever_plate_left.pdf), [DXF](drawings/lever_plate_left.dxf) | US$22 (12 to 40), list no. CU05 |
+| Lever Plate Right | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | 91.24 x 18.72 x 4 | [STEP](drawings/lever_plate_right.step), [PDF](drawings/lever_plate_right.pdf), [DXF](drawings/lever_plate_right.dxf) | US$22 (12 to 40), list no. CU05 |
 | Foot Strip | 4 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | Anodized black, or as cut | 23.8 x 9.4 x 3 | [STEP](drawings/foot_strip.step), [PDF](drawings/foot_strip.pdf), [DXF](drawings/foot_strip.dxf) | US$10 (4 to 24), list no. CU10 |
 
 ## Print these bench tools first
@@ -130,8 +130,9 @@ Print the [test coupon](../print_coupon/README.md) before these. They are small,
 
 | Tool | Pieces | Material | Time each | Grams each |
 |---|---|---|---|---|
-| [Cam Trial](bench/print/stl/Cam_Trial.stl) | 1 | PET-CF | 2 h 37 | 42 |
-| [Spring Block](bench/print/stl/Spring_Block.stl) | 1 | PET-CF | 1 h 19 | 18 |
+| [Cam Trial](bench/print/stl/Cam_Trial.stl) | 1 | PET-CF | 2 h 32 | 41 |
+| [Spring Block](bench/print/stl/Spring_Block.stl) | 1 | PET-CF | 5 h 02 | 70 |
+| [Hold Block](bench/print/stl/Hold_Block.stl) | 1 | PET-CF | 1 h 08 | 15 |
 | [Arm Jig](bench/print/stl/Arm_Jig.stl) | 1 | PET-CF | 1 h 22 | 20 |
 | [Pin Gauge](bench/print/stl/Pin_Gauge.stl) | 1 | PET-CF | 22 min | 6 |
 
@@ -162,7 +163,7 @@ These sizes are not published, or differ from maker to maker. Ten minutes with a
 
 | Measure | Good | If not |
 |---|---|---|
-| Depth of the threaded holes in the front ring of the motor, with a thin rod | 4.8 mm or more, 5.0 by the drawing of the maker. Put your screws through the motor plate later: they must stand out 0.1 mm less than this depth | Grind the tips of the screws. Under 4.5 mm: ask for help before you order the motor plate |
+| Depth of the threaded holes in the front ring of the motor, with a thin rod | 4.9 mm or more, 5.0 by the drawing of the maker. Put your screws through the motor plate later: they must stand out 0.1 mm less than this depth | Grind the tips of the screws. Under 4.5 mm: ask for help before you order the motor plate |
 | Turns of an M2.5 screw in these holes, by hand | 3.5 turns or more | The same. Only the last 1.6 mm have a thread |
 | Round recess in the turning disc of the motor | 15 mm | Tell the shop the real size for the round boss of the cam disc |
 | Depth of the M6 threads in the flange of your robot | 7.0 mm or more. CR3, UR3e and UR5e have 8 by their manuals | The screws go 6.3 mm in, a long one 6.9. An older UR5 (CB3) has only 6 mm: grind the four screws to 9.0 mm |
@@ -318,10 +319,10 @@ The outer arm of the same side: two pins, two bearings. The other side is its mi
 |---|---|---|---|
 | 1 | Inner Arm Right | 1 | printed, PET-CF, [file](print/stl/Inner_Arm_Right.stl) |
 | 2 | Inner Arm Left | 1 | printed, PET-CF, [file](print/stl/Inner_Arm_Left.stl) |
-| 3 | Outer Arm Right | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Right.stl) |
-| 4 | Outer Arm Left | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Left.stl) |
-| 5 | Lever Plate Left | 1 | made to order, [drawing](drawings/lever_plate_left.pdf) |
-| 6 | Lever Plate Right | 1 | made to order, [drawing](drawings/lever_plate_right.pdf) |
+| 3 | Outer Arm Left | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Left.stl) |
+| 4 | Outer Arm Right | 1 | printed, PET-CF, [file](print/stl/Outer_Arm_Right.stl) |
+| 5 | Lever Plate Left | 1 | made to order, [drawing](drawings/lever_plate_left.pdf), list no. CU05 |
+| 6 | Lever Plate Right | 1 | made to order, [drawing](drawings/lever_plate_right.pdf), list no. CU05 |
 | 7 | Pin 8 x 24 | 6 | [JLCMC BACA-M1G1-D8-L24](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP03 |
 | 8 | Pin 8 x 12 | 2 | [JLCMC BACA-M1G1-D8-L12](https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance), list no. SP04 |
 | 9 | Ball bearing 695, 5 x 13 x 4 | 8 | [AliExpress 1005008537901204](https://www.aliexpress.com/item/1005008537901204.html), list no. SP25 |
@@ -620,7 +621,7 @@ The door from inside, with its two inserts and the tongue at the top:
 
 ## Step 12: Metal cam, first spring
 
-About 120 minutes.
+About 180 minutes.
 
 ![Step 12](guide/step_12.jpg)
 
