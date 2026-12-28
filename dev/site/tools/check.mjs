@@ -53,6 +53,9 @@ async function pages() {
 }
 
 async function reader() {
+  for (const width of [1920, 2560]) await open("index.html", { width, height: 900 }, async (p, at) => {
+    if (!(await p.run(`document.querySelector(".strip video:last-child").getBoundingClientRect().right >= document.documentElement.clientWidth - 1`))) bad(at, "the row of clips ends before the edge of the screen", "The clips have to grow: flex in .strip video, css/site.css.");
+  });
   for (const width of [390, 1280]) await open("index.html", { width, height: 900 }, async (p, at) => {
     const plays = () => p.run(`[...document.querySelectorAll(".strip video")].filter((v) => !v.paused).length`);
     await wait(1500); if (!(await plays())) bad(at, "no film in the row plays", "See js/page.js, \"A film plays while it is on the screen\".");

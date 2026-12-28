@@ -69,7 +69,7 @@ figcaption { margin-top: var(--near); }
 /* the row of clips, the grey abstract, the grey end */
 .strip-box { position: relative; }
 .strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-.strip video { flex: none; width: 18.75rem; height: 12.5rem; object-fit: cover; border-radius: 0; scroll-snap-align: start; }
+.strip video { flex: 1 0 18.75rem; width: 18.75rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; scroll-snap-align: start; }
 .strip-stop { position: absolute; right: var(--near); bottom: var(--near); }
 .abstract { padding: var(--gap) 0; background: var(--pale); }
 .abstract h2 { text-align: center; }
