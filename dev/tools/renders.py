@@ -6,7 +6,8 @@
 
 render_link, render_rail                    three quarter view, half open (70 mm)
 render_link_exploded, render_rail_exploded  every part moved away along the axis it goes in, seen without perspective
-Written to dev/site/img/<name>.webp on a light background, the exploded views also to docs/report/fig/<name>.png on white, 2400 pixels wide.
+Written to dev/site/img/<name>.webp on a light background. The exploded views go to docs/report/fig/<name>.png on white, 2400 pixels wide:
+the website shows them as a 3D view.
 The pictures with a robot, a bin or a tray come from the simulation: dev/tools/hero_film.py stills
 Needs the Python of the CAD kit, Pillow and BPY_PYTHON (see mechanical/cadkit/photo.py)."""
 import fnmatch
@@ -130,7 +131,7 @@ def main(argv):
         if 'rules' in PICTURES[n]:
             os.makedirs(FIG, exist_ok=True)
             Image.alpha_composite(Image.new('RGBA', im.size, (255, 255, 255, 255)), im).convert('RGB').save(os.path.join(FIG, n + '.png'), optimize=True)
-            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+            continue
         webp(Image.alpha_composite(Image.new('RGBA', im.size, (*LIGHT, 255)), im).convert('RGB'), n)
     return 0
 

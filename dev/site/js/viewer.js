@@ -7,7 +7,7 @@ const dot = (s) => (/[.?]$/.test(s) ? s : s + "."), VIEW = [58, 17], KEY = "olga
 
 export async function mountBuild(root) {
   style();
-  const $ = (s) => root.querySelector(s), ask = new URLSearchParams(location.search), calm = matchMedia("(prefers-reduced-motion: reduce)"), dark = matchMedia("(prefers-color-scheme: dark)"), conf = await load("data/config.json");
+  const $ = (s) => root.querySelector(s), ask = new URLSearchParams(location.search), calm = matchMedia("(prefers-reduced-motion: reduce)"), conf = await load("data/config.json");
   let done = {}; try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {} };
   const S = { hand: HANDS.includes(ask.get("hand")) ? ask.get("hand") : done.hand || "link", step: 0, open: 70, part: null };
@@ -15,8 +15,8 @@ export async function mountBuild(root) {
   const ofHand = () => (done[S.hand] ??= { done: [], at: 0 });
 
   // ---- words
-  const button = (text, on, a = {}) => el("button", { type: "button", ...a, onclick: on }, text);
-  const stage = $(".b3d-stage"), wait = $(".viewer-status"), panel = $(".b3d-panel"), dots = $(".b3d-dots"), open = $("#b3d-open"), out = $(".b3d-mm");
+  const button = (text, on, a = {}) => el("button", { type: "button", class: "small", ...a, onclick: on }, text);
+  const stage = $(".b3d-stage"), wait = $(".wait"), panel = $(".b3d-panel"), dots = $(".b3d-dots"), open = $("#b3d-open"), out = $(".b3d-mm");
   function stepParts(n) { const by = new Map(), order = D.steps[n - 1].list; for (const [p, , s] of D.items) if (s === n) by.set(p, (by.get(p) || 0) + 1); return [...by].sort(([a], [b]) => order.indexOf(D.parts[a].id) - order.indexOf(D.parts[b].id)); }      // the order of the numbers in the pictures
   // "dev/tests/protocols/1.md" in a text becomes a link to the file
   const words = (t) => t.split(/((?:[\w-]+\/)+[\w.-]+\.md)/).map((q, i) => (i % 2 ? el("a", { href: `${conf.repo}/blob/${conf.branch}/${q}`, target: "_blank", rel: "noopener" }, q) : q));
@@ -32,29 +32,29 @@ export async function mountBuild(root) {
   function write() {
     const n = D.steps.length, s = D.steps[S.step - 1], me = ofHand(), name = conf[S.hand].name;
     root.dataset.hand = S.hand; for (const e of root.querySelectorAll("[data-hand]")) e.tagName === "BUTTON" ? e.setAttribute("aria-pressed", String(e.dataset.hand === S.hand)) : (e.hidden = e.dataset.hand !== S.hand);
-    dots.replaceChildren(...D.steps.map((q, i) => el("li", {}, button(me.done.includes(i + 1) ? "\u2713" : String(i + 1), () => go(i + 1), { "aria-current": i + 1 === S.step ? "step" : null, class: me.done.includes(i + 1) ? "is-done" : null, title: q.title, "aria-label": `Step ${i + 1}: ${q.title}${me.done.includes(i + 1) ? ", done" : ""}` }))));
+    dots.replaceChildren(...D.steps.map((q, i) => el("li", {}, button(me.done.includes(i + 1) ? "\u2713" : String(i + 1), () => go(i + 1), { "aria-current": i + 1 === S.step ? "step" : null, class: me.done.includes(i + 1) ? "small is-done" : "small", title: q.title, "aria-label": `Step ${i + 1}: ${q.title}${me.done.includes(i + 1) ? ", done" : ""}` }))));
     const next = me.done.length ? Math.min(n, Math.max(...me.done) + 1) : 1, left = D.steps.reduce((t, q, i) => t + (me.done.includes(i + 1) ? 0 : q.minutes || 0), 0);
     if (!s) panel.replaceChildren(
-      el("p", { class: "b3d-count" }, me.done.length ? `${me.done.length} of ${n} steps done` : `${n} steps`), el("h2", {}, `Build ${name}`),
+      el("p", {}, me.done.length ? `${me.done.length} of ${n} steps done` : `${n} steps`), el("h2", {}, `Build ${name}`),
       el("p", {}, "Go through the steps one by one. The model shows where every new part goes, new parts are colored. Your progress stays in this browser."),
       el("ol", { class: "b3d-index" }, ...D.steps.map((q, i) => el("li", { class: me.done.includes(i + 1) ? "is-done" : null }, button(q.title, () => go(i + 1)), el("small", {}, q.minutes ? `${q.minutes} min` : "")))),
-      el("p", { class: "b3d-go" }, button(me.done.length ? `Go on with step ${next}` : "Start with step 1", () => go(next), { class: "button primary" }), me.done.length ? button("Start over", () => { done[S.hand] = { done: [], at: 0 }; keep(); write(); }, { class: "button secondary" }) : ""));
+      el("p", { class: "b3d-go" }, button(me.done.length ? `Go on with step ${next}` : "Start with step 1", () => go(next), { class: "button" }), me.done.length ? button("Start over", () => { done[S.hand] = { done: [], at: 0 }; keep(); write(); }) : ""));
     else {
       const ok = me.done.includes(S.step);
       panel.replaceChildren(
-        el("p", { class: "b3d-count" }, `Step ${S.step} of ${n}${s.minutes ? `, about ${s.minutes} minutes` : ""}`), el("h2", { tabindex: "-1" }, s.title),
+        el("p", {}, `Step ${S.step} of ${n}${s.minutes ? `, about ${s.minutes} minutes` : ""}`), el("h2", { tabindex: "-1" }, s.title),
         s.warn ? el("div", { class: "b3d-warn" }, el("strong", {}, "Careful"), el("p", {}, ...words(s.warn))) : "", parts(S.step),
         s.tools?.length ? el("details", { class: "b3d-parts" }, el("summary", {}, `Tools for this step (${s.tools.length})`), el("ul", { class: "is-plain" }, ...s.tools.map((t) => el("li", {}, t)))) : "",
-        s.torque ? el("p", { class: "b3d-torque" }, el("strong", {}, "How tight: "), dot(s.torque)) : "",
-        el("ol", { class: "b3d-do" }, ...s.do.map((t) => /^Part [a-z], .*:$/.test(t) ? el("li", { class: "is-part" }, t.slice(0, -1)) : el("li", {}, ...words(t)))), s.check ? el("p", { class: "b3d-check" }, el("strong", {}, "Good when: "), ...words(dot(s.check))) : "",
-        el("p", { class: "b3d-go" }, button(ok ? (S.step === n ? "Done" : "Next step") : S.step === n ? "Finish" : "Done, next step", () => { if (!ok) { me.done.push(S.step); keep(); } go(S.step === n ? 0 : S.step + 1, true); }, { class: "button primary" }), button("Back", () => go(S.step - 1, true), { class: "button secondary" }), ok ? button("Not done yet", () => { me.done = me.done.filter((q) => q !== S.step); keep(); write(); }, { class: "b3d-undo" }) : ""),
+        s.torque ? el("p", {}, el("strong", {}, "How tight: "), dot(s.torque)) : "",
+        el("ol", { class: "b3d-do" }, ...s.do.map((t) => /^Part [a-z], .*:$/.test(t) ? el("li", { class: "is-part" }, t.slice(0, -1)) : el("li", {}, ...words(t)))), s.check ? el("p", {}, el("strong", {}, "Good when: "), ...words(dot(s.check))) : "",
+        el("p", { class: "b3d-go" }, button(ok ? (S.step === n ? "Done" : "Next step") : S.step === n ? "Finish" : "Done, next step", () => { if (!ok) { me.done.push(S.step); keep(); } go(S.step === n ? 0 : S.step + 1, true); }, { class: "button" }), button("Back", () => go(S.step - 1, true)), ok ? button("Not done yet", () => { me.done = me.done.filter((q) => q !== S.step); keep(); write(); }) : ""),
         s.pics.length ? pictures(s) : "");
     }
     wait.textContent = T3 ? "" : wait.textContent; mm();
     if (!T3 && root.classList.contains("is-still")) flat();
   }
   const mm = () => { open.value = S.open; out.textContent = `${Math.round(S.open)} mm`; };
-  function flat() { const s = D.steps[S.step - 1], f = s?.pics[0]?.[0]; let i = stage.querySelector("img"); if (!i) stage.prepend((i = el("img", { class: "x3d-still" }))); i.src = at(f ? `img/steps/${f}` : `img/exploded_${S.hand}.webp`); i.alt = s ? `Step ${s.n}: ${s.title}` : `All parts of ${conf[S.hand].name}`; }
+  function flat() { const s = D.steps[S.step - 1], f = s?.pics[0]?.[0]; let i = stage.querySelector("img"); if (!i) stage.prepend((i = el("img"))); i.src = at(f ? `img/steps/${f}` : `img/exploded_${S.hand}.webp`); i.alt = s ? `Step ${s.n}: ${s.title}` : `All parts of ${conf[S.hand].name}`; }
   function pick(i) { S.part = i; panel.querySelectorAll("[data-i]").forEach((b) => { const on = +b.dataset.i === i; b.setAttribute("aria-pressed", String(on)); b.nextElementSibling.hidden = !on; }); T3?.paint(); }
   function go(n, scroll) {
     const old = S.step; S.step = clamp(n, 0, D.steps.length); S.part = null; const s = D.steps[S.step - 1]; S.open = s ? s.open ?? S.open : 70; ofHand().at = S.step; done.hand = S.hand; keep();
@@ -83,8 +83,8 @@ export async function mountBuild(root) {
     const fresh = new T.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 }), chosen = new T.MeshStandardMaterial({ roughness: 0.4, metalness: 0.05 }), ghosts = new Map(), made = {};
     let M = null, now = 70, move = null, fly = null, asked = false, near = true;
     function looks() {
-      gl.toneMappingExposure = dark.matches ? 1.12 : 1; sc.environmentIntensity = dark.matches ? 0.8 : 0.85; fresh.color.set(css("--x3d-hot")); chosen.color.set(css("--x3d-pick"));
-      for (const m of Object.values(made)) tint(m, dark.matches); for (const [m, g] of ghosts) g.color.copy(m.color); wake();
+      gl.toneMappingExposure = 1; sc.environmentIntensity = 0.85; fresh.color.set(css("--hand-link")); chosen.color.set(css("--link"));
+      for (const m of Object.values(made)) tint(m); for (const [m, g] of ghosts) g.color.copy(m.color); wake();
     }
     const ghost = (m) => { if (!ghosts.has(m)) { const g = m.clone(); g.transparent = true; g.opacity = 0.16; g.depthWrite = false; ghosts.set(m, g); } return ghosts.get(m); };
     function paint() {
@@ -110,7 +110,7 @@ export async function mountBuild(root) {
       pose(M, now); if (place(t)) busy = true; if (fly) { flying(t); busy = true; } if (orbit.update()) busy = true;
       sun.target.position.copy(orbit.target); sun.position.copy(cam.position).sub(orbit.target).normalize().add(tmp.set(-0.45, 1.1, 0.1)).multiplyScalar(500).add(orbit.target); gl.render(sc, cam); if (busy) wake();
     }
-    orbit.addEventListener("start", () => { fly = null; }); orbit.addEventListener("change", wake); dark.addEventListener("change", looks); document.addEventListener("visibilitychange", wake);
+    orbit.addEventListener("start", () => { fly = null; }); orbit.addEventListener("change", wake); document.addEventListener("visibilitychange", wake);
     new IntersectionObserver((e) => { near = e.at(-1).isIntersecting; wake(); }, { rootMargin: "50px" }).observe(stage);
     new ResizeObserver(() => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; const was = cam.aspect; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (M && Math.abs(was - cam.aspect) > 0.02) look(false); wake(); }).observe(stage);
     cv.addEventListener("keydown", (e) => { const k = { ArrowLeft: () => turn(-10), ArrowRight: () => turn(10), ArrowUp: () => turn(0, 8), ArrowDown: () => turn(0, -8), "+": () => zoom(1 / 1.15), "=": () => zoom(1 / 1.15), "-": () => zoom(1.15) }[e.key]; if (k && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); k(); } });

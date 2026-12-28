@@ -294,4 +294,4 @@ def flowchart(lines: list[str]) -> str:
             seen.add(edge[1])
             edge = next((e for e in left if e[0] == edge[1] and e[1] not in seen), None)
         rows.append(f'<div class="flow-row">{"".join(row)}</div>')
-    return f'<div class="diagram">{"".join(rows)}</div>'
+    return f'<div>{"".join(rows)}</div>'

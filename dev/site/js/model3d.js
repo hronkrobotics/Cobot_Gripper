@@ -59,11 +59,11 @@ export function pose(m, open) {
     if (p.deg) o.quaternion.copy(p.turn.setFromAxisAngle(p.axis, (curve(p.deg, t) * Math.PI) / 180)).multiply(p.q0);
   }
 }
-/** dark plastic gets a little lighter, so that its shape can be read on both backgrounds */
-export function tint(m, dark) {
+/** dark plastic gets a little lighter, so that its shape can be read */
+export function tint(m) {
   for (const [mat, base] of m.mats) {
     const q = { h: 0, s: 0, l: 0 }; base.getHSL(q); mat.color.copy(base);
-    if (q.l < 0.06) mat.color.setHSL(q.h, q.s * 0.6, (dark ? 0.055 : 0.022) + q.l * 0.6);
+    if (q.l < 0.06) mat.color.setHSL(q.h, q.s * 0.6, 0.022 + q.l * 0.6);
     mat.roughness = mat.metalness > 0.3 ? 0.34 : 0.55;
   }
 }

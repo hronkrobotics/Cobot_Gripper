@@ -74,28 +74,27 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
   if (typeof host === "string") host = document.querySelector(host);
   style();
   const S = { hand: HANDS.includes(hand) ? hand : "link", k: 0, open: OPEN, hot: null, pin: null, touched: false, play: true, az: 0, el: 0, zoom: 1 };
-  const calm = matchMedia("(prefers-reduced-motion: reduce)"), dark = matchMedia("(prefers-color-scheme: dark)"), conf = await load("data/config.json").catch(() => ({ link: { name: "OLGA Link" }, rail: { name: "OLGA Rail" }, repo: "", branch: "main" }));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), conf = await load("data/config.json").catch(() => ({ link: { name: "OLGA Link" }, rail: { name: "OLGA Rail" }, repo: "", branch: "main" }));
   let D, T3 = null;                                         // data of the hand, the 3D scene
   if (calm.matches) { S.play = false; S.k = 1; }
 
   // ---- the page around it
-  const b = (text, on, a = {}) => el("button", { type: "button", ...a, onclick: on }, text);
-  const pick = Object.fromEntries(HANDS.map((h) => [h, b(conf[h].name, () => show(h))]));
-  const still = el("img", { class: "x3d-still", alt: "", hidden: true }), wait = el("div", { class: "viewer-status", role: "status" }, "Loading the 3D model"), names = el("div", { class: "x3d-names", "aria-hidden": "true" }), card = el("div", { class: "x3d-card", hidden: true });
+  const b = (text, on, a = {}) => el("button", { type: "button", class: "small", ...a, onclick: on }, text);
+  const pick = Object.fromEntries(HANDS.map((h) => [h, b(conf[h].name, () => show(h), { class: null })]));
+  const still = el("img", { alt: "", hidden: true }), wait = el("div", { class: "wait", role: "status" }, "Loading the 3D model"), names = el("div", { class: "x3d-names", "aria-hidden": "true" }), card = el("div", { class: "x3d-card", hidden: true });
   const NSV = "http://www.w3.org/2000/svg", lines = document.createElementNS(NSV, "svg"); lines.setAttribute("class", "x3d-lines"); lines.setAttribute("aria-hidden", "true");
-  const stage = el("div", { class: "viewer x3d-stage" }, still, lines, names, wait), playB = b("Pause", () => { S.touched = true; S.play ? stop() : start(); }), slider = el("input", { type: "range", min: 0, max: 100, value: S.k * 100, step: 1, "aria-label": "From assembled to exploded" });
-  const go = el("a", { class: "button primary" }), list = el("div", { class: "x3d-list" }), sum = el("summary");
-  const tools = el("div", { class: "x3d-tools" }, el("label", { class: "x3d-slide" }, el("span", {}, "Assembled"), slider, el("span", {}, "Exploded")), el("div", { class: "x3d-keys" }, playB, b("Reset view", home)));
-  host.classList.add("x3d"); host.replaceChildren(el("div", { class: "x3d-bar" }, el("div", { class: "segmented", role: "group", "aria-label": "Which hand" }, pick.link, pick.rail), go), el("div", { class: "x3d-wrap" }, stage, card), tools, el("details", { class: "x3d-all" }, sum, list));
+  const stage = el("div", { class: "stage" }, still, lines, names, wait), playB = b("Pause", () => { S.touched = true; S.play ? stop() : start(); }), slider = el("input", { type: "range", min: 0, max: 100, value: S.k * 100, step: 1, "aria-label": "From assembled to exploded" });
+  const go = el("a"), list = el("div", { class: "x3d-list" }), sum = el("summary");
+  const tools = el("div", { class: "x3d-tools" }, el("label", {}, el("span", {}, "Assembled"), slider, el("span", {}, "Exploded")), playB, b("Reset view", home), go);
+  host.classList.add("x3d"); host.replaceChildren(el("div", { class: "tab-list", role: "group", "aria-label": "Which hand" }, pick.link, pick.rail), el("div", { class: "x3d-wrap" }, stage, card), tools, el("details", {}, sum, list));
   slider.addEventListener("input", () => { stop(); S.k = slider.value / 100; S.open = OPEN; T3?.wake(); });
 
   // ---- card and list
   const same = (i) => D.parts.map((p, k) => [p, k]).filter(([p]) => p.sig === D.parts[i].sig).map(([, k]) => k);       // left and right are one kind
   function fill(i) {
     const p = D.parts[i], n = same(i).reduce((s, k) => s + D.parts[k].n, 0), cost = price(p, n), to = links(conf, p);
-    card.replaceChildren(S.pin === i ? b("\u00d7", () => choose(null), { class: "x3d-close", "aria-label": "Close" }) : "", el("strong", {}, plain(p)), el("p", {}, p.does),
-      el("p", { class: "x3d-facts" }, `${n === 1 ? "One" : n} in the hand. ${how(p)}, ${grams(p)}${n > 1 ? " each" : ""}.${cost ? " " + cost + "." : ""}`), to.length ? el("p", { class: "x3d-links" }, ...to) : "");
-    card.classList.toggle("is-pinned", S.pin === i);
+    card.replaceChildren(S.pin === i ? b("\u00d7", () => choose(null), { class: "small x3d-close", "aria-label": "Close" }) : "", el("strong", {}, plain(p)), el("p", {}, p.does),
+      el("p", {}, `${n === 1 ? "One" : n} in the hand. ${how(p)}, ${grams(p)}${n > 1 ? " each" : ""}.${cost ? " " + cost + "." : ""}`), to.length ? el("p", { class: "x3d-links" }, ...to) : "");
   }
   function mark() { // S.pin: clicked or chosen in the list, S.hot: under the mouse
     const i = S.hot ?? S.pin; card.hidden = i == null; if (i != null) fill(i);
@@ -129,7 +128,7 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
   }
   function home() { S.pin = S.hot = null; mark(); T3?.home(); }
 
-  const first = () => (stage.clientWidth && stage.clientWidth < 640 ? PHONE : VIEW)[S.hand], stillShow = () => { still.src = at(`img/exploded_${S.hand}${dark.matches ? "_dark" : ""}.webp`); };
+  const first = () => (stage.clientWidth && stage.clientWidth < 640 ? PHONE : VIEW)[S.hand], stillShow = () => { still.src = at(`img/exploded_${S.hand}.webp`); };
 
   async function show(h) {
     S.hand = h; S.pin = S.hot = null; for (const k of HANDS) pick[k].setAttribute("aria-pressed", String(k === h)); host.dataset.hand = h;
@@ -162,13 +161,13 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
     let M = null, asked = false, near = true, last = 0, glide = null, W = 1, H = 1, spin = [0, 0];
 
     function looks() {
-      gl.toneMappingExposure = dark.matches ? 1.15 : 1.05; sc.environmentIntensity = dark.matches ? 0.75 : 0.85;
-      hot.color.set(css("--x3d-hot") || "#e0541b"); hot.emissive.copy(hot.color).multiplyScalar(0.12);
-      for (const m of Object.values(models)) { tint(m, dark.matches); m.trail.material.color.set(css("--x3d-trail") || "#94a3b8"); }
-      for (const [mat, g] of ghosts) { g.color.copy(mat.color); g.opacity = dark.matches ? 0.2 : 0.13; }
+      gl.toneMappingExposure = 1.05; sc.environmentIntensity = 0.85;
+      hot.color.set(css("--hand-link")); hot.emissive.copy(hot.color).multiplyScalar(0.12);
+      for (const m of Object.values(models)) { tint(m); m.trail.material.color.set(css("--line")); }
+      for (const [mat, g] of ghosts) g.color.copy(mat.color);
       wake();
     }
-    const ghost = (m) => { if (!ghosts.has(m)) { const g = m.clone(); g.transparent = true; g.opacity = dark.matches ? 0.2 : 0.13; g.depthWrite = false; ghosts.set(m, g); } return ghosts.get(m); };
+    const ghost = (m) => { if (!ghosts.has(m)) { const g = m.clone(); g.transparent = true; g.opacity = 0.13; g.depthWrite = false; ghosts.set(m, g); } return ghosts.get(m); };
     async function model(h) {
       if (models[h]) return models[h];
       const m = await loadModel(T, h), d = m.d, top = m.top;
@@ -234,7 +233,7 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
       if (busy) wake(); else last = 0;
     }
     new IntersectionObserver((e) => { near = e.at(-1).isIntersecting; last = 0; wake(); }).observe(stage);
-    document.addEventListener("visibilitychange", () => { last = 0; wake(); }); dark.addEventListener("change", () => { looks(); });
+    document.addEventListener("visibilitychange", () => { last = 0; wake(); });
     new ResizeObserver(() => { const was = small(); W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; gl.setSize(W, H, false); lines.setAttribute("viewBox", `0 0 ${W} ${H}`); if (M) { if (small() !== was) nameTags(); else for (const t of tags) t.w = t.e.offsetWidth; frame(); wake(); } }).observe(stage);
 
     // ---- mouse, finger, keys

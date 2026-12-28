@@ -10,21 +10,29 @@ python dev/site/build.py --serve
 
 Then open http://127.0.0.1:8010. You need Python 3.11 or newer, no packages. A double click on `index.html` is not enough: the numbers and the docs are filled in by `build.py`.
 
-`build.py` writes the finished site to `dev/site/_site`. Git ignores that folder. The script stops when a number has an unknown name, a link leads nowhere or a private word is on a page. With `--check` it also fails when a picture, the film, a report or a file on GitHub that a page links to is missing. Private words come from the list in the environment variable `OLGA_PRIVATE_PATTERNS`, the same one as for `dev/tools/check_repo.py`.
+`build.py` writes the finished site to `dev/site/_site`. Git ignores that folder. The script stops when a number has an unknown name, a link leads nowhere, a page breaks a rule of `rules.py` or a private word is on a page. With `--check` it also fails when a picture, the film, a report or a file on GitHub that a page links to is missing. Private words come from the list in the environment variable `OLGA_PRIVATE_PATTERNS`, the same one as for `dev/tools/check_repo.py`.
 
 ## What to change where
 
 | To change | Edit |
 |---|---|
-| Front page | `index.html`, `js/page.js` |
+| Front page | `index.html`, `js/page.js`. The clips in the row on top come from `tools/clips.py` |
 | Build guide in 3D | `build.html` and its scripts in `js/`. The texts of the steps are in `mechanical/link/steps.json` and `mechanical/rail/steps.json` |
 | Charts | `results.html`. The data come from `python dev/tools/results.py` |
 | A document | the `.md` file itself. `build.py` makes a page from it |
 | Which documents are shown, and their order | the list `DOCS` in `build.py` |
 | Look of the document pages | `docs.html`, `js/docs.js` |
-| Colors, type, spacing | top of `css/site.css`, light first, dark below |
-| Header and footer | the same lines in all pages. `build.py` compares them |
+| Colors, type, spacing | the names at the top of `css/site.css` |
+| Links under the title, end of the page | `MENU` and `FOOTER` in `build.py` |
 | Address, server settings | `wrangler.jsonc`, and `ADDRESS` in `build.py` |
+
+## Look
+
+The pages are plain on purpose, like the page of a research paper: one white column, a title, short text beside pictures and films. The model is the [GELLO page](https://wuphilipp.github.io/gello_site/).
+
+- `rules.py` knows the rules: colors, sizes and distances only by their names, no shadows, no gradients, no class or picture without a use, plain words. Every message says where, what, and how to correct it.
+- `node dev/site/tools/check.mjs` opens every page in a real browser at three widths, plays the films, takes the hand apart, goes through build steps and reads the charts.
+- `node dev/site/tools/check.mjs look` compares the pages with the pictures in `look/`. A new look has to be accepted by a person, with `--accept`.
 
 ## Numbers
 
@@ -80,7 +88,8 @@ A step without a text shows the names of its new parts. The exporter prints a li
 
 ```
 python dev/site/build.py --check
-cd site
+node dev/site/tools/check.mjs
+cd dev/site
 npx wrangler deploy
 ```
 

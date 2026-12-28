@@ -6,7 +6,7 @@
     python dev/site/build.py --serve --port 9000
 
 A page writes a number as {{link.mass_kg}}. It comes from dev/site/data/facts.json (the value whose "from" is mass_kg)
-or, when it is not there, from dev/tools/numbers.json. An unknown name stops the build.
+or, when it is not there, from dev/tools/numbers.json. An unknown name stops the build. So does a page that breaks a rule of rules.py.
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import rules
 from render_md import Renderer
 
 SITE = Path(__file__).resolve().parent
@@ -35,7 +36,7 @@ OUT = SITE / "_site"
 ADDRESS = "https://olga.hronk.ca/"
 GITHUB = "https://github.com/hronkrobotics/Cobot_Gripper"
 PAGES = ("index.html", "build.html", "docs.html", "results.html", "404.html")
-FOLDERS = ("css", "js", "img", "video", "models", "data", "vendor")
+FOLDERS = ("css", "js", "fonts", "img", "video", "models", "data", "vendor")
 SKIP = ("three.entry.js", "meshopt_encoder.mjs", "meshopt_simplifier.mjs", "stills", ".*", "_*")
 REPORTS = ("docs/report/OLGA_report.pdf", "docs/report/OLGA_data_book.pdf")
 STAND_IN_FILM = REPO / "dev/simulation/mujoco/results/link/media/picking.mp4"
@@ -78,6 +79,10 @@ MORE_DOCS = (
     ("Test sheets", f"{GITHUB}/tree/main/dev/tests/protocols"),
     ("Everything on GitHub", GITHUB),
 )
+
+# The row of links under the title, and the end of every page.
+MENU = (("", "OLGA"), ("build.html", "Build guide"), ("docs.html", "Docs"), ("results.html", "Results"), (GITHUB, "Code"))
+FOOTER = f'<footer><div class="column"><p>OLGA is open source under the MIT license. Print it, change it, share it. <a href="{GITHUB}">Code and files</a></p></div></footer>'
 
 # Words that must never be on the site: folders of a private computer, mail addresses, and the private list of the author
 # (the same file that dev/tools/check_repo.py reads: name, tab, regular expression. It is never in the repository).
@@ -134,6 +139,28 @@ def numbers() -> dict[str, str]:
         if found[f"{hand}.cost_all_cad"] != total:
             missing.append(f"the price of {hand} is {found[f'{hand}.cost_all_cad']}, the parts list says {total}. Run dev/tools/text_numbers.py")
     return found
+
+
+def menu(page: str) -> str:
+    root = "/" if page == "404.html" else ""            # the error page can turn up in any folder
+    here = lambda address: ' aria-current="page"' if address == page else ""
+    return '<nav class="links" aria-label="Pages">' + "".join(f'<a href="{address if "://" in address else (root + address) or "./"}"{here(address)}>{title}</a>' for address, title in MENU) + "</nav>"
+
+
+UNIT = re.compile(r"(?<=\d) (?=(?:%|°C|mm|cm|m|N|MPa|kg|g|s|V|A|W|Hz|kHz|hours|minutes|steps|times)(?![\w/]))")
+
+
+def tight(page: str) -> str:
+    """A number and its unit stay on one line. Commands and scripts are left alone."""
+    parts, still = [], 0
+    for part in re.split(r"(<[^>]*>)", page):
+        if part.startswith("<"):
+            if found := re.match(r"<(/?)(?:pre|code|script|style|title)\b", part):
+                still += -1 if found[1] else 1
+        elif not still:
+            part = UNIT.sub("\u00a0", part)
+        parts.append(part)
+    return "".join(parts)
 
 
 def fill(text: str, values: dict[str, str], where: str) -> str:
@@ -228,24 +255,27 @@ def build_docs(shell: str) -> None:
 
         page = Renderer(link, picture).page(read(REPO / file))
 
-        menu, group = "", None
+        heading = re.search(r"<h1\b[^>]*>.*?</h1>", page.html, flags=re.S)       # the title of the document moves to the top of the page
+        head, article = (heading[0], page.html.replace(heading[0], "", 1)) if heading else (f"<h1>{html.escape(title)}</h1>", page.html)
+
+        listed, group = "", None
         for g, n, t, _ in DOCS:
             if g != group:
-                menu += ("</ul>" if group else "") + f"<h2>{g}</h2><ul>"
+                listed += ("</ul>" if group else "") + f"<h2>{g}</h2><ul>"
                 group = g
-            menu += f'<li><a href="{n}.html"{" aria-current=" + chr(34) + "page" + chr(34) if n == name else ""}>{html.escape(t)}</a></li>'
-        menu += "</ul><h2>More</h2><ul>" + "".join(f'<li><a href="{a}">{t}</a></li>' for t, a in MORE_DOCS) + "</ul>"
+            listed += f'<li><a href="{n}.html"{" aria-current=" + chr(34) + "page" + chr(34) if n == name else ""}>{html.escape(t)}</a></li>'
+        listed += "</ul><h2>More</h2><ul>" + "".join(f'<li><a href="{a}">{t}</a></li>' for t, a in MORE_DOCS) + "</ul>"
 
         heads = [h for h in page.headings if h[0] in (2, 3)]
         if len(heads) > 24:
             heads = [h for h in heads if h[0] == 2]
-        toc = "<h2>On this page</h2><ul>" + "".join(f'<li><a class="depth-{n}" href="#{a}">{html.escape(t)}</a></li>' for n, a, t in heads) + "</ul>" if len(heads) > 1 else ""
+        toc = "<details><summary>On this page</summary><ul>" + "".join(f'<li><a href="#{a}">{html.escape(t)}</a></li>' for _, a, t in heads) + "</ul></details>" if len(heads) > 1 else ""
 
-        after = f'<p class="edit-link"><a href="{GITHUB}/blob/main/{file}">This page on GitHub</a>'
+        after = f'<p><a href="{GITHUB}/blob/main/{file}">This page on GitHub</a>'
         if index + 1 < len(DOCS):
             after += f' · Next: <a href="{DOCS[index + 1][1]}.html">{html.escape(DOCS[index + 1][2])}</a>'
-        text = shell.replace("<!-- docs:title -->", html.escape(title)).replace("<!-- docs:menu -->", menu).replace("<!-- docs:toc -->", toc)
-        text = text.replace("<!-- docs:article -->", page.html + after + "</p>").replace(f"{ADDRESS}docs.html", f"{ADDRESS}docs/{name}.html")
+        text = shell.replace("<!-- docs:title -->", html.escape(title)).replace("<!-- docs:head -->", head).replace("<!-- docs:menu -->", listed).replace("<!-- docs:toc -->", toc)
+        text = text.replace("<!-- docs:article -->", article + after + "</p>").replace(f"{ADDRESS}docs.html", f"{ADDRESS}docs/{name}.html")
         write(OUT / f"docs/{name}.html", text)
 
 
@@ -322,17 +352,6 @@ def check_private() -> None:
             problems.append(f"{name}: private word {m[0]!r}")
 
 
-def check_frame() -> None:
-    """Header and footer must be the same on every page."""
-    def frame(name: str) -> str:
-        text = read(SITE / name)
-        return re.sub(r' aria-current="page"', "", "".join(re.findall(r"<(?:header|footer) class=\"site-.*?</(?:header|footer)>", text, flags=re.S)))
-
-    for name in PAGES[1:]:
-        if name != "404.html" and (SITE / name).exists() and frame(name) != frame("index.html"):
-            problems.append(f"{name}: header or footer is not the same as in index.html")
-
-
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -348,7 +367,7 @@ def build() -> None:
     values = numbers()
     for name in PAGES:
         if (SITE / name).exists():
-            write(OUT / name, real_sizes(fill(read(SITE / name), values, name)))
+            write(OUT / name, real_sizes(fill(read(SITE / name), {**values, "menu": menu(name), "footer": FOOTER}, name)))
         else:
             problems.append(f"{name} is missing")
     build_docs(read(OUT / "docs.html"))
@@ -360,14 +379,14 @@ def build() -> None:
             shutil.copy2(REPO / report, OUT / Path(report).name)
         else:
             missing.append(f"{report} does not exist yet")
+    problems.extend(rules.style(SITE / "css") + rules.pages(OUT))
     add_versions()
     for page in OUT.rglob("*.html"):  # the server shows build.html at the address /build
-        write(page, re.sub(rf'("{re.escape(ADDRESS)}[\w/-]+)\.html"', r'\1"', read(page)))
+        write(page, tight(re.sub(rf'("{re.escape(ADDRESS)}[\w/-]+)\.html"', r'\1"', read(page))))
     pages = ["", "build", "results"] + [f"docs/{n}" for _, n, _, _ in DOCS]
     write(OUT / "_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n")
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{ADDRESS}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
     write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {ADDRESS}sitemap.xml\n")
-    check_frame()
     check_links()
     check_github()
     check_private()

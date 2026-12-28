@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
     <title>OLGA: Open Low-cost Gripper for Arms</title>
     <meta name="description" content="OLGA is an open source robot gripper you can print and build. Two hands share one motor, one board and one set of fingers." />
     <meta property="og:title" content="OLGA: Open Low-cost Gripper for Arms" />
@@ -14,225 +13,136 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://olga.hronk.ca/" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/three.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
-    <header class="site-header">
-      <div class="inner">
-        <a class="brand" href="./">OLGA</a>
-        <nav class="site-nav" aria-label="Site">
-          <a href="./" aria-current="page">Home</a>
-          <a href="build.html">Build</a>
-          <a href="docs.html">Docs</a>
-          <a href="results.html">Results</a>
-          <a href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a>
-        </nav>
-      </div>
-    </header>
-
     <main id="main">
-      <section class="hero">
-        <div class="container">
-          <h1>
-            OLGA
-            <span class="acronym">Open Low-cost Gripper for Arms</span>
-          </h1>
-          <p class="authors"><a href="https://haroon.hronk.ca">Haroon Khalid</a></p>
-          <p class="tagline">
-            A robot gripper you can print and build yourself. It opens {{link.opening_mm}} mm and is made for small robot arms such as the
-            Dobot CR3 and the Universal Robots e-Series.
-          </p>
-          <p class="status"><strong>Designed and simulated, not built yet.</strong> Forces, times and picking results on this site are calculated or simulated.</p>
-          <div class="links">
-            <a class="button primary" href="build.html">Build one</a>
-            <a class="button" href="https://github.com/hronkrobotics/Cobot_Gripper">
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-                />
-              </svg>
-              Code
-            </a>
-            <a class="button secondary" href="docs.html">Docs</a>
-            <a class="button secondary" href="OLGA_report.pdf">Report (PDF)</a>
+      <header class="title column">
+        <h1>OLGA: Open Low&#8209;cost Gripper for Arms</h1>
+        <div class="by">
+          <p><a href="https://haroon.hronk.ca">Haroon Khalid</a></p>
+          <p>Designed and simulated, not built yet</p>
+        </div>
+        <div class="buttons">
+          <a class="button" href="build.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5C6.5 2.4 4 2 1.5 2.3v10.4C4 12.4 6.5 12.9 8 14c1.5-1.1 4-1.6 6.5-1.3V2.3C12 2 9.5 2.4 8 3.5zM8 3.5V14" /></svg>Build guide</a>
+          <a class="button" href="OLGA_report.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h6.5L13 5v9.5H3zM9.5 1.5V5H13M5.5 8h5M5.5 11h5" /></svg>Report</a>
+          <a class="button" href="docs.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5H14M5.5 8H14M5.5 12.5H14M2 3.5h.5M2 8h.5M2 12.5h.5" /></svg>Docs</a>
+          <a class="button" href="https://github.com/hronkrobotics/Cobot_Gripper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12M9.3 2.5 6.7 13.5" /></svg>Code</a>
+        </div>
+      </header>
+
+      <div class="strip-box">
+        <div class="strip" tabindex="0" role="group" aria-label="Short films of the grippers">
+          <video muted loop playsinline preload="none" poster="img/clip_table.webp" width="600" height="400" aria-label="Simulation: a robot arm with OLGA Link takes a part out of a bin"><source src="video/clip_table.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="img/clip_link.webp" width="600" height="400" aria-label="OLGA Link without its front shell opens and closes"><source src="video/clip_link.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="img/clip_grip.webp" width="600" height="400" aria-label="Simulation: OLGA Link lets go of a part and reaches for the next one"><source src="video/clip_grip.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="img/clip_rail.webp" width="600" height="400" aria-label="OLGA Rail without its front shell opens and closes"><source src="video/clip_rail.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="img/clip_bin.webp" width="600" height="400" aria-label="Simulation: OLGA Rail takes a part out of a bin"><source src="video/clip_bin.mp4" type="video/mp4" /></video>
+        </div>
+        <button class="small strip-stop" type="button" hidden>Pause</button>
+      </div>
+
+      <section class="abstract">
+        <div class="column">
+          <h2>Abstract</h2>
+          <p>OLGA is a robot gripper that you can print and build yourself. There are two hands with two fingers each. OLGA Link moves its fingers on slim swinging arms and is made for bins. OLGA Rail slides them along steel rails and is made for trays and tables. Both open {{link.opening_mm}} mm and share the motor, the control board, the fingers and the robot plate. Springs always push the fingers together, so a hand keeps some grip when the power is gone. OLGA is made for small robot arms such as the Dobot CR3 and the Universal Robots e-Series. The CAD, the drawings, the board, the firmware and every calculation are free to use. Nobody has built a hand yet. All forces, times and picking results on this site are calculated or simulated.</p>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>OLGA</h2>
+        <figure>
+          <div class="abc">
+            <span><img src="img/render_on_robot.webp" alt="Render of an OLGA hand on the wrist of a small robot arm" loading="lazy" /><b>A</b></span>
+            <span><img src="img/render_link.webp" alt="Render of OLGA Link: a compact black body with two swinging arms on each side, each pair carrying an upright finger" loading="lazy" /><b>B</b></span>
+            <span><img src="img/render_rail.webp" alt="Render of OLGA Rail: a compact black body with two jaws that slide on steel rails, each with an upright finger" loading="lazy" /><b>C</b></span>
           </div>
-          <figure class="demo">
-            <div class="demo-frame">
-              <video autoplay muted loop playsinline preload="metadata" poster="img/picking.webp" width="1920" height="1080" aria-label="Simulation: a robot arm with OLGA Link takes parts out of one bin and puts them into another">
-                <source src="video/picking_small.mp4" type="video/mp4" media="(max-width: 700px)" />
-                <source src="video/picking.mp4" type="video/mp4" />
-              </video>
-              <button class="film-toggle" type="button" hidden>Pause</button>
-            </div>
-            <figcaption>A physics simulation, not a real robot: OLGA Link on a Dobot CR3 moves mixed parts from one bin to another.</figcaption>
+          <figcaption><strong>A</strong> On the wrist of a small robot arm. <strong>B</strong> OLGA Link. <strong>C</strong> OLGA Rail.</figcaption>
+        </figure>
+        <p>Only the way the fingers move is different, so you pick the hand that suits your job. The motor, its driver and the board sit inside the body. One cable goes to the robot.</p>
+      </section>
+
+      <section class="column">
+        <h2>How it works</h2>
+        <div class="beside">
+          <div class="words">
+            <h3>OLGA Link</h3>
+            <p>The motor turns a disc with two spiral grooves. A roller on each lever follows its groove, so both arms swing by the same amount.</p>
+          </div>
+          <figure>
+            <video controls muted loop playsinline preload="none" poster="img/mechanism_link.webp" width="1200" height="1080" aria-label="OLGA Link without its front shell opens and closes: a disc with two spiral grooves turns, and two levers with rollers in the grooves swing the arms"><source src="video/mechanism_link.mp4" type="video/mp4" /></video>
+            <figcaption>Front shell off, lever ends see-through. The motor turns the orange part, the orange part moves the blue ones.</figcaption>
           </figure>
         </div>
-      </section>
-
-      <section id="how-it-works">
-        <div class="container">
-          <h2 class="section-title">How it works</h2>
-          <p class="section-lead">
-            Both hands with the front shell off. The motor turns the orange part, and the orange part moves the blue ones. The black springs
-            always push the fingers together, with or without power.
-          </p>
-          <div class="motions">
-            <figure class="motion">
-              <div class="demo-frame">
-                <video muted loop playsinline preload="none" poster="img/mechanism_link.webp" width="1200" height="1080" aria-label="OLGA Link without its front shell opens and closes: a disc with two spiral grooves turns, and two levers with rollers in the grooves swing the arms">
-                  <source src="video/mechanism_link.mp4" type="video/mp4" />
-                </video>
-                <button class="film-toggle" type="button" aria-label="Play or pause the clip of OLGA Link" hidden>Play</button>
-              </div>
-              <figcaption>
-                <h3>OLGA Link</h3>
-                <p>The motor turns a disc with two spiral grooves. A roller on each lever follows its groove, so both arms swing by the same amount.</p>
-              </figcaption>
-            </figure>
-            <figure class="motion">
-              <div class="demo-frame">
-                <video muted loop playsinline preload="none" poster="img/mechanism_rail.webp" width="1200" height="1080" aria-label="OLGA Rail without its front shell opens and closes: a small gear turns between two toothed racks, and the two jaws slide apart and together">
-                  <source src="video/mechanism_rail.mp4" type="video/mp4" />
-                </video>
-                <button class="film-toggle" type="button" aria-label="Play or pause the clip of OLGA Rail" hidden>Play</button>
-              </div>
-              <figcaption>
-                <h3>OLGA Rail</h3>
-                <p>The motor turns a gear between two toothed racks. One rack goes left, the other goes right, so both jaws slide by the same amount.</p>
-              </figcaption>
-            </figure>
+        <div class="beside">
+          <div class="words">
+            <h3>OLGA Rail</h3>
+            <p>The motor turns a gear between two toothed racks. One rack goes left, the other goes right, so both jaws slide by the same amount.</p>
           </div>
-          <p class="note">
-            Drawn from the real CAD. To show the gear and the rollers, the front rail, the front spring and the long arm of the front jaw of OLGA Rail are left out, and the lever
-            ends of OLGA Link are see-through.
-          </p>
-          <div class="links">
-            <a class="button secondary" href="docs/how-it-works.html">How the whole system works</a>
+          <figure>
+            <video controls muted loop playsinline preload="none" poster="img/mechanism_rail.webp" width="1200" height="1080" aria-label="OLGA Rail without its front shell opens and closes: a small gear turns between two toothed racks, and the two jaws slide apart and together"><source src="video/mechanism_rail.mp4" type="video/mp4" /></video>
+            <figcaption>Front shell off. The front rail, the front spring and the long arm of the front jaw are left out, so that you see the gear.</figcaption>
+          </figure>
+        </div>
+        <p>The black springs always push the fingers together, with or without power. <a href="docs/how-it-works.html">How the whole system works</a></p>
+      </section>
+
+      <section class="column">
+        <h2>What it is for</h2>
+        <div class="beside">
+          <div class="words">
+            <h3>Pick loose parts out of a bin</h3>
+            <p>Take OLGA Link. Only the fingers and the slim arms go down beside the part, the body stays above. Low bins work best, in a deep bin the walls get in the way. Fully open it parks: it stays open while the motor rests.</p>
           </div>
+          <img src="img/render_link_bin.webp" alt="Render of OLGA Link reaching into a low bin with mixed parts" loading="lazy" />
         </div>
-      </section>
-
-      <section id="parts">
-        <div class="container">
-          <h2 class="section-title">Every part, taken apart</h2>
-          <p class="section-lead">All parts come from the real CAD, only the motor is simplified. Point at a part, or tap it, to see what it is and what it does.</p>
-          <div id="exploded"></div>
-          <noscript><p class="note">The 3D view needs JavaScript. The <a href="docs/build-link.html">build guide</a> shows the same parts in pictures.</p></noscript>
-        </div>
-      </section>
-
-      <section id="what">
-        <div class="container">
-          <h2 class="section-title">What it is</h2>
-          <p class="section-lead">
-            Two grippers with two fingers each. They share the motor, the control board, the fingers and the robot plate. Only the way the
-            fingers move is different, so you pick the one that suits your job.
-          </p>
-          <div class="hands">
-            <article class="hand link">
-              <img src="img/render_link.webp" width="1600" height="1200" alt="Render of OLGA Link: a compact black body with two swinging arms on each side, each pair carrying an upright finger" loading="lazy" />
-              <div class="hand-text">
-                <h3>OLGA Link</h3>
-                <p>
-                  The fingers move on slim swinging arms. Take it for bins: the arms are narrow, and fully open it should stay open without power.
-                </p>
-                <p class="spec">Grips with about {{link.grip_always_low_N}} N per finger. Parts cost about C${{link.cost_all_cad}}.</p>
-              </div>
-            </article>
-            <article class="hand rail">
-              <img src="img/render_rail.webp" width="1600" height="1200" alt="Render of OLGA Rail: a compact black body with two jaws that slide on steel rails, each with an upright finger" loading="lazy" />
-              <div class="hand-text">
-                <h3>OLGA Rail</h3>
-                <p>
-                  The fingers slide on steel rails, in a straight line. Take it for trays and tables, for wide parts and exact places.
-                </p>
-                <p class="spec">Grips with about {{rail.grip_always_low_N}} N per finger. Parts cost about C${{rail.cost_all_cad}}.</p>
-              </div>
-            </article>
+        <div class="beside">
+          <div class="words">
+            <h3>Take parts from trays and tables</h3>
+            <p>Take OLGA Rail. The fingertips move in a straight line and stay at one height. That makes thin parts, flat trays and exact places easier to program.</p>
           </div>
-          <p class="note">
-            The motor, its driver and the board sit inside the body. One cable goes to the robot. Springs always pull the hand closed, so it
-            keeps some grip when the power is gone. Prices are in Canadian dollars, with every part bought new, before tax.
-          </p>
+          <img src="img/render_rail_tray.webp" alt="Render of OLGA Rail picking a small part from a flat tray" loading="lazy" />
         </div>
+        <p>Both hands can also load a machine: take a blank, hand it to a fixture, take the finished part back. Keep the parts light, because the springs alone must hold them when the robot stops. See <a href="docs/safety.html#how-heavy-a-part-may-be">how heavy a part may be</a>.</p>
+        <p>Would both do the job? Build OLGA Rail first. Nearly everything in it is screwed, while OLGA Link has many glued pins and bearings.</p>
       </section>
 
-      <section id="for">
-        <div class="container">
-          <h2 class="section-title">What it is for</h2>
-          <p class="section-lead">Light parts, small robot arms, and people who want to see and change how their gripper works.</p>
-          <div class="features">
-            <div class="feature">
-              <div class="feature-text">
-                <span class="tag link">OLGA Link</span>
-                <h3>Pick loose parts out of a bin</h3>
-                <p>
-                  Only the fingers and the slim arms go down beside the part, the body stays above. Low bins work best, in a deep bin the walls
-                  get in the way. Fully open it parks: it stays open while the motor rests.
-                </p>
-              </div>
-              <figure class="shot"><img src="img/render_link_bin.webp" width="1600" height="1000" alt="Render of OLGA Link reaching into a low bin with mixed parts" loading="lazy" /></figure>
-            </div>
-            <div class="feature">
-              <div class="feature-text">
-                <span class="tag rail">OLGA Rail</span>
-                <h3>Take parts from trays and tables</h3>
-                <p>
-                  The fingertips move in a straight line and stay at one height. That makes thin parts, flat trays, shallow bins and exact places
-                  easier to program.
-                </p>
-              </div>
-              <figure class="shot"><img src="img/render_rail_tray.webp" width="1600" height="1000" alt="Render of OLGA Rail picking a small part from a flat tray" loading="lazy" /></figure>
-            </div>
-            <div class="feature">
-              <div class="feature-text">
-                <span class="tag">Both hands</span>
-                <h3>Load and unload a machine</h3>
-                <p>
-                  Take a blank, hand it to a fixture, take the finished part back. The hand bolts to the common round flange of small arms and talks
-                  through the plug at the wrist. Keep the parts light: the springs alone must hold them when the robot stops, see
-                  <a href="docs/safety.html#how-heavy-a-part-may-be">how heavy a part may be</a>.
-                </p>
-              </div>
-              <figure class="shot"><img src="img/render_on_robot.webp" width="1600" height="1000" alt="Render of an OLGA hand on the wrist of a small robot arm" loading="lazy" /></figure>
-            </div>
-            <div class="feature">
-              <div class="feature-text">
-                <span class="tag">Both hands</span>
-                <h3>Teach and do research</h3>
-                <p>
-                  Nothing is hidden. The CAD, the drawings, the board, the firmware, the calculations and the robot models for simulation are all in
-                  one repository under the MIT license. Change a finger, run the numbers again, print it.
-                </p>
-              </div>
-              <figure class="shot whole"><img src="img/render_rail_exploded.webp" width="1600" height="1000" alt="Render of OLGA Rail with all parts pulled apart" loading="lazy" /></figure>
-            </div>
-          </div>
-          <p class="note">
-            Would both do the job? Build OLGA Rail first. Nearly everything in it is screwed, while OLGA Link has many glued pins and bearings.
-          </p>
-        </div>
+      <section class="column" id="parts">
+        <h2>Take it apart</h2>
+        <p>This is the real CAD model, only the motor is simplified. Pull the slider, turn it with your mouse or finger, and point at a part to see what it does.</p>
+        <div id="exploded"></div>
+        <noscript><p>The 3D view needs JavaScript. The <a href="docs/build-link.html">build guide</a> shows the same parts in pictures.</p></noscript>
       </section>
 
-      <section id="how">
-        <div class="container">
-          <h2 class="section-title">How to use it</h2>
-          <p class="section-lead">From an empty table to the first pick. Most of the time you wait for parcels.</p>
-          <ol class="pipeline">
-            <li><strong><a href="docs/parts.html">Order</a></strong><span>The motor, bearings, screws and electronics come from normal shops, the metal parts from a CNC service. The list has every part with shop and price.</span></li>
-            <li><strong><a href="docs/print.html">Print</a></strong><span>A test coupon first, to see how your printer comes out. Then the body, arms and fingers in PET with carbon fiber.</span></li>
-            <li><strong><a href="build.html">Build</a></strong><span>{{link.steps}} steps for each hand, with every part in 3D. One person can do it with hand tools and a soldering iron.</span></li>
-            <li><strong><a href="docs/tests.html">Test on the bench</a></strong><span>First without springs, then the brake with weak springs. Only a hand that passes goes on the robot.</span></li>
-            <li><strong><a href="docs/dobot-cr3.html">Mount it</a></strong><span>The robot plate stays on the flange. The hand goes on with four screws and one cable, for <a href="docs/dobot-cr3.html">Dobot</a> or <a href="docs/universal-robots.html">Universal Robots</a>.</span></li>
-            <li><strong><a href="docs/software.html">Program it</a></strong><span>Tell it an opening, a speed and a force. From the robot program, from <a href="docs/pc.html">Python on a PC</a>, or from <a href="docs/ros2.html">ROS 2</a>.</span></li>
-          </ol>
-          <div class="try">
-            <div>
-              <h3>Try it before you buy anything</h3>
-              <p>The Python package has a simulated hand inside. Start it, then open and close it from a second window with the same commands the real hand uses.</p>
-            </div>
-            <pre><code># window 1
+      <section class="column">
+        <h2>Build your own OLGA</h2>
+        <p>One person can build a hand with a 3D printer, hand tools and a soldering iron. Most of the time you wait for parcels.</p>
+        <ol>
+          <li><strong><a href="docs/parts.html">Order.</a></strong> The motor, bearings, screws and electronics come from normal shops, the metal parts from a CNC service. The list has every part with shop and price.</li>
+          <li><strong><a href="docs/print.html">Print.</a></strong> A test coupon first, to see how your printer comes out. Then the body, arms and fingers in PET with carbon fiber.</li>
+          <li><strong><a href="build.html">Build.</a></strong> {{link.steps}} steps for each hand, with every part in 3D.</li>
+          <li><strong><a href="docs/tests.html">Test on the bench.</a></strong> First without springs, then the brake with weak springs. Only a hand that passes goes on the robot.</li>
+          <li><strong>Mount it.</strong> The robot plate stays on the flange. The hand goes on with four screws and one cable, for <a href="docs/dobot-cr3.html">Dobot</a> or <a href="docs/universal-robots.html">Universal Robots</a>.</li>
+          <li><strong><a href="docs/software.html">Program it.</a></strong> Tell it an opening, a speed and a force. From the robot program, from <a href="docs/pc.html">Python on a PC</a>, or from <a href="docs/ros2.html">ROS 2</a>.</li>
+        </ol>
+        <div class="scroll">
+          <table>
+            <thead><tr><td></td><th scope="col">OLGA Link</th><th scope="col">OLGA Rail</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">All parts, bought new, before tax</th><td>C${{link.cost_all_cad}}</td><td>C${{rail.cost_all_cad}}</td></tr>
+              <tr><th scope="row">Printing</th><td>{{link.print_h}} hours</td><td>{{rail.print_h}} hours</td></tr>
+              <tr><th scope="row">Building, without the board</th><td>{{link.build_h}} hours</td><td>{{rail.build_h}} hours</td></tr>
+              <tr><th scope="row">Weight</th><td>{{link.mass_kg}} kg</td><td>{{rail.mass_kg}} kg</td></tr>
+              <tr><th scope="row">Grip of each finger, about</th><td>{{link.grip_always_low_N}} N</td><td>{{rail.grip_always_low_N}} N</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Try it before you buy anything</h3>
+        <p>The Python package has a simulated hand inside. Start it, then open and close it from a second window with the same commands the real hand uses.</p>
+        <pre tabindex="0"><code># window 1
 pip install -e software/host
 cobot-gripper sim link --part 60
 
@@ -240,98 +150,66 @@ cobot-gripper sim link --part 60
 cobot-gripper -p socket://127.0.0.1:5020 activate
 cobot-gripper -p socket://127.0.0.1:5020 open
 cobot-gripper -p socket://127.0.0.1:5020 close --force 20</code></pre>
-          </div>
-          <div class="links">
-            <a class="button primary" href="build.html">Start with the build guide</a>
-            <a class="button secondary" href="docs/start.html">Read the plan first</a>
-          </div>
-        </div>
       </section>
 
-      <section id="trust">
-        <div class="container">
-          <h2 class="section-title">Why you can check it</h2>
-          <p class="section-lead">Do not take our word for it. Every result has its script, its settings and its raw data in the repository.</p>
-          <div class="cards two">
-            <div class="card">
-              <h3>What was checked, on the computer</h3>
-              <ul>
-                <li><strong>Strength.</strong> The loaded parts of both hands went through finite element analysis, for grips, side loads and long holds.</li>
-                <li><strong>Fit.</strong> The tolerances on the drawings were tried in thousands of random hands, to see if they still go together.</li>
-                <li><strong>Picking.</strong> A simulated arm with an earlier version of OLGA Link took {{pick.link_bin55_percent}}% of the parts out of a low bin, and only {{pick.link_bin120_percent}}% out of a deep one. The run with the final parts is still to do.</li>
-                <li><strong>Software.</strong> The firmware and the robot programs ran against a simulated motor and simulated fingers.</li>
-              </ul>
-            </div>
-            <div class="card open">
-              <h3>What is not proven</h3>
-              <ul>
-                <li>No hand has been built. Nobody has measured a force, a temperature or a lifetime.</li>
-                <li>At full force some parts of OLGA Link go over our own strength limit. The <a href="results.html">results</a> show which ones.</li>
-                <li>The brake that slows the fingers after a power cut has never run.</li>
-                <li>Nobody knows yet how well the printed seats fit on your printer. That is what the test coupon is for.</li>
-                <li>The price of the metal parts is an estimate, not a quote.</li>
-                <li>It is not rated for work beside people. The springs can pinch, read the <a href="docs/safety.html">safety page</a>.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="links">
-            <a class="button" href="results.html">See the results</a>
-            <a class="button secondary" href="OLGA_report.pdf">Report (PDF)</a>
-            <a class="button secondary" href="OLGA_data_book.pdf">Data book (PDF)</a>
-            <a class="button secondary" href="docs/decisions.html">Design decisions</a>
-          </div>
-        </div>
+      <section class="column">
+        <h2>Picking test</h2>
+        <p>A simulated Dobot CR3 empties bins with mixed parts. The program knows where every part lies. A real camera does not, so a real robot will do worse.</p>
+        <figure>
+          <video controls muted loop playsinline preload="none" poster="img/picking.webp" width="1920" height="1080" aria-label="Simulation: a robot arm with OLGA Link takes parts out of one bin and puts them into another">
+            <source src="video/picking_small.mp4" type="video/mp4" media="(max-width: 700px)" />
+            <source src="video/picking.mp4" type="video/mp4" />
+          </video>
+          <figcaption>A physics simulation, not a real robot: OLGA Link moves mixed parts from one bin to another.</figcaption>
+        </figure>
+        <h3>Results</h3>
+        <table class="bars">
+          <thead><tr><th scope="col">Parts taken out of the bin</th><td class="bar"></td><th scope="col">Share</th></tr></thead>
+          <tbody>
+            <tr class="g-link"><th scope="row">OLGA Link, low bin</th><td class="bar"><span style="--share:{{pick.link_bin55_percent}}%"></span></td><td>{{pick.link_bin55_percent}} %</td></tr>
+            <tr class="g-rail"><th scope="row">OLGA Rail, low bin</th><td class="bar"><span style="--share:{{pick.rail_bin55_percent}}%"></span></td><td>{{pick.rail_bin55_percent}} %</td></tr>
+            <tr class="g-link"><th scope="row">OLGA Link, deep bin</th><td class="bar"><span style="--share:{{pick.link_bin120_percent}}%"></span></td><td>{{pick.link_bin120_percent}} %</td></tr>
+            <tr class="g-rail"><th scope="row">OLGA Rail, deep bin</th><td class="bar"><span style="--share:{{pick.rail_bin120_percent}}%"></span></td><td>{{pick.rail_bin120_percent}} %</td></tr>
+          </tbody>
+        </table>
+        <p>In a deep bin the walls get in the way of both hands. These runs used an earlier version of the hands, the run with the final parts is still to do. The <a href="results.html">results</a> show every test, also the ones that went badly.</p>
       </section>
 
-      <section class="cta">
-        <div class="container">
-          <h2 class="section-title">Be the first to build one</h2>
-          <p class="section-lead">Nobody has built an OLGA yet. The first one shows how good the calculations are, and the test plan says what to measure.</p>
-          <div class="links">
-            <a class="button primary" href="build.html">Build one</a>
-            <a class="button secondary" href="docs/tests.html">Test plan</a>
-            <a class="button secondary" href="https://github.com/hronkrobotics/Cobot_Gripper/issues">Ask a question</a>
-          </div>
-        </div>
+      <section class="column">
+        <h2>What was checked on the computer</h2>
+        <ul>
+          <li><strong>Strength.</strong> The loaded parts of both hands went through finite element analysis, for grips, side loads and long holds.</li>
+          <li><strong>Fit.</strong> The tolerances on the drawings were tried in thousands of random hands, to see if they still go together.</li>
+          <li><strong>Picking.</strong> A simulated arm emptied low and deep bins, see above.</li>
+          <li><strong>Software.</strong> The firmware and the robot programs ran against a simulated motor and simulated fingers.</li>
+        </ul>
+        <p>Every result has its script, its settings and its raw data in the repository. The <a href="OLGA_data_book.pdf">data book</a> lists them all, and the <a href="docs/decisions.html">design decisions</a> say why each part looks the way it does.</p>
+        <h2>What is not proven yet</h2>
+        <ul>
+          <li>No hand has been built. Nobody has measured a force, a temperature or a lifetime.</li>
+          <li>At full force some parts of OLGA Link go over our own strength limit. The <a href="results.html">results</a> show which ones.</li>
+          <li>The brake that slows the fingers after a power cut has never run.</li>
+          <li>Nobody knows yet how well the printed seats fit on your printer. That is what the test coupon is for.</li>
+          <li>The price of the metal parts is an estimate, not a quote.</li>
+          <li>It is not rated for work beside people. The springs can pinch, read the <a href="docs/safety.html">safety page</a>.</li>
+        </ul>
+        <p>The first hand shows how good the calculations are. If you build it, the <a href="docs/tests.html">test plan</a> says what to measure, and you can <a href="https://github.com/hronkrobotics/Cobot_Gripper/issues">ask on GitHub</a>.</p>
       </section>
 
-      <section>
-        <div class="container">
-          <h2 class="section-title">Citation</h2>
-          <p class="section-lead">If you use OLGA in your work, cite the project like this.</p>
-          <div class="cite">
-            <button type="button" class="cite-copy" data-copy="#bibtex">Copy</button>
-            <pre id="bibtex" tabindex="0"><code>@misc{khalid2026olga,
+      <section class="column">
+        <h2>BibTeX</h2>
+        <pre id="bibtex" tabindex="0"><code>@misc{khalid2026olga,
   title        = {{OLGA}: Open Low-cost Gripper for Arms},
   author       = {Khalid, Haroon},
   year         = {2026},
   howpublished = {\url{https://olga.hronk.ca}},
   note         = {Design and simulation, not built yet}
 }</code></pre>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="container">
-          <h2 class="section-title">Built on</h2>
-          <p class="section-lead">
-            <a href="https://build123d.readthedocs.io/">build123d</a> for the CAD,
-            <a href="https://mujoco.org/">MuJoCo</a> for the picking simulation,
-            <a href="https://threejs.org/">three.js</a> for the model above, a CubeMars AK45-10 motor and a Seeed XIAO ESP32-S3. North Print 3D
-            sponsored the filament. The shape of OLGA Link is inspired by the Robotiq 2F-140. This project is not affiliated with any of these
-            companies.
-          </p>
-        </div>
+        <h2>Built on</h2>
+        <p><a href="https://build123d.readthedocs.io/">build123d</a> for the CAD, <a href="https://mujoco.org/">MuJoCo</a> for the picking simulation, <a href="https://threejs.org/">three.js</a> for the 3D model, a CubeMars AK45-10 motor and a Seeed XIAO ESP32-S3. North Print 3D sponsored the filament. The shape of OLGA Link is inspired by the Robotiq 2F-140. This project is not affiliated with any of these companies.</p>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="container inner">
-        <span>OLGA · <a href="https://haroon.hronk.ca">Haroon Khalid</a> · MIT license</span>
-        <span><a href="build.html">Build</a> · <a href="docs.html">Docs</a> · <a href="results.html">Results</a> · <a href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a></span>
-      </div>
-    </footer>
+    {{footer}}
     <script type="module" src="js/page.js"></script>
   </body>
 </html>

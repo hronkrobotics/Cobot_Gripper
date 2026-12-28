@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
     <title>Results · OLGA</title>
     <meta name="description" content="Calculations and simulations behind the OLGA grippers, as charts." />
     <meta property="og:title" content="Results · OLGA" />
@@ -14,100 +13,83 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://olga.hronk.ca/results.html" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/results.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
-    <header class="site-header">
-      <div class="inner">
-        <a class="brand" href="./">OLGA</a>
-        <nav class="site-nav" aria-label="Site">
-          <a href="./">Home</a>
-          <a href="build.html">Build</a>
-          <a href="docs.html">Docs</a>
-          <a href="results.html" aria-current="page">Results</a>
-          <a href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a>
-        </nav>
-      </div>
+    <header class="title column">
+      <h1>Results</h1>
+      {{menu}}
     </header>
-
-    <main id="main">
-      <div class="container results-top">
-        <h1 class="page-title">Results</h1>
-        <p class="b3d-lead">Can you trust this design? Here is what we checked, with the weak points left in. Everything on this page is calculated or simulated. Nobody has built or measured a hand yet.</p>
-        <nav class="results-nav" aria-label="On this page">
-          <a href="#strength">Strength</a><a href="#grip">Grip</a><a href="#play">Play</a><a href="#picking">Picking</a><a href="#control">Control</a><a href="#data">All data</a>
-        </nav>
-        <p class="results-key" aria-hidden="true"><span class="g-link"><i></i>OLGA Link</span><span class="g-rail"><i></i>OLGA Rail</span></p>
-        <p id="results-off" class="docs-error" hidden>The charts could not be loaded. All results are also <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">on GitHub</a>.</p>
-        <noscript><p class="docs-error">The charts need JavaScript. All results are also <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">on GitHub</a>.</p></noscript>
-      </div>
+    <main class="column" id="main">
+      <section>
+        <p>Can you trust this design? Here is what we checked, with the weak points left in. Everything on this page is calculated or simulated. Nobody has built or measured a hand yet.</p>
+        <ul>
+          <li><a href="#strength">Do the parts hold?</a></li>
+          <li><a href="#grip">How hard is the grip?</a></li>
+          <li><a href="#play">How exact are the fingertips?</a></li>
+          <li><a href="#picking">Does it pick parts out of a bin?</a></li>
+          <li><a href="#control">Does the control work?</a></li>
+          <li><a href="#data">Check it yourself</a></li>
+        </ul>
+        <p class="key" aria-hidden="true"><span class="g-link"><i></i>OLGA Link</span><span class="g-rail"><i></i>OLGA Rail</span></p>
+        <p id="results-off" hidden>The charts could not be loaded. All results are also <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">on GitHub</a>.</p>
+        <noscript><p>The charts need JavaScript. All results are also <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">on GitHub</a>.</p></noscript>
+      </section>
 
       <section id="strength">
-        <div class="container">
-          <h2 class="section-title">Do the parts hold?</h2>
-          <p class="section-lead">A margin of 1 is exactly our limit, and the limit itself already keeps a distance to the point where a part breaks. Dots in the shaded zone are over the limit.</p>
-          <div class="charts" data-charts="strength_link,strength_rail"></div>
-          <details class="more two-more">
-            <summary>Two more charts: the hard finger, and the sizes of OLGA Rail</summary>
-            <div class="charts" data-charts="hard_finger,rail_sizes"></div>
-          </details>
-          <div data-more="Strength,Design experiments,Fingers" data-title="All answers about strength, sizes and fingers"></div>
-        </div>
+        <h2>Do the parts hold?</h2>
+        <p>A margin of 1 is exactly our limit, and the limit itself already keeps a distance to the point where a part breaks. Dots in the shaded zone are over the limit.</p>
+        <div class="charts" data-charts="strength_link,strength_rail"></div>
+        <details class="more">
+          <summary>Two more charts: the hard finger, and the sizes of OLGA Rail</summary>
+          <div class="charts" data-charts="hard_finger,rail_sizes"></div>
+        </details>
+        <div data-more="Strength,Design experiments,Fingers" data-title="All answers about strength, sizes and fingers"></div>
       </section>
 
       <section id="grip">
-        <div class="container">
-          <h2 class="section-title">How hard is the grip?</h2>
-          <p class="section-lead">Springs and motor press together, so the force changes with the opening. Move over a line to read it.</p>
-          <div class="charts" data-charts="grip_over_opening,wait_open"></div>
-          <div data-more="Grip and motion" data-title="All answers about grip and motion"></div>
-        </div>
+        <h2>How hard is the grip?</h2>
+        <p>Springs and motor press together, so the force changes with the opening. Move over a line to read it.</p>
+        <div class="charts" data-charts="grip_over_opening,wait_open"></div>
+        <div data-more="Grip and motion" data-title="All answers about grip and motion"></div>
       </section>
 
       <section id="play">
-        <div class="container">
-          <h2 class="section-title">How exact are the fingertips?</h2>
-          <p class="section-lead">Play is how far a tip moves before anything pushes back. Give is how far it bends under a load.</p>
-          <div class="charts" data-charts="play,fingertip_give"></div>
-          <div data-more="Play and tolerances" data-title="All answers about play and tolerances"></div>
-        </div>
+        <h2>How exact are the fingertips?</h2>
+        <p>Play is how far a tip moves before anything pushes back. Give is how far it bends under a load.</p>
+        <div class="charts" data-charts="play,fingertip_give"></div>
+        <div data-more="Play and tolerances" data-title="All answers about play and tolerances"></div>
       </section>
 
       <section id="picking">
-        <div class="container">
-          <h2 class="section-title">Does it pick parts out of a bin?</h2>
-          <p class="section-lead">A simulated robot empties bins with both hands. The program knows where every part lies. A real camera does not, so a real cell will do worse.</p>
-          <div class="charts" data-charts="bins,left_over"></div>
-          <div data-more="Picking parts" data-title="All answers about picking"></div>
-        </div>
+        <h2>Does it pick parts out of a bin?</h2>
+        <p>A simulated robot empties bins with both hands. The program knows where every part lies. A real camera does not, so a real cell will do worse.</p>
+        <div class="charts" data-charts="bins,left_over"></div>
+        <div data-more="Picking parts" data-title="All answers about picking"></div>
       </section>
 
       <section id="control">
-        <div class="container">
-          <h2 class="section-title">Does the control work?</h2>
-          <p class="section-lead">The firmware runs against a model of the hand, the board and the motor before it ever meets real ones.</p>
-          <div data-more="Control and electronics" data-title="Control and electronics" data-open="open"></div>
-        </div>
+        <h2>Does the control work?</h2>
+        <p>The firmware runs against a model of the hand, the board and the motor before it ever meets real ones.</p>
+        <div data-more="Control and electronics" data-title="Control and electronics" data-open="open"></div>
       </section>
 
-      <section id="data" class="cta">
-        <div class="container center">
-          <h2 class="section-title">Check it yourself</h2>
-          <p class="section-lead"><span data-count></span> Settings, raw data and the command to run it again are with every record.</p>
-          <p class="links"><a class="button primary" href="OLGA_data_book.pdf">Data book (PDF)</a><a class="button secondary" href="OLGA_report.pdf">Project report (PDF)</a><a class="button secondary" href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">All records on GitHub</a><a class="button secondary" href="docs/simulation.html">Run it again</a></p>
-          <p class="note">The next step is a real hand. The <a href="docs/tests.html">bench tests</a> say what to measure and which number should come out.</p>
-        </div>
+      <section id="data">
+        <h2>Check it yourself</h2>
+        <p><span data-count></span> Settings, raw data and the command to run it again are with every record.</p>
+        <ul>
+          <li><a href="OLGA_data_book.pdf">Data book (PDF)</a></li>
+          <li><a href="OLGA_report.pdf">Project report (PDF)</a></li>
+          <li><a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">All records on GitHub</a></li>
+          <li><a href="docs/simulation.html">Run it again</a></li>
+        </ul>
+        <p>The next step is a real hand. The <a href="docs/tests.html">bench tests</a> say what to measure and which number should come out.</p>
       </section>
       <script type="module" src="js/results.js"></script>
     </main>
-
-    <footer class="site-footer">
-      <div class="container inner">
-        <span>OLGA · <a href="https://haroon.hronk.ca">Haroon Khalid</a> · MIT license</span>
-        <span><a href="build.html">Build</a> · <a href="docs.html">Docs</a> · <a href="results.html">Results</a> · <a href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a></span>
-      </div>
-    </footer>
+    {{footer}}
   </body>
 </html>

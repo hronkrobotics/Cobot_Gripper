@@ -151,10 +151,10 @@ function chart(c) {
     body.append(el("div", { class: "under" }, table(v, v.key), record(c, "How we got this")));
     seg?.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   };
-  const seg = c.views.length > 1 ? el("div", { class: "segmented", role: "group", "aria-label": "What the chart shows" }, ...c.views.map((v, i) => { const b = el("button", { type: "button" }, v.name); b.addEventListener("click", () => pick(i)); return b; })) : null;
+  const seg = c.views.length > 1 ? el("div", { class: "tab-list", role: "group", "aria-label": "What the chart shows" }, ...c.views.map((v, i) => { const b = el("button", { type: "button" }, v.name); b.addEventListener("click", () => pick(i)); return b; })) : null;
   f.append(el("h3", {}, c.question), say, seg || "", body,
-    ...(c.older ? [el("p", { class: "source" }, `Run on ${day(c.date)} with an earlier state of the parts. They have changed a little since.`)] : []),
-    ...reasons(c).map(([h, why]) => el("p", { class: "source" }, el("strong", {}, `${h}: final run still to do.`), " " + why)));
+    ...(c.older ? [el("p", {}, `Run on ${day(c.date)} with an earlier state of the parts. They have changed a little since.`)] : []),
+    ...reasons(c).map(([h, why]) => el("p", {}, el("strong", {}, `${h}: final run still to do.`), " " + why)));
   pick(0); return f;
 }
 const group = (g) => [el("h4", {}, g.title), el("ul", { class: "files" }, ...g.records.map((r) => el("li", {}, el("a", { href: `${repo(g.page)}#${r.anchor}` }, r.question), el("span", {}, nb(r.answer[0].toUpperCase() + r.answer.slice(1)) + "."))))];

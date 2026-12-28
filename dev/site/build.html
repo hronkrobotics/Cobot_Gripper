@@ -3,10 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Build · OLGA</title>
+    <title>Build guide · OLGA</title>
     <meta name="description" content="Build OLGA Link or OLGA Rail step by step, with every part in 3D." />
-    <meta property="og:title" content="Build · OLGA" />
+    <meta property="og:title" content="Build guide · OLGA" />
     <meta property="og:description" content="Build OLGA Link or OLGA Rail step by step, with every part in 3D." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://olga.hronk.ca/build.html" />
@@ -14,113 +13,88 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://olga.hronk.ca/build.html" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/three.css" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to the text</a>
-    <header class="site-header">
-      <div class="inner">
-        <a class="brand" href="./">OLGA</a>
-        <nav class="site-nav" aria-label="Site">
-          <a href="./">Home</a>
-          <a href="build.html" aria-current="page">Build</a>
-          <a href="docs.html">Docs</a>
-          <a href="results.html">Results</a>
-          <a href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a>
-        </nav>
-      </div>
+    <a class="skip" href="#build">Skip to the text</a>
+    <header class="title column">
+      <h1>Build your own OLGA</h1>
+      {{menu}}
     </header>
-
-    <main id="main">
-      <div id="build" class="b3d-root">
-        <div class="container b3d-top">
-          <h1 class="page-title">Build your own</h1>
-          <p class="b3d-lead">Pick a hand, get the parts, then follow the model step by step. The hands are designed and checked by calculation, but nobody has built one yet. If you build one, you may find mistakes first, so test every step.</p>
-          <div class="segmented" role="group" aria-label="Which hand">
-            <button type="button" data-hand="link" aria-pressed="true">OLGA Link</button>
-            <button type="button" data-hand="rail" aria-pressed="false">OLGA Rail</button>
-          </div>
-
-          <h2>What you need</h2>
-          <div class="need" data-hand="link">
-            <dl class="need-tiles">
-              <div><dt>All parts</dt><dd>C${{link.cost_all_cad}}</dd><dd class="is-small">before tax and some delivery</dd></div>
-              <div><dt>Printing</dt><dd>{{link.print_h}} hours</dd><dd class="is-small">{{link.print_petcf_g}} g of PET-CF and {{link.print_tpu_g}} g of soft TPU</dd></div>
-              <div><dt>Building</dt><dd>{{link.build_h}} hours</dd><dd class="is-small">{{link.steps}} steps, without the board and the waiting for glue</dd></div>
-              <div><dt>Pieces</dt><dd>{{link.all_pieces}}</dd><dd class="is-small">{{link.printed_pieces}} printed, {{link.metal_pieces}} metal, {{link.bought_pieces}} bought</dd></div>
-            </dl>
-            <p class="need-links">
-              <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/mechanical/link/print/stl">Print files (STL)</a>
-              <a href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/print/PLATES.md">What goes on which print plate</a>
-              <a href="docs/parts-link.html">Parts list with shops</a>
-              <a href="docs/build-link.html">The full build guide</a>
-            </p>
-          </div>
-          <div class="need" data-hand="rail" hidden>
-            <dl class="need-tiles">
-              <div><dt>All parts</dt><dd>C${{rail.cost_all_cad}}</dd><dd class="is-small">before tax and some delivery</dd></div>
-              <div><dt>Printing</dt><dd>{{rail.print_h}} hours</dd><dd class="is-small">{{rail.print_petcf_g}} g of PET-CF and {{rail.print_tpu_g}} g of soft TPU</dd></div>
-              <div><dt>Building</dt><dd>{{rail.build_h}} hours</dd><dd class="is-small">{{rail.steps}} steps, without the board and the waiting for glue</dd></div>
-              <div><dt>Pieces</dt><dd>{{rail.all_pieces}}</dd><dd class="is-small">{{rail.printed_pieces}} printed, {{rail.metal_pieces}} metal, {{rail.bought_pieces}} bought</dd></div>
-            </dl>
-            <p class="need-links">
-              <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/mechanical/rail/print/stl">Print files (STL)</a>
-              <a href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/rail/print/PLATES.md">What goes on which print plate</a>
-              <a href="docs/parts-rail.html">Parts list with shops</a>
-              <a href="docs/build-rail.html">The full build guide</a>
-            </p>
-          </div>
-
-          <div class="cards need-more">
-            <div class="card">
-              <h3>Tools</h3>
-              <p>A printer with a hardened nozzle, a soldering iron, hex keys, a multimeter and a bench supply with a current limit. <a href="docs/tools.html">List of tools</a></p>
-            </div>
-            <div class="card">
-              <h3>Order in this way</h3>
-              <p>Motor, bearings and screws first. Print the <a href="docs/test-coupon.html">test coupon</a>. Order the <a href="docs/metal.html">metal parts</a> only after you have measured the motor. <a href="docs/start.html">Start here</a></p>
-            </div>
-            <div class="card">
-              <h3>The board</h3>
-              <p>Build it <a href="docs/board-pcb.html">as a PCB</a> or <a href="docs/board-perfboard.html">on perfboard</a>. Test it on the bench before it goes into the hand. Read the <a href="docs/safety.html">safety page</a> before you connect 24 V.</p>
-            </div>
-          </div>
+    <main class="column" id="build">
+      <section>
+        <p>Pick a hand, get the parts, then follow the model step by step. The hands are designed and checked by calculation, but nobody has built one yet. If you build one, you may find mistakes first, so test every step.</p>
+        <div class="tab-list" role="group" aria-label="Which hand">
+          <button type="button" data-hand="link" aria-pressed="true">OLGA Link</button>
+          <button type="button" data-hand="rail" aria-pressed="false">OLGA Rail</button>
         </div>
+        <div class="panel" data-hand="link">
+          <table>
+            <tbody>
+              <tr><th scope="row">All parts</th><td>C${{link.cost_all_cad}} before tax and some delivery</td></tr>
+              <tr><th scope="row">Printing</th><td>{{link.print_h}} hours, {{link.print_petcf_g}} g of PET-CF and {{link.print_tpu_g}} g of soft TPU</td></tr>
+              <tr><th scope="row">Building</th><td>{{link.build_h}} hours in {{link.steps}} steps, without the board and the waiting for glue</td></tr>
+              <tr><th scope="row">Pieces</th><td>{{link.all_pieces}}: {{link.printed_pieces}} printed, {{link.metal_pieces}} metal, {{link.bought_pieces}} bought</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/mechanical/link/print/stl">Print files (STL)</a></li>
+            <li><a href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/print/PLATES.md">What goes on which print plate</a></li>
+            <li><a href="docs/parts-link.html">Parts list with shops</a></li>
+            <li><a href="docs/build-link.html">The full build guide as one text</a></li>
+          </ul>
+        </div>
+        <div class="panel" data-hand="rail" hidden>
+          <table>
+            <tbody>
+              <tr><th scope="row">All parts</th><td>C${{rail.cost_all_cad}} before tax and some delivery</td></tr>
+              <tr><th scope="row">Printing</th><td>{{rail.print_h}} hours, {{rail.print_petcf_g}} g of PET-CF and {{rail.print_tpu_g}} g of soft TPU</td></tr>
+              <tr><th scope="row">Building</th><td>{{rail.build_h}} hours in {{rail.steps}} steps, without the board and the waiting for glue</td></tr>
+              <tr><th scope="row">Pieces</th><td>{{rail.all_pieces}}: {{rail.printed_pieces}} printed, {{rail.metal_pieces}} metal, {{rail.bought_pieces}} bought</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/mechanical/rail/print/stl">Print files (STL)</a></li>
+            <li><a href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/rail/print/PLATES.md">What goes on which print plate</a></li>
+            <li><a href="docs/parts-rail.html">Parts list with shops</a></li>
+            <li><a href="docs/build-rail.html">The full build guide as one text</a></li>
+          </ul>
+        </div>
+      </section>
 
-        <section class="b3d" id="steps" aria-label="Build steps">
-          <ol class="b3d-dots" aria-label="All steps"></ol>
-          <div class="b3d-two">
-            <div class="b3d-left">
-              <div class="viewer b3d-stage"><div class="viewer-status" role="status">Loading the 3D model</div></div>
-              <div class="b3d-tools">
-                <label>Opening <input id="b3d-open" type="range" min="0" max="75" step="1" value="70" /> <span class="b3d-mm"></span></label>
-                <span><button type="button" data-do="turn">Turn around</button><button type="button" data-do="home">Reset view</button></span>
-              </div>
+      <section>
+        <h2>Before you start</h2>
+        <p><strong>Tools.</strong> A printer with a hardened nozzle, a soldering iron, hex keys, a multimeter and a bench supply with a current limit. Here is the <a href="docs/tools.html">list of tools</a>.</p>
+        <p><strong>Order in this way.</strong> Motor, bearings and screws first. Print the <a href="docs/test-coupon.html">test coupon</a>. Order the <a href="docs/metal.html">metal parts</a> only after you have measured the motor. The <a href="docs/start.html">start page</a> has the whole plan.</p>
+        <p><strong>The board.</strong> Build it <a href="docs/board-pcb.html">as a PCB</a> or <a href="docs/board-perfboard.html">on perfboard</a>. Test it on the bench before it goes into the hand. Read the <a href="docs/safety.html">safety page</a> before you connect 24 V.</p>
+      </section>
+
+      <section class="b3d" id="steps">
+        <h2>Step by step</h2>
+        <ol class="b3d-dots" aria-label="All steps"></ol>
+        <div class="b3d-two">
+          <div class="b3d-left">
+            <div class="stage b3d-stage"><div class="wait" role="status">Loading the 3D model</div></div>
+            <div class="b3d-tools">
+              <label>Opening <input id="b3d-open" type="range" min="0" max="75" step="1" value="70" /> <span class="b3d-mm"></span></label>
+              <button class="small" type="button" data-do="turn">Turn around</button><button class="small" type="button" data-do="home">Reset view</button>
             </div>
-            <div class="b3d-panel" aria-live="polite"><noscript><p>This page needs JavaScript. The same steps are in the full guides: <a href="docs/build-link.html">OLGA Link</a> and <a href="docs/build-rail.html">OLGA Rail</a>.</p></noscript></div>
           </div>
-        </section>
+          <div class="b3d-panel" aria-live="polite"><noscript><p>This page needs JavaScript. The same steps are in the full guides: <a href="docs/build-link.html">OLGA Link</a> and <a href="docs/build-rail.html">OLGA Rail</a>.</p></noscript></div>
+        </div>
+      </section>
 
-        <section class="b3d-after">
-          <div class="container center">
-            <h2 class="section-title">Then test it</h2>
-            <p class="section-lead">Do not put a new hand on a robot right away. The bench tests start with no power and end with a real grip, and they tell you which numbers must come out.</p>
-            <p class="links"><a class="button primary" href="docs/tests.html">Bench tests</a><a class="button secondary" href="docs/firmware.html">Firmware and first start</a></p>
-          </div>
-        </section>
-      </div>
+      <section>
+        <h2>Then test it</h2>
+        <p>Do not put a new hand on a robot right away. The <a href="docs/tests.html">bench tests</a> start with no power and end with a real grip, and they tell you which numbers must come out. The <a href="docs/firmware.html">firmware page</a> explains the first start.</p>
+      </section>
       <script type="module">
         import { mountBuild } from "./js/viewer.js";
         mountBuild(document.querySelector("#build"));
       </script>
     </main>
-
-    <footer class="site-footer">
-      <div class="container inner">
-        <span>OLGA · <a href="https://haroon.hronk.ca">Haroon Khalid</a> · MIT license</span>
-        <span><a href="build.html">Build</a> · <a href="docs.html">Docs</a> · <a href="results.html">Results</a> · <a href="https://github.com/hronkrobotics/Cobot_Gripper">GitHub</a></span>
-      </div>
-    </footer>
+    {{footer}}
   </body>
 </html>

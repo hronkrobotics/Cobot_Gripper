@@ -7,9 +7,9 @@ if (page && /^[a-z0-9-]+$/.test(page)) {
   if (link) location.replace(link.href + location.hash)
 }
 
-// On a phone the menu starts closed, so that the text comes first.
+// On a phone the list of all documents starts closed, so that the text comes first.
 const menu = document.querySelector(".docs-menu")
-const narrow = matchMedia("(max-width: 860px)")
+const narrow = matchMedia("(max-width: 48rem)")
 const fold = () => { menu.open = !narrow.matches }
 fold()
 narrow.addEventListener("change", fold)
@@ -25,21 +25,3 @@ function unfold() {
 }
 unfold()
 addEventListener("hashchange", unfold)
-
-// Mark the part of the page you are reading.
-const links = new Map([...document.querySelectorAll("#docs-toc a")].map(a => [decodeURIComponent(a.hash.slice(1)), a]))
-const heads = [...links.keys()].map(id => document.getElementById(id)).filter(Boolean)
-let queued = false
-function mark() {
-  queued = false
-  const now = heads.filter(h => h.getBoundingClientRect().top < 120).pop() ?? heads[0]
-  for (const [id, a] of links) a.toggleAttribute("data-now", id === now?.id)
-}
-if (heads.length) {
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark) } }, { passive: true })
-  mark()
-}
-
-// Bring the current page into view in a long menu.
-document.querySelector('#docs-nav a[aria-current="page"]')?.scrollIntoView({ block: "nearest" })
-scrollTo({ top: location.hash ? scrollY : 0 })
