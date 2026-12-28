@@ -9,7 +9,7 @@
 .x3d > * + * { margin-top: var(--near); }
 .x3d-lines, .x3d-names { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0; pointer-events: none; }
 .x3d-lines path { fill: none; stroke: var(--text); stroke-width: 1; }
-.x3d-names span { position: absolute; left: 0; top: 0; color: var(--ink); white-space: nowrap; }
+.x3d-names span { position: absolute; left: 0; top: 0; background: var(--pale); color: var(--ink); line-height: 1.375; white-space: nowrap; }
 .is-dim span, .is-dim path { opacity: 0.25; }
 .x3d-wrap { position: relative; }
 .x3d-card { position: absolute; z-index: 3; left: var(--near); bottom: var(--near); width: 20rem; max-width: calc(100% - 2 * var(--near)); padding: var(--size-text); border: var(--thin) solid var(--line); background: var(--white); }

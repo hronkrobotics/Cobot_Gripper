@@ -68,6 +68,17 @@ async function reader() {
     await p.run(`(() => { document.querySelector("#exploded details").open = true; })()`); await hit(p, ".x3d-list button"); if (await p.run(`document.querySelector(".x3d-card").hidden`)) bad(at, "a part in the list opens no card", "See js/exploded.js, choose().");
     await hit(p, "#exploded .tab-list button:nth-child(2)"); await wait(1500); if (!(await p.run(`document.querySelector("#exploded summary").textContent.includes("Rail")`))) bad(at, "the tab OLGA Rail does not show the other hand", "See js/exploded.js, show().");
   });
+  // names in the 3D view that lie on each other, or that the line of another name runs through
+  const CROSSED = `(() => { const o = document.querySelector(".x3d-names").getBoundingClientRect(), S = [...document.querySelectorAll(".x3d-names span")], R = S.map((s) => s.getBoundingClientRect()), name = (i) => "'" + S[i].textContent + "'", out = [];
+    document.querySelectorAll(".x3d-lines path").forEach((e, k) => { const [a, b, c, d] = e.getAttribute("d").match(/-?[0-9.]+/g).map(Number); R.forEach((r, j) => { for (let t = 0; j !== k && t <= 1; t += 0.02) { const x = o.x + a + (c - a) * t, y = o.y + b + (d - b) * t; if (x > r.left + 1 && x < r.right - 1 && y > r.top + 4 && y < r.bottom - 4) { out.push("the line of " + name(k) + " runs through " + name(j)); break; } } }); });
+    R.forEach((a, i) => R.forEach((b, j) => { if (j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 4 && b.top < a.bottom - 4) out.push(name(i) + " lies on " + name(j)); })); return out; })()`;
+  for (const width of [390, 768, 1280]) await open("index.html", { width, height: 900 }, async (p, at) => {
+    await p.run(`document.querySelector("#exploded").scrollIntoView({ behavior: "instant" })`); await p.until(`document.querySelector(".x3d.is-live")`, 90000);
+    for (const n of [1, 2]) {
+      await hit(p, `#exploded .tab-list button:nth-child(${n})`); await wait(1500); await p.run(`(() => { const i = document.querySelector("#exploded input"); i.value = 100; i.dispatchEvent(new Event("input")); })()`); await wait(1000);
+      for (const q of await p.run(CROSSED)) bad(at, `3D view, hand ${n}: ${q}`, "Give one of them another place in NAMES, js/exploded.js.");
+    }
+  });
   for (const width of [390, 1280]) await open("build.html", { width, height: 900 }, async (p, at) => {
     const title = () => p.run(`document.querySelector(".b3d-panel h2").textContent`), steps = await p.run(`document.querySelectorAll(".b3d-dots button").length`);
     await p.until(`document.querySelector("#build.is-live")`, 90000); await hit(p, ".b3d-dots li:nth-child(3) button"); const third = await title(); if (!(await p.run(`document.querySelector(".b3d-panel p").textContent.startsWith("Step 3 of ${steps}")`))) bad(at, "the button 3 does not open step 3", "See js/viewer.js, go().");

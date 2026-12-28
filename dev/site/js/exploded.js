@@ -58,12 +58,12 @@ const PLACE = {
     ];
   },
 };
-// names that stay visible: [part, side, text, place of the text from the part in px at full size]
+// names that stay visible: [part, side, text, place of the text from the part in px at full size, not on a phone, place on a phone]
 const NAMES = {
-  link: [["Hard Finger 62", -1, "Finger with soft pad", 96, -34], ["Knuckle Seat", 1, "Knuckle", -110, 6, 1], ["Outer Arm Left", 0, "Outer arm", 92, 20], ["spring_9657k517", 1, "Closing spring", -120, -52], ["ak45_10", 0, "Motor with gearbox", -40, 104],
-    ["Cam Disc", 0, "Cam disc", 4, -98], ["Lever Plate Right", 0, "Lever with roller", 62, -118, 1], ["Front Shell", 0, "Front shell", 40, -104], ["Back Shell", 0, "Back shell", -84, -96, 1], ["Board", 0, "Controller board", 128, 28], ["Robot Plate", 0, "Robot plate", 122, 22]],
-  rail: [["Hard Finger 62", -1, "Finger with soft pad", 96, -30], ["Deck", 0, "Deck", -110, -34, 1], ["mgn9_rail_150", 1, "Steel rail", 104, -34], ["Jaw", 1, "Jaw", 100, 62, 1], ["pinion_m1_24_b12", 0, "Gear", 96, 8], ["ak45_10", 0, "Motor with gearbox", -76, 34],
-    ["Front Shell", 0, "Front shell", 66, -96], ["Back Shell", 0, "Back shell", -84, -96, 1], ["Board", 0, "Controller board", -128, 34], ["Robot Plate", 0, "Robot plate", 116, 22]],
+  link: [["Hard Finger 62", -1, "Finger with soft pad", 96, -34, 0, [0, -92]], ["Knuckle Seat", 1, "Knuckle", -110, 6, 1], ["Outer Arm Left", 0, "Outer arm", 92, 20, 0, [10, -124]], ["spring_9657k517", 1, "Closing spring", -120, -52, 0, [-20, -110]], ["ak45_10", 0, "Motor with gearbox", -40, 104],
+    ["Cam Disc", 0, "Cam disc", 10, 96], ["Lever Plate Right", 0, "Lever with roller", 62, -118, 1], ["Front Shell", 0, "Front shell", 40, -104, 0, [-90, 110]], ["Back Shell", 0, "Back shell", -84, -96, 1], ["Board", 0, "Controller board", -84, 46], ["Robot Plate", 0, "Robot plate", 122, 22, 0, [-90, 52]]],
+  rail: [["Hard Finger 62", -1, "Finger with soft pad", 96, -30, 0, [0, -92]], ["Deck", 0, "Deck", -110, -34, 1], ["mgn9_rail_150", 1, "Steel rail", 104, -34, 0, [30, -96]], ["Jaw", 1, "Jaw", 144, 26, 1], ["pinion_m1_24_b12", 0, "Gear", 96, 8], ["ak45_10", 0, "Motor with gearbox", -76, 34],
+    ["Front Shell", 0, "Front shell", 66, -96, 0, [0, 120]], ["Back Shell", 0, "Back shell", -84, -96, 1], ["Board", 0, "Controller board", -128, 34], ["Robot Plate", 0, "Robot plate", 116, 22]],
 };
 const LOOP = [["shut", 1300], ["grip", 2600], ["shut", 500], ["apart", 4200], ["held", 7000], ["together", 3400]];       // ms
 
@@ -213,13 +213,19 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
     let tags = [];
     function nameTags() {
       lines.replaceChildren(); names.replaceChildren();
-      tags = NAMES[S.hand].filter((q) => !small() || !q[5]).map(([id, sd, text, dx, dy]) => { const p = M.items.find((q) => M.d.parts[q.part].id === id && (!sd || q.side === sd)); if (!p) return null; const e = el("span", {}, text), l = document.createElementNS(NSV, "path"); names.append(e); lines.append(l); return { p, e, l, dx, dy, w: 0 }; }).filter(Boolean);
+      tags = NAMES[S.hand].filter((q) => !small() || !q[5]).map(([id, sd, text, dx, dy, , phone]) => { const p = M.items.find((q) => M.d.parts[q.part].id === id && (!sd || q.side === sd)); if (!p) return null; const e = el("span", {}, text), l = document.createElementNS(NSV, "path"); names.append(e); lines.append(l); return { p, e, l, at: small() && phone || [dx, dy], w: 0 }; }).filter(Boolean);
       for (const t of tags) t.w = t.e.offsetWidth;
     }
     function drawTags() {
       const a = clamp((S.k - 0.82) / 0.16), z = Math.min(1.1, 1 / frame.s / 1.25) * (small() ? 0.95 : 1); names.style.opacity = lines.style.opacity = a; if (!a) return;
-      for (const t of tags) { const [x, y] = screen(t.p.now), left = t.dx < 0; let X = x + t.dx * z, Y = y + t.dy * z; X = left ? clamp(X, t.w + 8, W - 8) : clamp(X, 8, W - t.w - 8); Y = clamp(Y, 14, H - 14);
-        t.e.style.transform = `translate(${Math.round(left ? X - t.w : X)}px,${Math.round(Y)}px) translateY(-50%)`; t.l.setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${(X + (left ? 4 : -4)).toFixed(1)} ${Y.toFixed(1)}`); }
+      const put = (t, X, Y) => { t.X = clamp(X, t.w / 2 + 8, W - t.w / 2 - 8); t.Y = clamp(Y, 14, H - 14); t.end = t.X + (t.at[0] < 0 ? t.w / 2 + 4 : -t.w / 2 - 4); };   // X, Y: middle of the text, end: where its line stops
+      for (const t of tags) { [t.x, t.y] = screen(t.p.now); put(t, t.x + t.at[0] * z + (t.at[0] < 0 ? -t.w : t.w) / 2, t.y + t.at[1] * z); }
+      for (let n = 0; n < 3; n++) for (const t of tags) for (const q of tags) if (q !== t) {          // a name steps aside for another name and for its line
+        if (Math.abs(q.X - t.X) < (q.w + t.w) / 2 + 6 && Math.abs(q.Y - t.Y) < 23) put(q, q.X, t.Y + (q.Y < t.Y ? -23 : 23));
+        const L = Math.hypot(t.end - t.x, t.Y - t.y) || 1, ux = (t.end - t.x) / L, uy = (t.Y - t.y) / L, vx = q.X - t.x, vy = q.Y - t.y, along = vx * ux + vy * uy, off = vy * ux - vx * uy, far = Math.abs(ux) * q.w / 2 + Math.abs(uy) * 11, room = Math.abs(uy) * q.w / 2 + Math.abs(ux) * 11 + 4 - Math.abs(off);
+        if (room > 0 && along > -far && along < L + far) put(q, q.X - uy * (off < 0 ? -room : room), q.Y + ux * (off < 0 ? -room : room));
+      }
+      for (const t of tags) { t.e.style.transform = `translate(${Math.round(t.X - t.w / 2)}px,${Math.round(t.Y)}px) translateY(-50%)`; t.l.setAttribute("d", `M${t.x.toFixed(1)} ${t.y.toFixed(1)}L${t.end.toFixed(1)} ${t.Y.toFixed(1)}`); }
     }
 
     // ---- drawing: only when something changes, only on screen
