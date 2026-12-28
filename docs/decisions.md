@@ -369,7 +369,7 @@ We used two rules from industry. Design for manufacturing (DFM): every single pa
 | Rule | What it means here |
 |---|---|
 | Few metal parts made to order | <!--=link.metal_kinds-->6<!--/--> drawings for OLGA Link, <!--=rail.metal_kinds-->6<!--/--> for OLGA Rail. Most are flat plates. Only the cam disc, the hub and the jaws are real milling or turning work |
-| Prints without cleaning up | No printed part needs supports. One nozzle, 0.4 mm. Each part lies so that the layers run along the force |
+| Prints without cleaning up | Only the two lever covers of OLGA Link need supports. One nozzle, 0.4 mm. Each part lies so that the layers run along the force |
 | One part does several jobs | The shells are frame, cover and cooling at the same time. Pads, USB flap and cable grommet just push in, without screws or glue |
 | Use the same part twice | <!--=both.same_kinds-->21<!--/--> kinds of parts are the same in both hands: motor, board, cable, foot, plate, fingers. Both jaws are one drawing. The two lever plates have the same outline and are a mirror pair |
 | Few tools | Four hex keys for the whole hand: 1.5, 2, 2.5 and 4 mm |

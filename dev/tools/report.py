@@ -11,7 +11,7 @@ What it writes, never edit these by hand:
     docs/report/fig/data_rec_*.tex     one record of docs/results: answer, charts, how far to trust it, tables, settings
     docs/report/fig/data_tab_*.tex     tables that belong to no single record: overview, commands, data files, bench tests, tolerances of the metal parts
     docs/report/fig/data_*.pdf         the charts, made by the code in dev/tools/results, on white
-Written by hand: olga.sty (the look), OLGA_data_book.tex (the text between the records), OLGA_report.tex.
+Written by hand: olga.sty (the look of the data book), OLGA_data_book.tex (the text between the records), OLGA_report.tex (the paper, in the format of the journal HardwareX).
 
 Needs Python 3 with numpy and matplotlib, and pdflatex (MiKTeX or TeX Live). Run python dev/tools/results.py first when data has changed.
 """

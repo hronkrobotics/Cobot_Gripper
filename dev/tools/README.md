@@ -45,7 +45,7 @@ Run the commands in the main folder of the repository, from top to bottom. Where
 | 15 | `python dev/tools/results.py` | under 1 min | All pages and charts in [Results](../../docs/results/README.md), from the result files. Also run it after each new result. It starts no simulation. With `--check` it changes nothing and says which page is older than its data |
 | 16 | `python dev/site/tools/export_site_data.py` | not measured | 3D models, part lists and step texts of the website |
 | 17 | `python dev/tools/renders.py`<br>`python dev/tools/mechanism_film.py`<br>`python dev/tools/hero_film.py run`, then `frames`, `film` and `stills` | not measured, many pictures | Large pictures and the picking film of the website and the report. Only when the look of a hand or the picking runs changed |
-| 18 | `python docs/report/fig/report_figures.py`<br>`python dev/tools/report.py` | not measured | The [report](../../docs/report/OLGA_report.pdf) and the [data book](../../docs/report/OLGA_data_book.pdf), as PDF |
+| 18 | `python docs/report/fig/report_figures.py`<br>`python docs/report/fig/paper_tables.py`<br>`python dev/tools/report.py` | not measured | The [paper](../../docs/report/OLGA_report.pdf) and the [data book](../../docs/report/OLGA_data_book.pdf), as PDF |
 | 19 | `python dev/site/build.py --check` | not measured | Puts the website together in `dev/site/_site` and looks for dead links. It goes online by hand, see the [website page](../site/README.md) |
 | 20 | `python dev/tools/check_repo.py` | 40 s | Says whether you can publish |
 

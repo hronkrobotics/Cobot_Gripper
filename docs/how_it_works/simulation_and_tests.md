@@ -10,7 +10,7 @@ Every number of OLGA starts as a calculation. This page shows how it becomes a t
 | The most important ones | one free day |
 | First of all | turn the bare motor by hand with a multimeter on its plug, 10 minutes |
 
-[All results in charts](../results/README.md) · [Report (PDF)](../report/OLGA_report.pdf) · [Data book (PDF)](../report/OLGA_data_book.pdf) · [Test plan](../../dev/tests/README.md) · [Simulation](../../dev/simulation/README.md) · [Strength calculation](../../dev/simulation/fea/README.md) · [Bin picking](../../dev/simulation/mujoco/README.md) · [Safety](../../SAFETY.md)
+[All results in charts](../results/README.md) · [Paper, a draft (PDF)](../report/OLGA_report.pdf) · [Data book (PDF)](../report/OLGA_data_book.pdf) · [Test plan](../../dev/tests/README.md) · [Simulation](../../dev/simulation/README.md) · [Strength calculation](../../dev/simulation/fea/README.md) · [Bin picking](../../dev/simulation/mujoco/README.md) · [Safety](../../SAFETY.md)
 
 ## From a claim to a test
 
