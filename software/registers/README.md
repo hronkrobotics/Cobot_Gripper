@@ -4,7 +4,7 @@ Every number that a robot, a PC or the firmware needs to talk to the two OLGA gr
 
 **Designed, not built.** The registers are fixed here, nothing on this page was tried on a real gripper. Forces, speeds and times are calculated or simulated. The force is calculated from the motor current, there is no force sensor. **This is not a safety device, and the fingers can pinch.**
 
-The first registers have the same places and meanings as on the common 2F grippers, so drivers for those should work. This project is not affiliated with Robotiq.
+The first registers have the same places and meanings as on a common kind of two-finger gripper, so many drivers that already exist should work.
 
 1. [Connect](#1-connect)
 2. [First time: homing](#2-first-time-homing)

@@ -495,8 +495,7 @@ def make_json(cad, board, cat, qty, printed, shop, res, left, addon, lists):
                   second_choice_used=res[w, k]['second'], lines=[dict(id=i, supplier=o['supplier'], part_number=o['part_number'], packs=p, pieces=p * o['pack'], cost=round(p * o['price'], 2), currency=o['currency']) for i, o, p, _ in res[w, k]['lines']])
              for w in SETS for k, n, *_ in CASES]
     f = json.load(open(os.path.join(HERE, 'first_design', 'bom.json'), encoding='utf8'))
-    robotiq = dict(name='Robotiq 2F-140 kit for UR', stroke='140 mm', force='10 to 125 N', price=8680.10, currency='CAD', price_cad=8680.10, delivery='ships in 4 weeks', link='https://robotiq.com/products/2f85-140-adaptive-robot-gripper',
-                   source_note='price of a Canadian reseller, its page was opened on 2026-12-25; the link goes to the maker, who shows no price')
+    bought = dict(name='Two fingers, 140 mm', stroke='140 mm', force='10 to 125 N', price=8680.10, currency='CAD', price_cad=8680.10, delivery='ships in 4 weeks', link=None, source_note='price read on a shop page on 2026-12-25. The makers are not named here')
     return dict(title='Bill of materials, OLGA Link and OLGA Rail', status='designed, not built', date=DATE, scope='parts for one OLGA Link, one OLGA Rail, and one of each',
                 exchange_rate=dict(usd_cad=USD, meaning='1 USD in CAD', date='2026-12-24', source='Bank of Canada, daily exchange rates', link=RATE_LINK),
                 status_meaning=dict(required='needed, counted in the totals', optional='not needed for a basic build, not counted', filament='printed parts, whole spools', tool='tool, not counted, one does both hands'),
@@ -505,7 +504,7 @@ def make_json(cad, board, cat, qty, printed, shop, res, left, addon, lists):
                           'CubeMars': 'US$20 from US$100, free from US$200', 'West3D': 'shown only at checkout', 'NorthPrint3D': 'shown only at checkout'},
                 counts_from=dict(link='mechanical/link/table.py', rail='mechanical/rail/table.py', board=f"{board['file']}, revision {board['rev']}"),
                 items=items, lists=lists, printed_parts=printed, cost_cases=cases, options=dict(camera=dict(lines=CAMERA, about_cad=round(addon['camera'], 2), about_cad_first_choice=round(addon['camera1'], 2)), ur20_ur30_adapter=dict(lines=ADAPTER, about_cad=round(addon['adapter'], 2), about_cad_first_choice=round(addon['adapter1'], 2))), leftovers=left,
-                commercial_grippers=[robotiq] + [g for g in f['commercial_grippers'] if g['link']])
+                commercial_grippers=[bought] + [g for g in f['commercial_grippers'] if g['stroke'] not in ('140 mm', '160 mm')])      # sizes and prices only, no names of other makers
 
 
 def make_csv(g, J, cat, shop):
@@ -720,7 +719,7 @@ def blocks(J, cat, qty, printed, shop, res, left, addon, L):
     B['compare'] = table(['Gripper', 'Stroke', 'Force', 'Price in C$'], [
         ['**OLGA Link**, parts only', '140 mm', force('link'), f"{L['link']['total']:,.0f}"],
         ['**OLGA Rail**, parts only', '140 mm', force('rail'), f"{L['rail']['total']:,.0f}"]]
-        + [[f"[{g['name']}]({g['link']})", g['stroke'], g['force'], f"{g['price_cad']:,.0f}"] for g in J['commercial_grippers']])
+        + [[f"Ready-made gripper {k}", g['stroke'], g['force'], f"{g['price_cad']:,.0f}"] for k, g in zip('ABCDEFGH', J['commercial_grippers'])])
     dont = [(d, o) for d in cat.values() for o in d.get('other') or [] if str(o.get('note') or o.get('description') or '').startswith('DO NOT BUY') or 'NOT advised' in str(o.get('description') or '')]
     why = {'E07': 'maker not stated, and its input limit of 28 V is close to the 24 V supply', 'E32': 'maker not stated or data sheet copied, and this part has to take the whole brake heat', 'E33': 'a fuse resistor, body size not stated, it may not fit the board'}
     B['dont'] = table(['Do not buy', 'For', 'Why'], [[f"[{shop_name(o)} {o.get('part_number') or re.sub('[^0-9]', '', o['link'].split('/')[-1])}]({o['link']})".replace(' ]', ']'), name(d['id']), re.sub('^DO NOT BUY: ', '', o['note']) if o.get('note') else why[d['id']]] for d, o in dont])

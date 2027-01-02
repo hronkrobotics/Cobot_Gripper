@@ -455,15 +455,15 @@ Whole packs leave spare parts, enough of most screws for many hands.
 |---|---|---|---|
 | **OLGA Link**, parts only | 140 mm | <!--=link.grip_short_low_N-->83<!--/--> to <!--=link.grip_short_high_N-->99<!--/--> N for a short time, <!--=link.grip_always_low_N-->65<!--/--> to <!--=link.grip_always_high_N-->70<!--/--> N without a time limit (calculated) | 1,121 |
 | **OLGA Rail**, parts only | 140 mm | <!--=rail.grip_short_low_N-->96<!--/--> to <!--=rail.grip_short_high_N-->97<!--/--> N for a short time, <!--=rail.grip_always_low_N-->62<!--/--> to <!--=rail.grip_always_high_N-->80<!--/--> N without a time limit (calculated) | 1,261 |
-| [Robotiq 2F-140 kit for UR](https://robotiq.com/products/2f85-140-adaptive-robot-gripper) | 140 mm | 10 to 125 N | 8,680 |
-| [DH-Robotics AG-105-145](https://ca.robotshop.com/products/dh-robotics-ag-105-145-w-s-linkage-type-adaptive-robot-gripper) | 145 mm | not stated on the shop page | 4,600 |
-| [DH-Robotics AG-160-95](https://ca.robotshop.com/products/dh-robotics-dh-robotics-ag-160-95-w-s-linkage-type-adaptive-electric-robot-gripper) | 95 mm | 45 to 160 N | 4,395 |
-| [UFACTORY Gripper G2](https://www.shop.ufactory.cc/products/gripper-g2) | 84 mm | 10 to 50 N | 2,866 |
-| [Inspire EG2-4C2](https://www.knoxlabs.com/products/inspire-robots-eg2-4c2-electric-gripper) | 70 mm | 0 to 20 N | 1,293 |
-| [DH-Robotics PGEA-50-26](https://ca.robotshop.com/products/dh-robotics-pgea-50-26-slim-type-electric-parallel-gripper) | 26 mm | 15 to 50 N | 970 |
+| Ready-made gripper A | 140 mm | 10 to 125 N | 8,680 |
+| Ready-made gripper B | 145 mm | not stated on the shop page | 4,600 |
+| Ready-made gripper C | 95 mm | 45 to 160 N | 4,395 |
+| Ready-made gripper D | 84 mm | 10 to 50 N | 2,866 |
+| Ready-made gripper E | 70 mm | 0 to 20 N | 1,293 |
+| Ready-made gripper F | 26 mm | 15 to 50 N | 970 |
 <!-- /compare -->
 
-This is not a fair comparison. A bought gripper is assembled, tested and has a warranty. Our price has no labor, tools or testing in it, and our forces are calculated. The other makers are not affiliated with this project.
+This is not a fair comparison. A bought gripper is assembled, tested and has a warranty. Our price has no labor, tools or testing in it, and our forces are calculated. The prices of the ready-made grippers come from shop pages, read on 25 December 2026.
 
 ## How sure is this
 

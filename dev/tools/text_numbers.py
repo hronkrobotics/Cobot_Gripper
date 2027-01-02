@@ -194,9 +194,9 @@ def gather():
                 put(f"{c['gripper']}.metal_cad", c['suppliers'].get('JLCCNC', {}).get('goods'), 0, src)
         for k, v in b['options'].items():
             put(f'option.{k}_cad', v['about_cad'], 0, src), put(f'option.{k}_first_cad', v['about_cad_first_choice'], 0, src)
-        put('robotiq.price_cad', b['commercial_grippers'][0]['price_cad'], 0, src)
+        put('bought.price_140_cad', b['commercial_grippers'][0]['price_cad'], 0, src)
         for g in GRIPS:
-            put(f'{g}.part_of_robotiq_percent', 100 * next(c['total_cad'] for c in b['cost_cases'] if (c['gripper'], c['id']) == (g, 'all')) / b['commercial_grippers'][0]['price_cad'], 0, src)
+            put(f'{g}.part_of_bought_percent', 100 * next(c['total_cad'] for c in b['cost_cases'] if (c['gripper'], c['id']) == (g, 'all')) / b['commercial_grippers'][0]['price_cad'], 0, src)
     tested(put)
     more(put)
     return N

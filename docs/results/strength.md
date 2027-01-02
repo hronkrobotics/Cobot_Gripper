@@ -228,7 +228,7 @@ These loads are too much. Avoid them:
 | **Settings** | Hand 0, 70, 100, 140 mm open, the worst one counts<br>Stress nearer than 1 mm to a sharp edge does not count for the margin. The table of the sharp edges lists it<br>Printed PET-CF: 16 MPa along the layers and 8 across them for a short time<br>Printed PET-CF: 10 MPa along the layers and 5 across them for hours<br>Printed PET-CF: 40 MPa along the layers and 20 across them before it bends for good |
 | **Number of runs** | 481 results for 34 parts. One model has 43,986 to 287,760 numbers to find |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [rail.py](../../dev/simulation/fea/olga/rail.py) with our own [finite element program](../../dev/simulation/fea/README.md) |
 | **Raw data** | [rail.json](../../dev/simulation/fea/olga/results/rail.json), [numbers_fea_rail.json](../../dev/simulation/fea/olga/results/numbers_fea_rail.json) |
 | **Make it again** | `python dev/simulation/fea/olga/rail.py` |
@@ -564,7 +564,7 @@ These loads are too much. Avoid them:
 | **Settings** | Hand 0, 70, 100, 134, 139.9 mm open, the worst one counts<br>Stress nearer than 2 mm to a sharp edge does not count for the margin. The table of the sharp edges lists it<br>Printed PET-CF: 16 MPa along the layers and 8 across them for a short time<br>Printed PET-CF: 10 MPa along the layers and 5 across them for hours<br>Printed PET-CF: 40 MPa along the layers and 20 across them before it bends for good |
 | **Number of runs** | 579 results for 35 parts. One model has 62,214 to 290,925 numbers to find |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-26, check number of the parts `dec698c3` |
+| **Result of** | 2026-12-26, check number of the parts `c4ac09be` |
 | **Program** | [link.py](../../dev/simulation/fea/olga/link.py) with our own [finite element program](../../dev/simulation/fea/README.md) |
 | **Raw data** | [link.json](../../dev/simulation/fea/olga/results/link.json), [numbers_fea_link.json](../../dev/simulation/fea/olga/results/numbers_fea_link.json) |
 | **Make it again** | `python dev/simulation/fea/olga/link.py` |
@@ -605,7 +605,7 @@ State: **final.**
 | **What we loaded or changed** | 50 N on both fingertips in the grip direction, and 50 N on one fingertip from the side |
 | **Settings** | All parts together: finger, arms or jaw, bearings, body and foot. Without play. The worst opening counts |
 | **State** | OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same<br>OLGA Link: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | OLGA Rail: 2026-12-25, check number of the parts `d84c77e2`<br>OLGA Link: 2026-12-26, check number of the parts `dec698c3` |
+| **Result of** | OLGA Rail: 2026-12-25, check number of the parts `457e2ebc`<br>OLGA Link: 2026-12-26, check number of the parts `c4ac09be` |
 | **Program** | [link.py and rail.py](../../dev/simulation/fea/olga) |
 | **Raw data** | [numbers_fea_rail.json](../../dev/simulation/fea/olga/results/numbers_fea_rail.json), [rail.json](../../dev/simulation/fea/olga/results/rail.json), [numbers_fea_link.json](../../dev/simulation/fea/olga/results/numbers_fea_link.json), [link.json](../../dev/simulation/fea/olga/results/link.json) |
 | **Make it again** | `python dev/simulation/fea/olga/rail.py`<br>`python dev/simulation/fea/olga/link.py` |
@@ -722,4 +722,4 @@ State: **final.**
 
 More: [the program and its limits](../../dev/simulation/fea/README.md).
 
-<!-- text 6671cdb240af -->
+<!-- text d10ad0d62f5f -->

@@ -353,7 +353,7 @@ def gear_meaning(c):
     if (few, now[1]) in at:
         s = at[few, now[1]]
         t += (f'\n\nA gear with {few:g} teeth would hold {s["grip_hours_N"]:.0f} N for hours instead of {q["grip_hours_N"]:.0f} N, and the hand could wait {s["wait_mm"]:.0f} mm open instead of {q["wait_mm"]:.0f} mm. But it does not fit into this hand: every other gear moves both racks. With {few:g} teeth they move inward, '
-              'and then their screws miss the metal of the jaw. That is a new jaw, not only a new gear. The gears between were calculated, but nobody has drawn a place for their racks.')
+              'and then their screws miss the metal of the jaw. So this needs a new jaw as well. The gears between were calculated, but nobody has drawn a place for their racks.')
     s = beside(c, 'strength_rail')
     r = min((r for r in s.get('rail')['rows'] if r['part'].startswith('Spring ') and r['case'] == 'springs_held'), key=lambda r: r['margin'], default=None) if s else None
     if r:

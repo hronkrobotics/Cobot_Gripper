@@ -32,7 +32,7 @@ Good quality and little play come first, and cheap parts wherever cheap is good 
 | Flange to fingertip | 245 mm | 200 mm |
 | Body width closed / depth | 220 / 75 mm (electronics box may add up to 30 mm behind) | 150 / 65 mm |
 | After sudden power loss | keep a 1 kg part (about 25 N per finger at friction 0.4) | full force |
-Benchmarks: Robotiq 2F-140 10 to 125 N, 1025 g, closed height 232.8. OnRobot RG6 publishes 0.1 to 0.3 mm reversing play. Our first design, a stepper with a screw: 1.4 mm play with pivots clamped, about 36 N, seat 196.7 mm high.
+Benchmarks: a ready-made two-finger gripper of 140 mm has 10 to 125 N, 1025 g, closed height 232.8. Another one of 160 mm states 0.1 to 0.3 mm reversing play. Our first design, a stepper with a screw: 1.4 mm play with pivots clamped, about 36 N, seat 196.7 mm high.
 
 ## 2. What stays the same in every concept (leave it out of cost, include it in mass)
 XIAO ESP32-S3 board, RS485, 24 to 5 V converter, PCB, robot cable, camera, robot flange screws, finger screws: about US$140. Not part of the two costs in section 9.

@@ -7,7 +7,7 @@
     python dev/tools/check_repo.py --numbers       also asks the CAD if the numbers in the texts are still right. Two minutes, needs the Python of the CAD kit
     python dev/tools/check_repo.py links mermaid   only these checks
 
-Checks: links private makers size dashes numbers mermaid basics left_over
+Checks: links private makers size dashes words numbers mermaid basics left_over
 Ends with 1 when a REPAIR is left, else with 0. Looks at the files that git has or would take (git ls-files, only reading). Standard library only, Python 3.10 or newer.
 
 Words that must not go public, but would give something away if they stood here, belong into a file OUTSIDE the repository.
@@ -33,21 +33,21 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 PRIVATE_FOLDER = '_media_in'                                            # files of the makers, on the computer of the author only
-CHECKS = ('basics', 'links', 'private', 'makers', 'size', 'dashes', 'numbers', 'mermaid', 'left_over')
+CHECKS = ('basics', 'links', 'private', 'makers', 'size', 'dashes', 'words', 'numbers', 'mermaid', 'left_over')
 LEVELS = ('REPAIR', 'LOOK', 'HINT')
 BIG_FILE, BIG_FOLDER, BIG_ALL = 10e6, 50e6, 500e6                       # bytes
 BIG_OK = [('mechanical/*/cad/*.f3d', 30e6)]                             # the whole hand for Autodesk Fusion, with all sketches. GitHub takes up to 100 MB
 FUSION = 'mechanical/*/cad/*'                                           # the only files that Fusion may write, see shared_from_fusion()
 MOTOR = ('_media_in/cad/cubemars_ak45_10/ak45_10_solid.step', 'mechanical/common/step/ak45_10.step')      # the motor of the maker, and the one that we drew
 MOST = 6                                                               # lines of one kind in one file, more only with --all
-TEXT = {'.md', '.html', '.htm', '.css', '.js', '.mjs', '.py', '.json', '.txt', '.csv', '.xml', '.yaml', '.yml', '.toml', '.ini', '.cfg', '.h', '.hpp', '.c', '.cpp', '.lua', '.script', '.sh', '.urdf',
+TEXT = {'.md', '.tex', '.bib', '.html', '.htm', '.css', '.js', '.mjs', '.py', '.json', '.txt', '.csv', '.xml', '.yaml', '.yml', '.toml', '.ini', '.cfg', '.h', '.hpp', '.c', '.cpp', '.lua', '.script', '.sh', '.urdf',
         '.svg', '.kicad_pcb', '.kicad_sch', '.kicad_pro', '.kicad_mod', '.kicad_sym', '.gitignore', ''}
 CAD = {'.step', '.stp', '.stl', '.3mf', '.f3d', '.f3z', '.pdf', '.dxf', '.glb', '.iges', '.igs', '.sldprt', '.sldasm', '.x_t', '.ipt', '.iam'}
 
 # ---------------------------------------------------------------- words that never belong into a public file. The brackets keep this file from finding itself
 WORDS = [
     # name, level, pattern, what is fine, one of these pieces must be in the text in small letters (that makes it fast)
-    ('e-mail address', 'REPAIR', r'\b[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}\b', r'@example\.(?:com|org)|noreply@|dev/site/vendor/', '@'),
+    ('e-mail address', 'REPAIR', r'\b[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}\b', r'@example\.(?:com|org)|noreply@|olga@\w+\.|dev/site/vendor/', '@'),
     ('folder of a private computer', 'REPAIR', r'(?i:\b[a-z]:[\\/]{1,2}users[\\/]|/c/[u]sers/)|(?<![\w.])/(?:home|Users)/[\w.]+/', r'/home/(?:user|pi|runner)/', 'users/ users\\ /home/'),
     ('temporary folder of a private computer', 'REPAIR', r'(?i)app[d]ata[\\/]|\bscratch[p]ad\b', None, 'app' + 'data scratch'),
     ('password or key', 'REPAIR', r'-----BEGIN [A-Z ]*PRIVATE[ ]KEY|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_[p]at_\w{20,}|\bAK[I]A[0-9A-Z]{16}\b|\bs[k]-[A-Za-z0-9_-]{24,}', None, 'private gh github akia sk-'),
@@ -56,6 +56,8 @@ WORDS = [
     ('word from the work behind the scenes', 'REPAIR', r'#+ LE[A]D\b|\bLE[A]D (?!if\b|else\b|for\b|in\b|and\b|or\b|is\b|mm\b)[a-z]{3,}|\b(?:by|from|of|the|ask) LE[A]D\b', None, 'lead'),
     ('name of a helper program', 'REPAIR', r'\bC[l]aude\b|\bAnth[r]opic\b|\bcl[a]ude\.ai\b', None, 'ude anth'),
     ('name of a work group', 'LOOK', r'\b[Oo]wner[:,]? [A-Z]{4,}\b|\b(?:RAIL|LINK) (?:DRIVE|BODY)\b', None, 'owner drive body'),
+    ('name of another maker of grippers, OLGA does not compare itself with them by name', 'REPAIR',
+     r'(?i)\brob[o]tiq|\b2F-?(?:85|140)\b|\bonr[o]bot\b|\b3FG1[5]\b|\bsch[u]nk\b|\binsp[i]re[ -]?robots?\b|\bdh-?rob[o]tics\b|\bf[e]sto\b|\bufact[o]ry\b|\bknoxl[a]bs\b', None, 'rob' 'otiq 2f- 2f8 2f1 onr' 'obot 3fg sch' 'unk insp' 'ire dh-rob' 'otics dhrob' 'otics fes' 'to ufact' 'ory knoxl' 'abs'),
     ('names the private folder, readers do not have it', 'LOOK', r'_media[_]in\b', r'^(?:dev/tools/|\.gitignore)', '_media'),
 ]
 NOTES = re.compile(r'(?:^|/)(?:T[A]LK|NOTES?|TODO|HANDOVER)(?:_\w+)?\.(?:md|txt)$', re.I)          # whole files, reported once
@@ -544,6 +546,22 @@ def check_dashes(F):
         n += 1
         for m in re.finditer('\u2014|&mdash;|&#8212;|\\\\u2014', text(f)):
             say('REPAIR' if web else 'LOOK', 'dashes', f, at(text(f), m.start()), 'long dash')
+    return f'{n} texts'
+
+
+# ---------------------------------------------------------------- words that nobody would say, the list of the website is for all texts
+def check_words(F):
+    sys.path.insert(0, os.path.join(ROOT, 'dev', 'site'))
+    import rules
+    L, n = [(re.compile(k, re.I), v) for k, v in rules.WORDS.items() if k != '\u2014'], 0      # long dashes have a check of their own
+    for f in F:
+        if not f.endswith(('.md', '.tex')) or fits(f, 'docs/report/fig/*') or NOTES.search(f):
+            continue
+        n += 1
+        t = re.sub(r'(?s)```.*?```|`[^`\n]*`|<!--.*?-->|https?://[^\s)}]+|(?<!\\)%[^\n]*' if f.endswith('.tex') else r'(?s)```.*?```|`[^`\n]*`|<!--.*?-->|https?://[^\s)}]+', blank, text(f))
+        for p, why in L:
+            for m in p.finditer(t):
+                say('LOOK', 'words', f, at(t, m.start()), f'"{" ".join(t[max(0, m.start() - 25):m.end() + 25].split())}". {why}')
     return f'{n} texts'
 
 

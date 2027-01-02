@@ -156,16 +156,14 @@ At first a rack with long levers won, with the motor behind the hand. When every
 
 The first picture is the idea we dropped. The second shows OLGA Rail on the left and OLGA Link on the right, without the front shell.
 
-| | Block outside, study, Rail / Link | Final OLGA Rail | Final OLGA Link | Robotiq 2F-140 |
-|---|---|---|---|---|
-| Depth | about 103 mm / about 103 mm | <!--=rail.depth_mm-->72<!--/--> mm | <!--=link.depth_mm-->72<!--/--> mm | 75 mm |
-| Width closed | not compared | <!--=rail.width_closed_mm-->160<!--/--> mm | <!--=link.width_closed_mm-->119<!--/--> mm | 128 mm |
-| Robot to fingertip, closed | 158 mm / 214 mm | <!--=rail.tip_closed_mm-->168.5<!--/--> mm | <!--=link.tip_closed_mm-->230.8<!--/--> mm | 232.8 mm |
-| Mass | 1.46 kg / 1.77 kg | <!--=rail.mass_kg-->1.40<!--/--> kg | <!--=link.mass_kg-->1.29<!--/--> kg | 1.02 kg |
+| | Block outside, study, Rail / Link | Final OLGA Rail | Final OLGA Link |
+|---|---|---|---|
+| Depth | about 103 mm / about 103 mm | <!--=rail.depth_mm-->72<!--/--> mm | <!--=link.depth_mm-->72<!--/--> mm |
+| Width closed | not compared | <!--=rail.width_closed_mm-->160<!--/--> mm | <!--=link.width_closed_mm-->119<!--/--> mm |
+| Robot to fingertip, closed | 158 mm / 214 mm | <!--=rail.tip_closed_mm-->168.5<!--/--> mm | <!--=link.tip_closed_mm-->230.8<!--/--> mm |
+| Mass | 1.46 kg / 1.77 kg | <!--=rail.mass_kg-->1.40<!--/--> kg | <!--=link.mass_kg-->1.29<!--/--> kg |
 
-<!-- source: the study with the block outside: planes -76.7 to 26.5, seat 96 and 152 plus the 62 mm finger. 2F-140 from its data sheet, without its coupling -->
-
-The shape is inspired by the Robotiq 2F-140. OLGA is not affiliated with Robotiq.
+<!-- source: the study with the block outside: planes -76.7 to 26.5, seat 96 and 152 plus the 62 mm finger. -->
 
 **What won.** One body. In a bin, everything that stands out behind the hand hits the wall before the fingers reach the part. One closed shape also keeps chips and cables away from the drive.
 
@@ -291,7 +289,7 @@ Adding a spring to our arms does not do it. The finger needs one more joint, a k
 
 <!-- source: docs/studies/scripts/adaptive_calc.py, arms of the study, US$80 to 120 times usd_cad -->
 
-There are also patents. We read the claims of US 8,973,958 and CA 2,856,622 (both Robotiq, listed until November 2032) and US 8,720,964 (Polyvalor, listed until April 2032). In our reading they cover the useful forms of such a finger. This is an engineer's reading, not legal advice. We did not search design patents or patents in Asia.
+There are also patents on such fingers, some of them listed until November 2032. In our reading they cover the useful forms. This is an engineer's reading, not legal advice, and we did not search design patents or patents in Asia. Look into it yourself before you build a finger with a knee.
 
 **What won.** Plain arms and a flat pinch. Friction does the work. For round parts there is a soft finger with ribs that bends around a bar, see [fingers](how_it_works/fingers.md).
 

@@ -70,7 +70,7 @@ Example: 30 N per finger and a friction of 0.3, our value for dry plastic. For s
 
 You need a 4 mm hex key with a long straight end: 50 mm for the 62 mm fingers, 68 mm for the 80 mm finger.
 
-1. **Open the hand and switch the robot's 24 V off.** Park OLGA Link first. OLGA Rail closes slowly when the power goes. So first put a long wooden block in, 5 mm smaller than the opening. Hold it by its end and keep your hand outside. The block must stop the metal jaws, not only the finger that you take off. Then switch off. Never work on an open hand that has power: it can snap shut.
+1. **Open the hand and switch the robot's 24 V off.** Park OLGA Link first. OLGA Rail closes slowly when the power goes. So first put a long wooden block in, 5 mm smaller than the opening. Hold it by its end and keep your hand outside. The block must stop the metal jaws. Between the fingers alone it is no use, because one of them comes off. Then switch off. Never work on an open hand that has power: it can snap shut.
 2. Put the key in from the tip and take out the one M5 screw.
 3. Lift the finger off. Wipe the seat clean.
 4. Put the new finger on. The cross key must drop into its groove, and the finger must sit flat without a gap.

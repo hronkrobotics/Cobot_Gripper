@@ -454,7 +454,7 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 | **Settings** | Parts of 10, 50, 100 and 130 mm, four grip forces for each |
 | **Number of runs** | OLGA Link: 31 checks with a limit<br>OLGA Rail: 30 checks with a limit |
 | **State** | OLGA Link: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same<br>OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | OLGA Link: 2026-12-26, check number of the parts `dec698c3`<br>OLGA Rail: 2026-12-26, check number of the parts `d84c77e2` |
+| **Result of** | OLGA Link: 2026-12-26, check number of the parts `c4ac09be`<br>OLGA Rail: 2026-12-26, check number of the parts `457e2ebc` |
 | **Program** | [export_robot.py](../../mechanical/cadkit/export_robot.py) |
 | **Raw data** | [link_tests.csv](../../dev/simulation/robots/results/link_tests.csv), [link_force.csv](../../dev/simulation/robots/results/link_force.csv), [link_frames.csv](../../dev/simulation/robots/results/link_frames.csv), [rail_tests.csv](../../dev/simulation/robots/results/rail_tests.csv), [rail_force.csv](../../dev/simulation/robots/results/rail_force.csv), [rail_frames.csv](../../dev/simulation/robots/results/rail_frames.csv) |
 | **Make it again** | `python mechanical/cadkit/export_robot.py link`<br>`python mechanical/cadkit/export_robot.py rail` |
@@ -463,4 +463,4 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 
 More: [the models](../../dev/simulation/robots/README.md).
 
-<!-- text 8787d0829622 -->
+<!-- text dd89abf50b49 -->

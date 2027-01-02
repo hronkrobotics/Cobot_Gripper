@@ -395,7 +395,7 @@ A bigger rail makes the hand stiffer, but it also adds 245 g. The springs have t
 | **Settings** | Only a few of all combinations, chosen so that the effect of one size is never mixed with another size or with a pair of sizes (a plan of the type 2^(7-3), resolution IV). The strength of jaw and body and the drive were calculated in separate models |
 | **Number of runs** | 16 planned runs and the hand as designed. All combinations would be 128 |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
 | **Raw data** | [effects.csv](../../dev/simulation/experiments/rail/data/effects.csv), [drive.csv](../../dev/simulation/experiments/rail/data/drive.csv), [body.csv](../../dev/simulation/experiments/rail/data/body.csv), [jaw.csv](../../dev/simulation/experiments/rail/data/jaw.csv) |
 | **Make it again** | `python dev/simulation/experiments/rail/experiments.py jaw body drive report` |
@@ -482,7 +482,7 @@ The weak point is the jaw beside the rack screw, when one finger alone takes all
 | **Settings** | Hand 140 mm open for the body, closed for the jaw. One thing changed at a time |
 | **Number of runs** | 7 variants, 6 depths of the body, 4 jaws |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
 | **Raw data** | [side_jaw.csv](../../dev/simulation/experiments/rail/data/side_jaw.csv), [side_body.csv](../../dev/simulation/experiments/rail/data/side_body.csv), [close_jaw.csv](../../dev/simulation/experiments/rail/data/close_jaw.csv), [close_body.csv](../../dev/simulation/experiments/rail/data/close_body.csv)<br>Shared with another record: [body.csv](../../dev/simulation/experiments/rail/data/body.csv), [jaw.csv](../../dev/simulation/experiments/rail/data/jaw.csv) |
 | **Make it again** | `python dev/simulation/experiments/rail/experiments.py jaw fine side close` |
@@ -498,7 +498,7 @@ State: **final.**
 
 **For a builder:** Keep 24 teeth and 54 coils, and never cut the springs shorter: their margin against wear is only 1.02. With 56 coils the margin is 1.07 and the hand loses 1.7 N.
 
-A gear with 20 teeth would hold 70 N for hours instead of 62 N, and the hand could wait 128 mm open instead of 91 mm. But it does not fit into this hand: every other gear moves both racks. With 20 teeth they move inward, and then their screws miss the metal of the jaw. That is a new jaw, not only a new gear. The gears between were calculated, but nobody has drawn a place for their racks. The [strength run](strength.md#do-the-parts-of-olga-rail-hold) uses a fixed limit of 700 MPa for the wire and gives a margin of 1.00, the formula here counts the strokes and gives 1.02. Both say: no reserve.
+A gear with 20 teeth would hold 70 N for hours instead of 62 N, and the hand could wait 128 mm open instead of 91 mm. But it does not fit into this hand: every other gear moves both racks. With 20 teeth they move inward, and then their screws miss the metal of the jaw. So this needs a new jaw as well. The gears between were calculated, but nobody has drawn a place for their racks. The [strength run](strength.md#do-the-parts-of-olga-rail-hold) uses a fixed limit of 700 MPa for the wire and gives a margin of 1.00, the formula here counts the strokes and gives 1.02. Both say: no reserve.
 
 <p>
 <picture>
@@ -564,7 +564,7 @@ A gear with 20 teeth would hold 70 N for hours instead of 62 N, and the hand cou
 | **Settings** | Everything else as designed. A spring lasts when its margin against wear and against setting is 1 or more |
 | **Number of runs** | 40 combinations |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
 | **Raw data** | [fine_drive.csv](../../dev/simulation/experiments/rail/data/fine_drive.csv) |
 | **Make it again** | `python dev/simulation/experiments/rail/experiments.py drive` |
@@ -695,7 +695,7 @@ State: **final.**
 | **Settings** | The real control program runs against a calculated drive. Speed 20 and 125 mm/s, asked force 20 and 100 N, softness of the rubber 260, 400 and 600 N m/rad and of the teeth 300 and 3000 N m/rad, play of the gearbox 0 and 18 arcmin (60 arcmin are 1°) |
 | **Number of runs** | 48 runs of the control program, 72 calculated hits |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [closed_stop.cpp](../../dev/simulation/experiments/rail/closed_stop.cpp), [experiments.py](../../dev/simulation/experiments/rail/experiments.py) |
 | **Raw data** | [closed_stop.csv](../../dev/simulation/experiments/rail/data/closed_stop.csv), [stops.csv](../../dev/simulation/experiments/rail/data/stops.csv) |
 | **Make it again** | `python dev/simulation/experiments/rail/experiments.py drive stop` |
@@ -704,4 +704,4 @@ State: **final.**
 
 More: [the whole study](../../dev/simulation/experiments/rail/README.md).
 
-<!-- text 225c440e020d -->
+<!-- text 562c693ff208 -->

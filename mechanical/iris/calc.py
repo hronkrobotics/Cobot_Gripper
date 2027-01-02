@@ -102,7 +102,7 @@ def force(out):
     print('  N m to pull open             ' + ''.join(f'{3 * (spring_T(o) + DRAG) / P.RATIO / 1000 / EFF + BACK:8.2f}' for o in OPS))
     small = [1.5 * (BACK * 1000 * P.RATIO / 3 + DRAG) / lever(o) + .1 * F_spr(o) for o in OPS]
     print('  smallest clean force         ' + ''.join(f'{f:8.1f}' for f in small) + '   (1.5 x friction + 10 % of the spring force that the motor carries)')
-    line('three times', f'{3 * pad(1.05, 80):.0f} N in all at 80 mm for good, {3 * pad(2.43, 80):.0f} short. OnRobot 3FG15: 10 to 240 N in all (maker)')
+    line('three times', f'{3 * pad(1.05, 80):.0f} N in all at 80 mm for good, {3 * pad(2.43, 80):.0f} short. A ready-made three-finger gripper: 10 to 240 N in all (its maker)')
     out.update(open_torque=hold[-1], floor=small)
 
 

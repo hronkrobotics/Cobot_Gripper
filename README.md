@@ -79,6 +79,6 @@ Built a part of it, or found a mistake? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License and credits
 
-[MIT](LICENSE). Design: [**Haroon Khalid**](https://haroon.hronk.ca). Sister project: [CR3 Robot Cell](https://github.com/hronkrobotics/CR3_Robot_Cell). North Print 3D sponsored the PET-CF filament, a stiff plastic with short carbon fibers.
+[MIT](LICENSE). Design: [**Haroon Khalid**](https://haroon.hronk.ca). Sister project: [CR3 Robot Cell](https://github.com/hronkrobotics/CR3_Robot_Cell). [NorthPrint3D](https://northprint3d.ca) sponsored the PET-CF filament, a stiff plastic with short carbon fibers.
 
-OLGA Link is inspired by the shape of the Robotiq 2F-140. This project is not affiliated with Robotiq, CubeMars, Dobot, Universal Robots or Seeed. All names belong to their owners.
+This project is not affiliated with CubeMars, Dobot, Universal Robots or Seeed. All names belong to their owners.

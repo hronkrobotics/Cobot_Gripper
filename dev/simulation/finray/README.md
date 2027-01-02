@@ -240,7 +240,7 @@ Under a long hold PET-CF creeps and the deflection about doubles. Near 50 °C th
 - **The study ran with a wall 4 to 5 % too stiff** (width factor, see Method). A new run with the right factor was started and stopped after 200 of 1,025 designs to save time. The finalists were compared at E 50, 75 and 110 MPa, a far wider range, so we do not expect another pick, but this was not run.
 - **Time and wear.** Creep, fatigue, heat, layer strength and wear are not in the model.
 - **Straight, centerd and clean.** The object sits square and in the middle of the 27 mm width. No twisted parts, no parts gripped by one edge, no dust or oil.
-- **Real grippers give a little** and will hold less than "gripper still". Published numbers point the same way: a Festo finger of 80 mm holds only about 8 to 14 N at about 100 N of total grip (read by eye from the graphs in their [data sheet](https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Documentation/2024/IT/DHAS_EN.PDF)). That finger is much softer.
+- **Real grippers give a little** and will hold less than "gripper still". Published numbers point the same way: a ready-made finger of 80 mm holds only about 8 to 14 N at about 100 N of total grip (read by eye from the graphs in its data sheet). That finger is much softer.
 - **The current finger is modeled less well.** Three of its checks against the second code fail. Its column in the table is good to about 20 %.
 - **Fingers with many thin ribs** are not proven either. Two published cases of that kind do not match.
 - **Flat things.** A flat block bridges the hollow and touches only two thin lines. Use the hard finger.

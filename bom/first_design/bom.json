@@ -6190,7 +6190,7 @@
  ],
  "commercial_grippers": [
   {
-   "name": "Common 140 mm adaptive two-finger gripper",
+   "name": "Two fingers, 140 mm",
    "stroke": "140 mm",
    "force": "10 to 125 N",
    "price": 5995.0,
@@ -6198,10 +6198,10 @@
    "delivery": "backorder",
    "link": null,
    "price_cad": 8596.23,
-   "source_note": "price read on a shop page on 2026-12-25, link not listed here, not opened again"
+   "source_note": "price read on a shop page on 2026-12-25. The makers are not named here"
   },
   {
-   "name": "OnRobot RG6",
+   "name": "Two fingers, 160 mm",
    "stroke": "160 mm",
    "force": "25 to 120 N",
    "price": 9895.6,
@@ -6209,62 +6209,62 @@
    "delivery": "ships in 18 days",
    "link": null,
    "price_cad": 9895.6,
-   "source_note": "price read on a shop page on 2026-12-25, link not listed here, not opened again"
+   "source_note": "price read on a shop page on 2026-12-25. The makers are not named here"
   },
   {
-   "name": "DH-Robotics AG-105-145",
+   "name": "Two fingers, 145 mm",
    "stroke": "145 mm",
    "force": "not stated on the shop page",
    "price": 4600.0,
    "currency": "CAD",
    "delivery": "special order, 2 to 6 weeks",
-   "link": "https://ca.robotshop.com/products/dh-robotics-ag-105-145-w-s-linkage-type-adaptive-robot-gripper",
+   "link": null,
    "price_cad": 4600.0,
-   "source_note": null
+   "source_note": "price read on a shop page on 2026-12-25. The makers are not named here"
   },
   {
-   "name": "DH-Robotics AG-160-95",
+   "name": "Two fingers, 95 mm",
    "stroke": "95 mm",
    "force": "45 to 160 N",
    "price": 4395.0,
    "currency": "CAD",
    "delivery": "special order, 2 to 6 weeks",
-   "link": "https://ca.robotshop.com/products/dh-robotics-dh-robotics-ag-160-95-w-s-linkage-type-adaptive-electric-robot-gripper",
+   "link": null,
    "price_cad": 4395.0,
-   "source_note": null
+   "source_note": "price read on a shop page on 2026-12-25. The makers are not named here"
   },
   {
-   "name": "UFACTORY Gripper G2",
+   "name": "Two fingers, 84 mm",
    "stroke": "84 mm",
    "force": "10 to 50 N",
    "price": 1999.0,
    "currency": "USD",
    "delivery": "2 to 4 weeks",
-   "link": "https://www.shop.ufactory.cc/products/gripper-g2",
+   "link": null,
    "price_cad": 2866.37,
-   "source_note": null
+   "source_note": "price read on a shop page on 2026-12-25. The makers are not named here"
   },
   {
-   "name": "Inspire EG2-4C2",
+   "name": "Two fingers, 70 mm",
    "stroke": "70 mm",
    "force": "0 to 20 N",
    "price": 901.95,
    "currency": "USD",
    "delivery": "ships in 15 to 30 days",
-   "link": "https://www.knoxlabs.com/products/inspire-robots-eg2-4c2-electric-gripper",
+   "link": null,
    "price_cad": 1293.31,
-   "source_note": null
+   "source_note": "price read on a shop page on 2026-12-25. The makers are not named here"
   },
   {
-   "name": "DH-Robotics PGEA-50-26",
+   "name": "Two fingers, 26 mm",
    "stroke": "26 mm",
    "force": "15 to 50 N",
    "price": 970.0,
    "currency": "CAD",
    "delivery": "special order, 2 to 6 weeks",
-   "link": "https://ca.robotshop.com/products/dh-robotics-pgea-50-26-slim-type-electric-parallel-gripper",
+   "link": null,
    "price_cad": 970.0,
-   "source_note": null
+   "source_note": "price read on a shop page on 2026-12-25. The makers are not named here"
   }
  ],
  "link_check": {
@@ -6280,10 +6280,8 @@
    "inno-maker.com": 1,
    "northprint3d.ca": 2,
    "sainsmart.com": 1,
-   "ca.robotshop.com": 3,
-   "shop.ufactory.cc": 1,
-   "knoxlabs.com": 1
+   "other shops": 5
   },
-  "note": "Prices and stock texts are from the last reading of the day. The price pages of the first two commercial grippers were read earlier that day, are not linked, and were not opened again."
+  "note": "Prices and stock texts are from the last reading of the day. The prices of the ready-made grippers were read earlier that day."
  }
 }

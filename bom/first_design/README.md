@@ -286,17 +286,17 @@ Prices seen on shop pages on 25 December 2026, without tax and delivery.
 | Gripper | Stroke | Force | Price seen | In C$ | Delivery seen |
 |---|---|---|---|---|---|
 | **This design** | 140 mm | about 35 N (calculated) | C$304.37 for parts | C$304.37 | not built yet |
-| Common 140 mm adaptive two-finger gripper | 140 mm | 10 to 125 N | US$5,995.00 | C$8,596.23 | backorder |
-| OnRobot RG6 | 160 mm | 25 to 120 N | C$9,895.60 | C$9,895.60 | ships in 18 days |
-| [DH-Robotics AG-105-145](https://ca.robotshop.com/products/dh-robotics-ag-105-145-w-s-linkage-type-adaptive-robot-gripper) | 145 mm | not stated on the shop page | C$4,600.00 | C$4,600.00 | special order, 2 to 6 weeks |
-| [DH-Robotics AG-160-95](https://ca.robotshop.com/products/dh-robotics-dh-robotics-ag-160-95-w-s-linkage-type-adaptive-electric-robot-gripper) | 95 mm | 45 to 160 N | C$4,395.00 | C$4,395.00 | special order, 2 to 6 weeks |
-| [UFACTORY Gripper G2](https://www.shop.ufactory.cc/products/gripper-g2) | 84 mm | 10 to 50 N | US$1,999.00 | C$2,866.37 | 2 to 4 weeks |
-| [Inspire EG2-4C2](https://www.knoxlabs.com/products/inspire-robots-eg2-4c2-electric-gripper) | 70 mm | 0 to 20 N | US$901.95 | C$1,293.31 | ships in 15 to 30 days |
-| [DH-Robotics PGEA-50-26](https://ca.robotshop.com/products/dh-robotics-pgea-50-26-slim-type-electric-parallel-gripper) | 26 mm | 15 to 50 N | C$970.00 | C$970.00 | special order, 2 to 6 weeks |
+| Two fingers, 140 mm | 140 mm | 10 to 125 N | US$5,995.00 | C$8,596.23 | backorder |
+| Two fingers, 160 mm | 160 mm | 25 to 120 N | C$9,895.60 | C$9,895.60 | ships in 18 days |
+| Two fingers, 145 mm | 145 mm | not stated on the shop page | C$4,600.00 | C$4,600.00 | special order, 2 to 6 weeks |
+| Two fingers, 95 mm | 95 mm | 45 to 160 N | C$4,395.00 | C$4,395.00 | special order, 2 to 6 weeks |
+| Two fingers, 84 mm | 84 mm | 10 to 50 N | US$1,999.00 | C$2,866.37 | 2 to 4 weeks |
+| Two fingers, 70 mm | 70 mm | 0 to 20 N | US$901.95 | C$1,293.31 | ships in 15 to 30 days |
+| Two fingers, 26 mm | 26 mm | 15 to 50 N | C$970.00 | C$970.00 | special order, 2 to 6 weeks |
 
 * The cheapest bought gripper seen with at least 140 mm of stroke costs C$4,600.00. The parts for this design cost about 1/15 of that.
 * This is not a like for like comparison. Our number has no labour, filament, assembly, testing or warranty in it, and our force is a calculated value.
-* The other grippers are not affiliated with this project. The shop pages for the first two are not linked here.
+* The prices come from shop pages. The makers are not named here.
 
 ## Do not buy
 

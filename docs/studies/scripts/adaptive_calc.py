@@ -112,8 +112,8 @@ def bend(points, F_end, EI):
 
 # ---- 4. which round parts can be wrapped ----
 OURS = dict(R=R, a=g['a'], tp=TP, seat=SEAT, tip=TIP, tc=g['th_c'], to=g['th_o'], half=9.0)
-# scaled off figure 1-5 of the Robotiq 2F manual (2F-140, taken as 140 mm open). A check of the method, +/- 10 %
-ROBOTIQ = dict(R=97.0, a=12.0, tp=7.0, seat=5.0, tip=69.0, tc=-3.0, to=42.0, half=6.0)
+# a ready-made adaptive gripper of 140 mm, scaled off a drawing in its manual. A check of the method, +/- 10 %
+KNOWN = dict(R=97.0, a=12.0, tp=7.0, seat=5.0, tip=69.0, tc=-3.0, to=42.0, half=6.0)
 # our arms with a thin knuckle: pad only 8 mm inside pin C, pivots moved in by the same 15 mm (same arm angles, same stroke)
 THIN = dict(OURS, tp=8.0, a=27.0, seat=5.0, tip=67.0)
 
@@ -240,7 +240,7 @@ if __name__ == '__main__':
                 print(f'   crank {c} at {beta:3d} deg: line', [round(q) for q in z], ' width open', round(w[0]), 'closed', round(w[1]), ' m', [round(f.m(t), 2) for _, t in POS], ' spring', round(f.spring()), 'N mm')
     f = FiveBar(30, 90)
     assert abs(f.L - math.hypot(30, 84)) < 1e-9
-    print('   plain parallelogram: width open', arms.envelope(g)['width_open'], 'closed', arms.envelope(g)['width_closed'], '. Robotiq 2F-140 manual p81: line 38 to 48 mm above the foot of the fingertip')
+    print('   plain parallelogram: width open', arms.envelope(g)['width_open'], 'closed', arms.envelope(g)['width_closed'], '. A ready-made one of 140 mm, from its manual: line 38 to 48 mm above the foot of the fingertip')
     # independent check of the line: energy balance with a small real step of the crank instead of the formula
     for n, t in POS:
         F, z = 100.0, f.line(t)
@@ -284,7 +284,7 @@ if __name__ == '__main__':
         print(f'   {n:6s} 100 N at the tip: inner arm pulled {N:.0f} N, moment at the knee {MP / 1000:.1f} N m = {MP / 12:.0f} N on a stop 12 mm away; bending of the driven link (solid 26 x 18 aluminum), tip mm: straight {s0:.3f}, kneed {s1:.3f}')
 
     print('\n4. ROUND PARTS THAT CAN BE WRAPPED (lying on the palm, held by both arms and both curled fingers)')
-    for name, k, palms in (('2F-140 off its drawing, maker says from 90 mm', ROBOTIQ, (26,)), ('ours', OURS, (0, 10, 22, 54, 77)), ('ours, thin knuckle', THIN, (10, 22, 35, 54, 77))):
+    for name, k, palms in (('ready-made one off its drawing, maker says from 90 mm', KNOWN, (26,)), ('ours', OURS, (0, 10, 22, 54, 77)), ('ours, thin knuckle', THIN, (10, 22, 35, 54, 77))):
         for palm in palms:
             ok = [(d, w) for d, w in ((d, wrap(d, palm, k)) for d in range(20, 221)) if w]
             if ok:

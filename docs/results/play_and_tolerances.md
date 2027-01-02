@@ -78,7 +78,7 @@ State: **OLGA Link: made with older parts. OLGA Rail: final.**
 | **Settings** | The bars: usual play of bearings, gear or cam and gearbox, added up. The ranges: random hands from the tolerance work |
 | **Number of runs** | Random hands: 200,000 for OLGA Link, 60,000 for OLGA Rail |
 | **State** | OLGA Link: Made with older parts. Changed after the run: parts of OLGA Link.<br>OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | OLGA Link: 2026-12-26<br>OLGA Rail: 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | OLGA Link: 2026-12-26<br>OLGA Rail: 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [calc.py of OLGA Link](../../mechanical/link/calc.py) and [of OLGA Rail](../../mechanical/rail/calc.py), [link_drive.py](../../mechanical/tolerances/link_drive.py), [rail_drive.py](../../mechanical/tolerances/rail_drive.py) |
 | **Raw data** | [mechanical/link/motion.json](../../mechanical/link/motion.json), [mechanical/rail/motion.json](../../mechanical/rail/motion.json)<br>Shared with another record: [link_drive.csv](../../mechanical/tolerances/results/link_drive.csv), [rail_drive.csv](../../mechanical/tolerances/results/rail_drive.csv) |
 | **Make it again** | `python mechanical/link/calc.py --json`<br>`python mechanical/rail/calc.py --json`<br>`python mechanical/tolerances/link_drive.py`<br>`python mechanical/tolerances/rail_drive.py` |
@@ -254,7 +254,7 @@ Tight, look at them on the bench: "Jaw slides, rail with preload" (4.7 %), "Teet
 | **Settings** | Errors of printing, of bought parts and of metal parts, [each with its source](../../mechanical/tolerances/PROCESS.md). Printed parts come from a printer that was tuned with the test coupon |
 | **Number of runs** | 100,000 random hands for each place, 60,000 for the teeth |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [rail_guides.py](../../mechanical/tolerances/rail_guides.py), [rail_drive.py](../../mechanical/tolerances/rail_drive.py) |
 | **Raw data** | [rail_guides.csv](../../mechanical/tolerances/results/rail_guides.csv), [rail_drive.csv](../../mechanical/tolerances/results/rail_drive.csv) |
 | **Make it again** | `python mechanical/tolerances/rail_guides.py`<br>`python mechanical/tolerances/rail_drive.py` |
@@ -462,7 +462,7 @@ Send the drawing with every metal part, not the 3D file alone. Without the mark 
 | **Settings** | Errors of printing, of bought parts and of metal parts, [each with its source](../../mechanical/tolerances/PROCESS.md). Printed parts come from a printer that was tuned with the test coupon |
 | **Number of runs** | 75 sizes, 100,000 random parts for each |
 | **State** | Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | 2026-12-26, check number of the parts `646b2d1e` |
+| **Result of** | 2026-12-26, check number of the parts `b59be183` |
 | **Program** | [made_parts.py](../../mechanical/tolerances/made_parts.py) |
 | **Raw data** | [made_parts.csv](../../mechanical/tolerances/results/made_parts.csv) |
 | **Make it again** | `python mechanical/tolerances/made_parts.py` |
@@ -671,4 +671,4 @@ State: **made with older parts.**
 
 More: [OLGA Link](../../bom/fit/link.md), [OLGA Rail](../../bom/fit/rail.md), [electronics](../../bom/fit/electronics.md).
 
-<!-- text e29d99d0c187 -->
+<!-- text 9074a4fd664b -->

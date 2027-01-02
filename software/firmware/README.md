@@ -186,7 +186,7 @@ It never opens by itself in any of these cases.
 
 ## 6. Modbus
 
-RTU, slave id 9, 115200 baud, 8N1, on RS485 and on USB. Function codes 03 and 04 read, 06 and 16 write, 23 writes and then reads. Drivers for the Robotiq 2F grippers should work, because the registers are the same. This project is not affiliated with Robotiq.
+RTU, slave id 9, 115200 baud, 8N1, on RS485 and on USB. Function codes 03 and 04 read, 06 and 16 write, 23 writes and then reads. The registers have the same places and meanings as on a common kind of two-finger gripper, so many drivers that already exist should work.
 
 ### Command and status
 

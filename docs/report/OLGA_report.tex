@@ -93,7 +93,7 @@ end effector; bin picking; cam drive; fused filament fabrication; finite element
 \textbf{Hardware name} & OLGA (Open Low-cost Gripper for Arms), with the two hands \Link{} and \Rail \\ \hline
 \textbf{Subject area} & Engineering and material science \\ \hline
 \textbf{Hardware type} & Mechanical engineering and materials science \\ \hline
-\textbf{Closest commercial analog} & Robotiq 2F-140, a two-finger gripper with a stroke of 140\mm{} \\ \hline
+\textbf{Closest commercial analog} & Electric two-finger grippers for small robot arms with a stroke of about 140\mm{} \\ \hline
 \textbf{Open source license} & MIT, for the hardware, the software and the documents \\ \hline
 \textbf{Cost of hardware} & About \cad\val{link.cost_all_cad} for \Link{} and \cad\val{rail.cost_all_cad} for \Rail, in Canadian dollars before tax (December 2026). The prices of the machined parts are estimates. \\ \hline
 \textbf{Source file repository} & \url{https://github.com/hronkrobotics/Cobot_Gripper}\newline \todo{DOI of the archived version at Zenodo, OSF or Mendeley Data} \\ \hline
@@ -111,7 +111,7 @@ end effector; bin picking; cam drive; fused filament fabrication; finite element
 \setlength{\parskip}{7pt}
 \newpage
 \section{Hardware in context}
-A robot arm needs a hand. For many tasks this is a gripper with two parallel fingers, and models with a wide stroke are expensive. The Robotiq 2F-140, with a stroke of 140\mm{}, was listed at \cad\val{robotiq.price_cad} as a kit for Universal Robots arms on 25 December 2026 \cite{robotiq}. A comparable linkage gripper from DH-Robotics was listed at \cad4,600 \cite{dh}. The cheapest bought gripper in our comparison cost \cad1,293, but it opens only 70\mm{} and grips with 20\N{} at most \cite{inspire}. For a home workshop, a school or a small laboratory that is a lot of money for one tool. A comparison of prices is not a comparison of products, though: a bought gripper is assembled, tested and has a warranty. OLGA has none of that today.
+A robot arm needs a hand. For many tasks this is a gripper with two parallel fingers, and models with a wide stroke are expensive. On 25 December 2026 we looked up six electric two-finger grippers in online shops. The two with a stroke of 140 to 145\mm{} cost \cad\val{bought.price_140_cad} and \cad4,600. The cheapest two cost \cad970 and \cad1,293, but they open only 26 and 70\mm. For a home workshop, a school or a small laboratory that is a lot of money for one tool. A comparison of prices is not a comparison of products, though: a bought gripper is assembled, tested and has a warranty. OLGA has none of that today.
 
 Open hardware has lowered such barriers for many scientific instruments \cite{pearce2012,oberloier2017}. For robot hands, the Yale OpenHand Project showed that laboratories can build their own from published files \cite{ma2017}, and others followed, such as the HRI hand \cite{park2020} and a three-fingered gripper \cite{yumbla2025}. There are open grippers with two parallel fingers, too. SSG-48 opens 48\mm{} and grips with 8 to 80\N{} \cite{ssg48}. An actuated version of the gripper of the Universal Manipulation Interface was made for robot learning \cite{actuatedumi}. SimpleSliderHand \cite{slider} and the AR Gripper \cite{argripper} use ready-made servo motors. No open two-finger gripper with a stroke of about 140\mm{} was found for this paper, and none whose strength and tolerances are published. \todo{to be checked once more by the author before submission}
 
@@ -311,7 +311,7 @@ Metal parts made to order, estimate, part of the sums above & \val{link.metal_ca
 \end{tabularx}
 \end{table}
 
-By parts alone an OLGA hand is about \val{link.part_of_robotiq_percent} to \val{rail.part_of_robotiq_percent}\pc{} of the price of the 2F-140 kit. That is the price of parts against the price of a finished product.
+The parts of an OLGA hand cost about \val{link.part_of_bought_percent} to \val{rail.part_of_bought_percent}\pc{} of the \cad\val{bought.price_140_cad} that a ready-made gripper of this stroke costs. That is the price of parts against the price of a finished product.
 
 \section{Build instructions}
 The repository holds one guide for each hand, with 15 steps, and the website shows the same steps in 3D. This section describes the way in short and explains the decisions behind it. The work takes about \val{link.build_h} hours for \Link, plus 7 days in which glue hardens, and about \val{rail.build_h} hours for \Rail, plus 2 days for glue. With the delivery of all parts, plan three months for \Link{} and two for \Rail. Nobody has followed the guides yet.
@@ -626,13 +626,13 @@ This work did not involve human subjects or animals.
 \textbf{Haroon Khalid}: \todo{roles to be confirmed by the author, for example Conceptualization, Methodology, Software, Investigation, Writing}
 
 \textbf{Declaration of Competing Interest}\\
-\todo{to be confirmed by the author. North Print 3D gave the PET-CF filament for free, which has to be named here.}
+\todo{to be confirmed by the author. NorthPrint3D gave the PET-CF filament for free, which has to be named here.}
 
 \textbf{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}\\
 \todo{Required by the publisher. The author has to name each tool, what it was used for, and how its output was checked and edited.}
 
 \textbf{Acknowledgements}\\
-North Print 3D sponsored the PET-CF filament. The shape of \Link{} is inspired by the Robotiq 2F-140. This project is not affiliated with Robotiq, CubeMars, Dobot, Universal Robots, Seeed or any other maker named here. All names belong to their owners. \todo{to be completed by the author. If there was no grant, the journal asks for this sentence: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
+\href{https://northprint3d.ca}{NorthPrint3D} sponsored the PET-CF filament. This project is not affiliated with CubeMars, Dobot, Universal Robots, Seeed or any other maker named here. All names belong to their owners. \todo{to be completed by the author. If there was no grant, the journal asks for this sentence: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
 
 \renewcommand{\bibsection}{\textbf{References}\par}
 \bibliographystyle{elsarticle-num}

@@ -73,7 +73,7 @@ class ScrewDrive:
 
 
 class Firmware:
-    """object flag like the usual 2F grippers: 0 moving, 1 stopped while opening, 2 stopped while closing, 3 at target"""
+    """object flag like the usual two-finger grippers: 0 moving, 1 stopped while opening, 2 stopped while closing, 3 at target"""
     LAG = 0.04 * MM                     # four full steps behind = stall
     COUNT = P.SCREW['lead'] * MM / 4096    # AS5600 count at the rack
     ACC = 0.10                          # m/s2 at the rack

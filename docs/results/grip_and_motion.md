@@ -84,7 +84,7 @@ State: **final.**
 | **Settings** | OLGA Link: motor 1.25 N m for hours. For a short grip the control program allows 1.27 to 2.43 N m, by opening. The motor could give 2.43 N m. 7 % and 0.1 N m are lost by friction<br>OLGA Rail: motor 1.05 N m for hours. For a short grip the control program allows 1.23 to 2.07 N m, by opening. The motor could give 2.43 N m. 5 % and 0.136 N m are lost by friction |
 | **Number of runs** | One calculation for each opening |
 | **State** | OLGA Link: Final. Calculated again on 26 December with the parts of today, the steel nut included: every number is the same<br>OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | OLGA Link: 2026-12-26, check number of the parts `dec698c3`<br>OLGA Rail: 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | OLGA Link: 2026-12-26, check number of the parts `c4ac09be`<br>OLGA Rail: 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [calc.py of OLGA Link](../../mechanical/link/calc.py) and [calc.py of OLGA Rail](../../mechanical/rail/calc.py) |
 | **Raw data** | [mechanical/link/motion.json](../../mechanical/link/motion.json), [mechanical/rail/motion.json](../../mechanical/rail/motion.json) |
 | **Make it again** | `python mechanical/link/calc.py --json`<br>`python mechanical/rail/calc.py --json` |
@@ -133,7 +133,7 @@ State: **final.**
 | **Settings** | Limit: the torque that the motor can hold for ever without getting too hot, OLGA Link 1.25 N m, OLGA Rail 1.05 N m. Friction would help, it is not counted |
 | **Number of runs** | One calculation for each opening |
 | **State** | OLGA Link: Final. Calculated again on 26 December with the parts of today, the steel nut included: every number is the same<br>OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | OLGA Link: 2026-12-26, check number of the parts `dec698c3`<br>OLGA Rail: 2026-12-25, check number of the parts `d84c77e2` |
+| **Result of** | OLGA Link: 2026-12-26, check number of the parts `c4ac09be`<br>OLGA Rail: 2026-12-25, check number of the parts `457e2ebc` |
 | **Program** | [calc.py of OLGA Link](../../mechanical/link/calc.py) and [calc.py of OLGA Rail](../../mechanical/rail/calc.py) |
 | **Raw data** | [mechanical/link/motion.json](../../mechanical/link/motion.json), [mechanical/rail/motion.json](../../mechanical/rail/motion.json) |
 | **Make it again** | `python mechanical/link/calc.py --json`<br>`python mechanical/rail/calc.py --json` |
@@ -298,4 +298,4 @@ State: **final.**
 
 More: [test: heat](../../dev/tests/protocols/5_speed_and_heat.md).
 
-<!-- text e0e91c1608c1 -->
+<!-- text 0dcf6b37ea30 -->
