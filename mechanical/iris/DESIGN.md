@@ -37,7 +37,7 @@ The motor, the board, the robot plate, the foot and the robot cable are the same
 | Time to open or close | 0.8 s at best, plan 1 s |
 | Play at the fingertip | about 0.05 mm while the springs press |
 
-All numbers of the drive: `calc.py` and `motion.json`.
+All numbers of the drive: `calc.py` and `motion.json`. Strength: `fem_arm.py`, `fem_tooth.py` and `fem_house.py`. The simple models of the bought parts come from `make_step.py`.
 
 ## Safety
 
@@ -59,23 +59,9 @@ The whole hand for your own CAD program: [STEP file, zipped](cad/olga_iris_step.
 
 Metal parts made for you: [Hub](drawings/hub.pdf), [Motor Plate](drawings/motor_plate.pdf), [Robot Plate](drawings/robot_plate.pdf), [Foot Strip](drawings/foot_strip.pdf). Robot Plate and Foot Strip are the same as in the other two hands.
 
-### New bought parts
+### Buy
 
-The rest is on the list of [OLGA Rail](../../bom/OLGA_RAIL.md): motor, board, cable, screws M2, M2.5, M3, M4 x 10 and M6 x 10, M3 inserts, dowel pin and glue. Prices read on 1 January 2027, without delivery. "Look first" means that the shop page could not be read on that day.
-
-| Part | How many | First choice | Second choice |
-|---|---|---|---|
-| Torsion spring, right-hand wound, 24.6 mm outside, wire 1.93, free angle 72 degrees | 3 | [Acxess Spring PT076-970-8200-MW-RH-0750-N-IN](https://www.acxesspring.com/pt076-970-8200-mw-rh-0750-n-in.html), US$2.87 | none fits without a change. [McMaster 9271K581](https://www.mcmaster.com/9271K581/), US$9.61 for 6, needs a post of 13.4 mm |
-| Gear, module 1.5, 18 teeth, 15 wide, bore 12 H7 | 1 | [JLCMC CCLE-C2E1-CJ-1.5-18-B15-A-P12](https://jlcmc.com/product/s/C02/CCLE/standard-spur-gear-pressure-angle-20-module-1.5), US$4.13 | [KHK SS1.5-18](https://catalog.khkgears.us/item/spur-gears/spur-gears-ss/ss1-5-18), US$15.07, bore it out to 12 H7 |
-| Ball bearing 6805-2RS, 25 x 37 x 7 | 3 | [McMaster 5972K158](https://www.mcmaster.com/5972K158/), US$12.47 | [Bearings Canada](https://bearingscanada.com/products/6805-2rs-sealed-bearing-25x37x7), C$14.79, look first |
-| Ball bearing 6802-2RS, 15 x 24 x 5 | 3 | [McMaster 5972K277](https://www.mcmaster.com/5972K277/), US$8.57 | [AliExpress 4000909595515](https://www.aliexpress.com/item/4000909595515.html), C$10.68 for 10, look first |
-| Wave washer for a 24 mm bearing | 3 | [McMaster 9714K17](https://www.mcmaster.com/9714K17/), US$14.41 for 10 | [Smalley SSB-0095](https://www.smalley.com/wave-spring/ssb-0095), look first |
-| Hexagon standoff M6 x 60, steel, 10 across flats | 6 | [DigiKey 732-10675-ND](https://www.digikey.ca/en/products/detail/w%C3%BCrth-elektronik/970600611/6174895), C$2.89 | [Newark and others, Würth 970600611](https://www.findchips.com/search/970600611), US$1.47 to 2.25 |
-| M6 x 12 countersunk, black | 9 | [McMaster 91294A236](https://www.mcmaster.com/91294A236/), US$14.63 for 100 | [Bolt Depot 13279](https://boltdepot.com/Product-Details?product=13279), US$0.20 each |
-| M4 x 35 countersunk, black | 3 | [McMaster 91294A202](https://www.mcmaster.com/91294A202/), US$11.59 for 50 | [Bolt Depot 13264](https://boltdepot.com/Product-Details?product=13264), US$0.27 each |
-| M4 heat-set insert, 6.3 x 4.7 | 3 | [McMaster 94459A150](https://www.mcmaster.com/94459A150/), US$10.82 for 50 | none checked |
-
-Everything for one hand, motor and filament included, costs about C$1,050.
+**[Everything to buy for OLGA Iris](../../bom/OLGA_IRIS.md)**, with prices and two shops for nearly every part: about C$1,050, motor and filament included. Motor, adapter, board, cable and most small screws are the same as in the other two hands.
 
 ## Open questions
 
