@@ -39,6 +39,6 @@ run,item,how,unit,low,high,reading,note
 34,"G3. 24 V on, 0.5 A limit, `listen`: messages each second",nothing may move,1/s,480,520,,
 35,G4. The same while the board sends commands,`status`: a message every 2.0 ms. Here: 1000 / that time,1/s,480,520,,
 36,G5. Time from 24 V on to the first message of the motor,"type `listen` as soon as the serial monitor is back, stopwatch. Five times, the longest",s,0,3.0,,
-37,"G6. Output turned **clockwise**, seen on its turning face: the angle grows","`listen`, turn by hand",1 = yes,1,1,,
+37,"G6. `direction` twice, each time a quarter turn **clockwise**, as you look at the turning face",console,1 = yes,1,1,,
 38,G7. `status`: current through the brake at rest,`status`,A,0,0.02,,
 39,"G8. `listen` says `fine`, also after 24 V off and on","if it says `coarse`: type `motor setup`, answer `yes` twice",1 = yes,1,1,,

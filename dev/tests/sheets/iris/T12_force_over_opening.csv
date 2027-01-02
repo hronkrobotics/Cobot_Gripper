@@ -1,0 +1,17 @@
+﻿# test=T12
+# gripper=iris
+# data=measured
+# expected=expected.json of 2027-01-02
+run,opening_mm,command_N,lever_ratio,scale_g,note
+1,50,20,3,,
+2,50,20,3,,
+3,50,20,3,,
+4,50,20,3,,
+5,50,20,3,,
+6,50,20,3,,
+7,80,20,3,,
+8,80,20,3,,
+9,80,20,3,,
+10,80,20,3,,
+11,80,20,3,,
+12,80,20,3,,

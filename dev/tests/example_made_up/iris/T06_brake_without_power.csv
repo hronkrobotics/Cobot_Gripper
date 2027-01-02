@@ -1,0 +1,20 @@
+﻿# test=T06
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,stage,repeat,from_mm,shut_s,note
+1,"weak springs, no power",1,80,0.71,made up
+2,"weak springs, no power",2,80,0.66,made up
+3,"weak springs, no power",3,80,0.72,made up
+4,"weak springs, no power",4,80,0.72,made up
+5,"weak springs, no power",5,80,0.74,made up
+6,"all springs, plug pulled",1,150,1.23,made up
+7,"all springs, plug pulled",2,150,1.18,made up
+8,"all springs, plug pulled",3,150,1.28,made up
+9,"all springs, plug pulled",4,150,1.25,made up
+10,"all springs, plug pulled",5,150,1.19,made up
+11,"all springs, supply switched off",1,150,0.84,made up
+12,"all springs, supply switched off",2,150,0.84,made up
+13,"all springs, supply switched off",3,150,0.82,made up
+14,"all springs, supply switched off",4,150,0.86,made up
+15,"all springs, supply switched off",5,150,0.81,made up

@@ -1,0 +1,17 @@
+﻿# test=T12
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,opening_mm,command_N,lever_ratio,scale_g,note
+1,50,20,3,680,made up
+2,50,20,3,680,made up
+3,50,20,3,670,made up
+4,80,20,3,670,made up
+5,80,20,3,630,made up
+6,80,20,3,640,made up
+7,50,20,3,725,made up
+8,50,20,3,725,made up
+9,50,20,3,685,made up
+10,80,20,3,620,made up
+11,80,20,3,655,made up
+12,80,20,3,685,made up

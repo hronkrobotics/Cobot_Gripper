@@ -1,17 +1,65 @@
 {
  "_about": "Expected values and stop limits of all tests, written by update_expected.py. Do not edit: change the source or the script and run it again. value = calculated, accept = how far a measurement may be away and still count as the same, stop = something is wrong, good = low or high: better in that direction is fine too. kind says where a number comes from, \"text\" = read from a sentence, no file holds it as a number.",
- "_date": "2026-12-26",
+ "_date": "2027-01-02",
+ "_fixed": {
+  "rail": "2026-12-26",
+  "link": "2026-12-26",
+  "iris": "2027-01-02"
+ },
  "_status": "Everything calculated or simulated from the CAD, the board and the firmware of that day. Nothing was measured.",
  "limits": {
   "cut_from_mm": {
    "rail": 140,
-   "link": 130
+   "link": 130,
+   "iris": 150
   },
-  "weak_from_mm": 100,
+  "weak_from_mm": {
+   "rail": 100,
+   "link": 100,
+   "iris": 80
+  },
   "allowed_flat_MPa": 16.0,
   "allowed_upright_MPa": 8.0,
   "rise_K": 35,
-  "force_block_mm": 40
+  "force_block_mm": {
+   "rail": 40,
+   "link": 40,
+   "iris": 50
+  },
+  "grip_N": {
+   "rail": 50,
+   "link": 50,
+   "iris": 20
+  },
+  "pull_N": {
+   "rail": 50,
+   "link": 50,
+   "iris": 20
+  },
+  "long_grip_N": {
+   "rail": 50,
+   "link": 45,
+   "iris": 20
+  },
+  "part_kg": {
+   "rail": 1.0,
+   "link": 1.0,
+   "iris": 0.2
+  },
+  "firm_N": 15,
+  "thin": [
+   10,
+   24,
+   0.1
+  ],
+  "tube_grip_N": {
+   "rail": 30,
+   "link": 30,
+   "iris": 20
+  },
+  "centered_mm": 1.0,
+  "row_near_mm": 3.0,
+  "round_finger_mm": 17.0
  },
  "values": {
   "noise_current": {
@@ -32,6 +80,13 @@
     "stop": 0.05,
     "kind": "text",
     "source": "not known. software/firmware_ak/CONTROL.md: works up to 0.05 A, false stops at twice that"
+   },
+   "iris": {
+    "value": null,
+    "accept": null,
+    "stop": 0.05,
+    "kind": "text",
+    "source": "not known. software/firmware_ak/CONTROL.md: works up to 0.05 A, false stops at twice that"
    }
   },
   "noise_speed": {
@@ -47,6 +102,13 @@
     "source": "not known. software/firmware_ak/CONTROL.md: works up to 0.02 rad/s, false stops at twice that"
    },
    "link": {
+    "value": null,
+    "accept": null,
+    "stop": 0.02,
+    "kind": "text",
+    "source": "not known. software/firmware_ak/CONTROL.md: works up to 0.02 rad/s, false stops at twice that"
+   },
+   "iris": {
     "value": null,
     "accept": null,
     "stop": 0.02,
@@ -78,6 +140,52 @@
     ],
     "kind": "maker",
     "source": "the CAN table of the maker says 1.1286, his product page 1.27"
+   },
+   "iris": {
+    "value": 1.1286,
+    "accept": 0.15,
+    "stop": [
+     0.8,
+     1.5
+    ],
+    "kind": "maker",
+    "source": "the CAN table of the maker says 1.1286, his product page 1.27"
+   }
+  },
+  "amp_per_Nm": {
+   "test": "T04",
+   "text": "Motor current for each N m that was commanded",
+   "unit": "A/(N m)",
+   "stop_if": "outside",
+   "rail": {
+    "value": 0.905,
+    "accept": 0.035,
+    "stop": [
+     0.63,
+     1.18
+    ],
+    "kind": "maker",
+    "source": "1 / 1.1286 = 0.89 if the motor counts its torque in N m, as its manual says. About 1.00: it counts in ampere. About 0.79: its driver works with 1.27"
+   },
+   "link": {
+    "value": 0.905,
+    "accept": 0.035,
+    "stop": [
+     0.63,
+     1.18
+    ],
+    "kind": "maker",
+    "source": "1 / 1.1286 = 0.89 if the motor counts its torque in N m, as its manual says. About 1.00: it counts in ampere. About 0.79: its driver works with 1.27"
+   },
+   "iris": {
+    "value": 0.905,
+    "accept": 0.035,
+    "stop": [
+     0.63,
+     1.18
+    ],
+    "kind": "maker",
+    "source": "1 / 1.1286 = 0.89 if the motor counts its torque in N m, as its manual says. About 1.00: it counts in ampere. About 0.79: its driver works with 1.27"
    }
   },
   "motor_friction": {
@@ -94,6 +202,13 @@
     "source": "back-drive torque on the product page"
    },
    "link": {
+    "value": 0.1,
+    "accept": 0.05,
+    "stop": 0.25,
+    "kind": "maker",
+    "source": "back-drive torque on the product page"
+   },
+   "iris": {
     "value": 0.1,
     "accept": 0.05,
     "stop": 0.25,
@@ -120,11 +235,18 @@
     "stop": 0.35,
     "kind": "calculated",
     "source": "winding loss from the motor constant + 1.5 W (mechanical/common/hand_calc.py). 1.5 times as much if the maker counts the winding for each phase"
+   },
+   "iris": {
+    "value": 0.153,
+    "accept": 0.05,
+    "stop": 0.35,
+    "kind": "calculated",
+    "source": "winding loss from the motor constant + 1.5 W (mechanical/common/hand_calc.py). 1.5 times as much if the maker counts the winding for each phase"
    }
   },
   "shut_weak": {
    "test": "T06",
-   "text": "Weak springs, no power, from 100 mm: time to close",
+   "text": "Weak springs, no power, from 100 mm (OLGA Iris 80 mm): time to close",
    "unit": "s",
    "good": "high",
    "stop_if": "below",
@@ -141,6 +263,13 @@
     "stop": 0.3,
     "kind": "calculated",
     "source": "expected_calc.py, brake Q1 starts at 2 to 4 V. Stop: half way to a hand without brake"
+   },
+   "iris": {
+    "value": 0.63,
+    "accept": 0.18,
+    "stop": 0.4,
+    "kind": "calculated",
+    "source": "from 80 mm with one spring, the other two places empty. One spring still wins against the friction, and the 40 mm of each finger are enough to see the brake. Stop: half way to a hand without brake"
    }
   },
   "shut_time": {
@@ -162,6 +291,13 @@
     "stop": 0.32,
     "kind": "calculated",
     "source": "from 130 mm. expected_calc.py, brake Q1 starts at 2 to 4 V. Stop: half way to a hand without brake"
+   },
+   "iris": {
+    "value": 1.13,
+    "accept": 0.27,
+    "stop": 0.46,
+    "kind": "calculated",
+    "source": "from 150 mm, because this hand cannot park and so may be fully open when the power goes. Stop: half way to a hand without brake"
    }
   },
   "shut_off": {
@@ -183,6 +319,13 @@
     "stop": 0.22,
     "kind": "calculated",
     "source": "from 130 mm. A capacitor of 10 to 1000 uF behind the plug keeps the brake waiting (size not known)"
+   },
+   "iris": {
+    "value": 0.75,
+    "accept": 0.37,
+    "stop": 0.31,
+    "kind": "calculated",
+    "source": "from 150 mm. A capacitor of 10 to 1000 uF behind the plug keeps the brake waiting (size not known)"
    }
   },
   "play": {
@@ -204,11 +347,18 @@
     "stop": 0.3,
     "kind": "calculated",
     "source": "mechanical/link/calc.py, 95 of 100 hands are better. The springs press the rollers against one side of the groove"
+   },
+   "iris": {
+    "value": 0.39,
+    "accept": 0.19,
+    "stop": 0.8,
+    "kind": "calculated",
+    "source": "mechanical/iris/calc.py, 95 of 100 hands are better. The springs press the teeth to one side. Stop: about the play without springs, so the springs do not press any more"
    }
   },
   "flex_50": {
    "test": "T09",
-   "text": "Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out",
+   "text": "Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out (OLGA Iris: pulled with 20 N, times 2.5)",
    "unit": "mm",
    "good": "low",
    "stop_if": "above",
@@ -225,6 +375,13 @@
     "stop": 4.3,
     "kind": "calculated",
     "source": "from 0.75 (mechanical/link/calc.py 0.67 + hard finger 0.08) to 2.17 (whole hand with bearings that tilt, dev/simulation/fea/olga/results/link.md)"
+   },
+   "iris": {
+    "value": 0.95,
+    "accept": 0.32,
+    "stop": 1.9,
+    "kind": "calculated",
+    "source": "strength model of the whole hand, 50 N on all three fingers, worst opening, dev/simulation/fea/olga/results/iris.md. Stop: twice that, as for the Rail"
    }
   },
   "repeat_3s": {
@@ -241,6 +398,13 @@
     "source": "as much as 0.1 degree of the motor"
    },
    "link": {
+    "value": 0.06,
+    "accept": 0.04,
+    "stop": 0.3,
+    "kind": "estimate",
+    "source": "as much as 0.1 degree of the motor"
+   },
+   "iris": {
     "value": 0.06,
     "accept": 0.04,
     "stop": 0.3,
@@ -267,6 +431,13 @@
     "stop": 0.5,
     "kind": "simulated",
     "source": "expected_sim.cpp: friction keeps the motor a little short of its target"
+   },
+   "iris": {
+    "value": 0.13,
+    "accept": 0.07,
+    "stop": 0.4,
+    "kind": "simulated",
+    "source": "expected_sim.cpp: friction keeps the motor a little short of its target"
    }
   },
   "force_slope": {
@@ -285,6 +456,16 @@
     "source": "software/firmware_ak/CONTROL.md: 9 to 13 % off if the torque constant is 11 % off"
    },
    "link": {
+    "value": 1.0,
+    "accept": 0.15,
+    "stop": [
+     0.6,
+     1.4
+    ],
+    "kind": "text",
+    "source": "software/firmware_ak/CONTROL.md: 9 to 13 % off if the torque constant is 11 % off"
+   },
+   "iris": {
     "value": 1.0,
     "accept": 0.15,
     "stop": [
@@ -314,6 +495,13 @@
     "stop": 15,
     "kind": "estimate",
     "source": "a good half of the friction between motor and pad, 6.5 N (expected_calc.py)"
+   },
+   "iris": {
+    "value": 2.8,
+    "accept": 2.1,
+    "stop": 8,
+    "kind": "estimate",
+    "source": "a good half of the friction between motor and finger, 4.7 N (expected_calc.py). Stop: three times that, as for the Rail. 15 N would be more than half of what this hand gives"
    }
   },
   "force_min": {
@@ -335,6 +523,13 @@
     "stop": 40,
     "kind": "simulated",
     "source": "expected_sim.cpp. Accepted: the friction between motor and pad"
+   },
+   "iris": {
+    "value": 10.3,
+    "accept": 3,
+    "stop": 20,
+    "kind": "simulated",
+    "source": "expected_sim.cpp. Accepted: the friction between motor and finger. Stop: twice what was asked, which is also the most for a first touch (SAFETY.md)"
    }
   },
   "force_even": {
@@ -351,6 +546,13 @@
     "source": "the firmware takes springs and leverage out by a table, 10 % tolerance of the springs is left"
    },
    "link": {
+    "value": 10,
+    "accept": 8,
+    "stop": 40,
+    "kind": "estimate",
+    "source": "the firmware takes springs and leverage out by a table, 10 % tolerance of the springs is left"
+   },
+   "iris": {
     "value": 10,
     "accept": 8,
     "stop": 40,
@@ -377,6 +579,13 @@
     "stop": 1.6,
     "kind": "simulated",
     "source": "expected_sim.cpp, 1 A limit, BRAKE_WATTS 0"
+   },
+   "iris": {
+    "value": 1.1,
+    "accept": 0.27,
+    "stop": 2.7,
+    "kind": "simulated",
+    "source": "expected_sim.cpp, 1 A limit, BRAKE_WATTS 0"
    }
   },
   "stroke_close": {
@@ -398,6 +607,13 @@
     "stop": 2.7,
     "kind": "simulated",
     "source": "expected_sim.cpp, 1 A limit, BRAKE_WATTS 0"
+   },
+   "iris": {
+    "value": 1.1,
+    "accept": 0.28,
+    "stop": 2.8,
+    "kind": "simulated",
+    "source": "expected_sim.cpp, 1 A limit, BRAKE_WATTS 0"
    }
   },
   "peak_supply": {
@@ -415,6 +631,13 @@
    },
    "link": {
     "value": 0.94,
+    "accept": 0.15,
+    "stop": 1.3,
+    "kind": "simulated",
+    "source": "expected_sim.cpp. The firmware keeps it at 1 A or less for the CR3"
+   },
+   "iris": {
+    "value": 0.45,
     "accept": 0.15,
     "stop": 1.3,
     "kind": "simulated",
@@ -440,6 +663,13 @@
     "stop": 40,
     "kind": "simulated",
     "source": "expected_sim.cpp, hard block, mean of six touches"
+   },
+   "iris": {
+    "value": 10.2,
+    "accept": 4.0,
+    "stop": 40,
+    "kind": "simulated",
+    "source": "expected_sim.cpp, hard block, mean of six touches"
    }
   },
   "peak_50": {
@@ -458,6 +688,13 @@
    "link": {
     "value": 12.4,
     "accept": 4.0,
+    "stop": 40,
+    "kind": "simulated",
+    "source": "expected_sim.cpp, hard block, mean of six touches"
+   },
+   "iris": {
+    "value": 12.8,
+    "accept": 5.0,
     "stop": 40,
     "kind": "simulated",
     "source": "expected_sim.cpp, hard block, mean of six touches"
@@ -482,6 +719,13 @@
     "stop": 60.0,
     "kind": "simulated",
     "source": "expected_sim.cpp, hard block, mean of six touches"
+   },
+   "iris": {
+    "value": 24.5,
+    "accept": 7.0,
+    "stop": 70.0,
+    "kind": "simulated",
+    "source": "expected_sim.cpp, hard block, mean of six touches"
    }
   },
   "mu_steel": {
@@ -498,6 +742,13 @@
     "source": "dev/simulation/mujoco/config/parts.json: published tests, not our pads"
    },
    "link": {
+    "value": 0.4,
+    "accept": 0.1,
+    "stop": 0.1,
+    "kind": "maker",
+    "source": "dev/simulation/mujoco/config/parts.json: published tests, not our pads"
+   },
+   "iris": {
     "value": 0.4,
     "accept": 0.1,
     "stop": 0.1,
@@ -524,6 +775,13 @@
     "stop": 0.1,
     "kind": "maker",
     "source": "dev/simulation/mujoco/config/parts.json: published tests, not our pads"
+   },
+   "iris": {
+    "value": 0.3,
+    "accept": 0.1,
+    "stop": 0.1,
+    "kind": "maker",
+    "source": "dev/simulation/mujoco/config/parts.json: published tests, not our pads"
    }
   },
   "mu_card": {
@@ -540,6 +798,13 @@
     "source": "dev/simulation/mujoco/config/parts.json: published tests, not our pads"
    },
    "link": {
+    "value": 0.2,
+    "accept": 0.1,
+    "stop": 0.1,
+    "kind": "maker",
+    "source": "dev/simulation/mujoco/config/parts.json: published tests, not our pads"
+   },
+   "iris": {
     "value": 0.2,
     "accept": 0.1,
     "stop": 0.1,
@@ -566,11 +831,18 @@
     "stop": 0.1,
     "kind": "estimate",
     "source": "half of dry steel, as in docs/studies/scripts/adaptive_calc.py"
+   },
+   "iris": {
+    "value": 0.2,
+    "accept": 0.1,
+    "stop": 0.1,
+    "kind": "estimate",
+    "source": "half of dry steel, as in docs/studies/scripts/adaptive_calc.py"
    }
   },
   "cut_soft": {
    "test": "T16",
-   "text": "Force left on the part after a power cut, 15 N asked before, 40 mm part",
+   "text": "Force left on the part after a power cut, 15 N asked before, 40 mm part (OLGA Iris: 5 N, 50 mm)",
    "unit": "N",
    "good": "high",
    "stop_if": "below",
@@ -587,11 +859,18 @@
     "stop": 16,
     "kind": "calculated",
     "source": "the springs give 34 N at 40 mm, friction can hold 5 N more or less, and springs may be 10 % off"
+   },
+   "iris": {
+    "value": 10,
+    "accept": 4,
+    "stop": 4.5,
+    "kind": "calculated",
+    "source": "the springs give 10 N at 50 mm, friction can hold 3 N more or less, and springs may be 10 % off. Stop: less than half of the springs is left"
    }
   },
   "cut_firm": {
    "test": "T16",
-   "text": "Force left on the part after a power cut, 70 N asked before, 40 mm part",
+   "text": "Force left on the part after a power cut, 70 N asked before, 40 mm part (OLGA Iris: 15 N, 50 mm)",
    "unit": "N",
    "good": "high",
    "stop_if": "below",
@@ -608,11 +887,18 @@
     "stop": 16,
     "kind": "calculated",
     "source": "the springs give 34 N at 40 mm, friction can hold 5 N more or less, and springs may be 10 % off"
+   },
+   "iris": {
+    "value": 10,
+    "accept": 4,
+    "stop": 4.5,
+    "kind": "calculated",
+    "source": "as with the soft grip: the springs do not know how hard the motor has pressed"
    }
   },
   "cut_drops": {
    "test": "T16",
-   "text": "1 kg part dropped after a power cut, share of the tries",
+   "text": "1 kg part (OLGA Iris: 0.2 kg with 15 N, 0.1 kg with 24 N) dropped after a power cut, share of the tries",
    "unit": "%",
    "good": "low",
    "stop_if": "above",
@@ -629,11 +915,74 @@
     "stop": 10,
     "kind": "calculated",
     "source": "1 kg needs 12 N on each finger with a friction of 0.4, the springs give more than 25 N"
+   },
+   "iris": {
+    "value": 0,
+    "accept": 10,
+    "stop": 10,
+    "kind": "calculated",
+    "source": "0.2 kg needs 1.6 N on each finger with a friction of 0.4, the springs give more than 5 N"
+   }
+  },
+  "cut_moved": {
+   "test": "T16",
+   "text": "0.2 kg part, 15 N asked: so far it moves down when the power goes (OLGA Iris only)",
+   "unit": "mm",
+   "good": "low",
+   "stop_if": "above",
+   "rail": {
+    "value": null,
+    "accept": null,
+    "stop": null,
+    "kind": "estimate",
+    "source": "not measured with this hand"
+   },
+   "link": {
+    "value": null,
+    "accept": null,
+    "stop": null,
+    "kind": "estimate",
+    "source": "not measured with this hand"
+   },
+   "iris": {
+    "value": 0,
+    "accept": 0.5,
+    "stop": 1,
+    "kind": "simulated",
+    "source": "run with the real control code: after a grip of 15 N the force never goes below 5.8 N, and 1.6 N hold the part. Accepted: what can be read. Stop: 1 mm, docs/safety_details.md says that such a part does not move"
+   }
+  },
+  "cut_slip": {
+   "test": "T16",
+   "text": "0.1 kg rod of 10 mm, 24 N asked: so far it slips down when the power goes (OLGA Iris only)",
+   "unit": "mm",
+   "good": "low",
+   "stop_if": "above",
+   "rail": {
+    "value": null,
+    "accept": null,
+    "stop": null,
+    "kind": "estimate",
+    "source": "not measured with this hand"
+   },
+   "link": {
+    "value": null,
+    "accept": null,
+    "stop": null,
+    "kind": "estimate",
+    "source": "not measured with this hand"
+   },
+   "iris": {
+    "value": 1.3,
+    "accept": 1.3,
+    "stop": 5,
+    "kind": "simulated",
+    "source": "run with the real control code: from 20 N on the motor bends the fingers more than the springs do, so they let go for up to 16 ms when it stops. A part falls 1.3 mm in that time. Stop: after twice that time it has fallen 5 mm"
    }
   },
   "hold_current": {
    "test": "T17",
-   "text": "Supply current while holding 50 N",
+   "text": "Supply current while holding 50 N (OLGA Link: 45 N, OLGA Iris: 20 N)",
    "unit": "A",
    "good": "low",
    "stop_if": "above",
@@ -650,11 +999,18 @@
     "stop": 0.6,
     "kind": "simulated",
     "source": "expected_sim.cpp, 3 W for all electronics (assumed)"
+   },
+   "iris": {
+    "value": 0.15,
+    "accept": 0.05,
+    "stop": 0.6,
+    "kind": "simulated",
+    "source": "expected_sim.cpp, 3 W for all electronics (assumed)"
    }
   },
   "rise_final": {
    "test": "T17",
-   "text": "Motor warmer than the room in the end, 50 N, on the bench",
+   "text": "Motor warmer than the room in the end, 50 N (OLGA Link: 45 N, OLGA Iris: 20 N), on the bench",
    "unit": "K",
    "good": "low",
    "stop_if": "above",
@@ -670,7 +1026,15 @@
     "accept": 6,
     "stop": 35,
     "kind": "calculated",
-    "source": "heat model of the gripper: 1.25 N m end at 60 C, 50 N on 40 mm take 0.58 N m. Stop: 60 C at the plastic in a room of 25 C"
+    "source": "heat model of the gripper: 1.25 N m end at 60 C, 50 N on 40 mm take 0.58 N m. Stop: 60 C at the plastic in a room of 25 C",
+    "note": "These numbers were fixed for 50 N, with the 45 N asked here it is 10 K"
+   },
+   "iris": {
+    "value": 15,
+    "accept": 7,
+    "stop": 35,
+    "kind": "calculated",
+    "source": "heat model of the gripper: 1.1 N m end at 60 C, 20 N on 50 mm take 0.55 N m. Stop: 60 C at the plastic in a room of 25 C"
    }
   },
   "plastic_max": {
@@ -689,6 +1053,13 @@
    "link": {
     "value": 38.0,
     "accept": 6,
+    "stop": 60,
+    "kind": "calculated",
+    "source": "room 25 C + the line above. Stop: limit of motion.json"
+   },
+   "iris": {
+    "value": 40.0,
+    "accept": 7,
     "stop": 60,
     "kind": "calculated",
     "source": "room 25 C + the line above. Stop: limit of motion.json"
@@ -713,6 +1084,13 @@
     "stop": 2,
     "kind": "text",
     "source": "software/firmware_ak/CONTROL.md: none in the simulation as long as the noise stays below the limits of T03"
+   },
+   "iris": {
+    "value": 0,
+    "accept": 1,
+    "stop": 2,
+    "kind": "text",
+    "source": "software/firmware_ak/CONTROL.md: none in the simulation as long as the noise stays below the limits of T03"
    }
   },
   "bump_shift": {
@@ -728,6 +1106,13 @@
     "source": "goal of the design: everything comes back, 0.1 mm at most"
    },
    "link": {
+    "value": 0,
+    "accept": 0.05,
+    "stop": 0.1,
+    "kind": "estimate",
+    "source": "goal of the design: everything comes back, 0.1 mm at most"
+   },
+   "iris": {
     "value": 0,
     "accept": 0.05,
     "stop": 0.1,
@@ -754,6 +1139,13 @@
     "stop": 75,
     "kind": "simulated",
     "source": "dev/simulation/mujoco, share of grips that worked, other parts, design in mechanical/link as it was on 2026-12-25 16:20. A rough hint only"
+   },
+   "iris": {
+    "value": 78,
+    "accept": 10,
+    "stop": 54,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco, share of grips that worked, other parts, design in mechanical/iris as it was on 2027-01-02 13:56. A rough hint only"
    }
   },
   "wear_play": {
@@ -774,11 +1166,18 @@
     "stop": 0.1,
     "kind": "estimate",
     "source": "not calculated"
+   },
+   "iris": {
+    "value": null,
+    "accept": null,
+    "stop": 0.1,
+    "kind": "estimate",
+    "source": "not calculated"
    }
   },
   "wear_force": {
    "test": "T21",
-   "text": "Change of the force at 50 N from the first to the last check",
+   "text": "Change of the force at 50 N (OLGA Iris: 20 N) from the first to the last check",
    "unit": "%",
    "stop_if": "outside",
    "rail": {
@@ -800,6 +1199,16 @@
     ],
     "kind": "calculated",
     "source": "the springs stay below their endless-life limit (mechanical/link/calc.py)"
+   },
+   "iris": {
+    "value": 0,
+    "accept": 10,
+    "stop": [
+     -20,
+     20
+    ],
+    "kind": "calculated",
+    "source": "the springs stay below their endless-life limit (mechanical/iris/calc.py)"
    }
   },
   "bend_flat": {
@@ -816,6 +1225,13 @@
     "source": "dev/simulation/fea/materials.py allows 16 MPa, about a third of the breaking value"
    },
    "link": {
+    "value": 50,
+    "accept": 8,
+    "stop": 32.0,
+    "kind": "estimate",
+    "source": "dev/simulation/fea/materials.py allows 16 MPa, about a third of the breaking value"
+   },
+   "iris": {
     "value": 50,
     "accept": 8,
     "stop": 32.0,
@@ -842,6 +1258,13 @@
     "stop": 16.0,
     "kind": "estimate",
     "source": "dev/simulation/fea/materials.py allows 8 MPa, about a third of the breaking value"
+   },
+   "iris": {
+    "value": 25,
+    "accept": 4,
+    "stop": 16.0,
+    "kind": "estimate",
+    "source": "dev/simulation/fea/materials.py allows 8 MPa, about a third of the breaking value"
    }
   },
   "E_flat": {
@@ -858,6 +1281,13 @@
     "source": "dev/simulation/fea/materials.py"
    },
    "link": {
+    "value": 3500.0,
+    "accept": 700.0,
+    "stop": 1900.0,
+    "kind": "estimate",
+    "source": "dev/simulation/fea/materials.py"
+   },
+   "iris": {
     "value": 3500.0,
     "accept": 700.0,
     "stop": 1900.0,
@@ -884,6 +1314,13 @@
     "stop": 1100.0,
     "kind": "estimate",
     "source": "dev/simulation/fea/materials.py"
+   },
+   "iris": {
+    "value": 2000.0,
+    "accept": 400.0,
+    "stop": 1100.0,
+    "kind": "estimate",
+    "source": "dev/simulation/fea/materials.py"
    }
   },
   "insert_pull": {
@@ -900,6 +1337,13 @@
     "source": "the plastic round an insert of 4.7 x 4.3 mm shears at 10 MPa (careful guess)"
    },
    "link": {
+    "value": 630.0,
+    "accept": 200,
+    "stop": 300,
+    "kind": "estimate",
+    "source": "the plastic round an insert of 4.7 x 4.3 mm shears at 10 MPa (careful guess)"
+   },
+   "iris": {
     "value": 630.0,
     "accept": 200,
     "stop": 300,
@@ -926,6 +1370,153 @@
     "stop": 0.1,
     "kind": "estimate",
     "source": "docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage"
+   },
+   "iris": {
+    "value": 0.03,
+    "accept": 0.02,
+    "stop": 0.1,
+    "kind": "estimate",
+    "source": "docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage. OLGA Iris has seats of 24 and 37 mm, this one shows only how the plastic gives way"
+   }
+  },
+  "tube_agree": {
+   "test": "T25",
+   "text": "One grip: share of the settings that end as in the simulation, with the tube in the middle (1 mm or less) or not",
+   "unit": "%",
+   "good": "high",
+   "stop_if": "below",
+   "rail": {
+    "value": 100,
+    "accept": 10,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 1. 35 of 35 settings count, in the others the answer hangs on the friction"
+   },
+   "link": {
+    "value": 100,
+    "accept": 10,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 1. 35 of 35 settings count, in the others the answer hangs on the friction"
+   },
+   "iris": {
+    "value": 100,
+    "accept": 10,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 1. 28 of 35 settings count, in the others the answer hangs on the friction"
+   }
+  },
+  "tube_4mm": {
+   "test": "T25",
+   "text": "One grip, tube was 4 mm off, across the line of two fingers: distance from the middle afterwards",
+   "unit": "mm",
+   "good": "low",
+   "stop_if": "above",
+   "rail": {
+    "value": 4.0,
+    "accept": 1.0,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 1, mean of five tubes, friction 0.4"
+   },
+   "link": {
+    "value": 4.0,
+    "accept": 1.0,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 1, mean of five tubes, friction 0.4"
+   },
+   "iris": {
+    "value": 0.0,
+    "accept": 1.0,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 1, mean of five tubes, friction 0.4"
+   }
+  },
+  "tube_beside": {
+   "test": "T25",
+   "text": "Robot, six tubes in a row: distance from the mark, half of the tubes stand closer",
+   "unit": "mm",
+   "good": "low",
+   "stop_if": "above",
+   "rail": {
+    "value": 2.4,
+    "accept": 1.0,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 4, 25 mm between the tubes, each one up to 6 mm beside its place"
+   },
+   "link": {
+    "value": 2.4,
+    "accept": 1.0,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 4, 25 mm between the tubes, each one up to 6 mm beside its place"
+   },
+   "iris": {
+    "value": 0.1,
+    "accept": 1.0,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 4, 25 mm between the tubes, each one up to 6 mm beside its place"
+   }
+  },
+  "tube_near": {
+   "test": "T25",
+   "text": "Robot, six tubes in a row: share that stands 3 mm or less beside its mark",
+   "unit": "%",
+   "good": "high",
+   "stop_if": "below",
+   "rail": {
+    "value": 62,
+    "accept": 25,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 4. Six rows are good for about 25 points"
+   },
+   "link": {
+    "value": 62,
+    "accept": 25,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 4. Six rows are good for about 25 points"
+   },
+   "iris": {
+    "value": 99,
+    "accept": 25,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 4. Six rows are good for about 25 points"
+   }
+  },
+  "tube_pull": {
+   "test": "T25",
+   "text": "Pull from the side that moves a held 40 mm tube by 2 mm, weakest direction, worked out for friction 0.4",
+   "unit": "N",
+   "good": "high",
+   "stop_if": "below",
+   "rail": {
+    "value": 26.4,
+    "accept": 8,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 2. Accepted: 30 %, the real friction is known to about 10 % from the pull straight down"
+   },
+   "link": {
+    "value": 21.6,
+    "accept": 6,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 2. Accepted: 30 %, the real friction is known to about 10 % from the pull straight down"
+   },
+   "iris": {
+    "value": 54.4,
+    "accept": 16,
+    "stop": null,
+    "kind": "simulated",
+    "source": "dev/simulation/mujoco/TUBES.md, test 2. Accepted: 30 %, the real friction is known to about 10 % from the pull straight down"
    }
   }
  },
@@ -1024,6 +1615,24 @@
     "only": "rail"
    },
    {
+    "item": "B1. The three drills that held the sectors are out, nothing else stands in the small holes under the pivots",
+    "how": "look from below",
+    "unit": "1 = yes",
+    "low": 1,
+    "high": 1,
+    "source": "mechanical/iris/BUILD.md, step 8d. A drill that is left in stops the hand",
+    "only": "iris"
+   },
+   {
+    "item": "B2. Closed, all three fingertips touch each other",
+    "how": "look",
+    "unit": "1 = yes",
+    "low": 1,
+    "high": 1,
+    "source": "mechanical/iris/BUILD.md: one tooth wrong puts a finger 6 to 7 mm off",
+    "only": "iris"
+   },
+   {
     "item": "B3. No loose screw, all nuts and screws marked with paint",
     "how": "hex key, by hand",
     "unit": "1 = yes",
@@ -1037,7 +1646,17 @@
     "unit": "N m",
     "low": 0.45,
     "high": 0.55,
-    "source": "mechanical/common/FINGERS.md: more would press the plastic flat. Again after one day"
+    "source": "mechanical/common/FINGERS.md: more would press the plastic flat. Again after one day",
+    "not_for": "iris"
+   },
+   {
+    "item": "B4a. The three M6 x 12 on top of the arms",
+    "how": "torque key, or two fingers on the short leg",
+    "unit": "N m",
+    "low": 0.45,
+    "high": 0.55,
+    "source": "mechanical/iris/BUILD.md, step 8. More would press the plastic under the head flat (mechanical/iris/calc.py). Again after one day",
+    "only": "iris"
    },
    {
     "item": "B4b. The four side screws of the foot, each through its glued metal strip",
@@ -1092,6 +1711,15 @@
     "only": "link"
    },
    {
+    "item": "B6. Pull on one finger that starts to open the closed hand, power off",
+    "how": "the hand lies loose on the table. A loop of string round one finger, close to the arm, pull it outward slowly with the luggage scale",
+    "unit": "N",
+    "low": 21,
+    "high": 37,
+    "source": "mechanical/iris/BUILD.md, step 11a. All three springs and the friction sit behind this one finger: 3 x 7 N and more",
+    "only": "iris"
+   },
+   {
     "item": "B8. Pull on the robot cable once",
     "how": "luggage scale, 5 seconds. The plug on the board must not move",
     "unit": "N",
@@ -1115,7 +1743,7 @@
     "unit": "1 or 2",
     "low": null,
     "high": null,
-    "source": "the maker does not publish it. Plus and minus swapped kills the motor"
+    "source": "the manual of the maker shows 1, with a red wire, for two bigger boards of this series. Plus and minus swapped kills the motor, so measure it"
    },
    {
     "item": "A3. Turned the other way round, the same contact is plus",
@@ -1155,7 +1783,17 @@
     "unit": "A",
     "low": 2.2,
     "high": 2.3,
-    "source": "software/firmware_ak/README.md: second limit for gears and cam"
+    "source": "software/firmware_ak/README.md: second limit for gears and cam",
+    "not_for": "iris"
+   },
+   {
+    "item": "B1. Phase current limit in the PC tool",
+    "how": "set it, switch off and on, read it back",
+    "unit": "A",
+    "low": 1.3,
+    "high": 1.4,
+    "source": "software/firmware_ak/README.md: second limit for the printed teeth, 1.4 A are 1.58 N m",
+    "only": "iris"
    },
    {
     "item": "B2. Bus current limit in the PC tool",
@@ -1164,6 +1802,15 @@
     "low": 1.4,
     "high": 1.5,
     "source": "software/firmware_ak/README.md"
+   },
+   {
+    "item": "B2b. Motor ERPM limit in the PC tool: Min -8400, Max 8400",
+    "how": "the same",
+    "unit": "1 = yes",
+    "low": 1,
+    "high": 1,
+    "source": "the tool counts electrical turns. 8400 is 60 rpm at the disc, 60 would be 0.43 rpm",
+    "only": "iris"
    },
    {
     "item": "B3. Messages of the motor each second",
@@ -1182,12 +1829,12 @@
     "source": ""
    },
    {
-    "item": "B5. 90 degrees by hand shows this angle",
+    "item": "B5. 90 degrees by hand shows this angle, leave a minus out",
     "how": "set square on the lever",
     "unit": "deg",
     "low": 88,
     "high": 92,
-    "source": ""
+    "source": "plus or minus does not matter here, the board learns it in T05 G6"
    },
    {
     "item": "B6. Angle before minus angle after 24 V off and on",
@@ -1212,6 +1859,15 @@
     "low": 11.9,
     "high": 12.1,
     "source": "12.56 or 12.5 for the full range: open question in software/firmware_ak/CONTROL.md"
+   },
+   {
+    "item": "B8b. Does the speed limit work in this mode? Send 10 rad/s with kp 0, kd 1 and torque 0: turns of the lever in 10 s",
+    "how": "PC tool, MIT mode, lever free, hands and face away. Film it",
+    "unit": "turns",
+    "low": 9,
+    "high": 11,
+    "source": "B2b should hold it at 60 rpm, 10 turns. About 16 turns: the limit does nothing in the mode that the hand uses. Then no springs go in, ask the person who looks after the firmware",
+    "only": "iris"
    },
    {
     "item": "B9. Data wires (CAN) pulled while the motor pushes 0.5 N m on the scale: 0 = lets go, 1 = keeps pushing, 2 = brakes",
@@ -1528,22 +2184,12 @@
     "source": "the firmware does not wait longer"
    },
    {
-    "item": "G6. Output turned **clockwise**, seen on its turning face: the angle grows",
-    "how": "`listen`, turn by hand",
+    "item": "G6. `direction` twice, each time a quarter turn **clockwise**, as you look at the turning face",
+    "how": "console",
     "unit": "1 = yes",
     "low": 1,
     "high": 1,
-    "source": "this way opens the fingers (CAD). If the angle falls, **stop before homing**: it would push the wrong way. Cure: software/firmware_ak/README.md, part 2, B5",
-    "only": "rail"
-   },
-   {
-    "item": "G6. Output turned **counterclockwise**, seen on its turning face: the angle grows",
-    "how": "`listen`, turn by hand",
-    "unit": "1 = yes",
-    "low": 1,
-    "high": 1,
-    "source": "this way opens the fingers (CAD). If the angle falls, **stop before homing**: it would push the wrong way. Cure: software/firmware_ak/README.md, part 2, B5",
-    "only": "link"
+    "source": "the second answer begins with `ok, the same as before`. Without this step the board refuses `trial` and `home`"
    },
    {
     "item": "G7. `status`: current through the brake at rest",
@@ -1753,6 +2399,87 @@
     "only": "link"
    },
    {
+    "item": "A1. Homing takes",
+    "how": "`home iris`, hands away, nothing between the fingers",
+    "unit": "s",
+    "low": 10,
+    "high": 20,
+    "source": "simulated 15 s, at most 19.5 s (software/firmware_ak/CONTROL.md)",
+    "only": "iris"
+   },
+   {
+    "item": "A2. `status`: springs, times the drawing",
+    "how": "`status`",
+    "unit": "x",
+    "low": 0.8,
+    "high": 1.2,
+    "source": "software/firmware_ak/README.md",
+    "only": "iris"
+   },
+   {
+    "item": "A3. `status`: friction",
+    "how": "`status`",
+    "unit": "N m",
+    "low": 0.06,
+    "high": 0.18,
+    "source": "expected_sim.cpp, simulated. More: something rubs",
+    "only": "iris"
+   },
+   {
+    "item": "A4. Opening after homing",
+    "how": "`status`",
+    "unit": "mm",
+    "low": 9,
+    "high": 15,
+    "source": "an empty hand should not stand wide open",
+    "only": "iris"
+   },
+   {
+    "item": "A5. Open at 40 mm, plug pulled: the hand closes slowly, as in T06",
+    "how": "nothing between the fingers",
+    "unit": "1 = yes",
+    "low": 1,
+    "high": 1,
+    "source": "this hand cannot park. 40 mm is as far as it was open in step 8e of the guide",
+    "only": "iris"
+   },
+   {
+    "item": "B1. `status`: may stand for ever up to",
+    "how": "`status`",
+    "unit": "mm",
+    "low": 144,
+    "high": 156,
+    "source": "motion.json gives 150 mm",
+    "only": "iris"
+   },
+   {
+    "item": "B2. `status`: heat, right after power on",
+    "how": "`status`",
+    "unit": "%",
+    "low": 62.0,
+    "high": 66.0,
+    "source": "the board assumes a motor that has worked for hours",
+    "only": "iris"
+   },
+   {
+    "item": "B3. 25 N on the round Force Block (50 mm), right after power on: minutes until the heat warning",
+    "how": "first `grip 10 30 50`. All three fingers touch? Then `grip 25`. `status` every half minute, warning at 85 %. Stop after 10 minutes and write 10 if it has not come",
+    "unit": "min",
+    "low": 10,
+    "high": null,
+    "source": "expected_sim.cpp, simulated: it does not come in 10 minutes",
+    "only": "iris"
+   },
+   {
+    "item": "B4. The same after 10 minutes: force that `status` shows",
+    "how": "it must never let go",
+    "unit": "N",
+    "low": 23,
+    "high": 28,
+    "source": "expected_sim.cpp, simulated",
+    "only": "iris"
+   },
+   {
     "item": "C1. Highest volts on J2 pin 6 while the hand closes at 100 % speed",
     "how": "multimeter with peak hold, or a scope. Before you close the body, solder two thin wires to J2 pins 6 and 3",
     "unit": "V",
@@ -1766,7 +2493,17 @@
     "unit": "V",
     "low": 22.0,
     "high": 28.0,
-    "source": "nobody has calculated this one well"
+    "source": "nobody has calculated this one well",
+    "not_for": "iris"
+   },
+   {
+    "item": "C2. The same when the fingers hit the round Force Block at 100 mm/s and stop dead",
+    "how": "`goto 100`, then `grip 20 100`, not more than 20 N",
+    "unit": "V",
+    "low": 22.0,
+    "high": 28.0,
+    "source": "nobody has calculated this one well",
+    "only": "iris"
    },
    {
     "item": "C3. Ten full strokes at 100 % one after the other: metal of Q1",
@@ -1790,7 +2527,7 @@
     "unit": "0, 1 or 2",
     "low": null,
     "high": null,
-    "source": "open question in software/firmware_ak/CONTROL.md. Here the board brakes again at once. If the cable really breaks and the motor lets go, the hand snaps shut with about 272 (Rail) or 360 mm/s (Link)"
+    "source": "open question in software/firmware_ak/CONTROL.md. Here the board brakes again at once. If the cable really breaks and the motor lets go, the hand snaps shut with about 272 (Rail), 360 (Link) or 387 mm/s (Iris)"
    },
    {
     "item": "C6. Motor plate after 60 minutes standing open at the opening of B1, nothing gripped",
@@ -1798,7 +2535,17 @@
     "unit": "C",
     "low": null,
     "high": 60,
-    "source": "this is what \"for ever\" must mean. Hotter: for_ever_Nm in motion.json is too high"
+    "source": "this is what \"for ever\" must mean. Hotter: for_ever_Nm in motion.json is too high",
+    "not_for": "iris"
+   },
+   {
+    "item": "C6. Motor plate after 60 minutes standing open at the opening of B1, with a soft block of 130 mm between the fingers, not gripped",
+    "how": "sensors as in T17, on the same day",
+    "unit": "C",
+    "low": null,
+    "high": 60,
+    "source": "as for the other hands. The block is there because the fingers snap shut if the motor driver stops, and after a long free way the blow comes close to what the printed arms can take",
+    "only": "iris"
    },
    {
     "item": "D1. Mass with hard fingers, board and cable end, without camera",
@@ -1873,12 +2620,58 @@
     "only": "link"
    },
    {
+    "item": "D1. Mass with hard fingers, board and cable end, without camera",
+    "how": "kitchen scale",
+    "unit": "g",
+    "low": 1410.0,
+    "high": 1580.0,
+    "source": "CAD (table.py through cad_values.py), 1495 g",
+    "only": "iris"
+   },
+   {
+    "item": "D2. Center of mass over the robot face, closed",
+    "how": "hang it on a string from two points, see step 6",
+    "unit": "mm",
+    "low": 71,
+    "high": 79,
+    "source": "CAD, 74.7 mm. The other two are 0.2 and 0.2 from the middle",
+    "only": "iris"
+   },
+   {
+    "item": "D3. Fingertip above the robot face, closed",
+    "how": "caliper or steel rule",
+    "unit": "mm",
+    "low": 168.6,
+    "high": 171.6,
+    "source": "CAD, 170.1 mm",
+    "only": "iris"
+   },
+   {
+    "item": "D4. Fingertip height over the stroke, highest minus lowest",
+    "how": "indicator",
+    "unit": "mm",
+    "low": 0,
+    "high": 0.2,
+    "source": "CAD, 0.0 mm",
+    "only": "iris"
+   },
+   {
     "item": "D5. Gap between the pads at the foot when the tips just touch",
     "how": "feeler gauge",
     "unit": "mm",
     "low": 0,
     "high": 0.3,
-    "source": "pads parallel within 0.3 degrees"
+    "source": "pads parallel within 0.3 degrees",
+    "not_for": "iris"
+   },
+   {
+    "item": "D5. Closed: widest gap between two fingers, close to the arms",
+    "how": "feeler gauge, all three pairs",
+    "unit": "mm",
+    "low": 0,
+    "high": 0.3,
+    "source": "fingers parallel within 0.3 degrees",
+    "only": "iris"
    },
    {
     "item": "D6. Largest opening",
@@ -1886,7 +2679,17 @@
     "unit": "mm",
     "low": 138,
     "high": 142,
-    "source": ""
+    "source": "",
+    "not_for": "iris"
+   },
+   {
+    "item": "D6. Largest opening: gap between fingers 1 and 2",
+    "how": "inner jaws of the caliper, at half height of the fingers",
+    "unit": "mm",
+    "low": 125.9,
+    "high": 129.4,
+    "source": "a round part of 148 to 152 mm fits between the three fingers then. They are 17 mm thick",
+    "only": "iris"
    }
   ]
  },
@@ -1897,6 +2700,7 @@
    "unit": "",
    "rail": "only the thin spring (9664K17) in both jaws",
    "link": "the spring on one side only, the other side without",
+   "iris": "one spring only, the other two places without",
    "kind": "calculated",
    "source": "one thin spring in one jaw alone is too weak, friction would hold the Rail open"
   },
@@ -1906,6 +2710,7 @@
    "unit": "N",
    "rail": 16,
    "link": 21,
+   "iris": "5, 80 mm open",
    "kind": "calculated",
    "source": "springs of motion.json"
   },
@@ -1915,6 +2720,7 @@
    "unit": "s",
    "rail": 0.27,
    "link": 0.15,
+   "iris": 0.31,
    "kind": "calculated",
    "source": "expected_calc.py"
   },
@@ -1924,6 +2730,7 @@
    "unit": "",
    "rail": "0.27 s, 286 mm/s",
    "link": "0.14 s, 582 mm/s",
+   "iris": "0.31 s, 216 mm/s",
    "kind": "calculated",
    "source": "T02 A1 and T05 G2 find this out before any spring is in"
   },
@@ -1933,6 +2740,7 @@
    "unit": "s",
    "rail": "0.57 to 0.78",
    "link": "0.31 to 0.41",
+   "iris": "0.65 to 0.91",
    "kind": "calculated",
    "source": "expected_calc.py. The limits of the first table count for the whole way, not for a try with foam"
   },
@@ -1942,6 +2750,7 @@
    "unit": "s",
    "rail": "0.27 to 0.60",
    "link": "0.16 to 0.30",
+   "iris": "0.30 to 0.69",
    "kind": "calculated",
    "source": "expected_calc.py"
   },
@@ -1951,6 +2760,7 @@
    "unit": "s",
    "rail": 0.15,
    "link": 0.09,
+   "iris": 0.16,
    "kind": "calculated",
    "source": "expected_calc.py"
   },
@@ -1960,6 +2770,7 @@
    "unit": "mm/s",
    "rail": "41 to 60",
    "link": "58 to 81",
+   "iris": "62 to 92",
    "kind": "calculated",
    "source": "expected_calc.py"
   },
@@ -1969,6 +2780,7 @@
    "unit": "",
    "rail": "0.24 s, 304 mm/s",
    "link": "0.16 s, 381 mm/s",
+   "iris": "0.22 s, 482 mm/s",
    "kind": "calculated",
    "source": "only the diode D2 helps"
   },
@@ -1978,6 +2790,7 @@
    "unit": "",
    "rail": "0.26 s, 277 mm/s",
    "link": "0.18 s, 348 mm/s",
+   "iris": "0.24 s, 439 mm/s",
    "kind": "calculated",
    "source": "Q1 waits until the motor side is above 24 V"
   },
@@ -1987,6 +2800,7 @@
    "unit": "mm",
    "rail": 0.34,
    "link": 0.62,
+   "iris": 0.93,
    "kind": "calculated",
    "source": "calc.py of the gripper"
   },
@@ -1996,6 +2810,7 @@
    "unit": "N m",
    "rail": "1.27, 1.05",
    "link": "1.52, 1.25",
+   "iris": "0.88, 1.10",
    "kind": "calculated",
    "source": "motion.json"
   },
@@ -2005,6 +2820,7 @@
    "unit": "mm",
    "rail": "0.22 / 0.22 / 0.23",
    "link": "0.38 / 0.57 / 0.45",
+   "iris": "0.76 / 0.59 / 0.21",
    "kind": "simulated",
    "source": "expected_sim.cpp"
   },
@@ -2014,6 +2830,7 @@
    "unit": "N",
    "rail": 30.0,
    "link": 30.0,
+   "iris": 20.0,
    "kind": "text",
    "source": "decision of the design (SAFETY.md)"
   },
@@ -2023,6 +2840,7 @@
    "unit": "s",
    "rail": 1.1,
    "link": 0.92,
+   "iris": 1.1,
    "kind": "simulated",
    "source": "expected_sim.cpp"
   },
@@ -2032,17 +2850,29 @@
    "unit": "s",
    "rail": "2.3 / 2.2, 1.2 / 1.4",
    "link": "2.3 / 2.4, 1.2 / 1.3",
+   "iris": "2.7 / 2.7, 1.4 / 1.4",
    "kind": "simulated",
    "source": "expected_sim.cpp"
   },
   {
    "test": "T17",
-   "text": "Force that may stay for ever on a 40 mm part, each finger",
+   "text": "Force on a 40 mm part that never gets the motor too warm, each finger",
    "unit": "N",
    "rail": 73,
    "link": 69,
+   "iris": 23,
    "kind": "calculated",
-   "source": "for_ever_Nm in motion.json"
+   "source": "for_ever_Nm in motion.json, or the torque limit when that is less. OLGA Iris: the limits for one printed finger"
+  },
+  {
+   "test": "T17",
+   "text": "Hold for hours with this force or less, each finger",
+   "unit": "N",
+   "rail": "60",
+   "link": "45 up to 100 mm, 35 on wider parts",
+   "iris": "20",
+   "kind": "calculated",
+   "source": "plastic creeps: it gives way slowly under a load that stays. software/registers/README.md has the force for every opening"
   },
   {
    "test": "T17",
@@ -2050,6 +2880,7 @@
    "unit": "mm",
    "rail": "90",
    "link": "60, or parked",
+   "iris": "150",
    "kind": "calculated",
    "source": "motion.json"
   },
@@ -2059,8 +2890,19 @@
    "unit": "N",
    "rail": 50.0,
    "link": 50.0,
+   "iris": 50.0,
    "kind": "text",
    "source": "mechanical/common/OLGA_SHARED.md: the screws in the foot are the weak point"
+  },
+  {
+   "test": "T19",
+   "text": "The fingertip bends that far while 50 N push from the side, and comes back",
+   "unit": "mm",
+   "rail": 1.1,
+   "link": 1.68,
+   "iris": 1.61,
+   "kind": "calculated",
+   "source": "strength model of the whole hand, dev/simulation/fea/olga/results"
   },
   {
    "test": "T20",
@@ -2068,6 +2910,7 @@
    "unit": "%",
    "rail": 79,
    "link": 78,
+   "iris": 17,
    "kind": "simulated",
    "source": "dev/simulation/mujoco. The program could not reach the others and did not try them. If you count such a part as 0, expect this number and not the one above"
   },
@@ -2077,6 +2920,7 @@
    "unit": "MPa",
    "rail": "16 / 8",
    "link": "16 / 8",
+   "iris": "16 / 8",
    "kind": "estimate",
    "source": "dev/simulation/fea/materials.py"
   },
@@ -2086,10 +2930,1246 @@
    "unit": "N",
    "rail": "83 / 41",
    "link": "83 / 41",
+   "iris": "83 / 41",
    "kind": "calculated",
    "source": "force = 2 x width x thickness^2 x strength / 3 / span"
+  },
+  {
+   "test": "T25",
+   "text": "Force of each finger",
+   "unit": "N",
+   "rail": 30,
+   "link": 30,
+   "iris": 20,
+   "kind": "simulated",
+   "source": "dev/simulation/mujoco/TUBES.md: 60 N for all fingers together"
+  },
+  {
+   "test": "T25",
+   "text": "Pull straight down at which the 40 mm tube slips, friction 0.2 / 0.3 / 0.4 / 0.6",
+   "unit": "N",
+   "rail": "13 / 19 / 26 / 39",
+   "link": "13 / 19 / 26 / 39",
+   "iris": "11 / 17 / 24 / 37",
+   "kind": "simulated",
+   "source": "dev/simulation/mujoco/TUBES.md, test 2. This pull shows the real friction"
+  },
+  {
+   "test": "T25",
+   "text": "Pull from the side that moves it by 2 mm, same frictions",
+   "unit": "N",
+   "rail": "13 / 20 / 26 / 37",
+   "link": "11 / 16 / 22 / 28",
+   "iris": "45 / 50 / 54 / 61",
+   "kind": "simulated",
+   "source": "dev/simulation/mujoco/TUBES.md, test 2"
   }
  ],
+ "tubes": {
+  "rail": {
+   "settings": [
+    {
+     "tube_mm": 20,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.001,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.005
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.003,
+      "0.4": 0.025
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.015,
+      "0.4": 0.025
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.001,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.006,
+      "0.4": 0.032
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.029,
+      "0.4": 0.055
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.024,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.01,
+      "0.4": 0.025
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    }
+   ],
+   "pull_N": {
+    "0.2": 13.2,
+    "0.3": 20.0,
+    "0.4": 26.4,
+    "0.6": 36.8
+   },
+   "down_N": {
+    "0.2": 13.024,
+    "0.3": 19.424,
+    "0.4": 25.824,
+    "0.6": 38.624
+   }
+  },
+  "link": {
+   "settings": [
+    {
+     "tube_mm": 20,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.002,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.002,
+      "0.4": 0.002
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.002,
+      "0.4": 0.002
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.002,
+      "0.4": 0.003
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.033,
+      "0.4": 0.043
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.008,
+      "0.4": 0.002
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.001,
+      "0.4": 0.002
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.002,
+      "0.4": 0.003
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.021,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.001,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.05,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.0,
+      "0.4": 0.0
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.001,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 4.0,
+      "0.4": 4.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.003,
+      "0.4": 0.005
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 8.0,
+      "0.4": 8.0
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.048,
+      "0.4": 0.001
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 12.0,
+      "0.4": 12.0
+     },
+     "held": 1,
+     "centered": false
+    }
+   ],
+   "pull_N": {
+    "0.2": 10.8,
+    "0.3": 16.4,
+    "0.4": 21.6,
+    "0.6": 28.4
+   },
+   "down_N": {
+    "0.2": 13.024,
+    "0.3": 19.424,
+    "0.4": 25.824,
+    "0.6": 38.624
+   }
+  },
+  "iris": {
+   "settings": [
+    {
+     "tube_mm": 20,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.004,
+      "0.4": 0.005
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.025,
+      "0.4": 0.012
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.02,
+      "0.4": 0.017
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.018,
+      "0.4": 0.016
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 6.274,
+      "0.4": 6.332
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.021,
+      "0.4": 0.01
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 20,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 10.438,
+      "0.4": 10.473
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.015,
+      "0.4": 0.009
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.024,
+      "0.4": 0.01
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.01,
+      "0.4": 0.027
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.019,
+      "0.4": 0.014
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.027,
+      "0.4": 7.11
+     },
+     "held": 1,
+     "centered": null
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.005,
+      "0.4": 6.934
+     },
+     "held": 1,
+     "centered": null
+    },
+    {
+     "tube_mm": 40,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 11.271,
+      "0.4": 11.251
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.003,
+      "0.4": 0.003
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.04,
+      "0.4": 0.055
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.02,
+      "0.4": 0.007
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.015,
+      "0.4": 0.023
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.024,
+      "0.4": 7.591
+     },
+     "held": 1,
+     "centered": null
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.024,
+      "0.4": 8.48
+     },
+     "held": 1,
+     "centered": null
+    },
+    {
+     "tube_mm": 60,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 11.57,
+      "0.4": 11.691
+     },
+     "held": 1,
+     "centered": false
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.003,
+      "0.4": 0.003
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.038,
+      "0.4": 0.027
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.022,
+      "0.4": 0.039
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.021,
+      "0.4": 0.04
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.043,
+      "0.4": 0.042
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.014,
+      "0.4": 9.399
+     },
+     "held": 1,
+     "centered": null
+    },
+    {
+     "tube_mm": 80,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.025,
+      "0.4": 10.558
+     },
+     "held": 1,
+     "centered": null
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 0,
+     "way": "middle",
+     "beside_mm": {
+      "0.3": 0.003,
+      "0.4": 0.003
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 4,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.049,
+      "0.4": 0.036
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 4,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.042,
+      "0.4": 0.034
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 8,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.128,
+      "0.4": 0.127
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 8,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.06,
+      "0.4": 0.061
+     },
+     "held": 1,
+     "centered": true
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 12,
+     "way": "along",
+     "beside_mm": {
+      "0.3": 0.073,
+      "0.4": 10.466
+     },
+     "held": 1,
+     "centered": null
+    },
+    {
+     "tube_mm": 100,
+     "off_mm": 12,
+     "way": "across",
+     "beside_mm": {
+      "0.3": 0.098,
+      "0.4": 0.02
+     },
+     "held": 1,
+     "centered": true
+    }
+   ],
+   "pull_N": {
+    "0.2": 45.2,
+    "0.3": 50.0,
+    "0.4": 54.4,
+    "0.6": 60.8
+   },
+   "down_N": {
+    "0.2": 10.624,
+    "0.3": 17.024,
+    "0.4": 23.824,
+    "0.6": 37.024
+   }
+  }
+ },
  "_simulated": {
   "rail": {
    "homing_s": 13.33,
@@ -2204,6 +4284,73 @@
    "cut_open_s_4": 0.566,
    "cut_open_mm_s_4": 126.354,
    "cut_open_A_4": 1.0896
+  },
+  "iris": {
+   "homing_s": 15.4,
+   "after_homing_mm": 12.0261,
+   "friction_Nm": 0.1218,
+   "lost_motion_mm": 0.1313,
+   "stop_error_mm": 0.1094,
+   "gives_way_50N_mm_10": 0.7631,
+   "gives_way_50N_mm_70": 0.5889,
+   "gives_way_50N_mm_130": 0.2136,
+   "open_s_25": 2.658,
+   "close_s_25": 2.663,
+   "open_s_50": 1.374,
+   "close_s_50": 1.352,
+   "open_brake_A": 0.0,
+   "open_peak_A": 0.4504,
+   "open_s_100": 1.076,
+   "close_brake_A": 0.0,
+   "close_peak_A": 0.2134,
+   "close_s_100": 1.128,
+   "open_s_brake1_25": 2.658,
+   "close_s_brake1_25": 2.663,
+   "open_s_brake1_50": 1.374,
+   "close_s_brake1_50": 1.352,
+   "open_brake_A_brake1": 0.0,
+   "open_peak_A_brake1": 0.4504,
+   "open_s_brake1_100": 1.076,
+   "close_brake_A_brake1": 0.0,
+   "close_peak_A_brake1": 0.2134,
+   "close_s_brake1_100": 1.051,
+   "peak_worst_N_25": 10.2542,
+   "peak_mean_N_25": 10.2237,
+   "peak_worst_N_50": 13.516,
+   "peak_mean_N_50": 12.8069,
+   "peak_worst_N_100": 25.322,
+   "peak_mean_N_100": 24.4671,
+   "hold_A_50": 0.2085,
+   "hold_Nm_50": 0.959,
+   "hold_A_70": 0.2085,
+   "hold_Nm_70": 0.959,
+   "hold_A_45": 0.2085,
+   "hold_Nm_45": 0.959,
+   "hold_A_20": 0.1504,
+   "hold_Nm_20": 0.5291,
+   "cut_before_N_50": 15.2064,
+   "cut_loose_ms_50": 0.0,
+   "cut_least_N_50": 10.974,
+   "cut_before_N_10": 22.8498,
+   "cut_loose_ms_10": 9.0,
+   "cut_least_N_10": 0.0,
+   "after_cut_N_15": 9.8826,
+   "after_cut_N_25": 9.8286,
+   "after_cut_N_45": 11.6543,
+   "after_cut_N_70": 11.6543,
+   "heat_warning_min": 10.0,
+   "after_10min_N": 25.581,
+   "can_out_way_mm": 1.0446,
+   "can_out_mm_s": 386.9609,
+   "cut_open_s_2": 1.075,
+   "cut_open_mm_s_2": 63.4528,
+   "cut_open_A_2": 0.5989,
+   "cut_open_s_3": 0.887,
+   "cut_open_mm_s_3": 78.0012,
+   "cut_open_A_3": 0.597,
+   "cut_open_s_4": 0.756,
+   "cut_open_mm_s_4": 92.6592,
+   "cut_open_A_4": 0.5953
   }
  },
  "_cad": {
@@ -2310,6 +4457,59 @@
    ],
    "parts": 138,
    "opens": "counterclockwise"
+  },
+  "iris": {
+   "name": "iris",
+   "mass": 1495.0527231380395,
+   "centre": [
+    -0.2,
+    -0.2,
+    74.7
+   ],
+   "centre_open": [
+    -0.2,
+    -0.2,
+    74.7
+   ],
+   "tips": [
+    "arm1",
+    "arm2",
+    "arm3"
+   ],
+   "rows": [
+    {
+     "opening": 3.0,
+     "width": 147.17090000000002,
+     "depth": 147.27333,
+     "tip": 170.1
+    },
+    {
+     "opening": 40.0,
+     "width": 147.17090000000002,
+     "depth": 147.27333,
+     "tip": 170.1
+    },
+    {
+     "opening": 80.0,
+     "width": 147.17090000000002,
+     "depth": 147.27333,
+     "tip": 170.1
+    },
+    {
+     "opening": 115.0,
+     "width": 152.2751219971574,
+     "depth": 152.4740686660482,
+     "tip": 170.1
+    },
+    {
+     "opening": 150.0,
+     "width": 167.10848330381194,
+     "depth": 165.41757797373793,
+     "tip": 170.1
+    }
+   ],
+   "parts": 94,
+   "opens": "clockwise"
   }
  }
 }

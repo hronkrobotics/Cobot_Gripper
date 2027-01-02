@@ -1,0 +1,29 @@
+﻿# test=T20
+# gripper=iris
+# data=measured
+# expected=expected.json of 2027-01-02
+run,round,finger,pad,speed,battery_AA,marker_pen,bolt_M12x60,soap_bar,card_deck,paper_tube,tennis_ball,drink_can,rice_bag_500g,spoon,minutes,note
+1,1,round,sleeve,fast,,,,,,,,,,,,
+2,1,round,sleeve,slow,,,,,,,,,,,,
+3,2,round,sleeve,fast,,,,,,,,,,,,
+4,2,round,sleeve,slow,,,,,,,,,,,,
+5,3,round,sleeve,slow,,,,,,,,,,,,
+6,3,round,sleeve,fast,,,,,,,,,,,,
+7,4,round,sleeve,slow,,,,,,,,,,,,
+8,4,round,sleeve,fast,,,,,,,,,,,,
+9,5,round,sleeve,slow,,,,,,,,,,,,
+10,5,round,sleeve,fast,,,,,,,,,,,,
+11,6,round,sleeve,fast,,,,,,,,,,,,
+12,6,round,sleeve,slow,,,,,,,,,,,,
+13,7,round,sleeve,fast,,,,,,,,,,,,
+14,7,round,sleeve,slow,,,,,,,,,,,,
+15,8,round,sleeve,fast,,,,,,,,,,,,
+16,8,round,sleeve,slow,,,,,,,,,,,,
+17,9,round,sleeve,fast,,,,,,,,,,,,
+18,9,round,sleeve,slow,,,,,,,,,,,,
+19,10,round,sleeve,fast,,,,,,,,,,,,
+20,10,round,sleeve,slow,,,,,,,,,,,,
+21,11,round,sleeve,slow,,,,,,,,,,,,
+22,11,round,sleeve,fast,,,,,,,,,,,,
+23,12,round,sleeve,fast,,,,,,,,,,,,
+24,12,round,sleeve,slow,,,,,,,,,,,,

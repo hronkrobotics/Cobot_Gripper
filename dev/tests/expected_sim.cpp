@@ -37,7 +37,7 @@ void run(sim::World w) {
   w.steps = 20;
   const grip::Tuning base;
   const double board = base.supply.brakeWatts;                          // 2 W go into the electronics, BRAKE_WATTS 0
-  const double most = w.gripper->parks() ? 120 : 130;
+  const double most = w.gripper->parks() ? 120 : 130, closed = w.gripper->meetAt, full = w.gripper->gearing.maxOpening();
   {
     Hand h(w, board);
     say("homing_s", h.homing);
@@ -62,8 +62,8 @@ void run(sim::World w) {
     for (double at : {10.0, 70.0, 130.0}) {
       h.go(at, 50, 60, 3000);
       const double spring = w.gripper->gearing.spring(w.gripper->gearing.angle(static_cast<float>(at)));
-      // a pull on one finger loads the motor like half of it on both
-      const auto pull = [&](double from, double to) { for (int i = 0; i <= 500; i++) { h.p.w.springScale = 1 + (from + (to - from) * i / 500) / 2 / spring; h.p.run(2); } };
+      // a pull on one finger loads the motor like its share of it on all
+      const auto pull = [&](double from, double to) { for (int i = 0; i <= 500; i++) { h.p.w.springScale = 1 + (from + (to - from) * i / 500) / (2 * w.gripper->gearing.pairs()) / spring; h.p.run(2); } };
       pull(0, 50); pull(50, 0);
       const double a = h.p.opening();
       pull(0, 50);
@@ -80,7 +80,7 @@ void run(sim::World w) {
         h.go(to, pct * 1.25, 50);
         int ms = 0;
         double peak = 0, brake = 0;
-        while (std::fabs(h.p.opening() - to) > 0.7 && ms < 9000) { h.p.run(1); ms++; peak = std::max(peak, h.p.peakAmps); brake = std::max(brake, static_cast<double>(h.p.brakeAmps())); }
+        while (std::fabs(h.p.opening() - std::max(to, closed)) > 0.7 && ms < 9000) { h.p.run(1); ms++; peak = std::max(peak, h.p.peakAmps); brake = std::max(brake, static_cast<double>(h.p.brakeAmps())); }
         h.p.run(1500);
         if (pct == 100) {
           snprintf(text, sizeof text, "%s_brake_A%s", to > 70 ? "open" : "close", name); say(text, brake);
@@ -91,7 +91,7 @@ void run(sim::World w) {
       };
       h.go(0, 100, 50, 3000);
       h.p.peakAmps = 0;
-      { const double s = timed(140); snprintf(text, sizeof text, "open_s%s", name); say(text, pct, s); }
+      { const double s = timed(full); snprintf(text, sizeof text, "open_s%s", name); say(text, pct, s); }
       { const double s = timed(0); snprintf(text, sizeof text, "close_s%s", name); say(text, pct, s); }
     }
   }
@@ -113,13 +113,37 @@ void run(sim::World w) {
     Hand h(w, board);
     h.go(80, 50, 60, 2500);
     h.p.w.part = 40;
-    for (double force : {50.0, 70.0}) {
+    for (double force : {50.0, 70.0, 45.0}) {
       h.go(0, 50, force, 5000);
       double amps = 0;
       for (int i = 0; i < 500; i++) { h.p.run(1); amps += h.p.amps / 500; }
       say("hold_A", force, amps);
       say("hold_Nm", force, std::fabs(h.p.torque));
       h.go(80, 50, 60, 2500);
+    }
+  }
+  if (w.gripper->gearing.pairs() > 1) {       // OLGA Iris is weaker, its tests hold 20 N on a part of 50 mm
+    Hand h(w, board);
+    h.go(80, 50, 60, 2500);
+    h.p.w.part = 50;
+    h.go(0, 50, 20, 5000);
+    double amps = 0;
+    for (int i = 0; i < 500; i++) { h.p.run(1); amps += h.p.amps / 500; }
+    say("hold_A", 20, amps);
+    say("hold_Nm", 20, std::fabs(h.p.torque));
+    const double tries[2][2] = {{50, 15}, {10, 24}};                    // T16: part in mm, force asked in N. When the motor stops, its bent fingers spring open for a moment
+    for (const auto& q : tries) {
+      Hand k(w, board);
+      k.go(q[0] + 40, 50, 60, 2500);
+      k.p.w.part = q[0];
+      k.go(0, 50, q[1], 4000);
+      say("cut_before_N", q[0], k.p.padForce);
+      k.p.cutPower();
+      int loose = 0;
+      double least = 1000;
+      for (int ms = 0; ms < 1000; ms++) { k.p.run(1); loose += k.p.padForce < 0.5; least = std::min(least, k.p.padForce); }
+      say("cut_loose_ms", q[0], loose);
+      say("cut_least_N", q[0], least);
     }
   }
   for (double force : {15.0, 25.0, 45.0, 70.0}) {     // power cut with a part of 40 mm
@@ -154,7 +178,7 @@ void run(sim::World w) {
     say("can_out_way_mm", (from - h.p.opening()) / 2);
     int ms = 0;
     double fast = 0;
-    while (h.p.opening() > 0 && ms < 5000) { h.p.run(1); ms++; fast = std::max(fast, -h.p.fingerSpeed()); }
+    while (h.p.opening() > closed && ms < 5000) { h.p.run(1); ms++; fast = std::max(fast, -h.p.fingerSpeed()); }
     say("can_out_mm_s", fast);
   }
   for (double volts : {2.0, 3.0, 4.0}) {      // power cut with open fingers. The brake transistor conducts 2 to 4 V above the robot side
@@ -165,11 +189,12 @@ void run(sim::World w) {
     h.p.cutPower();
     int ms = 0;
     double fast = 0, amps = 0;
-    while (h.p.opening() > 0 && ms < 5000) { h.p.run(1); ms++; fast = std::max(fast, -h.p.fingerSpeed()); amps = std::max(amps, static_cast<double>(h.p.brakeAmps())); }
+    while (h.p.opening() > closed && ms < 5000) { h.p.run(1); ms++; fast = std::max(fast, -h.p.fingerSpeed()); amps = std::max(amps, static_cast<double>(h.p.brakeAmps())); }
     say("cut_open_s", volts, ms / 1000.0);
     say("cut_open_mm_s", volts, fast);
     say("cut_open_A", volts, amps);
   }
+  say("impossible", sim::Machine::impossible);  // must be 0: a part that appears where the fingers are already, as no real part can
 }
 
 }  // namespace
@@ -179,4 +204,6 @@ int main() {
   run(sim::World{});
   who = "link";
   run(sim::linkWorld());
+  who = "iris";
+  run(sim::irisWorld());
 }

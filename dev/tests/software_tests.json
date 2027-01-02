@@ -1,77 +1,66 @@
 {
  "about": "Results of the software tests and of the board check. All ran on a computer with a calculated hand. Nothing here was measured on hardware",
  "software": {
-  "date": "2026-12-26 00:33",
-  "command": "python software/update_from_cad.py",
+  "date": "2027-01-02 13:22",
+  "command": "python software/test.py --all --day --save",
   "suites": [
    {
     "name": "registers",
     "group": "PC and robot programs",
     "passed": 26,
     "failed": 0,
-    "seconds": 3
+    "seconds": 6
    },
    {
-    "name": "PC: geometry, frames, gripper",
+    "name": "Python and command line",
     "group": "PC and robot programs",
-    "passed": 153,
+    "passed": 260,
     "failed": 0,
-    "seconds": 27
+    "seconds": 140
    },
    {
-    "name": "UR",
+    "name": "Universal Robots",
     "group": "PC and robot programs",
-    "passed": 88,
+    "passed": 128,
     "failed": 0,
-    "seconds": 9
+    "seconds": 14
    },
    {
     "name": "Dobot",
     "group": "PC and robot programs",
-    "passed": 79,
+    "passed": 102,
     "failed": 0,
-    "seconds": 65
+    "seconds": 95
    },
    {
-    "name": "firmware: homing",
-    "group": "firmware",
-    "passed": 17,
+    "name": "ROS 2 driver",
+    "group": "PC and robot programs",
+    "passed": 83,
     "failed": 0,
-    "seconds": 15
+    "seconds": 84
    },
    {
-    "name": "firmware: parking",
+    "name": "firmware",
     "group": "firmware",
-    "passed": 9,
+    "passed": 177,
     "failed": 0,
-    "seconds": 11
-   },
-   {
-    "name": "firmware: parts",
-    "group": "firmware",
-    "passed": 15,
-    "failed": 0,
-    "seconds": 23
-   },
-   {
-    "name": "firmware: registers",
-    "group": "firmware",
-    "passed": 8,
-    "failed": 0,
-    "seconds": 36
+    "seconds": 258
    }
   ],
-  "passed": 395,
+  "passed": 776,
   "failed": 0,
   "day": {
-   "name": "one simulated working day, firmware against the PC program",
+   "name": "one simulated working day for each of the three hands, the firmware against every program that can drive it",
+   "date": "2027-01-02 13:22",
+   "runs": 21,
+   "checks": 11649,
    "result": "Everything agrees.",
-   "seconds": 7
+   "seconds": 435
   },
-  "not_run": "the long tests: python software/update_from_cad.py --all"
+  "not_run": ""
  },
  "board": {
-  "date": "2026-12-26 01:33",
+  "date": "2027-01-02 13:23",
   "command": "python electrical/olga_board/design/check.py",
   "checks": 52,
   "failed": 0,
@@ -282,15 +271,15 @@
    },
    {
     "group": "room",
-    "check": "0.8 mm air above every part, with its plug, in both hands",
+    "check": "0.8 mm air above every part, with its plug, in all three hands",
     "result": "ok",
-    "value": "least air: U1 1.3, R1 2.2, U3 2.9, J1 3.0, J2 3.3"
+    "value": "least air: U1 1.5, J1 2.0, R1 2.2, U3 2.9, J2 3.3"
    },
    {
     "group": "room",
     "check": "0.2 mm air beside every part, to all that is lower than its top",
     "result": "ok",
-    "value": "least: Q1 0.24, J2 0.44, F1 0.65, U1 1.11, counted to the edge of a 1 mm cell"
+    "value": "least: Q1 0.24, J2 0.44, D1 0.60, R10 0.60, counted to the edge of a 1 mm cell"
    },
    {
     "group": "room",

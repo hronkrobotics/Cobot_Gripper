@@ -6,7 +6,8 @@ T02,,"Checklist: 17 good, 0 not good, 0 still to do",,17,,,17,,,,,all good,
 T03,noise_current,"Noise of the motor current signal, standard deviation",A,0.032920000000000005,0.029678471258428273,0.03616152874157173,5,,,above,0.05,measured,worst state: moving 10 mm/s
 T03,noise_speed,"Noise of the motor speed signal, standard deviation",rad/s,0.012140000000000001,0.011142969916399865,0.013137030083600138,5,,,above,0.02,measured,worst state: moving 10 mm/s
 T04,torque_per_amp,Torque of the motor for each ampere of motor current,N m/A,1.0231692308330027,1.0139146244223431,1.0324238372436623,20,1.1286,0.15,outside,"[0.8, 1.5]",as calculated,slope of torque against motor current
-T04,motor_friction,Friction inside the motor,N m,0.1117806267501243,0.10652587828307128,0.11703537521717733,20,0.1,0.05,above,0.25,as calculated,half of the distance between coming from above and from below
+T04,motor_friction,Friction inside the motor,N m,0.1117806267501243,0.10652587828307129,0.11703537521717731,20,0.1,0.05,above,0.25,as calculated,half of the distance between coming from above and from below
+T04,amp_per_Nm,Motor current for each N m that was commanded,A/(N m),0.8867317073170732,0.8837799439347156,0.8896834706994308,20,0.905,0.035,outside,"[0.63, 1.18]",as calculated,slope of motor current against command
 T04,supply_1Nm,"Current from the 24 V supply at 1 N m, standing still",A,0.1545,0.14473415822488245,0.16426584177511755,4,0.153,0.05,above,0.35,as calculated,
 T05,,"Checklist: 39 good, 0 not good, 0 still to do",,39,,,39,,,,,all good,
 T06,shut_weak,"Weak springs, no power, from 100 mm: time to close",s,1.276,1.1971763371678625,1.3548236628321375,5,1.13,0.31,below,0.5,as calculated,
@@ -71,3 +72,10 @@ T23,,19 of 20 inserts hold at least,N,312.94105859211214,nan,nan,8,,,,,measured,
 T24,,Printed hole minus drawn hole,mm,-0.10879999999999988,-0.11298247231509244,-0.10461752768490733,25,,,,,measured,
 T24,,Draw the seat at,mm,16.1,nan,nan,25,,,,,measured,sizes that gave a push fit in more than half of the prints: 16.1
 T24,seat_sink,"Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h",mm,0.026600000000000002,0.013888853318098112,0.039311146681901894,5,0.03,0.02,above,0.1,as calculated,
+T25,tube_agree,"One grip: share of the settings that end as in the simulation, with the tube in the middle (1 mm or less) or not",%,100.0,100.0,100.0,35,100,10,below,,as calculated,"35 of 35 settings, each with the majority of its grips"
+T25,tube_4mm,"One grip, tube was 4 mm off, across the line of two fingers: distance from the middle afterwards",mm,3.712066907468269,3.5058292182093385,3.9183045967271997,15,4.0,1.0,above,,as calculated,this hand does not center across the line of two fingers
+T25,,One grip: the tube stays in the hand when the board is pulled away,%,100.0,96.54777858734943,100.0,105,,,,,measured,
+T25,tube_beside,"Robot, six tubes in a row: distance from the mark, half of the tubes stand closer",mm,2.392904533953794,1.754481324298638,2.62797450520358,36,2.4,1.0,above,,as calculated,
+T25,tube_near,"Robot, six tubes in a row: share that stands 3 mm or less beside its mark",%,63.888888888888886,55.55555555555556,72.22222222222221,36,62,25,below,,as calculated,
+T25,,"Robot, six tubes in a row: tubes that stand after the work",%,100.0,90.26062440855081,100.0,36,,,,,measured,
+T25,tube_pull,"Pull from the side that moves a held 40 mm tube by 2 mm, weakest direction, worked out for friction 0.4",N,26.137687093206818,25.040597383251875,27.268025997715363,5,26.4,8,below,,as calculated,"friction 0.46 from the pull straight down, 29 N read from the side"

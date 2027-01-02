@@ -1,9 +1,9 @@
-"""Reads mass, centre of mass, height and width of the fingertips from the CAD of a gripper (its table.py), for test T07. update_expected.py uses it.
+"""Reads mass, center of mass, height and width of the fingertips from the CAD of a gripper (its table.py), for test T07. update_expected.py uses it.
 
-    python cad_values.py rail                  prints the values (also link, or the full path of a folder with a table.py)
+    python cad_values.py rail                  prints the values (also link and iris, or the full path of a folder with a table.py)
 
-Fingertips = every group that moves along X between the first and the last opening and reaches highest (z). The CAD stays untouched.
-Optional field in table.py:  TIP_GROUPS = ('finR', 'finL')   names of the two finger groups, if this guess is wrong.
+Fingertips = every group that moves between the first and the last opening and reaches highest (z), 1 mm or less below the highest one. The CAD stays untouched.
+Optional field in table.py:  TIP_GROUPS = ('finR', 'finL')   names of the finger groups, if this guess is wrong.
 """
 import os
 import sys
@@ -27,11 +27,9 @@ def values(name):
     first = next(iter(A.T.groups(ops[0])))
     tips = list(getattr(A.T, 'TIP_GROUPS', ()))
     if not tips:
-        mv = [g for g in groups if g != first and (ops[0], g) in boxes and abs(sum(boxes[ops[-1], g]) - sum(boxes[ops[0], g]))[0] > 1]
-        for side in (1, -1):                                          # highest group that moves to this side
-            q = [g for g in mv if side * (sum(boxes[ops[-1], g]) - sum(boxes[ops[0], g]))[0] > 0]
-            if q:
-                tips.append(max(q, key=lambda g: boxes[ops[0], g][1][2]))
+        mv = [g for g in groups if g != first and (ops[0], g) in boxes and max(abs(sum(boxes[ops[-1], g]) - sum(boxes[ops[0], g]))) > 1]
+        high = lambda g: boxes[ops[0], g][1][2]
+        tips = [g for g in mv if high(g) > max(map(high, mv)) - 1]
     # which way the motor turns when the hand opens, seen on its turning face (z axis of the motor part)
     face = next(f for _, name, f, _ in A.T.CH if name == 'ak45_10')
     axis, turn = np.array(face[3], float), None
@@ -59,7 +57,7 @@ def main(a):
         sys.exit(__doc__)
     v = values(a[0])
     print(f"{v['name']}: {v['parts']} parts. Calculated from the CAD, not measured")
-    print(f"mass {v['mass']:.0f} g, centre of mass closed {v['centre']} mm, open {v['centre_open']} mm (x, y, z from the robot face)")
+    print(f"mass {v['mass']:.0f} g, center of mass closed {v['centre']} mm, open {v['centre_open']} mm (x, y, z from the robot face)")
     print(f"the motor turns {v['opens']} when the hand opens, seen on its turning face")
     print('fingertip groups:', ', '.join(v['tips']) or 'none found, set TIP_GROUPS in table.py')
     for r in v['rows']:

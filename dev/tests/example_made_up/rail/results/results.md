@@ -12,6 +12,7 @@ Everything calculated or simulated from the CAD, the board and the firmware of t
 | T03 | Noise of the motor speed signal, standard deviation (worst state: moving 10 mm/s) | 0.012 rad/s | 0.011 to 0.013 | 5 |  | measured |
 | T04 | Torque of the motor for each ampere of motor current (slope of torque against motor current) | 1.02 N m/A | 1.01 to 1.03 | 20 | 1.1286 +/-0.15 | as calculated |
 | T04 | Friction inside the motor (half of the distance between coming from above and from below) | 0.112 N m | 0.107 to 0.117 | 20 | 0.1 +/-0.05 | as calculated |
+| T04 | Motor current for each N m that was commanded (slope of motor current against command) | 0.887 A/(N m) | 0.884 to 0.890 | 20 | 0.905 +/-0.035 | as calculated |
 | T04 | Current from the 24 V supply at 1 N m, standing still | 0.154 A | 0.145 to 0.164 | 4 | 0.153 +/-0.05 | as calculated |
 | T05 | Checklist: 39 good, 0 not good, 0 still to do |  |  | 39 |  | all good |
 | T06 | Weak springs, no power, from 100 mm: time to close | 1.28 s | 1.20 to 1.35 | 5 | 1.13 +/-0.31 | as calculated |
@@ -76,9 +77,17 @@ Everything calculated or simulated from the CAD, the board and the firmware of t
 | T24 | Printed hole minus drawn hole | -0.109 mm | -0.113 to -0.105 | 25 |  | measured |
 | T24 | Draw the seat at (sizes that gave a push fit in more than half of the prints: 16.1) | 16.1 mm |  | 25 |  | measured |
 | T24 | Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h | 0.027 mm | 0.014 to 0.039 | 5 | 0.03 +/-0.02 | as calculated |
+| T25 | One grip: share of the settings that end as in the simulation, with the tube in the middle (1 mm or less) or not (35 of 35 settings, each with the majority of its grips) | 100 % | 100 to 100 | 35 | 100 +/-10 | as calculated |
+| T25 | One grip, tube was 4 mm off, across the line of two fingers: distance from the middle afterwards (this hand does not center across the line of two fingers) | 3.71 mm | 3.51 to 3.92 | 15 | 4 +/-1 | as calculated |
+| T25 | One grip: the tube stays in the hand when the board is pulled away | 100 % | 96.5 to 100 | 105 |  | measured |
+| T25 | Robot, six tubes in a row: distance from the mark, half of the tubes stand closer | 2.39 mm | 1.75 to 2.63 | 36 | 2.4 +/-1 | as calculated |
+| T25 | Robot, six tubes in a row: share that stands 3 mm or less beside its mark | 63.9 % | 55.6 to 72.2 | 36 | 62 +/-25 | as calculated |
+| T25 | Robot, six tubes in a row: tubes that stand after the work | 100 % | 90.3 to 100 | 36 |  | measured |
+| T25 | Pull from the side that moves a held 40 mm tube by 2 mm, weakest direction, worked out for friction 0.4 (friction 0.46 from the pull straight down, 29 N read from the side) | 26.1 N | 25.0 to 27.3 | 5 | 26.4 +/-8 | as calculated |
 
 ## Remarks
 
+- T11: the scale shows 91 % of what the gripper says. Type `off`, then `set scale 91`, before any other force test. Was `set scale` not at 100 during this test? Then type 0.91 x its old number
 - T18: false stops: 1 at 25 % speed, opening
 - T18: false stops: 1 at 50 % speed, closing
 - T18: false stops: 2 at 50 % speed, opening

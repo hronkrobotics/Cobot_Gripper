@@ -1,0 +1,26 @@
+﻿# test=T07
+# gripper=iris
+# data=measured
+# expected=expected.json of 2027-01-02
+run,item,how,unit,low,high,reading,note
+1,A1. Homing takes,"`home iris`, hands away, nothing between the fingers",s,10,20,,
+2,"A2. `status`: springs, times the drawing",`status`,x,0.8,1.2,,
+3,A3. `status`: friction,`status`,N m,0.06,0.18,,
+4,A4. Opening after homing,`status`,mm,9,15,,
+5,"A5. Open at 40 mm, plug pulled: the hand closes slowly, as in T06",nothing between the fingers,1 = yes,1,1,,
+6,B1. `status`: may stand for ever up to,`status`,mm,144,156,,
+7,"B2. `status`: heat, right after power on",`status`,%,62.0,66.0,,
+8,"B3. 25 N on the round Force Block (50 mm), right after power on: minutes until the heat warning","first `grip 10 30 50`. All three fingers touch? Then `grip 25`. `status` every half minute, warning at 85 %. Stop after 10 minutes and write 10 if it has not come",min,10,,,
+9,B4. The same after 10 minutes: force that `status` shows,it must never let go,N,23,28,,
+10,C1. Highest volts on J2 pin 6 while the hand closes at 100 % speed,"multimeter with peak hold, or a scope. Before you close the body, solder two thin wires to J2 pins 6 and 3",V,22.0,28.0,,
+11,C2. The same when the fingers hit the round Force Block at 100 mm/s and stop dead,"`goto 100`, then `grip 20 100`, not more than 20 N",V,22.0,28.0,,
+12,C3. Ten full strokes at 100 % one after the other: metal of Q1,thin temperature sensor taped on Q1 before the body is closed,C,,100.0,,
+13,C4. Current through the brake in these strokes,register 2103 or `log 10`,A,0,0.6,,
+14,"C5. `silent 1000`, then `yes`, hand open at 100 mm: what the board says. 0 = LET GO, 1 = HELD, but WENT ON in the trial run, 2 = HELD","foam of 60 mm between the fingers, see step 5","0, 1 or 2",,,,
+15,"C6. Motor plate after 60 minutes standing open at the opening of B1, with a soft block of 130 mm between the fingers, not gripped","sensors as in T17, on the same day",C,,60,,
+16,"D1. Mass with hard fingers, board and cable end, without camera",kitchen scale,g,1410.0,1580.0,,
+17,"D2. Center of mass over the robot face, closed","hang it on a string from two points, see step 6",mm,71,79,,
+18,"D3. Fingertip above the robot face, closed",caliper or steel rule,mm,168.6,171.6,,
+19,"D4. Fingertip height over the stroke, highest minus lowest",indicator,mm,0,0.2,,
+20,"D5. Closed: widest gap between two fingers, close to the arms","feeler gauge, all three pairs",mm,0,0.3,,
+21,D6. Largest opening: gap between fingers 1 and 2,"inner jaws of the caliper, at half height of the fingers",mm,125.9,129.4,,

@@ -1,0 +1,23 @@
+﻿# test=T11
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,opening_mm,command_N,way,lever_ratio,scale_g,gripper_says_N,note
+1,50,20,from below,3,685,20.4,made up
+2,50,5,from below,3,125,4.6,made up
+3,50,15,from above,3,510,15.0,made up
+4,50,10,from below,3,285,10.2,made up
+5,50,25,from below,3,790,25.3,made up
+6,50,20,from above,3,660,19.9,made up
+7,50,15,from below,3,505,14.9,made up
+8,50,25,from below,3,805,25.3,made up
+9,50,15,from below,3,445,15.6,made up
+10,50,15,from above,3,565,15.0,made up
+11,50,5,from above,3,215,5.2,made up
+12,50,5,from above,3,240,4.7,made up
+13,50,5,from below,3,160,5.0,made up
+14,50,10,from above,3,305,9.5,made up
+15,50,20,from below,3,630,20.7,made up
+16,50,10,from above,3,360,10.2,made up
+17,50,10,from below,3,315,9.7,made up
+18,50,20,from above,3,685,20.4,made up

@@ -7,6 +7,7 @@ T03,noise_current,"Noise of the motor current signal, standard deviation",A,0.06
 T03,noise_speed,"Noise of the motor speed signal, standard deviation",rad/s,0.01286,0.011724506096815208,0.013995493903184792,5,,,above,0.02,measured,worst state: moving 10 mm/s
 T04,torque_per_amp,Torque of the motor for each ampere of motor current,N m/A,1.1006671824553071,1.088250720922282,1.1130836439883323,20,1.1286,0.15,outside,"[0.8, 1.5]",as calculated,slope of torque against motor current
 T04,motor_friction,Friction inside the motor,N m,0.10552948946420973,0.09848562569309534,0.11257335323532412,20,0.1,0.05,above,0.25,as calculated,half of the distance between coming from above and from below
+T04,amp_per_Nm,Motor current for each N m that was commanded,A/(N m),0.8859390243902441,0.882018578740445,0.8898594700400432,20,0.905,0.035,outside,"[0.63, 1.18]",as calculated,slope of motor current against command
 T04,supply_1Nm,"Current from the 24 V supply at 1 N m, standing still",A,0.151,0.14437520973116427,0.15762479026883572,4,0.153,0.05,above,0.35,as calculated,
 T05,,"Checklist: 39 good, 0 not good, 0 still to do",,39,,,39,,,,,all good,
 T06,shut_weak,"Weak springs, no power, from 100 mm: time to close",s,0.636,0.6171692331165156,0.6548307668834844,5,0.7,0.19,below,0.3,as calculated,
@@ -46,9 +47,9 @@ T16,cut_soft,"Force left on the part after a power cut, 15 N asked before, 40 mm
 T16,cut_firm,"Force left on the part after a power cut, 70 N asked before, 40 mm part",N,38.039995350000005,36.8877165817725,39.19227411822751,5,34,9,below,16,as calculated,
 T16,,Force lost in the next 10 minutes,N,0.46091255,0.30431980981560863,0.6175052901843914,15,,,,,measured,
 T16,cut_drops,"1 kg part dropped after a power cut, share of the tries",%,0.0,0.0,9.503385285530419,30,0,10,above,10,as calculated,
-T17,rise_final,"Motor warmer than the room in the end, 50 N, on the bench",K,21.434675434921882,20.603685859436606,22.265665010407158,19,13,6,above,35,differs,"curve carried on to the end, time constant 53 min. Highest reading 17.8 K"
+T17,rise_final,"Motor warmer than the room in the end, 50 N (OLGA Link: 45 N), on the bench",K,21.434675434921882,20.603685859436606,22.265665010407158,19,13,6,above,35,differs,"curve carried on to the end, time constant 53 min. Highest reading 17.8 K"
 T17,plastic_max,Hottest printed part,C,28.4,28.4,28.4,19,38.0,6,above,60,better,"highest reading, no interval"
-T17,hold_current,Supply current while holding 50 N,A,0.1631578947368421,0.1610738530606904,0.16524193641299384,19,0.15,0.05,above,0.6,as calculated,
+T17,hold_current,Supply current while holding 50 N (OLGA Link: 45 N),A,0.1631578947368421,0.1610738530606904,0.16524193641299384,19,0.15,0.05,above,0.6,as calculated,
 T18,false_stops,Strokes that stop although nothing is there,%,0.0,0.0,0.993608194445772,300,0,1,above,2,as calculated,
 T19,bump_shift,"Lasting shift of the fingertip after 5 bumps of 50 N, worst direction",mm,0.133,0.11443569262654704,0.15156430737345297,5,0,0.05,above,0.1,STOP,worst direction: sideways
 T20,pick_ok,Parts picked at the first try,%,95.83333333333333,92.55855055824674,99.10811610841992,24,100,10,below,75,as calculated,"230 of 240 parts, 24 bins"
@@ -71,3 +72,10 @@ T23,,19 of 20 inserts hold at least,N,407.56886991372994,nan,nan,8,,,,,measured,
 T24,,Printed hole minus drawn hole,mm,-0.10999999999999993,-0.11491306128721296,-0.1050869387127869,25,,,,,measured,
 T24,,Draw the seat at,mm,16.1,nan,nan,25,,,,,measured,sizes that gave a push fit in more than half of the prints: 16.1
 T24,seat_sink,"Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h",mm,0.019,0.014191056013371506,0.023808943986628493,5,0.03,0.02,above,0.1,as calculated,
+T25,tube_agree,"One grip: share of the settings that end as in the simulation, with the tube in the middle (1 mm or less) or not",%,100.0,100.0,100.0,35,100,10,below,,as calculated,"35 of 35 settings, each with the majority of its grips"
+T25,tube_4mm,"One grip, tube was 4 mm off, across the line of two fingers: distance from the middle afterwards",mm,3.9816210413356448,3.834824787605364,4.128417295065925,15,4.0,1.0,above,,as calculated,this hand does not center across the line of two fingers
+T25,,One grip: the tube stays in the hand when the board is pulled away,%,100.0,96.54777858734943,100.0,105,,,,,measured,
+T25,tube_beside,"Robot, six tubes in a row: distance from the mark, half of the tubes stand closer",mm,2.5086665979837095,1.7692823751261497,2.5445490638365778,36,2.4,1.0,above,,as calculated,
+T25,tube_near,"Robot, six tubes in a row: share that stands 3 mm or less beside its mark",%,69.44444444444444,61.111111111111114,77.77777777777779,36,62,25,below,,as calculated,
+T25,,"Robot, six tubes in a row: tubes that stand after the work",%,100.0,90.26062440855081,100.0,36,,,,,measured,
+T25,tube_pull,"Pull from the side that moves a held 40 mm tube by 2 mm, weakest direction, worked out for friction 0.4",N,21.39508702840662,18.871520644373767,24.25853605372282,5,21.6,6,below,,as calculated,"friction 0.45 from the pull straight down, 23 N read from the side"

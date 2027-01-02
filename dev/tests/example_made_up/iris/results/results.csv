@@ -1,0 +1,75 @@
+﻿# gripper=iris
+# data=made up
+test,key,text,unit,value,low,high,n,expected,accept,stop_if,stop,answer,note
+T01,,"Checklist: 15 good, 0 not good, 0 still to do",,15,,,15,,,,,all good,
+T02,,"Checklist: 19 good, 0 not good, 0 still to do",,19,,,19,,,,,all good,
+T03,noise_current,"Noise of the motor current signal, standard deviation",A,0.027559999999999994,0.0256920571128,0.02942794288719999,5,,,above,0.05,measured,worst state: moving 10 mm/s
+T03,noise_speed,"Noise of the motor speed signal, standard deviation",rad/s,0.0119,0.010859174931065706,0.012940825068934295,5,,,above,0.02,measured,worst state: moving 10 mm/s
+T04,torque_per_amp,Torque of the motor for each ampere of motor current,N m/A,1.0580782218311782,1.0370115910248947,1.0791448526374616,14,1.1286,0.15,outside,"[0.8, 1.5]",as calculated,slope of torque against motor current
+T04,motor_friction,Friction inside the motor,N m,0.11127835124965255,0.10316103060026609,0.119395671899039,14,0.1,0.05,above,0.25,as calculated,half of the distance between coming from above and from below
+T04,amp_per_Nm,Motor current for each N m that was commanded,A/(N m),0.8836986301369864,0.8786920507840764,0.8887052094898963,14,0.905,0.035,outside,"[0.63, 1.18]",as calculated,slope of motor current against command
+T04,supply_1Nm,"Current from the 24 V supply at 1 N m, standing still",A,0.1535,0.14609325931110212,0.16090674068889788,4,0.153,0.05,above,0.35,as calculated,
+T05,,"Checklist: 39 good, 0 not good, 0 still to do",,39,,,39,,,,,all good,
+T06,shut_weak,"Weak springs, no power, from 100 mm (OLGA Iris 80 mm): time to close",s,0.71,0.672750080053887,0.7472499199461129,5,0.63,0.18,below,0.4,as calculated,
+T06,shut_time,"All springs, plug pulled: time to close",s,1.2260000000000002,1.174355135704766,1.2776448642952345,5,1.13,0.27,below,0.46,as calculated,
+T06,shut_off,"All springs, plug stays in and the supply is switched off: time to close",s,0.834,0.8097955127283093,0.8582044872716906,5,0.75,0.37,below,0.31,as calculated,
+T07,,"Checklist: 21 good, 0 not good, 0 still to do",,21,,,21,,,,,all good,
+T08,play,"Play of one fingertip, worst place",mm,0.4303888888888889,0.4234652199647874,0.43731255781299033,6,0.39,0.19,above,0.8,as calculated,worst place: finger 2 at 130 mm
+T08,,"Play of one fingertip, mean of all places",mm,0.3598981481481481,0.3041618526961873,0.41563444360010887,6,,,,,measured,
+T08,,Give of one fingertip,um/N,17.07407407407408,16.68211552668298,17.466032621465178,36,,,,,measured,
+T09,flex_50,"Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out (OLGA Iris: pulled with 20 N, times 2.5)",mm,0.9725000000000035,0.9055674475622122,1.0394325524377948,4,0.95,0.32,above,1.9,as calculated,"worst place: finger 3 at 130 mm. Pulled with 20 N, times 2.5"
+T09,,The motor gives way under 20 N,mm,0.2895833333333321,0.28082452016724985,0.2983421464994143,24,,,,,measured,"taken out of the bend above. Not a fault, the motor holds like a spring"
+T09,,Does not come back after 20 N,mm,0.007375000000000011,0.004285001103738797,0.010464998896261225,24,,,,,measured,friction and joints that slip
+T10,repeat_3s,"Repeatability of the opening, 3 x standard deviation",mm,0.04957597984687488,0.04173624396746786,0.06106980355738597,60,0.06,0.04,above,0.3,as calculated,inside one target and one direction
+T10,lost_motion,Difference between closing and opening to the same target,mm,0.1362546635287522,0.12770020250979305,0.14480912454771136,60,0.13,0.07,above,0.4,as calculated,mean over the targets
+T10,,"Opening minus target, mean",mm,0.08078195975666808,0.0021958037363137423,0.15936811577702242,6,,,,,measured,cured by homing or by the table in the firmware
+T11,force_min,Force that comes out when 10 N are asked for,N,9.3040591875,7.81906085417755,10.78905752082245,4,10.3,3,above,20,as calculated,
+T11,force_slope,"Measured force divided by commanded force, slope of the line",,0.9354493387499999,0.8491445098039634,1.0217541676960364,18,1.0,0.15,outside,"[0.6, 1.4]",not clear,commands above 4 N
+T11,force_scatter,"Scatter of the force, 2 x standard deviation",N,2.270786986020414,1.6912136531242514,3.4559764507460247,18,2.8,2.1,above,8,as calculated,"round the straight line, both ways together"
+T11,,"Force at zero command, line carried on",N,0.548997281250001,-0.7771547309950688,1.8751492934950709,18,,,,,measured,
+T11,,Higher when coming from above,N,1.4342225625000005,0.3598632727645339,2.508581852235467,16,,,,,measured,friction of motor and rails
+T12,force_even,Largest difference of the force between the openings,%,6.571605703657799,1.8749708017648474,11.268240605550751,12,10,8,above,40,as calculated,"highest at 50 mm, lowest at 80 mm"
+T13,stroke_open,"Full stroke, opening",s,1.1475,1.1146960943386466,1.1803039056613533,4,1.1,0.27,above,2.7,as calculated,full speed
+T13,stroke_close,"Full stroke, closing",s,1.1549999999999998,1.1129001925770148,1.1970998074229848,4,1.1,0.28,above,2.8,as calculated,full speed
+T13,peak_supply,Highest supply current in a full stroke,A,0.45,0.44000763876466065,0.4599923612353394,8,0.45,0.15,above,1.3,as calculated,highest single reading 0.47 A
+T14,peak_25,"Contact peak, 10 N asked, 25 mm/s",N,11.149999999999999,10.770168081568714,11.529831918431283,6,10.2,4.0,above,40,as calculated,
+T14,peak_50,"Contact peak, 10 N asked, 50 mm/s",N,13.33333333333333,12.154098859231397,14.512567807435264,6,12.8,5.0,above,40,as calculated,
+T14,peak_100,"Contact peak, 10 N asked, 100 mm/s",N,27.016666666666666,25.089111154498013,28.944222178835318,6,24.5,7.0,above,70.0,as calculated,
+T14,,Peak for each mm/s of speed,N per mm/s,0.22042857142857142,0.18912936890098256,0.2517277739561603,18,,,,,measured,new peakPerSpeed for the firmware
+T15,mu_steel,Friction of the plain TPU pad on dry steel,,0.5091666666666667,0.4770370858198977,0.5412962475134356,8,0.4,0.1,below,0.1,better,TPU sleeve on the round finger
+T15,mu_oil,Friction of the plain TPU pad on oily steel,,0.19437500000000002,0.17905813197844778,0.20969186802155226,8,0.2,0.1,below,0.1,as calculated,TPU sleeve on the round finger
+T15,mu_plastic,Friction of the plain TPU pad on hard plastic,,0.40541666666666665,0.3788563807089113,0.431976952624422,8,0.3,0.1,below,0.1,better,TPU sleeve on the round finger
+T15,mu_card,Friction of the plain TPU pad on cardboard,,0.3247916666666667,0.29822420251766857,0.35135913081566483,8,0.2,0.1,below,0.1,better,TPU sleeve on the round finger
+T16,cut_soft,"Force left on the part after a power cut, 15 N asked before, 40 mm part (OLGA Iris: 5 N, 50 mm)",N,8.737725150000001,7.792177497674436,9.683272802325567,5,10,4,below,4.5,as calculated,
+T16,cut_firm,"Force left on the part after a power cut, 70 N asked before, 40 mm part (OLGA Iris: 15 N, 50 mm)",N,11.356100699999999,9.374554259737977,13.337647140262021,5,10,4,below,4.5,as calculated,
+T16,,Force lost in the next 10 minutes,N,0.6864654999999996,0.5499233399372581,0.8230076600627412,15,,,,,measured,
+T16,cut_drops,"1 kg part (OLGA Iris: 0.2 kg with 15 N, 0.1 kg with 24 N) dropped after a power cut, share of the tries",%,0.0,0.0,7.21575245055146,40,0,10,above,10,as calculated,
+T16,cut_moved,"0.2 kg part, 15 N asked: so far it moves down when the power goes",mm,0.0,0.0,0.0,10,0,0.5,above,1,as calculated,furthest 0 mm
+T16,cut_slip,"0.1 kg rod of 10 mm, 24 N asked: so far it slips down when the power goes",mm,0.55,0.40007527539619847,0.6999247246038016,30,1.3,1.3,above,5,as calculated,furthest 1.5 mm
+T17,rise_final,"Motor warmer than the room in the end, 50 N (OLGA Iris: 20 N), on the bench",K,15.90604087167003,15.122757113062194,16.689324630277866,19,15,7,above,35,as calculated,"curve carried on to the end, time constant 46 min. Highest reading 13.7 K"
+T17,plastic_max,Hottest printed part,C,27.1,27.1,27.1,19,40.0,7,above,60,better,"highest reading, no interval"
+T17,hold_current,Supply current while holding 50 N (OLGA Iris: 20 N),A,0.1640526315789474,0.16271350371388066,0.16539175944401413,19,0.15,0.05,above,0.6,as calculated,
+T18,false_stops,Strokes that stop although nothing is there,%,0.0,0.0,0.993608194445772,300,0,1,above,2,as calculated,
+T19,bump_shift,"Lasting shift of the fingertip after 5 bumps of 50 N, worst direction",mm,0.029999999999999916,0.014731530167402331,0.0452684698325975,5,0,0.05,above,0.1,as calculated,worst direction: sideways
+T20,pick_ok,Parts picked at the first try,%,90.83333333333333,86.71919302239029,94.94747364427637,24,78,10,below,54,better,"218 of 240 parts, 24 bins"
+T20,,Picks: speed slow instead of fast,% points,6.666666666666665,-1.2359060564722233,14.569239389805555,24,,,,,measured,
+T21,wear_play,Play gained from the first to the last check,mm,0.029200000000000004,0.019414421576111295,0.03898557842388871,10,,,above,0.1,measured,"finger 1, after 100000 cycles"
+T21,wear_force,Change of the force at 50 N (OLGA Iris: 20 N) from the first to the last check,%,-3.4108527131782833,-7.108021404007161,0.2863159776505952,10,0,10,outside,"[-20, 20]",as calculated,after 100000 cycles
+T22,bend_flat,"Bending strength, bar printed flat",MPa,53.774478749168324,51.73053412181613,55.81842337652052,10,50,8,below,32.0,as calculated,
+T22,E_flat,"Stiffness E, bar printed flat",MPa,3926.2787792728245,3855.940782694047,3996.616775851602,10,3500.0,700.0,below,1900.0,as calculated,
+T22,,flat: 19 of 20 parts stand at least,MPa,45.45716472183451,nan,nan,10,,,,,measured,"allowed in the calculations 16 MPa, so safety 2.8 against it"
+T22,bend_up,"Bending strength, bar printed upright (layers carry the pull)",MPa,21.329111887745686,19.171914685496084,23.486309089995288,10,25,4,below,16.0,not clear,
+T22,E_up,"Stiffness E, bar printed upright",MPa,1687.9202555280572,1643.7922778788122,1732.048233177302,10,2000.0,400.0,below,1100.0,as calculated,
+T22,,upright: 19 of 20 parts stand at least,MPa,12.550945243750656,nan,nan,10,,,,,measured,"allowed in the calculations 8 MPa, so safety 1.6 against it"
+T23,insert_pull,M3 insert pulls out at,N,738.625,684.9260516509811,792.3239483490189,8,630.0,200,below,300,as calculated,mostly: insert came out
+T23,,19 of 20 inserts hold at least,N,533.9000842986162,nan,nan,8,,,,,measured,
+T24,,Printed hole minus drawn hole,mm,-0.10679999999999971,-0.11121371997983952,-0.10238628002015991,25,,,,,measured,
+T24,,Draw the seat at,mm,16.1,nan,nan,25,,,,,measured,sizes that gave a push fit in more than half of the prints: 16.1
+T24,seat_sink,"Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h",mm,0.0248,0.01687861186303063,0.03272138813696937,5,0.03,0.02,above,0.1,as calculated,
+T25,tube_agree,"One grip: share of the settings that end as in the simulation, with the tube in the middle (1 mm or less) or not",%,100.0,100.0,100.0,28,100,10,below,,as calculated,"28 of 28 settings, each with the majority of its grips"
+T25,tube_4mm,"One grip, tube was 4 mm off, across the line of two fingers: distance from the middle afterwards",mm,0.36220983073915536,0.32953898446798857,0.39488067701032215,15,0.0,1.0,above,,as calculated,"this hand centers across the line of two fingers, too"
+T25,,One grip: the tube stays in the hand when the board is pulled away,%,100.0,96.54777858734943,100.0,105,,,,,measured,
+T25,tube_beside,"Robot, six tubes in a row: distance from the mark, half of the tubes stand closer",mm,0.29820709102199844,0.29820709102199844,0.43145068241691853,36,0.1,1.0,above,,as calculated,
+T25,tube_near,"Robot, six tubes in a row: share that stands 3 mm or less beside its mark",%,100.0,100.0,100.0,36,99,25,below,,as calculated,
+T25,,"Robot, six tubes in a row: tubes that stand after the work",%,100.0,90.26062440855081,100.0,36,,,,,measured,
+T25,tube_pull,"Pull from the side that moves a held 40 mm tube by 2 mm, weakest direction, worked out for friction 0.4",N,53.62936895691687,51.2653156363636,56.12533755358801,5,54.4,16,below,,as calculated,"friction 0.47 from the pull straight down, 56 N read from the side"

@@ -1,0 +1,29 @@
+﻿# test=T13
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,speed_pct,way,time_s,peak_supply_A,note
+1,100,opening,1.12,0.47,made up
+2,100,closing,1.17,0.45,made up
+3,50,opening,1.44,0.27,made up
+4,25,closing,2.78,0.19,made up
+5,50,opening,1.41,0.24,made up
+6,25,opening,2.75,0.17,made up
+7,100,opening,1.15,0.45,made up
+8,25,closing,2.76,0.21,made up
+9,50,closing,1.44,0.3,made up
+10,50,opening,1.45,0.3,made up
+11,100,opening,1.15,0.44,made up
+12,100,closing,1.18,0.45,made up
+13,25,opening,2.78,0.18,made up
+14,100,opening,1.17,0.45,made up
+15,25,closing,2.8,0.22,made up
+16,50,closing,1.42,0.29,made up
+17,25,opening,2.77,0.17,made up
+18,25,opening,2.79,0.21,made up
+19,50,closing,1.46,0.29,made up
+20,25,closing,2.79,0.2,made up
+21,50,closing,1.44,0.31,made up
+22,50,opening,1.44,0.32,made up
+23,100,closing,1.12,0.43,made up
+24,100,closing,1.15,0.46,made up

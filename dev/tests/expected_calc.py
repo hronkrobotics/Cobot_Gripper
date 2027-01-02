@@ -1,6 +1,6 @@
 """The simple formulas behind the expected values. Everything is calculated, nothing was measured.
 
-    python expected_calc.py            prints what they give for both grippers
+    python expected_calc.py            prints what they give for all grippers
 
 All numbers of a gripper come from its mechanical/<gripper>/motion.json, those of the motor from mechanical/common/hand_calc.py and those of the brake
 from electrical/olga_board/design/brake_sim.py. Nothing about a gripper is typed in here. update_expected.py uses these functions and writes expected.json.
@@ -33,7 +33,10 @@ class Hand:
         col = {n: i for i, n in enumerate(d['curve_columns'])}
         self.rows = sorted(([r[col[c]] for c in ('opening_mm', 'motor_deg', 'opening_mm_per_rad', 'spring_N', 'tip_drop_mm')] for r in d['curve']), key=lambda r: r[1])
         self.eff, self.drag = d['loss']['efficiency'], d['loss']['drag_Nm']
-        self.finger_kg = d['moving_mass_g']['each_finger_side'] / 1000
+        self.fingers, self.closed, self.full = d.get('fingers', 2), d['opening'][0], round(d['opening'][1])
+        self.share = self.fingers / 2                                  # every finger moves half of the opening, so N m = N on each finger x share x slope / 1000
+        moving = d['moving_mass_g']
+        self.finger_kg = 0.0 if moving.get('in_output_inertia') else moving['each_finger_side'] / 1000
         self.J = d.get('output_inertia_kgm2') or AK45['J_rotor'] * AK45['ratio'] ** 2                # rotor seen from the output, with what turns with it
         self.for_ever = d['heat']['for_ever_Nm']
 
@@ -45,24 +48,28 @@ class Hand:
         return a[column] + (b[column] - a[column]) * (x - a[by]) / (b[by] - a[by])
 
     def slope(self, o):
-        """mm of opening for one rad of the motor, both fingers together"""
+        """mm of opening for one rad of the motor. Every finger moves half of it"""
         return self.at(2, o)
 
     def spring(self, o):
         """N on each finger"""
         return self.at(3, o)
 
+    def lever(self, o):
+        """N m of the motor for one N on each finger, without losses"""
+        return self.share * self.slope(o) / 1000
+
     def friction(self, o, force=0.0):
         """N on each finger that friction can hold: drag of the motor and guides, and the lost part of the force in the gears or the cam"""
-        return self.drag * 1000 / self.slope(o) + (1 - self.eff) * force
+        return self.drag / self.lever(o) + (1 - self.eff) * force
 
     def torque(self, o, force):
         """N m of the motor for a pad force on each finger. The springs do a part of the work. Below 0 = the motor holds the springs back"""
-        return (force - self.spring(o)) * self.slope(o) / 1000 / (self.eff if force > self.spring(o) else 1 / self.eff)
+        return (force - self.spring(o)) * self.lever(o) / (self.eff if force > self.spring(o) else 1 / self.eff)
 
     def pad(self, o, torque):
         """N on each finger from motor and springs together"""
-        return self.spring(o) + torque * 1000 * self.eff / self.slope(o)
+        return self.spring(o) + torque * self.eff / self.lever(o)
 
     def limit(self, o, name='torque_limit'):
         """N m that the motion file allows at this opening, None if the file does not say"""
@@ -73,11 +80,22 @@ class Hand:
         a, b = t[i - 1], t[i]
         return a[1] + (b[1] - a[1]) * (o - a[0]) / (b[0] - a[0])
 
+    def lasting(self, o):
+        """N on each finger that may stay for hours: grip.long_N in the motion file. OLGA Iris: not more than what its motor can build up against friction, as in its guide"""
+        long_ = self.d['grip']['long_N']
+        i = min(max(bisect.bisect_left([q[0] for q in long_], o), 1), len(long_) - 1)
+        a, b = long_[i - 1], long_[i]
+        plastic = a[1] + (b[1] - a[1]) * (o - a[0]) / (b[0] - a[0])
+        if self.fingers == 2:
+            return plastic
+        torque = min(self.for_ever, self.limit(o), self.limit(o, 'torque_limit_one_printed_finger'))
+        return min(plastic, (self.spring(o) + (torque - self.drag) / self.lever(o)) * self.eff)
+
     def wait_opening(self):
         """widest opening at which the motor may hold the springs back for ever. From the motion file, or worked out here, friction not counted"""
         if self.d.get('wait_opening_mm'):
             return round(self.d['wait_opening_mm'])
-        good = [o for o in range(0, 141) if all(self.spring(q) * self.slope(q) / 1000 <= self.for_ever for q in range(0, o + 1, 1))]
+        good = [o for o in range(0, self.full + 1) if all(self.spring(q) * self.lever(q) <= self.for_ever for q in range(0, o + 1, 1))]
         return max(good, default=0)
 
     def warmer(self, torque, limit_C=60.0):
@@ -96,7 +114,7 @@ class Hand:
         brake      False = Q1 does nothing. diode = V where the clamp diode D2 of the board helps, None = nothing helps at all
         """
         f, w, t, fast, high = math.radians(self.at(1, start)), 0.0, 0.0, 0.0, 0.0
-        end = math.radians(self.at(1, upto))
+        end = math.radians(self.at(1, max(upto, self.closed)))
         while f > end and t < 20:
             deg = math.degrees(f)
             r, s = self.at(2, deg, 1) / 1000, self.at(3, deg, 1) * (springs(self.at(0, deg, 1)) if callable(springs) else springs)
@@ -109,9 +127,9 @@ class Hand:
                     takes = (fet(min(v - robot, 15) - threshold, v, R11) if brake else 0.0) + (max(0.0, (v - diode) / .6) if diode else 0.0)
                     lo, hi = (i, hi) if i < takes else (lo, i)
                 high = max(high, e - i * RM)
-            push = s * r * self.eff - KT * i                           # 2 fingers x N x half of the opening = N x opening
+            push = s * r * self.share * self.eff - KT * i              # every finger x N x half of the opening
             stick = drag * self.drag
-            w = max(0.0, w + (push - stick) / (self.J + 2 * self.finger_kg * (r / 2) ** 2) * dt) if w > 0 or push > stick else 0.0
+            w = max(0.0, w + (push - stick) / (self.J + self.fingers * self.finger_kg * (r / 2) ** 2) * dt) if w > 0 or push > stick else 0.0
             if w == 0 and t > 1:
                 return math.inf, fast, 0.0, high                       # friction holds it open
             f -= w * dt
@@ -135,9 +153,9 @@ def turned_by_hand(turns_per_second=1.0, board=False, threshold=3.0):
 
 
 def main():
-    for g in ('rail', 'link'):
+    for g in ('rail', 'link', 'iris'):
         h = Hand(g)
-        top = 140 if not h.d.get('park') else 130
+        top = h.full if not h.d.get('park') else 130
         print(f'\n{g.upper()}')
         for o in (40, 75, 120):
             s, f = h.spring(o), h.friction(o, h.spring(o))

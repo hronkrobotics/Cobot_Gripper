@@ -12,6 +12,7 @@ Everything calculated or simulated from the CAD, the board and the firmware of t
 | T03 | Noise of the motor speed signal, standard deviation (worst state: moving 10 mm/s) | 0.013 rad/s | 0.012 to 0.014 | 5 |  | measured |
 | T04 | Torque of the motor for each ampere of motor current (slope of torque against motor current) | 1.10 N m/A | 1.09 to 1.11 | 20 | 1.1286 +/-0.15 | as calculated |
 | T04 | Friction inside the motor (half of the distance between coming from above and from below) | 0.106 N m | 0.098 to 0.113 | 20 | 0.1 +/-0.05 | as calculated |
+| T04 | Motor current for each N m that was commanded (slope of motor current against command) | 0.886 A/(N m) | 0.882 to 0.890 | 20 | 0.905 +/-0.035 | as calculated |
 | T04 | Current from the 24 V supply at 1 N m, standing still | 0.151 A | 0.144 to 0.158 | 4 | 0.153 +/-0.05 | as calculated |
 | T05 | Checklist: 39 good, 0 not good, 0 still to do |  |  | 39 |  | all good |
 | T06 | Weak springs, no power, from 100 mm: time to close | 0.636 s | 0.617 to 0.655 | 5 | 0.7 +/-0.19 | as calculated |
@@ -51,9 +52,9 @@ Everything calculated or simulated from the CAD, the board and the firmware of t
 | T16 | Force left on the part after a power cut, 70 N asked before, 40 mm part | 38.0 N | 36.9 to 39.2 | 5 | 34 +/-9 | as calculated |
 | T16 | Force lost in the next 10 minutes | 0.461 N | 0.304 to 0.618 | 15 |  | measured |
 | T16 | 1 kg part dropped after a power cut, share of the tries | 0.000 % | 0.000 to 9.50 | 30 | 0 +/-10 | as calculated |
-| T17 | Motor warmer than the room in the end, 50 N, on the bench (curve carried on to the end, time constant 53 min. Highest reading 17.8 K) | 21.4 K | 20.6 to 22.3 | 19 | 13 +/-6 | differs |
+| T17 | Motor warmer than the room in the end, 50 N (OLGA Link: 45 N), on the bench (curve carried on to the end, time constant 53 min. Highest reading 17.8 K) | 21.4 K | 20.6 to 22.3 | 19 | 13 +/-6 | differs |
 | T17 | Hottest printed part (highest reading, no interval) | 28.4 C | 28.4 to 28.4 | 19 | 38 +/-6 | better |
-| T17 | Supply current while holding 50 N | 0.163 A | 0.161 to 0.165 | 19 | 0.15 +/-0.05 | as calculated |
+| T17 | Supply current while holding 50 N (OLGA Link: 45 N) | 0.163 A | 0.161 to 0.165 | 19 | 0.15 +/-0.05 | as calculated |
 | T18 | Strokes that stop although nothing is there | 0.000 % | 0.000 to 0.994 | 300 | 0 +/-1 | as calculated |
 | T19 | Lasting shift of the fingertip after 5 bumps of 50 N, worst direction (worst direction: sideways) | 0.133 mm | 0.114 to 0.152 | 5 | 0 +/-0.05 | **STOP** |
 | T20 | Parts picked at the first try (230 of 240 parts, 24 bins) | 95.8 % | 92.6 to 99.1 | 24 | 100 +/-10 | as calculated |
@@ -76,9 +77,17 @@ Everything calculated or simulated from the CAD, the board and the firmware of t
 | T24 | Printed hole minus drawn hole | -0.110 mm | -0.115 to -0.105 | 25 |  | measured |
 | T24 | Draw the seat at (sizes that gave a push fit in more than half of the prints: 16.1) | 16.1 mm |  | 25 |  | measured |
 | T24 | Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h | 0.019 mm | 0.014 to 0.024 | 5 | 0.03 +/-0.02 | as calculated |
+| T25 | One grip: share of the settings that end as in the simulation, with the tube in the middle (1 mm or less) or not (35 of 35 settings, each with the majority of its grips) | 100 % | 100 to 100 | 35 | 100 +/-10 | as calculated |
+| T25 | One grip, tube was 4 mm off, across the line of two fingers: distance from the middle afterwards (this hand does not center across the line of two fingers) | 3.98 mm | 3.83 to 4.13 | 15 | 4 +/-1 | as calculated |
+| T25 | One grip: the tube stays in the hand when the board is pulled away | 100 % | 96.5 to 100 | 105 |  | measured |
+| T25 | Robot, six tubes in a row: distance from the mark, half of the tubes stand closer | 2.51 mm | 1.77 to 2.54 | 36 | 2.4 +/-1 | as calculated |
+| T25 | Robot, six tubes in a row: share that stands 3 mm or less beside its mark | 69.4 % | 61.1 to 77.8 | 36 | 62 +/-25 | as calculated |
+| T25 | Robot, six tubes in a row: tubes that stand after the work | 100 % | 90.3 to 100 | 36 |  | measured |
+| T25 | Pull from the side that moves a held 40 mm tube by 2 mm, weakest direction, worked out for friction 0.4 (friction 0.45 from the pull straight down, 23 N read from the side) | 21.4 N | 18.9 to 24.3 | 5 | 21.6 +/-6 | as calculated |
 
 ## Remarks
 
+- T11: the scale shows 98 % of what the gripper says. That is within 3 %, nothing to correct
 - T21: loose screws found: 1. Secure them with thread locker, then count again from here
 - T22: STOP: bars printed upright leave less than 2 x safety on the allowed 8 MPa
 

@@ -1,0 +1,17 @@
+﻿# test=T18
+# gripper=iris
+# data=measured
+# expected=expected.json of 2027-01-02
+run,speed_pct,way,strokes,false_stops,note
+1,50,closing,25,,
+2,50,opening,25,,
+3,100,opening,25,,
+4,100,opening,25,,
+5,25,opening,25,,
+6,25,opening,25,,
+7,100,closing,25,,
+8,25,closing,25,,
+9,100,closing,25,,
+10,25,closing,25,,
+11,50,closing,25,,
+12,50,opening,25,,

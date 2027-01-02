@@ -1,0 +1,29 @@
+﻿# test=T20
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,round,finger,pad,speed,battery_AA,marker_pen,bolt_M12x60,soap_bar,card_deck,paper_tube,tennis_ball,drink_can,rice_bag_500g,spoon,minutes,note
+1,1,round,sleeve,slow,1,1,1,1,1,1,1,1,1,1,3.2,made up
+2,1,round,sleeve,fast,1,1,1,1,1,1,1,1,1,1,2.7,made up
+3,2,round,sleeve,slow,1,0,1,1,1,1,1,1,1,1,3.2,made up
+4,2,round,sleeve,fast,1,1,1,1,1,1,1,1,1,1,3.5,made up
+5,3,round,sleeve,fast,1,1,1,1,1,1,1,1,1,0,3.1,made up
+6,3,round,sleeve,slow,1,1,1,1,1,1,1,1,1,0,3.1,made up
+7,4,round,sleeve,slow,1,1,0,1,1,1,1,1,1,1,3.0,made up
+8,4,round,sleeve,fast,1,1,1,1,1,1,1,0,1,1,3.0,made up
+9,5,round,sleeve,fast,1,1,1,1,1,1,1,1,1,1,3.0,made up
+10,5,round,sleeve,slow,1,1,1,1,1,1,1,0,1,0,3.4,made up
+11,6,round,sleeve,fast,1,0,1,1,0,1,1,1,1,0,2.6,made up
+12,6,round,sleeve,slow,1,1,1,1,1,1,1,1,1,1,3.3,made up
+13,7,round,sleeve,fast,1,1,1,1,1,1,1,1,1,1,3.3,made up
+14,7,round,sleeve,slow,1,1,1,1,1,1,1,1,0,1,2.9,made up
+15,8,round,sleeve,fast,1,1,0,1,1,1,1,1,0,0,2.7,made up
+16,8,round,sleeve,slow,1,1,1,1,1,1,1,1,1,1,2.8,made up
+17,9,round,sleeve,slow,1,1,1,1,1,1,1,1,1,1,2.5,made up
+18,9,round,sleeve,fast,1,1,1,1,1,1,1,1,1,0,2.8,made up
+19,10,round,sleeve,fast,1,1,1,1,0,1,0,1,1,1,2.6,made up
+20,10,round,sleeve,slow,1,1,1,1,1,1,1,1,1,0,2.6,made up
+21,11,round,sleeve,fast,1,1,1,1,0,1,1,1,1,0,3.4,made up
+22,11,round,sleeve,slow,1,1,1,1,1,1,1,1,1,1,2.7,made up
+23,12,round,sleeve,slow,1,1,1,1,1,1,1,1,1,1,2.8,made up
+24,12,round,sleeve,fast,1,1,1,1,1,1,1,1,0,0,3.3,made up

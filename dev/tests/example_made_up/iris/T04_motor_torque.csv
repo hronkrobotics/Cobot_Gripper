@@ -1,0 +1,19 @@
+﻿# test=T04
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,command_Nm,way,lever_mm,scale_g,motor_A,supply_A,note
+1,0.5,down,100,578,0.443,0.087,made up
+2,1.0,down,100,1071,0.887,0.147,made up
+3,1.0,down,100,1074,0.877,0.158,made up
+4,0.25,down,100,375,0.222,0.073,made up
+5,0.25,up,100,117,0.223,0.068,made up
+6,0.5,down,100,580,0.436,0.078,made up
+7,0.5,up,100,359,0.443,0.09,made up
+8,1.5,up,100,1327,1.321,0.263,made up
+9,0.25,down,100,369,0.218,0.068,made up
+10,1.0,up,100,847,0.88,0.154,made up
+11,0.5,up,100,378,0.437,0.08,made up
+12,1.0,up,100,835,0.882,0.155,made up
+13,1.5,up,100,1328,1.33,0.267,made up
+14,0.25,up,100,142,0.219,0.068,made up

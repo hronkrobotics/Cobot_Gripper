@@ -1,0 +1,60 @@
+﻿# test=T16
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,kind,set_N,opening_mm,lever_ratio,before_g,after_g,after_10min_g,dropped,moved_mm,note
+1,force block,10,50,3,325,315,295,,,made up
+2,force block,10,50,3,335,305,280,,,made up
+3,force block,10,50,3,270,350,335,,,made up
+4,force block,5,50,3,200,280,270,,,made up
+5,force block,15,50,3,505,370,350,,,made up
+6,force block,5,50,3,185,260,225,,,made up
+7,force block,10,50,3,350,350,325,,,made up
+8,force block,15,50,3,485,475,455,,,made up
+9,force block,5,50,3,180,320,305,,,made up
+10,force block,15,50,3,540,390,370,,,made up
+11,force block,15,50,3,535,330,295,,,made up
+12,force block,15,50,3,475,365,340,,,made up
+13,force block,10,50,3,360,345,330,,,made up
+14,force block,5,50,3,170,315,280,,,made up
+15,force block,5,50,3,165,310,275,,,made up
+16,0.2 kg part,15,,,,,,0,0,made up
+17,0.2 kg part,15,,,,,,0,0,made up
+18,0.2 kg part,15,,,,,,0,0,made up
+19,0.2 kg part,15,,,,,,0,0,made up
+20,0.2 kg part,15,,,,,,0,0,made up
+21,0.2 kg part,15,,,,,,0,0,made up
+22,0.2 kg part,15,,,,,,0,0,made up
+23,0.2 kg part,15,,,,,,0,0,made up
+24,0.2 kg part,15,,,,,,0,0,made up
+25,0.2 kg part,15,,,,,,0,0,made up
+26,"0.1 kg rod, 10 mm",24,,,,,,0,1.5,made up
+27,"0.1 kg rod, 10 mm",24,,,,,,0,0.0,made up
+28,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+29,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+30,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+31,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+32,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+33,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up
+34,"0.1 kg rod, 10 mm",24,,,,,,0,0.0,made up
+35,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up
+36,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+37,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+38,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up
+39,"0.1 kg rod, 10 mm",24,,,,,,0,0.0,made up
+40,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up
+41,"0.1 kg rod, 10 mm",24,,,,,,0,0.0,made up
+42,"0.1 kg rod, 10 mm",24,,,,,,0,0.0,made up
+43,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+44,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+45,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up
+46,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+47,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+48,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+49,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+50,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up
+51,"0.1 kg rod, 10 mm",24,,,,,,0,0.0,made up
+52,"0.1 kg rod, 10 mm",24,,,,,,0,0.5,made up
+53,"0.1 kg rod, 10 mm",24,,,,,,0,0.0,made up
+54,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up
+55,"0.1 kg rod, 10 mm",24,,,,,,0,1.0,made up

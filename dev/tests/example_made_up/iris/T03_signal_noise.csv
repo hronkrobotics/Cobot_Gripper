@@ -1,0 +1,20 @@
+﻿# test=T03
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,state,repeat,std_current_A,std_speed_rad_s,log_file,note
+1,moving 10 mm/s,3,0.0247,0.012,,made up
+2,"still, motor off",1,0.0131,0.005,,made up
+3,moving 10 mm/s,5,0.0265,0.0099,,made up
+4,"still, holding",5,0.0208,0.0095,,made up
+5,"still, holding",4,0.0217,0.012,,made up
+6,"still, motor off",5,0.0107,0.004,,made up
+7,moving 10 mm/s,1,0.0272,0.0132,,made up
+8,"still, holding",2,0.0255,0.009,,made up
+9,"still, motor off",4,0.0109,0.005,,made up
+10,"still, motor off",2,0.012,0.006,,made up
+11,"still, holding",3,0.0215,0.0096,,made up
+12,"still, motor off",3,0.0118,0.0047,,made up
+13,"still, holding",1,0.0256,0.0094,,made up
+14,moving 10 mm/s,2,0.0298,0.0121,,made up
+15,moving 10 mm/s,4,0.0296,0.0123,,made up

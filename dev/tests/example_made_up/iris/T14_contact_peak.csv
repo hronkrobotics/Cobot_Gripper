@@ -1,0 +1,23 @@
+﻿# test=T14
+# gripper=iris
+# data=made up
+# expected=expected.json of 2027-01-02
+run,command_N,speed_mm_s,peak_N,settled_N,note
+1,10,25,11.2,11.7,made up
+2,10,50,14.3,12.1,made up
+3,10,50,12.1,12.4,made up
+4,10,25,11.6,11.8,made up
+5,10,100,24.3,10.3,made up
+6,10,50,14.2,11.4,made up
+7,10,100,25.8,11.7,made up
+8,10,50,13.4,11.5,made up
+9,10,100,26.6,12.3,made up
+10,10,25,10.8,11.9,made up
+11,10,25,11.1,13.9,made up
+12,10,25,11.5,12.9,made up
+13,10,25,10.7,10.7,made up
+14,10,100,27.5,13.2,made up
+15,10,50,14.2,12.0,made up
+16,10,50,11.8,12.5,made up
+17,10,100,28.7,12.0,made up
+18,10,100,29.2,12.0,made up

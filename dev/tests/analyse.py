@@ -1,6 +1,6 @@
 """Reads the filled sheets of one gripper, works out the results with their uncertainty, compares them with expected.json and draws the figures.
 
-    python analyse.py data/rail             all sheets in the folder, results go to data/rail/results/
+    python analyse.py data/rail             all sheets in the folder, results go to data/rail/results/. The same for data/link and data/iris
     python analyse.py data/rail T08 T11     only these tests
 Needs numpy, scipy and matplotlib. Empty rows are left out, so it can be run while a test is still going on.
 
@@ -12,12 +12,15 @@ Answers:  STOP             past the stop limit of expected.json
           differs          the whole interval lies outside: find out why, or correct the calculation
           not clear        the interval covers both. Measure more
           measured         there is no calculated value
+T25 checks a simulation and has its own rule, without the interval: see protocols/8_standing_tubes.md
 """
 import csv
 import glob
 import math
 import os
+import re
 import sys
+import textwrap
 
 import matplotlib
 matplotlib.use('Agg')
@@ -25,7 +28,9 @@ import matplotlib.pyplot as plt                                        # noqa: E
 import numpy as np                                                     # noqa: E402
 from scipy import optimize, stats                                      # noqa: E402
 
-from plan import EXPECTED, HOUSEHOLD, STAGES                           # noqa: E402
+from plan import EXPECTED, GRIPPERS, HOUSEHOLD, PARTS, PULLS, STAGES    # noqa: E402
+
+LIMITS = EXPECTED['limits']
 
 G0 = 9.80665
 MADE_UP = 'made up'
@@ -170,6 +175,14 @@ def spread3(groups):
 
 
 # ---------------------------------------------------------------- results
+def for_hand(text, gripper):
+    """the words of a value for one hand. Brackets like "(OLGA Link: 45 N, OLGA Iris: 20 N)" say what is different for a hand, and only its own part stays"""
+    def own(m):
+        mine = [q for q in re.split(', (?=OLGA )', m[1]) if q.startswith(f'OLGA {gripper.capitalize()}') and not q.endswith(' only')]
+        return f' ({mine[0]})' if mine else ''
+    return re.sub(r' \((OLGA [^)]*)\)', own, text)
+
+
 class Out:
     def __init__(self, test, gripper):
         self.test, self.gripper, self.rows, self.lines = test, gripper, [], []
@@ -177,7 +190,7 @@ class Out:
     def add(self, key, q, note=''):
         """key of expected.json, q = (value, low, high, n)"""
         d = EXPECTED['values'][key]
-        self.rows.append(dict(test=self.test, key=key, text=d['text'], unit=d['unit'], value=q[0], low=q[1], high=q[2], n=q[3], answer=self.answer(d, q), note=note,
+        self.rows.append(dict(test=self.test, key=key, text=for_hand(d['text'], self.gripper), unit=d['unit'], value=q[0], low=q[1], high=q[2], n=q[3], answer=self.answer(d, q), note=note,
                               expected=d[self.gripper]['value'], accept=d[self.gripper]['accept'], stop=d[self.gripper]['stop'], stop_if=d['stop_if']))
 
     def extra(self, text, q, unit='', note=''):
@@ -187,7 +200,7 @@ class Out:
     def answer(self, d, q):
         v, lo, hi, e = q[0], q[1], q[2], d[self.gripper]
         s, how = e['stop'], d['stop_if']
-        if (how == 'above' and v > s) or (how == 'below' and v < s) or (how == 'outside' and not s[0] <= v <= s[1]):
+        if s is not None and ((how == 'above' and v > s) or (how == 'below' and v < s) or (how == 'outside' and not s[0] <= v <= s[1])):
             return 'STOP'
         if e['value'] is None:
             return 'measured'
@@ -214,7 +227,7 @@ def expected_line(ax, key, g, what='calculated', stop=True):
     if d['value'] is not None:
         ax.axhspan(d['value'] - d['accept'], d['value'] + d['accept'], color=GRID, alpha=.6, zorder=0)
         ax.axhline(d['value'], color=SOFT, lw=1.2, zorder=1, label=what)
-    if stop and not isinstance(d['stop'], list):
+    if stop and d['stop'] is not None and not isinstance(d['stop'], list):
         ax.axhline(d['stop'], color=INK, lw=1.2, ls=(0, (5, 4)), zorder=1, label='stop limit')
 
 
@@ -226,6 +239,17 @@ def figure(title, cols=1, w=7.5, h=4.2):
 
 def jitter(n, w):
     return (np.arange(n) - (n - 1) / 2) * (w / max(n - 1, 1))
+
+
+def called(f):
+    """'left' is the left finger of a hand with two, '1' is finger 1 of OLGA Iris"""
+    return f'finger {f}' if str(f).isdigit() else f'{f} finger'
+
+
+def fingers(names):
+    """(finger, color, shift to the side in the picture) for two or three fingers"""
+    names = sorted(names)
+    return list(zip(names, (BLUE, ORANGE, VIOLET), (-2.2, 2.2) if len(names) == 2 else (-3.2, 0, 3.2)))
 
 
 # ---------------------------------------------------------------- one function per test: fills Out, returns a figure or None
@@ -303,6 +327,10 @@ def t04(o, rows):
     se = np.sqrt(np.diag(s2 * np.linalg.inv(X.T @ X))) * stats.t.ppf(.975, df)
     o.add('torque_per_amp', (b[0], b[0] - se[0], b[0] + se[0], len(d)), 'slope of torque against motor current')
     o.add('motor_friction', (b[2], b[2] - se[2], b[2] + se[2], len(d)), 'half of the distance between coming from above and from below')
+    sent = line([r['command_Nm'] for r in d], A)[0]                     # what the torque field of the motor really counts
+    o.add('amp_per_Nm', sent, 'slope of motor current against command')
+    if any(r['answer'] != 'as calculated' for r in o.rows if r['key'] in ('torque_per_amp', 'amp_per_Nm')):
+        o.lines.append(f'For ak45_can.h of the firmware: torquePerAmp = {b[0]:.3f} and fieldPerNm = {1 / (sent[0] * b[0]):.3f}, see the last step of T04')
     fig, ax = figure('T04  Torque of the motor on the lever', 2)
     for w, c, n in ((True, BLUE, 'coming from below'), (False, ORANGE, 'coming from above')):
         dots(ax[0], A[up == w], T[up == w], c, n)
@@ -353,15 +381,15 @@ def t08(o, rows):
         r['play'] = (c - b) - 4 * r['give']
     gr = {k: [r['play'] for r in q] for k, q in cells(d, 'finger', 'opening_mm').items()}
     k, q = worst(gr)
-    o.add('play', q, f'worst place: {k[0]} finger at {k[1]:g} mm')
+    o.add('play', q, f'worst place: {called(k[0])} at {k[1]:g} mm')
     o.extra('Play of one fingertip, mean of all places', mean([np.mean(v) for v in gr.values()]) if len(gr) > 1 else q, 'mm')
     o.extra('Give of one fingertip', mean([1000 * r['give'] for r in d]), 'um/N')
     fig, ax = figure('T08  Play of the fingertips', h=4)
-    for f, c, dx in (('left', BLUE, -2.2), ('right', ORANGE, 2.2)):
+    for f, c, dx in fingers({k[0] for k in gr}):
         first = True
         for (g, op), v in gr.items():
             if g == f:
-                dots(ax[0], op + dx + jitter(len(v), 2.4), v, c, f + ' finger' if first else None)
+                dots(ax[0], op + dx + jitter(len(v), 2.4), v, c, called(f) if first else None)
                 first = False
     expected_line(ax[0], 'play', o.gripper)
     ax[0].set(xlabel='opening, mm', ylabel='play, mm', xticks=sorted({k[1] for k in gr}), ylim=(min(0, min(map(min, gr.values()))), None))
@@ -370,41 +398,46 @@ def t08(o, rows):
 
 
 def t09(o, rows):
-    N = (0, 10, 20, 30, 40, 50)
-    cols = [f'at_{n}N_mm' for n in N]
-    d = table(rows, 'opening_mm', *cols, 'back_at_0N_mm', 'says_at_0N_mm', 'says_at_50N_mm')
+    N = sorted(int(c[3:-4]) for c in rows[0] if re.fullmatch(r'at_\d+N_mm', c))       # the pulls stand in the heads of the columns, up to 50 N, OLGA Iris up to 20
+    top, cols = N[-1], [f'at_{n}N_mm' for n in N]
+    last, says = cols[-1], f'says_at_{top}N_mm'
+    d = table(rows, 'opening_mm', *cols, 'back_at_0N_mm', 'says_at_0N_mm', says)
     n = len(table(rows, 'opening_mm', *cols, 'back_at_0N_mm')) - len(d)
     if n:
-        o.lines.append(f'{n} lines left out: says_at_0N_mm or says_at_50N_mm is empty. The motor gives way under the pull, only the gripper knows how far')
+        o.lines.append(f'{n} lines left out: says_at_0N_mm or {says} is empty. The motor gives way under the pull, only the gripper knows how far')
     if len(d) < 2:
         return None
     for r in d:
-        if r['at_50N_mm'] < r['at_0N_mm']:                            # indicator counts the other way round
+        if r[last] < r['at_0N_mm']:                                   # indicator counts the other way round
             r.update({c: -r[c] for c in (*cols, 'back_at_0N_mm')})
-        r['motor'] = abs(r['says_at_50N_mm'] - r['says_at_0N_mm']) / 2      # the opening is shared by two fingers, and both follow the motor
-        r['flex'] = r['at_50N_mm'] - r['at_0N_mm'] - r['motor']
+        r['motor'] = abs(r[says] - r['says_at_0N_mm']) / 2            # the opening is twice the way of one finger, and all fingers follow the motor
+        r['flex'] = r[last] - r['at_0N_mm'] - r['motor']
         r['stays'] = r['back_at_0N_mm'] - r['at_0N_mm']
-    k, q = worst({k: [r['flex'] for r in v] for k, v in cells(d, 'finger', 'opening_mm').items()})
-    o.add('flex_50', q, f'worst place: {k[0]} finger at {k[1]:g} mm')
-    o.extra('The motor gives way under 50 N', mean([r['motor'] for r in d]), 'mm', 'taken out of the bend above. Not a fault, the motor holds like a spring')
-    o.extra('Does not come back after 50 N', mean([r['stays'] for r in d]), 'mm', 'friction and joints that slip')
-    fig, ax = figure('T09  Bend of one fingertip under load', 2, w=9)
-    for a, f in zip(ax, ('left', 'right')):
+    k, q = worst({k: [r['flex'] * 50 / top for r in v] for k, v in cells(d, 'finger', 'opening_mm').items()})
+    o.add('flex_50', q, f'worst place: {called(k[0])} at {k[1]:g} mm' + ('' if top == 50 else f'. Pulled with {top} N, times {50 / top:g}'))
+    o.extra(f'The motor gives way under {top} N', mean([r['motor'] for r in d]), 'mm', 'taken out of the bend above. Not a fault, the motor holds like a spring')
+    o.extra(f'Does not come back after {top} N', mean([r['stays'] for r in d]), 'mm', 'friction and joints that slip')
+    names = sorted({r['finger'] for r in d})
+    fig, ax = figure('T09  Bend of one fingertip under load', len(names), w=max(9, 3.7 * len(names)))
+    for a, f in zip(ax, names):
         for (g, op), v in cells(d, 'finger', 'opening_mm').items():
             if g == f:
-                y = np.mean([[r[c] - r['at_0N_mm'] - r['motor'] * f / 50 for c, f in zip(cols, N)] for r in v], axis=0)
+                y = np.mean([[r[c] - r['at_0N_mm'] - r['motor'] * f / top for c, f in zip(cols, N)] for r in v], axis=0)
                 c = {10: BLUE, 70: ORANGE, 130: VIOLET}.get(op, INK)
                 a.plot(N, y, color=c, zorder=3, label=f'{op:g} mm open')
                 dots(a, N, y, c)
         e = EXPECTED['values']['flex_50'][o.gripper]
-        a.errorbar([50], [e['value']], yerr=e['accept'], color=SOFT, lw=1.2, capsize=4, marker='_', ms=14, label='calculated', zorder=5)
-        a.set(title=f + ' finger', xlabel='pull at the fingertip, N', ylabel='bend, mm (motor taken out)', ylim=(0, None))
+        a.errorbar([top], [e['value'] * top / 50], yerr=e['accept'] * top / 50, color=SOFT, lw=1.2, capsize=4, marker='_', ms=14, label='calculated', zorder=5)
+        a.set(title=called(f), xlabel='pull at the fingertip, N', ylabel='bend, mm (motor taken out)', ylim=(0, None))
         a.legend()
     return fig
 
 
 def t10(o, rows):
     d = table(rows, 'target_mm', 'reading_mm')
+    if o.gripper == 'iris':                                           # read as the gap between two of three round fingers. The opening is the round part that fits between all three
+        for r in d:
+            r['reading_mm'] = (r['reading_mm'] + LIMITS['round_finger_mm']) * 2 / math.sqrt(3) - LIMITS['round_finger_mm']
     gr = {k: [r['reading_mm'] - r['target_mm'] for r in v] for k, v in cells(d, 'target_mm', 'way').items()}
     if not gr or max(map(len, gr.values())) < 2:
         return None
@@ -434,8 +467,8 @@ def t11(o, rows):
     low = F[C == 10]
     if len(low):
         o.add('force_min', mean(low))
-    floor = EXPECTED['values']['force_min'][o.gripper]['value']
-    use = C > floor                                                   # below the floor the line cannot be straight
+    floor = 4 if o.gripper == 'iris' else EXPECTED['values']['force_min'][o.gripper]['value']
+    use = C > floor                                                   # below the floor the line cannot be straight. OLGA Iris follows the command down to 5 N in the simulation
     if use.sum() > 3:
         sl, ic, s = line(C[use], F[use])
         o.add('force_slope', sl, f'commands above {floor:g} N')
@@ -443,10 +476,16 @@ def t11(o, rows):
         o.add('force_scatter', (2 * s, 2 * s * math.sqrt(df / stats.chi2.ppf(.975, df)), 2 * s * math.sqrt(df / stats.chi2.ppf(.025, df)), int(use.sum())), 'round the straight line, both ways together')
         o.extra('Force at zero command, line carried on', ic, 'N')
         if min(up[use].sum(), (~up[use]).sum()) > 1:
-            g = [[F[i] for i in np.where((C == c) & (up == w))[0]] for c in np.unique(C[use]) for w in (True, False)]
+            twice = [c for c in np.unique(C[use]) if up[C == c].any() and not up[C == c].all()]        # reached from both sides
+            g = [[F[i] for i in np.where((C == c) & (up == w))[0]] for c in twice for w in (True, False)]
             k = len(g) // 2
-            if all(g):
+            if g:
                 o.extra('Higher when coming from above', contrast(g, [-1 / k, 1 / k] * k), 'N', 'friction of motor and rails')
+    both = [(r['gripper_says_N'], r['scale_g'] / 1000 * G0 * r['lever_ratio']) for r in table(rows, 'command_N', 'scale_g', 'lever_ratio', 'gripper_says_N') if r['command_N'] > floor]
+    if len(both) > 3:                                                 # measured / shown, the strong grips count more
+        q = 100 * sum(a * b for a, b in both) / sum(a * a for a, _ in both)
+        o.lines.append(f'the scale shows {q:.0f} % of what the gripper says. ' + ('That is within 3 %, nothing to correct' if abs(q - 100) <= 3 else
+                       f'Type `off`, then `set scale {q:.0f}`, before any other force test. Was `set scale` not at 100 during this test? Then type {q / 100:.2f} x its old number'))
     fig, ax = figure('T11  Force against command', w=6.5, h=5)
     m = max(C.max(), F.max()) * 1.08
     ax[0].plot([0, m], [0, m], color=SOFT, lw=1.2, label='calculated')
@@ -495,7 +534,7 @@ def t13(o, rows):
     p = [r['peak_supply_A'] for r in table(rows, 'speed_pct', 'peak_supply_A') if r['speed_pct'] == 100]
     if p:
         o.add('peak_supply', mean(p), f'highest single reading {max(p):.2f} A')
-    ax[0].set(xlabel='speed setting, %', ylabel='time for 140 mm, s', xticks=sorted({r['speed_pct'] for r in d}), ylim=(0, None))
+    ax[0].set(xlabel='speed setting, %', ylabel=f"time for {150 if o.gripper == 'iris' else 140} mm, s", xticks=sorted({r['speed_pct'] for r in d}), ylim=(0, None))
     ax[0].legend()
     return fig
 
@@ -524,7 +563,9 @@ def t14(o, rows):
 
 def two_level(o, d, y, factors, rest=(), text='{}', unit='', scale=1.0, ratio=False):
     """effects of two-level factors and of their pairs, from the cell means. Error = scatter inside the cells"""
-    gr = cells(d, *factors, *rest) if len(factors) + len(rest) > 1 else {}
+    gr = {}
+    for r in sorted(d, key=lambda r: tuple(r[f] for f in (*factors, *rest))):
+        gr.setdefault(tuple(r[f] for f in (*factors, *rest)), []).append(r)
     keys = list(gr)
     lev = {f: sorted({r[f] for r in d}) for f in factors}
     full = math.prod(len({r[f] for r in d}) for f in (*factors, *rest))
@@ -545,26 +586,28 @@ def t15(o, rows):
     d = table(rows, 'grip_N', 'pull_N')
     if not d:
         return None
+    n = 3 if o.gripper == 'iris' else 2                               # fingers that press on the part
     for r in d:
-        r['mu'] = r['pull_N'] / 2 / r['grip_N']
+        r['mu'] = r['pull_N'] / n / r['grip_N']
         r['ln'] = math.log(max(r['mu'], 1e-3))
     for part, key in (('steel', 'mu_steel'), ('oily steel', 'mu_oil'), ('plastic', 'mu_plastic'), ('cardboard', 'mu_card')):
-        v = [r['mu'] for r in d if r['part'] == part and r['finger'] == 'hard' and r['pad'] == 'plain']
+        v = [r['mu'] for r in d if r['part'] == part and (r['finger'], r['pad']) in (('hard', 'plain'), ('round', 'sleeve'))]
         if v:
-            o.add(key, mean(v), 'hard finger')
-    two_level(o, d, 'ln', ('finger', 'pad'), ('part',), 'Friction: {}', '%', ratio=True)
+            o.add(key, mean(v), 'TPU sleeve on the round finger' if n == 3 else 'hard finger')
+    if n == 2:
+        two_level(o, d, 'ln', ('finger', 'pad'), ('part',), 'Friction: {}', '%', ratio=True)
     parts = [p for p in ('steel', 'oily steel', 'plastic', 'cardboard') if any(r['part'] == p for r in d)]
-    fig, ax = figure('T15  Slip: friction of fingers and pads', 2, w=9.5)
-    for a, f in zip(ax, ('hard', 'soft')):
-        for p, c, dx in (('plain', BLUE, -.15), ('rubber', ORANGE, .15)):
+    fig, ax = figure('T15  Slip: friction of fingers and pads', 1 if n == 3 else 2, w=6 if n == 3 else 9.5)
+    for a, f in zip(ax, ('round',) if n == 3 else ('hard', 'soft')):
+        for p, c, dx in (('sleeve', BLUE, 0),) if n == 3 else (('plain', BLUE, -.15), ('rubber', ORANGE, .15)):
             for i, m in enumerate(parts):
                 v = [r['mu'] for r in d if (r['part'], r['finger'], r['pad']) == (m, f, p)]
                 if v:
-                    dots(a, i + dx + jitter(len(v), .16), v, c, p + ' pad' if i == 0 else None)
+                    dots(a, i + dx + jitter(len(v), .16), v, c, (p if n == 3 else p + ' pad') if i == 0 else None)
         for i, m in enumerate(parts):
             e = EXPECTED['values'][{'steel': 'mu_steel', 'oily steel': 'mu_oil', 'plastic': 'mu_plastic', 'cardboard': 'mu_card'}[m]][o.gripper]['value']
             a.plot([i - .35, i + .35], [e, e], color=SOFT, lw=1.2, zorder=1, label='table value' if i == 0 else None)
-        a.set(title=f + ' finger', xticks=range(len(parts)), xticklabels=parts, ylabel='friction = pull / (2 x grip)', ylim=(0, 1.12 * max(r['mu'] for r in d)))
+        a.set(title=f + ' finger', xticks=range(len(parts)), xticklabels=parts, ylabel=f'friction = pull / ({n} x grip)', ylim=(0, 1.12 * max(r['mu'] for r in d)))
         a.legend(loc='upper right')
     return fig
 
@@ -572,7 +615,7 @@ def t15(o, rows):
 def t16(o, rows):
     d = table([r for r in rows if r['kind'] == 'force block'], 'set_N', 'lever_ratio', 'before_g', 'after_g')
     n = lambda r, c: r[c] / 1e3 * G0 * r['lever_ratio']
-    for s, key in ((15, 'cut_soft'), (70, 'cut_firm')):
+    for s, key in zip((5, 15) if o.gripper == 'iris' else (15, 70), ('cut_soft', 'cut_firm')):
         v = [n(r, 'after_g') for r in d if r['set_N'] == s]
         if v:
             o.add(key, mean(v))
@@ -584,6 +627,13 @@ def t16(o, rows):
         o.add('cut_drops', share(int(sum(p)), len(p)))
         if sum(p):
             o.lines.append('STOP: a part fell. Do not use the gripper over people or hard to replace parts')
+    for key, kind in (('cut_moved', 'part'), ('cut_slip', 'rod')) if 'moved_mm' in rows[0] else ():
+        v = [r['moved_mm'] for r in table([r for r in rows if kind in r['kind']], 'moved_mm')]
+        if v:
+            o.add(key, mean(v), f'furthest {max(v):g} mm')
+            if max(v) > EXPECTED['values'][key][o.gripper]['stop']:
+                o.rows[-1]['answer'] = 'STOP'
+                o.lines.append(f'STOP: a {kind} moved {max(v):g} mm down when the power went')
     if not d:
         return None
     fig, ax = figure('T16  Force before and after a power cut', w=6, h=4.6)
@@ -618,7 +668,7 @@ def t17(o, rows):
     a = [r['supply_A'] for r in table(rows, 'supply_A')]
     if a:
         o.add('hold_current', mean(a))
-    fig, ax = figure('T17  Heat while holding 50 N', h=4)
+    fig, ax = figure(f"T17  Heat while holding {LIMITS['long_grip_N'][o.gripper]} N", h=4)
     dots(ax[0], t, y, BLUE, 'motor')
     for col, c, n in (('motor_plate_C', ORANGE, 'motor plate'), ('housing_C', VIOLET, 'printed housing')):
         q = table(rows, 'time_min', col, 'room_C')
@@ -681,7 +731,7 @@ def t20(o, rows):
     n = len(d) * len(HOUSEHOLD)
     q = mean([100 * r['ok'] for r in d])                              # one bin is one result: the parts in it are not independent
     o.add('pick_ok', (q[0], max(q[1], 0), min(q[2], 100), len(d)) if q[3] > 1 else q, f'{round(sum(r["ok"] for r in d) * len(HOUSEHOLD))} of {n} parts, {len(d)} bins')
-    two_level(o, d, 'ok', ('finger', 'pad', 'speed'), (), 'Picks: {}', '% points', 100)
+    two_level(o, d, 'ok', ('speed',) if o.gripper == 'iris' else ('finger', 'pad', 'speed'), (), 'Picks: {}', '% points', 100)
     fig, ax = figure('T20  Bin picking, first try', 2, w=10, h=4.4)
     by = {p: 100 * np.mean([r['each'][i] for r in d]) for i, p in enumerate(HOUSEHOLD)}
     names = sorted(by, key=by.get)
@@ -702,7 +752,8 @@ def t20(o, rows):
 
 
 def t21(o, rows):
-    d = table(rows, 'cycles', 'play_left_mm', 'play_right_mm', 'force_scale_g', 'lever_ratio')
+    cols = [c for c in rows[0] if re.fullmatch(r'play_\w+_mm', c)]     # left and right, or 1, 2 and 3
+    d = table(rows, 'cycles', *cols, 'force_scale_g', 'lever_ratio')
     if not d:
         return None
     gr = cells(d, 'cycles')
@@ -710,8 +761,8 @@ def t21(o, rows):
     force = lambda r: r['force_scale_g'] / 1e3 * G0 * r['lever_ratio']
     if len(ks) > 1:
         w = [-1.0] + [0.0] * (len(ks) - 2) + [1.0]
-        side = max(('play_left_mm', 'play_right_mm'), key=lambda c: contrast([[r[c] for r in gr[k]] for k in ks], w)[0])
-        o.add('wear_play', contrast([[r[side] for r in gr[k]] for k in ks], w), f'{side.split("_")[1]} finger, after {ks[-1]:g} cycles')
+        side = max(cols, key=lambda c: contrast([[r[c] for r in gr[k]] for k in ks], w)[0])
+        o.add('wear_play', contrast([[r[side] for r in gr[k]] for k in ks], w), f'{called(side.split("_")[1])}, after {ks[-1]:g} cycles')
         f0 = np.mean([force(r) for r in gr[ks[0]]])
         q = contrast([[force(r) for r in gr[k]] for k in ks], w)
         o.add('wear_force', tuple(100 * v / f0 for v in q[:3]) + (q[3],), f'after {ks[-1]:g} cycles')
@@ -720,13 +771,13 @@ def t21(o, rows):
         o.lines.append(f'loose screws found: {loose:g}. Secure them with thread locker, then count again from here')
     fig, ax = figure('T21  Wear', 2, w=9.5)
     x = {k: i for i, k in enumerate(ks)}
-    for col, c, n, dx in (('play_left_mm', BLUE, 'left finger', -.1), ('play_right_mm', ORANGE, 'right finger', .1)):
-        dots(ax[0], [x[r['cycles']] + dx for r in d], [r[col] for r in d], c, n)
+    for col, c, dx in zip(cols, (BLUE, ORANGE, VIOLET), (-.1, .1) if len(cols) == 2 else (-.15, 0, .15)):
+        dots(ax[0], [x[r['cycles']] + dx for r in d], [r[col] for r in d], c, called(col.split('_')[1]))
         ax[0].plot([i + dx for i in x.values()], [np.mean([r[col] for r in v]) for v in gr.values()], color=c, lw=1.2)
     ax[0].axhline(EXPECTED['values']['play'][o.gripper]['stop'], color=INK, lw=1.2, ls=(0, (5, 4)), label='stop limit of the play')
     dots(ax[1], [x[r['cycles']] for r in d], [force(r) for r in d], BLUE)
     ax[1].plot(list(x.values()), [np.mean([force(r) for r in v]) for v in gr.values()], color=BLUE, lw=1.2)
-    for a, t in zip(ax, ('play of the fingertip, mm', 'force at 50 N command, N')):
+    for a, t in zip(ax, ('play of the fingertip, mm', f"force at {LIMITS['grip_N'][o.gripper]} N command, N")):
         a.set(xticks=list(x.values()), xticklabels=[f'{k:,.0f}' for k in ks], xlabel='cycles', ylabel=t, ylim=(0, None))
     ax[0].legend()
     return fig
@@ -799,6 +850,109 @@ def t24(o, rows):
     return fig
 
 
+def drawn(groups, f):
+    """f of all values together. The interval comes from 2000 draws of whole rows, because the tubes of one row are not independent"""
+    v, n = float(f(np.concatenate(groups))), sum(map(len, groups))
+    if len(groups) < 3:
+        return v, math.nan, math.nan, n
+    rng = np.random.default_rng(1)
+    got = [f(np.concatenate([groups[i] for i in rng.integers(len(groups), size=len(groups))])) for _ in range(2000)]
+    return v, float(np.percentile(got, 2.5)), float(np.percentile(got, 97.5)), n
+
+
+def t25(o, rows):
+    """tubes that stand upright: does the simulation tell the truth?"""
+    sim, ends = EXPECTED['tubes'][o.gripper], ('ends_along_mm', 'ends_across_mm')
+
+    def rule(key, q, note=''):
+        """the result itself is compared, not its interval. Further away on the good side is wrong too"""
+        o.add(key, q, note)
+        r = o.rows[-1]
+        r['answer'] = 'as calculated' if abs(r['value'] - r['expected']) <= r['accept'] + 1e-9 else 'differs'
+
+    def beside(d, zero):
+        """distance from the middle. Zero is the mean of these readings, so a card or a robot point that is a little off does not count"""
+        a, c = (np.mean([r[k] for r in zero]) if zero else 0.0 for k in ends)
+        for r in d:
+            r['beside'] = math.hypot(r[ends[0]] - a, r[ends[1]] - c)
+        return a, c
+
+    fig, ax = figure('T25  Standing tubes', 3, w=12.5, h=4.2)
+    one = table([r for r in rows if r['part'] == PARTS[0]], 'tube_mm', 'put_along_mm', 'put_across_mm', *ends)
+    if one:
+        a, c = beside(one, [r for r in one if not r['put_along_mm'] and not r['put_across_mm']])
+        if math.hypot(a, c) > 1.5:
+            o.lines.append(f'the tubes from the middle of the card end {a:.1f} mm along and {c:.1f} mm across. Move the strips by that much and do part 1 again')
+        got, done, same = cells(one, 'tube_mm', 'put_along_mm', 'put_across_mm'), 0, 0
+        for q in sim['settings']:
+            v = got.get((q['tube_mm'], q['off_mm'] * (q['way'] == 'along'), q['off_mm'] * (q['way'] == 'across')))
+            if v is None or q['centered'] is None:                    # with None the simulation itself changes its answer between friction 0.3 and 0.4
+                continue
+            centered = sum(r['beside'] <= LIMITS['centered_mm'] for r in v) > len(v) / 2
+            done, same = done + 1, same + (centered == q['centered'])
+            if centered != q['centered']:
+                o.lines.append(f"one grip, tube of {q['tube_mm']} mm, {q['off_mm']} mm off {q['way']}: ends {np.mean([r['beside'] for r in v]):.1f} mm beside the middle, simulated {q['beside_mm']['0.4']:.1f} mm")
+        if done:
+            v, all_ = 100 * same / done, sum(q['centered'] is not None for q in sim['settings'])
+            rule('tube_agree', (v, v, v, done), f'{same} of {done} settings, each with the majority of its grips')
+            if done < all_:
+                o.rows[-1]['answer'] = 'not clear'
+                o.lines.append(f'one grip: {done} of {all_} settings done')
+        v = [r['beside'] for r in one if r['put_across_mm'] == 4]
+        if v:
+            q = mean(v)
+            rule('tube_4mm', q, '' if math.isnan(q[1]) else 'this hand centers across the line of two fingers, too' if q[2] < 2 else 'this hand does not center across the line of two fingers' if q[1] > 2 else 'the interval goes over 2 mm, so more grips are needed')
+        held = [x for x in (whole(r, 'stays', 1) for r in rows if r['part'] == PARTS[0]) if x is not None]
+        if held:
+            o.extra('One grip: the tube stays in the hand when the board is pulled away', share(int(sum(held)), len(held)), '%')
+        sizes = sorted({q['tube_mm'] for q in sim['settings']})
+        dx = dict(zip(sizes, jitter(len(sizes), 1.1)))
+        for q in sim['settings']:
+            for s in ((-.75,) if q['way'] == 'along' else (.75,) if q['way'] == 'across' else (-.75, .75)):
+                ax[0].plot([q['off_mm'] + s + dx[q['tube_mm']]], [q['beside_mm']['0.4']], marker='_', ms=9, mew=1.6, color=SOFT, ls='none', zorder=2, label='simulated' if q is sim['settings'][0] and s < 0 else None)
+        for way, c, s in (('along', BLUE, -.75), ('across', ORANGE, .75)):
+            v = [r for r in one if r[f'put_{way}_mm'] or not r['put_along_mm'] and not r['put_across_mm']]
+            dots(ax[0], [r[f'put_{way}_mm'] + s + dx.get(r['tube_mm'], 0) for r in v], [r['beside'] for r in v], c, way)
+        ax[0].set(title='one grip', xlabel='tube started so far beside the middle, mm', ylabel='ends so far beside the middle, mm', xticks=(0, 4, 8, 12), ylim=(0, None))
+        ax[0].legend()
+    row = table([r for r in rows if r['part'] == PARTS[1]], 'row', *ends)
+    if row:
+        beside(row, row)                                              # the starting points cover the disc evenly, so the mean of all tubes is the error of the robot points
+        gr = [np.array([r['beside'] for r in v]) for v in cells(row, 'row').values()]
+        near = LIMITS['row_near_mm']
+        rule('tube_beside', drawn(gr, np.median))
+        rule('tube_near', drawn(gr, lambda x: 100 * np.mean(x <= near)))
+        d = np.sort(np.concatenate(gr))
+        ax[1].step([0, *d], 100 * np.arange(len(d) + 1) / len(d), where='post', color=BLUE, label='measured')
+        e, f = EXPECTED['values']['tube_beside'][o.gripper], EXPECTED['values']['tube_near'][o.gripper]
+        ax[1].errorbar([e['value']], [50], xerr=e['accept'], color=SOFT, lw=1.2, capsize=4, marker='_', ms=10, label='simulated')
+        ax[1].errorbar([near], [f['value']], yerr=[[f['accept']], [min(f['accept'], 100 - f['value'])]], color=SOFT, lw=1.2, capsize=4, marker='_', ms=10)
+        ax[1].set(title='six tubes in a row', xlabel='distance from the mark, mm', ylabel='share of the tubes that stand closer, %', xlim=(0, max(7, 1.05 * d.max())), ylim=(0, 104))
+        ax[1].legend(loc='lower right')
+    fell = [x for x in (whole(r, 'stays', 1) for r in rows if r['part'] == PARTS[1]) if x is not None]
+    if fell:
+        o.extra('Robot, six tubes in a row: tubes that stand after the work', share(int(sum(fell)), len(fell)), '%')
+    p = table([r for r in rows if r['part'] == PARTS[2]], 'pull_N')
+    side, down = ([r['pull_N'] for r in p if r['pull'] == w] for w in PULLS)
+    mu = sorted(sim['down_N'], key=float)
+    x, straight, sideways = [float(m) for m in mu], [sim['down_N'][m] for m in mu], [sim['pull_N'][m] for m in mu]
+    if side and down:
+        of = lambda n: float(np.interp(n, straight, x))                # the pull straight down tells the friction
+        to = lambda n: float(np.interp(.4, x, sideways) / np.interp(of(n), x, sideways))
+        q, b = mean(side), mean(down)
+        rule('tube_pull', (q[0] * to(b[0]), q[1] * to(b[2]), q[2] * to(b[1]), q[3]), f'friction {of(b[0]):.2f} from the pull straight down, {q[0]:.0f} N read from the side')
+        if not straight[0] <= b[0] <= straight[-1]:
+            o.lines.append(f'the tube slipped straight down at {b[0]:.0f} N. The simulation knows {straight[0]:.0f} to {straight[-1]:.0f} N, friction 0.2 to 0.6. Clean the tube and the fingers and pull again')
+        dots(ax[2], [of(b[0])] * len(side), side, BLUE, 'measured')
+    ax[2].plot(x, sideways, color=SOFT, lw=1.2, label='simulated')
+    ax[2].set(title='pull from the side', xlabel='friction', ylabel='pull that moves the tube by 2 mm, N', ylim=(0, None))
+    ax[2].legend()
+    if not o.rows:
+        plt.close(fig)
+        return None
+    return fig
+
+
 # ---------------------------------------------------------------- report
 def show(v):
     if v is None or (isinstance(v, float) and math.isnan(v)):
@@ -822,7 +976,7 @@ def overview(rows, path, stamp, gripper):
             ax.plot([s(r['low']), s(r['high'])], [i, i], color=c, lw=2, zorder=3)
         ax.scatter([s(r['value'])], [i], s=46, color=c, edgecolor='white', zorder=4)
         ax.annotate(r['answer'], (5.25, i), va='center', fontsize=8.5, color=SOFT, annotation_clip=False)
-    ax.set(yticks=range(len(q)), yticklabels=[f"{r['test']}  {r['text']}" for r in q[::-1]], xlim=(-5.2, 5.2), ylim=(-.7, len(q) - .3),
+    ax.set(yticks=range(len(q)), yticklabels=[textwrap.fill(f"{r['test']}  {r['text']}", 84) for r in q[::-1]], xlim=(-5.2, 5.2), ylim=(-.7, len(q) - .3),
            xlabel='0 = calculated, gray = accepted distance, 5 = five times that or more')
     ax.tick_params(axis='y', labelsize=8.5)
     ax.grid(axis='y', visible=False)
@@ -844,7 +998,7 @@ def save(fig, path, stamp):
     plt.close(fig)
 
 
-RUN = {f'T{i:02d}': globals()[f't{i:02d}'] for i in range(1, 25) if f't{i:02d}' in globals()}
+RUN = {f'T{i:02d}': globals()[f't{i:02d}'] for i in range(1, 26) if f't{i:02d}' in globals()}
 RUN.update({t: checklist for t in ('T01', 'T02', 'T05', 'T07')})
 
 
@@ -868,8 +1022,8 @@ def analyse(folder, only=()):
         sheets.append((t, rows, f))
     if len(kinds) > 1:
         raise SheetError('measured and made up sheets are mixed in this folder: ' + ' / '.join(kinds.values()) + '. Nothing was calculated')
-    if len(grippers) > 1 or next(iter(grippers)) not in ('rail', 'link'):
-        raise SheetError('one folder is for one gripper, rail or link: ' + ', '.join(grippers))
+    if len(grippers) > 1 or next(iter(grippers)) not in GRIPPERS:
+        raise SheetError('one folder is for one gripper, rail, link or iris: ' + ', '.join(grippers))
     made_up, gripper = MADE_UP in kinds, next(iter(grippers))
     if made_up != ('example_made_up' in os.path.abspath(folder).replace(os.sep, '/').split('/')):
         raise SheetError('made up sheets belong into dev/tests/example_made_up/, measured ones into dev/tests/data/. Nothing was calculated')

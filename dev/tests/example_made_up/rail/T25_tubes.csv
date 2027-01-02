@@ -1,0 +1,156 @@
+﻿# test=T25
+# gripper=rail
+# data=made up
+# expected=expected.json of 2026-12-26
+run,part,row,tube_mm,put_along_mm,put_across_mm,pull,ends_along_mm,ends_across_mm,stays,pull_N,note
+1,1 one grip,,80,8,0,,0.0,0.0,1,,made up
+2,1 one grip,,80,0,4,,0.0,4.0,1,,made up
+3,1 one grip,,80,0,0,,0.0,-0.5,1,,made up
+4,1 one grip,,80,0,8,,0.5,8.0,1,,made up
+5,1 one grip,,80,12,0,,0.5,-1.0,1,,made up
+6,1 one grip,,80,0,12,,0.5,12.0,1,,made up
+7,1 one grip,,80,4,0,,0.0,-0.5,1,,made up
+8,1 one grip,,40,0,8,,0.0,7.5,1,,made up
+9,1 one grip,,40,12,0,,0.5,0.0,1,,made up
+10,1 one grip,,40,0,0,,0.5,0.0,1,,made up
+11,1 one grip,,40,0,4,,0.5,3.0,1,,made up
+12,1 one grip,,40,0,12,,0.0,12.0,1,,made up
+13,1 one grip,,40,4,0,,0.5,0.0,1,,made up
+14,1 one grip,,40,8,0,,0.5,-0.5,1,,made up
+15,1 one grip,,60,0,0,,0.5,0.0,1,,made up
+16,1 one grip,,60,4,0,,0.5,-0.5,1,,made up
+17,1 one grip,,60,12,0,,0.0,-0.5,1,,made up
+18,1 one grip,,60,0,12,,0.5,11.5,1,,made up
+19,1 one grip,,60,0,4,,0.5,3.0,1,,made up
+20,1 one grip,,60,8,0,,0.5,-0.5,1,,made up
+21,1 one grip,,60,0,8,,0.5,7.5,1,,made up
+22,1 one grip,,60,0,12,,0.0,12.0,1,,made up
+23,1 one grip,,60,0,8,,0.0,7.5,1,,made up
+24,1 one grip,,60,0,4,,0.0,4.0,1,,made up
+25,1 one grip,,60,0,0,,0.5,-0.5,1,,made up
+26,1 one grip,,60,8,0,,0.5,0.0,1,,made up
+27,1 one grip,,60,4,0,,0.5,0.5,1,,made up
+28,1 one grip,,60,12,0,,0.5,0.0,1,,made up
+29,1 one grip,,40,8,0,,0.0,-0.5,1,,made up
+30,1 one grip,,40,0,8,,0.5,7.5,1,,made up
+31,1 one grip,,40,4,0,,0.0,-0.5,1,,made up
+32,1 one grip,,40,0,12,,0.5,12.0,1,,made up
+33,1 one grip,,40,12,0,,0.0,-0.5,1,,made up
+34,1 one grip,,40,0,0,,0.0,0.0,1,,made up
+35,1 one grip,,40,0,4,,0.0,3.5,1,,made up
+36,1 one grip,,20,12,0,,0.5,0.0,1,,made up
+37,1 one grip,,20,0,8,,0.0,7.5,1,,made up
+38,1 one grip,,20,4,0,,0.0,-0.5,1,,made up
+39,1 one grip,,20,8,0,,0.0,0.0,1,,made up
+40,1 one grip,,20,0,4,,0.0,3.5,1,,made up
+41,1 one grip,,20,0,12,,0.0,11.5,1,,made up
+42,1 one grip,,20,0,0,,0.0,-0.5,1,,made up
+43,1 one grip,,40,0,12,,0.0,12.0,1,,made up
+44,1 one grip,,40,0,0,,0.5,0.0,1,,made up
+45,1 one grip,,40,0,8,,1.0,7.5,1,,made up
+46,1 one grip,,40,4,0,,0.5,0.0,1,,made up
+47,1 one grip,,40,8,0,,0.5,0.0,1,,made up
+48,1 one grip,,40,12,0,,1.0,-0.5,1,,made up
+49,1 one grip,,40,0,4,,0.5,3.5,1,,made up
+50,1 one grip,,100,8,0,,0.0,0.0,1,,made up
+51,1 one grip,,100,4,0,,0.0,0.0,1,,made up
+52,1 one grip,,100,0,0,,0.0,-0.5,1,,made up
+53,1 one grip,,100,0,4,,0.5,3.5,1,,made up
+54,1 one grip,,100,0,8,,0.0,8.0,1,,made up
+55,1 one grip,,100,12,0,,0.0,-0.5,1,,made up
+56,1 one grip,,100,0,12,,0.0,12.0,1,,made up
+57,1 one grip,,80,0,12,,0.0,11.5,1,,made up
+58,1 one grip,,80,0,0,,0.0,0.0,1,,made up
+59,1 one grip,,80,0,4,,0.0,4.0,1,,made up
+60,1 one grip,,80,0,8,,0.5,7.5,1,,made up
+61,1 one grip,,80,4,0,,0.5,-0.5,1,,made up
+62,1 one grip,,80,12,0,,-0.5,0.0,1,,made up
+63,1 one grip,,80,8,0,,0.0,0.5,1,,made up
+64,1 one grip,,80,0,12,,0.0,11.5,1,,made up
+65,1 one grip,,80,4,0,,1.0,0.0,1,,made up
+66,1 one grip,,80,8,0,,0.5,-0.5,1,,made up
+67,1 one grip,,80,0,4,,0.5,4.0,1,,made up
+68,1 one grip,,80,0,0,,0.5,0.5,1,,made up
+69,1 one grip,,80,0,8,,0.0,8.0,1,,made up
+70,1 one grip,,80,12,0,,0.5,-0.5,1,,made up
+71,1 one grip,,20,0,4,,0.5,3.5,1,,made up
+72,1 one grip,,20,4,0,,0.5,0.0,1,,made up
+73,1 one grip,,20,12,0,,0.5,0.0,1,,made up
+74,1 one grip,,20,0,8,,0.0,8.0,1,,made up
+75,1 one grip,,20,8,0,,0.0,0.0,1,,made up
+76,1 one grip,,20,0,0,,0.5,0.0,1,,made up
+77,1 one grip,,20,0,12,,0.0,11.5,1,,made up
+78,1 one grip,,60,8,0,,0.5,-0.5,1,,made up
+79,1 one grip,,60,0,12,,0.0,11.5,1,,made up
+80,1 one grip,,60,0,0,,1.0,0.0,1,,made up
+81,1 one grip,,60,12,0,,1.0,0.0,1,,made up
+82,1 one grip,,60,0,8,,0.5,8.0,1,,made up
+83,1 one grip,,60,4,0,,0.0,0.5,1,,made up
+84,1 one grip,,60,0,4,,0.0,4.0,1,,made up
+85,1 one grip,,20,0,0,,0.5,0.0,1,,made up
+86,1 one grip,,20,12,0,,0.5,-0.5,1,,made up
+87,1 one grip,,20,0,4,,0.5,3.0,1,,made up
+88,1 one grip,,20,0,12,,0.5,11.5,1,,made up
+89,1 one grip,,20,0,8,,0.5,8.0,1,,made up
+90,1 one grip,,20,4,0,,0.0,0.0,1,,made up
+91,1 one grip,,20,8,0,,0.5,0.0,1,,made up
+92,1 one grip,,100,4,0,,0.5,0.0,1,,made up
+93,1 one grip,,100,12,0,,0.0,-0.5,1,,made up
+94,1 one grip,,100,0,4,,0.5,3.5,1,,made up
+95,1 one grip,,100,0,0,,0.0,0.0,1,,made up
+96,1 one grip,,100,8,0,,0.5,-0.5,1,,made up
+97,1 one grip,,100,0,8,,0.5,7.5,1,,made up
+98,1 one grip,,100,0,12,,0.5,12.0,1,,made up
+99,1 one grip,,100,0,8,,0.5,8.0,1,,made up
+100,1 one grip,,100,8,0,,0.0,0.0,1,,made up
+101,1 one grip,,100,12,0,,1.0,-0.5,1,,made up
+102,1 one grip,,100,0,4,,1.0,3.5,1,,made up
+103,1 one grip,,100,4,0,,0.5,0.0,1,,made up
+104,1 one grip,,100,0,12,,0.0,12.0,1,,made up
+105,1 one grip,,100,0,0,,0.0,-0.5,1,,made up
+106,2 row of six,1,55,3.5,-1.0,,0.5,-1.0,1,,made up
+107,2 row of six,1,55,-5.5,1.5,,0.5,1.0,1,,made up
+108,2 row of six,1,40,-4.0,2.5,,0.0,2.0,1,,made up
+109,2 row of six,1,40,-2.0,5.0,,0.0,4.5,1,,made up
+110,2 row of six,1,25,-3.0,-2.0,,0.5,-2.0,1,,made up
+111,2 row of six,1,25,-5.0,-1.5,,0.5,-1.5,1,,made up
+112,2 row of six,2,55,2.5,1.0,,0.5,0.5,1,,made up
+113,2 row of six,2,55,1.0,1.5,,0.5,1.5,1,,made up
+114,2 row of six,2,40,-1.5,-2.5,,0.5,-3.0,1,,made up
+115,2 row of six,2,40,-3.0,1.0,,0.5,1.0,1,,made up
+116,2 row of six,2,25,3.0,-4.5,,-0.5,-4.5,1,,made up
+117,2 row of six,2,25,1.0,-4.5,,0.0,-4.5,1,,made up
+118,2 row of six,3,55,-1.0,1.0,,0.0,1.0,1,,made up
+119,2 row of six,3,55,0.0,-1.5,,0.5,-1.5,1,,made up
+120,2 row of six,3,40,4.5,-2.0,,0.0,-2.0,1,,made up
+121,2 row of six,3,40,-4.0,0.0,,1.0,0.0,1,,made up
+122,2 row of six,3,25,1.0,5.5,,1.0,5.5,1,,made up
+123,2 row of six,3,25,3.0,-3.0,,1.0,-3.5,1,,made up
+124,2 row of six,4,55,-0.5,-4.0,,0.5,-4.0,1,,made up
+125,2 row of six,4,55,4.5,0.5,,0.5,0.5,1,,made up
+126,2 row of six,4,40,-4.0,4.5,,0.0,4.0,1,,made up
+127,2 row of six,4,40,-2.0,-0.5,,0.5,-0.5,1,,made up
+128,2 row of six,4,25,6.0,-0.5,,0.0,-0.5,1,,made up
+129,2 row of six,4,25,5.0,2.5,,0.5,2.5,1,,made up
+130,2 row of six,5,55,-3.0,-3.5,,0.5,-3.5,1,,made up
+131,2 row of six,5,55,3.0,2.5,,0.0,2.0,1,,made up
+132,2 row of six,5,40,1.0,3.0,,0.5,2.5,1,,made up
+133,2 row of six,5,40,1.5,-3.0,,0.5,-3.5,1,,made up
+134,2 row of six,5,25,2.5,4.5,,1.0,4.0,1,,made up
+135,2 row of six,5,25,-0.5,2.5,,0.5,2.5,1,,made up
+136,2 row of six,6,55,-2.0,-5.0,,0.0,-5.0,1,,made up
+137,2 row of six,6,55,0.5,0.0,,0.0,0.0,1,,made up
+138,2 row of six,6,40,-4.5,-3.5,,0.0,-4.0,1,,made up
+139,2 row of six,6,40,-2.0,3.0,,0.5,2.5,1,,made up
+140,2 row of six,6,25,0.0,4.5,,0.5,4.5,1,,made up
+141,2 row of six,6,25,2.0,-1.5,,0.5,-2.0,1,,made up
+142,3 pull,,40,,,straight down,,,,29.9,made up
+143,3 pull,,40,,,from the side,,,,28.8,made up
+144,3 pull,,40,,,from the side,,,,29.3,made up
+145,3 pull,,40,,,straight down,,,,29.5,made up
+146,3 pull,,40,,,from the side,,,,29.7,made up
+147,3 pull,,40,,,straight down,,,,29.5,made up
+148,3 pull,,40,,,straight down,,,,30.5,made up
+149,3 pull,,40,,,straight down,,,,29.5,made up
+150,3 pull,,40,,,from the side,,,,30.2,made up
+151,3 pull,,40,,,from the side,,,,28.6,made up

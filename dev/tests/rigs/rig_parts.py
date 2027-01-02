@@ -1,10 +1,13 @@
-"""Printed helpers for the tests. Drawn with the CAD kit, millimetres.
+"""Printed helpers for the tests. Drawn with the CAD kit, millimeters.
 
 Indicator holder    Indicator Post, Indicator Arm: hold a dial indicator beside a fingertip. Drawn in the world frame of the gripper. The foot of the post lies between
                     the robot plate and the bench stand, on the four M6 screws of the robot flange (ISO 9409-1-50-4-M6). It uses nothing else of the gripper,
                     so it fits every gripper that stays behind y = 44 and has its fingertips between 165 and 250 mm (or 61 and 145 mm).
 Force block         Force Base, Force Lever, Spacer 35, Spacer 80: turn the squeeze of the pads into a push on a kitchen scale, 3 to 1. Frame: z = 0 is the table,
                     the lever turns about the Y axis through x = 0, z = PIVOT_Z, the pads push along X at z = PAD_Z.
+Round halves        Round Half 50, Round Half 80: for OLGA Iris. They hang over the wall of the Force Base like a spacer. Fingers 2 and 3 press on the round half, finger 1 presses
+                    straight on the nose of the lever, so the scale reads the force of one finger, 3 to 1 again. The middle of the round block lies half a block behind the nose.
+Tubes               Tube 20 to Tube 100: stand upright in T25, 80 mm tall like the tubes of dev/simulation/mujoco/TUBES.md
 Torque Lever        100 mm lever for the motor alone. Origin on the motor axis, z = 0 on the output flange.
 Samples             Bending Bar, Insert Block, Bearing Coupon
 
@@ -12,6 +15,7 @@ Print directions (no supports):
     Indicator Post   front face (y = 43.5) on the bed         Indicator Arm   front face on the bed, the clamp stands up
     Force Base       foot on the bed                          Force Lever     lying on its side
     Spacers          lying on their side                      Torque Lever    flat, screw heads up
+    Round Half       upside down, the hook plate on the bed   Tubes           standing
     Bending Bar      half of them flat, half standing upright on the short end. Insert Block, Bearing Coupon   flat
 Material PET-CF, printed solid (samples: the settings of the real parts). The samples must come from the same spool, the same printer and the same day as the real parts.
 """
@@ -93,9 +97,10 @@ def force_lever():
     p = Part('Force Lever')
     w, z = LEVER_Y, PIVOT_Z
     arm = hull([(0, z, 13), (FOOT_X, z, 6), (FOOT_X - 6, z, 6)])
-    head = hull([(0, z, 13), (-6, PAD_Z, 6), (-10, PAD_Z + 3, 3)])
     p.ext('xz', arm, -w, w, NEW, name='Long arm')
-    p.ext('xz', head, -w, w, JOIN, name='Short arm with the round nose')
+    p.ext('xz', hull([(0, z, 13), (-10, z + 16, 7.5)]), -w, w, JOIN, name='Short arm, lower end')
+    p.ext('xz', hull([(-10, z + 16, 7.5), (-10, PAD_Z - 5, 7.5)]), -w, w, JOIN, name='Short arm, 2.5 mm behind the nose: the fingertips hang 20 mm below it and must not touch')
+    p.ext('xz', hull([(-6, PAD_Z, 6), (-12, PAD_Z - 4, 5), (-10, PAD_Z + 3, 3)]), -w, w, JOIN, name='Round nose')
     p.cut('xz', circle(0, z, 7.0), -w - 1, w + 1, name='Room for the axle')
     for s, n in ((-1, 'rear'), (1, 'front')):
         p.cut('xz', circle(0, z, 8.05), s * (w - 5), s * (w + 1), name='Seat for a 625 bearing, ' + n)
@@ -122,6 +127,85 @@ def spacer_35():
 
 def spacer_80():
     return _spacer(80)
+
+
+def _round_half(d):
+    """half of a round block of d mm. Everything below the hook plate is open to the printer's top, so nothing hangs"""
+    p = Part(f'Round Half {d}')
+    r, end, side = d / 2, -22.0, LEVER_Y + GAP + CHEEK + 0.25
+    p.ext('xy', circle(-r, 0, r), 80, 116, NEW, name='Round block')
+    p.cut('xy', rect(end, -r - 1, 1, r + 1), 79, 117, name='Room for the lever')
+    p.cut('xy', rect(FACE_X - 0.2, -side, -26.7, side), 79, 110.3, name='Room for the wall of the Force Base')
+    p.cut('xy', rect(-27, -side, end + 1, side), 79, 100, name='Room behind the wall, a lip stays')
+    if d > 60:                                                         # 4 mm walls, and a rib of 5 mm behind each finger. Fingers 2 and 3 press 120 degrees to the left and right of the nose, straight towards the middle
+        far, t, front, shell = r - 4, 2.5, FACE_X - 4.2, side + 4
+        u, v = math.cos(math.radians(60)), math.sin(math.radians(60))
+        on = lambda k, n: (-r - k * u + n * t * v, k * v + n * t * u)  # point k mm along the rib, n = -1 and 1 are its two faces
+        reach = math.sqrt(far * far - t * t)
+        at_front = lambda n: on((-r - front + n * t * v) / u, n)       # where a face of the rib meets the wall
+        a, b = at_front(-1), on(reach, -1)
+        p.cut('xy', [('M', (a[0], -a[1])), ('L', a), ('L', b), ('A', (-r - far, 0), (b[0], -b[1])), ('L', (a[0], -a[1]))], 79, 110.3, name='Hollow between the ribs')
+        a, b, c = at_front(1), on(reach, 1), (end - 4, math.sqrt(far * far - (end - 4 + r) ** 2))
+        m = math.radians((math.degrees(math.atan2(b[1], b[0] + r)) + math.degrees(math.atan2(c[1], c[0] + r))) / 2)
+        m = (-r + far * math.cos(m), far * math.sin(m))
+        for s in (1, -1):
+            f = lambda q: (q[0], s * q[1])
+            p.cut('xy', [('M', f((end - 4, shell))), ('L', f((front, shell))), ('L', f(a)), ('L', f(b)), ('A', f(m), f(c)), ('L', f((end - 4, shell)))], 79, 110.3, name='Hollow beside a rib')
+    p.chamfer(p.rim('z', 116), 0.6, 'First layer edge', must=False)
+    return p.done()
+
+
+def round_half_50():
+    return _round_half(50)
+
+
+def round_half_80():
+    return _round_half(80)
+
+
+# ---------------------------------------------------------------- tubes for T25
+TUBE_H, TUBE_GRIP = 80.0, 42.0                                         # as tall as in the simulation, and the fingers reach 42 mm down over them
+BOARD_T = 38.0                                                         # board under the tube in T25, a piece of 2 x 6. The fingertips hang 76 mm over the table, so the fingers reach 42 mm down over the tube
+
+
+def _tube(d):
+    """stands on its closed end. Two holes across take the string of the luggage scale, they sit where the middle of the fingers presses"""
+    p = Part(f'Tube {d}')
+    wall = 3.0 if d <= 60 else 4.0
+    p.ext('xy', circle(0, 0, d / 2), 0, TUBE_H, NEW, name='Tube')
+    p.cut('xy', circle(0, 0, d / 2 - wall), 3, TUBE_H + 1, name='Inside')
+    if d == 40:
+        p.cut('xz', circle(0, TUBE_H - TUBE_GRIP / 2, 1.5), -d, d, name='Holes for the string')
+    p.chamfer(p.rim('z', 0), 0.4, 'First layer edge', must=False)
+    return p.done()
+
+
+def tube_20():
+    return _tube(20)
+
+
+def tube_25():
+    return _tube(25)
+
+
+def tube_40():
+    return _tube(40)
+
+
+def tube_55():
+    return _tube(55)
+
+
+def tube_60():
+    return _tube(60)
+
+
+def tube_80():
+    return _tube(80)
+
+
+def tube_100():
+    return _tube(100)
 
 
 # ---------------------------------------------------------------- motor lever
@@ -164,7 +248,35 @@ def bearing_coupon():
     return p.done()
 
 
-# ---------------------------------------------------------------- stand-in, only for the pictures and the overlap check
+# ---------------------------------------------------------------- stand-ins, only for the pictures and the overlap check
+def round_finger():
+    """the end of a finger of OLGA Iris, 17 mm thick, origin at its tip, going up. Not a part to make"""
+    p = Part('Round Finger')
+    p.ext('xy', circle(0, 0, 8.5), 0, 48.4, NEW, name='Finger')
+    return p.done()
+
+
+def sliding_board():
+    """a piece of 2 x 6, 38 mm thick. The middle of the card lies over the origin, z = 0 is the table"""
+    p = Part('Sliding Board')
+    p.ext('xy', rect(-70, -100, 70, 100, 2), 0, BOARD_T, NEW, name='Board')
+    return p.done()
+
+
+def corner_strips():
+    """two strips on the table. The board always goes into their corner, at the back left"""
+    p = Part('Corner Strips')
+    p.ext('xy', rect(-90.3, -100, -70.3, 120.3, 1), 0, 18, NEW, name='Strip on the left')
+    p.ext('xy', rect(-70.3, 100.3, 110, 120.3, 1), 0, 18, JOIN, name='Strip at the back')
+    return p.done()
+
+
+def paper_card():
+    p = Part('Paper Card')
+    p.ext('xy', rect(-32.5, -32.5, 32.5, 32.5), BOARD_T, BOARD_T + .3, NEW, name='Card of the 40 mm tube')
+    return p.done()
+
+
 def dial_indicator():
     """58 mm dial indicator, stem 8 mm. Origin in the middle of the stem, stylus to -x. Not a part to make"""
     p = Part('Dial Indicator')

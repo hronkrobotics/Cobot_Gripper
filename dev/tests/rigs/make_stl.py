@@ -19,6 +19,8 @@ UP = {'+z': np.eye(3), '-z': np.diag([1.0, -1, -1]), '-y': np.array([[1.0, 0, 0]
 # file name: (part, function, direction that points up on the printer, how many)
 JOBS = {'Indicator Post': ('indicator_post', '-y', 1), 'Indicator Arm': ('indicator_arm', '-y', 1), 'Force Base': ('force_base', '+z', 1), 'Force Lever': ('force_lever', '+y', 1),
         'Spacer 35': ('spacer_35', '+y', 1), 'Spacer 80': ('spacer_80', '+y', 1), 'Torque Lever': ('torque_lever', '+z', 1),
+        'Round Half 50': ('round_half_50', '-z', 1), 'Round Half 80': ('round_half_80', '-z', 1),
+        **{f'Tube {d}': (f'tube_{d}', '+z', 2 if d in (25, 40, 55) else 1) for d in (20, 25, 40, 55, 60, 80, 100)},
         'Bending Bar': ('bending_bar', '+z', 10), 'Bending Bar upright': ('bending_bar', '+x', 10), 'Insert Block': ('insert_block', '+z', 8), 'Bearing Coupon': ('bearing_coupon', '+z', 5)}
 
 

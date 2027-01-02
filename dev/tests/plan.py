@@ -1,6 +1,6 @@
 """Makes the sheets to fill in, in random order, and keeps the calculated values in the protocols up to date.
 
-    python plan.py rail                     fresh sheets in data/rail/  (link: data/link/). Never overwrites a sheet
+    python plan.py rail                     fresh sheets in data/rail/  (also link and iris). Never overwrites a sheet
     python plan.py link T08 T11             only these tests
     python plan.py rail seed=7 to=folder    another random order, another folder
     python plan.py repeats 0.03 0.05        how many repeats to see a difference of 0.05 when readings scatter by 0.03
@@ -19,9 +19,15 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXPECTED = json.load(open(os.path.join(HERE, 'expected.json'), encoding='utf8'))
-GRIPPERS = ('rail', 'link')
+GRIPPERS = ('rail', 'link', 'iris')
+LIMITS = EXPECTED['limits']
 OPENINGS_BLOCK = (40, 75, 120)                                        # Force Block alone, with Spacer 35, with Spacer 80
 FORCES = (10, 20, 35, 50, 65, 80)                                      # N. "from above" starts 20 N higher, and the gripper takes 100 N at most
+ROUND_BLOCKS = (50, 80)                                                # Force Block with Round Half 50, with Round Half 80. For OLGA Iris
+FORCES_IRIS = (5, 10, 15, 20, 25)                                      # N. The firmware gives OLGA Iris about 25 N at 50 mm, so nothing comes down to 25 N from above
+TUBES = (20, 40, 60, 80, 100)                                          # mm, T25: the tubes of the simulation
+ROW = (55, 55, 40, 40, 25, 25)                                         # mm, T25: six tubes in a row, taken from the big end
+PARTS, PULLS = ('1 one grip', '2 row of six', '3 pull'), ('from the side', 'straight down')
 HOUSEHOLD = ('battery_AA', 'marker_pen', 'bolt_M12x60', 'soap_bar', 'card_deck', 'paper_tube', 'tennis_ball', 'drink_can', 'rice_bag_500g', 'spoon')
 STAGES = ('weak springs, no power', 'all springs, plug pulled', 'all springs, supply switched off')
 CYCLES = (0, 1000, 3000, 10000, 30000, 100000)
@@ -34,7 +40,7 @@ REPEATS = {
     'T11': ('mean', 4, 2.0, 5.0, 'N'), 'T12': ('two', 6, 2.0, 4.0, 'N'), 'T13': ('mean', 4, .03, .1, 's'), 'T14': ('mean', 6, 2.5, 4.0, 'N'),
     'T15': ('two', 16, .10, .11, 'on a log scale, that is 11 %'), 'T16': ('mean', 5, 2.5, 5.0, 'N'), 'T18': ('rate', 300, None, None, 'strokes'),
     'T19': ('mean', 5, .02, .04, 'mm'), 'T20': ('two', 12, .08, .10, 'of the parts'), 'T21': ('two', 5, .012, .03, 'mm'),
-    'T22': ('mean', 10, 4.0, 5.0, 'MPa'), 'T23': ('mean', 8, 80, 100, 'N'), 'T24': ('mean', 5, .01, .02, 'mm')}
+    'T22': ('mean', 10, 4.0, 5.0, 'MPa'), 'T23': ('mean', 8, 80, 100, 'N'), 'T24': ('mean', 5, .01, .02, 'mm'), 'T25': ('two', 15, .7, 2.0, 'mm')}
 
 
 def need(kind, s, d, power=0.8, alpha=0.05):
@@ -55,7 +61,11 @@ def repeats_line(test):
     if kind == 'spread':
         return f'{n} for each target and direction, 60 in all. A spread needs many readings: from 60 it is known to about 20 %, from 3 the true one could be six times as large.'
     m = need(kind, s, d)
-    more = ' For the 1 kg part 30 tries: with no drop in 30 the true rate is below 10 % (95 % sure).' if test == 'T16' else ''
+    if test == 'T25':                                                      # 38 points: two fingers against three in the simulation. 21 points: scatter of the share from one row of six to the next, there too
+        return (f'15 grips with the tube 4 mm off across the line of two fingers, 6 rows of six tubes. A hand with two fingers should leave the tube at 4 mm and OLGA Iris at 0. To tell them apart at {d:g} mm when single readings '
+                f'scatter by {s:g} mm, {m} grips with each hand are enough. In the row test the share of tubes near their mark differs by 38 points and scatters by 21 points from row to row: that takes {need("two", 21, 38)} rows with each hand '
+                f'(80 % chance to see it).')
+    more = {'T16': ' For the part that must not fall 30 tries: with no drop in 30 the true rate is below 10 % (95 % sure).', 'T15': ' OLGA Iris has one kind of finger, so nothing is compared: 8 pulls for each material.'}.get(test, '')
     each = 'for each side of the comparison' if kind == 'two' else 'for each setting'
     return f'{n} {each}. If single readings scatter by {s:g} and a difference of {d:g} {unit} matters, {m} are needed (80 % chance to see it).{more}'
 
@@ -81,7 +91,7 @@ def grid(**k):
 
 def checklist(test):
     def make(g, rng):
-        return [dict(item=c['item'], how=c['how'], unit=c['unit'], low=c['low'], high=c['high']) for c in EXPECTED['checks'][test] if c.get('only', g) == g]
+        return [dict(item=c['item'], how=c['how'], unit=c['unit'], low=c['low'], high=c['high']) for c in EXPECTED['checks'][test] if c.get('only', g) == g and c.get('not_for') != g]
     return ['item', 'how', 'unit', 'low', 'high'], ['reading', 'note'], make
 
 
@@ -95,8 +105,19 @@ def pick_rounds(g, rng):
 
 def brake_steps(g, rng):
     """not in random order: the weak springs come first, the strong ones only when the weak ones have closed slowly"""
-    a = EXPECTED['limits']['cut_from_mm'][g]
-    return [dict(stage=s, repeat=i, from_mm=o) for s, o in ((STAGES[0], EXPECTED['limits']['weak_from_mm']), (STAGES[1], a), (STAGES[2], a)) for i in range(1, 6)]
+    a = LIMITS['cut_from_mm'][g]
+    return [dict(stage=s, repeat=i, from_mm=o) for s, o in ((STAGES[0], LIMITS['weak_from_mm'][g]), (STAGES[1], a), (STAGES[2], a)) for i in range(1, 6)]
+
+
+def tube_rows(g, rng):
+    """T25. Part 1: 5 tubes x 7 places x 3. Part 2: six rows of six tubes. Each tube stands up to 6 mm beside its mark, the 36 places cover the disc evenly, as the camera errors of the simulation do. Part 3: ten pulls"""
+    places = [dict(put_along_mm=0, put_across_mm=0)] + [dict(put_along_mm=e * (w == 'along'), put_across_mm=e * (w == 'across')) for w in ('along', 'across') for e in (4, 8, 12)]
+    out = [dict(q, part=PARTS[0]) for q in runs(rng, [dict(tube_mm=d) for d in TUBES for _ in range(3)], places)]
+    half = lambda v: round(2 * v) / 2 + 0.0                                # to half a millimeter. + 0.0 makes 0 out of -0
+    disc = [(6 * math.sqrt((i + .5) / 36), math.radians(137.508 * i)) for i in range(36)]
+    rng.shuffle(disc)
+    out += [dict(part=PARTS[1], row=1 + i // 6, tube_mm=ROW[i % 6], put_along_mm=half(r * math.cos(a)), put_across_mm=half(r * math.sin(a))) for i, (r, a) in enumerate(disc)]
+    return out + [dict(q, part=PARTS[2], tube_mm=40) for q in runs(rng, [{}], grid(pull=PULLS, repeat=range(5)))]
 
 
 SHEETS = {
@@ -134,12 +155,42 @@ SHEETS = {
             lambda g, r: [dict(q, bar=i + 1, span_mm=64) for i, q in enumerate(runs(r, [{}], grid(printed=('flat', 'upright'), repeat=range(10))))]),
     'T23': ('T23_insert_pull_out', ['sample'], ['pull_N', 'what_broke', 'note'], lambda g, r: [dict(sample=i + 1) for i in range(8)]),
     'T24': ('T24_bearing_seat', ['print', 'drawn_mm'], ['measured_mm', 'fit', 'sink_mm', 'note'], lambda g, r: grid(print=(1, 2, 3, 4, 5), drawn_mm=(16.00, 16.05, 16.10, 16.15, 16.20))),
+    'T25': ('T25_tubes', ['part', 'row', 'tube_mm', 'put_along_mm', 'put_across_mm', 'pull'], ['ends_along_mm', 'ends_across_mm', 'stays', 'pull_N', 'note'], tube_rows),
 }
+
+# OLGA Iris: three fingers, about half of the force, a round block. Columns to fill in and rows that are different. A test that is not in here has the same sheet for all hands
+IRIS = {
+    'T04': (['scale_g', 'motor_A', 'supply_A', 'note'],                   # its motor is limited to 1.4 A, 1.58 N m. "down" starts 0.4 N m higher, so 1.5 N m only comes from below
+            lambda g, r: runs(r, [{}], [dict(q, lever_mm=100) for q in grid(command_Nm=(.25, .5, 1.0), way=('up', 'down'), repeat=(1, 2)) + grid(command_Nm=(1.5,), way=('up',), repeat=(1, 2))])),
+    'T08': (['at_minus5N_mm', 'at_minus2N_mm', 'at_plus2N_mm', 'at_plus5N_mm', 'note'], lambda g, r: runs(r, grid(finger=(1, 2, 3), opening_mm=(10, 130)), grid(repeat=range(1, 7)))),
+    'T09': (['at_0N_mm', 'at_5N_mm', 'at_10N_mm', 'at_15N_mm', 'at_20N_mm', 'back_at_0N_mm', 'says_at_0N_mm', 'says_at_20N_mm', 'note'], lambda g, r: runs(r, grid(finger=(1, 2, 3), opening_mm=(10, 130)), grid(repeat=range(1, 5)))),
+    'T11': (['scale_g', 'gripper_says_N', 'note'],
+            lambda g, r: runs(r, [{}], [dict(q, opening_mm=ROUND_BLOCKS[0], lever_ratio=3) for q in grid(command_N=FORCES_IRIS, way=('from below', 'from above'), repeat=(1, 2)) if (q['command_N'], q['way']) != (25, 'from above')])),
+    'T12': (['scale_g', 'note'], lambda g, r: runs(r, grid(opening_mm=ROUND_BLOCKS, part=(1, 2)), [dict(command_N=LIMITS['grip_N'][g], lever_ratio=3) for _ in range(3)])),
+    'T15': (['pull_N', 'note'], lambda g, r: runs(r, [dict(finger='round', pad='sleeve', fitted=i) for i in (1, 2)], [dict(q, grip_N=20) for q in grid(part=('steel', 'oily steel', 'plastic', 'cardboard'), repeat=range(4))])),
+    'T16': (['before_g', 'after_g', 'after_10min_g', 'dropped', 'moved_mm', 'note'],
+            lambda g, r: runs(r, [{}], [dict(kind='force block', opening_mm=ROUND_BLOCKS[0], lever_ratio=3, **q) for q in grid(set_N=(5, 10, 15), repeat=range(5))])
+            + [dict(kind=f"{LIMITS['part_kg'][g]:g} kg part", set_N=LIMITS['firm_N']) for _ in range(10)]
+            + [dict(kind=f"{LIMITS['thin'][2]:g} kg rod, {LIMITS['thin'][0]:g} mm", set_N=LIMITS['thin'][1]) for _ in range(30)]),
+    'T20': (list(HOUSEHOLD) + ['minutes', 'note'], lambda g, r: [dict(q, round=i) for i in range(1, 13) for q in runs(r, [{}], grid(finger=('round',), pad=('sleeve',), speed=('slow', 'fast')))]),
+    'T21': (['play_1_mm', 'play_2_mm', 'play_3_mm', 'force_scale_g', 'lever_ratio', 'stroke_s', 'friction_A', 'loose_screws', 'note'], lambda g, r: [dict(q, lever_ratio=3) for q in grid(cycles=CYCLES, repeat=range(1, 6))]),
+}
+
+
+def sheet(test, gripper):
+    """(file name, given columns, columns to fill in, function that makes the rows)"""
+    name, given, blank, rows = SHEETS[test]
+    return (name, given, *IRIS[test]) if gripper == 'iris' and test in IRIS else (name, given, blank, rows)
+
+
+def dated(gripper):
+    """day of the expected values: for a hand with fixed values the day when they were fixed"""
+    return (EXPECTED.get('_fixed') or {}).get(gripper, EXPECTED['_date'])
 
 
 def write_sheet(path, test, gripper, given, blank, rows, data='measured'):
     with open(path, 'w', newline='', encoding='utf-8-sig') as f:
-        f.write(f'# test={test}\n# gripper={gripper}\n# data={data}\n# expected=expected.json of {EXPECTED["_date"]}\n')
+        f.write(f'# test={test}\n# gripper={gripper}\n# data={data}\n# expected=expected.json of {dated(gripper)}\n')
         w = csv.DictWriter(f, ['run'] + given + blank, extrasaction='ignore')
         w.writeheader()
         for i, r in enumerate(rows, 1):
@@ -150,7 +201,7 @@ def make(gripper, folder, tests=None, seed=None):
     os.makedirs(folder, exist_ok=True)
     seed = seed if seed is not None else random.randrange(10 ** 6)
     for t in tests or SHEETS:
-        name, given, blank, rows = SHEETS[t]
+        name, given, blank, rows = sheet(t, gripper)
         path = os.path.join(folder, name + '.csv')
         if os.path.exists(path):
             print('kept, is already there:', path)
@@ -169,10 +220,22 @@ def num(x):
 
 
 def side(d, k):
+    """the stop limit in words, '' when there is none"""
+    if d[k]['stop'] is None:
+        return ''
     if d['stop_if'] == 'outside':
-        s = d[k]['stop'] if isinstance(d[k]['stop'], list) else [None, None]
-        return f'outside {num(s[0])} to {num(s[1])}'
+        return f"outside {num(d[k]['stop'][0])} to {num(d[k]['stop'][1])}"
     return f"{d['stop_if']} {num(d[k]['stop'])}"
+
+
+def each(f, mark=' ', sep=', ', among=GRIPPERS):
+    """f(hand) for all hands in one text. The same for all: once. Else with the names in front, hands with the same text together"""
+    said = {}
+    for g in among:
+        said.setdefault(f(g), []).append(g.capitalize())
+    if len(said) == 1:
+        return next(iter(said))
+    return sep.join(f"{' and '.join(who)}{mark}{t}" for t, who in said.items() if t)
 
 
 def block(test):
@@ -182,23 +245,23 @@ def block(test):
         out += [f'**Repeats:** {repeats_line(test)}', '']
     vals = [v for v in EXPECTED['values'].values() if v['test'] == test]
     if vals:
-        out += ['| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |', '|---|---|---|---|---|---|']
+        out += ['| Expected (calculated) | Unit | Rail | Link | Iris | Stop, something is wrong | Where from |', '|---|---|---|---|---|---|---|']
         for d in vals:
-            f = lambda k: 'not known' if d[k]['value'] is None else f"{num(d[k]['value'])} +/-{num(d[k]['accept'])}"
-            a, b = side(d, 'rail'), side(d, 'link')
-            s, w = d['rail']['source'], d['link']['source']
-            out.append(f"| {d['text']} | {d['unit']} | {f('rail')} | {f('link')} | {a if a == b else 'Rail ' + a + ', Link ' + b} | {KIND[d['rail']['kind']]}. {s if s == w else 'Rail: ' + s + '. Link: ' + w} |")
+            asked = [g for g in GRIPPERS if d[g]['source'] != 'not measured with this hand']
+            f = lambda k: '' if k not in asked else 'not known' if d[k]['value'] is None else f"{num(d[k]['value'])} +/-{num(d[k]['accept'])}"
+            stop = each(lambda g: side(d, g), among=asked) or 'no limit, nothing can break'
+            out.append(f"| {d['text']} | {d['unit']} | {' | '.join(f(g) for g in GRIPPERS)} | {stop} | {KIND[d[asked[0]]['kind']]}. {each(lambda g: '. '.join(q for q in (d[g]['source'], d[g].get('note')) if q), ': ', '. ', asked)} |")
     know = [q for q in EXPECTED.get('facts', ()) if q['test'] == test]
     if know:
         show = lambda v: num(v) if isinstance(v, (int, float)) else v
-        out += [''] * bool(out) + ['| Good to know before you start | Unit | Rail | Link | Where from |', '|---|---|---|---|---|']
-        out += [f"| {q['text']} | {q['unit']} | {show(q['rail'])} | {show(q['link'])} | {KIND[q['kind']]}. {q['source']} |" for q in know]
+        out += [''] * bool(out) + ['| Good to know before you start | Unit | Rail | Link | Iris | Where from |', '|---|---|---|---|---|---|']
+        out += [f"| {q['text']} | {q['unit']} | {' | '.join(show(q[g]) for g in GRIPPERS)} | {KIND[q['kind']]}. {q['source']} |" for q in know]
     if test in EXPECTED['checks']:
         out += [''] * bool(out) + ['| Check | How | Good | Why this number |', '|---|---|---|---|']
         for c in EXPECTED['checks'][test]:
             lo, hi = c['low'], c['high']
             good = 'yes' if c['unit'] == '1 = yes' else f"write it down ({c['unit']})" if lo is None and hi is None else f"{num(hi)} {c['unit']} or less" if lo is None else f"{num(lo)} {c['unit']} or more" if hi is None else f"{num(lo)} {c['unit']}" if lo == hi else f"{num(lo)} to {num(hi)} {c['unit']}"
-            who = f" ({c['only'].capitalize()} only)" if c.get('only') else ''
+            who = f" ({c['only'].capitalize()} only)" if c.get('only') else f" ({' and '.join(g.capitalize() for g in GRIPPERS if g != c['not_for'])})" if c.get('not_for') else ''
             out.append(f"| {c['item']}{who} | {c['how']} | {good} | {c['source']} |")
     return '\n'.join(out)
 
