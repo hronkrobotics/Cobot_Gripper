@@ -673,7 +673,7 @@ Not needed: a tighter mark on the three rack threads. All three screws start in 
 - The drag uses the stiffness of the blocks from the older HIWIN catalog (59 N/µm, with preload 110), 0.004 as friction and 1.5 N for the wipers, which is assumed. A cheap block can be worse inside, no calculation shows that.
 - The sellers of the rails state no class. We use class C of HIWIN.
 - That the gear rolls to the right place in step 9 is our reading of the build steps. The springs push with about 20 N and the loose plate holds back with a few N, we allow 0.10 mm for that. Nobody has tried it.
-- The plastic wall at the longer groove is 1.8 mm or more in the CAD. The new strength calculation has the longer groove and the thicker end wall in it: the closed stop may get about 235 N. When an empty hand holds shut with the full motor it gets about 120.
+- The plastic wall at the longer groove is 1.8 mm or more in the CAD. The new strength calculation has the longer groove and the thicker end wall in it: the closed stop may get about 225 N. When an empty hand holds shut with the full motor it gets about 120.
 """)
     open(os.path.join(HERE, 'rail_guides.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out))
     PICK[FULL]['B'].picture(os.path.join(OUT, 'rail_guides_stop_today.png'))

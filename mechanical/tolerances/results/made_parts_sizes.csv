@@ -221,6 +221,60 @@ Stop Closed: thickness,thickness,2.0,mm,-0.15,0.15,normal,1.0,,100.0,print_heigh
 Stop Closed: thickness,thickness,2.0,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",after coupon
 Stop Open: thickness,thickness,1.6,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",as printed
 Stop Open: thickness,thickness,1.6,mm,-0.15,0.15,normal,1.0,,100.0,print_height_tuned,"our estimate from X1-Carbon (3 mm: -0.19 to +0.09, 15 mm: -0.19 to +0.07, about 4 sigma)",after coupon
+Arm: neck in the 6805 bearing,neck in the 6805 bearing,24.95,mm,-0.17,0.37,skewed,-1.0,,99.97,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)",as printed
+Arm: neck in the 6805 bearing,"bearing 6805, inside 25",25.0,mm,-0.01,0.0,normal,1.0,,0.03,,"JTEKT table 7-3, class 0, 18 to 30",as printed
+Arm: neck in the 6805 bearing,neck in the 6805 bearing,24.95,mm,-0.15,0.15,normal,-1.0,,99.89,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13),after coupon
+Arm: neck in the 6805 bearing,"bearing 6805, inside 25",25.0,mm,-0.01,0.0,normal,1.0,,0.11,,"JTEKT table 7-3, class 0, 18 to 30",after coupon
+Arm: ribs in the grooves of the sector,ribs in the grooves of the sector,5.0,mm,-0.17,0.37,skewed,-1.0,,70.42,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)",as printed
+Arm: ribs in the grooves of the sector,"groove of the sector, 5.2",5.2,mm,-0.35,0.0,skewed,1.0,,29.58,print_slot_raw,our estimate from PA6-CF on Adventurer 5M Pro (hexagon hole 16: -0.13 to -0.30) and Onyx (inside contours -0.065),as printed
+Arm: ribs in the grooves of the sector,ribs in the grooves of the sector,5.0,mm,-0.15,0.15,normal,-1.0,,50.0,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13),after coupon
+Arm: ribs in the grooves of the sector,"groove of the sector, 5.2",5.2,mm,-0.2,0.1,skewed,1.0,,50.0,print_slot_open_tuned,our estimate from the outside size (+/-0.15) and Onyx (inside contours smaller),after coupon
+Arm and Sector: hexagon pocket for the steel core of a pivot,hexagon pocket for the steel core of a pivot,10.1,mm,-0.35,0.0,skewed,1.0,,71.68,print_slot_raw,our estimate from PA6-CF on Adventurer 5M Pro (hexagon hole 16: -0.13 to -0.30) and Onyx (inside contours -0.065),as printed
+Arm and Sector: hexagon pocket for the steel core of a pivot,"steel core, 10 across flats",10.0,mm,-0.22,0.0,normal,-1.0,,28.32,,"ISO 4032, class A: 9.78 to 10.00",as printed
+Arm and Sector: hexagon pocket for the steel core of a pivot,hexagon pocket for the steel core of a pivot,10.1,mm,-0.15,0.1,skewed,1.0,,56.36,print_slot_tuned,"as print_hole_tuned, the slicer treats both the same way",after coupon
+Arm and Sector: hexagon pocket for the steel core of a pivot,"steel core, 10 across flats",10.0,mm,-0.22,0.0,normal,-1.0,,43.64,,"ISO 4032, class A: 9.78 to 10.00",after coupon
+Arm: socket for the steel core of a finger,socket for the steel core of a finger,10.1,mm,-0.35,0.0,skewed,1.0,,71.68,print_slot_raw,our estimate from PA6-CF on Adventurer 5M Pro (hexagon hole 16: -0.13 to -0.30) and Onyx (inside contours -0.065),as printed
+Arm: socket for the steel core of a finger,"steel core, 10 across flats",10.0,mm,-0.22,0.0,normal,-1.0,,28.32,,"ISO 4032, class A: 9.78 to 10.00",as printed
+Arm: socket for the steel core of a finger,socket for the steel core of a finger,10.1,mm,-0.15,0.1,skewed,1.0,,56.36,print_slot_tuned,"as print_hole_tuned, the slicer treats both the same way",after coupon
+Arm: socket for the steel core of a finger,"steel core, 10 across flats",10.0,mm,-0.22,0.0,normal,-1.0,,43.64,,"ISO 4032, class A: 9.78 to 10.00",after coupon
+Sector: lower end in the 6802 bearing,lower end in the 6802 bearing,14.98,mm,-0.17,0.37,skewed,-1.0,,99.98,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)",as printed
+Sector: lower end in the 6802 bearing,"bearing 6802, inside 15",15.0,mm,-0.008,0.0,normal,1.0,,0.02,,"JTEKT table 7-3, class 0, 10 to 18",as printed
+Sector: lower end in the 6802 bearing,lower end in the 6802 bearing,14.98,mm,-0.15,0.15,normal,-1.0,,99.93,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13),after coupon
+Sector: lower end in the 6802 bearing,"bearing 6802, inside 15",15.0,mm,-0.008,0.0,normal,1.0,,0.07,,"JTEKT table 7-3, class 0, 10 to 18",after coupon
+Sector: groove for the upper leg of the spring,groove for the upper leg of the spring,2.5,mm,-0.35,0.0,skewed,1.0,,97.15,print_slot_raw,our estimate from PA6-CF on Adventurer 5M Pro (hexagon hole 16: -0.13 to -0.30) and Onyx (inside contours -0.065),as printed
+Sector: groove for the upper leg of the spring,wire 1.93,1.93,mm,-0.03,0.03,normal,-1.0,,2.85,,our estimate: the shop gives none,as printed
+Sector: groove for the upper leg of the spring,groove for the upper leg of the spring,2.5,mm,-0.2,0.1,skewed,1.0,,96.15,print_slot_open_tuned,our estimate from the outside size (+/-0.15) and Onyx (inside contours smaller),after coupon
+Sector: groove for the upper leg of the spring,wire 1.93,1.93,mm,-0.03,0.03,normal,-1.0,,3.85,,our estimate: the shop gives none,after coupon
+Sector and Body: hole for the drill that holds a wound spring,hole for the drill that holds a wound spring,3.2,mm,-0.36,-0.05,skewed,1.0,,99.8,print_hole_raw,"our estimate from Polymaker PET-CF17 (-0.20 on 10), PA6-CF on Adventurer 5M Pro (-0.13 to -0.26 on 16), PETG (-0.25 to -0.36 on 14.5)",not drilled
+Sector and Body: hole for the drill that holds a wound spring,drill 3.0,3.0,mm,-0.014,0.0,normal,-1.0,,0.2,,"DIN 338, h8",not drilled
+Sector and Body: hole for the drill that holds a wound spring,hole for the drill that holds a wound spring,3.2,mm,-0.05,0.15,normal,1.0,,99.51,print_hole_drilled,"our estimate from drilled metal (Bralla: -0.025 to +0.10). Plastic springs back a little, so 0.05 below",drilled with 3.2
+Sector and Body: hole for the drill that holds a wound spring,drill 3.0,3.0,mm,-0.014,0.0,normal,-1.0,,0.49,,"DIN 338, h8",drilled with 3.2
+Crown: seat of the 6805 bearing,seat of the 6805 bearing,37.1,mm,-0.36,-0.05,skewed,1.0,,99.87,print_hole_raw,"our estimate from Polymaker PET-CF17 (-0.20 on 10), PA6-CF on Adventurer 5M Pro (-0.13 to -0.26 on 16), PETG (-0.25 to -0.36 on 14.5)",as printed
+Crown: seat of the 6805 bearing,"bearing 6805, outside 37",37.0,mm,-0.011,0.0,normal,-1.0,,0.13,,"JTEKT table 7-3, class 0, 30 to 50",as printed
+Crown: seat of the 6805 bearing,seat of the 6805 bearing,37.1,mm,-0.15,0.1,skewed,1.0,,99.81,print_hole_tuned,"our estimate from the coupon (steps of 0.05, it accepts a hole up to 0.10 too small) and the spread of PA6-CF on Adventurer 5M Pro (0.13)",after coupon
+Crown: seat of the 6805 bearing,"bearing 6805, outside 37",37.0,mm,-0.011,0.0,normal,-1.0,,0.19,,"JTEKT table 7-3, class 0, 30 to 50",after coupon
+Body: seat of the 6802 bearing,seat of the 6802 bearing,24.1,mm,-0.36,-0.05,skewed,1.0,,99.92,print_hole_raw,"our estimate from Polymaker PET-CF17 (-0.20 on 10), PA6-CF on Adventurer 5M Pro (-0.13 to -0.26 on 16), PETG (-0.25 to -0.36 on 14.5)",as printed
+Body: seat of the 6802 bearing,"bearing 6802, outside 24",24.0,mm,-0.009,0.0,normal,-1.0,,0.08,,"JTEKT table 7-3, class 0, 18 to 30",as printed
+Body: seat of the 6802 bearing,seat of the 6802 bearing,24.1,mm,-0.15,0.1,skewed,1.0,,99.87,print_hole_tuned,"our estimate from the coupon (steps of 0.05, it accepts a hole up to 0.10 too small) and the spread of PA6-CF on Adventurer 5M Pro (0.13)",after coupon
+Body: seat of the 6802 bearing,"bearing 6802, outside 24",24.0,mm,-0.009,0.0,normal,-1.0,,0.13,,"JTEKT table 7-3, class 0, 18 to 30",after coupon
+Body: holes for the three long M4 inserts,holes for the three long M4 inserts,5.6,mm,-0.36,-0.05,skewed,-1.0,,90.57,print_hole_raw,"our estimate from Polymaker PET-CF17 (-0.20 on 10), PA6-CF on Adventurer 5M Pro (-0.13 to -0.26 on 16), PETG (-0.25 to -0.36 on 14.5)",as printed
+Body: holes for the three long M4 inserts,"insert, outside 6.30",6.3,mm,-0.05,0.05,normal,1.0,,9.43,,our estimate: no limits on the maker page,as printed
+Body: holes for the three long M4 inserts,holes for the three long M4 inserts,5.6,mm,-0.15,0.1,skewed,-1.0,,86.21,print_hole_tuned,"our estimate from the coupon (steps of 0.05, it accepts a hole up to 0.10 too small) and the spread of PA6-CF on Adventurer 5M Pro (0.13)",after coupon
+Body: holes for the three long M4 inserts,"insert, outside 6.30",6.3,mm,-0.05,0.05,normal,1.0,,13.79,,our estimate: no limits on the maker page,after coupon
+Body: holes for the four M3 inserts of the motor plate,holes for the four M3 inserts of the motor plate,4.0,mm,-0.42,-0.08,skewed,-1.0,,92.04,print_hole_small_raw,our estimate from print_hole_raw and Knoop 2017 (a 3 mm hole is about 0.05 smaller than a 10 mm hole),as printed
+Body: holes for the four M3 inserts of the motor plate,"insert, outside 4.70",4.7,mm,-0.05,0.05,normal,1.0,,7.96,,our estimate: no limits on the maker page,as printed
+Body: holes for the four M3 inserts of the motor plate,holes for the four M3 inserts of the motor plate,4.0,mm,-0.2,0.08,skewed,-1.0,,88.69,print_hole_small_tuned,our estimate from print_hole_tuned and Knoop 2017,after coupon
+Body: holes for the four M3 inserts of the motor plate,"insert, outside 4.70",4.7,mm,-0.05,0.05,normal,1.0,,11.31,,our estimate: no limits on the maker page,after coupon
+Body: holes for the M2 screws of the board,holes for the M2 screws of the board,1.7,mm,-0.36,-0.05,skewed,1.0,,100.0,print_hole_raw,"our estimate from Polymaker PET-CF17 (-0.20 on 10), PA6-CF on Adventurer 5M Pro (-0.13 to -0.26 on 16), PETG (-0.25 to -0.36 on 14.5)",not drilled
+Body: holes for the M2 screws of the board,holes for the M2 screws of the board,1.7,mm,-0.05,0.15,normal,1.0,,100.0,print_hole_drilled,"our estimate from drilled metal (Bralla: -0.025 to +0.10). Plastic springs back a little, so 0.05 below",drilled with 1.7
+Stop Pad: neck in the slot of the crown,neck in the slot of the crown,2.4,mm,-0.3,0.3,normal,-1.0,,74.61,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %),as printed
+Stop Pad: neck in the slot of the crown,slot 2.6,2.6,mm,-0.35,0.0,skewed,1.0,,25.39,print_slot_raw,our estimate from PA6-CF on Adventurer 5M Pro (hexagon hole 16: -0.13 to -0.30) and Onyx (inside contours -0.065),as printed
+Stop Pad: neck in the slot of the crown,neck in the slot of the crown,2.4,mm,-0.3,0.3,normal,-1.0,,85.21,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %),after coupon
+Stop Pad: neck in the slot of the crown,slot 2.6,2.6,mm,-0.15,0.1,skewed,1.0,,14.79,print_slot_tuned,"as print_hole_tuned, the slicer treats both the same way",after coupon
+"Finger Sleeve: hexagon hole on the steel core, stretched by","hexagon hole on the steel core, stretched by",9.8,mm,-0.3,0.3,normal,-1.0,,88.15,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %),as printed
+"Finger Sleeve: hexagon hole on the steel core, stretched by","steel core, 10 across flats",10.0,mm,-0.22,0.0,normal,1.0,,11.85,,"ISO 4032, class A: 9.78 to 10.00",as printed
+"Finger Sleeve: hexagon hole on the steel core, stretched by","hexagon hole on the steel core, stretched by",9.8,mm,-0.3,0.3,normal,-1.0,,88.15,tpu_all,our estimate from print service promise (+/-0.5 plus 0.2 %),after coupon
+"Finger Sleeve: hexagon hole on the steel core, stretched by","steel core, 10 across flats",10.0,mm,-0.22,0.0,normal,1.0,,11.85,,"ISO 4032, class A: 9.78 to 10.00",after coupon
 Cam Trial (tool): boss in the motor recess 15.0,boss in the motor recess 15.0,14.9,mm,-0.17,0.37,skewed,-1.0,,64.57,print_xy_raw,"our estimate from PA6-CF on an Adventurer 5M Pro (+0.11 to +0.37 on 30, up to +0.53 on 60) and an A1 test (-0.05 to -0.17)",as printed
 Cam Trial (tool): boss in the motor recess 15.0,recess of the motor,15.0,mm,-0.2,0.2,normal,1.0,,35.43,motor_recess_raw,our estimate: general class of the drawing,as printed
 Cam Trial (tool): boss in the motor recess 15.0,boss in the motor recess 15.0,14.9,mm,-0.15,0.15,normal,-1.0,,90.0,print_xy_tuned,our estimate from PLA on a Bambu X1-Carbon (about +/-0.12 for 4 sigma) and Fortus 900mc (99.5 % within +/-0.13),after coupon
@@ -355,6 +409,34 @@ Motor Plate: three countersunk M2.5 on circle 47.5,hole 3 y,0.0,mm,-0.1,0.1,norm
 Motor Plate: three countersunk M2.5 on circle 47.5,partner 3 y,0.0,mm,-0.05,0.05,normal,0.0,,0.06,,"our estimate: place of one hole on its circle, the maker gives none","as cut, tightened in turns"
 Motor Plate: three countersunk M2.5 on circle 47.5,radius of the partner circle,0.0,mm,-0.15,0.15,normal,0.0,,37.16,,half of motor_circle or flange_circle,"as cut, tightened in turns"
 Motor Plate: three countersunk M2.5 on circle 47.5,play of the thread,0.0,mm,0.01,0.097,uniform,-1.0,,34.23,,"ISO 965, 6H and 6g, M3, from memory, the same as in rail_guides.py","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 1 x,0.0,mm,-0.1,0.1,normal,0.0,,0.69,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 1 x,0.0,mm,-0.05,0.05,normal,0.0,,0.05,,"our estimate: place of one hole on its circle, the maker gives none",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 1 y,0.0,mm,-0.1,0.1,normal,0.0,,0.32,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 1 y,0.0,mm,-0.05,0.05,normal,0.0,,0.02,,"our estimate: place of one hole on its circle, the maker gives none",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 2 x,0.0,mm,-0.1,0.1,normal,0.0,,0.41,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 2 x,0.0,mm,-0.05,0.05,normal,0.0,,0.05,,"our estimate: place of one hole on its circle, the maker gives none",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 2 y,0.0,mm,-0.1,0.1,normal,0.0,,0.44,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 2 y,0.0,mm,-0.05,0.05,normal,0.0,,0.02,,"our estimate: place of one hole on its circle, the maker gives none",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 3 x,0.0,mm,-0.1,0.1,normal,0.0,,0.31,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 3 x,0.0,mm,-0.05,0.05,normal,0.0,,0.0,,"our estimate: place of one hole on its circle, the maker gives none",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 3 y,0.0,mm,-0.1,0.1,normal,0.0,,0.69,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 3 y,0.0,mm,-0.05,0.05,normal,0.0,,0.06,,"our estimate: place of one hole on its circle, the maker gives none",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,radius of the partner circle,0.0,mm,-0.15,0.15,normal,0.0,,37.16,,half of motor_circle or flange_circle,as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,play of the thread,0.0,mm,0.01,0.097,uniform,-1.0,,34.23,,"ISO 965, 6H and 6g, M3, from memory, the same as in rail_guides.py",as cut
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 1 x,0.0,mm,-0.1,0.1,normal,0.0,,0.69,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 1 x,0.0,mm,-0.05,0.05,normal,0.0,,0.05,,"our estimate: place of one hole on its circle, the maker gives none","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 1 y,0.0,mm,-0.1,0.1,normal,0.0,,0.32,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 1 y,0.0,mm,-0.05,0.05,normal,0.0,,0.02,,"our estimate: place of one hole on its circle, the maker gives none","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 2 x,0.0,mm,-0.1,0.1,normal,0.0,,0.41,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 2 x,0.0,mm,-0.05,0.05,normal,0.0,,0.05,,"our estimate: place of one hole on its circle, the maker gives none","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 2 y,0.0,mm,-0.1,0.1,normal,0.0,,0.44,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 2 y,0.0,mm,-0.05,0.05,normal,0.0,,0.02,,"our estimate: place of one hole on its circle, the maker gives none","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 3 x,0.0,mm,-0.1,0.1,normal,0.0,,0.31,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 3 x,0.0,mm,-0.05,0.05,normal,0.0,,0.0,,"our estimate: place of one hole on its circle, the maker gives none","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,hole 3 y,0.0,mm,-0.1,0.1,normal,0.0,,0.69,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,partner 3 y,0.0,mm,-0.05,0.05,normal,0.0,,0.06,,"our estimate: place of one hole on its circle, the maker gives none","as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,radius of the partner circle,0.0,mm,-0.15,0.15,normal,0.0,,37.16,,half of motor_circle or flange_circle,"as cut, tightened in turns"
+Motor Plate: three countersunk M2.5 on circle 47.5,play of the thread,0.0,mm,0.01,0.097,uniform,-1.0,,34.23,,"ISO 965, 6H and 6g, M3, from memory, the same as in rail_guides.py","as cut, tightened in turns"
 Motor Plate: three countersunk M3 over the inserts of the Back Shell,hole 1 x,0.0,mm,-0.1,0.1,normal,0.45653,,2.67,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as printed
 Motor Plate: three countersunk M3 over the inserts of the Back Shell,partner 1 x,0.0,mm,-0.18,0.18,normal,-0.45203,,9.62,,print_pos and insert_pos together,as printed
 Motor Plate: three countersunk M3 over the inserts of the Back Shell,hole 1 y,0.0,mm,-0.1,0.1,normal,-0.06826,,0.46,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as printed
@@ -409,6 +491,76 @@ Hub: boss in the motor recess,boss in the motor recess,14.94,mm,-0.02,0.02,norma
 Hub: boss in the motor recess,recess 15.0,15.0,mm,-0.2,0.2,normal,1.0,,99.01,motor_recess_raw,our estimate: general class of the drawing,recess not measured
 Hub: boss in the motor recess,boss in the motor recess,14.94,mm,-0.02,0.02,normal,-1.0,,13.79,cnc_best,JLCCNC capabilities: up to +/-0.02,recess measured
 Hub: boss in the motor recess,recess 15.0,15.0,mm,-0.05,0.05,normal,1.0,,86.21,motor_recess_tuned,our estimate from a caliper inside a hole,recess measured
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 1 x,0.0,mm,-0.051,0.051,normal,0.0,,0.13,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 1 x,0.0,mm,-0.05,0.05,normal,0.0,,0.13,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 1 y,0.0,mm,-0.051,0.051,normal,0.0,,0.17,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 1 y,0.0,mm,-0.05,0.05,normal,0.0,,0.17,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 2 x,0.0,mm,-0.051,0.051,normal,0.0,,0.16,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 2 x,0.0,mm,-0.05,0.05,normal,0.0,,0.25,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 2 y,0.0,mm,-0.051,0.051,normal,0.0,,0.08,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 2 y,0.0,mm,-0.05,0.05,normal,0.0,,0.07,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 3 x,0.0,mm,-0.051,0.051,normal,0.0,,0.09,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 3 x,0.0,mm,-0.05,0.05,normal,0.0,,0.06,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 3 y,0.0,mm,-0.051,0.051,normal,0.0,,0.2,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 3 y,0.0,mm,-0.05,0.05,normal,0.0,,0.17,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",radius of the partner circle,0.0,mm,-0.1,0.1,normal,0.0,,26.62,,half of motor_circle or flange_circle,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",play of the thread,0.0,mm,0.01,0.097,uniform,-1.0,,54.44,,"ISO 965, 6H and 6g, M3, from memory, the same as in rail_guides.py",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place","play of boss or ring, each side",0.03,mm,-0.025,0.035,normal,0.0,,0.02,,our estimate: half of recess 15.0 less boss 14.94,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 1 x,0.0,mm,-0.051,0.051,normal,0.0,,0.13,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 1 x,0.0,mm,-0.05,0.05,normal,0.0,,0.13,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 1 y,0.0,mm,-0.051,0.051,normal,0.0,,0.17,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 1 y,0.0,mm,-0.05,0.05,normal,0.0,,0.17,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 2 x,0.0,mm,-0.051,0.051,normal,0.0,,0.16,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 2 x,0.0,mm,-0.05,0.05,normal,0.0,,0.25,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 2 y,0.0,mm,-0.051,0.051,normal,0.0,,0.08,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 2 y,0.0,mm,-0.05,0.05,normal,0.0,,0.07,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 3 x,0.0,mm,-0.051,0.051,normal,0.0,,0.09,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 3 x,0.0,mm,-0.05,0.05,normal,0.0,,0.06,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",hole 3 y,0.0,mm,-0.051,0.051,normal,0.0,,0.2,cnc_pos,Protolabs: features machined from the same side. JLCCNC publishes none,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",partner 3 y,0.0,mm,-0.05,0.05,normal,0.0,,0.17,,"our estimate: place of one hole on its circle, the maker gives none",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",radius of the partner circle,0.0,mm,-0.1,0.1,normal,0.0,,26.62,,half of motor_circle or flange_circle,as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place",play of the thread,0.0,mm,0.01,0.097,uniform,-1.0,,54.44,,"ISO 965, 6H and 6g, M3, from memory, the same as in rail_guides.py",as drawn
+"Hub: three countersunk holes 2.8 on circle 27, place","play of boss or ring, each side",0.03,mm,-0.025,0.035,normal,0.0,,0.02,,our estimate: half of recess 15.0 less boss 14.94,as drawn
+Hub: stem in the bore of the gear 12 H7,stem in the bore of the gear 12 H7,11.965,mm,-0.02,0.02,normal,-1.0,,83.16,,drawing 11.965 +/-0.02,as drawn
+Hub: stem in the bore of the gear 12 H7,bore 12 H7,12.0,mm,0.0,0.018,normal,1.0,,16.84,hole_h7_12,ISO 286 from Miki Pulley,as drawn
+Hub: stem in the bore of the gear 12 H7,stem in the bore of the gear 12 H7,11.965,mm,-0.02,0.02,normal,-1.0,,83.16,,drawing 11.965 +/-0.02,as drawn
+Hub: stem in the bore of the gear 12 H7,bore 12 H7,12.0,mm,0.0,0.018,normal,1.0,,16.84,hole_h7_12,ISO 286 from Miki Pulley,as drawn
+Hub: boss in the motor recess,boss in the motor recess,14.94,mm,-0.02,0.02,normal,-1.0,,0.99,cnc_best,JLCCNC capabilities: up to +/-0.02,recess not measured
+Hub: boss in the motor recess,recess 15.0,15.0,mm,-0.2,0.2,normal,1.0,,99.01,motor_recess_raw,our estimate: general class of the drawing,recess not measured
+Hub: boss in the motor recess,boss in the motor recess,14.94,mm,-0.02,0.02,normal,-1.0,,13.79,cnc_best,JLCCNC capabilities: up to +/-0.02,recess measured
+Hub: boss in the motor recess,recess 15.0,15.0,mm,-0.05,0.05,normal,1.0,,86.21,motor_recess_tuned,our estimate from a caliper inside a hole,recess measured
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 1 x,0.0,mm,-0.1,0.1,normal,0.0,,0.38,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 1 x,0.0,mm,-0.18,0.18,normal,0.0,,4.02,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 1 y,0.0,mm,-0.1,0.1,normal,0.0,,0.28,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 1 y,0.0,mm,-0.18,0.18,normal,0.0,,2.83,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 2 x,0.0,mm,-0.1,0.1,normal,0.0,,0.29,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 2 x,0.0,mm,-0.18,0.18,normal,0.0,,4.08,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 2 y,0.0,mm,-0.1,0.1,normal,0.0,,0.23,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 2 y,0.0,mm,-0.18,0.18,normal,0.0,,2.82,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 3 x,0.0,mm,-0.1,0.1,normal,0.0,,0.44,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 3 x,0.0,mm,-0.18,0.18,normal,0.0,,4.08,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 3 y,0.0,mm,-0.1,0.1,normal,0.0,,0.32,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 3 y,0.0,mm,-0.18,0.18,normal,0.0,,3.82,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 4 x,0.0,mm,-0.1,0.1,normal,0.0,,0.41,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 4 x,0.0,mm,-0.18,0.18,normal,0.0,,4.56,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 4 y,0.0,mm,-0.1,0.1,normal,0.0,,0.34,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place",as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 4 y,0.0,mm,-0.18,0.18,normal,0.0,,4.07,,print_pos and insert_pos together,as cut
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 1 x,0.0,mm,-0.1,0.1,normal,0.0,,0.38,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 1 x,0.0,mm,-0.18,0.18,normal,0.0,,4.02,,print_pos and insert_pos together,"as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 1 y,0.0,mm,-0.1,0.1,normal,0.0,,0.28,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 1 y,0.0,mm,-0.18,0.18,normal,0.0,,2.83,,print_pos and insert_pos together,"as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 2 x,0.0,mm,-0.1,0.1,normal,0.0,,0.29,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 2 x,0.0,mm,-0.18,0.18,normal,0.0,,4.08,,print_pos and insert_pos together,"as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 2 y,0.0,mm,-0.1,0.1,normal,0.0,,0.23,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 2 y,0.0,mm,-0.18,0.18,normal,0.0,,2.82,,print_pos and insert_pos together,"as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 3 x,0.0,mm,-0.1,0.1,normal,0.0,,0.44,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 3 x,0.0,mm,-0.18,0.18,normal,0.0,,4.08,,print_pos and insert_pos together,"as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 3 y,0.0,mm,-0.1,0.1,normal,0.0,,0.32,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 3 y,0.0,mm,-0.18,0.18,normal,0.0,,3.82,,print_pos and insert_pos together,"as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 4 x,0.0,mm,-0.1,0.1,normal,0.0,,0.41,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 4 x,0.0,mm,-0.18,0.18,normal,0.0,,4.56,,print_pos and insert_pos together,"as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,hole 4 y,0.0,mm,-0.1,0.1,normal,0.0,,0.34,laser_pos,"JLCCNC sheet metal: cutting +/-0.1, no own figure for the place","as cut, all four loose at first"
+Motor Plate: four holes 3.4 over the inserts of the Body,partner 4 y,0.0,mm,-0.18,0.18,normal,0.0,,4.07,,print_pos and insert_pos together,"as cut, all four loose at first"
 "Jaw: four countersinks of a block, place",hole 1 x,0.0,mm,-0.141,0.141,normal,0.0,,1.97,,cnc_pos_default: +/-0.2 between two holes is 0.141 for one,as drawn today
 "Jaw: four countersinks of a block, place",partner 1 x,0.0,mm,-0.05,0.05,normal,0.0,,0.01,,our estimate: the maker gives none,as drawn today
 "Jaw: four countersinks of a block, place",hole 1 y,0.0,mm,-0.141,0.141,normal,0.0,,3.29,,cnc_pos_default: +/-0.2 between two holes is 0.141 for one,as drawn today
@@ -567,6 +719,8 @@ Robot Plate: dowel hole 6 H7,dowel hole 6 H7,6.0,mm,0.0,0.012,normal,1.0,,64.0,h
 Robot Plate: dowel hole 6 H7,dowel 6 m6,6.0,mm,0.006,0.015,normal,-1.0,,36.0,dowel_m6_6,McMaster 98380A149. ISO 286 gives +0.004 to +0.012,as printed
 Robot Plate: dowel hole 6 H7,dowel hole 6 H7,6.0,mm,0.0,0.012,normal,1.0,,64.0,hole_h7_6,ISO 286 from Miki Pulley,after coupon
 Robot Plate: dowel hole 6 H7,dowel 6 m6,6.0,mm,0.006,0.015,normal,-1.0,,36.0,dowel_m6_6,McMaster 98380A149. ISO 286 gives +0.004 to +0.012,after coupon
+Motor Plate: flat,flat,0.0,mm,0.0,0.45,uniform,1.0,,100.0,sheet_flat_90_raw,Protolabs: 0.005 per mm,as cut
+Motor Plate: flat,flat,0.0,mm,0.0,0.1,uniform,1.0,,100.0,sheet_flat_90_tuned,our drawing: flat within 0.1,pressed flat by hand
 Motor Plate: flat,flat,0.0,mm,0.0,0.45,uniform,1.0,,100.0,sheet_flat_90_raw,Protolabs: 0.005 per mm,as cut
 Motor Plate: flat,flat,0.0,mm,0.0,0.1,uniform,1.0,,100.0,sheet_flat_90_tuned,our drawing: flat within 0.1,pressed flat by hand
 Motor Plate: flat,flat,0.0,mm,0.0,0.45,uniform,1.0,,100.0,sheet_flat_90_raw,Protolabs: 0.005 per mm,as cut

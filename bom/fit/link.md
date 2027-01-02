@@ -1,6 +1,6 @@
 # Fit check of OLGA Link
 
-Calculated and measured in the CAD. No real part was measured yet.
+CAD and design complete, initial prototyping underway. Everything here is calculated, or taken from the CAD and from datasheets, not from real parts.
 
 **Result: 120 joints checked. 80 fit, 38 are tight, 2 are wrong.** No part has to be thrown away. One wrong joint needs a small cut in a rubber strip, the other one shorter screws on an older UR5.
 

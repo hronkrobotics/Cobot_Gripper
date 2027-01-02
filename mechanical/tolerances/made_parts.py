@@ -1,7 +1,8 @@
-"""made_parts.py: every own part of both hands on its own, feature by feature, against the way it is made.
+"""made_parts.py: every own part of the three hands on its own, feature by feature, against the way it is made.
 
     python made_parts.py            writes made_parts.csv, results/made_parts*.csv, three pictures and made_parts.md
 Dimensions are read from the CAD scripts when the program runs, with file and line. Limits: process.json. No CAD program is needed.
+Sizes that changed because of this work count twice: with the value before (changed_sizes.py, for OLGA Iris `changed` below) and with the one that the CAD has now.
 Everything is calculated, nothing is measured yet. An error is real size minus drawn size."""
 import os
 import re
@@ -36,6 +37,12 @@ def cad(file, pattern, old, k=1.0, add=0.0):
         return k * old + add, f'{file}, line not found, size of the first run'
     v = before(file, float(m[1]), old)                                          # the pages compare the size before the change with the one after it
     return round(k * v + add, 4), f'{file}:{_text[file].count(chr(10), 0, m.start(1)) + 1}'
+
+
+def changed(file, pattern, old, k=1.0, add=0.0):
+    """a size of OLGA Iris that was changed on 2 January 2027: (value before, 'file:line') and the value in the CAD now"""
+    now, where = cad(file, pattern, old, k, add)
+    return (round(k * old + add, 4), where), now
 
 
 def layers(h, step=.2):
@@ -172,9 +179,10 @@ ring_of = lambda r, *angles: [(r * np.cos(np.radians(a)), r * np.sin(np.radians(
 THREAD = (.010, .097, 'uniform', 'ISO 965, 6H and 6g, M3, from memory, the same as in rail_guides.py')
 CONE = 'a cone holds the screw in the middle: only the thread gives way, and the head may stand 0.1 higher on one side'
 shrink = lambda length: ('shrinkage', 'scale', dict(length=length))
-L, R, B = 'Link', 'Rail', 'both'
+L, R, B, I = 'Link', 'Rail', 'both', 'Iris'                                # both = a part that hands share
 AF, KN, FL = 'link/params.py', 'link/parts_arm.py', 'common/olga_shared.py'
 LB, LP, RB, RP, RD = 'link/parts_body.py', 'link/params_body.py', 'rail/params_body.py', 'rail/params.py', 'rail/parts_drive.py'
+IP, IB, IC = 'iris/params.py', 'iris/params_body.py', 'iris/parts_body.py'
 INSERT = [('insert, outside 4.70', 4.70, (-.05, .05, 'normal', OURS + 'no limits on the maker page'), 1)]
 MELT = 'plastic that melts away, 0.5 to 0.9 (bom/fit)'
 
@@ -266,6 +274,38 @@ _rub = round(cad(RP, r'END_IN = ([\d.]+)', 75.5)[0] - cad(RP, r'END_PAD = ([\d.]
 row(R, 'Stop Closed', 'thickness', (_rub, cad(RP, r'END_PAD = ([\d.]+)', 2.2)[1]), f'TPU, height, {_rub / .2:.0f} layers', 'print_height_tuned', (), (_rub - .15, _rub + .15), 'the pads must meet before the jaw meets the rubber: 0.8 of air when they touch', real=layers(_rub), pieces=1, do='Measure it. If the closed pads do not hold a strip of paper, sand it, not below 1.9.')
 row(R, 'Stop Open', 'thickness', (1.5575, cad(RP, r'STROKE / 2 \+ (0\.3)', .3)[1]), 'TPU, height, 7.8 layers', 'print_height_tuned', (), (1.3, 1.9), 'the firmware learns the real end', real=layers(1.5575))
 
+# ---- printed, OLGA Iris. Sums over several parts and how often one hand needs work: iris_drive.py, iris_fits.py
+RING25, RING15 = (-.010, 0, 'normal', 'JTEKT table 7-3, class 0, 18 to 30'), (-.008, 0, 'normal', 'JTEKT table 7-3, class 0, 10 to 18')
+RING37, RING24 = (-.011, 0, 'normal', 'JTEKT table 7-3, class 0, 30 to 50'), (-.009, 0, 'normal', 'JTEKT table 7-3, class 0, 18 to 30')
+HEX10 = ('steel core, 10 across flats', 10.0, (-.22, 0, 'normal', 'ISO 4032, class A: 9.78 to 10.00'), -1)
+WAS, NOW = changed(IP, r'NECK = \([\d.]+, ([\d.]+)\)', 12.475, 2)
+row(I, 'Arm', 'neck in the 6805 bearing', WAS, 'upright cylinder', 'xy', [('bearing 6805, inside 25', 25.0, RING25, 1)], (0, .15), 'goes into the bearing by hand and does not rattle', sign=-1, pieces=3,
+    new=(NOW, None), level='should', change=f'neck {NOW:.2f}', do='Sand the neck until it slides into its bearing by hand.')
+row(I, 'Arm', 'ribs in the grooves of the sector', cad(IP, r'KEY = dict\(w=([\d.]+)', 5.0), 'upright walls, 2 high', 'xy', [('groove of the sector, 5.2', 5.2, 'slot_open', 1)], (.02, .35), 'goes in by hand and hardly turns', sign=-1, pieces=3,
+    do='Scrape the sides of the ribs until the arm drops onto its sector.')
+row(I, 'Arm and Sector', 'hexagon pocket for the steel core of a pivot', cad(IP, r'CORE = dict\(af=([\d.]+)', 10.0, 1, .1), 'upright pocket', 'slot', [HEX10], (0, .35), 'goes in by hand and does not rattle', pieces=6, do='File the flats of the pocket if the steel does not go in.')
+row(I, 'Arm', 'socket for the steel core of a finger', cad(IP, r'CORE = dict\(af=([\d.]+)', 10.0, 1, .1), 'upright pocket', 'slot', [HEX10], (0, .50), 'goes in by hand, the epoxy fills the rest, as for the M4 sleeves of OLGA Link', pieces=3, do='Try the steel dry. File the flats of the socket until it goes in by hand, with room for the glue.')
+WAS, NOW = changed(IP, r'SHAFT = \([\d.]+, ([\d.]+)', 7.49, 2)
+row(I, 'Sector', 'lower end in the 6802 bearing', WAS, 'upright cylinder', 'xy', [('bearing 6802, inside 15', 15.0, RING15, 1)], (0, .15), 'goes into the bearing by hand and does not rattle', sign=-1, pieces=3,
+    new=(NOW, None), level='should', change=f'lower end {NOW:.2f}', do='Sand the end until the bearing slides on without force.')
+row(I, 'Sector', 'groove for the upper leg of the spring', cad(IP, r'LEG_W, LEG_REACH = ([\d.]+)', 2.5), 'open slot', 'slot_open', [('wire 1.93', 1.93, (-.03, .03, 'normal', OURS + 'the shop gives none'), -1)], (.10, .90), 'the leg drops in', pieces=3)
+row(I, 'Sector and Body', 'hole for the drill that holds a wound spring', cad(IP, r'ZERO = dict\(phi=[\d.]+, d=([\d.]+)', 3.2), 'upright hole, then a 3.2 drill by hand', 'drill_up', [('drill 3.0', 3.0, (-.014, 0, 'normal', 'DIN 338, h8'), -1)], (.05, .60), 'goes in by hand, also under the load of the spring', pieces=6,
+    states=('not drilled', 'drilled with 3.2'), do='Turn a 3.2 drill through by hand, in the body and in each sector.')
+WAS, NOW = changed(IB, r'HOUSING_R, TOP_SEAT = [\d.]+, ([\d.]+)', 18.55, 2)
+row(I, 'Crown', 'seat of the 6805 bearing', WAS, 'upright hole', 'hole', [('bearing 6805, outside 37', 37.0, RING37, -1)], (.02, .15), 'film of epoxy', pieces=3,
+    new=(NOW, None), level='should', change=f'seat {NOW:.2f}', do='Try each bearing dry before the glue. Sand the seat if it sticks.')
+WAS, NOW = changed(IB, r'LOW_SEAT = ([\d.]+)', 12.05, 2)
+row(I, 'Body', 'seat of the 6802 bearing', WAS, 'upright hole', 'hole', [('bearing 6802, outside 24', 24.0, RING24, -1)], (.02, .20), 'the wave washer must push the bearing up, and more air is play at the fingertip', pieces=3,
+    new=(NOW, None), level='should', change=f'seat {NOW:.2f}', do='The bearing must spring back when it is pushed down. Sand the seat if it sticks.')
+row(I, 'Body', 'holes for the three long M4 inserts', cad(IC, r'\(2\.8, zi - zl - \.6\), \(([\d.]+), zi\)', 2.8, 2), 'upright hole', 'hole', [('insert, outside 6.30', 6.30, (-.05, .05, 'normal', OURS + 'no limits on the maker page'), 1)], (.5, .95), MELT, sign=-1, pieces=3)
+row(I, 'Body', 'holes for the four M3 inserts of the motor plate', cad(IC, r'circle\(\*_polar\(r, a\), ([\d.]+)\) for r, a in D\.MP_EARS', 2.0, 2), 'upright hole', 'hole_small', INSERT, (.5, .95), MELT, sign=-1, pieces=4)
+row(I, 'Body', 'holes for the M2 screws of the board', cad(IC, r"BOARD_HOLES\], '\+z', ([\d.]+), 6\.2", 1.7), 'upright hole, then a 1.7 drill by hand', 'drill_up', (), (1.60, 1.85), 'thread forming M2: 1.6 or more, else the post splits', pieces=4, states=('not drilled', 'drilled with 1.7'),
+    do='Turn a 1.7 drill through by hand, 6 deep, before the first screw.')
+row(I, 'Stop Pad', 'neck in the slot of the crown', cad(IB, r'stem=\(([\d.]+)', 2.4), 'TPU, upright', 'tpu_all', [('slot 2.6', 2.6, 'slot', 1)], (-.30, .70), 'slides in, soft part', sign=-1, pieces=3, do='Trim it with a knife if it is too thick.')
+WAS, NOW = changed(IP, r'SLEEVE = dict\(tight=([\d.]+)', .2, -1, 10.0)
+row(I, 'Finger Sleeve', 'hexagon hole on the steel core, stretched by', WAS, 'TPU, upright', 'tpu_all', [('steel core, 10 across flats', 10.0, HEX10[2], 1)], (.05, .60), 'below 0.05 the sleeve comes off with the part, above 0.60 nobody can push it on', sign=-1, pieces=3,
+    new=(NOW, None), level='should', change=f'hole {NOW:.1f} across flats', do='Pull at each sleeve. One that turns or comes off by hand is printed again with a smaller hole.')
+
 # ---- bench tools
 row(L, 'Cam Trial (tool)', 'boss in the motor recess 15.0', (14.9, cad('link/parts_drive.py', r'circle\(0, P\.MZ, (7\.\d+)\)', 7.45)[1]), 'upright cylinder', 'xy', [('recess of the motor', 15.0, ('motor_recess_raw', 'motor_recess_tuned'), 1)], (0, .25), 'drops in', sign=-1, do='Sand the boss until it drops in without force.')
 row(L, 'Cam Trial (tool)', 'groove for the roller', cad(AF, r'TRIAL_W = ([\d.]+)', 13.3), 'closed pocket', 'slot', [('roller 695', 13.0, 'bearing_od', -1)], (.05, .45), 'the roller runs through', do='Sand the walls where the roller sticks.')
@@ -282,7 +322,7 @@ BOSS = dict(Cam=(.05, (-.025, .05, 'normal', OURS + 'half of recess 15.0 less bo
 for hand, part, ang in ((L, 'Cam Disc', (54, 174, 294)), (R, 'Hub', (55, 175, 295))):
     row(hand, part, 'three countersunk holes 2.8 on circle 27, place', (0, 'drawing, no mark for the place'), 'milled, worst of the three screws after the part has moved and turned', need=(None, .10), why=CONE, states=SHOP,
         make=pattern(ring_of(13.5, *ang), ('cnc_pos_default', 'cnc_pos'), MOTOR, .1, THREAD, BOSS[part.split()[0]]), do='Start all three screws by hand before one is tight.', change='position dia 0.1 to the boss')
-for hand in (L, R):
+for hand in (L, R, I):
     row(hand, 'Motor Plate', 'three countersunk M2.5 on circle 47.5', (0, 'drawing'), 'laser cut, worst of the three screws', need=(None, .10), why=CONE, states=('as cut', 'as cut, tightened in turns'),
         make=pattern(ring_of(23.75, 15, 135, 255), LASER, MOTOR, .15, THREAD), do='Put all three M2.5 in loose, then tighten them in turns. Cut the countersinks no deeper than drawn.')
 row(L, 'Motor Plate', 'three countersunk M3 over the inserts of the Back Shell', (0, AF), 'laser cut over inserts in a print, worst of the three screws', need=(None, .20), why='the cone, and an insert in plastic gives way about 0.1 (our estimate)',
@@ -295,6 +335,14 @@ row(L, 'Lever Plate', 'hole for the 8 mm pin', (8.0, cad('link/table.py', r"tol=
 row(L, 'Lever Plate', 'hole for the 5 mm pin', (5.0, 'link/table.py'), 'milled, reamed or masked', ((0, .04, 'normal', LEV[0]), (.01, .05, 'normal', LEV[1])), P5, (.01, .10), 'Loctite 638', pieces=2, states=SHOP, change='+0.01/+0.05')
 row(R, 'Hub', 'stem in the bore of the gear 12 H7', (cad('rail/params.py', r'stem=([\d.]+)', 5.9825, 2)[0], cad('rail/params.py', r'stem=([\d.]+)', 5.9825)[1]), 'turned', ((-.025, .015, 'normal', 'drawing 11.95 to 11.98 is a band of 0.03. JLCCNC promises +/-0.02 at best'), (-.025, .015, 'normal', 'drawing 11.94 to 11.98')), [('bore 12 H7', 12.0, 'hole_h7_12', 1)], (.01, .12), 'Loctite 638', sign=-1, states=SHOP, change='11.96 +/-0.02')
 row(R, 'Hub', 'boss in the motor recess', (14.94, cad('rail/params.py', r'boss=\(([\d.]+)', 7.47)[1]), 'turned, no coating', 'cnc_best', [('recess 15.0', 15.0, ('motor_recess_raw', 'motor_recess_tuned'), 1)], (.01, .12), 'drops in, true to the axis', sign=-1, states=('recess not measured', 'recess measured'), do='Measure the recess first, then order the boss 0.06 smaller.')
+AS = ('as drawn', 'as drawn')
+row(I, 'Hub', 'three countersunk holes 2.8 on circle 27, place', (0, 'iris/gdt_metal.py, position 0.1'), 'milled, worst of the three screws after the part has moved and turned', need=(None, .10), why=CONE, states=AS,
+    make=pattern(ring_of(13.5, 55, 175, 295), 'cnc_pos', MOTOR, .1, THREAD, BOSS['Hub']), do='Start all three screws by hand before one is tight.')
+row(I, 'Hub', 'stem in the bore of the gear 12 H7', cad(IP, r'stem=([\d.]+)', 5.9825, 2), 'turned', (-.02, .02, 'normal', 'drawing 11.965 +/-0.02'), [('bore 12 H7', 12.0, 'hole_h7_12', 1)], (.01, .12), 'Loctite 638', sign=-1, states=AS)
+row(I, 'Hub', 'boss in the motor recess', cad(IP, r'HUB = dict\(boss=\(([\d.]+)', 7.47, 2), 'turned, no coating', 'cnc_best', [('recess 15.0', 15.0, ('motor_recess_raw', 'motor_recess_tuned'), 1)], (.01, .12), 'drops in, true to the axis', sign=-1, states=('recess not measured', 'recess measured'),
+    do='Measure the recess first, then order the boss 0.06 smaller.')
+row(I, 'Motor Plate', 'four holes 3.4 over the inserts of the Body', (0, IP), 'laser cut over inserts in a print, worst of the four screws', need=(None, .23), why='M3 in 3.4: 0.23 to each side', states=('as cut', 'as cut, all four loose at first'),
+    make=pattern(ring_of(30.0, 30, 150, 231, 309), LASER, (-.18, .18, 'normal', 'print_pos and insert_pos together')), do='Put all four M3 in loose, open and close the hand five times, then tighten them in turns.')
 PAIR02 = (-.141, .141, 'normal', 'cnc_pos_default: +/-0.2 between two holes is 0.141 for one')
 row(R, 'Jaw', 'four countersinks of a block, place', (0, 'rail/table.py, no mark for the place'), 'milled, worst of the four screws', need=(None, .10), why=CONE, pieces=4, states=SHOP,
     make=pattern([(5, 7.5), (5, -7.5), (-5, 7.5), (-5, -7.5)], (PAIR02, 'cnc_pos'), (-.05, .05, 'normal', OURS + 'the maker gives none'), 0, THREAD), do='Put all eight screws in loose, then tighten.', change='position dia 0.1 inside each group of four')
@@ -306,9 +354,10 @@ row(B, 'UR Adapter', 'six holes 9.0 for the M8', (0, FL), 'milled, worst of the 
     make=pattern(ring_of(40, 30, 90, 150, 210, 270, 330), ((-.3, .3, 'normal', 'cnc_m_120'), 'cnc_pos'), (-.05, .05, 'normal', OURS + 'one hole of the robot'), .05, None, (.10, (-.05, .05, 'normal', 'half of the play of the ring'))))
 row(B, 'UR Adapter', 'slot 8.08 for the 8 mm dowel', (8.08, FL), 'milled +0.05/0', (0, .05, 'normal', 'drawing ur_adapter.pdf'), [('dowel 8 m6 of the robot', 8.0, (.006, .015, 'normal', 'ISO 286, m6'), -1)], (.03, .15), 'slides on, hardly turns', states=SHOP)
 row(B, 'Robot Plate', 'dowel hole, distance from the middle 25.0', (0, cad(FL, r'DOWEL_X = ([\d.]+)', 25)[1]), 'milled', ('cnc_pos_default', 'cnc_pos'), [('dowel hole of the robot, 25.0', 0, (-.05, .05, 'normal', 'half of flange_circle, UR drawing'), -1)], (-.15, .15), 'the ring has 0.15 of play to each side, more would press the pin', states=SHOP, change='25.00 +/-0.05 from the middle of 31.6', do='Try plate, ring and pin on the robot without screws.')
-row(B, 'Robot Plate', 'dowel hole 6 H7', (6.0, cad(FL, r'tol=\{(6\.0): .H7., 31\.6: .\+0\.1/0.\},\n', 6.0)[1]), 'reamed', 'hole_h7_6', [('dowel 6 m6', 6.0, 'dowel_m6_6', -1)], (-.016, .01), 'light press, the pin stays in the plate', do='Published: JLCCNC names no H7. When the pin is loose, one drop of Loctite 638.')
+row(B, 'Robot Plate', 'dowel hole 6 H7', (6.0, cad(FL, r'tol=\{(6\.0): .H7., 31\.6: .\+0\.1/0., 11\.0: ', 6.0)[1]), 'reamed', 'hole_h7_6', [('dowel 6 m6', 6.0, 'dowel_m6_6', -1)], (-.016, .01), 'light press, the pin stays in the plate', do='Published: JLCCNC names no H7. When the pin is loose, one drop of Loctite 638.')
 row(L, 'Motor Plate', 'flat', (0, 'link/table.py'), 'laser cut sheet 3.0', ('sheet_flat_90_raw', 'sheet_flat_90_tuned'), (), (None, .11), 'flat on the ring of the motor', states=('as cut', 'pressed flat by hand'), do='Lay it on glass, a strip of paper (0.1) must not go under. Bend it flat in a vise with wood.')
 row(R, 'Motor Plate', 'flat', (0, 'rail/table.py'), 'laser cut sheet 3.0', ('sheet_flat_90_raw', 'sheet_flat_90_tuned'), (), (None, .11), 'flat on the ring of the motor', states=('as cut', 'pressed flat by hand'), do='The same.')
+row(I, 'Motor Plate', 'flat', (0, 'iris/table.py'), 'laser cut sheet 3.0', ('sheet_flat_90_raw', 'sheet_flat_90_tuned'), (), (None, .11), 'flat on the ring of the motor', states=('as cut', 'pressed flat by hand'), do='The same.')
 row(R, 'Deck', 'flat', (0, 'rail/table.py'), 'laser cut sheet 1.5, 156 long', ('sheet_flat_156', (0, .3, 'uniform', OURS + 'bent by hand until a ruler shows less than 0.3')), (), (None, .35), '0.5 of air over the springs', states=('as cut', 'bent by hand'), do='Bend it by hand until a ruler shows less than 0.3.')
 
 
@@ -319,7 +368,7 @@ def share(p):
 
 def verdict(f, r):
     if f['level'] in ('must', 'should'):
-        return 'change needed'
+        return 'changed in the CAD'
     metal = f['states'] == SHOP
     if r[1].outside <= .3 and (metal or r[0].outside <= .3 or not f['do']):
         return 'mark on the drawing' if metal and f['change'] and r[0].outside > .3 else 'fine'
@@ -372,7 +421,7 @@ def main():
     page(A, table)
     for q in MISSING:
         print('NOT FOUND in the CAD, old size used:', q)
-    print(f'{len(F)} features,', sum(x['verdict'] == 'change needed' for x in table), 'changes needed')
+    print(f'{len(F)} features,', sum(x['verdict'] == 'changed in the CAD' for x in table), 'sizes were changed in the CAD')
     return A
 
 
@@ -381,30 +430,30 @@ def pictures(A):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    INK, MUTED, GRID, C1, C2, C3, BAND = '#1f1f1e', '#6b6a66', '#e4e3df', '#eb6834', '#2a78d6', '#1baa79', '#eef1f4'
+    INK, MUTED, GRID, C1, C2, BAND = '#1f1f1e', '#6b6a66', '#e4e3df', '#eb6834', '#2a78d6', '#eef1f4'
     plt.rcParams.update({'font.size': 9, 'font.family': 'DejaVu Sans', 'text.color': INK, 'axes.edgecolor': GRID, 'axes.labelcolor': MUTED, 'xtick.color': MUTED, 'ytick.color': INK, 'svg.fonttype': 'none'})
-    # 1: share outside, the 24 worst
-    q = [(f, r, k) for f, r, z, k, k0 in A if max(r[0].outside, r[1].outside) > 2]
-    q.sort(key=lambda x: (x[1][1].outside, x[1][0].outside))
-    q = q[-26:]
-    fig, ax = plt.subplots(figsize=(10.5, .33 * len(q) + 1.5))
-    for i, (f, r, k) in enumerate(q):
-        ax.plot([r[1].outside, r[0].outside], [i, i], color=GRID, lw=2, zorder=1)
-        ax.scatter(r[0].outside, i, s=46, color=C1, zorder=3, edgecolor='white', lw=1.2)
-        ax.scatter(r[1].outside, i, s=46, color=C2, zorder=4, edgecolor='white', lw=1.2, marker='s')
-        if k:
-            ax.scatter(k.outside, i, s=60, color=C3, zorder=5, edgecolor='white', lw=1.2, marker='D')
-    ax.set_yticks(range(len(q)), [f"{f['part']}: {f['name']}" for f, _, _ in q], fontsize=8)
-    ax.set_xlim(-2, 102); ax.set_xlabel('percent of the pieces outside of what the fit needs (calculated)')
-    ax.grid(axis='x', color=GRID, lw=.8); ax.set_axisbelow(True)
-    for a, m, c in (('as printed, or as drawn today', 'o', C1), ('after the coupon, the drill, or the new mark', 's', C2), ('after our CAD change', 'D', C3)):
-        ax.scatter([], [], marker=m, color=c, s=46, label=a)
-    ax.legend(loc='upper center', bbox_to_anchor=(.3, 1 + 1.0 / len(q) + .03), ncol=3, frameon=False, fontsize=8)
-    for s in ('top', 'right', 'left'):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(length=0)
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, 'made_parts_share.png'), dpi=130); plt.close(fig)
-    # 2: the four changes, before and after
+    # 1: how many pieces of 100 miss their need, two bars for each size as the CAD has it now, the worst ones after the coupon on top
+    q = sorted(((f, r) for f, r in ((f, (k0, k) if k else r) for f, r, z, k, k0 in A) if r[1].outside > 5), key=lambda x: -x[1][1].outside)
+    hi = .52 * len(q) + 1.75
+    fig = plt.figure(figsize=(9, hi), facecolor='white')
+    fig.text(.03, 1 - .30 / hi, f'{len(A) - len(q)} of {len(A)} sizes come out right after the print coupon, these {len(q)} often do not', fontsize=14, fontweight='bold', va='center')
+    fig.text(.03, 1 - .60 / hi, 'Of 100 pieces so many miss the size that their fit needs (shown from 5 up). They need sandpaper or a file.', fontsize=11, color=MUTED, va='center')
+    fig.text(.03, 1 - .84 / hi, 'With the sizes that are in the CAD now. Calculated, nothing is measured.', fontsize=11, color=MUTED, va='center')
+    for x, t, c in ((.47, 'straight from the printer', '#c4c4c4'), (.74, 'after the print coupon', C2)):
+        fig.text(x, 1 - 1.22 / hi, '\u25a0', fontsize=13, color=c, va='center')
+        fig.text(x + .022, 1 - 1.22 / hi, t, fontsize=11, va='center')
+    ax = fig.add_axes([.47, .10 / hi, .50, 1 - 1.50 / hi])
+    for i, (f, r) in enumerate(q):
+        for j, c in enumerate(('#c4c4c4', C2)):
+            v, y = r[j].outside, -i + .18 - .36 * j
+            ax.barh(y, v, .32, color=c)
+            ax.text(v + 1.2, y, share(v), va='center', fontsize=10)
+        ax.text(-2.5, -i + .17, f['name'].split(',')[0] if len(f['name']) > 40 else f['name'], ha='right', va='center', fontsize=10.5)
+        ax.text(-2.5, -i - .19, ('OLGA ' + f['hand'] if f['hand'] != B else 'shared') + ', ' + f['part'], ha='right', va='center', fontsize=9, color=MUTED)
+    ax.set_xlim(0, 112), ax.set_ylim(-len(q) + .45, .55)
+    ax.axis('off')
+    fig.savefig(os.path.join(OUT, 'made_parts_share.png'), dpi=130); plt.close(fig)
+    # 2: the changes, before and after
     ch = [(f, r, k) for f, r, z, k, k0 in A if k and f['level'] in ('must', 'should')]
     fig, axs = plt.subplots((len(ch) + 1) // 2, 2, figsize=(10, 2.9 * ((len(ch) + 1) // 2)))
     for ax, (f, r, k) in zip(axs.flat, ch):
@@ -413,7 +462,7 @@ def pictures(A):
         b = np.linspace(lo - .12 * w, hi + .12 * w, 90)
         a0, a1 = max(-9 if f['need'][0] is None else f['need'][0], b[0]), min(9 if f['need'][1] is None else f['need'][1], b[-1])
         ax.axvspan(a0, a1, color=BAND, zorder=0)
-        for res, c, n in ((r[1], C1, 'today'), (k, C2, 'after the change')):
+        for res, c, n in ((r[1], C1, 'old size'), (k, C2, 'new size')):
             h, _ = np.histogram(res.values, b)
             h = 100 * h / res.samples
             ax.plot((b[1:] + b[:-1]) / 2, h, color=c, lw=2, label=f'{n}: {share(res.outside)} % outside')
@@ -433,28 +482,36 @@ def page(A, table):
     T = []
     w = T.append
     w('# Every made part on its own\n')
-    w('> **Status: calculated.** Nothing here is measured on our parts yet.\n')
+    w('> **Status: CAD and design complete, initial prototyping underway.** Everything on this page is calculated, nothing here is measured on our parts.\n')
     w('This page looks at each part that we print or order, feature by feature. Can the way it is made give the size that the fit needs? The limits come from [process.json](process.json), the dimensions from the CAD scripts. '
       'The page is written by [made_parts.py](made_parts.py), so every number in it comes from that calculation. The table with all sizes is [made_parts.csv](made_parts.csv). What we decided from all pages: [README.md](README.md).\n')
-    n = {v: sum(x['verdict'] == v for x in table) for v in ('fine', 'fine with a check while building', 'mark on the drawing', 'change needed')}
-    w(f'{len(table)} features: {n["fine"]} are fine, {n["fine with a check while building"]} are fine with a check while building, {n["mark on the drawing"]} need a mark on a metal drawing, {n["change needed"]} need a small change of the CAD.\n')
+    n = {v: sum(x['verdict'] == v for x in table) for v in ('fine', 'fine with a check while building', 'mark on the drawing', 'changed in the CAD')}
+    w(f'{len(table)} features: {n["fine"]} are fine, {n["fine with a check while building"]} are fine with a check while building, {n["mark on the drawing"]} need the mark on their metal drawing, and {n["changed in the CAD"]} got a new size because of this page. The CAD has all the new sizes. The tables show both: state 1 and state 2 are calculated with the old size, and the last column says what the new one gives.\n')
     w('## What matters most\n')
     f, r, z, k, _ = find('Knuckle', 'height')
-    w(f'1. **Knuckle Seat, height 26.5.** That is 132.5 layers. Our slicer goes up: a test with our own settings gives {f["real"]:.1f}. Then {share(r[1].outside)} of 100 places (four in a hand) are too tight. With 26.4, 132 full layers, it is {share(k.outside)}. Another slicer may round down, 26.4 is right for both.')
+    w(f'1. The Knuckle Seat was 26.5 high, that is 132.5 layers. Our slicer goes up: a test with our own settings gave {f["real"]:.1f}. Then {share(r[1].outside)} of 100 places (four in a hand) are too tight. With 26.4, 132 full layers, it is {share(k.outside)}. Another slicer may round down, 26.4 is right for both.')
     f, r, z, k, _ = find('Inner Arm', 'six-sided')
-    w(f'2. **Pockets for the steel sleeves.** They print lying down, no slicer setting corrects that. Floor and roof are whole layers, 7.4 apart, the slanted sides are only 7.25 apart and have steps. {share(r[1].outside)} of 100 sleeves do not go in, up to {share(hand_share(r[1].outside, 6))} of 100 hands need a file. With 7.35 it is {share(k.outside)} of 100 sleeves. That makes only the slanted sides wider: floor and roof stay where they are, we looked at the machine file of both.')
+    w(f'2. The pockets for the steel sleeves of OLGA Link print lying down, no slicer setting corrects that. Floor and roof are whole layers, 7.4 apart, the slanted sides were only 7.25 apart and have steps. {share(r[1].outside)} of 100 sleeves did not go in, up to {share(hand_share(r[1].outside, 6))} of 100 hands needed a file. With 7.35 it is {share(k.outside)} of 100 sleeves. That makes only the slanted sides wider: floor and roof stay where they are, we looked at the machine file of both.')
     f, r, z, k, _ = find('Shells', 'Foot Strip')
-    w(f'3. **Foot Strips.** The sheet may be 0.15 thicker than drawn, the pocket leaves 0.05 for it and the glue. {share(r[1].outside)} of 100 strips stand out. With a pocket 3.15 deep it is {share(k.outside)}. All four strips come from one sheet, so usually all four are too thick or none. [body_foot.md](body_foot.md) allows 0.05 to stand out and has the same change.')
+    w(f'3. The sheet of the Foot Strips may be 0.15 thicker than drawn, and the pocket left 0.05 for that and the glue. {share(r[1].outside)} of 100 strips stood out. With a pocket 3.15 deep it is {share(k.outside)}. All four strips come from one sheet, so usually all four are too thick or none. [body_foot.md](body_foot.md) allows 0.05 to stand out and has the same change.')
     f, r, z, k, _ = find('Rear Door', 'lug')
-    w(f'4. **Insert holes in the lugs of the rear door.** They lie, but are drawn 4.0 like upright ones. {share(r[1].outside)} of 100 melt more plastic than the thin lug should take. With 4.1 it is {share(k.outside)}.')
+    w(f'4. The insert holes in the lugs of the rear door lie in the print, but were drawn 4.0 like upright ones. {share(r[1].outside)} of 100 melted more plastic than the thin lug should take. With 4.1 it is {share(k.outside)}.')
     f, r, z, k, _ = find('Inner Arm', 'bed of the lever')
-    w(f'5. **Bed of the lever plate.** The plate touches its side wall in {share(r[1].outside)} of 100 arms. With the wall 0.15 lower, on a full layer, it is {share(k.outside)}.')
+    w(f'5. The lever plate touched the side wall of its bed in {share(r[1].outside)} of 100 arms. With the wall 0.15 lower, on a full layer, it is {share(k.outside)}.')
     f, r, *_ = find('Cam Disc', 'three countersunk')
     h = find('Hub', 'three countersunk')[1]
-    w(f'6. **Two metal parts have no mark for the place of their three motor screws** (Cam Disc, Hub). By the general rule of the shop {share(r[0].outside)} of 100 cams and {share(h[0].outside)} of 100 hubs have a screw that does not sit right. With a mark of dia 0.1 it is {share(r[1].outside)} and {share(h[1].outside)}. Protolabs, another shop, publishes +/-0.05 for holes cut from one side. JLCCNC publishes no figure for the place, so write the mark on the drawing and ask before you pay.')
+    w(f'6. Cam Disc and Hub have a mark of dia 0.1 on their drawings for the place of their three motor screws. Without it the general rule of the shop counts, and {share(r[0].outside)} of 100 cams and {share(h[0].outside)} of 100 hubs have a screw that does not sit right. With the mark it is {share(r[1].outside)} and {share(h[1].outside)}. So send the drawing with the 3D file. Protolabs, another shop, publishes +/-0.05 for holes cut from one side. JLCCNC publishes no figure for the place, so ask before you pay.')
     f, r, *_ = find('Jaw', 'four countersinks')
-    w(f'7. **Countersinks of the Jaw** for the rail blocks. The same: {share(r[0].outside)} of 100 groups are too far off without a mark, {share(r[1].outside)} with one.\n')
+    w(f'7. The countersinks of the Jaw for the rail blocks have the same mark. Without it {share(r[0].outside)} of 100 groups are too far off, with it {share(r[1].outside)}.')
+    f, r, z, k, _ = find('Sector', 'lower end')
+    w(f'8. The lower end of the sector of OLGA Iris was only 0.02 thinner than the ring of its bearing. {share(r[1].outside)} of 100 did not fit, nearly all of them were too thick, and up to {share(hand_share(r[1].outside, 3))} of 100 hands needed sandpaper. With {f["new"][0]:.2f} it is {share(k.outside)} of 100 ends and up to {share(hand_share(k.outside, 3))} of 100 hands.')
+    f, r, z, k, _ = find('Finger Sleeve', 'hexagon hole')
+    w(f'9. The soft sleeve of OLGA Iris sits on a steel core that is up to 0.22 thinner than its name, and TPU comes out up to 0.3 off. The sleeve was stretched by 0.2 only, so {share(r[1].outside)} of 100 sat loose, and nobody can correct that by hand. With a hole of {f["new"][0]:.1f} it is {share(k.outside)}.')
+    o = [find(a, b) for a, b in (('Crown', 'seat'), ('Body', 'seat of the 6802'), ('Arm', 'neck in'))]
+    old, new = [x[1][1].outside for x in o], [x[3].outside for x in o]
+    w(f'10. The two bearing seats and the neck of the arm of OLGA Iris got 0.02 to 0.04 more air. {share(min(old))} to {share(max(old))} of 100 missed their need after the coupon, now it is {share(min(new))} to {share(max(new))}. Sandpaper corrects the rest, see [iris_fits.md](iris_fits.md).\n')
     w('![Share of the pieces outside, for the worst features](results/made_parts_share.png)\n')
+    w('The next picture shows the sizes that were changed, with the old and the new size.\n')
     w('![The changes, before and after](results/made_parts_changes.png)\n')
     w('## How the prints lie\n')
     w('- **Heights are whole layers of 0.2.** We sliced eight parts with our own settings and read the heights in the machine file. A height exactly in the middle of a layer went up (Knuckle 26.5 to 26.6, cheek of the shells 6.5 to 6.6), only the Rear Door went down (2.7 to 2.6). So avoid such heights where a fit depends on them.')
@@ -463,7 +520,7 @@ def page(A, table):
     w('- **Elephant foot.** Three fits open on the bed: the insert hole of the Spring Plug (the insert melts the edge away), and the pin holes and the key slot of the Knuckle Seat. Drill the pin holes and cut the ridge of the first layer out of the slot with a knife. Ring, door and shells have a chamfer there.')
     w('- **Thin walls.** The slicer changes the width of its lines, so walls that are not a multiple of 0.42 are closed. The thinnest we looked at are the lip of the front shell (0.95) and the cover of the levers (1.4). They carry nothing.')
     w('- **TPU parts** are 0.3 off at most. All of them are soft and can be trimmed, no change.\n')
-    for hand, title in ((L, 'OLGA Link'), (R, 'OLGA Rail'), (B, 'Both hands')):
+    for hand, title in ((L, 'OLGA Link'), (R, 'OLGA Rail'), (I, 'OLGA Iris'), (B, 'parts that hands share')):
         w(f'## All features: {title}\n')
         w('Gap in mm unless the text says otherwise, minus = press. "Usual" holds 99.73 of 100 pieces. State 1 is as printed or as drawn, state 2 after the coupon, the drill or the new mark (see the csv). For groups of screws the number is how far the worst screw is off, minus means that the thread still has play.\n')
         w('| Part | Feature | Need | Drawn | Worst case, state 2 | Usual, state 1 | Usual, state 2 | Outside 1, % | Outside 2, % | Mostly from | Verdict |')
@@ -472,7 +529,7 @@ def page(A, table):
             if f['hand'] != hand:
                 continue
             g = lambda q: f'{q[0]:.2f} to {q[1]:.2f}'
-            v = x['verdict'] + (f': {f["change"]}, then {share(k.outside)} %' if k and x['verdict'] == 'change needed' else f': {f["change"]}' if x['verdict'] == 'mark on the drawing' else '')
+            v = x['verdict'] + (f': {f["change"]}, then {share(k.outside)} %' if k and x['verdict'] == 'changed in the CAD' else f': {f["change"]}' if x['verdict'] == 'mark on the drawing' else '')
             w(f"| {f['part']} | {f['name']} | {stack(f, 1).need_text()} | {r[1].nominal:.2f} | {g(r[1].worst)} | {g(r[0].usual)} | {g(r[1].usual)} | {share(r[0].outside)} | {share(r[1].outside)} | {r[1].sensitivity[0][0]} {r[1].sensitivity[0][1]:.0f} % | {v} |")
         w('')
     w('## What the builder has to do\n')
@@ -480,7 +537,7 @@ def page(A, table):
     for f, r, *_ in A:
         if f['do'] and f['do'] != 'The same.' and f['do'] not in seen:
             seen.add(f['do'])
-            w(f"- **{f['part']}, {f['name']}.** {f['do']}")
+            w(f"- {f['part']}, {f['name']}. {f['do']}")
     w('')
     w('## What this page leaves out\n')
     w('Sums over several parts are in the pages of the drives, the guides and the foot. The needs are taken from the fit reports in `bom/fit` where there is one, the others are our estimate. '

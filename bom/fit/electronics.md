@@ -2,7 +2,7 @@
 
 **166 joints checked: 94 fit, 69 are tight, 3 are wrong.** All 166 rows with sizes and sources are in [electronics.csv](electronics.csv).
 
-> **Status: calculated, nothing built, nothing measured on a real part.** Sizes are in mm, currents in A. A minus in front of a gap means that the parts press. "Tight" means: it can work, but look at it on the bench first. It also stands for every number that no maker gives.
+> **Status: CAD and design complete, initial prototyping underway.** Every number here is calculated or comes from a datasheet, none from a real part on the bench. Sizes are in mm, currents in A. A minus in front of a gap means that the parts press. "Tight" means: it can work, but look at it on the bench first. It also stands for every number that no maker gives.
 
 The board fits both hands. The three wrong ones have a simple way out, and none of them needs a new drawing of the hand.
 
@@ -42,7 +42,7 @@ The board fits both hands. The three wrong ones have a simple way out, and none 
 | 58 | both | electric | R11: first pulse | not proved | survives each unplugging | Take the wirewound part only. After ten test unplugs measure it: 0.95 to 1.05 ohm. |
 | 59 | both | electric | D2: steady voltage | 0.50 to 4.50 | more than 0 | Set the bench supply to 24.0 V. Never turn it above 28 V. |
 | 60 | both | electric | ESD | not proved | no damage | Touch the metal of the robot plate or a heater before you touch the board. Fit XIAO and chips last. PET-CF has carbon in it: no bare solder joint may touch the shell (nearest 2.2 mm). |
-| 63 | both | 2 or 5 | motor plug: which contact is plus | not known | plus on plus | Do test 6 of the board README with the lead before it goes on the motor. Mark plus with red tape. The wrong way round kills the board or the motor. |
+| 63 | both | 2 or 5 | motor plug: which contact is plus | red wire of its cable, not measured | plus on plus | Do test 6 of the board README with the lead before it goes on the motor. Mark plus with red tape. The wrong way round kills the board or the motor. |
 | 64 | Link | 3 | ready made plug (molded, not in the list any more) in OLGA Link | not known | head at most 15.5 x 7.5, and at most 5 longer than the bare housing, so that the wires still bend | Measure the head. More than 5 longer than the bare housing: the wires can not bend to the tie any more, use the bare plug. |
 | 66 | both | 2 or 5 | wire gauge in the motor lead | no fit without a joint | a joint in every wire | With the bare plug no joint is needed: two 22 AWG wires into each power cup, one into each small cup. |
 | 67 | Rail | 5 | joints inside the motor lead | 10.00 to 19.00 | 12 for a joint and all of them side by side | Solder the E15 half leads straight to the bare plug. Then there is no joint in the 50 mm. |

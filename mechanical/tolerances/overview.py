@@ -1,4 +1,4 @@
-"""overview.py: fills the three result tables of README.md from the csv files in results/.
+"""overview.py: fills the four result tables of README.md from the csv files in results/.
 
     python overview.py            run it after the other scripts, it calculates nothing itself
 One line of a table = one line of a csv as drawn, and one with the changes and the building steps."""
@@ -8,6 +8,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OK, ON, CH = 'after the coupon', 'our pages today', 'with the changes'
+WAS, OLDER = 'before the change', 'with the old sizes'                    # OLGA Iris: the drawings of 1 January 2027 after the coupon, in iris_drive.py and in iris_fits.py
 F5, F7 = 'F5 Foot Strip stands proud of the side of the foot', 'F7 Front and rear screw holes of the strips against the threads in the plate (y)'
 # requirement, file, (state, stack) as drawn or None, (state, stack) at the end, counts for one ..., what the builder does
 LINK = [
@@ -40,6 +41,26 @@ RAIL = [
     ('Pads touch over their whole length', 'rail_guides', ('B', 'Pads parallel, air at the tips'), ('C', 'Pads parallel, air at the tips'), 'hand', 'Print one of the two fingers turned by 90 degrees on the plate'),
     ('Fingertips at the same height', 'rail_guides', ('B', 'Height difference of the fingertips'), ('C', 'Height difference of the fingertips'), 'hand', 'Sand the top of the longer finger'),
     ('Thick spring free of the turning gear', 'rail_drive', (ON, 'Thick spring above the turning gear'), (ON, 'Thick spring above the turning gear'), 'hand', 'Step 2: push the rails toward the fingertips while you tighten'),
+]
+IRIS = [
+    ('Teeth never press on each other', 'iris_drive', (WAS, 'Teeth, play at the tightest place of the whole stroke'), (ON, 'Teeth, play at the tightest place of the whole stroke'), 'hand', 'Step 8: open the hand 20 mm and let it close, five times, before the four M3 of the motor unit are tight'),
+    ('Play of a fingertip, spring pressing', 'iris_drive', (WAS, 'Play of one fingertip while its spring presses, 80 mm open'), (ON, 'Play of one fingertip while its spring presses, 80 mm open'), 'hand', 'Step 1: glue the three big bearings into the crown'),
+    ('Play of a fingertip, pulled outward', 'iris_drive', (WAS, 'Play of one fingertip without spring force, 80 mm open'), (ON, 'Play of one fingertip without spring force, 80 mm open'), 'hand', 'Nothing. Teeth and gearbox have this play, it shows only when a pull is stronger than the spring'),
+    ('Middle of a held round part on the axis', 'iris_drive', (WAS, 'Middle of a held round part, distance from the axis of the hand, 80 mm open'), (ON, 'Middle of a held round part, distance from the axis of the hand, 80 mm open'), 'hand', 'Measure it with the robot and a round bar'),
+    ('The same middle, from closed to 150 mm', 'iris_drive', (WAS, 'The same middle moves between closed and 150 mm'), (ON, 'The same middle moves between closed and 150 mm'), 'hand', 'Measure it at two openings'),
+    ('Three fingers touch a fixed part together', 'iris_drive', (WAS, 'Last finger behind the first one, part that cannot move, 80 mm open'), (ON, 'Last finger behind the first one, part that cannot move, 80 mm open'), 'hand', 'Step 8: push every arm outward while you tighten it'),
+    ('Fingertips at the same height', 'iris_drive', (WAS, 'Highest fingertip above the lowest one, closed'), (ON, 'Highest fingertip above the lowest one, closed'), 'hand', 'Trim the soft sleeve that stands out'),
+    ('Opens 150 or more', 'iris_drive', (WAS, 'Opening when the first sector meets its rubber stop'), (ON, 'Opening when the first sector meets its rubber stop'), 'hand', 'Trim the rubber stop that is met first'),
+    ('Force of a finger without power, closed (N)', 'iris_drive', (ON, 'Force of each finger without power, closed'), (ON, 'Force of each finger without power, closed'), 'hand', 'Test T01 measures it'),
+    ('Torque to stay open at 150 mm (N m)', 'iris_drive', (ON, 'Torque to keep the hand open at 150 mm'), (ON, 'Torque to keep the hand open at 150 mm'), 'hand', 'Keep the hand fully open only while it is needed'),
+    ('6805 bearing in the crown, room for glue', 'iris_fits', (OLDER, 'Big bearing 6805 in the crown, gap for the glue'), (ON, 'Big bearing 6805 in the crown, gap for the glue'), 'bearing', 'Try every bearing dry, sand the seat until it goes in by hand'),
+    ('6802 bearing slides in the body', 'iris_fits', (OLDER, 'Small bearing 6802 in the body, it has to slide'), (ON, 'Small bearing 6802 in the body, it has to slide'), 'bearing', 'Push it down, the wave washer must push it up again. Else sand the seat'),
+    ('Neck of an arm in its bearing', 'iris_fits', (OLDER, 'Neck of the arm in the big bearing'), (ON, 'Neck of the arm in the big bearing'), 'arm', 'Sand the neck until it goes in by hand'),
+    ('Lower end of a sector in its bearing', 'iris_fits', (OLDER, 'Lower end of the sector in the small bearing'), (ON, 'Lower end of the sector in the small bearing'), 'sector', 'Sand the end until the bearing slides on by hand'),
+    ('Steel core of a finger in its arm, room for glue', 'iris_fits', (OLDER, 'Steel core of a finger in the socket of its arm, gap for the glue'), (ON, 'Steel core of a finger in the socket of its arm, gap for the glue'), 'core', 'Step 1: try it dry, then glue it in with a thin film of epoxy'),
+    ('Soft sleeve sits tight on its steel core', 'iris_fits', (OLDER, 'Soft sleeve on its steel core, stretched by'), (ON, 'Soft sleeve on its steel core, stretched by'), 'sleeve', 'Pull at each sleeve. Print a loose one again with a smaller hole'),
+    ('Crown goes on its three noses', 'iris_fits', (ON, 'Three noses of the crown in their holes, room that is left'), (ON, 'Three noses of the crown in their holes, room that is left'), 'hand', 'File the nose that does not go in'),
+    ('Wave washer presses, height left for it', 'iris_fits', (ON, 'Height left for the wave washer'), (ON, 'Height left for the wave washer'), 'pivot', 'Use the washer of the buy list, a flat one does not press'),
 ]
 BOTH = [
     ('Metal rests on metal, no plastic skirt on the robot', 'body_foot', ('tuned', 'F1 Skirt of the shells over the robot flange'), ('tuned', 'F1 Skirt of the shells over the robot flange (skirt 0.2 shorter)'), 'hand', 'Look for light under the skirt'),
@@ -86,24 +107,25 @@ def table(rows, data):
     L = ['| What must fit | Need | Outside, as drawn | Usual at the end | Worst case at the end | Outside at the end | Verdict | What the builder does |', '|---|---|---|---|---|---|---|---|']
     for word, f, a, b, unit, do in rows:
         x, y = data[f][a], data[f][b]
+        v = verdict(y) if f != 'iris_drive' else verdict(y).replace('does not fit without fitting', 'misses too often')          # a play or a force is not a fit
         n = lambda v: f'{float(v):.1f}' if abs(float(y['worst_hi']) - float(y['worst_lo'])) > 8 else f'{float(v):.2f}'
-        L.append(f"| {word} | {y['need']} | {pc(float(x['outside_percent']))} | {n(y['usual_lo'])} to {n(y['usual_hi'])} | {n(y['worst_lo'])} to {n(y['worst_hi'])} | {pc(float(y['outside_percent']))} of the {unit}s | {verdict(y)} | {do} |".replace('meshs', 'meshes'))
+        L.append(f"| {word} | {y['need']} | {pc(float(x['outside_percent']))} | {n(y['usual_lo'])} to {n(y['usual_hi'])} | {n(y['worst_lo'])} to {n(y['worst_hi'])} | {pc(float(y['outside_percent']))} of the {unit}s | {v} | {do} |".replace('meshs', 'meshes'))
     return '\n'.join(L)
 
 
 def main():
-    data = {f: load(f) for f in ('link_arms', 'link_drive', 'rail_guides', 'rail_drive', 'body_foot')}
+    data = {f: load(f) for f in ('link_arms', 'link_drive', 'rail_guides', 'rail_drive', 'iris_drive', 'iris_fits', 'body_foot')}
     path = os.path.join(HERE, 'README.md')
     with open(path, encoding='utf8') as f:
         t = f.read()
-    for name, rows in (('link', LINK), ('rail', RAIL), ('both', BOTH)):
+    for name, rows in (('link', LINK), ('rail', RAIL), ('iris', IRIS), ('both', BOTH)):
         a, b = f'<!-- table {name} -->\n', f'\n<!-- end {name} -->'
         if t.count(a) != 1 or t.count(b) != 1:
             raise SystemExit(f'README.md: marks of the table "{name}" are missing')
         t = t[:t.index(a) + len(a)] + table(rows, data) + t[t.index(b):]
     with open(path, 'w', encoding='utf8', newline='\n') as f:
         f.write(t)
-    print('README.md: three tables written')
+    print('README.md: four tables written')
 
 
 if __name__ == '__main__':

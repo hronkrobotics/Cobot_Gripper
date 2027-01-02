@@ -102,6 +102,39 @@ Rail,Stop Closed: thickness,as printed,1.85 to 2.15,2.0,1.85,2.15,2.0,1.848,2.15
 Rail,Stop Closed: thickness,after coupon,1.85 to 2.15,2.0,1.85,2.15,2.0,1.848,2.151,0.152,0.145,0.297,1,0.3,thickness 100 %
 Rail,Stop Open: thickness,as printed,1.3 to 1.9,1.6,1.45,1.75,1.6,1.448,1.751,0.0,0.0,0.0,1,0.0,thickness 100 %
 Rail,Stop Open: thickness,after coupon,1.3 to 1.9,1.6,1.45,1.75,1.6,1.448,1.751,0.0,0.0,0.0,1,0.0,thickness 100 %
+Iris,Arm: neck in the 6805 bearing,as printed,0 to 0.15,0.05,-0.33,0.22,-0.035,-0.271,0.179,63.401,1.056,64.457,3,95.51,neck in the 6805 bearing 100 %
+Iris,Arm: neck in the 6805 bearing,after coupon,0 to 0.15,0.05,-0.11,0.2,0.045,-0.105,0.194,18.545,1.765,20.31,3,49.39,neck in the 6805 bearing 100 %
+Iris,Arm: neck in the 6805 bearing,after the change: neck 24.91,0 to 0.15,0.09,-0.07,0.24,0.085,-0.065,0.234,4.513,9.699,14.212,3,36.86,neck in the 6805 bearing 100 %
+Iris,Arm: ribs in the grooves of the sector,as printed,0.02 to 0.35,0.2,-0.52,0.37,-0.04,-0.345,0.24,70.192,0.0,70.192,3,97.35,"ribs in the grooves of the sector 70 %, groove of the sector, 5.2 30 %"
+Iris,Arm: ribs in the grooves of the sector,after coupon,0.02 to 0.35,0.2,-0.15,0.45,0.15,-0.056,0.352,3.326,0.16,3.486,3,10.1,"groove of the sector, 5.2 50 %, ribs in the grooves of the sector 50 %"
+Iris,Arm and Sector: hexagon pocket for the steel core of a pivot,as printed,0 to 0.35,0.1,-0.25,0.32,0.05,-0.146,0.238,24.147,0.0,24.147,6,80.95,"hexagon pocket for the steel core of a pivot 72 %, steel core, 10 across flats 28 %"
+Iris,Arm and Sector: hexagon pocket for the steel core of a pivot,after coupon,0 to 0.35,0.1,-0.05,0.42,0.17,0.014,0.334,0.047,0.042,0.089,6,0.53,"hexagon pocket for the steel core of a pivot 56 %, steel core, 10 across flats 44 %"
+Iris,Arm: socket for the steel core of a finger,as printed,0 to 0.5,0.1,-0.25,0.32,0.05,-0.148,0.238,24.071,0.0,24.071,3,56.23,"socket for the steel core of a finger 72 %, steel core, 10 across flats 28 %"
+Iris,Arm: socket for the steel core of a finger,after coupon,0 to 0.5,0.1,-0.05,0.42,0.17,0.014,0.334,0.049,0.0,0.049,3,0.15,"socket for the steel core of a finger 56 %, steel core, 10 across flats 44 %"
+Iris,Sector: lower end in the 6802 bearing,as printed,0 to 0.15,0.02,-0.358,0.19,-0.064,-0.3,0.151,74.309,0.151,74.46,3,98.33,lower end in the 6802 bearing 100 %
+Iris,Sector: lower end in the 6802 bearing,after coupon,0 to 0.15,0.02,-0.138,0.17,0.016,-0.134,0.166,37.514,0.366,37.88,3,76.03,lower end in the 6802 bearing 100 %
+Iris,Sector: lower end in the 6802 bearing,after the change: lower end 14.94,0 to 0.15,0.06,-0.098,0.21,0.056,-0.094,0.206,13.1,2.997,16.097,3,40.93,lower end in the 6802 bearing 100 %
+Iris,Sector: groove for the upper leg of the spring,as printed,0.1 to 0.9,0.57,0.19,0.6,0.41,0.251,0.552,0.0,0.0,0.0,3,0.0,groove for the upper leg of the spring 97 %
+Iris,Sector: groove for the upper leg of the spring,after coupon,0.1 to 0.9,0.57,0.34,0.7,0.52,0.388,0.65,0.0,0.0,0.0,3,0.0,groove for the upper leg of the spring 96 %
+Iris,Sector and Body: hole for the drill that holds a wound spring,not drilled,0.05 to 0.6,0.2,-0.16,0.164,0.007,-0.126,0.133,78.052,0.0,78.052,6,99.99,hole for the drill that holds a wound spring 100 %
+Iris,Sector and Body: hole for the drill that holds a wound spring,drilled with 3.2,0.05 to 0.6,0.2,0.15,0.364,0.257,0.156,0.356,0.0,0.0,0.0,6,0.0,hole for the drill that holds a wound spring 100 %
+Iris,Crown: seat of the 6805 bearing,as printed,0.02 to 0.15,0.1,-0.26,0.061,-0.094,-0.226,0.032,99.367,0.0,99.367,3,100.0,seat of the 6805 bearing 100 %
+Iris,Crown: seat of the 6805 bearing,after coupon,0.02 to 0.15,0.1,-0.05,0.211,0.066,-0.031,0.178,14.955,2.214,17.169,3,43.17,seat of the 6805 bearing 100 %
+Iris,Crown: seat of the 6805 bearing,after the change: seat 37.12,0.02 to 0.15,0.12,-0.03,0.231,0.086,-0.011,0.198,5.278,7.014,12.292,3,32.53,seat of the 6805 bearing 100 %
+Iris,Body: seat of the 6802 bearing,as printed,0.02 to 0.2,0.1,-0.26,0.059,-0.095,-0.227,0.032,99.406,0.0,99.406,3,100.0,seat of the 6802 bearing 100 %
+Iris,Body: seat of the 6802 bearing,after coupon,0.02 to 0.2,0.1,-0.05,0.209,0.065,-0.031,0.177,15.386,0.0,15.386,3,39.42,seat of the 6802 bearing 100 %
+Iris,Body: seat of the 6802 bearing,after the change: seat 24.12,0.02 to 0.2,0.12,-0.03,0.229,0.085,-0.011,0.197,5.472,0.081,5.553,3,15.75,seat of the 6802 bearing 100 %
+Iris,Body: holes for the three long M4 inserts,as printed,0.5 to 0.95,0.7,0.7,1.11,0.9,0.761,1.044,0.0,19.135,19.135,3,47.12,"holes for the three long M4 inserts 91 %, insert, outside 6.30 9 %"
+Iris,Body: holes for the three long M4 inserts,after coupon,0.5 to 0.95,0.7,0.55,0.9,0.74,0.615,0.854,0.0,0.0,0.0,3,0.0,"holes for the three long M4 inserts 86 %, insert, outside 6.30 14 %"
+Iris,Body: holes for the four M3 inserts of the motor plate,as printed,0.5 to 0.95,0.7,0.73,1.17,0.95,0.797,1.104,0.0,50.058,50.058,4,93.78,"holes for the four M3 inserts of the motor plate 92 %, insert, outside 4.70 8 %"
+Iris,Body: holes for the four M3 inserts of the motor plate,after coupon,0.5 to 0.95,0.7,0.57,0.95,0.77,0.635,0.897,0.0,0.0,0.0,4,0.0,"holes for the four M3 inserts of the motor plate 89 %, insert, outside 4.70 11 %"
+Iris,Body: holes for the M2 screws of the board,not drilled,1.6 to 1.85,1.7,1.34,1.65,1.5,1.369,1.626,97.979,0.0,97.979,4,100.0,holes for the M2 screws of the board 100 %
+Iris,Body: holes for the M2 screws of the board,drilled with 1.7,1.6 to 1.85,1.7,1.65,1.85,1.75,1.651,1.849,0.0,0.129,0.129,4,0.52,holes for the M2 screws of the board 100 %
+Iris,Stop Pad: neck in the slot of the crown,as printed,-0.3 to 0.7,0.2,-0.45,0.5,0.04,-0.307,0.38,0.168,0.0,0.168,3,0.5,"neck in the slot of the crown 75 %, slot 2.6 25 %"
+Iris,Stop Pad: neck in the slot of the crown,after coupon,-0.3 to 0.7,0.2,-0.25,0.6,0.16,-0.161,0.482,0.0,0.0,0.0,3,0.0,"neck in the slot of the crown 85 %, slot 2.6 15 %"
+Iris,"Finger Sleeve: hexagon hole on the steel core, stretched by",as printed,0.05 to 0.6,0.2,-0.32,0.5,0.09,-0.227,0.409,35.37,0.0,35.37,3,73.0,"hexagon hole on the steel core, stretched by 88 %, steel core, 10 across flats 12 %"
+Iris,"Finger Sleeve: hexagon hole on the steel core, stretched by",after coupon,0.05 to 0.6,0.2,-0.32,0.5,0.09,-0.227,0.409,35.37,0.0,35.37,3,73.0,"hexagon hole on the steel core, stretched by 88 %, steel core, 10 across flats 12 %"
+Iris,"Finger Sleeve: hexagon hole on the steel core, stretched by",after the change: hole 9.6 across flats,0.05 to 0.6,0.4,-0.12,0.7,0.29,-0.027,0.609,1.162,0.174,1.336,3,3.95,"hexagon hole on the steel core, stretched by 88 %, steel core, 10 across flats 12 %"
 Link,Cam Trial (tool): boss in the motor recess 15.0,as printed,0 to 0.25,0.1,-0.47,0.47,0.02,-0.298,0.33,42.965,1.663,44.628,1,44.63,"boss in the motor recess 15.0 65 %, recess of the motor 35 %"
 Link,Cam Trial (tool): boss in the motor recess 15.0,after coupon,0 to 0.25,0.1,-0.1,0.3,0.1,-0.055,0.257,2.882,0.211,3.093,1,3.09,"boss in the motor recess 15.0 90 %, recess of the motor 10 %"
 Link,Cam Trial (tool): groove for the roller,as printed,0.05 to 0.45,0.3,-0.05,0.308,0.144,-0.009,0.281,5.905,0.0,5.905,1,5.91,groove for the roller 100 %
@@ -122,6 +155,8 @@ Link,Motor Plate: three countersunk M2.5 on circle 47.5,as cut,0.1 or less,0.0,-
 Link,Motor Plate: three countersunk M2.5 on circle 47.5,"as cut, tightened in turns",0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
 Rail,Motor Plate: three countersunk M2.5 on circle 47.5,as cut,0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
 Rail,Motor Plate: three countersunk M2.5 on circle 47.5,"as cut, tightened in turns",0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
+Iris,Motor Plate: three countersunk M2.5 on circle 47.5,as cut,0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
+Iris,Motor Plate: three countersunk M2.5 on circle 47.5,"as cut, tightened in turns",0.1 or less,0.0,-0.097,0.423,0.014,-0.08,0.168,0.0,3.516,3.516,1,3.52,"radius of the partner circle 37 %, play of the thread 34 %"
 Link,Motor Plate: three countersunk M3 over the inserts of the Back Shell,as printed,0.2 or less,0.0,-0.097,0.658,0.058,-0.07,0.234,0.0,0.7,0.7,1,0.7,"play of the thread 22 %, shrinkage of the shell 17 %, partner 2 x 10 %"
 Link,Motor Plate: three countersunk M3 over the inserts of the Back Shell,after coupon,0.2 or less,0.0,-0.097,0.615,0.048,-0.072,0.215,0.0,0.309,0.309,1,0.31,"play of the thread 25 %, shrinkage of the shell 11 %, partner 2 x 9 %"
 Link,Cam Disc: boss in the motor recess,size before the layer,0.03 to 0.2,0.1,-0.025,0.175,0.075,0.004,0.145,2.67,0.001,2.671,1,2.67,"boss in the motor recess 50 %, recess, measured 50 %"
@@ -136,6 +171,14 @@ Rail,Hub: stem in the bore of the gear 12 H7,as drawn today,0.01 to 0.12,0.035,0
 Rail,Hub: stem in the bore of the gear 12 H7,with the mark proposed,0.01 to 0.12,0.035,0.02,0.078,0.049,0.027,0.071,0.0,0.0,0.0,1,0.0,"stem in the bore of the gear 12 H7 83 %, bore 12 H7 17 %"
 Rail,Hub: boss in the motor recess,recess not measured,0.01 to 0.12,0.06,-0.16,0.28,0.06,-0.142,0.261,22.994,18.678,41.672,1,41.67,recess 15.0 99 %
 Rail,Hub: boss in the motor recess,recess measured,0.01 to 0.12,0.06,-0.01,0.13,0.06,0.006,0.114,0.249,0.037,0.286,1,0.29,"recess 15.0 86 %, boss in the motor recess 14 %"
+Iris,"Hub: three countersunk holes 2.8 on circle 27, place",as drawn,0.1 or less,0.0,-0.097,0.278,-0.009,-0.084,0.101,0.0,0.16,0.16,1,0.16,"play of the thread 54 %, radius of the partner circle 27 %"
+Iris,"Hub: three countersunk holes 2.8 on circle 27, place",as drawn,0.1 or less,0.0,-0.097,0.278,-0.009,-0.084,0.101,0.0,0.16,0.16,1,0.16,"play of the thread 54 %, radius of the partner circle 27 %"
+Iris,Hub: stem in the bore of the gear 12 H7,as drawn,0.01 to 0.12,0.035,0.015,0.073,0.044,0.022,0.066,0.0,0.0,0.0,1,0.0,"stem in the bore of the gear 12 H7 83 %, bore 12 H7 17 %"
+Iris,Hub: stem in the bore of the gear 12 H7,as drawn,0.01 to 0.12,0.035,0.015,0.073,0.044,0.022,0.066,0.0,0.0,0.0,1,0.0,"stem in the bore of the gear 12 H7 83 %, bore 12 H7 17 %"
+Iris,Hub: boss in the motor recess,recess not measured,0.01 to 0.12,0.06,-0.16,0.28,0.06,-0.142,0.261,22.994,18.678,41.672,1,41.67,recess 15.0 99 %
+Iris,Hub: boss in the motor recess,recess measured,0.01 to 0.12,0.06,-0.01,0.13,0.06,0.006,0.114,0.249,0.037,0.286,1,0.29,"recess 15.0 86 %, boss in the motor recess 14 %"
+Iris,Motor Plate: four holes 3.4 over the inserts of the Body,as cut,0.23 or less,0.0,0.0,0.594,0.1,0.022,0.222,0.0,0.079,0.079,1,0.08,
+Iris,Motor Plate: four holes 3.4 over the inserts of the Body,"as cut, all four loose at first",0.23 or less,0.0,0.0,0.594,0.1,0.022,0.222,0.0,0.079,0.079,1,0.08,
 Rail,"Jaw: four countersinks of a block, place",as drawn today,0.1 or less,0.0,-0.097,0.391,0.019,-0.067,0.128,0.0,1.27,1.27,4,4.98,play of the thread 51 %
 Rail,"Jaw: four countersinks of a block, place",with the mark proposed,0.1 or less,0.0,-0.097,0.202,-0.019,-0.081,0.051,0.0,0.0,0.0,4,0.0,play of the thread 82 %
 Rail,"Jaw: three threads for the rack, place",as drawn today,0.25 or less,0.0,0.0,0.585,0.093,0.011,0.237,0.0,0.065,0.065,2,0.13,"hole 2 x 10 %, hole 2 y 8 %, hole 1 x 8 %"
@@ -154,5 +197,7 @@ Link,Motor Plate: flat,as cut,0.11 or less,0.0,0.0,0.45,0.226,0.001,0.449,0.0,75
 Link,Motor Plate: flat,pressed flat by hand,0.11 or less,0.0,0.0,0.1,0.05,0.0,0.1,0.0,0.0,0.0,1,0.0,flat 100 %
 Rail,Motor Plate: flat,as cut,0.11 or less,0.0,0.0,0.45,0.226,0.001,0.449,0.0,75.712,75.712,1,75.71,flat 100 %
 Rail,Motor Plate: flat,pressed flat by hand,0.11 or less,0.0,0.0,0.1,0.05,0.0,0.1,0.0,0.0,0.0,1,0.0,flat 100 %
+Iris,Motor Plate: flat,as cut,0.11 or less,0.0,0.0,0.45,0.226,0.001,0.449,0.0,75.712,75.712,1,75.71,flat 100 %
+Iris,Motor Plate: flat,pressed flat by hand,0.11 or less,0.0,0.0,0.1,0.05,0.0,0.1,0.0,0.0,0.0,1,0.0,flat 100 %
 Rail,Deck: flat,as cut,0.35 or less,0.0,0.0,1.13,0.567,0.001,1.128,0.0,69.19,69.19,1,69.19,flat 100 %
 Rail,Deck: flat,bent by hand,0.35 or less,0.0,0.0,0.3,0.15,0.0,0.3,0.0,0.0,0.0,1,0.0,flat 100 %

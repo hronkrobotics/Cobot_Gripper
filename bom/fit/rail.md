@@ -1,6 +1,6 @@
 # Fit check of OLGA Rail
 
-Calculated and measured in the CAD. No real part was measured yet.
+CAD and design complete, initial prototyping underway. Everything here is calculated, or taken from the CAD and from datasheets, not from real parts.
 
 **Result: 182 joints checked. 127 fit, 52 are tight, 3 are wrong.** No metal part has to be thrown away. One wrong joint is a soldering iron with a thick barrel at the two rail inserts beside the closed end wall. One is only there if you take a ready motor cable instead of the bare plug of the list. The third one is only there on a UR5 of the older CB3 series. All three have a way out. Some points need a look before you order or print, they come right after the wrong ones.
 
@@ -66,7 +66,7 @@ How to read it: gaps in mm, worst case. Plus is air, minus is press or clash. "U
 
 | No. | Step | Joint | Smallest to largest gap | Needed | What to do |
 |---|---|---|---|---|---|
-| 30 | 2 or 5 | motor plug: which contact is plus | not known | plus on plus | Do test 6 of the board README with the lead before it goes on the motor. Mark plus with red tape. The wrong way round kills the board or the motor. |
+| 30 | 2 or 5 | motor plug: which contact is plus | red wire of its cable, not measured | plus on plus | Do test 6 of the board README with the lead before it goes on the motor. Mark plus with red tape. The wrong way round kills the board or the motor. |
 | 31 | 2 or 5 | wire gauge in the motor lead | no fit without a joint | a joint in every wire | With the bare plug no joint is needed: two 22 AWG wires into each power cup, one into each small cup. |
 | 64 | 5 | joints inside the motor lead | 10 to 19 | 12 for a joint and all of them side by side | Solder the E15 half leads straight to the bare plug. Then there is no joint in the 50 mm. |
 | 104 | 9 | drawn motor plug to the wall | 0.08 to 0.58 | 0.2 | Sleeve on the plug at most 4 mm. If the wires rub on the wall, sand the shallow groove in the front shell 0.3 deeper. |

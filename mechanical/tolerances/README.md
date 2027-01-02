@@ -2,14 +2,15 @@
 
 > **Status: calculated.** Nothing is measured yet. Print the [test coupon](../print_coupon/README.md) and measure the first parts. Your own numbers are better than this page.
 
-No printer, mill or laser hits a size exactly. A printed hole comes out too small, a wall is made of whole 0.2 mm layers, a bought pin is a little long. This folder adds up these errors for both hands: every moving part, every assembly, and each part that we print or order. The limits are published figures where we found one. For printed PET-CF there are few, so many of its limits are our estimate, and [they are marked](PROCESS.md).
+No printer, mill or laser hits a size exactly. A printed hole comes out too small, a wall is made of whole 0.2 mm layers, a bought pin is a little long. This folder adds up these errors for the three hands: every moving part, every assembly, and each part that we print or order. The limits are published figures where we found one. For printed PET-CF there are few, so many of its limits are our estimate, and [they are marked](PROCESS.md).
 
-**In short**
+## In short
 
-- **Tune the printer with the coupon first.** Without it no 688 bearing fits its seat. All tables below count on it.
-- **OLGA Link** needs small changes behind the rollers, at the bearing seats and at the knuckles. Its pads are set parallel with foil by hand.
-- **OLGA Rail** needs a little more room at the closed stop. Its jaws run well only when you check the rail seat with a ruler and set the shims with a caliper.
-- **Some places need fitting by hand, whatever the drawing says.** They are in the last column.
+- Tune the printer with the coupon first. Without it hardly any ball bearing fits its printed seat. All tables below count on it.
+- OLGA Link got small changes behind the rollers, at the bearing seats and at the knuckles. Its pads are set parallel with foil by hand.
+- OLGA Rail got a little more room at the closed stop. Its jaws run well only when you check the rail seat with a ruler and set the shims with a caliper.
+- OLGA Iris got more play in its teeth, and its motor unit finds the middle before it is screwed tight. So the teeth no longer jam. Its bearings and sleeves got a little more room, and a third of the hands now goes together without any sandpaper. Its three fingers still do not touch at exactly the same moment.
+- Some places need fitting by hand, whatever the drawing says. They are in the last column.
 
 ## Results
 
@@ -60,7 +61,36 @@ More: [arms and fingertips](link_arms.md), [drive](link_drive.md).
 
 "As drawn" already has a seat that was sanded and laid out with foil. A gear that swings 0.10 is good enough, the old limit of 0.05 was too strict for the motor. More: [rails, jaws and fingertips](rail_guides.md), [drive](rail_drive.md).
 
-### Both hands: foot, robot side, bought parts
+### OLGA Iris
+
+<!-- table iris -->
+| What must fit | Need | Outside, as drawn | Usual at the end | Worst case at the end | Outside at the end | Verdict | What the builder does |
+|---|---|---|---|---|---|---|---|
+| Teeth never press on each other | 0 or more | 10 % | 0.01 to 0.42 | -0.69 to 0.79 | 0.06 % of the hands | fits in practice | Step 8: open the hand 20 mm and let it close, five times, before the four M3 of the motor unit are tight |
+| Play of a fingertip, spring pressing | 0.6 or less | 12 % | 0.05 to 0.66 | 0.02 to 0.87 | 0.77 % of the hands | tight | Step 1: glue the three big bearings into the crown |
+| Play of a fingertip, pulled outward | 0.6 or less | 80 % | 0.36 to 1.28 | 0.10 to 2.38 | 91 % of the hands | misses too often | Nothing. Teeth and gearbox have this play, it shows only when a pull is stronger than the spring |
+| Middle of a held round part on the axis | 1 or less | 0.02 % | 0.01 to 0.85 | 0.00 to 5.10 | 0.01 % of the hands | fits in practice | Measure it with the robot and a round bar |
+| The same middle, from closed to 150 mm | 0.5 or less | 14 % | 0.01 to 0.87 | 0.00 to 5.44 | 11 % of the hands | misses too often | Measure it at two openings |
+| Three fingers touch a fixed part together | 0.8 or less | 8.8 % | 0.02 to 1.31 | 0.00 to 6.48 | 8.4 % of the hands | misses too often | Step 8: push every arm outward while you tighten it |
+| Fingertips at the same height | 0.5 or less | 3.4 % | 0.01 to 0.72 | 0.00 to 2.35 | 3.8 % of the hands | tight | Trim the soft sleeve that stands out |
+| Opens 150 or more | 150 or more | 0.01 % | 150.7 to 152.5 | 145.6 to 158.0 | under 0.01 % of the hands | fits in practice | Trim the rubber stop that is met first |
+| Force of a finger without power, closed (N) | 5 or more | 56 % | 2.96 to 6.93 | 1.86 to 8.21 | 56 % of the hands | misses too often | Test T01 measures it |
+| Torque to stay open at 150 mm (N m) | 1.1 or less | 1.2 % | 0.91 to 1.13 | 0.84 to 1.21 | 1.2 % of the hands | tight | Keep the hand fully open only while it is needed |
+| 6805 bearing in the crown, room for glue | 0.02 to 0.15 | 17 % | -0.01 to 0.20 | -0.03 to 0.23 | 12 % of the bearings | does not fit without fitting | Try every bearing dry, sand the seat until it goes in by hand |
+| 6802 bearing slides in the body | 0.02 to 0.2 | 16 % | -0.01 to 0.20 | -0.03 to 0.23 | 5.8 % of the bearings | does not fit without fitting | Push it down, the wave washer must push it up again. Else sand the seat |
+| Neck of an arm in its bearing | 0 to 0.15 | 20 % | -0.07 to 0.23 | -0.07 to 0.24 | 14 % of the arms | does not fit without fitting | Sand the neck until it goes in by hand |
+| Lower end of a sector in its bearing | 0 to 0.15 | 38 % | -0.09 to 0.20 | -0.10 to 0.21 | 16 % of the sectors | does not fit without fitting | Sand the end until the bearing slides on by hand |
+| Steel core of a finger in its arm, room for glue | 0 to 0.5 | 0.04 % | 0.01 to 0.33 | -0.05 to 0.42 | 0.04 % of the cores | fits in practice | Step 1: try it dry, then glue it in with a thin film of epoxy |
+| Soft sleeve sits tight on its steel core | 0.05 to 0.6 | 35 % | -0.03 to 0.61 | -0.12 to 0.70 | 1.4 % of the sleeves | tight | Pull at each sleeve. Print a loose one again with a smaller hole |
+| Crown goes on its three noses | 0 or more | 3 % | -0.05 to 0.19 | -0.26 to 0.28 | 3 % of the hands | tight | File the nose that does not go in |
+| Wave washer presses, height left for it | 0.4 to 3.3 | under 0.01 % | 1.20 to 1.95 | 0.80 to 2.39 | under 0.01 % of the pivots | fits, also at the worst case | Use the washer of the buy list, a flat one does not press |
+<!-- end iris -->
+
+"As drawn" are the drawings of 1 January 2027, after the coupon. The calculation counts the glue of the big bearings, the motor unit that finds its middle and the arms that are pushed outward. It does not count sandpaper, so the lines with a bearing or a sleeve show how often it is needed. A typical hand needs work at 1 place after the coupon, straight from the printer at 14. With the drawings of 1 January it was 4 places after the coupon. More: [drive, fingertips and springs](iris_drive.md), [bearings, cores, sleeves and the crown](iris_fits.md).
+
+### Parts that hands share: foot, robot side, bought parts
+
+The foot of OLGA Iris has the same skirt, strips, side screws, robot plate and plug window, so these lines count for it too, except where another hand is named.
 
 <!-- table both -->
 | What must fit | Need | Outside, as drawn | Usual at the end | Worst case at the end | Outside at the end | Verdict | What the builder does |
@@ -79,7 +109,7 @@ More: [body, foot and robot side](body_foot.md), [every made part on its own](ma
 
 ## What we changed
 
-Six pages made proposals. We took a change only when it helps clearly in numbers and nothing else gets worse. `python changed_sizes.py` shows whether the CAD already holds the new values.
+The pages below made proposals. We took a change only when it helps clearly in numbers and nothing else gets worse. `python changed_sizes.py` shows whether the CAD already holds the new values.
 
 | Size | Before | After | What it does |
 |---|---|---|---|
@@ -98,14 +128,27 @@ Six pages made proposals. We took a change only when it helps clearly in numbers
 | **Both:** lower edge of the skirt | 0.2 | 0.4 | Metal rests on metal |
 | Pocket of the foot strips: depth, air at the ends | 3.05, 0.1 | 3.15, 0.2 | The strips do not stand out |
 | UR Adapter: seat of the M8 heads | 5.4 | 5.6 | The screws go 6.4 deep into the robot, the maker allows 7 |
+| **Iris:** play of the teeth | 0.20 | 0.30 | The teeth no longer jam, together with the next line |
+| Motor unit | tightened where it lies | hand opened and closed five times first | The gear finds the middle of the three sectors |
+| Big bearings 6805 | loose in their seats | a thin film of epoxy | Half the play at the fingertip |
+| Seats of the bearings 6805 and 6802 | 37.10, 24.10 | 37.12, 24.12 | The bearings go in by hand [more often](iris_fits.md#bearing-seats-sleeves-and-cores) |
+| Neck of an arm, lower end of a sector, both in their bearing | 24.95, 14.98 | 24.91, 14.94 | The same |
+| Lower end of a sector, below its bearing | 14.98 | 14.80 | It finds its way through the bearing |
+| Hole of the soft sleeve, across flats | 9.8 | 9.6 | Nearly no sleeve sits loose |
+| Steel core of a finger | loose in the socket of its arm | a thin film of epoxy | The steel helps the plastic from the start, see the [strength calculation](../../dev/simulation/fea/olga/results/iris.md) |
+| M6 x 12 at the steel cores | 1.0 N m | 0.5 N m | The plastic under them holds for years, from the same calculation |
+| M4 inserts of the crown | 4.7 long | 8.2 long | They hold the screws for good |
+| Wave washer under a pivot | 1.70 high when free | 3.56 high when free | It always presses. The flat one would be loose in 16 of 100 pivots |
 
 The drawings of Cam Disc, Lever Plate, Hub, Jaw and Robot Plate got a few marks for the place of holes. Two marks got wider, because no shop publishes better: the pin holes of the Lever Plate are +0.01/+0.05, and their distance is +/-0.05.
+
+Two proposals for OLGA Iris are open. Neither is in the drawings or in the build guide: [a gauge for setting the arms](iris_drive.md#arms-step-8) and [springs that are wound a little more](iris_drive.md#springs).
 
 **What we did not change:** a wider groove for the roller (the fingertips would shake), a smaller key on the finger (it helps the Link and makes the Rail loose), higher collars on the arms (the shallower seats do the same with one number), and all four rear dowel holes at 3.2 (the halves could shift).
 
 ## Run it again
 
-You need Python with numpy, scipy and matplotlib. No CAD program. Each script takes about half a minute to one minute.
+You need Python with numpy, scipy and matplotlib. No CAD program. Each script takes about half a minute to one minute, `iris_drive.py` takes about four.
 
 ```
 cd mechanical/tolerances
@@ -113,13 +156,15 @@ python link_arms.py
 python link_drive.py
 python rail_guides.py
 python rail_drive.py
+python iris_drive.py
+python iris_fits.py
 python body_foot.py
 python made_parts.py
 python overview.py
 python test_stack.py
 ```
 
-Each script writes its page, its pictures and its tables in `results/`. `overview.py` fills the three tables above. `test_stack.py` checks the calculation itself against cases worked out by hand.
+Each script writes its page, its pictures and its tables in `results/`. `overview.py` fills the four tables above. `test_stack.py` checks the calculation itself against cases worked out by hand.
 
 **Have you measured something?** Put your limits into [process.json](process.json), run all scripts again, and the pages follow.
 
@@ -132,7 +177,9 @@ Each script writes its page, its pictures and its tables in `results/`. `overvie
 | [link_drive.md](link_drive.md) | Link: motor, cam, rollers, stops, springs |
 | [rail_guides.md](rail_guides.md) | Rail: rails, blocks, jaws, stops, fingertips |
 | [rail_drive.md](rail_drive.md) | Rail: motor, gear, racks, shims, springs |
-| [body_foot.md](body_foot.md) | Both: shells, foot, robot plate, board, camera, tool point |
+| [iris_drive.md](iris_drive.md) | Iris: motor unit, teeth, three fingers, springs |
+| [iris_fits.md](iris_fits.md) | Iris: bearing seats, steel cores, sleeves, crown, heights, and how often a hand needs work by hand |
+| [body_foot.md](body_foot.md) | Shells of Link and Rail, foot, robot plate, board, camera, tool point |
 | [made_parts.md](made_parts.md) | Every made part, feature by feature |
 | Sources | [printed parts](sources_print.md), [metal parts](sources_metal.md), [bought parts](sources_bought.md) |
 
