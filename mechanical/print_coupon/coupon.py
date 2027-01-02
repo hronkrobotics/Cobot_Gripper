@@ -1,7 +1,7 @@
-"""Fit coupons for OLGA Link and OLGA Rail. What to do with the prints: README.md
+"""Fit coupons for OLGA Link, OLGA Rail and OLGA Iris. What to do with the prints: README.md
 
     python cadkit/printing.py print_coupon/link         checks, slices and writes link/print/
-    python cadkit/printing.py print_coupon/rail         the same for the other hand
+    python cadkit/printing.py print_coupon/rail         the same for the other hands: rail, iris
     python print_coupon/coupon.py link                  measures the holes in the pieces and compares them with the bought parts
     python print_coupon/coupon.py link picture          makes coupon_link.jpg (needs the second Python of cadkit/photo.py)
 
@@ -36,7 +36,7 @@ EASE = 0.5                                                             # the row
 
 # ================================================================ the real parts
 class Hand:
-    """the part scripts of one hand. Both hands use the same file names, so only one hand can be open in one run of Python"""
+    """the part scripts of one hand. All hands use the same file names, so only one hand can be open in one run of Python"""
 
     def __init__(self, name):
         self.name, d = name, os.path.join(MECH, name)
@@ -51,8 +51,9 @@ class Hand:
         """real part as a solid. make = 'module.function' as in the table of the hand"""
         if name not in self.got:
             f = os.path.join(asm.CACHE, 'coupon_' + stamp(self.name, make) + '.brep')
-            if os.path.exists(f):
-                self.got[name] = import_brep(f)
+            kit = self.kept(make)
+            if os.path.exists(f) or os.path.exists(kit):
+                self.got[name] = import_brep(f if os.path.exists(f) else kit)
             else:
                 m, fn = make.split('.')
                 getattr(importlib.import_module(m), fn)()
@@ -62,6 +63,14 @@ class Hand:
                 os.replace(f + f'.{os.getpid()}', f)
                 self.got[name] = s
         return self.got[name]
+
+    def kept(self, make):
+        """the file in which cadkit/asm.py keeps this part after a check of the whole hand. It saves minutes"""
+        before, asm.GRIP = getattr(asm, 'GRIP', None), os.path.join(MECH, self.name)
+        try:
+            return os.path.join(asm.CACHE, asm.made_key(make) + '.brep')
+        finally:
+            asm.GRIP = before
 
 
 def stamp(which, make=''):
@@ -482,6 +491,105 @@ def rail_key():
     return loose('Key 1', '1', rail_all()['key']).done()
 
 
+# ================================================================ OLGA Iris
+def iris_all():
+    H = hand('iris')
+    D, P, S = H.D, H.P, H.S
+    body, crown = H.part('parts_body.body', 'Body'), H.part('parts_body.crown', 'Crown')
+    arm, sector = H.part('parts_drive.arm', 'Arm'), H.part('parts_drive.sector', 'Sector')
+    up, q = '-z', {}                                                   # all four are printed with their upper face on the bed
+    x, y = P.polar(D.R, D.PIVOTS[0])
+    w = P.TOP_SEAT + 1.6
+    q['big'] = Piece(crown, up, (x - w, x + w), (y - w, y + w), (D.TOP_BRG[1] - 4.0, D.TOP_BRG[1] + 1.2), what='seat of a 6805', tube='xy')
+    w = P.LOW_SEAT + 1.6
+    q['small'] = Piece(body, up, (x - w, x + w), (y - w, y + w), (D.LEDGE - 1.4, D.LOW_BRG[1] - .4), what='seat of a 6802', tube='xy')
+    w = D.NECK[1] + .4
+    q['neck'] = Piece(arm, up, (-w, w), (-w, w), (D.NECK_END - 3.0, D.NECK_END + 4.6), what='neck of the arm', tube='xy')
+    w = D.KEY['r'][1] + 2.4
+    q['grooves'] = Piece(sector, up, (-w, w), (-w, w), (D.SEC_Z[1] - 4.0, D.SEC_Z[1] + 1), what='grooves of the sector', tube='xy')
+    w = D.SHAFT[0]
+    q['end'] = Piece(sector, up, (-w, w), (-w, w), (D.LOW_BRG[0] - 1.4, D.LOW_BRG[1] + 1.0), what='lower end of the sector', tube='xy')
+    q['teeth'] = Piece(sector, up, (-10.9, 10.9), (-D.RS - D.M - 1, -D.RS + 6.5), (D.SEC_Z[1] - 6.0, D.SEC_Z[1] + 1), what='five teeth').face('-y')
+    w = D.TIP_R + .2
+    q['socket'] = Piece(arm, up, (D.L - w, D.L + w), (-w, w), (D.ARM_Z[0] - 1, D.CORE_Z + 4.6), what='socket of a finger').face('+x')
+    x, y = P.polar(P.SCREW_R, P.SCREW_A[2])
+    w = P.SCREW_BOSS[0] - .1                                           # without the walls round it. Exactly on its face the cut would fail
+    q['m4'] = Piece(body, up, (x - w, x + w), (y - w, y + w), (P.SCREW_BOSS[1] - 1, P.SEAM + 1), what='boss with the long insert', tube='xy')
+    x, y = P.polar(*D.MP_EARS[0])
+    q['m3'] = Piece(body, up, (x - 4.6, x + 4.6), (y - 4.4, y + 4.4), (D.MP_TOP, P.SEAM + 1), what='plate with an M3 insert')
+    x, y = (abs(v) for v in S.BOARD_HOLES[0])
+    q['m2'] = Piece(body, up, (P.POST['x'] - .5, x + 3.0), (P.BOARD_Y + y - P.POST['y'], P.BOARD_Y + y + P.POST['y']), (S.BOARD_TOP, S.BOARD_TOP + 7.4), what='post of the board')
+    # one end of the pocket of a Foot Strip, the wall behind it stands upright like in the body
+    end, top = S.SIDE_Y[0] + S.STRIP['l'] / 2 + S.STRIP['gap'], S.SIDE_Z + S.SIDE_UP + S.STRIP['h'] / 2 + S.STRIP['gap']
+    q['strip'] = Piece(body, up, (S.FOOT_X - 4.4, S.FOOT_X + 1), (end - GLUE_L - GLUE_GAP, end + PLATE_T), (S.FOOT_Z0, top + 2.2), what='pocket of the Foot Strip').face('+x', '-y')
+    return q
+
+
+def iris_holes():
+    d = 2 * hand('iris').P.LOW_SEAT
+    p = hole_row('Holes 24', [round(d + k * STEP, 2) for k in range(-1, 4)], 27.6, 1.2, 1.8)
+    spot('Holes 24', 'Holes 24', (22.6, 4, 0, 32.6, 30.0, 1.8), 1.0)    # the label points at the upper ring in the middle
+    return p.done()
+
+
+def iris_comb():
+    q = iris_all()
+    return comb('Pieces', [(6, q['teeth']), (7, q['socket'])], [(9, q['m3']), (10, q['m2'])], gap=2.2).done()
+
+
+def iris_strip():
+    """the pocket lies on its side here, as in the body. The bar behind its end lies over the gap between two boards, and the strip hangs straight down"""
+    q, p = iris_all()['strip'], Plate('Strip 11')
+    a = q.at(mid=0, bottom=0).size()
+    h, m = a[5], (a[1] + a[4] + BACK) / 2                              # the bar is equally long on both sides of piece and stiff back
+    p.ext('xy', rect(a[0] - 2.0, m - 10.6, a[0] + PLATE_T, m + 10.6), 0, h, fx.NEW, name='Bar, it lies on the two boards')
+    p.ext('xy', rect(a[0], a[4] - .3, a[3], a[4] + BACK), 0, h, fx.JOIN, name='Stiff back')
+    p.add(q)
+    p.numbers([('11', (a[0] + PLATE_T + a[3]) / 2 - .6, a[4] + BACK / 2 - .2)], h)
+    spot(11, 'Strip 11', a, .3)
+    return p.done()
+
+
+def iris_loose(no):
+    """rings and short pins that are put together by hand, each with its number on a tab"""
+    name, key = {1: ('Seat 1', 'big'), 2: ('Seat 2', 'small'), 3: ('Neck 3', 'neck'), 4: ('Grooves 4', 'grooves'), 5: ('End 5', 'end'), 8: ('Boss 8', 'm4')}[no]
+    return loose(name, str(no), iris_all()[key]).done()
+
+
+def iris_seat_1():
+    return iris_loose(1)
+
+
+def iris_seat_2():
+    return iris_loose(2)
+
+
+def iris_neck():
+    return iris_loose(3)
+
+
+def iris_grooves():
+    return iris_loose(4)
+
+
+def iris_end():
+    return iris_loose(5)
+
+
+def iris_boss():
+    return iris_loose(8)
+
+
+def iris_sleeve():
+    """printed in TPU: the open end of a Finger Sleeve, for the steel core"""
+    H = hand('iris')
+    D, s = H.D, H.part('parts_drive.finger_sleeve', 'Finger Sleeve')
+    w = D.FINGER_R + .5
+    p = Plate('Sleeve End')
+    p.add(Piece(s, '-z', (D.L - w, D.L + w), (-w, w), (D.ARM_Z[1] - 1, D.ARM_Z[1] + 10.0), what='end of a finger sleeve').at(mid=0, bottom=0))
+    return p.done()
+
+
 UP = {'USB Flap': '-x'}                                                # the flap is a whole part of the hand in its own frame, the others are drawn as they lie on the bed
 FLAT = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 LYING = {'USB Flap': ((0.0, 0.0, -1.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0))}
@@ -490,7 +598,10 @@ LIST = {'link': {'Pieces': ('link_comb', 'petcf', (0, 0)), 'Holes 16': ('link_ho
                  'Pin 13': ('link_pin', 'petcf', (90, -2)), 'Strip 3': ('link_strip', 'petcf', (92, -24)), 'Key 1': ('link_key', 'petcf', (68, -34)),
                  'Post 10': ('link_post', 'petcf', (96, -42)), 'Pad End': ('pad_piece', 'tpu', (124, -4)), 'USB Flap': ('usb_flap', 'tpu', (124, -36))},
         'rail': {'Pieces': ('rail_comb', 'petcf', (0, 0)), 'Strip 3': ('rail_strip', 'petcf', (14, -29)), 'Key 1': ('rail_key', 'petcf', (40, -28)),
-                 'Spring Plug': ('rail_plug', 'petcf', (62, -33)), 'Pad End': ('pad_piece', 'tpu', (106, 2)), 'USB Flap': ('usb_flap', 'tpu', (106, -28))}}
+                 'Spring Plug': ('rail_plug', 'petcf', (62, -33)), 'Pad End': ('pad_piece', 'tpu', (106, 2)), 'USB Flap': ('usb_flap', 'tpu', (106, -28))},
+        'iris': {'Holes 24': ('iris_holes', 'petcf', (0, 0)), 'Pieces': ('iris_comb', 'petcf', (76, 14)), 'Strip 11': ('iris_strip', 'petcf', (102, -38)),
+                 'Seat 1': ('iris_seat_1', 'petcf', (6, -78)), 'Seat 2': ('iris_seat_2', 'petcf', (42, -72)), 'Neck 3': ('iris_neck', 'petcf', (72, -72)), 'Grooves 4': ('iris_grooves', 'petcf', (102, -72)),
+                 'End 5': ('iris_end', 'petcf', (76, -38)), 'Boss 8': ('iris_boss', 'petcf', (142, -38)), 'Sleeve End': ('iris_sleeve', 'tpu', (132, -72))}}
 
 
 # ================================================================ measuring
@@ -520,6 +631,11 @@ def bought(which, name):
 def bores(H, q):
     """number, name, piece, point in the hole, how far that is behind the mouth, direction into the piece, bought part: diameter, length"""
     D, P, S = H.D, H.P, H.S
+    if H.name == 'iris':
+        (x, y), (u, v), (a, b), (bx, by) = P.polar(D.R, D.PIVOTS[0]), P.polar(P.SCREW_R, P.SCREW_A[2]), P.polar(*D.MP_EARS[0]), (abs(c) for c in S.BOARD_HOLES[0])
+        return [(1, 'bearing 6805 in the crown', q['big'], (x, y, D.TOP_BRG[1] - 3.4), .6, '+z', bought('iris', 'b6805')[0], 4.0), (2, 'bearing 6802 in the body', q['small'], (x, y, D.LOW_BRG[1] - 1.0), .6, '-z', bought('iris', 'b6802')[0], 5.0),
+                (7, 'hexagon 10 of a finger core', q['socket'], (D.L, 0, D.CORE_Z + 4.0), .6, '-z', 10.0, 4.6), (8, 'long M4 insert in a boss', q['m4'], (u, v, P.INSERT_Z - .6), .6, '-z', *bought('iris', 'insert_m4_long')),
+                (9, 'M3 insert for the motor plate', q['m3'], (a, b, D.MP_TOP + .6), .6, '+z', *bought('iris', 'insert_m3')), (10, 'M2 screw for the board', q['m2'], (bx, P.BOARD_Y + by, S.BOARD_TOP + .6), .6, '+z', 2.0, 5.0)]
     g = S._flap_dir(P.BOARD_Y)
     hook = (4, 'anchor of the USB flap, neck', q['usb'], (S.FOOT_X - S.FLAP['t'] - .3, P.BOARD_Y + S.USB_V + g * S.FLAP['anchor'], S.usb_z()), .3, '-x', 3.0, 3.0)
     ins3 = bought(H.name, 'insert_m3')
@@ -572,7 +688,10 @@ LABEL = {'link': {'5': ('5  bearing 695\n(from behind)', -60, -95), '6': ('6  sl
                   '12': ('12  bearing 688, glue test', 0, 110), 'Holes 16': ('rings for bearing 688', -60, 110), 'Pad End': ('end of the soft pad', 0, -75), 'USB Flap': ('USB Flap', 0, 115)},
          'rail': {'5': ('5  rail groove,\ntwo M3 inserts', -20, -95), '6': ('6  nut slot', -25, -110), '7': ('7  dowel 3', 0, -70), '8': ('8  M3 insert', -5, -110), '9': ('9  M3 insert\n(from behind)', 5, -65),
                   '4': ('4  USB flap\n(from behind)', 55, -100), '10': ('10  M2 screw\n(from behind)', 110, -70), '2': ('2  pad groove', -35, 80), '0': ('row for the 3 mm dowel', 0, 75),
-                  '3': ('3  Foot Strip,\nglue test', -60, 100), '1': ('1  finger key', 0, 90), 'Spring Plug': ('Spring Plug', 20, 85), 'Pad End': ('end of the soft pad', 110, -80), 'USB Flap': ('USB Flap', 0, 115)}}
+                  '3': ('3  Foot Strip,\nglue test', -60, 100), '1': ('1  finger key', 0, 90), 'Spring Plug': ('Spring Plug', 20, 85), 'Pad End': ('end of the soft pad', 110, -80), 'USB Flap': ('USB Flap', 0, 115)},
+         'iris': {'Holes 24': ('rings for bearing 6802', 0, -45), '6': ('6  five teeth', -30, -80), '7': ('7  hexagon of a\nfinger (from below)', 20, -85), '10': ('10  M2 screw', 88, 45), '8': ('8  long M4 insert\n(from below)', 10, -80),
+                  '9': ('9  M3 insert', 0, 70), '1': ('1  bearing 6805', 0, 100), '2': ('2  bearing 6802\n(from below)', 0, 106), '3': ('3  neck of\nan arm', 0, 105), '4': ('4  grooves for 3\n(from below)', 0, 106),
+                  '5': ('5  goes into\na 6802', -100, 10), '11': ('11  Foot Strip,\nglue test', 75, -5), 'Sleeve End': ('end of a\nFinger Sleeve', 20, 90)}}
 
 
 def picture(which):
@@ -655,7 +774,7 @@ class Draw:
         s, y0 = 8.0, top + 238                                         # pixels per mm, upper face of the boards
         self.d.rectangle((0, top, self.im.width, self.im.height), fill=(250, 250, 251))
         self.text(40, top + 22, 'Glue tests, seen from the side. One full 10 litre bucket on a cord, that is 10 kg', 30)
-        shows = [('pin', 40, 'Pin in 13: lies on its side'), ('strip', 690, 'Foot Strip in 3: turned over'), ('seat', 1300, 'Bearing in 12: turned over')] if which == 'link' else [('strip', 40, 'Foot Strip in 3: turned over')]
+        shows = [('pin', 40, 'Pin in 13: lies on its side'), ('strip', 690, 'Foot Strip in 3: turned over'), ('seat', 1300, 'Bearing in 12: turned over')] if which == 'link' else [('strip', 40, 'Foot Strip in 3: turned over')] if which == 'rail' else [('side', 40, 'Foot Strip in 11')]
         for kind, x0, name in shows:
             self.text(x0, top + 76, name, 27)
             c = x0 + 250
@@ -670,7 +789,7 @@ class Draw:
                 self.text(c + 17 * s, y0 - 15 * s, '2 mm from\nthe end', 23, False)
                 self.text(c - 30 * s, y0 + 11 * s, 'one wood\nscrew 4 mm', 23, False)
             else:
-                g = 6.5 if kind == 'strip' else 10.5
+                g = 10.5 if kind == 'seat' else 6.5
                 R(-g - 16, -9, -g, 0, self.WOOD), R(g, -9, g + 16, 0, self.WOOD)
                 x = c
                 if kind == 'strip':
@@ -679,6 +798,11 @@ class Draw:
                     self.d.line((c - 4.7 * s, y0 + 4.5 * s, c + 4.7 * s, y0 + 4.5 * s), fill=self.INK, width=3)
                     y = y0 + 10.4 * s
                     self.d.ellipse((c - 2.2 * s, y - 2.2 * s, c + 2.2 * s, y + 2.2 * s), fill=(250, 250, 251), outline=self.INK)
+                    self.text(c + (g + 1.5) * s, y0 + 10.5 * s, 'gap 13 mm, cord through\nthe hole of the strip', 23, False)
+                elif kind == 'side':
+                    R(-10.6, 0, 10.6, 4.2, self.BLACK), R(-4.45, -4.5, 4.45, 0, self.BLACK)
+                    R(-4.45, -22.3, -1.45, -1, self.STEEL)
+                    x, y = c - 2.95 * s, y0 + 10.4 * s
                     self.text(c + (g + 1.5) * s, y0 + 10.5 * s, 'gap 13 mm, cord through\nthe hole of the strip', 23, False)
                 else:
                     R(-14.6, 0, 14.6, 2, self.BLACK), R(-9.65, -4.5, 9.65, 0, self.BLACK)
@@ -689,10 +813,10 @@ class Draw:
             self.d.line((x, y, x, b), fill=self.RED, width=5)
             self.d.polygon(((x - 62, b), (x + 62, b), (x + 48, b + 100), (x - 48, b + 100)), fill=(120, 160, 200), outline=self.INK)
             self.text(x - 38, b + 32, '10 kg', 28)
-        if which == 'rail':
-            self.text(760, top + 200, 'Black = PET-CF, orange = TPU.\nRendered from the CAD files, nothing is printed yet.', 26, False)
+        if which == 'link':
+            self.text(1230, top + 25, 'Black = PET-CF, orange = TPU. Rendered from the CAD files.', 24, False)
         else:
-            self.text(1230, top + 25, 'Black = PET-CF, orange = TPU. Nothing is printed yet.', 24, False)
+            self.text(760, top + 200, 'Black = PET-CF, orange = TPU.\nRendered from the CAD files.', 26, False)
 
 
 if __name__ == '__main__':

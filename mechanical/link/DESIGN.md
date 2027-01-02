@@ -141,7 +141,7 @@ Drawings and STEP files: `python cadkit/drawing.py link` writes `drawings/`. Rea
 | Robot Plate | 1 | Aluminum 6061-T6 | As machined, no coating | stays on the robot, same for OLGA Rail | 57 | 14 |
 
 - **Measure the motor first.** The spigot of the cam is 14.9 mm and goes into the ring of the motor. The three threads in its front ring are only 5 mm deep.
-- **The cam grooves are ordered 13.10 +0.05/0 before anodizing.** The hard layer grows 0.025 mm on each wall, so they end at 13.05 to 13.10. A 13.00 bearing must roll through without jamming.
+- **The cam grooves are ordered 13.10 +0.05/0 before anodizing.** The hard layer grows about 0.025 mm on each wall, so they end at 13.04 to 13.11. A 13.00 bearing must roll through without jamming.
 - Ask for the price of the cam before you print the shells. It costs most of all metal parts.
 - The motor plate of OLGA Rail looks alike but is another part.
 

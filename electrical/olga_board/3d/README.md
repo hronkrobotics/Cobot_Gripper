@@ -15,12 +15,12 @@ All numbers on this page are calculated from the model or come from datasheets, 
 
 | File | What it is |
 |---|---|
-| `olga_board_light.step` | the whole board in 43 parts named by reference: `PCB`, `U1`, `J1`, wires `W1` to `W8`, `Solder`. Every solid has a name and a color. Simple shapes of our own, right sizes, about 1000 faces, 1.1 MB. A copy goes to `mechanical/common/step/olga_board.step`, both hands use it |
+| `olga_board_light.step` | the whole board in 43 parts named by reference: `PCB`, `U1`, `J1`, wires `W1` to `W8`, `Solder`. Every solid has a name and a color. Simple shapes of our own, right sizes, about 1000 faces, 1.1 MB. A copy goes to `mechanical/common/step/olga_board.step`, all three hands use it |
 | `olga_board_light.glb` | the same for a web page. One node per reference with its name and value. Copper and print are pictures |
 | `olga_board.step`, `olga_board.glb` | the same board with every detail, 4900 faces, 6.9 and 1.2 MB. **Not in this repository**, because Seeed's model of the XIAO is inside. `make_3d.py` makes them on your computer |
 | `../../../mechanical/common/olga_board_dims.py` | the numbers for the CAD: heights, box of every part, USB opening, plugs, where their wires leave |
 | `make_3d.py` | writes all files, checks them and makes the pictures |
-| `fit_hands.py` | compares every part of the board, with plugs and a USB cable, with every part of both hands |
+| `fit_hands.py` | compares every part of the board, with plugs and a USB cable, with every part of a hand |
 | `olga_parts.py` | the shapes that the stepper board does not have, and the light shapes |
 
 The cable plugs are not in the files, only their numbers are in `olga_board_dims.py`.
@@ -62,10 +62,10 @@ Heights are above the upper face. "Largest" is with the part at the largest size
 
 The datasheet of the XIAO lets its USB socket stand out up to 0.4 mm further than Seeed's 3D model.
 
-## In the two hands
+## In the three hands
 
-`python fit_hands.py link 1.0` and `python fit_hands.py rail 1.0`, with the CAD of 2026-12-25, all parts at their largest size, at all openings, OLGA Link parked too. Places are in the frame of the board.
-**No part of the board hits anything.** The board touches the bodies only where it is held: 0.1 crush ribs in OLGA Link, posts and M2 screws in OLGA Rail. The way in is free: into OLGA Link from the rear, into OLGA Rail from below with the plugs in. For OLGA Link the way was checked without the plugs.
+`python fit_hands.py link 1.0`, then the same with `rail` and `iris`, all parts at their largest size, at all openings, OLGA Link parked too. CAD of 25 December 2026 for OLGA Link and OLGA Rail, of 2 January 2027 for OLGA Iris. Places are in the frame of the board.
+**No part of the board hits anything.** The board touches the bodies only where it is held: 0.1 crush ribs in OLGA Link, posts and M2 screws in OLGA Rail and OLGA Iris. The way in is free: into OLGA Link from the rear, into the two others from below with the plugs in. For OLGA Link the way was checked without the plugs.
 
 | Everything under 1 mm | Gap | Where |
 |---|---|---|
@@ -78,7 +78,10 @@ The datasheet of the XIAO lets its USB socket stand out up to 0.4 mm further tha
 | Link: wire room of J1 to the Rear Door | 0.48 | x -30.3, y -12.9, z 12.9. With the door on, the plug of J1 cannot be lifted: door off first |
 | Rail: board edge to the shells, right | 0.60 | x 35.3 |
 | Rail: wire room of J1 (up to z 15.0) to the robot cable | 0.16 | x -28.0, y -10.9, z 15.1. The wires of J1 have to bend below the robot cable |
-| Both: the same USB plug in its window | 0.25 | on both sides in y. A plug with sharp corners of this size touches the round corners of the window |
+| Iris: board edge to the Body, left and right | 0.60 | x -35.6 and 35.6 |
+| Iris: wire room of J1 (up to z 15.0) to the robot cable | 0.15 | x -28.0, y -12.6, z 15.1. Bend the wires of J1 below the robot cable, as in OLGA Rail |
+| Iris: the same USB plug to the closed USB Flap | none | the flap has to be open while a cable is in |
+| All three: the same USB plug in its window | 0.25 | on both sides in y. A plug with sharp corners of this size touches the round corners of the window |
 
 ## Run it again
 
@@ -89,7 +92,7 @@ pip install build123d numpy scipy shapely pillow manifold3d vtk gerbonara trimes
 python make_3d.py           # writes all files, about a minute
 python make_3d.py check     # about a minute
 python make_3d.py views     # the pictures. "views light" shows the light model
-python fit_hands.py link    # about three minutes, and again with rail. Also after a change of the bodies
+python fit_hands.py link    # about three minutes, and again with rail and iris. Also after a change of the bodies
 ```
 
 * `--board FOLDER` takes another board folder. The files then go into its own `3d` folder, and `mechanical` stays as it is unless you add `--cad-files`.

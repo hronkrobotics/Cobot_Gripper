@@ -45,7 +45,7 @@ KN_NUT = dict(x=13.86, z=-2.2, deep=5.2, w=8.2, bump=.18, screw=5.6, steps=((1.5
 #        slot for the steel flange nut M5 of the finger (DIN 6923: 5 high, 8 across flats, flange 11.8), open to the front. 2.2 of plastic lie between nut and finger. Width for the hexagon with two small ribs behind it,
 #        hole of the screw, half width of the slot round the flange down to 1.5 and 2.9 below its top
 LEV_R, LEV_G = 26.85, 7.1               # roller lever: length, lean (0 = straight down when the arm is upright, + leans to +x at the roller)
-ROLL_R, GROOVE_W = 6.5, 13.1            # 695 bearing as roller. Order 13.10 +0.05/0 before anodising. Both walls grow 0.025, so the finished groove is 13.05 to 13.10
+ROLL_R, GROOVE_W = 6.5, 13.1            # 695 bearing as roller. Order 13.10 +0.05/0 before anodising. Both walls grow about 0.025, so the finished groove is 13.04 to 13.11
 TRIAL_W = 13.3                          # groove of the printed trial cam: printed grooves come out narrow
 RIM = 1.9                               # wall outside the grooves
 

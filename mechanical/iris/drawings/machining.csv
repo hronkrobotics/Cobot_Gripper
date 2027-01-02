@@ -1,5 +1,5 @@
 ﻿part,name of the files,step,drawing,dxf,material,finish,size mm,quantity per gripper,threads,thread kinds,tight sizes,"price class (JLCCNC, from their web pages)",open thread questions
 Robot Plate,robot_plate,robot_plate.step,robot_plate.pdf,robot_plate.dxf,Aluminum 6061-T6,"As machined, no coating",70.4 x 58 x 8,1,4,4xM4,10,"standard order, work on both faces",0
 Foot Strip,foot_strip,foot_strip.step,foot_strip.pdf,foot_strip.dxf,"Aluminum 5052-H32 or 6061-T6, 3.0 sheet","Anodized black, or as cut",23.8 x 9.4 x 3,4,0,,1,"monthly offer size, flat, may be refused as too simple, but 1 tight size(s): standard order, or finish them at home, 3 GD&T frame(s): the offer reads only the STEP file, order standard and ask for them",0
-Hub,hub,hub.step,hub.pdf,hub.dxf,Aluminum 6061-T6,"As machined, no coating",34 x 34 x 18.1,1,0,,2,"standard order, outside the size of the monthly offer",0
-Motor Plate,motor_plate,motor_plate.step,motor_plate.pdf,motor_plate.dxf,"Aluminum 5052-H32 or 6061-T6, 3.0 sheet","As cut, edges broken",58.76 x 54.8 x 3,1,0,,0,"monthly offer size, flat",0
+Hub,hub,hub.step,hub.pdf,hub.dxf,Aluminum 6061-T6,"As machined, no coating",34 x 34 x 18.1,1,0,,5,"standard order, outside the size of the monthly offer",0
+Motor Plate,motor_plate,motor_plate.step,motor_plate.pdf,motor_plate.dxf,"Aluminum 5052-H32 or 6061-T6, 3.0 sheet","As cut, edges broken",58.76 x 54.8 x 3,1,0,,8,"monthly offer size, flat, but 8 tight size(s): standard order, or finish them at home, 4 GD&T frame(s): the offer reads only the STEP file, order standard and ask for them",0

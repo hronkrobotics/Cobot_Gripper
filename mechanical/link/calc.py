@@ -21,7 +21,7 @@ GRIP_LONG, GRIP_LONG_WIDE = 70.0, (110.0, 65.0)       # N per finger for hours. 
 GRIP_MAX, GRIP_TO = 100.0, 134.0                     # firmware: highest grip; wider open than this only the spring grips
 C0_695, C0_688 = 400.0, 710.0                        # static load ratings, N. 695 (13 x 5 x 4): McMaster 7804K108, stainless, 400; chrome steel is about 430 in maker catalogues, we take the lower one. 688 (16 x 8 x 5): catalogue value
 S0 = 0.8                                             # static safety for the rare case that one finger carries the whole motor. Bearing makers allow 0.5 for ball bearings that hardly turn
-GROOVE = 13.075                                     # finished groove: ordered 13.10 +0.05/0, the hard anodising grows 0.025 on BOTH walls, so 13.05 to 13.10
+GROOVE = 13.075                                     # finished groove, middle: ordered 13.10 +0.05/0, the hard anodising grows about 0.025 on BOTH walls, so 13.04 to 13.11
 ONE_N = 100.0                                        # highest force at ONE fingertip while the other finger touches nothing: PET-CF limits of shells, arms and fingers
 DRAG = 0.10                                          # N m, back-drive torque of the AK45-10 (CubeMars page)
 E_ST, E_AL, E_P = 205000.0, 71000.0, 3500.0          # steel, 7075-T6, PET-CF (printed, assumed)
@@ -408,7 +408,7 @@ def moving(out, E_spring):
     t_close = run(138.5, 0, lambda o: .3, top(.5), 24.0, 0.0)[0]
     print(f'  shortest time: open {t_open:.2f} s, close {t_close:.2f} s (24 V, motor limits only). Plan 0.8 s: about {E_spring / .8 + 4:.0f} W while opening')
     res = {}
-    for nm, k in (('windings open (worst case, nothing brakes)', {}), ('motor feeds its own 24 V bus through the diodes', dict(volts=24.0)), ('supply gone, the bus loaded with 3.3 ohm (stands for the brake transistor on the board)', dict(volts=1.5, ohm=3.3))):
+    for nm, k in (('windings open (worst case, nothing brakes)', {}), ('motor feeds its own 24 V bus through the diodes', dict(volts=24.0))):
         q = []
         for o0 in (20, 70, 130):
             t, w, _ = run(o0, 0.0, lambda o: 0.0, 99, **k)
@@ -416,7 +416,7 @@ def moving(out, E_spring):
             q.append((o0, round(t, 2), round(v * 1000), round(.5 * J * w ** 2 / 2 + .5 * M_FIN * v ** 2, 2)))
         res[nm] = q
         print(f'  power lost, {nm}: ' + '; '.join(f'from {o} mm {t} s, {v} mm/s and {e} J per finger' for o, t, v, e in q))
-    print('  parked: nothing moves. The simulation of the board gives 49 to 78 mm/s and 0.9 to 1.2 s with its brake transistor (not tested). If the 24 V stay on and only the driver lets go, the second line counts: the firmware must never switch the motor off with an open hand, it parks first')
+    print('  parked: nothing moves. With the brake of the board a fingertip ends with 65 to 90 mm/s after 0.8 to 0.6 s (calculated, electrical/olga_board/docs/BRAKE.md). If the 24 V stay on and only the driver lets go, the second line counts: the firmware must never switch the motor off with an open hand, it parks first')
     out['power_loss'] = res
     # crash into the rubber strips at full motor speed
     Ek = .5 * J * wn ** 2

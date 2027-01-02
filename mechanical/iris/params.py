@@ -46,7 +46,7 @@ CROWN_Z = TOP_BRG[1] + 3.1              # 103.7 top of the crown, flat
 ARM_Z = (CROWN_Z + 1.0, CROWN_Z + 18.0)                  # 104.7 to 121.7 arms, 17 high
 SPR_TOP = SEC_Z[0] + 3.4                # 82.0 the spring stands 3.4 deep in the sector
 LOW_BRG = (SPR_TOP - 24.8, SPR_TOP - 19.8)               # 57.2 to 62.2 lower bearing 6802, 15 x 24 x 5. The spring stands on it, 19.8 are enough for the longest one
-LEDGE = LOW_BRG[0] - 1.4                # 55.8 the wave washer lies on this ledge, 1.4 high when it works
+LEDGE = LOW_BRG[0] - 1.4                # 55.8 the wave washer lies on this ledge, 1.25 to 1.9 high when it works. It must be one that is much higher when free: Smalley SSB-0095, 3.56 free, presses with 57 to 82 N here. McMaster 9714K17, 1.70 free, is loose in every fourth hand
 SLEEVE_Z = ARM_Z[1] - 70.6              # 51.1 lower end of the sector, with the countersunk M6 that holds the steel core
 PIVOT_Z = SLEEVE_Z + 5.3                # 56.4 lower end of the steel core of the pivot, 60 long
 TIP_Z = ARM_Z[1] + 48.4                 # 170.1 end of the soft fingers
@@ -99,14 +99,14 @@ CORE_TURN = 24.0                        # two of its flats look at the two neigh
 SLEEVE = dict(tight=0.2, top=2.0, edge=2.5)
 
 # ================================================================ sector, arm frame
-THIN = 0.20                             # play of the printed teeth along the pitch circle. The springs push every arm to the same side, so nothing rattles
+THIN = 0.30                             # play of the printed teeth along the pitch circle. The springs push every arm to the same side, so nothing rattles. Less than this and one of the three sectors can bind: bearings, seats and motor never stand exactly in the middle
 ROOT = 0.46                             # round of the tooth root, times the module. Nearly as big as fits: a printed tooth breaks at its root
 STEP = 360.0 / ZS
 SEC_FIRST = -PHI0 + STEP                # middle of the first tooth space, -3.95. When the fingers touch, the second space holds a tooth of the pinion
 SEC_SPACES = 17                         # the last one at -141.1
 SEC_LAST = SEC_FIRST - (SEC_SPACES - 1) * STEP
 SEC_HUB = 15.6
-SHAFT = (8.4, 7.49)                     # lower sleeve of the sector: inside the spring, in the lower bearing (15.0 inside)
+SHAFT = (8.4, 7.49, 7.40)               # lower sleeve of the sector: inside the spring, in the lower bearing (15.0 inside), and below the bearing: thinner there, so that the sleeve finds its way through the seal and the inner ring
 GROOVE = (14.7, 22.7)                   # V ring in the top face, so that only the inner ring of the bearing touches the sector. Both sides 45 degrees: this face lies on the bed
 ZERO = dict(phi=14.0, d=3.2, r=22.0)     # build: a 3 mm pin from below, through the top plate of the body, holds a sector at this arm angle after its spring is wound. The hole then looks at the middle
 
@@ -143,6 +143,7 @@ RING_R, DISC_R = 23.75, 13.5
 MP_BORE, MP_R = 19.2, 27.4              # Motor Plate: bore, outside. It passes the ledges of the foot
 MP_EARS = ((30.0, 30.0), (30.0, 150.0), (30.0, 231.0), (30.0, 309.0))                  # four M3 x 6 from below into inserts of the body: radius, direction. Beside the motor, and all of them pass through the foot
 MP_EAR_R = 3.4
+MP_MARK = (28.6, PLUG_DIR, 1.6)         # half round notch in the edge of the plate: the motor plug goes to this side. Radius, direction, size
 
 
 def motor_plate_outline(d=0.0):

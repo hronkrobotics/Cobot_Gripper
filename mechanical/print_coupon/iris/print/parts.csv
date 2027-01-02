@@ -1,0 +1,11 @@
+part,pieces,material,nozzle_mm,up,direction_from,size_x_mm,size_y_mm,size_z_mm,first_layer_mm2,warp_risk,steep_mm2,longest_bridge_mm,height_to_width,walls,fill,brim_mm,supports,result,remarks,minutes_each,grams_each,grams_solid_cad
+Holes 24,1,PET-CF,0.4,+z,table,81.8,60.9,1.8,1019,some,0,0,0.0,,1.0,0,False,LOOK,"wall 1.20 mm thin (80 mm long, height 0.8 to 1.8) and 4 more places, limit 1.6; floor or roof only 0.40 mm thick, 10 mm2 at height 0.0",8.4,1.8,1.8
+Pieces,1,PET-CF,0.4,+z,table,40.4,33.6,8.0,717,low,54,7.6,0.3,,1.0,0,False,LOOK,"hole starts in the air 2.2 mm, 26 mm2 at height 4.7; floor or roof only 0.40 mm thick, 7 mm2 at height 0.0",18.7,3.7,3.7
+Strip 11,1,PET-CF,0.4,+z,table,8.7,21.2,11.8,129,low,0,0,1.4,,1.0,0,False,ok,,12.8,1.9,1.8
+Seat 1,1,PET-CF,0.4,+z,table,40.3,45.5,5.2,477,low,0,0,0.1,,1.0,0,False,ok,,7.1,1.8,1.8
+Seat 2,1,PET-CF,0.4,+z,table,27.3,32.5,7.4,166,low,76,7.8,0.3,,1.0,0,False,ok,,8.2,1.5,1.5
+Neck 3,1,PET-CF,0.4,+z,table,24.9,30.1,6.7,437,low,0,0,0.3,,1.0,0,False,ok,,11.6,2.8,2.7
+Grooves 4,1,PET-CF,0.4,+z,table,28.8,34.0,4.0,483,low,116,5.2,0.1,,1.0,0,False,ok,,10.8,2.8,2.7
+End 5,1,PET-CF,0.4,+z,table,16.8,22.0,7.4,171,low,10,0,0.4,,1.0,0,False,ok,,8.2,1.0,0.9
+Boss 8,1,PET-CF,0.4,+z,table,10.6,15.8,17.5,60,low,25,4.6,1.7,,1.0,0,False,LOOK,"wall 0.70 mm thin (31 mm long, height 0.3 to 2.0), limit 1.6",15.4,1.5,1.4
+Sleeve End,1,TPU 95A,0.4,+z,table,17.0,17.0,10.0,143,none,0,0,0.6,,1.0,0,False,ok,,22.5,1.8,1.7

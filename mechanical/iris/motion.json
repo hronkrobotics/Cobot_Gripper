@@ -84,67 +84,93 @@
   "drag_Nm": 0.119
  },
  "torque_limit": [
-  [4.0, 2.4],
-  [20.0, 2.4],
-  [40.0, 2.35],
-  [60.0, 2.3],
-  [80.0, 2.25],
-  [100.0, 2.2],
-  [120.0, 2.1],
+  [4.0, 2.25],
+  [20.0, 2.2],
+  [40.0, 2.15],
+  [60.0, 2.1],
+  [80.0, 2.05],
+  [100.0, 2.0],
+  [120.0, 1.95],
   [135.0, 1.65],
   [150.0, 0.75]
  ],
  "torque_limit_why": "one finger alone may get the whole motor and all three springs: printed teeth and arm stay below 30 MPa, three quarters of the yield point of PET-CF",
  "torque_limit_one_printed_finger": [
-  [4.0, 1.15],
-  [20.0, 1.1],
-  [40.0, 1.05],
-  [60.0, 1.0],
-  [80.0, 0.95],
-  [100.0, 0.9],
-  [120.0, 0.8],
+  [4.0, 1.05],
+  [20.0, 1.0],
+  [40.0, 0.95],
+  [60.0, 0.9],
+  [80.0, 0.85],
+  [100.0, 0.8],
+  [120.0, 0.75],
   [135.0, 0.45],
   [150.0, 0.3]
  ],
  "torque_limit_one_printed_finger_why": "until all three fingers touch: then a finger that is blocked alone stays inside our own limit of 16 MPa. Wide open the springs alone reach it",
  "grip": {
-  "max_N": 80.0,
+  "max_N": 55.0,
   "long_N": [
-   [4.0, 24.8],
-   [20.0, 26.1],
-   [40.0, 28.1],
-   [60.0, 30.8],
-   [80.0, 34.6],
-   [100.0, 40.1],
-   [120.0, 49.4],
-   [135.0, 62.5],
-   [150.0, 80.0]
+   [4.0, 24.0],
+   [20.0, 24.4],
+   [40.0, 25.5],
+   [60.0, 27.2],
+   [80.0, 29.7],
+   [100.0, 33.7],
+   [120.0, 40.6],
+   [135.0, 42.5],
+   [150.0, 59.3]
   ],
-  "long_why": "force of each finger for hours, the smaller one of two: what the motor holds with 1.10 N m (heat, simple calculated model) and 80 N for the printed arm (10 MPa held)"
+  "long_why": "force of each finger for hours, the smallest of three: what the motor holds with 1.10 N m (heat, simple calculated model), torque_limit_one_printed_finger, and 80 N for the printed arm (10 MPa held)"
  },
  "wait_opening_mm": 150.0,
- "wait_opening_why": "widest opening the motor may hold against the springs for ever, friction not counted",
+ "wait_opening_why": "widest opening the motor may hold against the springs for ever, friction not counted. Only for the heat",
+ "wait_above_part_mm": 10.0,
+ "wait_above_part_why": "open only so much wider than the part. If the motor driver stops, the springs shut the hand on the part and put at most 43 MPa on the printed teeth, after 20 mm of free way 54",
  "heat": {
   "for_ever_Nm": 1.1,
   "short": [
-   [2.43, 95.0]
+   [2.43, 175.0]
   ],
-  "short_after_Nm": 1.0,
+  "short_after_Nm": 0.88,
   "why": "plastic at the motor 60 C at 25 C room, simple calculated model"
  },
  "near_the_stops": {
   "mm": 6,
   "rpm": 30,
   "Nm": 1.2,
+  "max_Nm_open": 1.5,
   "homing_rpm": 10,
-  "why": "calculated: at full speed and full torque the stops would put 68 MPa on the printed teeth, they can break. With the speed limit in the motor it is 32 MPa, with this rule 13"
+  "why": "calculated: at full speed and full torque the stops would put 73 MPa on the printed teeth, they can break. With the speed limit in the motor it is 34 MPa, with this rule 16"
  },
+ "torque_limit_opening": [
+  [4.0, 1.5],
+  [150.0, 1.5]
+ ],
+ "torque_limit_opening_why": "pulling the hand fully open takes 1.19 N m, with springs that are 10 % stronger 1.30",
  "speed_limit": {
   "motor_rpm": 60,
-  "why": "set in the motor itself, so that a wrong command cannot break the printed teeth at the stops"
+  "motor_erpm": 8400,
+  "plan_rpm": 48,
+  "phase_current_A": 1.4,
+  "why": "motor_erpm and phase_current_A are set in the motor itself with the tool of its maker (fields Motor ERPM limit and phase current). They are for a wrong command: 60 rpm into the open stop puts 34 MPa on the printed teeth, full speed 73. The maker does not say if the speed limit also works in force control mode, bench test T02 has to show it. plan_rpm is the most a program may plan with, so that the motor can follow"
  },
- "play_mm": 0.42,
- "play_note": "one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is 0.05 mm",
+ "time_s": {
+  "open": 1.1,
+  "close": 1.0
+ },
+ "power_loss": {
+  "plug_pulled_s": [0.96, 1.37],
+  "plug_pulled_mm_s": [62, 92],
+  "driver_stops_s": 0.24,
+  "driver_stops_mm_s": 439,
+  "driver_stops_MPa": 52,
+  "lead_open_s": 0.15,
+  "lead_open_mm_s": 1113,
+  "lead_open_MPa": 133,
+  "why": "from 150 mm, nothing between the fingers. Brake of our board with a switch that begins to conduct at 2 to 4 V, as in dev/tests/expected_calc.py"
+ },
+ "play_mm": 0.67,
+ "play_note": "one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is 0.25 mm",
  "stiffness_N_mm": [
   [4.0, 137.0],
   [80.0, 147.0],
@@ -152,12 +178,14 @@
  ],
  "stiffness_note": "one fingertip against a motor that holds, calculated for 50 N",
  "moving_mass_g": {
-  "each_finger_side": 151
+  "each_finger_side": 151,
+  "in_output_inertia": true
  },
+ "finger_with_pad_N_mm": 130,
  "motor_inertia_note": "AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10",
  "output_inertia_kgm2": 0.001656,
  "tip_height_closed": 170.1,
  "measured": false,
- "mass_g": 1489.0,
+ "mass_g": 1494.0,
  "centre_of_mass": [-0.2, -0.2, 74.6]
 }

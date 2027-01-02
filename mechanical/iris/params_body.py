@@ -131,9 +131,10 @@ LEDGE_R, LEDGE_FLAT = 8.2, 11.0         # ledge of the wave washer: 1 mm flat, t
 HEAD_ROOM = D.SLEEVE_Z - 0.7            # free from here up for the lower end of the sector, 1.2 narrower at the very end
 RIB = dict(a=(30.0, 150.0, 270.0), t=3.0, r=34.5, z=48.0)                     # upright ribs under the top plate, between the pockets: directions, thickness, inner end, lower end
 SCREW_R, SCREW_A = 50.0, (30.0, 150.0, 270.0)            # M4 x 35 countersunk, crown to body, from above
-SCREW_BOSS, SPIGOT = (5.4, 65.0), (4.45, 1.5)            # boss in the body: radius, lower end; round nose of the crown (radius, length) that centres it
+SCREW_BOSS, SPIGOT = (5.4, 61.5), (4.45, 1.5)            # boss in the body: radius, lower end; round nose of the crown (radius, length) that centres it
 SPIGOT_PLAY = 0.15
 INSERT_Z = SEAM - SPIGOT[1] - (SPIGOT[0] + SPIGOT_PLAY - 2.8)                     # 74.7: upper face of the M4 inserts, a 45 degree cone leads down to them
+INSERT_L = 8.2                          # long inserts: the screws pull them out the same way they went in, nothing lies on them. 0.5 N m, not more
 LEG = dict(wall=3.0, reach=20.8, z=D.LOW_BRG[1] - 3.0)                 # block with the slot for the lower leg of the spring, slot open to the top: wall round it, length of the slot, lower end of the block
 
 PINION_ROOM = 17.6                      # opening in the top plate, pinion and hub come through from below
@@ -148,20 +149,20 @@ STRIP_WALL = (35.6, 15.0)               # the wall behind the metal strips is th
 POST = dict(x=30.4, y=2.8, h=8.0)       # posts of the board: inner end, half width, height
 
 # ---- robot cable, rear wall. Saddle above the cable, it grows out of the spring pocket over it
-CABLE = (-28.0, 30.0)
+CABLE = (-28.0, 31.0)                   # 1 mm higher than in OLGA Rail: the plug J1 on the board stands right below it
 SADDLE = dict(w=8.0, l=19.0)            # width, length from the wall
 
 # ---- crown, inside
 CROWN_T = 3.0                           # its flat top
 HOUSING_R, TOP_SEAT = 21.7, 18.55       # round wall of the upper bearing, its bore (37.0)
 LIP_R = 16.3                            # opening for the neck of the arm
-COL_R = 5.0                             # tubes of the M4
+COL_R = 6.5                             # columns of the M4. They stand on the body with a ring of 1.9 round the hole for the nose
 OVER = 1.5                              # the arms hit the stop this many degrees after 150 mm
 STOP_A = D.PHI1 + 180 + D.SEC_FIRST - 360 + OVER         # direction of the end face of the sector then, seen from the pivot, 0 = outward: -46.2
 REST_A = D.PHI0 + 180 + D.SEC_LAST - 2.5                 # the other end: a sector without a finger comes to rest here, 2.5 degrees after closed
 PAD = dict(t=3.0, r=(18.6, 28.6), z=(SEAM + 0.9, D.SEC_Z[1] - 0.5), stem=(2.4, 2.4), foot=(5.6, 2.2), play=.1)    # rubber stop: thickness, from and to (distance from the pivot), height, T on its back: neck (width, length), foot (width, thickness)
 STOP_T, REST_T = 9.0, 3.4               # thickness of the two walls
-STOP_R = 18.0                           # they begin this far from the pivot
+STOP_R = 19.2                           # they begin this far from the pivot. The upper bearing, radius 18.5, goes in from below and must pass them
 STOP_Z = SEAM + 0.7                     # and end here
 RIBS = dict(t=2.4, z=D.SEC_Z[1] + 1.0)              # ribs under the top: thickness, lower edge, 1.0 above the sectors
 

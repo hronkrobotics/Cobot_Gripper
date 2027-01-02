@@ -1,6 +1,6 @@
 # Build OLGA Rail
 
-**CAD and design complete, initial prototyping underway.** All forces and times are calculated or guessed.
+**This is the guide for the first prototype.** All forces and times are calculated or estimated, so test every step, and [tell us](https://github.com/hronkrobotics/Cobot_Gripper/issues) where a step does not fit.
 
 ![OLGA Rail, the parallel gripper: a black printed body with two fingers that slide on steel rails, half open](../../docs/img/rail_hero.jpg)
 
@@ -380,7 +380,7 @@
 
 **Tools:** safety glasses · small cut-off wheel · Spring Stretcher (printed bench tool) · 2 mm hex key · 2.5 mm hex key, long · 4 mm hex key · luggage scale · two loops of strong string · stick 100 mm long, on a string · long pliers · phone for slow motion video · folded towel · dry cardboard · a second person
 
-**How tight:** M3 in the plugs: 0.4 N m. Long M3: 0.2 N m.
+**How tight:** All M3 of this step: 0.2 N m, they pull on inserts in plastic.
 
 ### 7a. Cut and test the springs
 
@@ -758,7 +758,7 @@
 
 **Tools:** 2.5 mm hex key · Loctite 222 · meter · kitchen foil · cable tie or tape · cloth
 
-**How tight:** M4: 1.0 N m, crosswise, by hand key only. Again later: M5 0.55, spring plugs 0.4, motor plate 0.3 N m from below.
+**How tight:** M4: 1.0 N m, crosswise, by hand key only. Again later: M5 0.55, motor plate 0.3 from below, spring plugs 0.2 N m.
 
 1. Close the hand. Put the foot over the plate, cable to the rear. It must sit flat without force.
 2. Look past each side screw. Fill a gap between shell and plate with strips of aluminum foil, else the screw bends the wall for as long as the hand is mounted.

@@ -41,8 +41,8 @@ def sector():
     p = Part('Sector')
     z0, z1 = D.SEC_Z
     p.ext('xy', toothed(D.M, D.ZS, D.SEC_FIRST, D.SEC_SPACES, D.THIN, D.SEC_HUB, D.ROOT), z0, z1, NEW, name='Teeth and web')
-    (rs, rb), zb, ze = D.SHAFT, D.LOW_BRG[1], D.SLEEVE_Z
-    p.turn(rounded([(0, ze), (rb - .5, ze), (rb, ze + .5), (rb, zb), (rs, zb), (rs, z0 + 4), (0, z0 + 4)]), JOIN, name='Lower half of the pivot')
+    (rs, rb, rl), zb, ze, zl = D.SHAFT, D.LOW_BRG[1], D.SLEEVE_Z, D.LOW_BRG[0] - .4
+    p.turn(rounded([(0, ze), (rl - .5, ze), (rl, ze + .5), (rl, zl), (rb, zl + rb - rl), (rb, zb), (rs, zb), (rs, z0 + 4), (0, z0 + 4)]), JOIN, name='Lower half of the pivot')
     p.cut('xy', circle(0, 0, D.SPR_ROOM), z0 - 1, D.SPR_TOP, holes=[circle(0, 0, rs)], name='Room for the last turn of the spring')
     a, b = D.leg_up()
     p.cut('xy', move(rect(-D.LEG_W / 2, -.5, D.LEG_W / 2, D.LEG_REACH, 1.0), *a, rot=b - 90), z0 - 1, D.SPR_TOP, name='Groove for the upper leg of the spring')
@@ -92,6 +92,7 @@ def motor_plate():
     p.ext('xy', D.motor_plate_outline(), z0, z1, NEW, holes=[circle(0, 0, D.MP_BORE)], name='Plate')
     p.hole([(*_polar(D.RING_R, a), z1) for a in D.RING_A], '-z', 2.9, 4.0, head=5.0, sink=0.0, name='M2.5 countersunk, motor ring')
     p.hole([(*_polar(r, a), z0) for r, a in D.MP_EARS], '+z', 3.4, 4.0, name='M3, body, screws from below')
+    p.cut('xy', circle(*_polar(*D.MP_MARK[:2]), D.MP_MARK[2]), z0 - 1, z1 + 1, name='Mark: the motor plug is on this side')
     return p.done()
 
 

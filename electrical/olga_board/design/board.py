@@ -1,6 +1,6 @@
 """OLGA board: the single source of truth.
 
-One flat board for both OLGA grippers (Rail and Link) with a CubeMars AK45-10 V3.0 motor.
+One flat board for all three OLGA hands (Link, Rail and Iris) with a CubeMars AK45-10 V3.0 motor.
 Everything in olga_board/kicad, olga_board/jlcpcb and olga_board/docs is written from this file by make.py.
 
 
@@ -33,14 +33,14 @@ UNDER_MODULE = 6.5                  # parts under the plugged-in XIAO must stay 
 WIRE_D = 1.6                        # insulated 22 AWG wire, outside diameter, mm (estimated)
 WIRE_PUSH = 0.5                     # how far a wire may be pushed sideways to pass a part body, mm
 
-# ------------------------------------------------------------------ room inside the two hands (design/room.csv, origin = middle of the board)
+# ------------------------------------------------------------------ room inside the three hands (design/room.csv, origin = middle of the board)
 ROOM_AIR = 0.8                      # air between a part, plug included, and the hands
 SIDE_AIR = 0.2                      # air sideways to anything in the hands that is lower than the part. room.csv has 1 mm cells, so the real air is up to 1 mm more
 SLIDE = [(32.6, 6.0), (34.0, 99.0)]  # OLGA Link: outside this |x| nothing may stand lower than this above the board, it would meet the rails while the board slides in
-CORNER_R, CORNER = 4.0, (33.0, 16.5)  # posts of OLGA Rail around the screws, and rails outside |x| 33.0 where |y| is above 16.5
+CORNER_R, CORNER = 4.0, (33.0, 16.5)  # posts of OLGA Rail and OLGA Iris around the screws, and rails outside |x| 33.0 where |y| is above 16.5
 LEDGE = (32.4, 24.4)                # the board lies on ledges outside this |x| and above this y: no solder joint there
 PLUG_WIRES = 15.0                   # free height wanted above the pins of J1 and J2, because their wires go straight up
-OVERHANG = {}                       # parts that may look over the board edge, mm. None: the walls of both hands leave only 0.4 mm of air
+OVERHANG = {}                       # parts that may look over the board edge, mm. None: the walls of OLGA Link leave only 0.4 mm of air, those of the two others 0.6
 
 # False: W1, W2 ... are wires on the component side, as on the perfboard (one copper layer).
 # True: they are printed as tracks on the top layer. JLCPCB charges the same for two layers, and there is nothing to solder.
@@ -91,7 +91,7 @@ STOCK = {
     "xiao_socket":   dict(value="XIAO ESP32-S3", print="XIAO", maker="Samtec", mpn="SLW-107-01-T-S", dk=DK + "samtec-inc/SLW-107-01-T-S/1104829", usd=0.97, qty=2, lead=0.75,
                           name="Low socket strip 1 x 7, 4.6 mm high", alt="a normal 8.5 mm high socket also fits the holes, but the board is then 15.5 mm high"),
     "buck":          dict(value="TSR 1-2450", print="24V-5V", maker="Traco Power", mpn="TSR 1-2450", dk=DK + "traco-power/TSR-1-2450/9383780", usd=6.28, lead=0.56,
-                          name="24 V to 5 V converter, 1 A, SIP-3", alt="LCSC C22371890, YLPTEC R-78E5.0-1.0, same size and pins. The K7805-1000R3 from AliExpress is 17.5 mm tall and does not fit"),
+                          name="24 V to 5 V converter, 1 A, SIP-3", alt="LCSC C22371890, YLPTEC R-78E5.0-1.0, same size and pins. Only from YLPTEC, it takes 36 V: parts of other makers with this name end at 28 V. The K7805-1000R3 from AliExpress is 17.5 mm tall and does not fit"),
     "can":           dict(value="MCP2562-E/P", print="MCP2562", maker="Microchip", mpn="MCP2562-E/P", dk=DK + "microchip-technology/MCP2562-E-P/4079966", usd=1.31, lead=0.6,
                           name="CAN transceiver with 3.3 V logic pin, DIP-8", alt="MCP2562FD-E/P, 1.54 USD, same pins " + DK + "microchip-technology/MCP2562FD-E-P/4842807 . Not the MCP2561 or MCP2551"),
     "rs485":         dict(value="SN75HVD12P", print="75HVD12", maker="Texas Instruments", mpn="SN75HVD12P", dk=DK + "texas-instruments/SN75HVD12P/522599", usd=8.89, lead=0.6,
@@ -104,7 +104,7 @@ STOCK = {
     "ptc":           dict(value="RUEF135", print="1.35A", maker="Littelfuse", mpn="RUEF135", dk=DK + "littelfuse-inc/RUEF135/5016005", usd=0.54, lead=0.6,
                           name="Resettable fuse, 30 V, holds 1.35 A at 20 C", alt="any 30 V fuse for 1.1 to 1.35 A, 5 mm legs, disc up to 9 mm wide"),
     "schottky2":     dict(value="SB260", print="SB260", maker="Vishay", mpn="SB260-E3/54", dk=DK + "vishay-general-semiconductor-diodes-division/SB260-E3-54/2146198", usd=0.79, lead=0.86,
-                          name="Schottky diode 60 V 2 A, DO-15", alt="SB240 or SR240, 40 V 2 A in DO-15: AliExpress, option SR240 " + AE + "4000208639579.html"),
+                          name="Schottky diode 60 V 2 A, DO-15", alt="SR260, 60 V 2 A in DO-15: AliExpress, option SR260, not the SR240 beside it " + AE + "4000208639579.html"),
     "tvs":           dict(value="P6KE30A", print="P6KE30A", maker="Littelfuse", mpn="P6KE30A", dk=DK + "littelfuse-inc/P6KE30A/285938", usd=0.66, lead=0.86,
                           name="TVS diode, one-way, 25.6 V stand-off, DO-15", alt="another maker's P6KE30A, not P6KE30CA (two-way)"),
     "schottky1":     dict(value="1N5819", print="1N5819", maker="Taiwan Semiconductor", mpn="1N5819", dk=DK + "taiwan-semiconductor-corporation/1N5819/7357079", usd=0.32, lead=0.86,

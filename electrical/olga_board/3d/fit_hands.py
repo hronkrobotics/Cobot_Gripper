@@ -1,10 +1,10 @@
-"""Does the real board fit into both hands? Every part of the 3D model, with plugs, wires and a USB cable, against every part of the CAD.
+"""Does the real board fit into the hands? Every part of the 3D model, with plugs, wires and a USB cable, against every part of the CAD.
 
-    python fit_hands.py link|rail [least gap, default 0.5]
+    python fit_hands.py link|rail|iris [least gap, default 0.5]
 
 mechanical/cadkit/asm.py treats the board as one part and forgives overlaps with the shells, because of the crush ribs. This script looks at each board part alone.
 1. in place, at many openings: overlaps and gaps below the limit, with the place in the frame of the board (../design/board.py: middle of the outline, upper face = 0)
-2. the way in: OLGA Link from the rear without plugs, OLGA Rail from below with the plugs in, against all parts that are already there at that build step
+2. the way in: OLGA Link from the rear without plugs, OLGA Rail and OLGA Iris from below with the plugs in, against all parts that are already there at that build step
 Reads mechanical/ and writes nothing.
 """
 import os
@@ -24,8 +24,9 @@ import trimesh                                               # noqa: E402
 from frames import matrix4                                   # noqa: E402
 from scipy.spatial import cKDTree                            # noqa: E402
 
-OPEN = {"link": [-2.5, *range(0, 141, 5), 141, 142, 143, 144, 145], "rail": [-3, *range(0, 141, 10)]}[HAND]
-WAY = {"link": (0, -1, 0), "rail": (0, 0, -1)}[HAND]
+OPEN = {"link": [-2.5, *range(0, 141, 5), 141, 142, 143, 144, 145], "rail": [-3, *range(0, 141, 10)], "iris": [3, *range(10, 151, 10)]}[HAND]
+WAY = {"link": (0, -1, 0), "rail": (0, 0, -1), "iris": (0, 0, -1)}[HAND]
+SHUT = max(0, OPEN[0])                                       # opening for the two looks at one place only
 A = asm.Asm(HAND)
 AT = np.array([c[2][0] for c in A.T.CH if c[1] == "Board"][0])
 BUILD = [c[3] for c in A.T.CH if c[1] == "Board"][0]
@@ -42,7 +43,7 @@ def board_parts():
         if e["plug"]:
             out.append(("plug in " + r, e["plug"], X.mesh(X.plug_at(r))))
             q = e["with_plug"]
-            if HAND == "link":                               # there the plugs go in after the board. On OLGA Rail they are in before
+            if HAND == "link":                               # there the plugs go in after the board. On the other hands they are in before
                 out.append(("lift of " + r, "plug %.0f mm higher" % X.PULL, X.mesh(X.K.box(q[0], q[3], q[1], q[4], 7.1, q[5] + X.PULL))))
         q = e["cable_room"]
         out.append(("wires of " + r, "room up to %.0f" % q[5], X.mesh(X.K.box(q[0], q[3], q[1], q[4], q[2], q[5]))))
@@ -120,11 +121,11 @@ def main():
     print("%s, %d openings from %s to %s, board parts at their largest size, limit %.2f mm. Frame of the board" % (HAND, len(OPEN), OPEN[0], OPEN[-1], NEAR))
     for (r, part), (v, g, o, where, n) in sorted(found.items(), key=lambda q: (-q[1][0], q[1][1])):
         print("  %-8s %-15s %-22s %-22s at opening %s: %s" % ("OVERLAP" if v else "gap %.2f" % g, r, n[:22], part, o, where + (", %.2f mm3" % v if v else "")))
-    edges({p + "#%d" % i: raw[p].transform(f) for i, (p, s, f) in enumerate(hand(0)) if not p.startswith("m2x6")})
+    edges({p + "#%d" % i: raw[p].transform(f) for i, (p, s, f) in enumerate(hand(SHUT)) if not p.startswith("m2x6")})
     # the way in
-    with_plugs = HAND == "rail"
+    with_plugs = HAND != "link"
     movers = [b for b in board if not b[0].startswith(("wires", "USB cable", "lift")) and (with_plugs or not b[0].startswith("plug"))]
-    there = {p + "#%d" % i: raw[p].transform(f) for i, (p, s, f) in enumerate(hand(0)) if s < BUILD}
+    there = {p + "#%d" % i: raw[p].transform(f) for i, (p, s, f) in enumerate(hand(SHUT)) if s < BUILD}
     worst = {}
     for s in np.arange(0, 80.1, .5):
         for r, n, m in movers:

@@ -66,6 +66,15 @@ def _deps(mod, files, seen):
     return seen
 
 
+def made_key(make):
+    """name in the cache of a part that a script makes: changes with every script it uses"""
+    h = hashlib.sha1(b'3')
+    for k, v in sorted(_deps(make.split('.')[0], _files(), {}).items()):
+        h.update(k.encode() + v.encode())
+    h.update(make.encode())
+    return h.hexdigest()[:20]
+
+
 class Asm:
     def __init__(self, name):
         global GRIP
@@ -80,16 +89,11 @@ class Asm:
     # ---- geometry
     def _key(self, part):
         d = self.T.PARTS[part]
-        h = hashlib.sha1(b'3')
         if 'make' in d:
-            for k, v in sorted(_deps(d['make'].split('.')[0], _files(), {}).items()):
-                h.update(k.encode() + v.encode())
-            h.update(d['make'].encode())
-        else:
-            f = self.step_file(part)
-            st = os.stat(f)
-            h.update(f'{f}{st.st_size}{st.st_mtime_ns}'.encode())
-        return h.hexdigest()[:20]
+            return made_key(d['make'])
+        f = self.step_file(part)
+        st = os.stat(f)
+        return hashlib.sha1(f'3{f}{st.st_size}{st.st_mtime_ns}'.encode()).hexdigest()[:20]
 
     def step_file(self, part):
         f = self.T.PARTS[part]['step']

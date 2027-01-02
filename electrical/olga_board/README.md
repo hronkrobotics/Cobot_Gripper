@@ -1,6 +1,6 @@
 # OLGA board
 
-The controller board inside both hands. It feeds the motor, talks to the robot, and brakes the motor when the power goes away. 70 x 50 mm, and you can solder it yourself: all parts have legs.
+The controller board inside all three hands. It feeds the motor, talks to the robot, and brakes the motor when the power goes away. 70 x 50 mm, and you can solder it yourself: all parts have legs.
 
 > **Design complete, initial prototyping underway.** Voltages, currents and times are calculated or come from datasheets. The board is not a safety device.
 
@@ -167,12 +167,12 @@ A one-time fuse sits in the gray 24 V wire and is bound onto the resistor R11. I
 |---|---|---|---|---|---|
 | U1 | Low socket strip 1 x 7, 4.6 mm high | [Samtec SLW-107-01-T-S](https://www.digikey.ca/en/products/detail/samtec-inc/SLW-107-01-T-S/1104829) | 2 | 0.97 | a normal 8.5 mm high socket also fits the holes, but the board is then 15.5 mm high |
 | U2 | CAN transceiver with 3.3 V logic pin, DIP-8 | [Microchip MCP2562-E/P](https://www.digikey.ca/en/products/detail/microchip-technology/MCP2562-E-P/4079966) | 1 | 1.31 | MCP2562FD-E/P, 1.54 USD, same pins [link](https://www.digikey.ca/en/products/detail/microchip-technology/MCP2562FD-E-P/4842807) . Not the MCP2561 or MCP2551 |
-| U3 | 24 V to 5 V converter, 1 A, SIP-3 | [Traco Power TSR 1-2450](https://www.digikey.ca/en/products/detail/traco-power/TSR-1-2450/9383780) | 1 | 6.28 | LCSC C22371890, YLPTEC R-78E5.0-1.0, same size and pins. The K7805-1000R3 from AliExpress is 17.5 mm tall and does not fit |
+| U3 | 24 V to 5 V converter, 1 A, SIP-3 | [Traco Power TSR 1-2450](https://www.digikey.ca/en/products/detail/traco-power/TSR-1-2450/9383780) | 1 | 6.28 | LCSC C22371890, YLPTEC R-78E5.0-1.0, same size and pins. Only from YLPTEC, it takes 36 V: parts of other makers with this name end at 28 V. The K7805-1000R3 from AliExpress is 17.5 mm tall and does not fit |
 | U4 | RS485 transceiver, 3.3 V, DIP-8 | [Texas Instruments SN75HVD12P](https://www.digikey.ca/en/products/detail/texas-instruments/SN75HVD12P/522599) | 1 | 8.89 | LCSC C3231887, MAX3485EPA+, same pins. AliExpress, option MAX3485CPA [link](https://www.aliexpress.com/item/33025227461.html) |
 | J1 | JST XH header, 4 pins, straight, plug from above | [JST B4B-XH-A](https://www.digikey.ca/en/products/detail/jst-sales-america-inc/B4B-XH-A/1651047) | 1 | 0.17 | any JST XH 2.5 mm header with 4 straight pins. Not the side entry type S4B |
 | J2 | JST XH header, 6 pins, straight, plug from above | [JST B6B-XH-A](https://www.digikey.ca/en/products/detail/jst-sales-america-inc/B6B-XH-A/1000381) | 1 | 0.23 | any JST XH 2.5 mm header with 6 straight pins. Not the side entry type S6B |
 | F1 | Resettable fuse, 30 V, holds 1.35 A at 20 °C | [Littelfuse RUEF135](https://www.digikey.ca/en/products/detail/littelfuse-inc/RUEF135/5016005) | 1 | 0.54 | any 30 V fuse for 1.1 to 1.35 A, 5 mm legs, disc up to 9 mm wide |
-| D1 | Schottky diode 60 V 2 A, DO-15 | [Vishay SB260-E3/54](https://www.digikey.ca/en/products/detail/vishay-general-semiconductor-diodes-division/SB260-E3-54/2146198) | 1 | 0.79 | SB240 or SR240, 40 V 2 A in DO-15: AliExpress, option SR240 [link](https://www.aliexpress.com/item/4000208639579.html) |
+| D1 | Schottky diode 60 V 2 A, DO-15 | [Vishay SB260-E3/54](https://www.digikey.ca/en/products/detail/vishay-general-semiconductor-diodes-division/SB260-E3-54/2146198) | 1 | 0.79 | SR260, 60 V 2 A in DO-15: AliExpress, option SR260, not the SR240 beside it [link](https://www.aliexpress.com/item/4000208639579.html) |
 | D2 | TVS diode, one-way, 25.6 V stand-off, DO-15 | [Littelfuse P6KE30A](https://www.digikey.ca/en/products/detail/littelfuse-inc/P6KE30A/285938) | 1 | 0.66 | another maker's P6KE30A, not P6KE30CA (two-way) |
 | D3 | Schottky diode 40 V 1 A, DO-41 | [Taiwan Semiconductor 1N5819](https://www.digikey.ca/en/products/detail/taiwan-semiconductor-corporation/1N5819/7357079) | 1 | 0.32 | AliExpress, option 1N5819 [link](https://www.aliexpress.com/item/1005001552094086.html) |
 | C1 | Electrolytic capacitor 100 uF 50 V, 8 x 11.5 mm, low ESR | [Panasonic EEU-FR1H101](https://www.digikey.ca/en/products/detail/panasonic-electronic-components/EEU-FR1H101/2433588) | 1 | 0.71 | any 100 uF 50 V low ESR type of 8 x 11.5 or 8 x 13 mm. Not a 10 mm can, it is too high |

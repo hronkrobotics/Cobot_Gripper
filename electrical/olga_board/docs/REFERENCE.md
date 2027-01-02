@@ -39,11 +39,11 @@ Follow the 24 V from the robot plug: it goes through a fuse and a diode to the m
 J1 and J2 are JST XH and stand upright along the left edge, the plug comes from above. They have 4 and 6 pins, so no plug fits the wrong header. The square pad is pin 1. It is the pin closest to the lower edge on both, so **the motor plug counts from the bottom**.
 
 * **Motor plug:** on the maker's photo red (+24 V) is the pin far from the two CAN pins, but that is only a photo. Measure it, [step 6](../README.md#first-power-on-step-by-step).
-* Motor lead: 22 AWG, two wires side by side for 24 V and two for GND, CAN pair twisted. Length from the motor plug to the plug of the board: 100 mm for OLGA Link, 50 mm for OLGA Rail. A longer lead does not fit into the body.
+* Motor lead: 22 AWG, two wires side by side for 24 V and two for GND, CAN pair twisted. Length from the motor plug to the plug of the board: 100 mm for OLGA Link, 50 mm for OLGA Rail and OLGA Iris. A longer lead does not fit into the body.
 * Sensor: the AS5600 board runs on 3.3 V. Its DIR pin goes to GND. The pull-ups (R4, R5) are on this board. Solder its wires into the pads of J3 and tie them down.
 * Hold each cable with a tie on the gripper body, above the plugs. The contacts must not carry the pull.
-* The wires leave both plugs straight upwards. Above the pins at least 15 mm are free, that is 5 mm above the plug: enough for one narrow bend of 22 AWG wire. Do not lay them over the middle of the board, the motor sits 13.1 mm above it. Only the two wires of the [thermal fuse](THERMAL_FUSE.md) have to go there, laid flat. Do not lead the wires of J1 down past pin 1 either: the rear door of OLGA Link stands there, 12.8 mm above the board.
-* **When to plug in.** In both hands push J1 and J2 in while the board is still outside. A plug needs about 5 to 6 mm of lift (estimated), more than there is over J1 in the finished OLGA Rail.
+* The wires leave both plugs straight upwards. Above the pins at least 15 mm are free, that is 5 mm above the plug: enough for one narrow bend of 22 AWG wire. Do not lay them over the middle of the board: in OLGA Rail and OLGA Iris the motor sits 13.1 mm above it. Only the two wires of the [thermal fuse](THERMAL_FUSE.md) have to go there, laid flat. Do not lead the wires of J1 down past pin 1 either: the rear door of OLGA Link stands there, 12.8 mm above the board.
+* **When to plug in.** In every hand push J1 and J2 in while the board is still outside. A plug needs about 5 to 6 mm of lift (estimated), more than there is over J1 in the finished OLGA Rail and OLGA Iris.
 
 ## CAN end resistor
 
@@ -84,9 +84,9 @@ The heights of all parts are in the [tables of the board page](../README.md#all-
 * **Below the board:** 2 mm with the legs cut, 1.9 mm for the legs that stay as they are. The limit is 3.0 mm.
 * **USB:** the middle of the socket is 26.3 mm up the right edge and about 10 mm above the board. A USB plug is thicker than the socket and reaches about 13.2 mm, but outside the board edge and only while you flash.
 * **Plugs and cables:** J1 and J2 stand at the left edge, from 3.4 to 9.2 mm inside it and from 11.2 to 41.3 mm above the lower edge. With the plug in they are 9.8 mm high, and the wires go straight up from there. No plug, wire or part looks over any edge.
-* **Room in the hands:** the least air is 1.3 mm, above the XIAO, where a cable tie of OLGA Link sits. The test in `check.py` asks for 0.8 mm. Sideways the closest part is Q1, about 0.9 mm from the cam disc of OLGA Link. It is only as good as the CAD files of 2026-12-25: if the hands change, run `mechanical/common/board_room.py`, copy `room.csv` here and run the check again.
+* **Room in the hands:** the least air is 1.5 mm, between the XIAO and the motor of OLGA Rail and OLGA Iris. The test in `check.py` asks for 0.8 mm. Sideways the closest part is Q1, about 0.9 mm from the cam disc of OLGA Link. It is only as good as the CAD files of 2 January 2027: if a hand changes, run `mechanical/common/board_room.py`, copy `room.csv` here and run the check again.
 * **Corners and side edges:** no part within 4 mm of an M2 hole, nothing that stands on the board closer than 3.4 mm to the left or right edge. So the board can slide in between ledges and rails. The USB socket ends about 1.3 mm inside the edge, 7 mm above the board. No solder joint sits closer than 4.7 mm to the left and right edge.
-* **Button** at 57.9 / 11.0 mm and **LED** at 55.3 / 6.0 mm, measured from the lower left corner. The bodies of 2026-12-25 have no opening for them.
+* **Button** at 57.9 / 11.0 mm and **LED** at 55.3 / 6.0 mm, measured from the lower left corner. The bodies have no opening for them.
 * **Screws:** four M2 on 66.0 x 46.4 mm, as on the stepper board.
 
 ## Design notes
@@ -114,7 +114,7 @@ Checked by calculation and by reading the files back, not by measurement.
 | `../design/step_pictures.py` | draws the step pictures of the two build pages and fills their tables |
 | `../design/check.py` | reads the written files back and checks them. `--selftest` proves that it finds faults |
 | `../design/brake_sim.py` | the calculation behind the brake |
-| `../design/room.csv`, `../design/room.png` | free height above the board in both hands, from the CAD files. x and y count from the middle of the board |
+| `../design/room.csv`, `../design/room.png` | free height above the board in all three hands, from the CAD files. x and y count from the middle of the board |
 | `kicad/` | KiCad 8 project: schematic, board, own symbols and footprints |
 | `jlcpcb/` | Gerber zip to upload, part list, positions, and [ORDER.md](../jlcpcb/ORDER.md) with the options to pick |
 | `docs/` | pictures and [wiring_table.csv](wiring_table.csv) |

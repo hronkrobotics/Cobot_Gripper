@@ -57,7 +57,7 @@ def bearing():
 
 
 def washer():
-    """wave washer, three waves, drawn at its working height: its crests touch at z = 0 and z = h"""
+    """wave washer, three waves, drawn at its working height: its crests touch at z = 0 and z = h. First choice: Smalley SSB-0095, free 3.56 high"""
     ro, ri, t, h = 23.8 / 2, 17.5 / 2, .35, D.LOW_BRG[0] - D.LEDGE     # McMaster 9714K17, its thickness is not in the table: .35 assumed
     amp = (h - t) / 2
     N = 48

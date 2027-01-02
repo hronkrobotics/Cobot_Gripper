@@ -257,7 +257,7 @@ It cannot be put together the wrong way round without being noticed:
 
 **Chips.** The deck keeps most chips out, not all: at both ends the jaws need their gap. Work with the fingers down when you can. Wipe and blow outward, never into the slot, with the hand closed and the power off. If the hand works beside a machine that makes metal chips, close the holes of the rail screws with wax or with the M3 caps of the rail maker.
 
-**Tighten again** after one day and after one week: finger screws 0.55, side M4 1.0 by hand key, motor plate 0.3 from below, screws of the spring plugs 0.4 N m. The motor plate can be reached with the board and the cable in place, only the gripper must be off its plate. The key to its rear left screw just touches the cable ties, push them aside. The rail screws (0.3) get their second turn just before the jaws go on, step 3. Later the jaws cover most of them. Plastic settles under a screw.
+**Tighten again** after one day and after one week: finger screws 0.55, side M4 1.0 by hand key, motor plate 0.3 from below, screws of the spring plugs 0.2 N m. The motor plate can be reached with the board and the cable in place, only the gripper must be off its plate. The key to its rear left screw just touches the cable ties, push them aside. The rail screws (0.3) get their second turn just before the jaws go on, step 3. Later the jaws cover most of them. Plastic settles under a screw.
 
 **Grease.** Once a year, hand closed and power off: deck out, a thin film of light grease in the two grooves of each rail. Deck in, then let the motor move the hand ten times, hands away. When the motor unit is out, a little grease on both racks.
 

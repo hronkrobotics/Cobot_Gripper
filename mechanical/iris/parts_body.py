@@ -118,10 +118,10 @@ def body():
         c.turn(rounded([(0, P.HEAD_ROOM), (P.LEDGE_R - 1.2, P.HEAD_ROOM), (P.LEDGE_R, P.HEAD_ROOM + 1.2), (P.LEDGE_R, D.LEDGE - h), (P.LEDGE_FLAT, D.LEDGE), (P.LEDGE_FLAT, D.LEDGE + .1), (0, D.LEDGE + .1)]), JOIN, at=_polar(D.R, al), name=f'Ledge and way for the lower end of the sector {k}')
     c.ext('xy', [_at(k, _leg(0, 2.0)) for k in range(3)], D.LOW_BRG[1], zs + 1, JOIN, name='Slots for the lower legs')
     c.ext('xy', [circle(*u, D.ZERO['d'] / 2) for u in D.zero_holes()], zp - 1, zs + 1, JOIN, name='Holes for the pins that hold the wound springs')
-    (r, h), zi = P.SPIGOT, P.INSERT_Z
+    (r, h), zi, zl = P.SPIGOT, P.INSERT_Z, P.INSERT_L
     r += P.SPIGOT_PLAY
     for a in P.SCREW_A:
-        c.turn(rounded([(0, zi - 7.0), (2.3, zi - 7.0), (2.3, zi - 5.3), (2.8, zi - 5.3), (2.8, zi), (r, zs - h), (r, zs + 1), (0, zs + 1)]), JOIN, at=_polar(P.SCREW_R, a), name=f'Seat for the nose of the crown and M4 insert {a:.0f}')
+        c.turn(rounded([(0, zi - zl - 2.3), (2.3, zi - zl - 2.3), (2.3, zi - zl - .6), (2.8, zi - zl - .6), (2.8, zi), (r, zs - h), (r, zs + 1), (0, zs + 1)]), JOIN, at=_polar(P.SCREW_R, a), name=f'Seat for the nose of the crown and M4 insert {a:.0f}')
     p.combine(c, CUT, 'Motor, pockets and screws')
     _foot_cuts(p)
     _cable(p)

@@ -1,10 +1,10 @@
-"""How high may a part on the OLGA board be? Measures the free height above the board in both grippers, straight from their CAD tables.
+"""How high may a part on the OLGA board be? Measures the free height above the board in all three grippers, straight from their CAD tables.
 
     python board_room.py            writes electrical/olga_board/design/room.csv and a picture beside it, prints a coarse map
     python board_room.py --print    prints the map only
 
 room.csv: one line per 1 x 1 mm cell. x, y from the middle of the board (component side up, +x = USB edge, +y = the edge under the cam of OLGA Link),
-link, rail = free height above the upper face in mm (40 = 40 or more, 0 = the body is there), free = the smaller one.
+link, rail, iris = free height above the upper face in mm (40 = 40 or more, 0 = the body is there), free = the smallest one.
 Every cell holds the lowest height found inside it at all openings, moving parts included. Keep 0.8 mm away from it.
 The board, its own screws, cables and plugs are left out."""
 import csv
@@ -18,6 +18,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(REPO, 'electrical', 'olga_board', 'design')
 HX, HY, TOP = 40, 32, 40.0                       # area around the middle of the board, largest height that is looked at
 FINE = 0.5
+HANDS = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'iris': 'OLGA Iris'}
 SKIP = ('Board', 'm2x6_plastic', 'plug_', 'ak45_plug', 'cable', 'olga_brake_resistor')
 
 
@@ -87,13 +88,13 @@ def main():
     import subprocess
     import tempfile
     d = tempfile.mkdtemp()
-    run = {g: subprocess.Popen([sys.executable, os.path.abspath(__file__), '--one', g, os.path.join(d, g + '.npy')], stdout=subprocess.DEVNULL) for g in ('link', 'rail')}
+    run = {g: subprocess.Popen([sys.executable, os.path.abspath(__file__), '--one', g, os.path.join(d, g + '.npy')], stdout=subprocess.DEVNULL) for g in HANDS}
     for g, p in run.items():
         if p.wait():
             raise SystemExit(f'{g}: its table does not load')
     C = {g: coarse(np.load(os.path.join(d, g + '.npy'))) for g in run}
-    F = np.minimum(C['link'], C['rail'])
-    print('free height above the board, both grippers together, lowest value of 3 x 2 mm, x from left to right, y from top to bottom')
+    F = np.minimum.reduce(list(C.values()))
+    print('free height above the board, all grippers together, lowest value of 3 x 2 mm, x from left to right, y from top to bottom')
     for j in range(2 * HY - 2, -1, -2):
         print('%4d  ' % (j - HY + 1) + ' '.join('%2d' % F[j:j + 2, i:i + 3].min() for i in range(2, 2 * HX - 3, 3)))
     print('   x  ' + ' '.join('%2d' % abs(i - HX + 1.5) for i in range(2, 2 * HX - 3, 3)))
@@ -101,15 +102,15 @@ def main():
         return
     with open(os.path.join(OUT, 'room.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
-        w.writerow(['x', 'y', 'link', 'rail', 'free'])
+        w.writerow(['x', 'y', *HANDS, 'free'])
         for j in range(2 * HY):
             for i in range(2 * HX):
-                w.writerow([i - HX + .5, j - HY + .5, *(round(float(q[j, i]), 1) for q in (C['link'], C['rail'], F))])
+                w.writerow([i - HX + .5, j - HY + .5, *(round(float(q[j, i]), 1) for q in (*C.values(), F))])
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(1, 3, figsize=(19, 5.6))
-    for a, (n, q) in zip(ax, (('OLGA Link', C['link']), ('OLGA Rail', C['rail']), ('both', F))):
+    fig, ax = plt.subplots(1, 4, figsize=(25, 5.6))
+    for a, (n, q) in zip(ax, (*((HANDS[g], C[g]) for g in HANDS), ('all three', F))):
         m = a.imshow(q, origin='lower', extent=(-HX, HX, -HY, HY), vmin=0, vmax=20, cmap='viridis')
         a.add_patch(plt.Rectangle((-35, -25), 70, 50, fill=False, ec='w', lw=1.5))
         k = a.contour(np.arange(2 * HX) - HX + .5, np.arange(2 * HY) - HY + .5, q, levels=[4, 9, 12.5, 17], colors='w', linewidths=.8)

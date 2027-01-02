@@ -55,7 +55,7 @@ Do this with the board still outside the hand, the power off, both plugs in, and
 7. Lead both wires to the left over U4, side by side, then over the pins of JP1 to the plug J1. Keep them flat and away from Q1.
 8. Look along row 18 from the side. The fold still does not reach the middle of the holes.
 
-There is room for this in both hands, but it is tight. In the 3D model the cam disc of OLGA Link passes 1.0 mm beside the fold, and the rear door stands 1.1 mm beside the wire at J1. In OLGA Rail the wires pass 1.0 mm below the motor, so nothing may stand higher than 12 mm above the board. The model was made for the SETfuse C2 only.
+There is room for this in all three hands, but it is tight. In the 3D model the cam disc of OLGA Link passes 1.0 mm beside the fold, and the rear door stands 1.1 mm beside the wire at J1. In OLGA Rail and OLGA Iris the wires pass 1.0 mm below the motor, so nothing may stand higher than 12 mm above the board. The model was made for the SETfuse C2 only.
 
 ## Open one on purpose, before you trust it
 

@@ -90,7 +90,7 @@ Most screws in printed parts turn in brass inserts. You press these into the pla
 
 - **Tighten the side screws, the motor plate and the fingers again** after one day and after one week. Plastic settles.
 - **The motor screws have only about 1.6 mm of thread** in the motor. Never use longer ones: they would run into the inside of the motor. Never use more torque.
-- **Measure the threads in your robot flange** before you screw. The M6 screws go in by about 6 mm. A UR flange allows 8.
+- **Measure the threads in your robot flange** before you screw. The M6 screws go in by 6.3 mm, so the threads must be 7 mm deep or more. CR3, UR3e and UR5e have 8 mm by their manuals. An older UR5 (CB3) has only 6 mm: grind the four screws to 9 mm for it.
 
 UR20 and UR30 have a bigger flange. They need the adapter from [mechanical/options](../../mechanical/options/README.md).
 

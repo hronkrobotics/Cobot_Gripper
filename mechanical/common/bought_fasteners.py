@@ -8,7 +8,7 @@ In code:  import bought_fasteners as bf;  bf.make('m4x14_cap') gives a list of s
 Names
     mDxL_cap  ISO 4762     mDxL_csk  ISO 10642, head as sold (DIN 7991 size)     mDxL_low  DIN 7984 (McMaster 93070A)     mDxL_btn  ISO 7380-1     mDxL_set  ISO 4026, flat tip
     mD_nyloc  DIN 985      mD_nut    ISO 4032      mD_washer ISO 7089     shim_dxDxT     tube_dxDxL     standoff_mD_L     dowel_DxL
-    insert_mD heat-set insert, McMaster 94459A     disc_spring_625 (free) and disc_spring_625_work (pressed to its working height)
+    insert_mD heat-set insert, McMaster 94459A, insert_mD_long the long one     disc_spring_625 (free) and disc_spring_625_work (pressed to its working height)
 Frames
     screws        axis Z, origin on the bearing surface under the head, head toward -Z, shank 0..L toward +Z
                   countersunk: origin on the flat top of the head, all of it toward +Z.  Set screw: origin on the socket end, tip at +L
@@ -58,6 +58,7 @@ INSERT = {2.5: (4.72, 3.99, 3.99, 4.75, (.98, 1.44, 2.50, 3.18), (1.94, 2.23, 1.
           3: (4.70, 4.30, 4.0, 5.1, (1.35, 1.80, 3.38, 3.80), (1.853, 2.35, 1.853, 1.95), '94459A130'),
           4: (6.30, 4.70, 5.6, 5.5, (1.42, 2.07, 3.63, 4.13), (2.61, 3.15, 2.61, 2.75), '94459A150'),
           5: (7.11, 7.87, 6.4, 8.64, (1.93, 2.92, 5.51, 6.40), (3.023, 3.378, 2.933, 3.162), '94459A775')}
+INSERT_LONG = {4: (6.30, 8.20, 5.6, 9.0, (2.48, 3.61, 6.33, 7.20), (2.61, 3.15, 2.61, 2.75), '94459A170')}        # hole, length and price from the table of the shop; the bands are those of the short one, stretched
 SPRING_625 = dict(D=15.8, d=8.2, t=.25, h=.55, work=.32, load=22.2)
 
 SRC = {'cap': FE + 'ISO/4762/', 'csk': FE + 'ISO/10642/', 'low': FE + 'DIN/7984/', 'btn': FE + 'ISO/7380/', 'set': FE + 'ISO/4026/', 'nyloc': FE + 'DIN/985/', 'nut': FE + 'ISO/4032/',
@@ -272,8 +273,8 @@ def _knurl(r, z0, z1, turn, depth, width, teeth=12):
     return star & turned([(0, z0), (r - c, z0), (r, z0 + c), (r, z1 - c), (r - c, z1), (0, z1)])
 
 
-def insert(d):
-    D, L, hole, thick, z, q, pn = INSERT[d]
+def insert(d, long=False):
+    D, L, hole, thick, z, q, pn = (INSERT_LONG if long else INSERT)[d]
     r, da = (d - PITCH[d]) / 2, d / 2 + .25
     turn = lambda R, h: math.degrees(math.tan(math.radians(30)) * h / R)
     b = turned([(0, 0), (q[0], 0), (q[0], z[1]), (q[2], z[1]), (q[2], z[3]), (q[3], z[3]), (q[3], L - .1), (q[3] - .1, L), (0, L)])
@@ -319,11 +320,13 @@ def parse(name):
         kind, a = 'dowel', (n(m[1]), n(m[2]))
     elif m := re.match(f'^insert_m{_N}$', name):
         kind, a = 'insert', (n(m[1]),)
+    elif m := re.match(f'^insert_m{_N}_long$', name):
+        kind, a = 'insert', (n(m[1]), True)
     elif name in ('disc_spring_625', 'disc_spring_625_work'):
         kind, a = 'disc', (SPRING_625['work' if name.endswith('work') else 'h'],)
     if kind is None:
         raise ValueError(f'{name}: unknown name, see the top of bought_fasteners.py')
-    t = {**_TAB, 'standoff': STANDOFF, 'insert': INSERT}.get(kind)
+    t = {**_TAB, 'standoff': STANDOFF, 'insert': INSERT_LONG if a[1:] else INSERT}.get(kind)
     if t is not None and a[0] not in t:
         raise ValueError(f'{name}: {kind} exists for M' + ', M'.join(num(q) for q in t))
     return kind, a
@@ -412,6 +415,7 @@ BUY = {
     'insert_m2.5': [_mc('94459A768', 8.18, 25, 'Delivers in up to 7 weeks')],
     'insert_m3': [_mc('94459A130', 10.91, 50)],
     'insert_m4': [_mc('94459A150', 10.82, 50)],
+    'insert_m4_long': [_mc('94459A170', 12.09, 50)],
     'insert_m5': [_mc('94459A775', 6.82, 25)],
     'disc_spring_625': [_mc('94065K34', 5.63, 10)],
     'disc_spring_625_work': [_mc('94065K34', 5.63, 10)],
@@ -423,7 +427,7 @@ def _mass(kind, a, solids):
     """grams from the volume. Threaded lengths are counted at the pitch diameter, because the model draws them at the major diameter"""
     v = sum(s.volume for s in solids)
     if kind in ('nyloc', 'nut', 'insert'):                                 # thread counted at the pitch diameter here too
-        d, h = a[0], {'nyloc': lambda: .73 * NYLOC[a[0]][1], 'nut': lambda: NUT[a[0]][1], 'insert': lambda: INSERT[a[0]][1]}[kind]()
+        d, h = a[0], {'nyloc': lambda: .73 * NYLOC[a[0]][1], 'nut': lambda: NUT[a[0]][1], 'insert': lambda: (INSERT_LONG if a[1:] else INSERT)[a[0]][1]}[kind]()
         cut = h * math.pi / 4 * ((d - .64952 * PITCH[d]) ** 2 - (d - PITCH[d]) ** 2)
         if kind != 'nyloc':
             return (v - cut) * RHO['brass' if kind == 'insert' else 'steel']
@@ -481,7 +485,7 @@ def info(name, solids=None):
         e['source'] += ', shape of the ends from ' + MC + '91595A440/'
         e.update(what='Hardened dowel pin, ISO 8734, m6', dims=f'{num(a[0])} x {num(a[1])} over the domes, full diameter over {num(round(a[1] - sum(DOWEL_END) * a[0], 2))}, chamfered end at +Z, drawn at nominal diameter' + ({3: ', real +0.002 to +0.008', 4: ', real +0.004 to +0.012', 5: ', real +0.004 to +0.012', 6: ', real +0.004 to +0.012'}.get(a[0], '')))
     elif kind == 'insert':
-        D, L, hole, thick, _, _, pn = INSERT[a[0]]
+        D, L, hole, thick, _, _, pn = (INSERT_LONG if a[1:] else INSERT)[a[0]]
         e.update(what=f'{M} heat-set insert, brass', dims=f'{num(D)} outside, {num(L)} long, hole {num(hole)} at most, plastic at least {num(thick)} thick', source=MC + pn + '/ (drawing)')
     elif kind == 'disc':
         p = SPRING_625

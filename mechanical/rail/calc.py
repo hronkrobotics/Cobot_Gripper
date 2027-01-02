@@ -252,7 +252,7 @@ def motion(out):
     line('plastic behind the stops', f"inside our own limits (16 MPa along, 8 across the layers) up to {out['stop_ok_open_N']:.0f} N at the open stop and {out['stop_ok_closed_N']:.0f} N at the closed one (FE, fem_local.py: one shell alone, cut off. Both shells with the rails take 235 N at the closed stop, dev/simulation/fea/olga), so {F:.0f} N at the open stop are ok")
     line('normal work', 'the firmware slows down before the ends; closed, the pads touch 0.8 mm before the stop')
     head('POWER LOST while wide open, nothing in the way: the springs close the hand')
-    for n, volts, ohm in (('motor turns freely', None, None), ('brake resistor works above 26 V', 26.0, 3.3 + RPH), ('motor wires shorted', 0.0, RPH)):
+    for n, volts, ohm in (('motor turns freely', None, None), ('motor wires shorted', 0.0, RPH)):
         x, vv, t, dt = 0.0, 0.0, 0.0, 1e-4
         while x < .070 and t < 5:
             w = vv / (R / 1000)
@@ -264,7 +264,7 @@ def motion(out):
             t += dt
         line(n, f'{t:.2f} s, {vv * 1000:.0f} mm/s at the end, {.5 * m * vv * vv:.2f} J per finger')
         out['loss_' + n] = (t, vv * 1000, .5 * m * vv * vv)
-    line('so', 'keep fingers out. The board has a brake for this case, it closes the hand in about 0.8 to 1.2 s (calculated, electrical/olga_board/README.md and dev/tests/protocols/2_brake_and_size.md). A driver that stops while the 24 V stay on is like the second line: nothing brakes more')
+    line('so', 'keep fingers out. The board has a brake for this case, it closes the hand in 0.9 to 1.3 s and a jaw ends with 66 to 45 mm/s (calculated, electrical/olga_board/docs/BRAKE.md). It does not work when only the driver stops and the 24 V stay on')
 
 
 # ================================================================ heat
@@ -327,7 +327,7 @@ def care(out):
     n = 100e6 / (2 * 70)
     line('rails', f'a thin film of lithium grease or light oil in the two running grooves. Usual advice of rail makers is every 100 km, that is {n:.1g} full strokes; once a year is simpler. Way in: open the hand, push the deck out sideways')
     line('springs', 'change them after 400,000 full strokes, long before the number above. Keep one spare set')
-    line('tighten again', 'after one day and after one week: rail screws 0.3 N m, motor plate 0.3, side M4 1.0 by hand key, spring plugs 0.4. Plastic settles under a screw')
+    line('tighten again', 'after one day and after one week: rail screws 0.3 N m, motor plate 0.3, side M4 1.0 by hand key, spring plugs 0.2: these screws pull their inserts out of the plastic. Plastic settles under a screw')
     line('racks and pinion', 'a little grease with a brush when the hand is built and whenever the motor unit is out: then the teeth of both racks are free to see from below')
 
 

@@ -421,7 +421,7 @@ def check_parts(rep):
 
 
 def room_map():
-    """design/room.csv: {(x, y) of the lower left corner of a 1 mm cell: free height above the upper face in both hands}. Origin = middle of the board"""
+    """design/room.csv: {(x, y) of the lower left corner of a 1 mm cell: free height above the upper face, the lowest of the three hands}. Origin = middle of the board"""
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "room.csv"), encoding="utf8") as f:
         return {(round(float(r["x"]) - 0.5), round(float(r["y"]) - 0.5)): float(r["free"]) for r in csv.DictReader(f)}
 
@@ -438,7 +438,7 @@ def solids():
 
 
 def check_room(rep):
-    """Does the board with all parts and plugs fit into both hands? Heights from the CAD files (room.csv) and the rules of the bodies (board.py)."""
+    """Does the board with all parts and plugs fit into all three hands? Heights from the CAD files (room.csv) and the rules of the bodies (board.py)."""
     room, eps = room_map(), 0.02
 
     def free(x0, y0, x1, y1):
@@ -450,7 +450,7 @@ def check_room(rep):
         f, x, y = free(x0, y0, x1, y1)
         air[n] = min(air.get(n, (99, 0, 0, 0, 0)), (round(f - z1, 2), z1, f, x, y))
     bad = ["%s is %.1f mm high, but only %.1f mm are free at x %.1f, y %.1f" % (n, z, f, x, y) for n, (a, z, f, x, y) in air.items() if a < B.ROOM_AIR - 1e-6]
-    rep.add("room", "%.1f mm air above every part, with its plug, in both hands" % B.ROOM_AIR, bad, "least air: " + ", ".join("%s %.1f" % (n, v[0]) for n, v in sorted(air.items(), key=lambda q: q[1][0])[:5]))
+    rep.add("room", "%.1f mm air above every part, with its plug, in all three hands" % B.ROOM_AIR, bad, "least air: " + ", ".join("%s %.1f" % (n, v[0]) for n, v in sorted(air.items(), key=lambda q: q[1][0])[:5]))
     side = {}
     for n, x0, y0, x1, y1, z0, z1 in parts:
         q = box(x0, y0, x1, y1)
