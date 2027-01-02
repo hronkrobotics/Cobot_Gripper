@@ -1,40 +1,69 @@
 % written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{14\baselineskip}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{8.4mm}L{12.2mm}R{10.8mm}R{12.2mm}R{10.8mm}R{12.2mm}R{12.2mm}R{12.2mm}@{}}
+\caption{Grip of the three hands, all numbers. \statefinal}\label{tab:three_hands_0}\\
+\toprule
+\textbf{Part} & \textbf{Hand} & \textbf{For hours, each finger, N} & \textbf{all fingers, N} & \textbf{Short grip, each finger, N} & \textbf{all fingers, N} & \textbf{No power, friction off, each finger, N} & \textbf{all fingers, N}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Part} & \textbf{Hand} & \textbf{For hours, each finger, N} & \textbf{all fingers, N} & \textbf{Short grip, each finger, N} & \textbf{all fingers, N} & \textbf{No power, friction off, each finger, N} & \textbf{all fingers, N}\\
+\midrule
+\endhead
+\midrule\multicolumn{8}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+0~mm & Link & 60.0 & 120 & 83.5 & 167 & 25.3 & 51\\
+0~mm & Rail & 61.8 & 124 & 97.3 & 195 & 16.1 & 32\\
+3~mm & OLGA Iris & 22.0 & 66 & 22.0 & 66 & 4.9 & 15\\
+20~mm & Link & 57.1 & 114 & 87.6 & 175 & 27.8 & 56\\
+20~mm & Rail & 66.6 & 133 & 97.1 & 194 & 20.9 & 42\\
+20~mm & OLGA Iris & 22.4 & 67 & 22.4 & 67 & 5.9 & 18\\
+40~mm & Link & 54.2 & 108 & 90.9 & 182 & 30.5 & 61\\
+40~mm & Rail & 71.4 & 143 & 96.8 & 194 & 25.7 & 51\\
+40~mm & OLGA Iris & 23.4 & 70 & 23.4 & 70 & 7.3 & 22\\
+60~mm & Link & 51.4 & 103 & 95.5 & 191 & 33.5 & 67\\
+60~mm & Rail & 76.1 & 152 & 96.6 & 193 & 30.5 & 61\\
+60~mm & OLGA Iris & 24.9 & 75 & 24.9 & 75 & 9.0 & 27\\
+80~mm & Link & 48.3 & 97 & 95.8 & 192 & 36.7 & 73\\
+80~mm & Rail & 80.0 & 160 & 96.4 & 193 & 35.2 & 70\\
+80~mm & OLGA Iris & 27.2 & 81 & 27.2 & 81 & 11.1 & 33\\
+100~mm & Link & 45.0 & 90 & 98.8 & 198 & 39.8 & 80\\
+100~mm & Rail & 80.0 & 160 & 96.2 & 192 & 40.0 & 80\\
+100~mm & OLGA Iris & 30.7 & 92 & 30.7 & 92 & 14.2 & 42\\
+120~mm & Link & 39.1 & 78 & 92.5 & 185 & 43.0 & 86\\
+120~mm & Rail & 80.0 & 160 & 96.0 & 192 & 44.8 & 90\\
+120~mm & OLGA Iris & 37.0 & 111 & 37.0 & 111 & 19.0 & 57\\
+140~mm & Rail & 80.0 & 160 & 95.8 & 192 & 49.5 & 99\\
+140~mm & OLGA Iris & 41.1 & 123 & 41.1 & 123 & 29.1 & 87\\
+150~mm & OLGA Iris & 46.0 & 138 & 52.7 & 158 & 41.5 & 125\\
+\end{longtable}}
 
-\noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
-\captionof{table}{OLGA Link, all numbers. \statefinal}\label{tab:grip_over_opening_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}R{12.2mm}R{9.3mm}L{11.7mm}L{9.3mm}R{12.2mm}L{15.5mm}@{}}
+\par\Needspace{11\baselineskip}
+{\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}L{87.0mm}L{28.6mm}L{28.6mm}@{}}
+\caption{A thin ring under two and under three fingers. \statefinal}\label{tab:three_hands_1}\\
 \toprule
-\textbf{Opening, mm} & \textbf{For hours, N} & \textbf{Short grip, N} & \textbf{Torque for the short grip, N m} & \textbf{Springs, N} & \textbf{No power, friction off, N}\\
+\textbf{F = force of one finger, S = force of all fingers, R = radius, E I = stiffness of the wall} & \textbf{Two fingers} & \textbf{Three fingers}\\
 \midrule
-0 & 68.1 & 83.5 & 1.95 & 28.6 & 25.3\\
-20 & 68.5 & 87.6 & 2.06 & 31.0 & 27.8\\
-40 & 68.9 & 90.9 & 2.21 & 33.6 & 30.5\\
-60 & 69.5 & 95.5 & 2.42 & 36.4 & 33.5\\
-80 & 70.0 & 95.8 & 2.43 & 39.4 & 36.7\\
-100 & 70.0 & 98.8 & 2.37 & 42.6 & 39.8\\
-120 & 65.0 & 92.5 & 1.88 & 46.0 & 43.0\\
-134 & 65.0 & 84.0 & 1.27 & 48.3 & 44.7\\
-140 & 49.2 & springs only & none & 49.2 & not calculated\\
-\bottomrule\end{tabular}}
-\end{minipage}\hfill
-\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
-\captionof{table}{How far open may a hand wait for hours: all numbers. \statefinal}\label{tab:wait_open_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{14.8mm}L{19.9mm}L{19.9mm}@{}}
+\endfirsthead
 \toprule
-\textbf{Torque to stay open} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{F = force of one finger, S = force of all fingers, R = radius, E I = stiffness of the wall} & \textbf{Two fingers} & \textbf{Three fingers}\\
 \midrule
-0~mm open & 0.84~N m, 68~\% & 0.52~N m, 50~\%\\
-20~mm open & 0.96~N m, 77~\% & 0.64~N m, 61~\%\\
-40~mm open & 1.10~N m, 88~\% & 0.75~N m, 72~\%\\
-60~mm open & 1.27~N m, 102~\% & 0.87~N m, 83~\%\\
-80~mm open & 1.44~N m, 115~\% & 0.98~N m, 93~\%\\
-100~mm open & 1.52~N m, 122~\% & 1.10~N m, 104~\%\\
-120~mm open & 1.53~N m, 123~\% & 1.21~N m, 115~\%\\
-140~mm open & 0.00~N m, 0~\% & 1.33~N m, 126~\%\\
-For ever & 1.25~N m & 1.05~N m\\
-\bottomrule\end{tabular}}
-\end{minipage}
-\par\vspace{8pt}
+\endhead
+\midrule\multicolumn{3}{r@{}}{\itshape goes on}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Largest bending moment, same force on each finger & 0.3183 F R & 0.1888 F R\\[1.2pt]
+Largest bending moment, same total force & 0.1592 S R & 0.0629 S R\\[1.2pt]
+The wall moves in under a finger, same force on each finger & 0.0744 F R\textsuperscript{3} / (E I) & 0.0159 F R\textsuperscript{3} / (E I)\\[1.2pt]
+The wall moves in, same total force & 0.0372 S R\textsuperscript{3} / (E I) & 0.0053 S R\textsuperscript{3} / (E I)\\[1.2pt]
+Checked with 720 beams: moment, way of the wall & 0.3183, 0.0744 & 0.1888, 0.0159\\[1.2pt]
+Stress in the wall of the example, MPa & 32 & 13\\[1.2pt]
+\end{longtable}}
 
 \noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
 \captionof{table}{OLGA Rail, all numbers. \statefinal}\label{tab:grip_over_opening_1}
@@ -53,21 +82,42 @@ For ever & 1.25~N m & 1.05~N m\\
 \bottomrule\end{tabular}}
 \end{minipage}\hfill
 \begin{minipage}[t]{.485\textwidth}\vspace{0pt}
-\captionof{table}{How warm does a hand get: all numbers. \statefinal}\label{tab:heat_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{49.2mm}L{8.4mm}L{8.4mm}@{}}
+\captionof{table}{OLGA Iris, all numbers. \statefinal}\label{tab:grip_over_opening_2}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}R{12.2mm}R{9.3mm}R{7.9mm}R{9.3mm}R{12.2mm}R{12.2mm}@{}}
 \toprule
-\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Opening, mm} & \textbf{For hours, N} & \textbf{Short grip, N} & \textbf{Torque for the short grip, N m} & \textbf{Springs, N} & \textbf{No power, friction off, N}\\
 \midrule
-Hottest plastic at 50~N, room of 25~\textdegree{}C & 38~\textdegree{}C & 39~\textdegree{}C\\
-Limit & 60~\textdegree{}C & 60~\textdegree{}C\\
-Current from the robot at 50~N & 0.15~A & 0.15~A\\
-Minutes at 100~N until the warning & 3.6 & 1.1\\
-Force after ten minutes, 100~N asked & 83~N & 83~N\\
+0 & 21.8 & 21.8 & 1.05 & 6.8 & 4.7\\
+20 & 22.4 & 22.4 & 1.00 & 8.0 & 5.9\\
+40 & 23.4 & 23.4 & 0.95 & 9.5 & 7.3\\
+60 & 24.9 & 24.9 & 0.90 & 11.3 & 9.0\\
+80 & 27.2 & 27.2 & 0.85 & 13.6 & 11.1\\
+100 & 30.7 & 30.7 & 0.80 & 16.9 & 14.2\\
+120 & 37.0 & 37.0 & 0.75 & 22.2 & 19.0\\
+140 & 41.1 & 41.1 & 0.40 & 33.3 & 29.1\\
+150 & 46.0 & 52.7 & 0.30 & 47.1 & 41.5\\
 \bottomrule\end{tabular}}
 \end{minipage}
 \par\vspace{8pt}
 
 \noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
+\captionof{table}{How far open may a hand wait for hours: all numbers. \statefinal}\label{tab:wait_open_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{14.8mm}L{19.9mm}L{19.9mm}L{18.6mm}@{}}
+\toprule
+\textbf{Torque to stay open} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
+\midrule
+0~mm open & 0.84~N m, 68~\% & 0.52~N m, 50~\% & 0.39~N m, 36~\%\\
+20~mm open & 0.96~N m, 77~\% & 0.64~N m, 61~\% & 0.46~N m, 41~\%\\
+40~mm open & 1.10~N m, 88~\% & 0.75~N m, 72~\% & 0.52~N m, 47~\%\\
+60~mm open & 1.27~N m, 102~\% & 0.87~N m, 83~\% & 0.59~N m, 54~\%\\
+80~mm open & 1.44~N m, 115~\% & 0.98~N m, 93~\% & 0.66~N m, 60~\%\\
+100~mm open & 1.52~N m, 122~\% & 1.10~N m, 104~\% & 0.74~N m, 67~\%\\
+120~mm open & 1.53~N m, 123~\% & 1.21~N m, 115~\% & 0.83~N m, 76~\%\\
+140~mm open & 0.00~N m, 0~\% & 1.33~N m, 126~\% & 0.94~N m, 86~\%\\
+For ever & 1.25~N m & 1.05~N m & 1.10~N m\\
+\bottomrule\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
 \captionof{table}{What happens when the power goes away: all numbers. \statefinal}\label{tab:power_cut_0}
 {\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{34.5mm}L{21.1mm}L{21.1mm}@{}}
 \toprule
@@ -84,6 +134,32 @@ Force left, 15~N asked before & 36.2~N & 31.1~N\\
 Force left, 25~N asked before & 28.0~N & 25.4~N\\
 Force left, 45~N asked before & 36.3~N & 31.9~N\\
 Force left, 70~N asked before & 29.6~N & 27.4~N\\
+\bottomrule\end{tabular}}
+\end{minipage}
+\par\vspace{8pt}
+
+\noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
+\captionof{table}{How warm does a hand get: all numbers. \statefinal}\label{tab:heat_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{49.2mm}L{8.4mm}L{8.4mm}@{}}
+\toprule
+\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\midrule
+Hottest plastic at 50~N, room of 25~\textdegree{}C & 38~\textdegree{}C & 39~\textdegree{}C\\
+Limit & 60~\textdegree{}C & 60~\textdegree{}C\\
+Current from the robot at 50~N & 0.15~A & 0.15~A\\
+Minutes at 100~N until the warning & 3.6 & 1.1\\
+Force after ten minutes, 100~N asked & 83~N & 83~N\\
+\bottomrule\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
+\captionof{table}{All numbers. \statefinal}\label{tab:iris_motion_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{20.8mm}L{18.6mm}L{11.0mm}R{10.8mm}R{10.8mm}@{}}
+\toprule
+\textbf{From wide open to closed, nothing in the way} & \textbf{Time} & \textbf{Speed of a finger, mm/s} & \textbf{On the printed teeth, MPa} & \textbf{On the printed arms, MPa}\\
+\midrule
+Plug pulled, brake works & 0.96 to 1.37~s & 62 to 92 &  & \\
+24~V on, motor driver dead & 0.24~s & 439 & 30 & 34\\
+Lead to the motor broken, no brake & 0.15~s & 1113 & 77 & 86\\
 \bottomrule\end{tabular}}
 \end{minipage}
 \par\vspace{8pt}

@@ -26,6 +26,7 @@
 \RequirePackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
+\RequirePackage[export]{adjustbox}
 \RequirePackage{array,booktabs,longtable,multirow,tabularx}
 \RequirePackage{float}
 \RequirePackage{caption}
@@ -45,6 +46,7 @@
 % ---- colors, the same as on the result pages: OLGA Link orange, OLGA Rail blue
 \definecolor{olink}{HTML}{B8410F}
 \definecolor{orail}{HTML}{1C62B8}
+\definecolor{oiris}{HTML}{842375}
 \definecolor{osame}{HTML}{067A50}
 \definecolor{oink}{HTML}{1B1D1F}
 \definecolor{osoft}{HTML}{514E47}
@@ -56,7 +58,8 @@
 % ---- names and numbers
 \newcommand{\Link}{\mbox{\textcolor{olink}{OLGA Link}}}
 \newcommand{\Rail}{\mbox{\textcolor{orail}{OLGA Rail}}}
-\pdfstringdefDisableCommands{\def\Link{OLGA Link}\def\Rail{OLGA Rail}\def\val#1{#1}}
+\newcommand{\Iris}{\mbox{\textcolor{oiris}{OLGA Iris}}}
+\pdfstringdefDisableCommands{\def\Link{OLGA Link}\def\Rail{OLGA Rail}\def\Iris{OLGA Iris}\def\val#1{#1}}
 \newcommand{\olgadef}[2]{\expandafter\gdef\csname olga@#1\endcsname{#2}}
 \newcommand{\val}[1]{\ifcsname olga@#1\endcsname\csname olga@#1\endcsname\else\textcolor{red}{??}\PackageWarning{olga}{unknown number #1}\fi}
 
@@ -126,7 +129,7 @@
 {\sffamily\color{osoft}\small #3\hfill \val{doc.date}\par}\vspace{7mm}%
 {\sffamily\bfseries\Huge #1\par}\vspace{2.5mm}%
 {\sffamily\large\color{osoft} #2\par}\vspace{5mm}%
-{\color{olink}\rule{.5\textwidth}{1.6pt}}{\color{orail}\rule{.5\textwidth}{1.6pt}}\par\vspace{3mm}%
+{\color{olink}\rule{.3333\textwidth}{1.6pt}}{\color{orail}\rule{.3333\textwidth}{1.6pt}}{\color{oiris}\rule{.3333\textwidth}{1.6pt}}\par\vspace{3mm}%
 {\sffamily Haroon Khalid\par}%
 {\sffamily\small\color{osoft} MIT license. Data and source: \url{https://github.com/hronkrobotics/Cobot_Gripper}\par}\vspace{3mm}}
 \endinput

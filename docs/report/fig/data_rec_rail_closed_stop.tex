@@ -2,11 +2,11 @@
 \par\Needspace{113mm}
 \subsection{How hard does OLGA Rail hit its closed stop?}\label{rec:rail_closed_stop}
 
-\textbf{Answer:} 116~N at most with our firmware, the wall takes about 235~N. \hfill\mbox{}\quad \statefinal
+\textbf{Answer:} 116~N at most with our firmware, the wall takes about 224~N. \hfill\mbox{}\quad \statefinal
 
 \noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_rail_closed_stop}\captionof{figure}{Our firmware stays far below the limit. \statefinal}\label{fig:rail_closed_stop}\end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
-With our firmware the hit stays small in the simulation: 24 to 116~N, then the motor lets go and about 16~N stay. If you write your own program, use 1.8~N m at most near the closed stop. With 2.4~N m the hit is 280~N, and the wall behind the stop takes only about 235~N inside our limit. At full speed the hit would be 680~N. With fingers the pads meet first, so this concerns only a hand without fingers.
+With our firmware the hit stays small in the simulation: 24 to 116~N, then the motor lets go and about 16~N stay. If you write your own program, use 1.5~N m at most near the closed stop. With 2.4~N m the hit is 280~N, and the wall behind the stop takes only about 225~N inside our limit. At full speed the hit would be 680~N. With fingers the pads meet first, so this concerns only a hand without fingers.
 
 \textit{How far to trust it.} The control program is the real one, the rest is a model. How soft the rubber and the teeth are is a guess, so we tried a wide range. A real hand needs this test before anybody trusts it.
 \end{minipage}

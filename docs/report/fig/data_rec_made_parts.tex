@@ -1,24 +1,28 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{165mm}
+\par\Needspace{185mm}
 \subsection{Can a shop make the parts within the drawing?}\label{rec:made_parts}
 
-\textbf{Answer:} 65 of 75 sizes come out right in 95 of 100 parts or more. \hfill\mbox{}\quad \statefinal
+\textbf{Answer:} 81 of 95 sizes come out right in 95 of 100 parts or more. \hfill\mbox{}\quad \statefinal
 
-\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_made_parts}\captionof{figure}{65 of 75 sizes come out right, 10 need work by hand. \statefinal}\label{fig:made_parts}\end{minipage}\hfill
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_made_parts}\captionof{figure}{81 of 95 sizes come out right, 14 need work by hand. \statefinal}\label{fig:made_parts}\end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
-Print the test coupon first, and try each of these 10 sizes before you glue or screw. The others come out right in 95 of 100 parts or more.
+Print the test coupon first, and try each of these 14 sizes before you glue or screw. The others come out right in 95 of 100 parts or more.
 
 \begin{itemize}
-\item \textbf{Rack Gauge (tool): thickness} (OLGA Rail): 71~\% miss, as printed, tuned.
-\item \textbf{Front and Back Shell: flatness of the rail seat} (OLGA Rail): 59~\% miss, sanded, foil under it.
-\item \textbf{Front and Back Shell: seat of the 688 bearing} (OLGA Link): 18~\% miss, after coupon.
-\item \textbf{Inner and Outer Arm: seat of the 695 bearing} (OLGA Link): 16~\% miss, after coupon.
-\item \textbf{Knuckle Seat: slot for the key of the finger} (OLGA Link): 16~\% miss, after coupon.
-\item \textbf{Inner and Outer Arm: hole for the 8~mm pins} (OLGA Link): 12~\% miss, drilled with 8.0.
-\item \textbf{Inner Arm: depth of the sleeve pocket} (OLGA Link): 11~\% miss, after coupon.
-\item \textbf{Knuckle Seat: holes for the 5~mm pins} (OLGA Link): 7.8~\% miss, drilled with 5.0.
-\item \textbf{Shells: Foot Strip, how much it stands out} (both hands): 7.1~\% miss, after the change: pocket 3.15 deep (body\_foot.md also makes it 0.1 longer).
-\item \textbf{Hard Finger 62: key in the milled groove of the Jaw (Rail)} (both hands): 6.9~\% miss, after coupon.
+\item Rail: thickness of the rack gauge, a tool: 71~\% miss, on a printer that was tuned.
+\item Rail: flat seat of a rail: 59~\% miss, after sanding, with foil under it.
+\item Link: seat of bearing 688 in a shell: 18~\% miss, after the test coupon.
+\item Link: seat of bearing 695 in an arm: 16~\% miss, after the test coupon.
+\item Iris: lower end of a sector in its bearing: 16~\% miss, after the coupon, with the new size.
+\item Link: slot for the key of the finger: 16~\% miss, after the test coupon.
+\item Iris: neck of an arm in its bearing: 14~\% miss, after the coupon, with the new size.
+\item Iris: seat of the big bearing in the crown: 12~\% miss, after the coupon, with the new size.
+\item Link: hole for the 8~mm pins: 12~\% miss, drilled with 8.0.
+\item Link: depth of the sleeve pocket: 11~\% miss, after the test coupon.
+\item Link: holes for the 5~mm pins: 7.8~\% miss, drilled with 5.0.
+\item Shared: foot strip does not stand out: 7.1~\% miss, with the deeper pocket.
+\item Shared: key of the finger in the jaw: 6.9~\% miss, after the test coupon.
+\item Iris: seat of the small bearing in the body: 5.6~\% miss, after the coupon, with the new size.
 \end{itemize}
 \end{minipage}
 \par\vspace{6pt}
@@ -27,4 +31,4 @@ Send the drawing with every metal part, not the 3D file alone. Without the mark 
 
 \textit{How far to trust it.} The errors of milled and cut parts are the ones that the shop publishes. For printed PET-CF there are few published errors, so many limits are our own estimate. Your printer decides.
 
-{\footnotesize\color{osoft}\textit{Loaded or changed:} Every size that matters for a fit, on every part that is printed, milled or cut. \textit{Settings:} Errors of printing, of bought parts and of metal parts, \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/PROCESS.md}{each with its source}. Printed parts come from a printer that was tuned with the test coupon. \textit{Runs:} 75 sizes, 100,000 random parts for each. \textit{Note on the state:} After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-26. \textit{All numbers:} \cref{tab:made_parts_0}.}
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Every size that matters for a fit, on every part that is printed, milled or cut. \textit{Settings:} Errors of printing, of bought parts and of metal parts, \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/PROCESS.md}{each with its source}. Printed parts come from a printer that was tuned with the test coupon. \textit{Runs:} 95 sizes, 100,000 random parts for each. \textit{Note on the state:} After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:made_parts_0}.}

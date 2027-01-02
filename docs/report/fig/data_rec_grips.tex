@@ -1,15 +1,15 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{138mm}
+\par\Needspace{119mm}
 \subsection{How many grips fail, and why?}\label{rec:grips}
 
-\textbf{Answer:} OLGA Link 494 of 500 grips worked, OLGA Rail 403 of 407 grips worked. \hfill\mbox{}\quad \stateearlier
+\textbf{Answer:} OLGA Link 498 of 499 grips worked, OLGA Rail 380 of 380 grips worked, OLGA Iris 85 of 108 grips worked. \hfill\mbox{}\quad \statefinal
 
-\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_grips}\captionof{figure}{10 of 907 grips failed. Low bin, 55~mm high, OLGA Link: 376 of 376 worked. \stateearlier}\label{fig:picking_grips}\end{minipage}\hspace{.05\textwidth}
-\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_failed_grips}\captionof{figure}{Most frequent fault: arm stopped, hit something. \stateearlier}\label{fig:picking_failed_grips}\end{minipage}
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_grips}\captionof{figure}{With two flat fingers 1 of 879 grips failed, with three round ones 23 of 108. \statefinal}\label{fig:picking_grips}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_failed_grips}\captionof{figure}{Most frequent fault: wrong width. wrong width: 13. \statefinal}\label{fig:picking_failed_grips}\end{minipage}
 \par\vspace{6pt}
 
-When the hand can close on a part, it nearly always holds it: OLGA Link 494 of 500 grips and OLGA Rail 403 of 407 grips. In 3 failed grips the arm hit something and stopped. Look at these runs before you let a real robot do it. A grip that worked is not always clean: the worst one let the part slide 21~mm in the hand (OLGA Link, low bin, 55~mm high).
+When the hand can close on a part, it nearly always holds it: OLGA Link 498 of 499 grips and OLGA Rail 380 of 380 grips. Less sure is OLGA Iris 85 of 108 grips. In 2 failed grips the arm hit something and stopped. Look at these runs before you let a real robot do it. A grip that worked is not always clean: the worst one let the part slide 4~mm in the hand (OLGA Rail, low bin, 55~mm high).
 
 \textit{How far to trust it.} The friction of the pads comes from a table, not from our pads. Dust, oil or soft cardboard make real grips worse. The simulated pads are hard. Real rubber holds a wider strip of the part, and that helps.
 
-{\footnotesize\color{osoft}\textit{Loaded or changed:} Every try to grip a part, good and bad. \textit{Settings:} Seeds 360 to 399, the same runs as in the first record, with the same settings. The hand always comes straight from above. \textit{Runs:} 40 for each hand and each container. \textit{Note on the state:} OLGA Link: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. OLGA Rail: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:grips_0}.}
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Every try to grip a part, good and bad. \textit{Settings:} Seeds 420 to 459, the same runs as in the first record, with the same settings. The hand always comes straight from above. \textit{Runs:} 40 for each hand and each container. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:grips_0}.}

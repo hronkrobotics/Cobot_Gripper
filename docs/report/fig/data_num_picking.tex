@@ -1,8 +1,8 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{11\baselineskip}
+\par\Needspace{13\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{@{}L{31.5mm}L{18.3mm}L{15.4mm}R{9.6mm}L{15.4mm}L{12.5mm}R{10.6mm}R{9.0mm}@{}}
-\caption{How many parts do the hands take out of a bin: all numbers. \stateearlier}\label{tab:bins_0}\\
+\caption{How many parts do the hands take out of a bin: all numbers. \statefinal}\label{tab:bins_0}\\
 \toprule
 \textbf{Container} & \textbf{Hand} & \textbf{Parts moved} & \textbf{Share} & \textbf{95~\% range} & \textbf{Empty at the end} & \textbf{Pushes to free a part} & \textbf{Runs ended by an arm stop}\\
 \midrule
@@ -15,12 +15,14 @@
 \endfoot
 \bottomrule
 \endlastfoot
-Low bin, 55~mm high & Link & 376 of 480 & 78.3~\% & 73 to 83~\% & 5 of 40 & 344 & 0\\[1.2pt]
-Low bin, 55~mm high & Rail & 380 of 480 & 79.2~\% & 74 to 84~\% & 6 of 40 & 319 & 0\\[1.2pt]
-Deep bin, 120~mm high & Link & 118 of 480 & 24.6~\% & 20 to 29~\% & 0 of 40 & 295 & 3\\[1.2pt]
-Deep bin, 120~mm high & Rail & 23 of 480 & 4.8~\% & 3 to 6~\% & 0 of 40 & 23 & 0\\[1.2pt]
-Low bin, 55~mm high & First design & 469 of 480 & 97.7~\% & 96 to 99~\% & 35 of 40 & 149 & 0\\[1.2pt]
-Deep bin, 120~mm high & First design & 55 of 480 & 11.5~\% & 8 to 15~\% & 0 of 40 & 187 & 1\\[1.2pt]
+Low bin, 55~mm high & Link & 382 of 480 & 79.6~\% & 76 to 83~\% & 4 of 40 & 324 & 0\\[1.2pt]
+Low bin, 55~mm high & Rail & 364 of 480 & 75.8~\% & 71 to 81~\% & 1 of 40 & 357 & 0\\[1.2pt]
+Low bin, 55~mm high & OLGA Iris & 83 of 480 & 17.3~\% & 13 to 22~\% & 0 of 40 & 466 & 2\\[1.2pt]
+Deep bin, 120~mm high & Link & 116 of 480 & 24.2~\% & 20 to 28~\% & 0 of 40 & 316 & 0\\[1.2pt]
+Deep bin, 120~mm high & Rail & 16 of 480 & 3.3~\% & 2 to 5~\% & 0 of 40 & 28 & 0\\[1.2pt]
+Deep bin, 120~mm high & OLGA Iris & 2 of 480 & 0.4~\% & 0 to 1~\% & 0 of 40 & 9 & 0\\[1.2pt]
+Low bin, 55~mm high & First design & 459 of 480 & 95.6~\% & 91 to 99~\% & 32 of 40 & 142 & 0\\[1.2pt]
+Deep bin, 120~mm high & First design & 52 of 480 & 10.8~\% & 8 to 14~\% & 0 of 40 & 247 & 0\\[1.2pt]
 \end{longtable}}
 
 \par\Needspace{14\baselineskip}
@@ -59,68 +61,68 @@ Box 400 x 300 x 120~mm & Rail & may lean & 332 of 384 & 86~\% & 169 of 192 & 163
 
 \par\Needspace{14\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}L{11.0mm}L{18.3mm}R{9.0mm}L{13.9mm}L{33.0mm}L{33.0mm}@{}}
-\caption{Which parts come out of the low bin: all numbers, with the 95~\% range. \stateearlier}\label{tab:bin_shallow_0}\\
+\begin{longtable}{@{}L{11.0mm}L{18.3mm}R{9.0mm}L{13.9mm}L{33.0mm}L{31.6mm}L{31.6mm}@{}}
+\caption{Which parts come out of the low bin: all numbers, with the 95~\% range. \statefinal}\label{tab:bin_shallow_0}\\
 \toprule
-\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
 \endhead
-\midrule\multicolumn{6}{r@{}}{\itshape goes on}\\
+\midrule\multicolumn{7}{r@{}}{\itshape goes on}\\
 \endfoot
 \bottomrule
 \endlastfoot
-bar & 15 x 15 x 55 & 33 & metal & 25 of 40 (47 to 76~\%) & 26 of 40 (50 to 78~\%)\\[1.2pt]
-cube & 30 x 30 x 30 & 73 & metal & 26 of 40 (50 to 78~\%) & 26 of 40 (50 to 78~\%)\\[1.2pt]
-roller & 25 x 40 & 28 & plastic & 28 of 40 (55 to 82~\%) & 26 of 40 (50 to 78~\%)\\[1.2pt]
-block & 50 x 25 x 20 & 68 & metal & 27 of 40 (52 to 80~\%) & 30 of 40 (60 to 86~\%)\\[1.2pt]
-bottle & 38 x 84 & 90 & plastic & 28 of 40 (55 to 82~\%) & 31 of 40 (62 to 88~\%)\\[1.2pt]
-printed & 80 x 30 x 20 & 40 & plastic & 30 of 40 (60 to 86~\%) & 33 of 40 (68 to 91~\%)\\[1.2pt]
-rod & 18 x 62 & 43 & metal & 33 of 40 (68 to 91~\%) & 32 of 40 (65 to 90~\%)\\[1.2pt]
-carton & 55 x 42 x 25 & 20 & cardboard & 34 of 40 (71 to 93~\%) & 31 of 40 (62 to 88~\%)\\[1.2pt]
-pin & 28 x 50 & 242 & metal & 33 of 40 (68 to 91~\%) & 35 of 40 (74 to 95~\%)\\[1.2pt]
-ring & 42 x 34 x 26 & 98 & metal & 36 of 40 (77 to 96~\%) & 35 of 40 (74 to 95~\%)\\[1.2pt]
-tube & 32 x 25 x 62 & 27 & plastic & 36 of 40 (77 to 96~\%) & 36 of 40 (77 to 96~\%)\\[1.2pt]
-slug & 45 x 56 & 700 & metal & 40 of 40 (91 to 100~\%) & 39 of 40 (87 to 100~\%)\\[1.2pt]
+cube & 30 x 30 x 30 & 73 & metal & 24 of 40 (45 to 74~\%) & 23 of 40 (42 to 71~\%) & 7 of 40 (9 to 32~\%)\\[1.2pt]
+roller & 25 x 40 & 28 & plastic & 27 of 40 (52 to 80~\%) & 27 of 40 (52 to 80~\%) & 5 of 40 (5 to 26~\%)\\[1.2pt]
+rod & 18 x 62 & 43 & metal & 29 of 40 (57 to 84~\%) & 27 of 40 (52 to 80~\%) & 3 of 40 (3 to 20~\%)\\[1.2pt]
+bottle & 38 x 84 & 90 & plastic & 28 of 40 (55 to 82~\%) & 28 of 40 (55 to 82~\%) & 5 of 40 (5 to 26~\%)\\[1.2pt]
+bar & 15 x 15 x 55 & 33 & metal & 30 of 40 (60 to 86~\%) & 28 of 40 (55 to 82~\%) & 2 of 40 (1 to 17~\%)\\[1.2pt]
+block & 50 x 25 x 20 & 68 & metal & 31 of 40 (62 to 88~\%) & 29 of 40 (57 to 84~\%) & 4 of 40 (4 to 23~\%)\\[1.2pt]
+tube & 32 x 25 x 62 & 27 & plastic & 34 of 40 (71 to 93~\%) & 30 of 40 (60 to 86~\%) & 11 of 40 (16 to 43~\%)\\[1.2pt]
+printed & 80 x 30 x 20 & 40 & plastic & 34 of 40 (71 to 93~\%) & 33 of 40 (68 to 91~\%) & 7 of 40 (9 to 32~\%)\\[1.2pt]
+ring & 42 x 34 x 26 & 98 & metal & 33 of 40 (68 to 91~\%) & 34 of 40 (71 to 93~\%) & 3 of 40 (3 to 20~\%)\\[1.2pt]
+pin & 28 x 50 & 242 & metal & 36 of 40 (77 to 96~\%) & 32 of 40 (65 to 90~\%) & 6 of 40 (7 to 29~\%)\\[1.2pt]
+carton & 55 x 42 x 25 & 20 & cardboard & 36 of 40 (77 to 96~\%) & 35 of 40 (74 to 95~\%) & 17 of 40 (29 to 58~\%)\\[1.2pt]
+slug & 45 x 56 & 700 & metal & 40 of 40 (91 to 100~\%) & 38 of 40 (83 to 99~\%) & 13 of 40 (20 to 48~\%)\\[1.2pt]
 \end{longtable}}
 
 \par\Needspace{14\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}L{11.0mm}L{18.3mm}R{9.0mm}L{13.9mm}L{31.6mm}L{28.6mm}@{}}
-\caption{Which parts come out of the deep bin: all numbers, with the 95~\% range. \stateearlier}\label{tab:bin_deep_0}\\
+\begin{longtable}{@{}L{11.0mm}L{18.3mm}R{9.0mm}L{13.9mm}L{31.6mm}L{28.6mm}L{28.6mm}@{}}
+\caption{Which parts come out of the deep bin: all numbers, with the 95~\% range. \statefinal}\label{tab:bin_deep_0}\\
 \toprule
-\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Part} & \textbf{Size, mm} & \textbf{Mass, g} & \textbf{Material} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
 \endhead
-\midrule\multicolumn{6}{r@{}}{\itshape goes on}\\
+\midrule\multicolumn{7}{r@{}}{\itshape goes on}\\
 \endfoot
 \bottomrule
 \endlastfoot
-rod & 18 x 62 & 43 & metal & 7 of 40 (9 to 32~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
-block & 50 x 25 x 20 & 68 & metal & 8 of 40 (10 to 35~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
-roller & 25 x 40 & 28 & plastic & 8 of 40 (10 to 35~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
-ring & 42 x 34 x 26 & 98 & metal & 7 of 40 (9 to 32~\%) & 1 of 40 (0 to 13~\%)\\[1.2pt]
-cube & 30 x 30 x 30 & 73 & metal & 7 of 40 (9 to 32~\%) & 2 of 40 (1 to 17~\%)\\[1.2pt]
-bar & 15 x 15 x 55 & 33 & metal & 9 of 40 (12 to 38~\%) & 1 of 40 (0 to 13~\%)\\[1.2pt]
-pin & 28 x 50 & 242 & metal & 10 of 40 (14 to 40~\%) & 1 of 40 (0 to 13~\%)\\[1.2pt]
-tube & 32 x 25 x 62 & 27 & plastic & 8 of 40 (10 to 35~\%) & 4 of 40 (4 to 23~\%)\\[1.2pt]
-printed & 80 x 30 x 20 & 40 & plastic & 8 of 40 (10 to 35~\%) & 5 of 40 (5 to 26~\%)\\[1.2pt]
-bottle & 38 x 84 & 90 & plastic & 14 of 40 (22 to 50~\%) & 2 of 40 (1 to 17~\%)\\[1.2pt]
-carton & 55 x 42 x 25 & 20 & cardboard & 14 of 40 (22 to 50~\%) & 4 of 40 (4 to 23~\%)\\[1.2pt]
-slug & 45 x 56 & 700 & metal & 18 of 40 (31 to 60~\%) & 3 of 40 (3 to 20~\%)\\[1.2pt]
+roller & 25 x 40 & 28 & plastic & 5 of 40 (5 to 26~\%) & 0 of 40 (0 to 9~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+bar & 15 x 15 x 55 & 33 & metal & 5 of 40 (5 to 26~\%) & 1 of 40 (0 to 13~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+rod & 18 x 62 & 43 & metal & 6 of 40 (7 to 29~\%) & 0 of 40 (0 to 9~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+cube & 30 x 30 x 30 & 73 & metal & 6 of 40 (7 to 29~\%) & 1 of 40 (0 to 13~\%) & 1 of 40 (0 to 13~\%)\\[1.2pt]
+tube & 32 x 25 x 62 & 27 & plastic & 7 of 40 (9 to 32~\%) & 0 of 40 (0 to 9~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+ring & 42 x 34 x 26 & 98 & metal & 6 of 40 (7 to 29~\%) & 1 of 40 (0 to 13~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+pin & 28 x 50 & 242 & metal & 9 of 40 (12 to 38~\%) & 0 of 40 (0 to 9~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+bottle & 38 x 84 & 90 & plastic & 8 of 40 (10 to 35~\%) & 1 of 40 (0 to 13~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+block & 50 x 25 x 20 & 68 & metal & 12 of 40 (18 to 45~\%) & 1 of 40 (0 to 13~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+printed & 80 x 30 x 20 & 40 & plastic & 12 of 40 (18 to 45~\%) & 5 of 40 (5 to 26~\%) & 1 of 40 (0 to 13~\%)\\[1.2pt]
+slug & 45 x 56 & 700 & metal & 19 of 40 (33 to 63~\%) & 3 of 40 (3 to 20~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
+carton & 55 x 42 x 25 & 20 & cardboard & 21 of 40 (37 to 67~\%) & 3 of 40 (3 to 20~\%) & 0 of 40 (0 to 9~\%)\\[1.2pt]
 \end{longtable}}
 
-\par\Needspace{9\baselineskip}
+\par\Needspace{11\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}L{17.5mm}L{7.3mm}R{10.6mm}R{10.6mm}L{16.9mm}L{11.0mm}L{11.0mm}L{11.0mm}L{48.7mm}@{}}
-\caption{How many grips fail, and why: all numbers. \stateearlier}\label{tab:grips_0}\\
+\begin{longtable}{@{}L{17.5mm}L{13.9mm}R{10.6mm}R{10.6mm}L{16.9mm}L{11.0mm}L{11.0mm}L{9.6mm}L{43.4mm}@{}}
+\caption{How many grips fail, and why: all numbers. \statefinal}\label{tab:grips_0}\\
 \toprule
 \textbf{Container} & \textbf{Hand} & \textbf{Worked} & \textbf{Failed} & \textbf{Worked, 95~\% range} & \textbf{Slide in the hand, middle} & \textbf{95 of 100 below} & \textbf{Most} & \textbf{Faults}\\
 \midrule
@@ -133,16 +135,18 @@ slug & 45 x 56 & 700 & metal & 18 of 40 (31 to 60~\%) & 3 of 40 (3 to 20~\%)\\[1
 \endfoot
 \bottomrule
 \endlastfoot
-Low bin, 55~mm high & Link & 376 & 0 & 99 to 100~\% & 0.18~mm & 0.52~mm & 21.4~mm & \\[1.2pt]
-Low bin, 55~mm high & Rail & 380 & 3 & 98 to 100~\% & 0.17~mm & 0.57~mm & 9~mm & wrong width: 1, stuck on the way up: 1, slipped out: 1\\[1.2pt]
-Deep bin, 120~mm high & Link & 118 & 6 & 90 to 98~\% & 0.3~mm & 0.7~mm & 2.5~mm & arm stopped, hit something: 3, blocked on the way down: 1, stuck on the way up: 1, slipped out, fell into the second bin: 1\\[1.2pt]
-Deep bin, 120~mm high & Rail & 23 & 1 & 80 to 99~\% & 0.3~mm & 0.84~mm & 1.5~mm & slipped out: 1\\[1.2pt]
+Low bin, 55~mm high & Link & 382 & 0 & 99 to 100~\% & 0.19~mm & 0.52~mm & 2.8~mm & \\[1.2pt]
+Low bin, 55~mm high & Rail & 364 & 0 & 99 to 100~\% & 0.19~mm & 0.51~mm & 3.6~mm & \\[1.2pt]
+Low bin, 55~mm high & OLGA Iris & 83 & 23 & 70 to 85~\% & 0.2~mm & 1.39~mm & 2.8~mm & wrong width: 13, blocked on the way down: 2, stuck on the way up: 2, arm stopped, hit something: 2, slipped out: 2, slipped out, fell outside: 1, slipped out, fell into the second bin: 1\\[1.2pt]
+Deep bin, 120~mm high & Link & 116 & 1 & 95 to 100~\% & 0.23~mm & 0.77~mm & 1.5~mm & stuck on the way up: 1\\[1.2pt]
+Deep bin, 120~mm high & Rail & 16 & 0 & 81 to 100~\% & 0.24~mm & 0.72~mm & 0.7~mm & \\[1.2pt]
+Deep bin, 120~mm high & OLGA Iris & 2 & 0 & 34 to 100~\% & 0.21~mm & 0.27~mm & 0.3~mm & \\[1.2pt]
 \end{longtable}}
 
-\par\Needspace{9\baselineskip}
+\par\Needspace{11\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}L{19.5mm}L{7.3mm}L{10.6mm}L{10.6mm}L{10.6mm}L{12.2mm}R{10.6mm}L{7.3mm}L{9.0mm}L{9.0mm}L{7.3mm}L{7.3mm}L{9.0mm}@{}}
-\caption{How long does one pick take: all numbers, and where the time of one run goes. \stateearlier}\label{tab:pick_time_0}\\
+\begin{longtable}{@{}L{17.5mm}L{9.3mm}L{10.6mm}L{10.6mm}L{10.6mm}L{12.2mm}R{10.6mm}L{7.3mm}L{9.0mm}L{9.0mm}L{7.3mm}L{7.3mm}L{9.0mm}@{}}
+\caption{How long does one pick take: all numbers, and where the time of one run goes. \statefinal}\label{tab:pick_time_0}\\
 \toprule
 \textbf{Container} & \textbf{Hand} & \textbf{1 of 10 is faster} & \textbf{Middle} & \textbf{9 of 10 are faster} & \textbf{Slowest} & \textbf{Parts per minute} & \textbf{Run: down} & \textbf{close} & \textbf{carry} & \textbf{open} & \textbf{push} & \textbf{other}\\
 \midrule
@@ -155,16 +159,18 @@ Deep bin, 120~mm high & Rail & 23 & 1 & 80 to 99~\% & 0.3~mm & 0.84~mm & 1.5~mm 
 \endfoot
 \bottomrule
 \endlastfoot
-Low bin, 55~mm high & Link & 5.02~s & 6.1~s & 7.13~s & 8.2~s & 4.8 & 28~s & 4~s & 25~s & 3~s & 29~s & 28~s\\[1.2pt]
-Low bin, 55~mm high & Rail & 5.03~s & 5.95~s & 6.9~s & 8~s & 5.0 & 28~s & 4~s & 25~s & 3~s & 27~s & 27~s\\[1.2pt]
-Deep bin, 120~mm high & Link & 4.86~s & 5.98~s & 6.8~s & 8~s & 2.7 & 8~s & 1~s & 9~s & 1~s & 24~s & 23~s\\[1.2pt]
-Deep bin, 120~mm high & Rail & 4.78~s & 5.35~s & 6.26~s & 7.1~s & 4.0 & 1~s & 0~s & 2~s & 0~s & 2~s & 3~s\\[1.2pt]
+Low bin, 55~mm high & Link & 5.06~s & 6.11~s & 7.02~s & 8.1~s & 5.1 & 28~s & 4~s & 26~s & 3~s & 27~s & 25~s\\[1.2pt]
+Low bin, 55~mm high & Rail & 5.02~s & 6.06~s & 6.88~s & 8~s & 4.7 & 27~s & 3~s & 24~s & 3~s & 31~s & 29~s\\[1.2pt]
+Low bin, 55~mm high & OLGA Iris & 4.88~s & 5.63~s & 6.59~s & 7.6~s & 1.4 & 8~s & 1~s & 6~s & 1~s & 41~s & 34~s\\[1.2pt]
+Deep bin, 120~mm high & Link & 4.98~s & 6~s & 7.09~s & 8.2~s & 2.6 & 8~s & 1~s & 8~s & 1~s & 26~s & 23~s\\[1.2pt]
+Deep bin, 120~mm high & Rail & 4.65~s & 5.03~s & 6.02~s & 6.4~s & 3.3 & 1~s & 0~s & 1~s & 0~s & 2~s & 3~s\\[1.2pt]
+Deep bin, 120~mm high & OLGA Iris & 4.94~s & 5.44~s & 5.94~s & 6.1~s & 1.4 & 0~s & 0~s & 0~s & 0~s & 1~s & 1~s\\[1.2pt]
 \end{longtable}}
 
-\par\Needspace{9\baselineskip}
+\par\Needspace{11\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}L{31.5mm}L{7.3mm}R{10.6mm}R{9.0mm}R{9.0mm}L{13.9mm}L{12.2mm}R{13.9mm}L{18.3mm}@{}}
-\caption{Does the hand overload the robot flange: all numbers, bending in N m. \stateearlier}\label{tab:flange_load_0}\\
+\begin{longtable}{@{}L{31.5mm}L{13.9mm}R{10.6mm}R{9.0mm}R{9.0mm}L{13.9mm}L{12.2mm}R{13.9mm}L{18.3mm}@{}}
+\caption{Does the hand overload the robot flange: all numbers, bending in N m. \statefinal}\label{tab:flange_load_0}\\
 \toprule
 \textbf{Container} & \textbf{Hand} & \textbf{Middle pick} & \textbf{95 of 100 below} & \textbf{Worst pick} & \textbf{Picks over the limit} & \textbf{Longest time over it, good picks} & \textbf{Heaviest part, held level} & \textbf{Highest twist, limit}\\
 \midrule
@@ -177,10 +183,12 @@ Deep bin, 120~mm high & Rail & 4.78~s & 5.35~s & 6.26~s & 7.1~s & 4.0 & 1~s & 0~
 \endfoot
 \bottomrule
 \endlastfoot
-Low bin, 55~mm high & Link & 0.63 & 2.68 & 6.25 & 30 of 376 & 0.4~s & 2.76 & 0.49 of 1.77\\[1.2pt]
-Low bin, 55~mm high & Rail & 0.34 & 2.82 & 8.34 & 31 of 383 & 0.4~s & 2.27 & 2.06 of 1.77\\[1.2pt]
-Deep bin, 120~mm high & Link & 0.74 & 4.20 & 24.20 & 16 of 124 & 0.08~s & 2.83 & 0.80 of 1.77\\[1.2pt]
-Deep bin, 120~mm high & Rail & 0.41 & 1.95 & 4.74 & 1 of 24 & 0~s & 2.25 & 0.43 of 1.77\\[1.2pt]
+Low bin, 55~mm high & Link & 0.63 & 2.65 & 5.42 & 32 of 382 & 0.4~s & 2.81 & 0.90 of 1.77\\[1.2pt]
+Low bin, 55~mm high & Rail & 0.37 & 2.53 & 4.62 & 25 of 364 & 0.04~s & 2.20 & 1.40 of 1.77\\[1.2pt]
+Low bin, 55~mm high & OLGA Iris & 1.68 & 6.78 & 11.44 & 37 of 106 & 1.24~s & 2.36 & 1.31 of 1.77\\[1.2pt]
+Deep bin, 120~mm high & Link & 0.77 & 3.72 & 12.66 & 15 of 117 & 0.52~s & 2.93 & 1.08 of 1.77\\[1.2pt]
+Deep bin, 120~mm high & Rail & 0.48 & 1.74 & 3.48 & 1 of 16 & 0.12~s & 2.30 & 0.22 of 1.77\\[1.2pt]
+Deep bin, 120~mm high & OLGA Iris & 4.44 & 7.14 & 7.44 & 1 of 2 & 0.04~s & 1.21 & 0.94 of 1.77\\[1.2pt]
 \end{longtable}}
 
 \par\Needspace{9\baselineskip}
@@ -207,33 +215,33 @@ Box 400 x 300 x 120~mm & Rail & 332 of 384, 86~\% & 350 of 384, 91~\% & +1.1 & +
 
 \par\Needspace{14\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}L{68.9mm}L{47.0mm}L{47.0mm}@{}}
-\caption{All checks. \stateolder}\label{tab:hand_model_checks_0}\\
+\begin{longtable}{@{}L{48.9mm}L{37.6mm}L{31.0mm}L{43.0mm}@{}}
+\caption{All checks. \statefinal}\label{tab:hand_model_checks_0}\\
 \toprule
-\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
 \endhead
-\midrule\multicolumn{3}{r@{}}{\itshape goes on}\\
+\midrule\multicolumn{4}{r@{}}{\itshape goes on}\\
 \endfoot
 \bottomrule
 \endlastfoot
-Opens over the whole range & passed, -0.12 to 136.08~mm & passed, -0.17 to 139.27~mm\\[1.2pt]
-Opening for each motor angle, with play and springs & passed, 1.888~mm off at most & passed, 0.709~mm off at most\\[1.2pt]
-Height of the fingertips & passed, 0.013~mm off at most & passed, 0~mm off at most\\[1.2pt]
-Pivots stay together & passed, gap of 0.0005~mm & passed, gap of 0~mm\\[1.2pt]
-Pads stay parallel & passed, 0.0017\textdegree{} & passed, 0\textdegree{}\\[1.2pt]
-Same movement as motion.json & passed, 0.052~mm off & passed, 0.001~mm off\\[1.2pt]
-Less than one turn of the motor & passed, 261.8\textdegree{} & passed, 334.2\textdegree{}\\[1.2pt]
-Force that the controller reaches & passed, 0.55 to 3.36~N off & passed, -0.09 to 3.89~N off\\[1.2pt]
-Force for a given motor torque & passed, 1.12~\% off & passed, 0.02~\% off\\[1.2pt]
-Feels every part & passed & passed\\[1.2pt]
-Holds 0.7~kg without power, shaken with 0.5~g & \textbf{FAILED}, part moves 1.99~mm at most & passed, part moves 0.09~mm at most\\[1.2pt]
-Load on the robot with 0.7~kg, held level & \textbf{FAILED}, 2.47 of 2.35~N m & passed, 1.98 of 2.35~N m\\[1.2pt]
-Contact shapes follow the CAD & passed, 1.67~mm too big at most & passed, 1.92~mm too big at most\\[1.2pt]
+Opens over the whole range & passed, -0.12 to 136.03~mm & passed, -0.09 to 139.13~mm & passed, 2.83 to 146.76~mm\\[1.2pt]
+Opening for each motor angle, with play and springs & passed, 1.94~mm off at most & passed, 0.854~mm off at most & passed, 1.26~mm off at most\\[1.2pt]
+Height of the fingertips & passed, 0.012~mm off at most & passed, 0~mm off at most & passed, 0~mm off at most\\[1.2pt]
+Pivots stay together & passed, gap of 0.0005~mm & passed, gap of 0~mm & passed, gap of 0~mm\\[1.2pt]
+Pads stay parallel & passed, 0.0017\textdegree{} & passed, 0\textdegree{} & passed, 0\textdegree{}\\[1.2pt]
+Same movement as motion.json & passed, 0.052~mm off & passed, 0.001~mm off & passed, 0.004~mm off\\[1.2pt]
+Less than one turn of the motor & passed, 261.8\textdegree{} & passed, 334.2\textdegree{} & passed, 288\textdegree{}\\[1.2pt]
+Force that the controller reaches & passed, 0.54 to 3.37~N off & passed, -0.13 to 4.12~N off & passed, -0.21 to 1.49~N off\\[1.2pt]
+Force for a given motor torque & passed, 1.13~\% off & passed, 0.02~\% off & passed, 1.18~\% off\\[1.2pt]
+Feels every part & passed & passed & passed\\[1.2pt]
+Holds 0.7~kg without power while it is shaken & \textbf{FAILED}, part moves 1.6~mm at most at 0.5~g & passed, part moves 0.18~mm at most at 0.5~g & passed, part moves 0.02~mm at most at 0.25~g, as the robot does\\[1.2pt]
+Load on the robot with 0.7~kg, held level & \textbf{FAILED}, 2.49 of 2.35~N m & passed, 1.98 of 2.35~N m & passed, 2.11 of 2.35~N m\\[1.2pt]
+Contact shapes follow the CAD & passed, 2.58~mm too big at most & passed, 1.89~mm too big at most & passed, 1.92~mm too big at most\\[1.2pt]
 \end{longtable}}
 
 \noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
@@ -253,40 +261,40 @@ Box 400 x 300 x 120~mm & Rail & +5.8 & +4.7 to +7.1\\
 \bottomrule\end{tabular}}
 \end{minipage}\hfill
 \begin{minipage}[t]{.485\textwidth}\vspace{0pt}
-\captionof{table}{Why do parts stay behind: all numbers, in parts. \stateearlier}\label{tab:left_over_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{50.4mm}R{6.5mm}R{6.5mm}@{}}
+\captionof{table}{How well do the hands pick small parts from a tray: all numbers. \statefinal}\label{tab:tray_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{9.7mm}L{11.0mm}L{11.0mm}@{}}
 \toprule
-\textbf{Reason} & \textbf{low bin, Link} & \textbf{low bin, Rail}\\
+\textbf{Part} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
-The wall is in the way & 60 & 57\\
-A wall on one side, a part on the other & 26 & 27\\
-Other parts are in the way & 9 & 10\\
-A wall and also other parts & 8 & 4\\
-Moved, but together with another part & 1 & 1\\
-A grip fits, but no way in, or given up & 0 & 1\\
-All parts in the container & 480 & 480\\
+nut & 40 of 40 & 31 of 40\\
+pin3 & 40 of 40 & 33 of 40\\
+dowel & 40 of 40 & 33 of 40\\
+spacer & 40 of 40 & 33 of 40\\
+key & 40 of 40 & 32 of 40\\
+chip & 40 of 40 & 16 of 40\\
+cube8 & 40 of 40 & 36 of 40\\
+bushing & 40 of 40 & 40 of 40\\
+led & 40 of 40 & 33 of 40\\
+clip & 40 of 40 & 15 of 40\\
+magnet & 40 of 40 & 35 of 40\\
+plate & 40 of 40 & 19 of 40\\
 \bottomrule\end{tabular}}
 \end{minipage}
 \par\vspace{8pt}
 
 \noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
-\captionof{table}{How well does OLGA Rail pick small parts from a tray: all numbers. \stateearlier}\label{tab:tray_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{9.7mm}L{11.0mm}@{}}
+\captionof{table}{Why do parts stay behind: all numbers, in parts. \statefinal}\label{tab:left_over_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{50.4mm}R{6.5mm}R{6.5mm}R{6.5mm}@{}}
 \toprule
-\textbf{Part} & \textbf{Moved}\\
+\textbf{Reason} & \textbf{low bin, Link} & \textbf{low bin, Rail} & \textbf{low bin, Iris}\\
 \midrule
-nut & 40 of 40\\
-pin3 & 40 of 40\\
-dowel & 40 of 40\\
-spacer & 40 of 40\\
-key & 40 of 40\\
-chip & 40 of 40\\
-cube8 & 40 of 40\\
-bushing & 40 of 40\\
-led & 40 of 40\\
-clip & 40 of 40\\
-magnet & 40 of 40\\
-plate & 40 of 40\\
+The wall is in the way & 76 & 75 & 64\\
+A wall and also other parts & 1 & 2 & 174\\
+Other parts are in the way & 4 & 16 & 142\\
+A wall on one side, a part on the other & 17 & 23 & 10\\
+A grip fits, but no way in, or given up & 0 & 0 & 4\\
+Moved, but together with another part & 0 & 0 & 3\\
+All parts in the container & 480 & 480 & 480\\
 \bottomrule\end{tabular}}
 \end{minipage}\hfill
 \begin{minipage}[t]{.485\textwidth}\vspace{0pt}

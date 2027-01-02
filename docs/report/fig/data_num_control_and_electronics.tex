@@ -1,24 +1,24 @@
 % written by python dev/tools/report.py, do not edit by hand
 \par\Needspace{9\baselineskip}
 {\sffamily\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}L{82.7mm}L{9.6mm}L{9.6mm}L{56.9mm}@{}}
+\begin{longtable}{@{}L{81.8mm}L{9.6mm}L{9.6mm}L{9.6mm}L{46.9mm}@{}}
 \caption{All numbers, and where each one comes from. \statefinal}\label{tab:force_asked_0}\\
 \toprule
-\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Kind}\\
+\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris} & \textbf{Kind}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Kind}\\
+\textbf{} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris} & \textbf{Kind}\\
 \midrule
 \endhead
-\midrule\multicolumn{4}{r@{}}{\itshape goes on}\\
+\midrule\multicolumn{5}{r@{}}{\itshape goes on}\\
 \endfoot
 \bottomrule
 \endlastfoot
-Force that comes out when 10~N are asked for & 10.4~N & 10.5~N & simulated\\[1.2pt]
-Measured force divided by asked force, slope of the line & 1.00 & 1.00 & written in the description of the control program\\[1.2pt]
-Scatter of the force, 2 x standard deviation & 3.9~N & 4.9~N & our guess\\[1.2pt]
-Largest difference of the force between the openings & 10~\% & 10~\% & our guess\\[1.2pt]
+Force that comes out when 10~N are asked for & 10.4~N & 10.5~N & 10.3~N & simulated\\[1.2pt]
+Measured force divided by asked force, slope of the line & 1.00 & 1.00 & 1.00 & written in the description of the control program\\[1.2pt]
+Scatter of the force, 2 x standard deviation & 3.9~N & 4.9~N & 2.8~N & our guess\\[1.2pt]
+Largest difference of the force between the openings & 10~\% & 10~\% & 10~\% & our guess\\[1.2pt]
 \end{longtable}}
 
 \par\Needspace{10\baselineskip}
@@ -94,8 +94,8 @@ parts & uncut legs stay below 3~mm under the board & SW1 1.9, J2 1.8, J1 1.8, al
 parts & the plugs have different pin counts, so none fits a wrong header & J1 4 pins, J2 6 pins & passed\\[1.2pt]
 parts & every lead fits a 1.1~mm hole & thickest 1.01~mm (J2) & passed\\[1.2pt]
 parts & wires are straight, cross nothing and run under no part body & 8 wires of 1.6~mm, 1 pass between the socket rows of a module. To pass a part, push: W1 0.05~mm to column A & passed\\[1.2pt]
-room & 0.8~mm air above every part, with its plug, in both hands & least air: U1 1.3, R1 2.2, U3 2.9, J1 3.0, J2 3.3 & passed\\[1.2pt]
-room & 0.2~mm air beside every part, to all that is lower than its top & least: Q1 0.24, J2 0.44, F1 0.65, U1 1.11, counted to the edge of a 1~mm cell & passed\\[1.2pt]
+room & 0.8~mm air above every part, with its plug, in all three hands & least air: U1 1.5, J1 2.0, R1 2.2, U3 2.9, J2 3.3 & passed\\[1.2pt]
+room & 0.2~mm air beside every part, to all that is lower than its top & least: Q1 0.24, J2 0.44, D1 0.60, R10 0.60, counted to the edge of a 1~mm cell & passed\\[1.2pt]
 room & the board slides in: nothing low outside x 32.6, nothing at all outside 34.0 & widest low part: J2 at x 31.56 & passed\\[1.2pt]
 room & corners free for the rails and posts, 4.0~mm around each screw & closest: D1 4.98~mm & passed\\[1.2pt]
 room & nothing over the edges, no solder joint on the ledges below & joints reach x 30.2 and y 22.6 & passed\\[1.2pt]
@@ -116,70 +116,95 @@ electric & 24~V drop in the copper below 0.1~V at 0.6~A & 25 mV over all 127~mm 
 
 \par\Needspace{14\baselineskip}
 {\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{@{}L{85.4mm}L{11.0mm}L{11.0mm}L{6.5mm}L{33.0mm}L{11.0mm}@{}}
-\caption{All checks of both hands. \statefinal}\label{tab:robot_models_0}\\
+\begin{longtable}{@{}L{72.0mm}L{11.0mm}L{11.0mm}L{11.0mm}L{6.5mm}L{32.9mm}L{11.0mm}@{}}
+\caption{All checks of the hands. \statefinal}\label{tab:robot_models_0}\\
 \toprule
-\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Unit} & \textbf{Limit} & \textbf{Result}\\
+\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris} & \textbf{Unit} & \textbf{Limit} & \textbf{Result}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{Unit} & \textbf{Limit} & \textbf{Result}\\
+\textbf{Check} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris} & \textbf{Unit} & \textbf{Limit} & \textbf{Result}\\
 \midrule
 \endhead
-\midrule\multicolumn{6}{r@{}}{\itshape goes on}\\
+\midrule\multicolumn{7}{r@{}}{\itshape goes on}\\
 \endfoot
 \bottomrule
 \endlastfoot
-MuJoCo frames, joints on their curves, 21 openings & 3.39e-07 & 0 & mm & 0.02 & ok\\[1.2pt]
-same, angle & 2.82e-06 & 2.06e-07 & deg & 0.02 & ok\\[1.2pt]
-MuJoCo frames, driven by the motor alone, tips down, springs on & 0.0792 & 0.0141 & mm & 0.2 & ok\\[1.2pt]
-URDF frames, 21 openings & 3.65e-07 & 2.51e-07 & mm & 0.02 & ok\\[1.2pt]
-URDF joints besides the leading one: with mimic / published by the driver & 5 / 5 & 2 / 0 &  &  & no limit\\[1.2pt]
-mass of the MuJoCo model & 1.29e+03 & 1.4e+03 & g & 1286.0 in the table & ok\\[1.2pt]
-mass of the URDF & 1.29e+03 & 1.4e+03 & g & 1286.0 in the table & ok\\[1.2pt]
-meshes missing for the ROS paths & 0 & 0 &  & 0.0 & ok\\[1.2pt]
-biggest mesh file & 287 & 288 & kB & 300.0 & ok\\[1.2pt]
-at rest, open 70~mm, step 1~ms: finger moves & 5.83e-09 & 4.21e-09 & um & 1.0 & ok\\[1.2pt]
-holds a block with 60~N, step 1~ms: finger moves & 0.000325 & 1.07e-11 & um & 2.0 & ok\\[1.2pt]
-force changes by & 4.54e-06 & 7.95e-12 & N & 0.5 & ok\\[1.2pt]
-at rest, open 70~mm, step 2~ms: finger moves & 4.89e-09 & 1.69e-08 & um & 1.0 & ok\\[1.2pt]
-holds a block with 60~N, step 2~ms: finger moves & 0.000961 & 3.91e-11 & um & 2.0 & ok\\[1.2pt]
-run time, holding a block, 1~ms step: times faster than real & 33.4 & 91 & x & over 1 & ok\\[1.2pt]
-pad force on a 50~mm block, 15~N commanded & 15.1 & 15 & N & 15.0 +/- 10~\% or 2~N & ok\\[1.2pt]
-pad force on a 50~mm block, 30~N commanded & 30 & 30 & N & 30.0 +/- 10~\% or 2~N & ok\\[1.2pt]
-pad force on a 50~mm block, 60~N commanded & 59.8 & 60 & N & 60.0 +/- 10~\% or 2~N & ok\\[1.2pt]
-pad force on a 50~mm block, 90~N commanded & 89.6 & 90 & N & 90.0 +/- 10~\% or 2~N & ok\\[1.2pt]
-largest difference to the command, blocks 10 to 130~mm & 1.21 & 0.00712 & N & 5.0 & ok\\[1.2pt]
-largest difference right to left & 8.2e-07 & 7.3e-06 & N & 5.0 & ok\\[1.2pt]
-part seen in the jaws (flag 2) & 16 of 16 & 16 of 16 &  & all & ok\\[1.2pt]
-dry friction could shift the real force by, at 50~mm & 2.95 & 5.67 & N & + or - & no limit\\[1.2pt]
-strongest grip of the model at 50~mm, motor torque 2.43~N m & 105 & 135 & N &  & no limit\\[1.2pt]
-same with 7~\% lost between motor and pads & 100 &  & N &  & no limit\\[1.2pt]
-1~kg block, 60~N on every pad, shaken with 1~g for 6~s: moved & 0.234 & 0.124 & mm & 1.0 & ok\\[1.2pt]
-1~kg block, 45~N on every pad, shaken with 1~g for 6~s: moved & 0.257 & 0.127 & mm &  & no limit\\[1.2pt]
-1~kg block, 30~N on every pad, shaken with 1~g for 6~s: moved & 0.281 & 0.13 & mm &  & no limit\\[1.2pt]
-grip that simple friction asks for at 1~g up and down (0.35) & 28 & 28 & N &  & no limit\\[1.2pt]
-1~kg block hangs still at 12~N, simple friction asks for 14.0~N: slides in 1~s & 22.6 & 10.7 & mm & over 2 & ok\\[1.2pt]
-power cut with 1~kg at 60~N: force left after 2~s & 34.2 & 33.7 & N & 35.0 from the spring, friction left out & ok\\[1.2pt]
-the block moved & 0.0772 & 0.0431 & mm & 1.0 & ok\\[1.2pt]
-power cut when parked at 140~mm: opening after 4~s & 140 &  & mm & stays over 139 & ok\\[1.2pt]
-power cut at 138~mm, empty, brake resistor on: closed after & 0.796 &  & s & 4.0 & ok\\[1.2pt]
-top speed of one finger & 913 & 872 & mm/s &  & no limit\\[1.2pt]
-power cut at 138~mm, empty, nothing brakes: closed after & 0.164 &  & s & 4.0 & ok\\[1.2pt]
-same with 5~\% lost between motor and pads &  & 130 & N &  & no limit\\[1.2pt]
-power cut at 140~mm, empty, brake resistor on: closed after &  & 1.48 & s & 4.0 & ok\\[1.2pt]
-power cut at 140~mm, empty, nothing brakes: closed after &  & 0.137 & s & 4.0 & ok\\[1.2pt]
+MuJoCo frames, joints on their curves, 21 openings & 3.39e-07 & 0 & 2.97e-08 & mm & 0.02 & ok\\[1.2pt]
+same, angle & 2.82e-06 & 2.06e-07 & 6.32e-06 & deg & 0.02 & ok\\[1.2pt]
+MuJoCo frames, driven by the motor alone, tips down, springs on & 0.0792 & 0.0141 & 2.97e-08 & mm & 0.2 & ok\\[1.2pt]
+URDF frames, 21 openings & 3.65e-07 & 2.51e-07 & 2.97e-08 & mm & 0.02 & ok\\[1.2pt]
+URDF joints besides the leading one: with mimic / published by the driver & 5 / 5 & 2 / 0 & 3 / 0 &  &  & no limit\\[1.2pt]
+mass of the MuJoCo model & 1.29e+03 & 1.4e+03 & 1.5e+03 & g & 1286.0 in the table & ok\\[1.2pt]
+mass of the URDF & 1.29e+03 & 1.4e+03 & 1.5e+03 & g & 1286.0 in the table & ok\\[1.2pt]
+meshes missing for the ROS paths & 0 & 0 & 0 &  & 0.0 & ok\\[1.2pt]
+biggest mesh file & 253 & 288 & 287 & kB & 300.0 & ok\\[1.2pt]
+all mesh files of this hand, they are in the repository & 1.69e+03 & 1.64e+03 & 1.88e+03 & kB & 2000.0 & ok\\[1.2pt]
+at rest, open 70~mm, step 1~ms: finger moves & 3.84e-09 & 4.21e-09 &  & um & 1.0 & ok\\[1.2pt]
+holds a block with 60~N, step 1~ms: finger moves & 0.000325 & 7.11e-12 &  & um & 2.0 & ok\\[1.2pt]
+force changes by & 4.54e-06 & 7.95e-12 & 0.0154 & N & 0.5 & ok\\[1.2pt]
+at rest, open 70~mm, step 2~ms: finger moves & 4.92e-09 & 1.69e-08 &  & um & 1.0 & ok\\[1.2pt]
+holds a block with 60~N, step 2~ms: finger moves & 0.000961 & 3.91e-11 &  & um & 2.0 & ok\\[1.2pt]
+run time, holding a block, 1~ms step: times faster than real & 57 & 113 &  & x & over 1 & ok\\[1.2pt]
+pad force on a 50~mm block, 15~N commanded & 15.1 & 15 &  & N & 15.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm block, 30~N commanded & 30 & 30 &  & N & 30.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm block, 60~N commanded & 59.8 & 60 &  & N & 60.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm block, 90~N commanded & 89.6 & 90 &  & N & 90.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+largest difference to the command, blocks 10 to 130~mm & 1.21 & 0.00712 &  & N & 5.0 & ok\\[1.2pt]
+largest difference right to left & 8.2e-07 & 7.3e-06 &  & N & 5.0 & ok\\[1.2pt]
+part seen in the jaws (flag 2) & 16 of 16 & 16 of 16 & 16 of 16 &  & all & ok\\[1.2pt]
+dry friction could shift the real force by, at 50~mm & 2.95 & 5.67 & 1.86 & N & + or - & no limit\\[1.2pt]
+strongest grip of the model at 50~mm, motor torque 2.43~N m & 105 & 135 &  & N &  & no limit\\[1.2pt]
+same with 7~\% lost between motor and pads & 100 &  &  & N &  & no limit\\[1.2pt]
+1~kg block, 60~N on every pad, shaken with 1~g for 6~s: moved & 0.234 & 0.124 &  & mm & 1.0 & ok\\[1.2pt]
+1~kg block, 45~N on every pad, shaken with 1~g for 6~s: moved & 0.257 & 0.127 &  & mm &  & no limit\\[1.2pt]
+1~kg block, 30~N on every pad, shaken with 1~g for 6~s: moved & 0.281 & 0.13 &  & mm &  & no limit\\[1.2pt]
+grip that simple friction asks for at 1~g up and down (0.35) & 28 & 28 & 18.7 & N &  & no limit\\[1.2pt]
+1~kg block hangs still at 12~N, simple friction asks for 14.0~N: slides in 1~s & 22.6 & 10.7 &  & mm & over 2 & ok\\[1.2pt]
+power cut with 1~kg at 60~N: force left after 2~s & 34.2 & 33.7 &  & N & 35.0 from the spring, friction left out & ok\\[1.2pt]
+the block moved & 0.0772 & 0.0431 &  & mm & 1.0 & ok\\[1.2pt]
+power cut when parked at 140~mm: opening after 4~s & 140 &  &  & mm & stays over 139 & ok\\[1.2pt]
+power cut at 130~mm, empty, brake works: closed after 0.73~s in the full calculation, this model differs by & 0.029 &  &  & s & 0.05 & ok\\[1.2pt]
+top speed of one finger & 876 & 872 & 1.13e+03 & mm/s &  & no limit\\[1.2pt]
+power cut at 130~mm, empty, 24~V stay on, only the motor driver is dead: closed after 0.18~s in the full calculation, this model differs by & 0.017 &  &  & s & 0.05 & ok\\[1.2pt]
+power cut at 130~mm, empty, no brake at all, the dead motor does not feed its plug: closed after & 0.14 &  &  & s &  & no limit\\[1.2pt]
+same with 5~\% lost between motor and pads &  & 130 & 26.7 & N &  & no limit\\[1.2pt]
+power cut at 140~mm, empty, brake works: closed after 1.22~s in the full calculation, this model differs by &  & 0.029 &  & s & 0.05 & ok\\[1.2pt]
+power cut at 140~mm, empty, 24~V stay on, only the motor driver is dead: closed after 0.26~s in the full calculation, this model differs by &  & 0.002 &  & s & 0.05 & ok\\[1.2pt]
+power cut at 140~mm, empty, no brake at all, the dead motor does not feed its plug: closed after &  & 0.14 &  & s &  & no limit\\[1.2pt]
+at rest, open 76~mm, step 1~ms: finger moves &  &  & 8.88e-10 & um & 1.0 & ok\\[1.2pt]
+holds a round part with 28~N, step 1~ms: finger moves &  &  & 0.00072 & um & 2.0 & ok\\[1.2pt]
+at rest, open 76~mm, step 2~ms: finger moves &  &  & 3.29e-09 & um & 1.0 & ok\\[1.2pt]
+holds a round part with 28~N, step 2~ms: finger moves &  &  & 0.000747 & um & 2.0 & ok\\[1.2pt]
+run time, holding a round part, 1~ms step: times faster than real &  &  & 86.6 & x & over 1 & ok\\[1.2pt]
+pad force on a 50~mm round part, 10~N commanded &  &  & 10 & N & 10.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm round part, 15~N commanded &  &  & 15 & N & 15.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm round part, 20~N commanded &  &  & 20 & N & 20.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+pad force on a 50~mm round part, 25~N commanded &  &  & 25 & N & 25.0 +/- 10~\% or 2~N & ok\\[1.2pt]
+largest difference to the command, round parts 10 to 130~mm &  &  & 0.00823 & N & 5.0 & ok\\[1.2pt]
+largest difference between the three fingers &  &  & 0.0312 & N & 5.0 & ok\\[1.2pt]
+pad force on a 50~mm round part, 45~N commanded, more than the torque limit allows &  &  & 27.5 & N & 27.6 +/- 10~\% & ok\\[1.2pt]
+strongest grip of the model at 50~mm, motor torque 0.925~N m &  &  & 27.6 & N &  & no limit\\[1.2pt]
+1~kg round part, 28~N on every pad, shaken with 1~g for 6~s: moved &  &  & 0.244 & mm & 1.0 & ok\\[1.2pt]
+1~kg round part, 24~N on every pad, shaken with 1~g for 6~s: moved &  &  & 0.251 & mm &  & no limit\\[1.2pt]
+1~kg round part, 20~N on every pad, shaken with 1~g for 6~s: moved &  &  & 0.262 & mm &  & no limit\\[1.2pt]
+1~kg round part hangs still at 8~N, simple friction asks for 9.3~N: slides in 1~s &  &  & 2.67e+03 & mm & over 2 & ok\\[1.2pt]
+power cut with 1~kg at 28~N: force left after 2~s &  &  & 10.3 & N & 10.3 from the spring, friction left out & ok\\[1.2pt]
+the round part moved &  &  & 0.0907 & mm & 1.0 & ok\\[1.2pt]
+power cut at 150~mm, empty, brake works: closed after 1.13~s in the full calculation, this model differs by &  &  & 0.021 & s & 0.05 & ok\\[1.2pt]
+power cut at 150~mm, empty, 24~V stay on, only the motor driver is dead: closed after 0.24~s in the full calculation, this model differs by &  &  & 0.003 & s & 0.05 & ok\\[1.2pt]
+power cut at 150~mm, empty, no brake at all, the dead motor does not feed its plug: closed after &  &  & 0.14 & s &  & no limit\\[1.2pt]
 \end{longtable}}
 
 \noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
 \captionof{table}{How hard is the first touch: all numbers. \statefinal}\label{tab:contact_peak_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{11.0mm}L{9.3mm}L{9.3mm}L{8.4mm}L{8.4mm}@{}}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{11.0mm}L{9.3mm}L{9.3mm}L{9.3mm}L{8.4mm}L{8.4mm}L{8.4mm}@{}}
 \toprule
-\textbf{Speed of a finger} & \textbf{OLGA Link, middle} & \textbf{OLGA Rail, middle} & \textbf{OLGA Link, worst} & \textbf{OLGA Rail, worst}\\
+\textbf{Speed of a finger} & \textbf{OLGA Link, middle} & \textbf{OLGA Rail, middle} & \textbf{OLGA Iris, middle} & \textbf{OLGA Link, worst} & \textbf{OLGA Rail, worst} & \textbf{OLGA Iris, worst}\\
 \midrule
-25~mm/s & 10.3~N & 10.4~N & 10.4~N & 10.5~N\\
-50~mm/s & 12.4~N & 14.0~N & 12.9~N & 14.7~N\\
-100~mm/s & 20.9~N & 24.4~N & 21.9~N & 25.3~N\\
+25~mm/s & 10.3~N & 10.4~N & 10.2~N & 10.4~N & 10.5~N & 10.3~N\\
+50~mm/s & 12.4~N & 14.0~N & 12.8~N & 12.9~N & 14.7~N & 13.5~N\\
+100~mm/s & 20.9~N & 24.4~N & 24.5~N & 21.9~N & 25.3~N & 25.3~N\\
 \bottomrule\end{tabular}}
 \end{minipage}\hfill
 \begin{minipage}[t]{.485\textwidth}\vspace{0pt}
@@ -196,18 +221,16 @@ power cut at 140~mm, empty, nothing brakes: closed after &  & 0.137 & s & 4.0 & 
 
 \noindent\begin{minipage}[t]{.485\textwidth}\vspace{0pt}
 \captionof{table}{All groups. \statetested}\label{tab:firmware_tests_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{28.2mm}L{18.2mm}R{9.3mm}R{9.3mm}L{6.5mm}@{}}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{24.2mm}L{22.2mm}R{9.3mm}R{9.3mm}L{7.1mm}@{}}
 \toprule
 \textbf{Group} & \textbf{Programs} & \textbf{Passed} & \textbf{Failed} & \textbf{Time}\\
 \midrule
-registers & PC and robot programs & 26 & 0 & 3~s\\
-PC: geometry, frames, gripper & PC and robot programs & 153 & 0 & 27~s\\
-UR & PC and robot programs & 88 & 0 & 9~s\\
-Dobot & PC and robot programs & 79 & 0 & 65~s\\
-firmware: homing & firmware & 17 & 0 & 15~s\\
-firmware: parking & firmware & 9 & 0 & 11~s\\
-firmware: parts & firmware & 15 & 0 & 23~s\\
-firmware: registers & firmware & 8 & 0 & 36~s\\
+registers & PC and robot programs & 26 & 0 & 6~s\\
+Python and command line & PC and robot programs & 260 & 0 & 140~s\\
+Universal Robots & PC and robot programs & 128 & 0 & 14~s\\
+Dobot & PC and robot programs & 102 & 0 & 95~s\\
+ROS 2 driver & PC and robot programs & 83 & 0 & 84~s\\
+firmware & firmware & 177 & 0 & 258~s\\
 \bottomrule\end{tabular}}
 \end{minipage}
 \par\vspace{8pt}

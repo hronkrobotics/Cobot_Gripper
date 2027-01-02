@@ -1,7 +1,7 @@
 % written by python dev/tools/report.py, do not edit by hand
 \par\Needspace{14\baselineskip}
 {\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{@{}L{77.5mm}L{90.0mm}@{}}
+\begin{longtable}{@{}L{75.0mm}L{92.6mm}@{}}
 \caption{The command that makes each result again.}\label{tab:commands}\\
 \toprule
 \textbf{Question} & \textbf{Command, from the main folder of the repository}\\
@@ -17,7 +17,8 @@
 \endlastfoot
 Do the parts of OLGA Rail hold? & \cmd{python dev/simulation/fea/olga/rail.py}\\[1.2pt]
 Do the parts of OLGA Link hold? & \cmd{python dev/simulation/fea/olga/link.py}\\[1.2pt]
-How far does a fingertip give way? & \cmd{python dev/simulation/fea/olga/rail.py}. \cmd{python dev/simulation/fea/olga/link.py}\\[1.2pt]
+Do the parts of OLGA Iris hold? & \cmd{python dev/simulation/fea/olga/iris.py}\\[1.2pt]
+How far does a fingertip give way? & \cmd{python dev/simulation/fea/olga/rail.py}. \cmd{python dev/simulation/fea/olga/link.py}. \cmd{python dev/simulation/fea/olga/iris.py}\\[1.2pt]
 Does our strength program calculate correctly? & \cmd{python dev/simulation/fea/validate.py}\\[1.2pt]
 Which size decides what on OLGA Link? & \cmd{python dev/simulation/experiments/link/experiments.py strength}. \cmd{python dev/simulation/experiments/link/experiments.py drive}. \cmd{python dev/simulation/experiments/link/experiments.py report}\\[1.2pt]
 Did we choose the best spring and cam for OLGA Link? & \cmd{python dev/simulation/experiments/link/experiments.py fine_drive}. \cmd{python dev/simulation/experiments/link/experiments.py play}\\[1.2pt]
@@ -27,19 +28,30 @@ Which size decides what on OLGA Rail? & \cmd{python dev/simulation/experiments/r
 What makes OLGA Rail stiffer and stronger? & \cmd{python dev/simulation/experiments/rail/experiments.py jaw fine side close}\\[1.2pt]
 Did we choose the best gear and springs for OLGA Rail? & \cmd{python dev/simulation/experiments/rail/experiments.py drive}\\[1.2pt]
 How hard does OLGA Rail hit its closed stop? & \cmd{python dev/simulation/experiments/rail/experiments.py drive stop}\\[1.2pt]
-How hard do the hands grip? How far open may a hand wait for hours? & \cmd{python mechanical/link/calc.py --json}. \cmd{python mechanical/rail/calc.py --json}\\[1.2pt]
+Which size decides what on OLGA Iris? & \cmd{python dev/simulation/experiments/iris/experiments.py teeth}. \cmd{python dev/simulation/experiments/iris/experiments.py arm}. \cmd{python dev/simulation/experiments/iris/experiments.py parts}. \cmd{python dev/simulation/experiments/iris/experiments.py drive}. \cmd{python dev/simulation/experiments/iris/experiments.py report}\\[1.2pt]
+Was OLGA Iris drawn with good sizes? & \cmd{python dev/simulation/experiments/iris/experiments.py teeth}. \cmd{python dev/simulation/experiments/iris/experiments.py arm}. \cmd{python dev/simulation/experiments/iris/experiments.py search}. \cmd{python dev/simulation/experiments/iris/experiments.py variants}\\[1.2pt]
+Which springs should OLGA Iris have? & \cmd{python dev/simulation/experiments/iris/experiments.py springs}\\[1.2pt]
+Which hand grips how hard, and which one is gentle to a thin tube? & \cmd{python mechanical/link/calc.py --json}. \cmd{python mechanical/rail/calc.py --json}. \cmd{python mechanical/iris/calc.py --json}. \cmd{python dev/simulation/experiments/iris/ring.py}\\[1.2pt]
+How hard do the hands grip? How far open may a hand wait for hours? & \cmd{python mechanical/link/calc.py --json}. \cmd{python mechanical/rail/calc.py --json}. \cmd{python mechanical/iris/calc.py --json}\\[1.2pt]
 How fast do the hands open and close? What happens when the power goes away? How warm does a hand get? How hard is the first touch? Does the hand grip as hard as we ask? & \cmd{python dev/tests/update_expected.py}\\[1.2pt]
-How much play does a fingertip have? & \cmd{python mechanical/link/calc.py --json}. \cmd{python mechanical/rail/calc.py --json}. \cmd{python mechanical/tolerances/link_drive.py}. \cmd{python mechanical/tolerances/rail_drive.py}\\[1.2pt]
+How long can OLGA Iris hold, and what does it do without power? & \cmd{python mechanical/iris/calc.py --json}\\[1.2pt]
+How much play does a fingertip have? & \cmd{python mechanical/link/calc.py --json}. \cmd{python mechanical/rail/calc.py --json}. \cmd{python mechanical/iris/calc.py --json}. \cmd{python mechanical/tolerances/link_drive.py}. \cmd{python mechanical/tolerances/rail_drive.py}. \cmd{python mechanical/tolerances/iris_drive.py}\\[1.2pt]
+Can the teeth of OLGA Iris jam, and how much play is left? Do the three fingers of OLGA Iris close together? & \cmd{python mechanical/tolerances/iris_drive.py}\\[1.2pt]
 Does OLGA Link go together when no size is exact? & \cmd{python mechanical/tolerances/link_arms.py}. \cmd{python mechanical/tolerances/link_drive.py}\\[1.2pt]
 Does OLGA Rail go together when no size is exact? & \cmd{python mechanical/tolerances/rail_guides.py}. \cmd{python mechanical/tolerances/rail_drive.py}\\[1.2pt]
+Does OLGA Iris go together when no size is exact? & \cmd{python mechanical/tolerances/iris_fits.py}\\[1.2pt]
 Do body, foot and robot plate fit? & \cmd{python mechanical/tolerances/body_foot.py}\\[1.2pt]
 Can a shop make the parts within the drawing? & \cmd{python mechanical/tolerances/made_parts.py}\\[1.2pt]
 Does every joint go together? & No program. By hand, see the pages under More\\[1.2pt]
-How many parts do the hands take out of a bin? Which parts come out of the low bin? Which parts come out of the deep bin? Why do parts stay behind? How many grips fail, and why? How long does one pick take? Does the hand overload the robot flange? & \cmd{python dev/simulation/mujoco/run_all.py --gripper link}. \cmd{python dev/simulation/mujoco/run_all.py --gripper rail}\\[1.2pt]
+How many parts do the hands take out of a bin? Which parts come out of the low bin? Which parts come out of the deep bin? Why do parts stay behind? How many grips fail, and why? How long does one pick take? Does the hand overload the robot flange? & \cmd{python dev/simulation/mujoco/run_all.py --gripper link}. \cmd{python dev/simulation/mujoco/run_all.py --gripper rail}. \cmd{python dev/simulation/mujoco/run_all.py --gripper iris}\\[1.2pt]
 Does it help when the hand may lean? Do longer fingers pick more? & Put in the patch as improved says. Nobody has repeated the trial with it yet\\[1.2pt]
-How well does OLGA Rail pick small parts from a tray? & \cmd{python dev/simulation/mujoco/run_all.py --gripper rail}\\[1.2pt]
-Does the simulated hand behave like the calculated one? & \cmd{python dev/simulation/mujoco/olga_checks.py link}. \cmd{python dev/simulation/mujoco/olga_checks.py rail}\\[1.2pt]
+How well do the hands pick small parts from a tray? & \cmd{python dev/simulation/mujoco/run_all.py --gripper rail}. \cmd{python dev/simulation/mujoco/run_all.py --gripper iris}\\[1.2pt]
+Does the simulated hand behave like the calculated one? & \cmd{python dev/simulation/mujoco/olga_checks.py link}. \cmd{python dev/simulation/mujoco/olga_checks.py rail}. \cmd{python dev/simulation/mujoco/olga_checks.py iris}\\[1.2pt]
 Would other finger shapes pick more? & \cmd{python dev/simulation/mujoco/what_if.py --gripper link --fingers fingers_v2}. \cmd{python dev/simulation/mujoco/what_if.py --gripper rail --fingers fingers_v2}\\[1.2pt]
+Does the robot put round parts on their marks? & \cmd{python dev/simulation/mujoco/tubes.py table --jobs 4}. \cmd{python dev/simulation/mujoco/tubes_report.py}\\[1.2pt]
+Does the grip pull a round part to the middle of the hand? & \cmd{python dev/simulation/mujoco/tubes.py off --jobs 4}. \cmd{python dev/simulation/mujoco/tubes_report.py}\\[1.2pt]
+How hard can you pull before a round part slips? & \cmd{python dev/simulation/mujoco/tubes.py pull --jobs 4}. \cmd{python dev/simulation/mujoco/tubes_report.py}\\[1.2pt]
+How close together may round parts stand? & \cmd{python dev/simulation/mujoco/tubes.py room --jobs 4}. \cmd{python dev/simulation/mujoco/tubes_report.py}\\[1.2pt]
 Does the hard finger hold? & \cmd{python dev/simulation/finray/hard_final.py 62}. \cmd{python dev/simulation/finray/hard_final.py 80}. \cmd{python dev/simulation/finray/hard_final.py shell}. \cmd{python dev/simulation/finray/hard_final.py joint}\\[1.2pt]
 How thick must the hard finger be? & \cmd{python dev/simulation/finray/doe_hard.py scan}\\[1.2pt]
 How well does the soft finger hold a part? & \cmd{python dev/simulation/finray/compare_final.py run}. \cmd{python dev/simulation/finray/compare_final.py whole}. \cmd{python dev/simulation/finray/compare_final.py foot}. \cmd{python dev/simulation/finray/compare_final.py solid}\\[1.2pt]
@@ -50,7 +62,7 @@ Which soft finger has the height of the hard one? & \cmd{python dev/simulation/f
 Does the finger program calculate correctly? & \cmd{python dev/simulation/finray/verify.py closed}. \cmd{python dev/simulation/finray/verify.py mesh}. \cmd{python dev/simulation/finray/verify.py solid}. \cmd{python dev/simulation/finray/verify.py pull}. \cmd{python dev/simulation/finray/verify.py slide}. \cmd{python dev/simulation/finray/verify.py width}. \cmd{python dev/simulation/finray/verify.py paper}\\[1.2pt]
 What does the brake on the board do when the power goes away? & \cmd{python electrical/olga_board/design/brake_sim.py}\\[1.2pt]
 Is the board drawn without a mistake? & \cmd{python electrical/olga_board/design/check.py}\\[1.2pt]
-Do the programs do what they should? & \cmd{python software/update_from_cad.py}\\[1.2pt]
+Do the programs do what they should? & \cmd{python software/test.py --all}\\[1.2pt]
 Does the software get through a whole day? & \cmd{python software/day/day.py}\\[1.2pt]
-Do the models for robot programs move like the hands? & \cmd{python mechanical/cadkit/export_robot.py link}. \cmd{python mechanical/cadkit/export_robot.py rail}\\[1.2pt]
+Do the models for robot programs move like the hands? & \cmd{python mechanical/cadkit/export_robot.py link}. \cmd{python mechanical/cadkit/export_robot.py rail}. \cmd{python mechanical/cadkit/export_robot.py iris}\\[1.2pt]
 \end{longtable}}

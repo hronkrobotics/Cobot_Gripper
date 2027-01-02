@@ -1,28 +1,28 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{134mm}
+\par\Needspace{158mm}
 \subsection{How fast do the hands open and close?}\label{rec:speed}
 
-\textbf{Answer:} Full stroke, open and close: OLGA Link 0.6~s and 1.1~s, OLGA Rail 0.7~s and 1.4~s. \hfill\mbox{}\quad \statefinal
+\textbf{Answer:} Full stroke, open and close: OLGA Link 0.6~s and 1.1~s, OLGA Rail 0.7~s and 1.4~s, OLGA Iris 1.1~s and 1.1~s. \hfill\mbox{}\quad \statefinal
 
-\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_speed}\captionof{figure}{Opening at 100~\% speed: OLGA Link 0.63~s, OLGA Rail 0.68~s. \statefinal}\label{fig:speed}\end{minipage}\hfill
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_speed}\captionof{figure}{Opening at 100~\% speed: OLGA Link 0.63~s, OLGA Rail 0.68~s, OLGA Iris 1.08~s. \statefinal}\label{fig:speed}\end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
-Plan 1.7~s for OLGA Link and 2.0~s for OLGA Rail to open and close once at full speed. The program keeps the hand slow enough, so that it takes no more than 0.94~A from the robot. Closing takes longer than opening, because the springs push along and the motor must hold them back.
+Plan 1.7~s for OLGA Link, 2.0~s for OLGA Rail and 2.2~s for OLGA Iris to open and close once at full speed. The program keeps the hand slow enough, so that it takes no more than 0.94~A from the robot. Closing takes longer than opening, because the springs push along and the motor must hold them back. When nobody tells the program how wide the part is, it closes more slowly, so that the first touch stays gentle.
 
 \textit{How far to trust it.} The control program is the real one, the motor, the gears and the friction are calculated. More friction makes the hand slower.
 
-{\footnotesize\color{osoft}\textit{Loaded or changed:} Full stroke at three speeds. \textit{Settings:} At most 1~A from the robot. The motor gives nothing back to the brake. \textit{Runs:} 6 strokes for each hand. \textit{Date of the data:} 2026-12-26. \textit{All numbers:} \cref{tab:speed_0}.}
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Full stroke at three speeds. \textit{Settings:} At most 1~A from the robot. The motor gives nothing back to the brake. \textit{Runs:} 6 strokes for each hand. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:speed_0}.}
 
 \captionof{table}{How fast do the hands open and close: all numbers. \statefinal}\label{tab:speed_0}
-{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{28.8mm}L{8.4mm}L{8.4mm}@{}}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{28.8mm}L{8.4mm}L{8.4mm}L{8.4mm}@{}}
 \toprule
-\textbf{Stroke} & \textbf{OLGA Link} & \textbf{OLGA Rail}\\
+\textbf{Stroke} & \textbf{OLGA Link} & \textbf{OLGA Rail} & \textbf{OLGA Iris}\\
 \midrule
-Opening at 100~\% speed & 0.63~s & 0.68~s\\
-Closing at 100~\% speed & 1.08~s & 1.35~s\\
-Opening at 50~\% speed & 1.18~s & 1.18~s\\
-Closing at 50~\% speed & 1.25~s & 1.35~s\\
-Opening at 25~\% speed & 2.32~s & 2.27~s\\
-Closing at 25~\% speed & 2.44~s & 2.24~s\\
+Opening at 100~\% speed & 0.63~s & 0.68~s & 1.08~s\\
+Closing at 100~\% speed & 1.08~s & 1.35~s & 1.13~s\\
+Opening at 50~\% speed & 1.18~s & 1.18~s & 1.37~s\\
+Closing at 50~\% speed & 1.25~s & 1.35~s & 1.35~s\\
+Opening at 25~\% speed & 2.32~s & 2.27~s & 2.66~s\\
+Closing at 25~\% speed & 2.44~s & 2.24~s & 2.66~s\\
 \bottomrule\end{tabular}}
 \end{minipage}
 \par\vspace{6pt}

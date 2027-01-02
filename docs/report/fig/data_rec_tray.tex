@@ -1,16 +1,16 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{117mm}
-\subsection{How well does OLGA Rail pick small parts from a tray?}\label{rec:tray}
+\par\Needspace{156mm}
+\subsection{How well do the hands pick small parts from a tray?}\label{rec:tray}
 
-\textbf{Answer:} 480 of 480 parts moved. \hfill\mbox{}\quad \stateearlier
+\textbf{Answer:} OLGA Rail 480 of 480 parts moved, OLGA Iris 356 of 480 parts moved. \hfill\mbox{}\quad \statefinal
 
-\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_tray}\captionof{figure}{480 of 480 small parts were moved. nut 100 percent, pin3 100 percent, dowel 100 percent, spacer 100 percent, key 100 percent, chip 100 percent, cube8 100 percent, bushing 100 percent, led 100 percent, clip 100 percent, magnet 100 percent, plate 100 percent. \stateearlier}\label{fig:picking_tray}\end{minipage}\hfill
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_tray}\captionof{figure}{OLGA Rail moves 100\%, OLGA Iris moves 74\% of the small parts. \statefinal}\label{fig:picking_tray}\end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
-Small parts of 0.4 to 5.3~g that lie apart from each other are easy for OLGA Rail: 100~\% were moved. No kind of part was left behind. The robot must know the place of the parts exactly, for example from a tray with fixed places.
+The parts weigh 0.4 to 5.3~g and lie apart from each other. OLGA Rail moved 100~\% of them and left no kind of part behind. OLGA Iris moved 74~\% of them, and the worst were clip (38~\%), chip (40~\%) and plate (48~\%). OLGA Iris found no free grip for 123 of 480 parts. The parts lie about 45~mm apart, and three fingers often need more room than that. The grips that failed were all on the clip and the LED. For such trays take two flat fingers. The robot must know the place of the parts exactly, for example from a tray with fixed places.
 
 \textit{How far to trust it.} An easy test: the program knows the place of each part exactly, and nothing lies in the way. An error of 1~mm of a real robot matters much more for a part of 3~mm than for a large one.
 
-{\footnotesize\color{osoft}\textit{Loaded or changed:} 12 small parts that lie apart from each other on a flat tray. \textit{Settings:} Seeds 360 to 399. Grip 10 or 15~N. The fingertips stay 0.8~mm above the tray. The hand always comes straight from above. \textit{Runs:} 40, with 12 parts each. \textit{Note on the state:} Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:tray_0}.}
+{\footnotesize\color{osoft}\textit{Loaded or changed:} 12 small parts that lie apart from each other on a flat tray. \textit{Settings:} Seeds 420 to 459. Grip 10 or 15~N. The fingertips stay 0.8~mm above the tray. OLGA Link is not in this test, because its fingertips move down while they close. The hand always comes straight from above. \textit{Runs:} 40 for each hand, with 12 parts each. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:tray_0}.}
 \end{minipage}
 \par\vspace{6pt}
 

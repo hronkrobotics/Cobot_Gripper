@@ -1,0 +1,19 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{132mm}
+\subsection{Does the robot put round parts on their marks?}\label{rec:round_table}
+
+\textbf{Answer:} With 25~mm between the tubes: Iris 179, Link 111, Rail 111 of 180 within 3~mm of the mark. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_round_marks}\captionof{figure}{Three squares seen from above, one for each hand, with the mark in the middle. \statefinal}\label{fig:round_marks}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_round_gaps}\captionof{figure}{Bars for 35, 25, 15 and 10~mm between the tubes. 35~mm. \statefinal}\label{fig:round_gaps}\end{minipage}
+\par\vspace{6pt}
+
+With 25~mm between the tubes OLGA Iris put 179 of 180 tubes within 3~mm of their mark, OLGA Link 111 and OLGA Rail 111. Two flat fingers push a tube to the middle in one direction only. In the other direction the error of the camera stays. That is why their dots lie on two lines: the robot turned the hand in one of two ways, to where it had the most room.
+
+The price is room. With 10~mm between the tubes the three fingers fit around few of them, and OLGA Iris left 153 of 180 behind. The two others left 9 and 9.
+
+A hand with two fingers can do it too, when it grips every tube twice from two sides: 174 (Link) and 174 (Rail) of 180 tubes, with 35~mm between them. Six tubes then take 69 and 65~s. OLGA Iris needs 43~s with one grip.
+
+\textit{How far to trust it.} The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would center a tube as well. We have not made such jaws, so they are not in this comparison. All numbers of this test come from 30 tables. When none of 30 goes wrong, up to about one table in ten could still go wrong.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Six tubes of 25, 40 and 55~mm on a table, 10 to 35~mm apart. The camera sees each one up to 6~mm beside its true place. \textit{Settings:} CR3 arm at half of its top speed at most. Every hand gets the same tables, the same camera errors and the same program. Each tube is tried twice at most. Friction 0.4, in two controls 0.2 and 0.6. \textit{Runs:} 720 tables, 4320 tubes. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:round_table_0,tab:round_table_1,tab:round_table_2}.}

@@ -1,0 +1,19 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{113mm}
+\subsection{Which springs should OLGA Iris have?}\label{rec:iris_springs}
+
+\textbf{Answer:} As designed 4.9~N on each finger without power, wound further 6.3~N, a softer and longer one 9.0~N. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_springs}\captionof{figure}{A softer and longer spring would press 4~N more. \statefinal}\label{fig:iris_springs}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+Buy the spring of the parts list and wind it as the guide says. A proposal for the drawings: 88 instead of 80 degrees would give 5.6 instead of 4.9~N on each finger without power, with no new part.
+
+The springs close the hand, and the motor has to push against them to keep it open. It can do that with 1.1~N m for hours. With the spring as drawn it needs 1.02~N m at 150~mm, so a little is left. What the closed hand wins, the open hand loses, and no two springs are alike. In \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/iris_drive.md\#springs}{200,000 random hands} 1 of 100 cannot wait wide open for hours with 80 degrees, 12 with 88 and 46 with 96. So 88 degrees suit a hand that waits at 140~mm or less.
+\end{minipage}
+\par\vspace{6pt}
+
+A softer spring with more coils does better, because its force changes less over the stroke. It can give 9.0~N closed, or 7.9~N when the motor keeps as much in reserve as now. Its part number is PT075-985-10500-MW-RH-1750-N-IN, about US\$3.05. It is 4~mm too long for the room in the hand, so the lower bearings would have to move down. A stronger spring helps only a hand that never waits open: the strongest one that fits beside the shaft presses with 16~N, and the motor cannot hold the hand open for hours.
+
+\textit{How far to trust it.} Stiffness and limits are the numbers of the shop. Its stiffness agrees with the formula of the textbook. How far a spring can be wound many thousand times is an estimate from the strength of its wire. The friction in the motor is a guess, and it takes off a good part of such a small force.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Springs that one can buy, each wound as far as its wire allows, or only so far that the motor can hold the hand open at 150~mm. \textit{Settings:} The motor holds 1.1~N m for hours. A spring is wound to 90~\% of what its shop allows. The friction in the motor is taken off the force. \textit{Runs:} 49 springs of one shop, read on 2 January 2027. \textit{Note on the state:} All numbers were calculated again on 2 January 2027 with the sizes of today and came out the same. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:iris_springs_0}.}

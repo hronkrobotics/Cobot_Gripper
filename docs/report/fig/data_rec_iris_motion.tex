@@ -1,0 +1,19 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{88mm}
+\subsection{How long can OLGA Iris hold, and what does it do without power?}\label{rec:iris_motion}
+
+\textbf{Answer:} For hours, the motor stays cool enough. Without power an open hand shuts in 1.0 to 1.4~s. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_shuts}\captionof{figure}{Without power an open OLGA Iris shuts in 1.0 to 1.4~s, with a fault in 0.15~s. \statefinal}\label{fig:iris_shuts}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+A grip has no time limit: the program asks for 1.05~N m at most, and 1.10~N m may stay for hours. Only on the largest parts, 145~mm and more, stay at 46~N on each finger when the grip lasts for hours, because of the printed arms. The heat lets the motor hold the hand open at any opening. Wide open the springs ask for 92~\% of what it can hold for ever, and in \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/iris_drive.md\#springs}{a few hands} a little too much. But a hand that waits wide open can snap shut, see below. So let an empty hand wait at 12~mm or less.
+
+When the plug is pulled, a part of 40~mm keeps 7~N from each finger. An open hand shuts by itself in 1.0 to 1.4~s, so keep your fingers out. The brake on the board makes it slow.
+\end{minipage}
+\par\vspace{6pt}
+
+Two faults are fast. If the motor driver dies while the 24~V stay on, the springs shut the hand in 0.24~s. If the lead to the motor breaks, in 0.15~s. The printed arms then get 34 and 86~MPa, and the plastic bends for good at about 40. So the hand should survive a dead driver, but not by much. With a broken lead the arms can break. Open the hand only 10~mm wider than the part: then a dead driver puts 23~MPa on the arms with a part of 80~mm.
+
+\textit{How far to trust it.} Weak until somebody has tested it. The brake works only if the motor feeds its own plug when it is turned without power. That is a guess. Check it with a multimeter before any spring goes in.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} A grip for hours, and a hand that stands wide open when the power or a part fails. \textit{Settings:} From 150~mm to closed, all three springs in. Brake of our board, its switch begins to conduct at 2 to 4~V. Room of 25~\textdegree{}C. \textit{Runs:} One calculation for each case. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:iris_motion_0}.}

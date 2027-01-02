@@ -1,0 +1,46 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{129mm}
+\subsection{Do the parts of OLGA Iris hold?}\label{rec:strength_iris}
+
+\textbf{Answer:} At work the weakest part, the arm, uses 172~\% of our limit, and 3 loads are over it. Too much: 11 loads from stops, mounting and accidents. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_iris_daily}\captionof{figure}{OLGA Iris. Work: 4 of 31 parts are over our limit. \statefinal}\label{fig:strength_iris_daily}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_iris_special}\captionof{figure}{OLGA Iris. Stops, screws and handling: all 7 loads are over our limit. \statefinal}\label{fig:strength_iris_special}\end{minipage}
+\par\vspace{6pt}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_iris_accident}\captionof{figure}{OLGA Iris. Accidents: 4 of 9 loads are too much. \statefinal}\label{fig:strength_iris_accident}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_iris_arm}\captionof{figure}{Head of the arm of a finger that takes all the force alone. \statefinal}\label{fig:strength_iris_arm}\end{minipage}
+\par\vspace{6pt}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_iris_crown}\captionof{figure}{Crown of OLGA Iris from below while all three arms push on their open stops. \statefinal}\label{fig:strength_iris_crown}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+
+\end{minipage}
+\par\vspace{6pt}
+
+At work 3 of 8 loads go over our limit: the arm uses 172~\% of it (load: 100~N on one finger).
+
+These loads are too much. Avoid them:
+
+\begin{itemize}
+\item \textbf{100~N on one finger:} arm (172~\%), teeth of a sector (130~\%) and crown (101~\%). Lasting damage starts at about 1.4 times this load.
+\item \textbf{Grip for hours:} finger sleeve (124~\%). Lasting damage starts at about 3.2 times this load. The printed PET-CF parts stay inside the limit. The soft sleeve gets a dent from a thin part, so turn it from time to time.
+\item \textbf{Robot swings a 1~kg part:} arm (103~\%). Lasting damage starts at about 2.4 times this load. This is a wide part at the full acceleration of the robot. Start and stop a little slower with it.
+\item \textbf{One finger, full force:} arm (242~\%), crown (146~\%), sector (127~\%) and 2 more. Lasting damage is close. Never close on a fixed part that only one finger can touch. A loose part is fine, because it moves until all three fingers touch it.
+\item \textbf{Screws tightened:} inserts of the motor plate (200~\%), crown under its screws (182~\%), body (140~\%) and 2 more. Lasting damage is close. The plastic creeps under a tight screw. So tighten the screws again after a day and after a week, the guide lists which ones.
+\item \textbf{Side screw, after weeks:} body (165~\%). Lasting damage starts at about 2.4 times this load. The wall stays bent as long as the hand is mounted. Look at it now and then.
+\item \textbf{Side screw, first day:} body (150~\%). Lasting damage starts at about 1.6 times this load. The screw closes the small gap to the robot plate and bends the wall, as in the other two hands.
+\item \textbf{Slow stop, motor pushes on:} crown (119~\%) and teeth of a sector (119~\%). Lasting damage starts at about 2.1 times this load. Open the hand only a little wider than the part, then it never gets there.
+\item \textbf{Crown screws + 50~N side:} body (115~\%). Lasting damage starts at about 2.1 times this load.
+\item \textbf{Grip, full motor limit:} arm (104~\%). Lasting damage starts at about 2.4 times this load. This is the torque that nothing may pass. The firmware stays at a lower limit.
+\item \textbf{Motor 7~N m, one finger:} arm (603~\%), crown (378~\%), body (312~\%) and 13 more. One time is enough to bend or break: arm, crown, body and noses of the crown. The same torque limit protects the hand here.
+\item \textbf{Motor 7~N m on a part:} arm (198~\%). One time is enough to bend or break: arm. The torque limit in the firmware must keep the motor away from this. Test the limit before the first real grip.
+\item \textbf{Stop at full speed:} crown (189~\%) and teeth of a sector (182~\%). One time is enough to bend or break: crown and teeth of a sector. The speed limit must be set in the motor itself.
+\item \textbf{One finger, motor limit:} arm (132~\%). One time is enough to bend or break: arm. This is the torque that nothing may pass. The firmware stays at a lower limit, so this needs a wrong program.
+\end{itemize}
+
+Even with the torque limit of the firmware one finger that is blocked alone gets 1.1 to 2.4 times our limit: 1.1 times when the hand is closed, 1.5 times at 80~mm and 2.4 times at 150~mm. Wide open that is 39~MPa beside the steel core of the finger, and at about 40 the plastic bends for good. This finger gets the whole motor and all three springs, 178~N at 150~mm. The torque limit cannot prevent it there, because the springs alone give 139~N.
+
+\textit{How far to trust it.} Good for finding the weak place, weaker for the exact value. We compared the stress with a second model that has blocks of another size. For the weakest parts the largest difference was 22~\% (crown), over all places that use more than a third of their limit 47~\% (body). Beside a sharp edge the calculated stress grows with finer blocks and is no true value. We leave the last 1~mm out and list it below. One of these values is a true one. With it one more place is over the limit: crown with 0.89 instead of 1.06 (50~N from the side). Our first model of the finger socket was too coarse. For 100~N on one finger at 150~mm it gave 124~\% of our limit, and a model with very small pieces at the rim of the socket gives 159~\%. So the steel core was turned by 30 degrees, now a flat takes the push and not a corner, and it is 132~\%. The first drawing of the crown had a sharp corner where its columns meet the top, so this place was read 1~mm beside the corner. Now the corner is round, and its true stress counts. The strength of the printed plastic is a careful guess until somebody breaks test bars. The joints of arms and crown can open and slide as in the real hand, the others count as glued. Heat, wear, bad prints and a hit by a fast robot are not in it.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} 24 loads: 8 from work, 7 from stops, screws and handling, 9 accidents. The table under the charts describes each one. \textit{Settings:} Hand 4, 40, 80, 120, 150~mm open, the worst one counts. Stress nearer than 1~mm to a sharp edge does not count for the margin. The table of the sharp edges lists it. Printed PET-CF: 16~MPa along the layers and 8 across them for a short time. Printed PET-CF: 10~MPa along the layers and 5 across them for hours. Printed PET-CF: 40~MPa along the layers and 20 across them before it bends for good. \textit{Runs:} 659 results for 39 parts. One model has 82,488 to 230,103 numbers to find. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:strength_iris_0,tab:strength_iris_1}.}

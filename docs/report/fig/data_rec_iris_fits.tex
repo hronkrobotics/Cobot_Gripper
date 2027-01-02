@@ -1,0 +1,31 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{188mm}
+\subsection{Does OLGA Iris go together when no size is exact?}\label{rec:iris_fits}
+
+\textbf{Answer:} Work by hand in a typical hand: 14 places straight from the printer, 1 place after the test coupon. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_work}\captionof{figure}{The test coupon takes the work by hand from 14 places to 1. \statefinal}\label{fig:iris_work}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_fits}\captionof{figure}{After the coupon five kinds of places still need work in many hands. \statefinal}\label{fig:iris_fits}\end{minipage}
+\par\vspace{6pt}
+
+Print the test coupon first and keep sandpaper and a file ready: after the coupon one place of a typical hand still needs some work, straight from the printer it is 14.
+
+Of 100 hands 34 need no work at all. These places need it most often:
+
+\begin{itemize}
+\item Lower end of a sector too thick for its bearing: 35 of 100 hands. Sand it until the bearing slides on by hand.
+\item Seat in the body too small for its bearing: 16 of 100 hands. Scrape or sand the bore until the bearing drops in.
+\item Seat in the crown too small for its bearing: 15 of 100 hands. Scrape or sand the bore.
+\item Neck of an arm too thick for its bearing: 13 of 100 hands. Sand it until the bearing slides on by hand.
+\item Ribs of an arm too thick for the grooves: 9 of 100 hands. Scrape the sides of the ribs.
+\end{itemize}
+
+A better printer would not change much, because what is left differs from part to part. A size in the middle of its limits helps more, so five sizes of bearings and sleeves were changed on 2 January 2027. Before that a typical hand had 4 places to work on, and 1 of 100 hands had none. In return a fingertip has a little more play, see above.
+
+The steel core of each finger is glued into its arm (\href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/iris/BUILD.md\#step-1-everything-that-melts-or-needs-glue}{step 1}). The film of glue is 0.08~mm thick on each side in a typical arm.
+
+The long chains are fine. Crown and body differ by 0.15~mm or less at the seam in 95 of 100 hands. The wave washer under each pivot gets 1.2 to 2.0~mm of height and always presses, and no steel core is too long for its pivot.
+
+\textit{How far to trust it.} Good for finding the places that need care, weaker for the exact share. For printed PET-CF there are few published errors, so many limits are our own estimate. Print the test coupon and measure: your own numbers are better.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Every place where a bearing, a steel core or a soft sleeve meets a print, and where two prints go into each other. \textit{Settings:} Errors of printing, of bought parts and of metal parts, \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/PROCESS.md}{each with its source}. Printed parts come from a printer that was tuned with the test coupon. The parts are those of 2 January 2027. \textit{Runs:} 200,000 random hands. \textit{Note on the state:} After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:iris_fits_0,tab:iris_fits_1,tab:iris_fits_2}.}

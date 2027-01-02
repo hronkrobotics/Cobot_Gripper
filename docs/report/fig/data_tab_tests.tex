@@ -1,8 +1,8 @@
 % written by python dev/tools/report.py, do not edit by hand
 \par\Needspace{14\baselineskip}
 {\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{@{}L{21.1mm}L{89.8mm}L{40.2mm}@{}}
-\caption{The bench tests T01 to T24. The times are guesses. \stateplanned}\label{tab:tests}\\
+\begin{longtable}{@{}L{21.1mm}L{100.0mm}L{40.2mm}@{}}
+\caption{The bench tests T01~A to T25. The times are guesses. \stateplanned}\label{tab:tests}\\
 \toprule
 \textbf{Test} & \textbf{What} & \textbf{Time}\\
 \midrule
@@ -19,9 +19,9 @@ T01~A & Checks before you build & 30 min\\[1.2pt]
 T01 B & Springs in, forces by hand & 45 min\\[1.2pt]
 T02 & Motor alone: brake question, plus and minus, limits, data cable pulled & 1.5 h\\[1.2pt]
 T03 & Noise of current and speed signal. Easiest after T07 part A & 30 min\\[1.2pt]
-T04 & Torque against current & 45 min\\[1.2pt]
+T04 & Torque against current. Before the first homing & 45 min\\[1.2pt]
 T05 & Board on the bench, then with the motor & 2 h\\[1.2pt]
-T06, stage 1 & Closing without power, weak springs & 45 min\\[1.2pt]
+T06, stage 1 & Closing without power, weak springs. OLGA Iris: step 8e of its guide & 45 min\\[1.2pt]
 T06, stages 2, 3 & Closing without power, all springs. After T07 part A & 30 min\\[1.2pt]
 T07 & First run: homing, parking, waiting, heat, voltage, size and mass & 2.5 h\\[1.2pt]
 T08 & Play of the fingers & 1.5 h\\[1.2pt]
@@ -34,11 +34,12 @@ T14 & Contact peak & 45 min\\[1.2pt]
 T15 & Slip: finger x pad x material & 2 h\\[1.2pt]
 T16 & Part held after a power cut & 3.5 h, mostly waiting\\[1.2pt]
 T17 & Heat and supply current while holding & 1.5 h\\[1.2pt]
-T18 & False contacts & 30 min\\[1.2pt]
+T18 & False contacts & 40 min\\[1.2pt]
 T19 & Bump against a bin wall. First test on the robot & 30 min\\[1.2pt]
 T20 & Bin picking: finger x pad x speed & 1 day\\[1.2pt]
 T21 & Wear, 1,000 to 100,000 cycles & 3.5 days running, 1 h per check\\[1.2pt]
 T22 & Bending bars, no gripper needed & printing, then 2 h\\[1.2pt]
 T23 & Insert pull-out, no gripper needed & 1 h\\[1.2pt]
-T24 & Bearing seats, no gripper needed (Link only) & 1 h, then 24 h load\\[1.2pt]
+T24 & Bearing seats, no gripper needed (not for the Rail) & 1 h, then 24 h load\\[1.2pt]
+T25 & Standing tubes: is the simulation of round parts right? Part 2 needs the robot & 1 day\\[1.2pt]
 \end{longtable}}

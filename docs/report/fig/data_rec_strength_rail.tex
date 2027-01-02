@@ -1,14 +1,14 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{133mm}
+\par\Needspace{129mm}
 \subsection{Do the parts of OLGA Rail hold?}\label{rec:strength_rail}
 
-\textbf{Answer:} Smallest margin at work: 1.0. Too much: 7 loads from stops, mounting and accidents. \hfill\mbox{}\quad \statefinal
+\textbf{Answer:} At work the weakest part, the front shell, uses 103~\% of our limit, and 2 loads are over it. Too much: 7 loads from stops, mounting and accidents. \hfill\mbox{}\quad \statefinal
 
-\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_rail_daily}\captionof{figure}{OLGA Rail. Work: no part is over our limit. \statefinal}\label{fig:strength_rail_daily}\end{minipage}\hspace{.05\textwidth}
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_rail_daily}\captionof{figure}{OLGA Rail. Work: 2 of 31 parts are over our limit. \statefinal}\label{fig:strength_rail_daily}\end{minipage}\hspace{.05\textwidth}
 \begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_rail_special}\captionof{figure}{OLGA Rail. Stops, screws and handling: 5 of 7 loads are over our limit. \statefinal}\label{fig:strength_rail_special}\end{minipage}
 \par\vspace{6pt}
 
-\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_rail_accident}\captionof{figure}{OLGA Rail. Accidents: 2 of 5 are too much for a part. \statefinal}\label{fig:strength_rail_accident}\end{minipage}\hspace{.05\textwidth}
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_rail_accident}\captionof{figure}{OLGA Rail. Accidents: 2 of 5 loads are too much. \statefinal}\label{fig:strength_rail_accident}\end{minipage}\hspace{.05\textwidth}
 \begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_strength_rail_body}\captionof{figure}{Body of OLGA Rail with 100~N from the side. \statefinal}\label{fig:strength_rail_body}\end{minipage}
 \par\vspace{6pt}
 
@@ -18,20 +18,22 @@
 \end{minipage}
 \par\vspace{6pt}
 
-At work every part stays inside our limit, but the reserve is small: the thick spring has a margin of 1.0 (load: only the springs, always). The design experiments judge the same spring with a formula for many strokes and get nearly the same number. Both say: there is no reserve.
+At work 2 of 8 loads go over our limit: the front shell uses 103~\% of it (load: only the springs, always).
 
 These loads are too much. Avoid them:
 
 \begin{itemize}
-\item \textbf{Side screw, after weeks:} front shell (0.6) and back shell (0.6). The margin to bending for good is 2.5. The wall stays bent as long as the hand is mounted. Look at it now and then.
-\item \textbf{Side screw, first day:} front shell (0.7) and back shell (0.7). The margin to bending for good is 1.7. The screw closes the small gap to the robot plate and bends the wall.
-\item \textbf{Deck clicks in:} deck (0.8). The margin to bending for good is 1.7. This lasts only for the moment when the deck clicks in.
-\item \textbf{Slow stop, motor pushes on:} front shell (0.8) and back shell (0.8). The margin to bending for good is 2.0. This is a hand without fingers and a program that keeps pushing with 2.4~N m. Our own firmware lets go earlier, see the closed stop. With fingers the pads meet first.
-\item \textbf{One finger, full force:} jaw (0.8). The margin to bending for good is 1.8. Let the part stand free between both fingers, then both carry the same.
-\item \textbf{Motor 7~N m, one finger:} jaw (0.5), hard finger 80 (0.7), hard finger 62 (0.8) and 3 more. One time is enough to bend or break: jaw, hard finger 80, hard finger 62 and glue of a foot strip. The torque limit in the firmware must keep the motor away from this. Test the limit before the first real grip.
-\item \textbf{Stop at full speed:} front shell (0.6) and back shell (0.7). One time is enough to bend or break: front shell and back shell. The slow zone before both ends must keep the fingers away from this. It works only after homing.
+\item \textbf{Only the springs, always:} front shell (103~\%) and back shell (101~\%). Lasting damage starts at about 3.9 times this load. These are the two end walls that hold the springs, and only while the hand is wide open. Close the hand when it has nothing to do.
+\item \textbf{Grip 70~N for hours:} front shell (102~\%). Lasting damage starts at about 3.9 times this load. It comes from the springs, the grip adds nothing to it. So do not hold a very wide part for days.
+\item \textbf{Side screw, after weeks:} back shell (160~\%) and front shell (159~\%). Lasting damage starts at about 2.5 times this load. The wall stays bent as long as the hand is mounted. Look at it now and then.
+\item \textbf{Side screw, first day:} back shell (142~\%) and front shell (141~\%). Lasting damage starts at about 1.7 times this load. The screw closes the small gap to the robot plate and bends the wall.
+\item \textbf{Slow stop, motor pushes on:} back shell (126~\%) and front shell (125~\%). Lasting damage starts at about 1.9 times this load. This is a hand without fingers and a program that keeps pushing with 2.4~N m. Our own firmware lets go earlier, see the closed stop. With fingers the pads meet first.
+\item \textbf{Deck clicks in:} deck (123~\%). Lasting damage starts at about 1.7 times this load. This lasts only for the moment when the deck clicks in.
+\item \textbf{One finger, full force:} jaw (117~\%). Lasting damage starts at about 1.8 times this load. Let the part stand free between both fingers, then both carry the same.
+\item \textbf{Motor 7~N m, one finger:} jaw (174~\%), 80~mm finger (128~\%), 62~mm finger (121~\%) and 3 more. One time is enough to bend or break: jaw, 80~mm finger, 62~mm finger and glue of the foot strips. The torque limit in the firmware must keep the motor away from this. Test the limit before the first real grip.
+\item \textbf{Stop at full speed:} front shell (139~\%) and back shell (137~\%). One time is enough to bend or break: front shell and back shell. The slow zone before both ends must keep the fingers away from this. It works only after homing.
 \end{itemize}
 
-\textit{How far to trust it.} Good for finding the weak place, weaker for the exact value. We compared the stress with a second model that has blocks of another size. For the weakest parts the largest difference was 33~\% (front shell), over all parts 68~\%. Beside a sharp edge the calculated stress grows with finer blocks and is no true value. We leave the last 1~mm out and list it below. A few of these values are true ones. With them more places are over the limit: front shell with 0.84 instead of 1.07 (motor 7~N m, one finger) and back shell with 0.99 instead of 1.23 (only the springs, always). The strength of the printed plastic is a careful guess until somebody breaks test bars. Many screwed joints count as glued. Heat, wear, bad prints and a hit by a fast robot are not in it.
+\textit{How far to trust it.} Good for finding the weak place, weaker for the exact value. We compared the stress with a second model that has blocks of another size. For the weakest parts the largest difference was 17~\% (front shell), over all places that use more than a third of their limit 23~\% (back shell). Beside a sharp edge the calculated stress grows with finer blocks and is no true value. We leave the last 1~mm out and list it below. One of these values is a true one. With it one more place is over the limit: foot strips with 0.78 instead of 1.00 (motor 7~N m, one finger). The strength of the printed plastic is a careful guess until somebody breaks test bars. Many screwed joints count as glued. Heat, wear, bad prints and a hit by a fast robot are not in it.
 
-{\footnotesize\color{osoft}\textit{Loaded or changed:} 20 loads: 8 from work, 7 from stops, screws and handling, 5 accidents. The table under the charts describes each one. \textit{Settings:} Hand 0, 70, 100, 140~mm open, the worst one counts. Stress nearer than 1~mm to a sharp edge does not count for the margin. The table of the sharp edges lists it. Printed PET-CF: 16~MPa along the layers and 8 across them for a short time. Printed PET-CF: 10~MPa along the layers and 5 across them for hours. Printed PET-CF: 40~MPa along the layers and 20 across them before it bends for good. \textit{Runs:} 481 results for 34 parts. One model has 43,986 to 287,760 numbers to find. \textit{Note on the state:} After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:strength_rail_0,tab:strength_rail_1}.}
+{\footnotesize\color{osoft}\textit{Loaded or changed:} 20 loads: 8 from work, 7 from stops, screws and handling, 5 accidents. The table under the charts describes each one. \textit{Settings:} Hand 0, 70, 100, 140~mm open, the worst one counts. Stress nearer than 1~mm to a sharp edge does not count for the margin. The table of the sharp edges lists it. Printed PET-CF: 16~MPa along the layers and 8 across them for a short time. Printed PET-CF: 10~MPa along the layers and 5 across them for hours. Printed PET-CF: 40~MPa along the layers and 20 across them before it bends for good. \textit{Runs:} 481 results for 34 parts. One model has 43,986 to 287,760 numbers to find. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:strength_rail_0,tab:strength_rail_1}.}

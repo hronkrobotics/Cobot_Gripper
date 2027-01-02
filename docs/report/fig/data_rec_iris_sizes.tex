@@ -1,0 +1,27 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{115mm}
+\subsection{Which size decides what on OLGA Iris?}\label{rec:iris_sizes}
+
+\textbf{Answer:} Grip: the width of the teeth and the module of the teeth; grip without power: how far the springs are wound; largest opening: the distance of the pivots from the middle; width of the hand: the distance of the pivots from the middle; stress in the arms: the height of the arms and the thickness of the fingers. \hfill\mbox{}\quad \stateolder
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_sizes}\captionof{figure}{Wider teeth bring the most grip. Grip: the width of the teeth and the module of the teeth matter most. \stateolder}\label{fig:iris_sizes}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+Change the right size. This decides:
+
+\begin{itemize}
+\item \textbf{Grip:} the width of the teeth and the module of the teeth
+\item \textbf{Grip without power:} how far the springs are wound
+\item \textbf{Largest opening:} the distance of the pivots from the middle
+\item \textbf{Width of the hand:} the distance of the pivots from the middle
+\item \textbf{Stress in the arms:} the height of the arms and the thickness of the fingers
+\end{itemize}
+\end{minipage}
+\par\vspace{6pt}
+
+The teeth decide how hard this hand may press. When one finger is blocked alone and the motor pushes with the 1.1~N m that it can give for hours, the root of a printed tooth sees 18~MPa. We allow 16. The program cannot see whether one finger touches or three, so it always stops at the limit of one. That is why teeth of 18 instead of 12~mm bring 10~N, and higher arms only 1.7~N. The stress right at the corners of the steel core in the arm was not part of this study. It is on the page about strength. Coarser teeth and a higher gear ratio help too. The price of the higher ratio is time, the hand closes 0.3~s later.
+
+6 of the 16 runs cannot be built. In 4 of them the gear has 12 teeth, and its teeth would be cut away at the root. In the other 2 no key reaches the three screws under the gear. These runs only show the direction.
+
+\textit{How far to trust it.} Good for comparing, weaker for exact values. Each effect is a straight line between the low and the high value of a size. Two sizes together can do more or less than their sum: for the grip the largest such extra is 17~\% of the largest single effect. Everything except the arms and the mass comes from formulas and was calculated for all 256 combinations. The arms come from 17 models of an arm. There an effect below 1.6~MPa can be chance. Wear, hits and bad prints are not in it.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} 8 sizes, each at a low and a high value: distance of the pivots from the middle, length of the arms, module of the teeth, gear ratio, width of the teeth, height of the arms, how far the springs are wound, thickness of the fingers. \textit{Settings:} The arms and the mass: 16 of the 256 combinations, chosen so that the effect of one size is never mixed with another size or with a pair of sizes (a plan of the type 2\textasciicircum{}(8-4), resolution IV). Everything else: all 256 combinations. \textit{Runs:} 16 planned runs and the hand as designed. Where no arm has to be calculated, all 256 combinations. \textit{Note on the state:} Changed after the run: parts of OLGA Iris. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:iris_sizes_0,tab:iris_sizes_1,tab:iris_sizes_2}.}

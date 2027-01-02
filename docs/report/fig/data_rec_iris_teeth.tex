@@ -1,0 +1,19 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{105mm}
+\subsection{Can the teeth of OLGA Iris jam, and how much play is left?}\label{rec:iris_teeth}
+
+\textbf{Answer:} The teeth jam in fewer than 1 of 1000 hands. A fingertip has 0.31~mm of play while its spring presses. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_teeth}\captionof{figure}{The teeth jam in fewer than 1 of 1000 hands, before it was 10 of 100. \statefinal}\label{fig:iris_teeth}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_play}\captionof{figure}{While its spring presses, a fingertip has less play than our goal. 95 of 100 hands have less than: Spring presses, first drawings: 0.67~mm. \statefinal}\label{fig:iris_play}\end{minipage}
+\par\vspace{6pt}
+
+Before the four screws of the motor unit are tight, open the hand 20~mm on a string and let it close again, five times (\href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/iris/BUILD.md\#step-8-springs}{step 8}): then the gear finds the middle of the three sectors, and the teeth run free.
+
+In the first drawings the teeth had 0.20~mm of play, and the motor unit was tightened where it happened to lie. In 10 of 100 hands they would have pressed on each other at one place. Centering the motor unit brings that to 5 of 100 hands, and 0.30~mm of play to 6 of 1000 hands. OLGA Iris has both now: fewer than 1 of 1000 hands. Print the test coupon first. Without it the teeth come out too thick, and 14 of 100 hands jam again.
+
+The larger play costs nothing while the springs press, because they push every sector to one side of its teeth. A fingertip then moves by 0.31~mm in a typical hand (half of the hands are better, half are worse), and by 0.51~mm or less in 95 of 100. With the first drawings it was 0.41 and 0.67~mm. The glue around the big bearings (\href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/iris/BUILD.md\#step-1-everything-that-melts-or-needs-glue}{step 1}) brought a typical hand down to 0.22~mm. Then the small bearing under each sector got more air, so that it goes together without sandpaper more often, and that took 0.09~mm back. Only when something pulls a finger outward harder than its spring, teeth and gearbox add their play: 0.80~mm in a typical hand. That is more than our goal of 0.6~mm in 91 of 100 hands. In use it grows by 0.03~mm at most.
+
+\textit{How far to trust it.} How thick a printed tooth comes out decides it, and for printed PET-CF there are few published errors. So try the sectors of your own printer on the gear. That three printed parts of one print job are alike is not counted for bearings and ribs, it would make the hand better.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The steel gear in three printed sectors, over the whole stroke, and one fingertip, pushed and pulled lightly. \textit{Settings:} Errors of printing, of bought parts and of metal parts, \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/PROCESS.md}{each with its source}. Printed parts come from a printer that was tuned with the test coupon. The parts are those of 2 January 2027. \textit{Runs:} 200,000 random hands. \textit{Note on the state:} After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:iris_teeth_0}.}

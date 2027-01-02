@@ -1,5 +1,5 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{153mm}
+\par\Needspace{196mm}
 \subsection{Does OLGA Link go together when no size is exact?}\label{rec:link_fits}
 
 \textbf{Answer:} 11 of 14 places are right in 95 of 100 hands or more. Work by hand: Bearing 688 goes into its seat, Pin 8 x 12 free of the front shell and End play of an outer arm. \hfill\mbox{}\quad \stateolder
@@ -9,22 +9,22 @@
 After the steps of the build guide most places fit, but 3 of 14 still miss too often and need more work by hand. Without the new sizes and these steps the worst place was ``End play of an outer arm'': 93~\% missed. Now it is 8.1~\%.
 
 \begin{itemize}
-\item \textbf{Bearing 688 goes into its seat:} 18~\% of the bearings still miss. What to do: try every bearing dry, sand until it drops in by its own weight.
-\item \textbf{Pin 8 x 12 free of the front shell:} 11~\% of the arms still miss. What to do: \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/BUILD.md\#step-4-pins-and-bearings-into-the-arms}{Step 4}: measure the pins, 12.1 long or less. Longer pins: grind one end.
-\item \textbf{End play of an outer arm:} 8.1~\% of the arms still miss. What to do: \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/BUILD.md\#step-8-front-shell}{Step 8}, dry: over 0.6 paper rings, under 0.1 sand the collars.
+\item Bearing 688 goes into its seat: 18~\% of the bearings still miss. What to do: try every bearing dry, sand until it drops in by its own weight.
+\item Pin 8 x 12 free of the front shell: 11~\% of the arms still miss. What to do: \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/BUILD.md\#step-4-pins-and-bearings-into-the-arms}{Step 4}: measure the pins, 12.1 long or less. Longer pins: grind one end.
+\item End play of an outer arm: 8.1~\% of the arms still miss. What to do: \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/BUILD.md\#step-8-front-shell}{Step 8}, dry: over 0.6 paper rings, under 0.1 sand the collars.
 \end{itemize}
 
 Tight, look at them on the bench: ``Pin 8 x 12 free of the cam'' (4.3~\%), ``Roller rolls and is not loose'' (1~\%) and ``Rear pin free of the back shell'' (0.58~\%).
 
-\textbf{7 more places also need work.} They are not in the chart, because the hand works without them. The worst:
-\end{minipage}
-\par\vspace{6pt}
+7 more places also need work. They are not in the chart, because the hand works without them. The worst:
 
 \begin{itemize}
 \item Wide open one fingertip can stand 1.77~mm higher than the other. That is normal, so grip thin parts with the hand nearly closed. 39~\% of the hands miss our goal.
 \item With the long fingers the pads stand open by up to 1.41~mm at one end. Set them with foil too, see \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/BUILD.md\#step-9-fingers-first-check-by-hand}{step 9}. 27~\% of the hands miss our goal.
 \item Fully open the hand measures 138.0 to 140.7~mm, not always the 139~mm that we want. Measure it in \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/link/BUILD.md\#step-9-fingers-first-check-by-hand}{step 9} and tell the program your number. 20~\% of the hands miss our goal.
 \end{itemize}
+\end{minipage}
+\par\vspace{6pt}
 
 \textit{How far to trust it.} Good for finding the places that need care, weaker for the exact share. For printed PET-CF there are few published errors, so many limits are our own estimate. Print the test coupon and measure: your own numbers are better.
 

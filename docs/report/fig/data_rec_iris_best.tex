@@ -1,0 +1,21 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{130mm}
+\subsection{Was OLGA Iris drawn with good sizes?}\label{rec:iris_best}
+
+\textbf{Answer:} Teeth 18~mm wide would give each finger 5~N more. In the same width no other gears hold more than 25~N for hours, the chosen ones hold 24~N. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_better}\captionof{figure}{Teeth 18~mm wide would give each finger 5~N more. \statefinal}\label{fig:iris_better}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_every_hand}\captionof{figure}{A hand of this width cannot grip much harder. \statefinal}\label{fig:iris_every_hand}\end{minipage}
+\par\vspace{6pt}
+
+Keep the gears and the arms as they are. In a new version wider teeth would bring the most: 36 instead of 31~N with each finger on a part of 80~mm. Before that the arm has to get stronger around its steel core, see strength.
+
+For its width the hand is a good choice. Of all hands with teeth 15~mm wide that could be built, the best one that is not wider holds 24.9~N for hours, the chosen one 24.4~N. And that best one is the same hand, with its springs wound further. A hand of 154 instead of 147~mm would hold 28~N.
+
+With wider teeth the hand gets 3~mm longer and about 37~g heavier. Our shop sells the gear 15~mm wide, so a wider one has to be found or made. With arms 4~mm shorter the hand gets 4~mm wider, the motor turns 327 instead of 289 degrees, and holding the hand wide open takes 1.10~N m, all that the motor can give for hours.
+
+What was given up is force. The motor could press with 47~N on each finger, and the program allows 24~N, because it cannot see whether one finger touches alone. This reserve is larger than anything that other sizes bring. The wide opening has its price too: a hand that opens 120~mm would be 133~mm wide and close in 0.7~s instead of 1.0~s.
+
+\textit{How far to trust it.} The forces follow from the shape of the hand, the spring and the stress at the root of a tooth. That stress was calculated for ten pairs of gears, and a pair in between gets the value of its neighbor. The stress in the arms of these hands is an estimate from 17 calculated arms. Not one of these other hands was drawn, so more may stand in the way than we checked. The control program rounds its torque down, and friction in the motor takes some force too. So the hand presses 2 to 4~N less than these numbers say: 27~N, not 31, on a part of 80~mm.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The chosen hand with one change at a time. Then every pair of gears with every arm length that could be built. \textit{Settings:} All hands open 150~mm. Gears with 15 to 30 teeth of module 1.5 and 2, arms up to 9~mm shorter than the distance of the pivots from the middle, teeth 15~mm wide. The springs are the chosen ones, wound as far as the motor can hold. \textit{Runs:} 10 single changes and 161 hands that could be built. \textit{Note on the state:} All numbers were calculated again on 2 January 2027 with the sizes of today and came out the same. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:iris_best_0,tab:iris_best_1}.}

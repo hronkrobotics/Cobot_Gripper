@@ -1,4 +1,4 @@
-"""Tables and numbers of the paper (OLGA_report.tex) that report_figures.py does not make. Reads the parts lists, the expected values of the bench tests and the picking runs.
+"""Tables and numbers of the paper (OLGA_report.tex) that report_figures.py does not make. Reads the parts lists, the expected values of the bench tests, the picking runs and the tests with tubes.
 
     python docs/report/fig/paper_tables.py
 
@@ -14,6 +14,7 @@ from scipy import stats
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 HEAD = '% written by python docs/report/fig/paper_tables.py, do not edit by hand\n'
+HANDS = ('link', 'rail', 'iris')
 
 
 def read(p):
@@ -34,14 +35,15 @@ GROUPS = [
     ('Robot Plate', 'Plate on the robot flange, machined', r'Robot Plate', 'Metal'),
     ('Cam Disc', 'Disc with two spiral grooves, machined', r'Cam Disc', 'Metal'),
     ('Lever Plate', 'Lever plates, right and left, machined', r'Lever Plates', 'Metal'),
-    ('Hub', 'Hub of the gear, machined', r'Hub', 'Metal'),
+    ('Hub', 'Hub of the gear, machined, 14.1 mm long (Rail) or 18.1 mm (Iris)', r'Hub', 'Metal'),
     ('Jaw', 'Jaws, machined', r'Jaw', 'Metal'),
     ('Motor Plate, Deck', 'Sheet parts, cut', r'Motor Plate|Deck', 'Metal'),
     ('Foot Strip', 'Strips for the side screws, cut', r'Foot Strip', 'Metal'),
-    ('Bearings', 'Ball bearings 688-2RS and 695', r'Ball bearing', 'Metal'),
+    ('Bearings', 'Ball bearings 688 and 695 (Link), 6802 and 6805 (Iris)', r'Ball bearing', 'Metal'),
     ('Rails', 'Linear rails MGN9, 150 mm, with one block each', r'Linear rail', 'Metal'),
-    ('Gear, racks', 'Pinion with 24 teeth and two racks, module 1', r'Rack|Pinion', 'Metal'),
-    ('Springs', 'Compression springs (Link), extension springs to cut (Rail)', r'Compression spring|Extension spring', 'Metal'),
+    ('Gears', 'Gear with 24 teeth and two racks, module 1 (Rail), gear with 18 teeth, module 1.5 (Iris)', r'Rack|Pinion|Gear, module', 'Metal'),
+    ('Springs', 'Compression springs (Link), extension springs to cut (Rail), torsion springs and wave washers (Iris)', r'Compression spring|Extension spring|Torsion spring|Wave washer', 'Metal'),
+    ('Steel cores', 'Hexagon bars M6, 60 mm long, for pivots and fingers', r'Hexagon standoff', 'Metal'),
     ('Pins', 'Axle pins, dowels, threaded sleeves, shims', r'Axle pin|Dowel pin|Threaded sleeve|Shim ring', 'Metal'),
     ('Fasteners', 'Screws, nuts, washers, heat-set inserts', r'M[\d.]+ (x|washer|flange nut|hex nut|heat-set)', 'Metal'),
     ('Consumables', 'Glues, thread lock, grease, rubber strip, cable ties', r'Lithium grease|Loctite|Epoxy|Super glue|Rubber strip|Cable tie', 'Polymer'),
@@ -49,7 +51,7 @@ GROUPS = [
     ('Cables', 'Robot cable M8 with 8 pins, bare motor plug XT30(2+2)', r'Robot cable|Motor plug', 'Other: cable'),
     ('Printed parts', 'PET-CF filament, 1 kg', r'PET-CF', 'Composite'),
     ('Pads, flaps', 'TPU 95A filament, 1 kg', r'TPU', 'Polymer'),
-    ('Delivery', 'From the motor maker and two part shops', r'From JLC', ''),
+    ('Delivery', 'From the motor maker and the part shops', r'From (JLC|Ali)', ''),
 ]
 
 
@@ -69,11 +71,11 @@ def parts(page):
 
 def bom():
     shop = {'the list': 'DigiKey and others', 'settings': None}
-    lists = [parts('bom/OLGA_LINK.md'), parts('bom/OLGA_RAIL.md')]
+    lists = [parts(f'bom/OLGA_{h.upper()}.md') for h in HANDS]
     used, lines = set(), ''
     for name, what, find, material in GROUPS:
         hit = [[r for r in L if re.match(find, r[0])] for L, t in lists]
-        for i in (0, 1):
+        for i in range(len(HANDS)):
             for r in hit[i]:
                 assert (i, r[0]) not in used, r[0]
                 used.add((i, r[0]))
@@ -83,26 +85,27 @@ def bom():
             n.append('--' if not h else q[0] if re.search(r' g$', q[0]) else '' if not q[0] else str(sum(int(x) for x in q)))
         cost = [sum(r[2] for r in h) for h in hit]
         where = []
-        for r in hit[0] + hit[1]:
+        for r in sum(hit, []):
             for s in r[3][:1]:
                 s = shop.get(s, s)
                 if s and s not in where:
                     where.append(s)
         one = ''
-        for i in (0, 1):                                                       # price of one piece, only where a row is one kind of part
+        for i in range(len(HANDS)):                                            # price of one piece, only where a row is one kind of part
             if len(hit[i]) == 1 and n[i].isdigit() and not one:
                 one = f'{cost[i] / int(n[i]):,.2f}'
-        if len(hit[0]) > 1 or len(hit[1]) > 1 or name == 'Springs':
+        if any(len(h) > 1 for h in hit) or name in ('Springs', 'Motor Plate, Deck', 'Gears'):
             one = 'various'
         if name == 'Consumables':                                              # 1 tube, 10 cable ties: a sum of pieces says nothing
-            n = ['set', 'set']
+            n = ['a set'] * len(HANDS)
         if name in ('Printed parts', 'Pads, flaps'):
             one = f'{cost[0]:,.2f}'
-        lines += f"{name} & {what} & {n[0]} & {n[1]} & {one} & {cost[0]:,.2f} & {cost[1]:,.2f} & {', '.join(where)} & {material} \\\\ \\hline\n".replace(' & 0.00', ' & --')
+        n = f'{n[0]} each' if len(set(n)) == 1 and n[0].isdigit() else n[0] if len(set(n)) == 1 else ' / '.join(q[:-2] for q in n) + ' g' if all(q.endswith(' g') for q in n) else ' / '.join(n)
+        lines += f"{name} & {what} & {n} & {one} & {' & '.join(f'{c:,.2f}' for c in cost)} & {', '.join(where)} & {material} \\\\ \\hline\n".replace(' & 0.00', ' & --')
     for i, (L, t) in enumerate(lists):
         rest = [r[0] for r in L if (i, r[0]) not in used]
         assert not rest, rest
-    lines += f"\\multicolumn{{5}}{{|l|}}{{\\textbf{{Together, before tax and some delivery}}}} & \\textbf{{{lists[0][1]:,.0f}}} & \\textbf{{{lists[1][1]:,.0f}}} & & \\\\ \\hline\n"
+    lines += f"\\multicolumn{{4}}{{|l|}}{{\\textbf{{Together, before tax and some delivery}}}} & {' & '.join(f'{chr(92)}textbf{{{t:,.0f}}}' for _, t in lists)} & & \\\\ \\hline\n"
     write('paper_tab_bom.tex', lines)
 
 
@@ -116,11 +119,11 @@ PLAN = [
     ('Motor and power cut', [
         ('torque_per_amp', 'Torque of the motor for each ampere', 'lever, scale, multimeter', '4 each'),
         ('shut_time', 'Time to close after a power cut', 'slow motion video, 240 pictures/s', '5'),
-        ('cut_firm', 'Force that stays on a 40 mm part after a power cut', 'force block with lever 3 to 1, scale', '5 each'),
-        ('cut_drops', '1 kg part dropped after a power cut', 'hand on the stand, foam below', '30 tries')]),
+        ('cut_firm', 'Force that stays on a part after a power cut, each finger', 'force block with lever 3 to 1, scale', '5 each'),
+        ('cut_drops', '1 kg part (Iris: 0.2 kg) dropped after a power cut', 'hand on the stand, foam below', '30 tries')]),
     ('Play, stiffness, repeatability', [
         ('play', 'Play of one fingertip', 'dial indicator 0.01 mm, pull of 2 and 5 N', '6 each'),
-        ('flex_50', 'Bend of one fingertip from 0 to 50 N', 'dial indicator, luggage scale', '4 each'),
+        ('flex_50', 'Bend of one fingertip from 0 to 50 N (Iris: pulled with 20 N, reading times 2.5)', 'dial indicator, luggage scale', '4 each'),
         ('repeat_3s', 'Repeatability of the opening, three standard deviations', 'caliper 0.01 mm, random order', '60 moves')]),
     ('Force, time and heat', [
         ('force_slope', 'Measured force divided by the commanded force', 'force block, scale', '4 each'),
@@ -128,14 +131,18 @@ PLAN = [
         ('force_even', 'Largest difference of the force between the openings', 'the same with two spacers', '6 each'),
         ('peak_100', 'First peak at 100 mm/s, 10 N asked', 'load cell, 80 readings/s', '6'),
         ('stroke_close', 'Full stroke, closing', 'slow motion video', '4 each'),
-        ('plastic_max', 'Hottest printed part while 50 N are held', 'four wire sensors', '1 run'),
+        ('plastic_max', 'Hottest printed part after hours of holding 50 N (Link: 45 N, Iris: 20 N)', 'four wire sensors', '1 run'),
         ('false_stops', 'Strokes that stop although nothing is there', 'log of the board', '300')]),
     ('Use and wear', [
-        ('mu_steel', 'Friction of the pad on dry steel', 'luggage scale, 30 N of grip', '16 each'),
+        ('mu_steel', 'Friction of the pad on dry steel', 'luggage scale, 30 N of grip (Iris: 20 N)', '16 each, Iris 8'),
         ('bump_shift', 'Lasting shift after 5 bumps of 50 N', 'dial indicator', '5 each'),
-        ('pick_ok', 'Parts picked at the first try, ten household parts', 'robot, bin', '24 bins'),
+        ('pick_ok', 'Grips that work at the first try, ten household parts, parts out of reach not counted', 'robot, bin', '24 bins'),
         ('wear_play', 'Play gained in up to 100,000 cycles', 'dial indicator', '5 each'),
-        ('wear_force', 'Change of the force at 50 N in the same time', 'force block, scale', '5 each')]),
+        ('wear_force', 'Change of the force at 50 N (Iris: 20 N) in the same time', 'force block, scale', '5 each')]),
+    ('Tubes that stand upright', [
+        ('tube_4mm', 'Tube 4 mm off, across the line of two fingers: still off after one grip', 'printed tubes on paper cards', '15 grips'),
+        ('tube_near', 'Tubes that end 3 mm or less off their mark', 'robot, rows of six tubes', '6 rows'),
+        ('tube_pull', 'Pull from the side that moves a held 40 mm tube by 2 mm', 'luggage scale, string', '5 pulls')]),
 ]
 
 
@@ -143,18 +150,23 @@ def plan():
     V = json.loads(read('dev/tests/expected.json'))['values']
     f = lambda x: (f'{x:,.3g}' if abs(x) < 1000 else f'{x:,.0f}').replace('-', '\\textminus{}') if isinstance(x, (int, float)) else x
 
-    def stop(v, how):
+    def stop(v):
         s = v['stop']
-        return f'outside {f(s[0])} to {f(s[1])}' if isinstance(s, list) else f'{how} {f(s)}'
+        return 'no limit' if s is None else f'{f(s[0])} to {f(s[1])}' if isinstance(s, list) else f(s)
+    missing = [k for _, rows in PLAN for k, *_ in rows if 'iris' not in V[k]]
+    if missing:
+        print('dev/tests/expected.json has no value for OLGA Iris:', *missing)
     lines = ''
     for title, rows in PLAN:
-        lines += f'\\multicolumn{{8}}{{|l|}}{{\\textit{{{title}}}}} \\\\ \\hline\n'
+        lines += f'\\multicolumn{{8}}{{|l|}}{{\\textit{{{title}}}}} \\\\* \\keepline\n'          # keepline: no new page between a heading and its first test
         for key, what, tool, n in rows:
             v = V[key]
             unit = {'C': '\\textdegree{}C', '%': '\\%', 'N m/A': 'N\\,m/A', '': ''}.get(v['unit'], v['unit'])
-            val = lambda h: 'not known' if v[h]['value'] is None else f"{f(v[h]['value'])} \\textpm{{}} {f(v[h]['accept'])}"
-            a, b = stop(v['link'], v['stop_if']), stop(v['rail'], v['stop_if'])
-            lines += f"{v['test']} & {what}{', ' + unit if unit else ''} & {tool} & {n} & {val('link')} & {'--' if key == 'seat_sink' else val('rail')} & {a if a == b or key == 'seat_sink' else a + ' / ' + b.split()[-1]} & not measured \\\\ \\hline\n".replace(' x ', ' $\\times$ ')
+            H = [h for h in HANDS if h in v and not (key == 'seat_sink' and h == 'rail')]      # OLGA Rail has no bearing seat in plastic
+            val = lambda h: '--' if h not in H else 'not known' if v[h]['value'] is None else f"{f(v[h]['value'])} \\textpm{{}} {f(v[h]['accept'])}"
+            s = [stop(v[h]) for h in H]
+            how = 'outside' if isinstance(v['link']['stop'], list) else '' if v['link']['stop'] is None else v['stop_if']
+            lines += f"{v['test']} & {what}{', ' + unit if unit else ''} & {tool} & {n} & {' & '.join(val(h) for h in HANDS)} & {how} {s[0] if len(set(s)) == 1 else ' / '.join(s)} \\\\ \\hline\n".replace(' x ', ' $\\times$ ')
     write('paper_tab_plan.tex', lines)
 
 
@@ -204,8 +216,17 @@ def numbers():
     with open(os.path.join(ROOT, 'dev/simulation/mujoco/results/link/shallow/left_over.csv'), encoding='utf8') as f:
         left = [r['in_the_way'] for r in csv.DictReader(f)]
     N |= {'left.link_all': str(len(left)), 'left.link_wall': str(left.count('the bin wall'))}
+    N |= {'left.iris_tray_no_room': str(json.loads(read('dev/simulation/mujoco/results/iris/tray/summary.json'))['parts_not_moved']['no free grip'])}
     size = []
-    for h in ('link', 'rail'):
+    with open(os.path.join(ROOT, 'dev/simulation/mujoco/results/tubes/table.csv'), encoding='utf8') as f:      # the tubes of one table count as one result
+        T = [r for r in csv.DictReader(f) if (float(r['gap']), float(r['sees']), r['twice'], float(r['mu'])) == (25, 6, '0', .4)]
+    near = {h: [sum(r['state'] == 'on its mark' and float(r['beside_mark_mm']) <= 3 for r in T if r['hand'] == h and r['seed'] == s) for s in sorted({r['seed'] for r in T})] for h in HANDS}
+    sd = {h: stats.tstd(near[h]) for h in HANDS}
+    N |= {f'use.tubes_{h}': f'{sum(near[h]) / len(near[h]):.1f}' for h in HANDS} | {f'use.tubes_{h}_sd': f'{sd[h]:.1f}' for h in HANDS} | {'use.tubes_tables': str(bins(1, sd['rail'], sd['iris']))}
+    for h in HANDS:
+        if h == 'iris' and not os.path.exists(os.path.join(ROOT, 'dev/simulation/fea/olga/results/iris.json')):
+            print('no strength results of OLGA Iris yet')
+            continue
         s = read(f'dev/simulation/fea/olga/results/{h}.json')
         size += [int(x) for x in re.findall(r'"(?:dof|unknowns|n_dof)": (\d+)', s)]
     N |= {'fea.dof_low': f'{round(min(size), -3):,}', 'fea.dof_high': f'{round(max(size), -3):,}'}

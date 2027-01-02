@@ -1,5 +1,5 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{110mm}
+\par\Needspace{129mm}
 \subsection{Does OLGA Rail go together when no size is exact?}\label{rec:rail_fits}
 
 \textbf{Answer:} 11 of 12 places are right in 95 of 100 hands or more. Work by hand: Gear runs true. \hfill\mbox{}\quad \statefinal
@@ -9,14 +9,14 @@
 After the steps of the build guide most places fit, but 1 of 12 still misses too often and needs more work by hand. Without the new sizes and these steps the worst place was ``Gear runs true'': 49~\% missed. Now it is 5.1~\%.
 
 \begin{itemize}
-\item \textbf{Gear runs true:} 5.1~\% of the hands still miss. What to do: \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/rail/BUILD.md\#step-4-motor-unit}{Step 4}: pointer on the teeth, 0.10 at most, best of three places. The limit was 0.05.
+\item Gear runs true: 5.1~\% of the hands still miss. What to do: \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/rail/BUILD.md\#step-4-motor-unit}{Step 4}: pointer on the teeth, 0.10 at most, best of three places. The limit was 0.05.
 \end{itemize}
 
 Tight, look at them on the bench: ``Jaw slides, rail with preload'' (4.7~\%), ``Teeth never press on each other'' (4.2~\%), ``Opens 140~mm or more'' (3~\%), ``Fingertips at the same height'' (0.78~\%), ``Closed stop leaves room to grip'' (0.37~\%) and ``Thick spring free of the gear'' (0.34~\%).
+
+5 more places also need work. They are not in the chart, because the hand works without them. The worst:
 \end{minipage}
 \par\vspace{6pt}
-
-\textbf{5 more places also need work.} They are not in the chart, because the hand works without them. The worst:
 
 \begin{itemize}
 \item For a rail with preload the maker wants a seat flat within 0.013~mm, and a printed one bends by up to 0.09~mm. Take the light rail without preload. 96~\% of the hands miss our goal.

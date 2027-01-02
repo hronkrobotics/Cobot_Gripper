@@ -1,16 +1,16 @@
 % written by python dev/tools/report.py, do not edit by hand
-\par\Needspace{141mm}
+\par\Needspace{128mm}
 \subsection{Why do parts stay behind?}\label{rec:left_over}
 
-\textbf{Answer:} Most often: the wall is in the way. \hfill\mbox{}\quad \stateearlier
+\textbf{Answer:} Most often: the wall is in the way. \hfill\mbox{}\quad \statefinal
 
-\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_left_over}\captionof{figure}{The wall is in the way: 57\% of the parts that stay. \stateearlier}\label{fig:picking_left_over}\end{minipage}\hfill
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_picking_left_over}\captionof{figure}{Two fingers: a wall is in the way of 91\% of the parts that stay. \statefinal}\label{fig:picking_left_over}\end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
-In 89~\% of the cases a wall of the container is part of the problem. So a wider container, or parts that do not lie at the wall, help more than another grip. No run ended because the arm hit something.
+With OLGA Link and OLGA Rail a wall of the container is part of the problem in 91~\% of the cases. So a wider container, or parts that do not lie at the wall, help more than another grip. With OLGA Iris other parts are in the way in 84~\% of the cases, often a wall as well. Its three fingers close from three sides. 21 of these parts stayed because the arm had hit something and the run ended there.
 
 \textit{How far to trust it.} The reason is the opinion of our robot program. It looks only at the end of a run. A smarter program can find grips that ours does not see, and the short trial above shows that.
 
-{\footnotesize\color{osoft}\textit{Loaded or changed:} Every part that was not moved by its own grip. For parts that were left we took away the walls, then the other parts, and asked the program again if a grip fits. \textit{Settings:} Seeds 360 to 399, the same runs as in the first record, with the same settings. The hand always comes straight from above. \textit{Runs:} 40 for each hand, low bin only. \textit{Note on the state:} OLGA Link: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. OLGA Rail: Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. \textit{Date of the data:} 2026-12-25. \textit{All numbers:} \cref{tab:left_over_0}.}
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Every part that was not moved by its own grip. For parts that were left we took away the walls, then the other parts, and asked the program again if a grip fits. \textit{Settings:} Seeds 420 to 459, the same runs as in the first record, with the same settings. The hand always comes straight from above. \textit{Runs:} 40 for each hand, low bin only. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:left_over_0}.}
 \end{minipage}
 \par\vspace{6pt}
 

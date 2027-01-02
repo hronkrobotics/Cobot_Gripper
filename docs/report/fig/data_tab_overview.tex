@@ -1,7 +1,7 @@
 % written by python dev/tools/report.py, do not edit by hand
 \par\Needspace{14\baselineskip}
 {\sffamily\scriptsize\setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{@{}L{70.4mm}L{77.0mm}L{17.7mm}@{}}
+\begin{longtable}{@{}L{51.5mm}L{101.9mm}L{11.7mm}@{}}
 \caption{All records, their answer and the state of their data.}\label{tab:overview}\\
 \toprule
 \textbf{Question} & \textbf{Answer, calculated or simulated} & \textbf{State}\\
@@ -16,9 +16,10 @@
 \bottomrule
 \endlastfoot
 \multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Strength}}\\*
-Do the parts of OLGA Rail hold? & Smallest margin at work: 1.0. Too much: 7 loads from stops, mounting and accidents & final\\
-Do the parts of OLGA Link hold? & Smallest margin at work: 0.7, 6 loads are over our limit. Too much: 4 loads from stops, mounting and accidents & final\\
-How far does a fingertip give way? & OLGA Rail 0.21~mm in the grip and 1.1~mm from the side, at 50~N, OLGA Link 2.2~mm in the grip and 1.7~mm from the side, at 50~N & final\\
+Do the parts of OLGA Rail hold? & At work the weakest part, the front shell, uses 103~\% of our limit, and 2 loads are over it. Too much: 7 loads from stops, mounting and accidents & final\\
+Do the parts of OLGA Link hold? & At work the weakest part, the outer arm at its pins, uses 129~\% of our limit, and 6 loads are over it. Too much: 4 loads from stops, mounting and accidents & final\\
+Do the parts of OLGA Iris hold? & At work the weakest part, the arm, uses 172~\% of our limit, and 3 loads are over it. Too much: 11 loads from stops, mounting and accidents & final\\
+How far does a fingertip give way? & OLGA Rail 0.21~mm in the grip and 1.1~mm from the side, at 50~N, OLGA Link 2.2~mm in the grip and 1.7~mm from the side, at 50~N, OLGA Iris 0.95~mm in the grip and 1.6~mm from the side, at 50~N & final\\
 Does our strength program calculate correctly? & 70 of 70 checks passed & final\\
 \addlinespace[3pt]\multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Design experiments}}\\*
 Which size decides what on OLGA Link? & Grip for hours: the slope of the cam; grip without power: the spring; stress in the arms: the arm width and the arm walls; give from the side: the finger length & older parts\\
@@ -28,33 +29,46 @@ What makes the shells of OLGA Link strong enough? & Both fingers 7.1~MPa, one fi
 Which size decides what on OLGA Rail? & Give from the side: the finger length and the size of the rail; grip for hours: the springs and the gear; margin of the jaw: the size of the rail & final\\
 What makes OLGA Rail stiffer and stronger? & Only a deeper body, 78~mm, not 72: 0.98~mm, as designed: 1.20~mm at 50~N from the side & final\\
 Did we choose the best gear and springs for OLGA Rail? & No spring that lasts grips more with this gear: 62~N for hours & final\\
-How hard does OLGA Rail hit its closed stop? & 116~N at most with our firmware, the wall takes about 235~N & final\\
+How hard does OLGA Rail hit its closed stop? & 116~N at most with our firmware, the wall takes about 224~N & final\\
+Which size decides what on OLGA Iris? & Grip: the width of the teeth and the module of the teeth; grip without power: how far the springs are wound; largest opening: the distance of the pivots from the middle; width of the hand: the distance of the pivots from the middle; stress in the arms: the height of the arms and the thickness of the fingers & older parts\\
+Was OLGA Iris drawn with good sizes? & Teeth 18~mm wide would give each finger 5~N more. In the same width no other gears hold more than 25~N for hours, the chosen ones hold 24~N & final\\
+Which springs should OLGA Iris have? & As designed 4.9~N on each finger without power, wound further 6.3~N, a softer and longer one 9.0~N & final\\
 \addlinespace[3pt]\multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Grip and motion}}\\*
-How hard do the hands grip? & The motor holds for hours: OLGA Link 65 to 70~N, OLGA Rail 62 to 80~N on each finger & final\\
-How far open may a hand wait for hours? & OLGA Link up to about 60~mm, or parked at 140~mm, OLGA Rail up to about 90~mm & final\\
-How fast do the hands open and close? & Full stroke, open and close: OLGA Link 0.6~s and 1.1~s, OLGA Rail 0.7~s and 1.4~s & final\\
+Which hand grips how hard, and which one is gentle to a thin tube? & All fingers together, for hours on a part of 80~mm: OLGA Link 97~N, OLGA Rail 160~N, OLGA Iris 81~N. Three fingers bend a thin tube 2.5 times less than two & final\\
+How hard do the hands grip? & Each finger for hours on a part of 80~mm: OLGA Link 48~N, OLGA Rail 80~N, OLGA Iris 27~N & final\\
+How far open may a hand wait for hours? & OLGA Link up to about 60~mm, or parked at 140~mm, OLGA Rail up to about 90~mm, OLGA Iris at 12~mm or less, because it can snap shut and not because of the heat & final\\
+How fast do the hands open and close? & Full stroke, open and close: OLGA Link 0.6~s and 1.1~s, OLGA Rail 0.7~s and 1.4~s, OLGA Iris 1.1~s and 1.1~s & final\\
 What happens when the power goes away? & An open hand closes in 0.7~s (OLGA Link), 1.2~s (OLGA Rail) when the brake works & final\\
 How warm does a hand get? & After hours at 50~N: 38~\textdegree{}C (OLGA Link), 39~\textdegree{}C (OLGA Rail) & final\\
+How long can OLGA Iris hold, and what does it do without power? & For hours, the motor stays cool enough. Without power an open hand shuts in 1.0 to 1.4~s & final\\
 \addlinespace[3pt]\multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Play and tolerances}}\\*
-How much play does a fingertip have? & With the springs OLGA Link 0.05~mm, OLGA Rail 0.02~mm. Without them 0.53~mm, 0.27~mm & Link: older parts, Rail: final\\
+How much play does a fingertip have? & With the springs OLGA Link 0.05~mm, OLGA Rail 0.02~mm, OLGA Iris 0.32~mm. Without them 0.53~mm, 0.27~mm, 0.74~mm & final\\
+Can the teeth of OLGA Iris jam, and how much play is left? & The teeth jam in fewer than 1 of 1000 hands. A fingertip has 0.31~mm of play while its spring presses & final\\
+Do the three fingers of OLGA Iris close together? & The last finger touches 0.4~mm after the first. A held part lies 0.3~mm beside the axis of the hand & final\\
 Does OLGA Link go together when no size is exact? & 11 of 14 places are right in 95 of 100 hands or more. Work by hand: Bearing 688 goes into its seat, Pin 8 x 12 free of the front shell and End play of an outer arm & older parts\\
 Does OLGA Rail go together when no size is exact? & 11 of 12 places are right in 95 of 100 hands or more. Work by hand: Gear runs true & final\\
+Does OLGA Iris go together when no size is exact? & Work by hand in a typical hand: 14 places straight from the printer, 1 place after the test coupon & final\\
 Do body, foot and robot plate fit? & 7 of 9 places are right in 95 of 100 hands or more. Work by hand: Hand stands straight on the robot and Rail: four dowels go in & older parts\\
-Can a shop make the parts within the drawing? & 65 of 75 sizes come out right in 95 of 100 parts or more & final\\
+Can a shop make the parts within the drawing? & 81 of 95 sizes come out right in 95 of 100 parts or more & final\\
 Does every joint go together? & 272 fit, 137 are tight, 5 are wrong & older parts\\
 \addlinespace[3pt]\multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Picking parts}}\\*
-How many parts do the hands take out of a bin? & OLGA Link 78~\% (low bin) and 25~\% (deep bin), OLGA Rail 79~\% (low bin) and 5~\% (deep bin) & earlier parts and program\\
+How many parts do the hands take out of a bin? & OLGA Link 80~\% (low bin) and 24~\% (deep bin), OLGA Rail 76~\% (low bin) and 3~\% (deep bin), OLGA Iris 17~\% (low bin) and 0~\% (deep bin) & final\\
 Does it help when the hand may lean? & Yes in most containers: OLGA Link 27 to 68~\% in the deep bin, OLGA Rail 5 to 7~\% in the deep bin & short trial\\
-Which parts come out of the low bin? & OLGA Link 78~\% of the parts, OLGA Rail 79~\% of the parts & earlier parts and program\\
-Which parts come out of the deep bin? & OLGA Link 25~\% of the parts, OLGA Rail 5~\% of the parts & earlier parts and program\\
-Why do parts stay behind? & Most often: the wall is in the way & earlier parts and program\\
-How many grips fail, and why? & OLGA Link 494 of 500 grips worked, OLGA Rail 403 of 407 grips worked & earlier parts and program\\
-How long does one pick take? & 5.3 to 6.1~s for one pick, middle value & earlier parts and program\\
-Does the hand overload the robot flange? & OLGA Link 2.83 of 2.35~N m with the heaviest part, OLGA Rail 2.27 of 2.35~N m with the heaviest part & earlier parts and program\\
-How well does OLGA Rail pick small parts from a tray? & 480 of 480 parts moved & earlier parts and program\\
+Which parts come out of the low bin? & OLGA Link 80~\% of the parts, OLGA Rail 76~\% of the parts, OLGA Iris 17~\% of the parts & final\\
+Which parts come out of the deep bin? & OLGA Link 24~\% of the parts, OLGA Rail 3~\% of the parts, OLGA Iris 0~\% of the parts & final\\
+Why do parts stay behind? & Most often: the wall is in the way & final\\
+How many grips fail, and why? & OLGA Link 498 of 499 grips worked, OLGA Rail 380 of 380 grips worked, OLGA Iris 85 of 108 grips worked & final\\
+How long does one pick take? & 5.0 to 6.1~s for one pick, middle value & final\\
+Does the hand overload the robot flange? & OLGA Link 2.93 of 2.35~N m with the heaviest part, OLGA Rail 2.30 of 2.35~N m with the heaviest part, OLGA Iris 2.36 of 2.35~N m with the heaviest part & final\\
+How well do the hands pick small parts from a tray? & OLGA Rail 480 of 480 parts moved, OLGA Iris 356 of 480 parts moved & final\\
 Do longer fingers pick more? & OLGA Link +1.2 parts per run (deep bin), OLGA Rail +1.6 parts per run (deep bin), OLGA Link +0.1 parts per run (400 x 300), OLGA Rail +1.1 parts per run (400 x 300) & short trial\\
-Does the simulated hand behave like the calculated one? & OLGA Link 11 of 13 checks and OLGA Rail 13 of 13 checks & older parts\\
+Does the simulated hand behave like the calculated one? & OLGA Link 11 of 13 checks, OLGA Rail 13 of 13 checks and OLGA Iris 13 of 13 checks & final\\
 Would other finger shapes pick more? & OLGA Link +0.5 parts per run with v1, OLGA Link +0.8 parts per run with v2, OLGA Rail +0.8 parts per run with v1, OLGA Rail +0.2 parts per run with v2 & earlier parts and program\\
+\addlinespace[3pt]\multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Round parts}}\\*
+Does the robot put round parts on their marks? & With 25~mm between the tubes: Iris 179, Link 111, Rail 111 of 180 within 3~mm of the mark & final\\
+Does the grip pull a round part to the middle of the hand? & Iris yes, up to 6~mm off (40~mm tube). Link and Rail only in one direction & final\\
+How hard can you pull before a round part slips? & Weakest direction, 40~mm tube: Link 22~N, Rail 26~N, Iris 54~N & final\\
+How close together may round parts stand? & 40~mm tubes in a square pattern: Iris 24~mm, Link and Rail 15~mm. In a honeycomb Iris needs less & final\\
 \addlinespace[3pt]\multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Fingers}}\\*
 Does the hard finger hold? & Smallest margin 1.6, bends 0.22~mm at 100~N. The foot of the 80~mm finger lifts at 100~N & final\\
 How thick must the hard finger be? & 6.5~mm where the foot begins, 6.4~MPa at 50~N & final\\
@@ -65,11 +79,11 @@ Which shape of the soft finger is best? & 2,814 shapes tried, the best one takes
 Which soft finger has the height of the hard one? & Three fins, 2.52~mm walls: 13~N near the tip & final\\
 Does the finger program calculate correctly? & 83 of 91 checks passed & final\\
 \addlinespace[3pt]\multicolumn{3}{@{}L{169.5mm}@{}}{\textbf{Control and electronics}}\\*
-How hard is the first touch? & 10~N asked, closing with 100~mm/s: OLGA Link 21~N, OLGA Rail 24~N & final\\
-Does the hand grip as hard as we ask? & 10~N asked: OLGA Link 10.4~N, OLGA Rail 10.5~N & final\\
+How hard is the first touch? & 10~N asked, closing with 100~mm/s: OLGA Link 21~N, OLGA Rail 24~N, OLGA Iris 24~N & final\\
+Does the hand grip as hard as we ask? & 10~N asked: OLGA Link 10.4~N, OLGA Rail 10.5~N, OLGA Iris 10.3~N & final\\
 What does the brake on the board do when the power goes away? & It slows the fingers from 969 to 63~mm/s & older parts\\
 Is the board drawn without a mistake? & 52 of 52 checks passed & final\\
-Do the programs do what they should? & 395 of 395 tests passed & final\\
-Does the software get through a whole day? & Yes, both programs agree & final\\
-Do the models for robot programs move like the hands? & OLGA Link: 31 of 31 checks passed, OLGA Rail: 30 of 30 checks passed & final\\
+Do the programs do what they should? & 776 of 776 tests passed & final\\
+Does the software get through a whole day? & Yes, 11,649 comparisons and no difference & final\\
+Do the models for robot programs move like the hands? & OLGA Link: 32 of 32 checks passed, OLGA Rail: 31 of 31 checks passed, OLGA Iris: 32 of 32 checks passed & final\\
 \end{longtable}}

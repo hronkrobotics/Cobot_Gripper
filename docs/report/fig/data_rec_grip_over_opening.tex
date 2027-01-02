@@ -2,21 +2,42 @@
 \par\Needspace{115mm}
 \subsection{How hard do the hands grip?}\label{rec:grip_over_opening}
 
-\textbf{Answer:} The motor holds for hours: OLGA Link 65 to 70~N, OLGA Rail 62 to 80~N on each finger. \hfill\mbox{}\quad \statefinal
+\textbf{Answer:} Each finger for hours on a part of 80~mm: OLGA Link 48~N, OLGA Rail 80~N, OLGA Iris 27~N. \hfill\mbox{}\quad \statefinal
 
 \noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_grip_over_opening_link}\captionof{figure}{OLGA Link, force of each finger over the opening. \statefinal}\label{fig:grip_over_opening_link}\end{minipage}\hspace{.05\textwidth}
 \begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_grip_over_opening_rail}\captionof{figure}{OLGA Rail, force of each finger over the opening. \statefinal}\label{fig:grip_over_opening_rail}\end{minipage}
 \par\vspace{6pt}
 
-The motor can hold this for hours: 65 to 70~N on each finger for OLGA Link (parts up to 134~mm) and 62 to 80~N on each finger for OLGA Rail.
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_grip_over_opening_iris}\captionof{figure}{OLGA Iris, force of each finger over the opening. \statefinal}\label{fig:grip_over_opening_iris}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+\captionof{table}{OLGA Link, all numbers. \statefinal}\label{tab:grip_over_opening_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}R{12.2mm}R{9.3mm}L{11.7mm}L{9.3mm}R{12.2mm}L{15.5mm}@{}}
+\toprule
+\textbf{Opening, mm} & \textbf{For hours, N} & \textbf{Short grip, N} & \textbf{Torque for the short grip, N m} & \textbf{Springs, N} & \textbf{No power, friction off, N}\\
+\midrule
+0 & 60.0 & 83.5 & 1.95 & 28.6 & 25.3\\
+20 & 57.1 & 87.6 & 2.06 & 31.0 & 27.8\\
+40 & 54.2 & 90.9 & 2.21 & 33.6 & 30.5\\
+60 & 51.4 & 95.5 & 2.42 & 36.4 & 33.5\\
+80 & 48.3 & 95.8 & 2.43 & 39.4 & 36.7\\
+100 & 45.0 & 98.8 & 2.37 & 42.6 & 39.8\\
+120 & 39.1 & 92.5 & 1.88 & 46.0 & 43.0\\
+134 & 35.0 & 84.0 & 1.27 & 48.3 & 44.7\\
+140 & 49.2 & springs only & none & 49.2 & not calculated\\
+\bottomrule\end{tabular}}
+\end{minipage}
+\par\vspace{6pt}
 
-\textbf{The plastic of OLGA Link should hold less than its motor can.} Around the glued pins of the outer arms our limit for hours is reached at about 60~N at 0~mm, 50~N at 70~mm and 35~N at 134~mm. Below that a grip may stay. See strength.
+For hours each finger can press this hard: OLGA Link 35 to 60~N (parts up to 134~mm), OLGA Rail 62 to 80~N and OLGA Iris 22 to 46~N. The motor must not get too hot and the plastic must not creep, the smaller of the two counts.
+
+For OLGA Link it is the plastic. Its motor could hold 63 to 83~N, but around the glued pins of the outer arms our limit for hours is reached at about 60~N at 0~mm, 50~N at 70~mm and 35~N at 134~mm. See strength.
 
 \begin{itemize}
 \item \textbf{OLGA Link:} a short grip gives 83 to 99~N (parts up to 134~mm). The program allows 1.3 to 2.4~N m for it, less when the hand is open wide, so that one finger alone is not overloaded. That is only for a short time: at 2.43~N m a warm motor has 275~s until the force goes down. Without power the springs push with 28.6~N when the hand is closed, and friction in motor and gear takes about 3.4~N of it. So count on about 25~N.
 \item \textbf{OLGA Rail:} a short grip gives 96 to 97~N. The program allows 1.2 to 2.1~N m for it, less when the hand is open wide, so that one finger alone is not overloaded. That is only for a short time: at 2.43~N m a warm motor has 45~s until the force goes down. Without power the springs push with 21.8~N when the hand is closed, and friction in motor and gear takes about 5.7~N of it. So count on about 16~N.
+\item \textbf{OLGA Iris:} a short grip is no harder than one for hours. The program cannot see whether one finger touches the part or all three, so it allows only 0.30 to 1.05~N m. With that one arm alone does not bend for good. Without power the springs push with 7.0~N on each finger when the hand is nearly closed, friction takes about 2.1~N of it, and about 5~N stay.
 \end{itemize}
 
 \textit{How far to trust it.} The lever of cam and gear is known well, and the springs come from a catalog. Not sure: the torque for each ampere (two pages of the motor maker do not agree) and the friction. The time limits come from a simple heat model. Nobody has put a hand on a scale yet.
 
-{\footnotesize\color{osoft}\textit{Loaded or changed:} The opening, from closed to fully open. Three cases: a grip for hours, a short grip, and no power. \textit{Settings:} OLGA Link: motor 1.25~N m for hours. For a short grip the control program allows 1.27 to 2.43~N m, by opening. The motor could give 2.43~N m. 7~\% and 0.1~N m are lost by friction. OLGA Rail: motor 1.05~N m for hours. For a short grip the control program allows 1.23 to 2.07~N m, by opening. The motor could give 2.43~N m. 5~\% and 0.136~N m are lost by friction. \textit{Runs:} One calculation for each opening. \textit{Note on the state:} OLGA Link: Calculated again on 26 December with the parts of today, the steel nut included: every number is the same OLGA Rail: After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same. \textit{Date of the data:} 2026-12-25, 2026-12-26. \textit{All numbers:} \cref{tab:grip_over_opening_0,tab:grip_over_opening_1}.}
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The opening, from closed to fully open. Three cases: a grip for hours, a short grip, and no power. \textit{Settings:} OLGA Link: motor 1.25~N m for hours. For a short grip the control program allows 1.27 to 2.43~N m, by opening. The motor could give 2.43~N m. 7~\% and 0.1~N m are lost by friction. OLGA Rail: motor 1.05~N m for hours. For a short grip the control program allows 1.23 to 2.07~N m, by opening. The motor could give 2.43~N m. 5~\% and 0.136~N m are lost by friction. OLGA Iris: motor 1.1~N m for hours. For a short grip the control program allows 0.30 to 1.05~N m, by opening. The motor could give 2.25~N m. 5~\% and 0.119~N m are lost by friction. \textit{Runs:} One calculation for each opening. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:grip_over_opening_0,tab:grip_over_opening_1,tab:grip_over_opening_2}.}

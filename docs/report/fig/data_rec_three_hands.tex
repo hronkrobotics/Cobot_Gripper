@@ -1,0 +1,27 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{119mm}
+\subsection{Which hand grips how hard, and which one is gentle to a thin tube?}\label{rec:three_hands}
+
+\textbf{Answer:} All fingers together, for hours on a part of 80~mm: OLGA Link 97~N, OLGA Rail 160~N, OLGA Iris 81~N. Three fingers bend a thin tube 2.5 times less than two. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_three_hands_hours}\captionof{figure}{All fingers together, for hours: OLGA Link 117~N at 10~mm, 97~N at 80~mm, 70~N at 134~mm. \statefinal}\label{fig:three_hands_hours}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_three_hands_80}\captionof{figure}{Part of 80~mm. For hours. \statefinal}\label{fig:three_hands_80}\end{minipage}
+\par\vspace{6pt}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_thin_tube}\captionof{figure}{The same total force on a thin tube. \statefinal}\label{fig:thin_tube}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+
+\end{minipage}
+\par\vspace{6pt}
+
+Take OLGA Iris for round parts and thin tubes, and one of the other two hands when a grip has to be hard.
+
+For hours each finger of OLGA Iris gives 22, 23, 27 and 37~N on parts of 10, 40, 80 and 120~mm. A finger of OLGA Rail gives 64, 71, 80 and 80~N, one of OLGA Link 59, 54, 48 and 39~N. OLGA Iris has three fingers, so on a part of 80~mm all of them together hold with 81~N, OLGA Link with 97~N and OLGA Rail with 160~N.
+
+Two weak points of OLGA Iris show here. Up to 144~mm it has no stronger short grip: the control program cannot see if one finger touches the part or all three, so it stays below the torque that would bend one arm alone for good. For a short time motor and teeth could give about 51~N on each finger at 80~mm. The program allows 27~N there. And without power it holds least of all: 5~N on each finger when it is almost closed, 11~N at 80~mm. OLGA Rail has 35~N there, OLGA Link 37~N.
+
+A thin tube is the other side. What bends its wall is the largest bending moment, and that sits under each finger. With two fingers it is 0.318 x force of one finger x radius, with three fingers 0.189. Friction carries the part, and friction depends on the force of all fingers together. So at the same hold three fingers bend the wall 2.5 times less. An example: a plastic pipe of 80~mm with a wall of 2~mm, held with 100~N in all over 30~mm of its length. Two fingers load its wall with 32~MPa, three with 13~MPa.
+
+\textit{How far to trust it.} The levers of the fingers are exact geometry. The springs may be 10~\% off, friction and the torque of the motor more, so expect 10 to 20~\% on every force. The two numbers of the ring are textbook mechanics for a thin elastic ring, and three ways of calculating agree. They are not a promise for every part. A thick wall, a bottom or a lid make a part stiffer, a dent or a seam weaker. The numbers compare fingers, not materials. And they say nothing about boxes: a flat side wants a flat pad, and only the other two hands have that.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The size of the part, from closed to fully open. Three cases: a grip for hours, a short grip, and no power. Then a thin ring under two and under three fingers. \textit{Settings:} For hours: the smaller one of what the motor can hold and what the plastic can hold. OLGA Link: 60~N at 0~mm, 50~N at 70~mm, 45~N at 100~mm, 35~N at 134~mm for the plastic round the glued pins. OLGA Rail: 80~N for the printed finger. OLGA Iris: the torque that one blocked finger may get, 16~MPa in the print. Friction helps to hold, so it is not counted there. Short grip: what the control program allows, less friction. No hand can hold more for hours than it can build up this way. Up to 144~mm that is the limit of OLGA Iris, so the table shows the same number twice. Without power: springs less the friction of motor and gear. \textit{Runs:} One calculation for each size. The ring in three ways: formula, sum over waves, 720 straight beams. \textit{Note on the state:} OLGA Iris: After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:three_hands_0,tab:three_hands_1}.}

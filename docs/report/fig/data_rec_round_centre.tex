@@ -1,0 +1,17 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{127mm}
+\subsection{Does the grip pull a round part to the middle of the hand?}\label{rec:round_centre}
+
+\textbf{Answer:} Iris yes, up to 6~mm off (40~mm tube). Link and Rail only in one direction. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_round_centre}\captionof{figure}{Two rows of three squares, seen from above. \statefinal}\label{fig:round_centre}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_round_centre_far}\captionof{figure}{Lines: how far off the tube is after the grip, over how far off it was before. \statefinal}\label{fig:round_centre_far}\end{minipage}
+\par\vspace{6pt}
+
+OLGA Iris centers a 40~mm tube from every side as long as it stands at most 6~mm off the middle. Further off it can jam between two fingers. The hand notices that, because its fingers stop too early or too late for the width of the tube, and can try again. Of the 24 tubes that stood 8~mm off, none fell out of the hand.
+
+The size of the tube and the friction change this limit: it is 2 to 10~mm for tubes from 20 to 100~mm at friction 0.4, 6 to 12~mm at 0.2 and 0 to 2~mm at 0.6. There 0~mm means that even 2~mm off was too much from one of the 24 sides. OLGA Link and OLGA Rail center only in the direction in which they close. Across it the tube stays where it was, up to 12~mm off in this test. Nothing jams there.
+
+\textit{How far to trust it.} The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would center a tube as well. We have not made such jaws, so they are not in this comparison.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} The hand comes down 0 to 12~mm beside the tube, in 24 directions. Tubes of 20 to 100~mm. \textit{Settings:} Friction 0.2, 0.3, 0.4 and 0.6. One grip, or two with the hand turned in between. \textit{Runs:} 10,860 grips. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:round_centre_0,tab:round_centre_1}.}

@@ -1,0 +1,39 @@
+% written by python dev/tools/report.py, do not edit by hand
+\par\Needspace{104mm}
+\subsection{Do the three fingers of OLGA Iris close together?}\label{rec:iris_together}
+
+\textbf{Answer:} The last finger touches 0.4~mm after the first. A held part lies 0.3~mm beside the axis of the hand. \hfill\mbox{}\quad \statefinal
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_last}\captionof{figure}{The last finger touches up to 0.95~mm after the first one. \statefinal}\label{fig:iris_last}\end{minipage}\hspace{.05\textwidth}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_middle}\captionof{figure}{A held round part lies up to 0.59~mm beside the axis. \statefinal}\label{fig:iris_middle}\end{minipage}
+\par\vspace{6pt}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering\includegraphics[width=\linewidth]{data_iris_forces}\captionof{figure}{A part that cannot move feels 40~N from one finger and 19~N from another. \statefinal}\label{fig:iris_forces}\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}\setlength{\parskip}{5pt}\raggedright
+\captionof{table}{What moves the middle of a held part, 80~mm open. One group of errors at a time, 95 of 100 hands are below the number. \statefinal}\label{tab:iris_together_0}
+{\sffamily\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}L{53.0mm}R{6.5mm}R{9.3mm}@{}}
+\toprule
+\textbf{What is a little off} & \textbf{Now, mm} & \textbf{With a gauge, mm}\\
+\midrule
+Arms turned in the play of their ribs & 0.28 & 0.06\\
+Crown pushed or turned on its three noses & 0.26 & 0.20\\
+Motor unit off the middle & 0.25 & 0.17\\
+Fingers and sectors not straight & 0.22 & 0.07\\
+Places of the six bearing seats & 0.21 & 0.10\\
+Air in and around the bearings & 0.18 & 0.13\\
+Teeth of the three sectors not equal & 0.03 & 0.06\\
+\bottomrule\end{tabular}}
+\end{minipage}
+\par\vspace{6pt}
+
+Measure where OLGA Iris really holds a round bar and tell it to the robot, because the three fingers do not touch at exactly the same moment.
+
+At 80~mm the last finger comes 0.4~mm after the first one in a typical hand (half of the hands are better, half are worse). In 8 of 100 hands it is more than our goal of 0.8~mm. A loose round part does not feel it: the fingers push it until all three touch, and then all three press with the same force. It only lies a little beside the axis of the hand, 0.3~mm in a typical hand and 0.6~mm or less in 95 of 100. The robot can learn this distance. But it changes a little with the size of the part, by 0.3~mm in a typical hand.
+
+A part that cannot move, for example a tube in a clamp, gets three different forces. When 30~N per finger are asked for, the strongest finger of a typical hand presses with 40~N and the weakest with 19~N. So let the part or the robot give way while the hand closes.
+
+Most of it comes from the play of the arms in their ribs, from the crown on its noses and from the place of the motor unit. To push every arm outward while you tighten it (\href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/iris/BUILD.md\#step-8-springs}{step 8}) helps a little, 8.5 of 100 hands miss the goal without it and 8.1 with it. A round gauge that stands in the middle of the crown would help much more: fewer than 1 of 1000 hands would miss it, and a part would lie 0.2~mm beside the axis. This gauge is a proposal. It is not in the drawings and not in the guide, and it has a weak point: only friction under one screw holds an arm in the place where the gauge put it, so a hard grip can move it again.
+
+\textit{How far to trust it.} The arms, the crown and the motor unit are counted anywhere inside their play. How a builder really sets them is not known. The bend of the arms comes from our strength calculation, the friction at the part is left out.
+
+{\footnotesize\color{osoft}\textit{Loaded or changed:} Three fingers that close on a round part, once on one that can move and once on one that cannot. \textit{Settings:} Errors of printing, of bought parts and of metal parts, \href{https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/tolerances/PROCESS.md}{each with its source}. Printed parts come from a printer that was tuned with the test coupon. The parts are those of 2 January 2027. \textit{Runs:} 200,000 random hands. \textit{Note on the state:} After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation. \textit{Date of the data:} 2027-01-02. \textit{All numbers:} \cref{tab:iris_together_0,tab:iris_together_1,tab:iris_together_2,tab:iris_together_3}.}
