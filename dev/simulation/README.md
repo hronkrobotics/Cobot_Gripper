@@ -104,7 +104,7 @@ You need Python 3.12. Each folder has its own page with the setup. Start with th
 |---|---|---|
 | Forces, play, heat | `python mechanical/link/calc.py` | seconds |
 | Check the strength program itself | `python dev/simulation/fea/validate.py` | 3 minutes |
-| Strength of every part of Link | `python dev/simulation/fea/olga/link.py` | about one and a half hours, needs 4 GB of memory |
+| Strength of every part of Link | `python dev/simulation/fea/olga/link.py` | about half an hour, needs 5 GB of memory |
 | Strength of every part of Rail | `python dev/simulation/fea/olga/rail.py` | about one hour, needs 4 GB of memory |
 | Strength of every part of Iris | `python dev/simulation/fea/olga/iris.py` | about one and a half hours, needs 5 GB of memory |
 | Play and tolerances of OLGA Iris | `python mechanical/tolerances/iris_drive.py` | 4 minutes, needs 2 GB of memory |
