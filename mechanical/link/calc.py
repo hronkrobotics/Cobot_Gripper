@@ -17,7 +17,7 @@ rad, deg, cos, sin, pi = math.radians, math.degrees, math.cos, math.sin, math.pi
 TIP = P.H_SEAT + 62.0                                # fingertip above the tip pins
 G = arms.geo(R=P.R, a=P.A[0], d=math.hypot(*P.OFF), b=deg(math.atan2(-P.OFF[1], P.OFF[0])), t_pad=P.T_PAD, h=TIP, zp=P.A[1], eye=P.EYE, web=P.H_SEAT)
 OPS = (0, 20, 35, 50, 70, 90, 105, 120, 130, 134)
-GRIP_LONG, GRIP_LONG_WIDE = 70.0, (110.0, 65.0)       # N per finger for hours. By our strict limit the plastic round the glued pins of the outer arms would take only 64 N closed to 38 N at 134 mm (dev/simulation/fea/olga/results/link.md). We keep these values: a crack there should stop, see DESIGN.md
+GRIP_HOURS = (0, 60.0), (70, 50.0), (100, 45.0), (134, 35.0)      # mm, N per finger for hours: our limit for the plastic round the glued pins of the outer arms. fea.link_grip_held_max_{0,70,100,134}_N in dev/simulation/fea/olga/results/numbers_fea_link.json
 GRIP_MAX, GRIP_TO = 100.0, 134.0                     # firmware: highest grip; wider open than this only the spring grips
 C0_695, C0_688 = 400.0, 710.0                        # static load ratings, N. 695 (13 x 5 x 4): McMaster 7804K108, stainless, 400; chrome steel is about 430 in maker catalogues, we take the lower one. 688 (16 x 8 x 5): catalogue value
 S0 = 0.8                                             # static safety for the rare case that one finger carries the whole motor. Bearing makers allow 0.5 for ball bearings that hardly turn
@@ -504,12 +504,14 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
         curve.append([round(f, 2), round(o, 4), round(P.rate(o), 3), round(P.spring_pad(o), 2), round(P.SEAT_Z - P.seat_z(o), 2)])
     t = out['heat_for_ever_Nm']
     wait = max(o for o, v in out['hold_open'][:135] if all(q <= t for p, q in out['hold_open'][:o + 1]))
-    long_N = [[float(o), round(math.floor(min(P.pad_force(o, math.floor(t * 20) / 20), GRIP_LONG, GRIP_LONG_WIDE[1] if o >= GRIP_LONG_WIDE[0] else 1e9) * 10) / 10, 1)] for o in (0, 20, 40, 60, 80, 105, 110, 134)]
-    long_N += [[float(o), round(math.floor(P.spring_pad(o) * 10) / 10, 1)] for o in (136, 140)]
+    ever = math.floor(t * 20) / 20
+    plastic = lambda o: next((n0 + (n1 - n0) * (o - o0) / (o1 - o0) for (o0, n0), (o1, n1) in zip(GRIP_HOURS, GRIP_HOURS[1:]) if o <= o1), GRIP_HOURS[-1][1])
+    long_N = [[float(o), round(math.floor(min(P.pad_force(o, ever), plastic(o)) * 10 + 1e-6) / 10, 1)] for o in (0, 20, 40, 60, 70, 80, 100, 120, 134, 140)]
     d = dict(gripper='link', name='OLGA Link', source='mechanical/link/calc.py', opening=[0.0, 140.0], opening_soft=-P.OVER_USE, curve=curve,
              curve_columns=['motor_deg', 'opening_mm', 'opening_mm_per_rad', 'spring_N', 'tip_drop_mm'],
              park=dict(motor_deg=round(P.PHI + P.PARK * .6, 1), opening_mm=140.0, stays_without_power=True, from_deg=round(P.PHI, 1), to_deg=round(P.PHI + P.PARK, 1)),
-             stops=dict(closed_deg=round(P.PHI_MIN + deg(P.RUBBER / 36.0), 1), open_deg=round(P.PHI_MAX - deg(P.RUBBER / math.hypot(P.roller(P.TH_O)[0], P.roller(P.TH_O)[1] - P.MZ)), 1)), opens_with_positive_motor=True,
+             stops=dict(closed_deg=round(P.PHI_MIN + deg(P.RUBBER / 36.0), 1), open_deg=round(P.PHI_MAX - deg(P.RUBBER / math.hypot(P.roller(P.TH_O)[0], P.roller(P.TH_O)[1] - P.MZ)), 1)), opens_clockwise=False,
+             opens_note='as you look at the turning face of the motor, from the side of the cam. Which way the angle of a real motor counts is another question: its board learns that once, command direction',
              loss=dict(efficiency=P.EFF, drag_Nm=DRAG), torque_limit=[[float(o), round(max(math.floor(v * 100) / 100, .3), 2)] for o, v in out['torque_cap']],
              torque_limit_why=f'closing: protects the metal parts. One finger alone may carry the whole motor, its 695 roller then gets {C0_695 / S0:.0f} N (static rating {C0_695:.0f} N / {S0}). It does not protect the printed parts, see torque_100N_on_one_finger. 0.30 N m is the floor, enough to leave the parking place',
              torque_100N_on_one_finger=[[float(o), round(math.floor(v * 100) / 100, 2)] for o, v in out['torque_one']],
@@ -519,8 +521,8 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
                                  why=f'a wrong command or a lost zero then only squeezes the rubber strips: at most {max(q[2] for q in out["stop_slow"].values()):.1f} N m at the gear and {max(q[1] for q in out["stop_slow"].values()):.0f} N on a roller. With 150 rpm it would be {out["stop_fast_J"]:.2f} J, {out["stop_fast"]["closed"][2]:.0f} N m at the closed end and {out["stop_fast"]["open"][1]:.0f} N on a roller at the open end. The gear may see {GEAR_PEAK:.0f} N m, the roller {C0_695:.0f} N. torque_limit is lower in some places, then that one counts. The way into the parking place stays as it is'),
              torque_limit_opening=[[float(o), round(max(math.floor(v * 100) / 100, .3), 2)] for o, v in out['torque_cap_opening']],
              grip=dict(max_N=GRIP_MAX, motor_grips_up_to_mm=GRIP_TO, why='wider open the cam ramps down to its parking place, there only the springs grip', long_N=long_N,
-                      long_why=f'force one finger may hold for hours, the smallest of three: what the motor can close with at its heat limit of {math.floor(t * 20) / 20:.2f} N m, {GRIP_LONG:.0f} N, and {GRIP_LONG_WIDE[1]:.0f} N from {GRIP_LONG_WIDE[0]:.0f} mm on (plastic creeps). Over our own limit for the plastic round the glued pins of the outer arms: 50 N, or 35 N above 70 mm, would stay inside. Wider than {GRIP_TO:.0f} mm only the springs. A reason to warn, not to let go'),
-             heat=dict(for_ever_Nm=round(math.floor(t * 20) / 20, 2), short_after_Nm=1.0, short=[[2.43, float(out['short_243_s'] or 0)]], why='motor skin 60 C at 25 C room, simple calculated model'),
+                      long_why=f'force one finger may hold for hours, the smaller one of two: what the motor can close with at its heat limit of {ever:.2f} N m, and our limit for the plastic round the glued pins of the outer arms, which creeps (strength calculation). The plastic decides everywhere. On parts wider than about 100 mm the springs alone press harder than that, up to {P.spring_pad(140):.0f} N: with power the motor holds them back when less is asked, without power nothing does. A reason to warn, not to let go'),
+             heat=dict(for_ever_Nm=round(ever, 2), short_after_Nm=1.0, short=[[2.43, float(out['short_243_s'] or 0)]], why='motor skin 60 C at 25 C room, simple calculated model'),
              play_mm=round(out['play_no_springs'][0], 2), play_note='one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is ' + f'{out["play_typical_high"][0]:.2f}',
              stiffness_N_mm=[[float(o), round(50 / t, 0)] for o, t in out['give_rows']], stiffness_note='one fingertip against the motor that holds, printed finger included, calculated for 50 N',
              moving_mass_g=dict(each_finger_side=M_FIN * 1000), motor_inertia_note='AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10', output_inertia_kgm2=round(J_ROT + J_CAM, 6),

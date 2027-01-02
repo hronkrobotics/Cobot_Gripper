@@ -3,13 +3,13 @@
 
 Everything for one OLGA Link. **CAD and design complete, initial prototyping underway.** You can order the bought parts and print now.
 
-[OLGA Rail](OLGA_RAIL.md) · [Board](BOARD.md) · [Tools](TOOLS.md) · [Details](details.md)
+[OLGA Rail](OLGA_RAIL.md) · [OLGA Iris](OLGA_IRIS.md) · [Board](BOARD.md) · [Tools](TOOLS.md) · [Details](details.md)
 
 | Part | You need | You pay (C$) | Buy here | Or here |
 |---|---|---|---|---|
 | **Motor** |  |  |  |  |
 | Motor CubeMars AK45-10, with driver<br>*V3.0 KV75, not the older one* | 1 | 223.55 | [CubeMars](https://www.cubemars.com/product/ak45-10-v3-0-kv75-robotic-actuator.html) | - |
-| Setup adapter RUBIK LINK V3.0 for the motor | 1 | 31.40 | [CubeMars](https://www.cubemars.com/product/rubik-link-v-3-0.html) | - |
+| Setup adapter RUBIK LINK V3.0 for the motor | 1 | 31.40 | [CubeMars](https://www.cubemars.com/product/rubik-link-v-3-0.html) | [RobotShop](https://ca.robotshop.com/products/cubemars-r-link-v30-usb-to-serial-module-for-ak30-series) |
 | **Metal parts**: order these last, when the [printed trial](../mechanical/ORDER_METAL.md) fits |  |  |  |  |
 | Robot Plate | 1 | 50.19 | [JLCCNC](https://jlccnc.com/cnc-machining-quote) | - |
 | Cam Disc<br>*The very last one, after the printed cam runs freely* | 1 | 114.71 | [JLCCNC](https://jlccnc.com/cnc-machining-quote) | - |
@@ -23,7 +23,7 @@ Everything for one OLGA Link. **CAD and design complete, initial prototyping und
 | Compression spring, 24.8 mm wide, 101.6 mm long (pack of 6) | 2 | 17.65 | [McMaster-Carr](https://www.mcmaster.com/9657K517/) | - |
 | **Screws and pins** |  |  |  |  |
 | M2.5 x 5 countersunk hex socket screw (pack of 25) | 2 | 10.73 | [McMaster-Carr](https://www.mcmaster.com/91294A012/) | [AliExpress](https://www.aliexpress.com/item/1005008828481165.html) |
-| M2.5 x 8 countersunk hex socket screw (pack of 25)<br>*Wait until you have measured the motor threads* | 6 | 11.54 | [McMaster-Carr](https://www.mcmaster.com/91294A035/) | [AliExpress](https://www.aliexpress.com/item/1005008828481165.html) |
+| M2.5 x 8 countersunk hex socket screw (pack of 25) | 6 | 11.54 | [McMaster-Carr](https://www.mcmaster.com/91294A035/) | [AliExpress](https://www.aliexpress.com/item/1005008828481165.html) |
 | M3 x 8 countersunk hex socket screw (pack of 100) | 5 | 8.35 | [McMaster-Carr](https://www.mcmaster.com/91294A128/) | [AliExpress](https://www.aliexpress.com/item/32800975883.html) |
 | M3 x 50 countersunk hex socket screw (pack of 50) | 2 | 11.36 | [McMaster-Carr](https://www.mcmaster.com/92125A151/) | [AliExpress](https://www.aliexpress.com/item/32800975883.html) |
 | M4 x 10 countersunk hex socket screw (pack of 100) | 10 | 9.15 | [McMaster-Carr](https://www.mcmaster.com/91294A190/) | [AliExpress](https://www.aliexpress.com/item/32800975883.html) |
@@ -49,14 +49,14 @@ Everything for one OLGA Link. **CAD and design complete, initial prototyping und
 | Rubber strip, 1.6 mm thick, self adhesive | 1 | 6.38 | [McMaster-Carr](https://www.mcmaster.com/1376N13-1376N134/) | [AliExpress](https://www.aliexpress.com/item/1005012029599439.html) |
 | Cable tie 2.5 x 99 mm, some are spares | 7 | 3.11 | [DigiKey](https://www.digikey.ca/en/products/detail/panduit-corp/PLT1M-C0/280053) | [AliExpress](https://www.aliexpress.com/item/1005005773451345.html) |
 | **Board and cables** |  |  |  |  |
-| [Parts for the board](BOARD.md) | 1 | 76.19 | [the list](BOARD.md) | - |
-| Robot cable, M8 8-pin, female, right angle, 1 m<br>*Newer UR arms need the [male cable](https://www.digikey.ca/en/products/detail/same-sky-formerly-cui-devices/CDM817-08A-01MRA-2M-67/16682111) instead* | 1 | 23.76 | [DigiKey](https://www.digikey.ca/en/products/detail/same-sky-formerly-cui-devices/CDM818-08A-01FRA-1M-67/16682042) | [AliExpress](https://www.aliexpress.com/item/1005012086710458.html) |
+| [Parts for the board](BOARD.md) | 1 | 76.46 | [the list](BOARD.md) | - |
+| Robot cable, M8 8-pin, female, right angle, 1 m<br>*Robot plug with holes (newer UR arms): the [male cable](https://www.digikey.ca/en/products/detail/same-sky-formerly-cui-devices/CDM817-08A-01MRA-2M-67/16682111)* | 1 | 23.76 | [DigiKey](https://www.digikey.ca/en/products/detail/same-sky-formerly-cui-devices/CDM818-08A-01FRA-1M-67/16682042) | [AliExpress](https://www.aliexpress.com/item/1005012086710458.html) |
 | Motor plug XT30(2+2), female, bare | 1 | 2.89 | [AliExpress](https://www.aliexpress.com/item/1005008255764206.html) | [AliExpress](https://www.aliexpress.com/item/1005010748177365.html) |
 | **Filament for the [printed parts](../mechanical/PRINT.md)** |  |  |  |  |
 | PET-CF, 1.75 mm (1 kg spool) | 570 g | 65.00 | [NorthPrint3D](https://northprint3d.ca/product/pet-cf-1-75mm-filament-1kg/) | [AliExpress](https://www.aliexpress.com/item/1005013522526681.html) |
 | TPU, 1.75 mm, black (1 kg spool) | 12 g | 48.09 | [DigiKey](https://www.digikey.ca/en/products/detail/creality-3d/CR-TPU-BLACK-1KG/25021675) | [AliExpress](https://www.aliexpress.com/item/1005003408692506.html) |
 | **Delivery** |  |  |  |  |
 | From JLCMC, JLCCNC and CubeMars |  | 76.97 | - | - |
-| **Total** |  | **1,121.28** |  |  |
+| **Total** |  | **1,121.55** |  |  |
 
 Metal prices are estimates, tax and some delivery come on top. Prices were read on 25 December 2026.

@@ -540,6 +540,12 @@ def picture(path, title, B, r, bad):
     win.Finalize()
 
 
+def file_start(out):
+    """first words in the file names of the plates: link, link_bench, link_coupon. Without them the folder of a builder has eight files called plate_1"""
+    w = [q for q in os.path.abspath(out).replace('\\', '/').split('/mechanical/')[-1].split('/') if q != 'print']
+    return '_'.join(w[1:] + ['coupon'] if w[0] == 'print_coupon' else w)
+
+
 def plate_picture(path, plates):
     import matplotlib
     matplotlib.use('Agg')
@@ -977,7 +983,7 @@ def plates_job(A, items, missing, out, printers):
             c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
             th.append((it['part'], it['B'].v @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + np.array([x, y, 0]), it['B'].t, own_settings(it)))
         try:
-            p['minutes'], p['grams'] = slicer(th, p['mat'], p['nozzle'], f"{out}/plates/plate_{k}_{MATNAME[p['mat']].replace(' ', '_')}_{p['nozzle']}.3mf")
+            p['minutes'], p['grams'] = slicer(th, p['mat'], p['nozzle'], f"{out}/plates/{file_start(out)}_plate_{k}_{MATNAME[p['mat']].replace(' ', '_')}_{p['nozzle']}.3mf")
         except RuntimeError as e:
             print(f'   plate {k}: {e}\n   plate {k}: no 3MF, time and grams are the sum of its parts')
             p['minutes'], p['grams'] = p['load'], sum(i['grams'] for i in p['items'])

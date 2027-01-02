@@ -1,6 +1,6 @@
 # Optional parts
 
-Nothing here is needed for a first hand. All parts fit OLGA Link and OLGA Rail alike.
+Nothing here is needed for a first hand. All parts fit OLGA Link and OLGA Rail. OLGA Iris takes only the [adapter for UR20 and UR30](#adapter-for-ur20-and-ur30): its fingers are different, and its wide body stands where the camera bracket goes.
 
 > **Status: CAD and design complete, initial prototyping underway.** Print times come from the slicer, strengths and views are calculated, prices are from December 2026.
 
@@ -44,7 +44,7 @@ All fingers sit in the same groove and hold with one M5 x 16 screw and a washer,
 
 | Finger | Plastic | Grip force it can take | Good for | Not for |
 |---|---|---|---|---|
-| Hard Finger 62 with TPU Pad 62 | PET-CF | 100 N for a short time, 80 N for long | the standard, comes with both hands | |
+| Hard Finger 62 with TPU Pad 62 | PET-CF | 100 N for a short time, 80 N for long | the standard, comes with OLGA Link and OLGA Rail | |
 | Hard Finger 80 with TPU Pad 80 | PET-CF | the same | deep boxes | heavy side loads: the longer lever loads the foot more |
 | Soft Finger 62 in its Finger Shell | PEBA 90A, foot of PET-CF | 30 N, at most 40 N | soft, round or fragile parts, best up to 40 mm wide, 60 mm at most | bars over 60 mm, flat plates, heavy parts |
 

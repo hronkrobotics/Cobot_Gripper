@@ -14,7 +14,7 @@ The rail gripper of the OLGA family (Open Low-cost Gripper for Arms). Two jaws s
 
 - **Gear and racks.** The motor stands upright in the stem, in line with the wrist. A gear with 24 teeth sits on it. Two hardened racks touch the gear on both sides. When the motor turns 334 degrees, both jaws move out 70 mm, 140 mm in all.
 - **Rails.** Each jaw hangs on two ball bearing blocks on its own steel rail (MGN9, 150 long). The rails are screwed straight to the inside of the body. No bent plate, no second frame.
-- **Springs.** Two springs, one inside the other, pull each jaw closed. When the power is lost, the hand still holds with about 22 N closed and 55 N open.
+- **Springs.** Two springs, one inside the other, pull each jaw closed. They press with 22 N closed and 55 N open. When the power is lost, friction in motor and gear takes about 6 N of that away.
 - **Two equal halves.** The front half with the right jaw and the rear half with the left jaw are the same thing turned by half a turn. So there is only one kind of jaw, nose, rack, rail and spring. Each half can be tested on the bench before you join them.
 - **Body.** Two printed shells carry everything. There is no metal frame inside. The motor plate ties them together in the middle, four dowels take the side force, four long screws hold the halves together. The motor plate is held by four screws in steel nuts, the nuts sit in slots of the shells.
 - **Deck.** A thin black plate closes the channel between the two lips. It keeps most chips off the gears. It slides in from the side and clicks, no screw. It is only a cover: 4 N in its middle already bring it down to the springs, so do not press on it. Ribs under it are not possible, the noses pass there.
@@ -27,7 +27,7 @@ The rail gripper of the OLGA family (Open Low-cost Gripper for Arms). Two jaws s
 | Opening | 0 to 140 mm, straight |
 | Grip for hours | 62 N closed, 80 N from 80 mm on. The motor could hold 95 N wide open (1.05 N m, motor plate about 60 °C), the printed finger may see 80 N |
 | Grip for a short time | <!--=rail.grip_short_low_N-->96<!--/--> to <!--=rail.grip_short_high_N-->97<!--/--> N at each pad, with friction counted against us, and never above 100 N. The printed fingers and the firmware stop there. The drive alone could press 116 N closed to 150 N open (2.43 N m, 45 seconds on a warm motor) |
-| Grip without power | 22 N closed, 38 N half open, 55 N open |
+| Grip without power | 16 N closed, 33 N half open, 50 N open. Friction is counted, the springs alone press about 6 N harder |
 | Mass with fingers, board, plug and cable | 1.40 kg (the first goal was 1.25) |
 | Width closed, open | 160 mm, 212 mm |
 | Depth | 72 mm |
@@ -49,9 +49,9 @@ All numbers of the drive, and how they were found: `calc.py`, `motion.json`.
 - **Robot power still there, but the motor driver stops:** nothing brakes. An open hand snaps shut in about 0.25 s with 0.3 m/s per finger. So the firmware never switches the motor off with an open hand.
 - **More than 2.43 N m only when both fingers touch.** 4.4 N m on one finger alone leaves only 1.1 against yield in the metal jaw, 2.43 N m leave 1.7.
 - **The printed fingers** keep a factor of 2 up to 100 N for a short time and 80 N for a long time (`common/FINGERS.md`). The motor can do more: 150 N short, 95 N for ever with a wide open hand. At 150 N the finger sees 12 of the 16 MPa we allow. One finger alone reaches 16 MPa at about 208 N. When only one finger is blocked it gets the motor and **both** springs: the spring of the free jaw pushes on it through the gear. So the firmware uses `torque_limit_one_printed_finger` in `motion.json`: 2.07 N m closed, 1.23 wide open. A normal grip of 100 N with both fingers needs only 2.01 and 1.17 N m, so this limit can always be on.
-- **Holding for hours:** 62 N closed, 71 at 40 mm, 80 from about 80 mm on (`grip` in `motion.json`). Below that the heat of the motor is the limit, above it the printed finger. The body allows it at every opening: the springs load the end walls to about 85 % of our limit for hours when the hand is wide open. The firmware warns, it never lets go by itself.
+- **Holding for hours:** 62 N closed, 71 at 40 mm, 80 from about 80 mm on (`grip` in `motion.json`). Below that the heat of the motor is the limit, above it the printed finger. In the body only the springs count: they pull on the two closed end walls all the time. Up to an opening of about 135 mm these walls are inside our limit for hours. Wide open they are 3 % over it, with any grip. The firmware warns, it never lets go by itself.
 - **Sideways:** set the lowest force limit that the robot offers, see [SAFETY.md](../../SAFETY.md#on-the-robot). It can still be too high, and 150 N can pull out an insert or bend a shell for good. Our own limit for the plastic is reached at about 65 N on one fingertip, at the lower round corner of the side window.
-- **Slow near the ends.** In the last 5 mm before both ends the motor may turn with 30 rpm and 2.4 N m at most, homing with 10 rpm (`near_the_stops` in `motion.json`). A full speed hit gives 680 N and can crack the wall behind both stops, so this slow zone in the firmware is a part of the design. With it the open stop gets about 160 N. The closed stop gets up to 280 N, because the springs push too, but only from a jaw without fingers: with fingers the pads meet first. The wall there is inside our limit up to about 235 N. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. If you write your own program for a hand without fingers, give it 1.8 N m at most near the closed stop, better 1.5.
+- **Slow near the ends.** In the last 5 mm before both ends the motor may turn with 30 rpm and 2.4 N m at most, homing with 10 rpm (`near_the_stops` in `motion.json`). A full speed hit gives 680 N and can crack the wall behind both stops, so this slow zone in the firmware is a part of the design. With it the open stop gets about 160 N. The closed stop gets up to 280 N, because the springs push too, but only from a jaw without fingers: with fingers the pads meet first. The wall there is inside our limit up to about 225 N. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. If you write your own program for a hand without fingers, give it 1.5 N m at most near the closed stop.
 
 ## Strength of the body
 
@@ -61,25 +61,21 @@ The table shows the highest value more than 1 mm away from sharp edges, at the w
 
 | Load | Highest stress along the layers, MPa | across | Limit | |
 |---|---|---|---|---|
-| Springs alone for ever, wide open | 8.2 | 4.2 | 10 / 5 | ok, little to spare |
-| 100 N grip, closed, half open and open | 8.2 | 4.2 | 16 / 8 | ok, nearly all of it comes from the springs |
-| 95 N grip for ever | 8.2 | 4.2 | 10 / 5 | ok, the same |
-| 50 N sideways on one fingertip | 10.5 | 6.0 | 16 / 8 | ok |
-| 100 N grip and 50 N sideways | 10.6 | 6.8 | 16 / 8 | ok |
-| 100 N sideways on one fingertip | 20.5 | 12.0 | 16 / 8 | across: 1.5 times our limit |
-| 100 N sideways, round the side screws of the foot | 6.3 | 5.4 | 16 / 8 | ok |
+| Springs alone for hours, wide open | 8.7 | 5.1 | 10 / 5 | across: 3 % over our limit. Inside it up to about 135 mm |
+| 70 N grip for hours, wide open | 8.6 | 5.1 | 10 / 5 | the same, it comes from the springs |
+| 100 N grip for a short time | 8.5 | 5.1 | 16 / 8 | ok |
+| 50 N sideways on one fingertip | 9.8 | 6.1 | 16 / 8 | ok |
+| The same with the 80 mm finger | 11.2 | 7.1 | 16 / 8 | ok |
+| 100 N sideways on one fingertip | 19.1 | 12.1 | 16 / 8 | across: 1.5 times our limit |
 | A tight side screw pulls the foot onto the robot plate | 22.7 | 11.1 | 16 / 8 | along: 1.4 times our limit |
-| Open stop, slow zone: 158 N | 9.1 | 6.7 | 16 / 8 | ok |
-| Open stop, 7 N m of the motor: 222 N | 12.8 | 9.4 | 16 / 8 | across: 1.2 times our limit |
-| Open stop, full speed: 678 N | 39.2 | 28.9 | 16 / 8 | across: 3.6 times our limit |
-| Closed stop, slow zone, no fingers: 280 N | 19.1 | 9.5 | 16 / 8 | 1.2 times our limit |
-| Closed stop, 7 N m of the motor: 299 N | 20.6 | 10.3 | 16 / 8 | 1.3 times our limit |
-| Closed stop, full speed: 680 N | 51.1 | 25.4 | 16 / 8 | 3.2 times our limit, above yield |
+| Closed stop, slow zone, no fingers: 280 N | 20.1 | 9.2 | 16 / 8 | along: 1.3 times our limit |
+| Closed stop, 7 N m of the motor: 299 N | 21.7 | 10.0 | 16 / 8 | along: 1.4 times our limit |
+| Full speed into a stop: 680 N closed, 678 N open | 53.0 | 27.8 | 16 / 8 | more than 3 times our limit, above yield |
 | 50 N with a thumb on the edge of the lip | 9.2 | 7.8 | 16 / 8 | ok, just |
 
 **Where it is highest.** Push from the side: the lower round corner of the side window. Grip: the closed end wall, where the springs pull. Motor against the open stops: the end wall behind the stop, below the window. This wall is 2.4 thick at the lower edge of the stop and 3.5 at its upper edge, measured on the CAD. Springs and closed stops: the closed end wall, at the end of the slot for the deck. This wall is 2.2 thicker now above the racks. Thumb: the edge of the lip in the middle of the hand.
 
-**What this means.** Grip, 50 N from the side and both together stay inside our limits. So does a thumb with 50 N on the lip. A jaw without fingers that runs into the closed stop with the full 2.4 N m is a fifth over, that is half of yield. A tight side screw at the foot is 1.4 times over, a little more than half of yield. Three loads are well over: 100 N from the side on one fingertip, 7 N m held against an end stop, and a hit on a stop at full speed. The plastic does not have to break then, but nobody has tested it. So the firmware goes slow and with 2.4 N m at most near both ends, see [Safety](#safety). Look at both end walls after a hard hit. If a print was not dry and hot enough, this is where it opens.
+**What this means.** A grip of 100 N and 50 N from the side stay inside our limits for a short time. So does a thumb with 50 N on the lip. The pull of the springs is different, because it never stops: do not hold a part wider than about 135 mm for days, and do not let the hand wait wide open. A jaw without fingers that runs into the closed stop with the full 2.4 N m is a quarter over, that is half of yield. The open stop gets 158 N there and is fine. A tight side screw at the foot is 1.4 times over, a little more than half of yield. Three loads are well over: 100 N from the side on one fingertip, 7 N m held against an end stop, and a hit on a stop at full speed. The plastic does not have to break then, but nobody has tested it. So the firmware goes slow and with 2.4 N m at most near both ends, see [Safety](#safety). Look at both end walls after a hard hit. If a print was not dry and hot enough, this is where it opens.
 
 **How far the body gives way:** 50 N sideways at a fingertip move the fingertip 0.69 mm wide open and 0.61 half open or closed, only from the body. Jaw, blocks and finger add 0.41. A glued seam between the halves would take about 8 % off the part of the body. The foot rocks on its plate, the head turns against the stem, the wall behind the rail bends, each about one third. A hand that must be stiffer needs a deeper body, not more screws.
 
@@ -107,6 +103,10 @@ One shim ring 3 x 6 x 0.1 lies on each block screw between jaw and block. Start 
 5. Always change all eight screws of a jaw, never single ones.
 
 The motor plate has 0.3 mm of play round its four screws. Leave them one turn loose, open and close the hand five times, then tighten with 0.3 N m: the gear finds the middle between the two racks by itself. Without springs you do this by hand. With springs in, use two loops of string and have the board plugged into the motor lead, see step 9. The four washers and the nuts must be in place, a screw without washer touches the end of its hole.
+
+## All parts
+
+![Every part with its name, pulled apart](../../docs/img/rail_parts.jpg)
 
 ## Parts to print
 
@@ -151,7 +151,7 @@ Drawings and STEP files: `python cadkit/drawing.py rail` writes `drawings/`. Rea
 
 - **Jaw:** it needs four set-ups on the milling machine, that is most of its price. Four pieces cost much less each than two, so ask for both. The long pocket between the blocks only saves weight, it is milled in the same set-up as the countersinks.
 - **Hub:** the stem is 11.965 +/-0.02 so that the gear slides on with room for the glue. Its lower boss is 14.94: measure the round recess in the disc of your motor first.
-- **Robot Plate:** no coating, the threads and the pin hole stay true. Both hands use the same drawing.
+- **Robot Plate:** no coating, the threads and the pin hole stay true. All hands use the same drawing.
 - **Motor Plate:** measure before you order how deep the thread in the outer ring of your motor is. The maker model shows 3 mm of clear hole and then only about 2 mm of thread. The three M2.5 x 8 get about 1.6 mm of it, so tighten them with 0.25 N m only. The small round notch in one long edge shows where the motor plug goes. One hole of 2.5 is a spare for a brake resistor.
 
 ## Parts to buy
@@ -309,7 +309,7 @@ One calm shape from the 80 mm foot to the 160 mm head. Keep these numbers when y
 | `params.py`, `parts_drive.py`, `bought_rail.py`, `calc.py`, `fem_jaw.py` | drive, jaws and springs |
 | `params_body.py`, `parts_body.py`, `fem_body.py`, `fem_local.py`, `make_step_body.py` | body, and quick looks at its strength while drawing. The final strength is in `dev/simulation/fea/olga/rail.py` |
 | `tools.py`, `bench/` | the three printed bench tools |
-| `steps.json`, `build_it.json`, `guide/`, `BUILD.md` | build steps, pictures and the building guide made from them |
+| `steps.json`, `guide/`, `BUILD.md` | build steps, pictures and the building guide made from them |
 | `drawings/`, `shots/` | workshop drawings, pictures |
 
 Check everything: `python ../cadkit/asm.py rail check`, `python ../cadkit/printing.py rail check`.

@@ -7,7 +7,7 @@ A low-cost two-finger parallel gripper for the Dobot CR3 and UR arms with the IS
 One NEMA 17 stepper turns a Tr8x2 lead screw. The nut carries a double rack, and the rack turns two sector gears that are part of the driver links. Each finger hangs on a parallelogram (driver link + follower link), so the pads stay parallel. A magnetic encoder on the end of the screw closes the loop. The screw is self-locking, so the grip holds with the motor off.
 
 ## Frame
-Origin at the centre of the robot flange face. +Z to the fingertips, X = opening direction, +Y = front (camera), -Y = back (electronics box).
+Origin at the center of the robot flange face. +Z to the fingertips, X = opening direction, +Y = front (camera), -Y = back (electronics box).
 
 ## Main numbers
 | Item | Value |
@@ -25,11 +25,11 @@ Origin at the centre of the robot flange face. +Z to the fingertips, X = opening
 | Screw thrust limit | 342 N (608 bearing, 0.25 C0) |
 
 ## Finger interface
-Seat plane faces +Z. One M5 x 16 screw along Z into an M5 insert, axis 13.86 mm behind the pad plane, on the finger centre line. A cross key 6 mm wide x 2 mm high along Y at 30 mm behind the pad plane stops the finger turning. Finger foot is 8.5 mm thick under the screw head and up to 36 mm long (X), 27 mm wide (Y). Clear height for a 4 mm hex key above the screw.
+Seat plane faces +Z. One M5 x 16 screw along Z into an M5 insert, axis 13.86 mm behind the pad plane, on the finger center line. A cross key 6 mm wide x 2 mm high along Y at 30 mm behind the pad plane stops the finger turning. Finger foot is 8.5 mm thick under the screw head and up to 36 mm long (X), 27 mm wide (Y). Clear height for a 4 mm hex key above the screw.
 
 ## Electronics box
 * Sits on the back cheek at y = -26.5 to -54.7, z = 11 to 66, x = -37.5 to 37.5. Comes off with 2 screws.
-* Board 70 x 50 x 1.6 mm, four M2 holes on 66.0 x 46.4 mm centres.
+* Board 70 x 50 x 1.6 mm, four M2 holes on 66.0 x 46.4 mm centers.
 * Board frame, looking at the component side: x to the right (= -X of the gripper), y up (= +Z). Board origin at its lower left corner.
 * Component side faces the gripper. Tallest part above the board: 20 mm. Solder side has 3.5 mm.
 * XIAO at the right edge with its USB-C facing right, through a window in the box wall. Status LED at the right edge.
@@ -58,13 +58,13 @@ StepStick 2 x 8, rows 12.70 mm apart. Default DRV8825. A4988 and TMC2209 (BTT V1
 
 ## Power
 24 V from the robot tool port. Order: connector, PTC fuse, series Schottky (SB340), TVS (P6KE33A), 220 uF 50 V at the driver. 24 to 5 V with a SIP-3 converter (Traco TSR 1-2450 or same pinout), then a 1N5819 to the XIAO 5V pin. Keep average current at or below 0.6 A.
-Red in the robot cable is GND and grey is +24 V. Wire by pin number.
+Red in the robot cable is GND and gray is +24 V. Wire by pin number.
 
 ## Motor and control
 * 200 step motor, 40 mm class, 1.5 to 2 A phase, 0.35 N m or more. Current limit 1.2 A peak to start.
 * AS5600 at 0x36 on I2C, one screw turn = 4096 counts = 2 mm of rack.
 * No motion at boot. Homing only on an activation command, by opening to the hard stop.
-* Same Modbus registers as the common 2F grippers (id 9, 115200 8N1), so existing robot drivers work. Extra registers for diagnostics sit elsewhere.
+* Same Modbus registers as common two-finger grippers with Modbus RTU (id 9, 115200 8N1), so existing robot drivers work. Extra registers for diagnostics sit elsewhere.
 * Lost comms or power: hold, never open.
 
 ## Repo folders and who writes them

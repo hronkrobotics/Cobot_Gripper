@@ -681,7 +681,7 @@
   ],
   "drawing": "https://www.mcmaster.com/98380A149/",
   "notes": [
-   "ISO 9409-1 pin of the robot plate, both hands.",
+   "ISO 9409-1 pin of the robot plate, all three hands.",
    "2-D PDF on the product page.",
    "One pin is enough, so we buy the single one, not the pack of 25 (91595A440).",
    "One per gripper. In 6 H7 the pin is between 0.006 loose and 0.015 tight."
@@ -1190,6 +1190,191 @@
   "qty_note": "CAD counts 4 pads; buy 1 strip"
  },
  {
+  "cad": "spring_low, spring_up",
+  "id": "SP32",
+  "group": "small_parts",
+  "name": "Torsion spring 24.6 x 1.93, 8.2 coils",
+  "spec": "outside 24.64, wire 1.93 (0.076 in), 8.2 coils, wound to the right, free angle 72 degrees, legs 19 mm, music wire",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: one round each pivot, closes the hand when the power is off",
+  "first": {
+   "supplier": "Acxess Spring",
+   "part_number": "PT076-970-8200-MW-RH-0750-N-IN",
+   "description": "music wire, plain",
+   "option": null,
+   "link": "https://www.acxesspring.com/pt076-970-8200-mw-rh-0750-n-in.html",
+   "price": 2.87,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "In stock, ships today",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "second": null,
+  "other": [],
+  "drawing": "https://www.acxesspring.com/pt076-970-8200-mw-rh-0750-n-in.html",
+  "notes": [
+   "Drawn in the CAD as two parts, spring_low and spring_up, because its legs turn against each other. It is one spring.",
+   "Looked at and not taken: McMaster 9271K581. Wound up it is only 16.25 mm wide inside, the sleeve of the sector has 16.8."
+  ]
+ },
+ {
+  "cad": "b6805",
+  "id": "SP33",
+  "group": "small_parts",
+  "name": "Ball bearing 6805-2RS, 25 x 37 x 7",
+  "spec": "deep groove, rubber seals on both sides",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: the three big bearings in the crown",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "5972K158",
+   "description": "6805-2RS, each",
+   "option": null,
+   "link": "https://www.mcmaster.com/5972K158/",
+   "price": 12.47,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "not noted",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "second": {
+   "supplier": "Bearings Canada",
+   "part_number": "6805-2RS (kit962)",
+   "description": "6805-2RS, chrome steel, radial play C0",
+   "option": null,
+   "link": "https://bearingscanada.com/products/6805-2rs-sealed-bearing-25x37x7",
+   "price": 14.79,
+   "currency": "CAD",
+   "pack": 1,
+   "stock_text": "not noted",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": ""
+ },
+ {
+  "cad": "b6802",
+  "id": "SP34",
+  "group": "small_parts",
+  "name": "Ball bearing 6802-2RS, 15 x 24 x 5",
+  "spec": "deep groove, rubber seals on both sides",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: the three small bearings in the body",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "5972K277",
+   "description": "6802-2RS, each",
+   "option": null,
+   "link": "https://www.mcmaster.com/5972K277/",
+   "price": 8.57,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "not noted",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "second": {
+   "supplier": "Bearings Canada",
+   "part_number": "6802-2RS",
+   "description": "6802-2RS, chrome steel",
+   "option": null,
+   "link": "https://bearingscanada.com/products/6802-2rs-sealed-bearing-15x24x5",
+   "price": 11.41,
+   "currency": "CAD",
+   "pack": 1,
+   "stock_text": "not noted",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "other": [
+   {
+    "supplier": "Bearings Canada",
+    "part_number": "Kit6993",
+    "description": "6802-2RS, pack of 10",
+    "option": null,
+    "link": "https://bearingscanada.com/products/10-sealed-bearing-6802-2rs-15x24x5",
+    "price": 57.09,
+    "currency": "CAD",
+    "pack": 10,
+    "stock_text": "not noted",
+    "shipping_text": "shown only at checkout",
+    "date": "2027-01-02",
+    "seen": true,
+    "checked": "page read on 2027-01-02"
+   }
+  ],
+  "drawing": null,
+  "notes": ""
+ },
+ {
+  "cad": "wave_washer_24",
+  "id": "SP35",
+  "group": "small_parts",
+  "name": "Wave washer for a 24 mm bearing",
+  "spec": "works in a 24 mm hole, 3.56 high when loose, 66.7 N at 1.57, wire 0.3 thick",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: under each small bearing, takes the play out of the pivot",
+  "first": {
+   "supplier": "Smalley",
+   "part_number": "SSB-0095",
+   "description": "carbon steel, single turn, overlap type",
+   "option": null,
+   "link": "https://store.smalley.com/ssb-0095.html",
+   "price": 4.0,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": false,
+   "checked": "page read on 2027-01-02. The shop shows the price only in the cart, so the PRICE IS A GUESS",
+   "price_kind": "guess, the shop shows the price only in the cart",
+   "price_low": 2.0,
+   "price_likely": 4.0,
+   "price_high": 8.0
+  },
+  "second": {
+   "supplier": "McMaster-Carr",
+   "part_number": "9714K17",
+   "description": "for a 24 mm bearing, 1.70 high when loose, pack of 10",
+   "option": null,
+   "link": "https://www.mcmaster.com/9714K17/",
+   "price": 14.41,
+   "currency": "USD",
+   "pack": 10,
+   "stock_text": "not noted",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "other": [],
+  "drawing": "https://www.smalley.com/wave-spring/ssb-0095",
+  "notes": "The hand leaves 1.2 to 2.0 mm for it (calculated, mechanical/tolerances/iris_fits.md). The washer of McMaster is only 1.70 mm high when it is free, 16 of 100 pivots would get no spring force."
+ },
+ {
   "cad": "",
   "id": "SP17",
   "group": "small_parts",
@@ -1198,7 +1383,7 @@
   "unit": "tube",
   "status": "required",
   "owner_has": false,
-  "use": "Link: cam groove and rollers. Rail: racks and pinion, MGN9 rails",
+  "use": "Link: cam groove and rollers. Rail: racks and pinion, MGN9 rails. Iris: teeth of gear and sectors",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "1378K37",
@@ -1333,7 +1518,7 @@
   "unit": "bottle",
   "status": "required",
   "owner_has": false,
-  "use": "Rail: pinion on the hub. Link: pins 8 x 12 and 5 x 10 in the lever plates. One bottle does both hands",
+  "use": "Rail: pinion on the hub. Link: pins 8 x 12 and 5 x 10 in the lever plates. Iris: gear on the hub. One bottle does all three hands",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "91458A433",
@@ -1384,7 +1569,7 @@
   "unit": "pack",
   "status": "required",
   "owner_has": false,
-  "use": "Link: bearings 688 and 695, pins and M4 sleeves in printed seats. Rail: the four metal strips in the foot",
+  "use": "Link: bearings 688 and 695, pins and M4 sleeves in printed seats. Rail: the four metal strips in the foot. Iris: the metal strips, the three big bearings and the steel cores of the fingers",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "1813A221",
@@ -1503,7 +1688,8 @@
    "The design list of the Link names super glue. Any fresh tube you have will do."
   ],
   "qty_link": 1,
-  "qty_rail": 1
+  "qty_rail": 1,
+  "qty_iris": 0
  },
  {
   "cad": "",
@@ -1514,7 +1700,7 @@
   "unit": "bottle",
   "status": "required",
   "owner_has": false,
-  "use": "Screws in metal (M2.5, M3, M4, M5)",
+  "use": "Screws in metal (M2.5, M3, M4, M5). Iris: also its nine M6 x 12",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "91458A115",
@@ -1564,7 +1750,7 @@
   ],
   "drawing": "https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf",
   "notes": [
-   "Take the bottle. The guides use this glue on three or more different days, and a capsule can not be kept after it is opened. One bottle does both grippers.",
+   "Take the bottle. The guides use this glue on three or more different days, and a capsule can not be kept after it is opened. One bottle does all three grippers.",
    "Do not let it touch printed parts, it can crack some plastics.",
    "DigiKey has no Loctite 243. It lists 3M TL43 only as a marketplace item, at least 10 bottles for US$224.80: not useful."
   ],
@@ -1793,7 +1979,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Force Block of the tests: holds its board on the table",
+  "use": "Tube test T25: holds the lower boards on the table",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005012969631249",
@@ -1826,7 +2012,7 @@
   },
   "other": [],
   "drawing": null,
-  "notes": "Two pieces. Table and board together must be under 75 mm thick.",
+  "notes": "Two pieces, only for the tube test. The Force Block stands loose on two round pencils. Table and board together must be under 75 mm thick.",
   "qty_link": 2,
   "qty_rail": 2
  },
@@ -1920,6 +2106,7 @@
   "drawing": null,
   "notes": "Only with the Strap Shelf, so it is not in the sum of the camera set. The slots of the shelf are 22 x 4.4 mm: 20 mm and 3/4 in go through, 1 in does not. DigiKey has only straps of 150 mm, too short.",
   "qty_link": 2,
-  "qty_rail": 2
+  "qty_rail": 2,
+  "qty_iris": 0
  }
 ]

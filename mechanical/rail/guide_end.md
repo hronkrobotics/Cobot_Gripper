@@ -12,7 +12,7 @@ To open the hand, lay a loop of string round each finger, close to the body, and
 - [ ] The two pads meet over their full length.
 - [ ] No wire touches a spring, a rack or a jaw.
 - [ ] The robot cable stays where it is when you pull with 50 N.
-- [ ] Every screw is tight and has a line of paint across head and part. Later you see at once if one has turned.
+- [ ] Every screw is tight. Paint a line across head and part, so you see later if one has turned.
 
 <!-- source: 3 mm and 50 N: dev/tests/protocols/1_before_power.md, T01 B2 and B8 -->
 
@@ -22,9 +22,11 @@ Do not change the order. Each line makes the next one less dangerous. Every test
 
 | When | Test |
 |---|---|
-| Before step 1 | [Motor alone, T02](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) and [board alone, T05](../../dev/tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A to F |
+| Before step 1 | [Motor alone, T02](../../dev/tests/protocols/1_before_power.md#t02-motor-alone), part A, and [board alone, T05](../../dev/tests/protocols/1_before_power.md#t05-board-on-the-bench), parts A, C, D and E |
+| Step 4b | T02, part B, and [how hard the motor pushes, T04](../../dev/tests/protocols/1_before_power.md#t04-torque-of-the-motor-against-its-current) |
 | Step 6c | T05, part G: motor on the board, no springs |
 | Step 7c | [Brake test, T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power), stage 1: thin springs, no power |
+| Step 10c | T05, parts B and F: the robot cable |
 | Step 13a | [T01, part B](../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power): checks with all springs |
 | Step 13b and c | [First run, T07](../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass), part A, then T06, stages 2 and 3, then T07, parts B and C |
 | Before the robot | [Force](../../dev/tests/protocols/4_force.md), and [power cut with a part](../../dev/tests/protocols/4_force.md#t16-is-the-part-held-after-a-power-cut) |
@@ -47,21 +49,6 @@ Do not change the order. Each line makes the next one less dangerous. Every test
 
 <!-- source: 10 %, 30 N, 50 N: SAFETY.md. 150 N: mechanical/rail/DESIGN.md, Strength of the body, scaled from 100 N. Power on and homing: software/firmware_ak/README.md -->
 
-## Measure these things first
-
-Ten minutes with a caliper. The makers do not publish these sizes, or they differ. Measure the rails **before** you print the shells, the rest before you order the metal parts.
-
-| Measure | Good | If not |
-|---|---|---|
-| Length of the rails | 149.5 to 150.5 mm | A little too long: grind one end. More than 151 mm: the rail seat in both shells must change |
-| First hole of the rail to its end, at both ends | 4.0 to 5.5 mm, with 8 holes in all | Over 5.5 mm: grind that end. Under 4.0 mm: the drawing of the shells must change |
-| Depth of the threaded holes in the front ring of the motor, with a thin rod | 4.9 mm or more | Grind the tips of the screws. Under 4.5 mm: ask for help before you order the motor plate |
-| Turns of an M2.5 screw in these holes, by hand | 3.5 or more | The same. Only the last 1.6 mm have a thread |
-| Round recess in the turning disc of the motor | 15 mm | Tell the shop the real size for the round boss of the hub |
-| Depth of the M6 threads in the flange of your robot | 7.0 mm or more | Grind the four screws. An older UR5 (CB3) has only 6 mm: 9.0 mm long for it |
-
-<!-- source: dev/tests/protocols/1_before_power.md, T01 A2 to A4. Rails: mechanical/rail/DESIGN.md, Parts to buy. Recess 15 mm: drawings/hub.pdf, the boss is 14.94 +/-0.02 -->
-
 ## Five rules for the whole build
 
 1. **Inserts: 240 °C, slow, and stop early.** Lay the shell with its outside flat on the thick metal plate, it keeps the outside from getting soft. Stop 0.2 mm before the brass is flush, then press it home with the cold steel bar. An insert that stands out under a rail bends the rail.
@@ -72,23 +59,13 @@ Ten minutes with a caliper. The makers do not publish these sizes, or they diffe
 
 **One high torque:** 5 N m (robot plate) is a push of 50 N, 100 mm away from the screw. A luggage scale shows you this force.
 
-## Build it in three rounds
-
-Strong springs hide every fault. So each round must be good before the next one starts.
-
-1. **No springs:** step 6. You push the jaws by hand, then the motor moves them slowly.
-2. **Thin springs only:** step 7, parts b and c. The hand must creep shut, not snap.
-3. **All springs:** the rest of step 7. The full brake test follows in step 13.
-
-In steps 9 and 12 the hand has not learned its ends yet. So the motor does not move it there, two loops of string do, slowly and only as far as the step says.
-
 ## Print these bench tools first
 
 The files are on the page [Print the parts](../PRINT.md#olga-rail).
 
 | Tool | What it is for |
 |---|---|
-| **Length Bar** | 140.0 mm long, like the distance of the outer rail screws. Measure it cold, before you print the shells. Under 139.75 mm: scale both shells in the slicer, for example by 100.3 % when 0.4 mm are missing |
+| **Length Bar** | 140.0 mm long, like the distance of the outer rail screws. Shows how much your plastic shrinks, before you print the shells |
 | **Rack Gauge** | Lies under the far end of the jaw plate in step 3, so the teeth of both racks stand at the same height |
 | **Spring Stretcher** | A flat bar with two notches. It holds the thick spring as long as the thin one while you turn the plugs in |
 
@@ -137,5 +114,6 @@ How to change the board, the motor, a spring, a rail or a finger: [Service](DESI
 | It snaps shut, even once | The brake does not work | Leave it closed. Springs out, see [Change a spring](DESIGN.md#service). Then test the [board](../../electrical/olga_board/README.md) again |
 | Homing stops with "travel or springs do not fit" | It was homed as the other hand, or a spring is missing | Close the hand and switch off. Look at the springs, then type `home rail` with all hands away |
 | The motor gets warm while the hand is open | It holds the springs all the time | Wait at <!--=rail.wait_opening_mm-->90<!--/--> mm or less, or closed |
+| The board or the motor is new | The board does not know yet which way its motor turns. It would stop the first `home` with a fault | Teach it first: [A new board or a new motor in a finished hand](../../software/firmware_ak/DETAILS.md#a-new-board-or-a-new-motor-in-a-finished-hand) |
 
 All messages of the board: [Faults and what to do](../../software/firmware_ak/README.md#5-faults-and-what-to-do).

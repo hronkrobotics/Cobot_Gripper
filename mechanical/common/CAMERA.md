@@ -4,7 +4,7 @@ How to choose, print and mount: [Optional parts](../options/README.md#camera-bra
 
 | File | What is in it |
 |---|---|
-| `olga_camera.py` | bracket and slide of both hands, the choice of heads, the view check |
+| `olga_camera.py` | bracket and slide for the foot of OLGA Link and OLGA Rail, the choice of heads, the view check |
 | `camera.py` | the heads: USB holder, tripod shelf, strap shelf, prong adapter |
 
 ## Distance decides

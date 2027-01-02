@@ -126,7 +126,7 @@ def shell(d=0.0, z1=SEAM):
 PLATE_T = SEAM - D.MP_TOP               # 4.5 its top plate, z 73.5 to 78.0
 ROOM = (S.LEDGE_Z, SEAM - PLATE_T)
 TUBE_R, TUBE_Z = 15.4, D.LEDGE - 3.2             # the three spring pockets: outside, lower end
-LOW_SEAT = 12.05                        # bore for the lower bearing (24.0)
+LOW_SEAT = 12.06                        # bore for the lower bearing (24.0)
 LEDGE_R, LEDGE_FLAT = 8.2, 11.0         # ledge of the wave washer: 1 mm flat, then a 45 degree cone down to this bore. Prints without support
 HEAD_ROOM = D.SLEEVE_Z - 0.7            # free from here up for the lower end of the sector, 1.2 narrower at the very end
 RIB = dict(a=(30.0, 150.0, 270.0), t=3.0, r=34.5, z=48.0)                     # upright ribs under the top plate, between the pockets: directions, thickness, inner end, lower end
@@ -154,9 +154,10 @@ SADDLE = dict(w=8.0, l=19.0)            # width, length from the wall
 
 # ---- crown, inside
 CROWN_T = 3.0                           # its flat top
-HOUSING_R, TOP_SEAT = 21.7, 18.55       # round wall of the upper bearing, its bore (37.0)
+HOUSING_R, TOP_SEAT = 21.7, 18.56       # round wall of the upper bearing, its bore (37.0)
 LIP_R = 16.3                            # opening for the neck of the arm
 COL_R = 6.5                             # columns of the M4. They stand on the body with a ring of 1.9 round the hole for the nose
+COL_ROOT, WEB_ROOT = 4.5, 1.5           # round root of a column under the flat top (with 2.0 it was over our limit at 50 N from the side); its web is wider by this on each side where it leaves the column
 OVER = 1.5                              # the arms hit the stop this many degrees after 150 mm
 STOP_A = D.PHI1 + 180 + D.SEC_FIRST - 360 + OVER         # direction of the end face of the sector then, seen from the pivot, 0 = outward: -46.2
 REST_A = D.PHI0 + 180 + D.SEC_LAST - 2.5                 # the other end: a sector without a finger comes to rest here, 2.5 degrees after closed

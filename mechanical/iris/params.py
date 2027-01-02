@@ -86,17 +86,17 @@ def blade(d=0.0):
     return loop
 
 
-NECK = (14.6, 12.475)                   # round neck of the arm: through the lip of the crown, and through the upper bearing (25.0 inside)
+NECK = (14.6, 12.455)                   # round neck of the arm: through the lip of the crown, and through the upper bearing (25.0 inside). 0.09 of air, the M6 clamps it: tolerances/iris_fits.md
 NECK_END = SEC_Z[1] + 0.1               # 93.7: the inner ring carries the clamping force, not the neck
 KEY = dict(w=5.0, h=2.1, r=(6.6, 12.0), a=(0, 90, 180), play=0.1)         # T of three ribs under the neck, in grooves of the sector: they turn the arm, and it goes in only one way
 
 # ================================================================ steel cores: six equal hexagon standoffs, one in every pivot, one in every finger
 CORE = dict(af=10.0, l=60.0, play=0.1, gap=0.4)          # M6 thread at both ends. gap = air at the ends, so that the screws clamp the plastic and not only the steel
 M6 = dict(d=6.6, head=12.6, sink=0.1)   # countersunk M6 x 12, nine equal ones
-# finger: the core stands in a hexagon socket, a soft sleeve is pushed over it
+# finger: the core is glued into a hexagon socket, because air there costs most of the strength (dev/simulation/fea/olga/results/iris.md). A soft sleeve is pushed over it
 CORE_Z = ARM_Z[0] + 3.4                 # 108.1 floor of the socket
-CORE_TURN = 24.0                        # two of its flats look at the two neighbours: most plastic there
-SLEEVE = dict(tight=0.2, top=2.0, edge=2.5)
+CORE_TURN = 54.0                        # a flat of the core pushes at both ends of the travel. With 24 a corner did, and the printed arm got 1.2 times as much stress wide open
+SLEEVE = dict(tight=0.4, top=2.0, edge=2.5)
 
 # ================================================================ sector, arm frame
 THIN = 0.30                             # play of the printed teeth along the pitch circle. The springs push every arm to the same side, so nothing rattles. Less than this and one of the three sectors can bind: bearings, seats and motor never stand exactly in the middle
@@ -106,7 +106,7 @@ SEC_FIRST = -PHI0 + STEP                # middle of the first tooth space, -3.95
 SEC_SPACES = 17                         # the last one at -141.1
 SEC_LAST = SEC_FIRST - (SEC_SPACES - 1) * STEP
 SEC_HUB = 15.6
-SHAFT = (8.4, 7.49, 7.40)               # lower sleeve of the sector: inside the spring, in the lower bearing (15.0 inside), and below the bearing: thinner there, so that the sleeve finds its way through the seal and the inner ring
+SHAFT = (8.4, 7.47, 7.40)               # lower sleeve of the sector: inside the spring, in the lower bearing (15.0 inside, 0.06 of air), and below the bearing: thinner there, so that the sleeve finds its way through the seal and the inner ring
 GROOVE = (14.7, 22.7)                   # V ring in the top face, so that only the inner ring of the bearing touches the sector. Both sides 45 degrees: this face lies on the bed
 ZERO = dict(phi=14.0, d=3.2, r=22.0)     # build: a 3 mm pin from below, through the top plate of the body, holds a sector at this arm angle after its spring is wound. The hole then looks at the middle
 

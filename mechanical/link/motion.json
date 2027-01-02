@@ -77,7 +77,8 @@
   "closed_deg": -5.3,
   "open_deg": 267.6
  },
- "opens_with_positive_motor": true,
+ "opens_clockwise": false,
+ "opens_note": "as you look at the turning face of the motor, from the side of the cam. Which way the angle of a real motor counts is another question: its board learns that once, command direction",
  "loss": {
   "efficiency": 0.93,
   "drag_Nm": 0.1
@@ -142,18 +143,18 @@
   "motor_grips_up_to_mm": 134.0,
   "why": "wider open the cam ramps down to its parking place, there only the springs grip",
   "long_N": [
-   [0.0, 68.1],
-   [20.0, 68.5],
-   [40.0, 68.9],
-   [60.0, 69.5],
-   [80.0, 70.0],
-   [105.0, 70.0],
-   [110.0, 65.0],
-   [134.0, 65.0],
-   [136.0, 48.6],
-   [140.0, 49.2]
+   [0.0, 60.0],
+   [20.0, 57.1],
+   [40.0, 54.2],
+   [60.0, 51.4],
+   [70.0, 50.0],
+   [80.0, 48.3],
+   [100.0, 45.0],
+   [120.0, 39.1],
+   [134.0, 35.0],
+   [140.0, 35.0]
   ],
-  "long_why": "force one finger may hold for hours, the smallest of three: what the motor can close with at its heat limit of 1.25 N m, 70 N, and 65 N from 110 mm on (plastic creeps). Over our own limit for the plastic round the glued pins of the outer arms: 50 N, or 35 N above 70 mm, would stay inside. Wider than 134 mm only the springs. A reason to warn, not to let go"
+  "long_why": "force one finger may hold for hours, the smaller one of two: what the motor can close with at its heat limit of 1.25 N m, and our limit for the plastic round the glued pins of the outer arms, which creeps (strength calculation). The plastic decides everywhere. On parts wider than about 100 mm the springs alone press harder than that, up to 49 N: with power the motor holds them back when less is asked, without power nothing does. A reason to warn, not to let go"
  },
  "heat": {
   "for_ever_Nm": 1.25,

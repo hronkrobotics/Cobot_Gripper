@@ -105,7 +105,7 @@ f.place(70); f.clashes()                 # Fusion's own interference check
 
 ## Files to pass on
 
-`USE_MAKER = True` in `asm_fusion.py` puts the motor maker's own model into the Fusion file. That is good for checking the fit, but we may not pass that model on. The files in `link/cad` and `rail/cad` therefore come from a copy with our own motor model:
+`USE_MAKER = True` in `asm_fusion.py` puts the motor maker's own model into the Fusion file. That is good for checking the fit, but we may not pass that model on. The files in `link/cad`, `rail/cad` and `iris/cad` therefore come from a copy with our own motor model:
 
 ```python
 import asm_fusion as f, export_fusion as x

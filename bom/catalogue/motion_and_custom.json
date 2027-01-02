@@ -8,7 +8,7 @@
   "unit": "pc",
   "status": "required",
   "owner_has": true,
-  "use": "Drives both grippers. One motor is enough if you move it from one gripper to the other",
+  "use": "Drives the gripper. One motor is enough if you move it from one gripper to the other, OLGA Iris needs other motor settings than the other two",
   "first": {
    "supplier": "CubeMars",
    "part_number": "AK45-10 V3.0 KV75",
@@ -94,7 +94,21 @@
    "seen": true,
    "checked": "page opened twice"
   },
-  "second": null,
+  "second": {
+   "supplier": "RobotShop",
+   "part_number": null,
+   "description": "CubeMars R-Link V3.0, USB to serial module for AK series motors",
+   "option": null,
+   "link": "https://ca.robotshop.com/products/cubemars-r-link-v30-usb-to-serial-module-for-ak30-series",
+   "price": 31.29,
+   "currency": "CAD",
+   "pack": 1,
+   "stock_text": "in stock",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read once on 2027-01-02"
+  },
   "other": [
    {
     "supplier": "OpenELAB",
@@ -457,6 +471,36 @@
   "checked_again": "2026-12-25"
  },
  {
+  "cad": "pinion_m15_18_b12",
+  "id": "MO08",
+  "group": "motion",
+  "name": "Gear module 1.5, 18 teeth, bore 12",
+  "spec": "module 1.5, 18 teeth, face 15, bore 12 H7, no hub, no keyway, S45C, teeth HRC 40 to 45, blackened",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: bonded on the hub, turns the three sectors",
+  "first": {
+   "supplier": "JLCMC",
+   "part_number": "CCLE-C2E1-CJ-1.5-18-B15-A-P12",
+   "description": "plain round bore",
+   "option": "S45C, Blackened, Round Hole Type, HRC40~45, 1.5, 18, B15, shape A, P12",
+   "link": "https://jlcmc.com/product/s/C02/CCLE/standard-spur-gear-pressure-angle-20-module-1.5",
+   "price": 4.13,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "not noted",
+   "shipping_text": "Global Standard Direct Line, 8 to 12 business days",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "second": null,
+  "other": [],
+  "drawing": "https://jlcmc.com/product/s/C02/CCLE/standard-spur-gear-pressure-angle-20-module-1.5",
+  "notes": "Looked at and not taken: KHK SS1.5-18. It is 25 mm wide with its hub, the hand has room for 7.4 mm more than the 15 mm face, and its teeth are not hardened."
+ },
+ {
   "cad": "Robot Plate",
   "id": "CU01",
   "group": "custom metal",
@@ -465,7 +509,7 @@
   "unit": "pc",
   "status": "required",
   "owner_has": false,
-  "use": "Both grippers: between robot flange and motor",
+  "use": "All three grippers: between robot flange and motor",
   "first": {
    "supplier": "JLCCNC",
    "part_number": "own drawing",
@@ -513,7 +557,7 @@
    "Yeyuan list 25 July 2026, 1 to 10 pcs: 6061 simple 5 to 25, medium 25 to 80, complex 80 to 250+; 7075 6 to 30, 30 to 100, 100 to 300+; anodize +1 to 5, hard anodize +3 to 8 per part; 0.01 mm +20 to 100 %: https://yeyuancnc.com/pricing/",
    "SendCutSend: small laser cut 5052 part US$19.51; 5052 0.125 inch 4 x 3.25 inch with bends, countersinks and anodize US$45.87 for one, 11.36 at 100: https://sendcutsend.com/pricing/ and https://sendcutsend.com/services/anodizing/"
   ],
-  "notes": "One plate serves both grippers if only one is mounted at a time.",
+  "notes": "One plate serves all three grippers if only one is mounted at a time.",
   "counts_today": {
    "link": 1,
    "rail": 1,
@@ -524,7 +568,7 @@
   "checked_again": "2026-12-25"
  },
  {
-  "cad": "Hub",
+  "cad": "Hub (Rail)",
   "id": "CU02",
   "group": "custom metal",
   "name": "Hub",
@@ -1068,7 +1112,7 @@
   "unit": "pc",
   "status": "required",
   "owner_has": false,
-  "use": "Link and Rail: metal seat for the four side screws, glued into the foot",
+  "use": "All three: metal seat for the four side screws, glued into the foot",
   "first": {
    "supplier": "JLCCNC",
    "part_number": "own drawing",
@@ -1104,7 +1148,7 @@
    }
   ],
   "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
-  "best_quantity": "4 pieces for one gripper, 8 for both, one drawing. Order them together with the Motor Plate",
+  "best_quantity": "4 pieces for one gripper, 12 for all three, one drawing. Order them together with the Motor Plate",
   "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
   "tolerance": "JLC sheet metal: cut 0.1, general 0.2 mm (plus or minus); smallest hole 1 mm and at least half the thickness; alloy 5052 only, no 6061",
   "finish": "anodize black, hard anodize, powder coat, none",
@@ -1116,7 +1160,7 @@
    "Yeyuan list 25 July 2026, 1 to 10 pcs: 6061 simple 5 to 25, medium 25 to 80, complex 80 to 250+; 7075 6 to 30, 30 to 100, 100 to 300+; anodize +1 to 5, hard anodize +3 to 8 per part; 0.01 mm +20 to 100 %: https://yeyuancnc.com/pricing/",
    "SendCutSend: small laser cut 5052 part US$19.51; 5052 0.125 inch 4 x 3.25 inch with bends, countersinks and anodize US$45.87 for one, 11.36 at 100: https://sendcutsend.com/pricing/ and https://sendcutsend.com/services/anodizing/"
   ],
-  "notes": "Same part in both hands. You can cut the countersink yourself. It can also be sawn from a flat bar 10 x 3 mm and filed.",
+  "notes": "Same part in all three hands. You can cut the countersink yourself. It can also be sawn from a flat bar 10 x 3 mm and filed.",
   "counts_today": {
    "link": 0,
    "rail": 1,
@@ -1125,5 +1169,101 @@
   },
   "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote",
   "checked_again": "2026-12-25"
+ },
+ {
+  "cad": "Hub (Iris)",
+  "id": "CU11",
+  "group": "custom metal",
+  "name": "Hub, Iris",
+  "spec": "6061, turned, flange 34, stem 11.965 +/-0.02, length 18.1, 9.0 g",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: carries the gear on the motor",
+  "first": {
+   "supplier": "JLCCNC",
+   "part_number": "own drawing",
+   "description": "CNC turning",
+   "option": "Aluminum 6061, no finish, stem 11.965 +/-0.02 marked on the drawing",
+   "link": "https://jlccnc.com/cnc-machining-quote",
+   "price": 30,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "made to order, Standard is 6 days on the quote page, Expedited 3 days costs more",
+   "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
+   "date": "2027-01-01",
+   "seen": false,
+   "checked": "the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded. Same guess as for the part of OLGA Rail",
+   "price_kind": "estimate, no quote",
+   "price_low": 12,
+   "price_likely": 30,
+   "price_high": 60,
+   "price_more_pieces": "3 pcs about US$12 to 15 each, 5 pcs about 9 to 12 each (estimate)"
+  },
+  "second": null,
+  "other": [],
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
+  "best_quantity": "1 has the lowest total; 3 cost about a quarter more in the Komacut example",
+  "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
+  "tolerance": "JLCCNC: ISO 2768-m as standard, selectable 0.1, 0.05 and 0.02 mm (plus or minus) only for dimensions marked on a 2D drawing; no H7 or h6 is promised. The stem is 11.965 +/-0.02 on the drawing, good is 11.95 to 11.98. The gap to the 12 mm hole of the gear is meant for the retaining compound",
+  "finish": "none or natural anodize; keep the stem bare",
+  "local_3_axis": "Lathe part. On a 3 axis mill only with a round clamp and boring; the stem is hard to mill. Better buy, or turn it in one clamping",
+  "print_petcf": "No: too small and it carries the full torque. A print is good only to check the fit",
+  "price_basis": [
+   "JLCCNC home page: CNC milling from US$5.00, 3 days; sheet metal starting at US$0.4, 2 days: https://jlccnc.com/",
+   "Komacut quotes September 2026, 6061: diameter 25 simple 1 pc US$29.50, 3 pcs 12.24 each, 5 pcs 8.74, 10 pcs 5.99; diameter 55 with holes 1 pc 35.97, 10 pcs 12.86: https://www.komacut.com/blog/how-much-does-cnc-machining-cost/",
+   "Yeyuan list 25 July 2026, 1 to 10 pcs: 6061 simple 5 to 25, medium 25 to 80, complex 80 to 250+; 7075 6 to 30, 30 to 100, 100 to 300+; anodize +1 to 5, hard anodize +3 to 8 per part; 0.01 mm +20 to 100 %: https://yeyuancnc.com/pricing/",
+   "SendCutSend: small laser cut 5052 part US$19.51; 5052 0.125 inch 4 x 3.25 inch with bends, countersinks and anodize US$45.87 for one, 11.36 at 100: https://sendcutsend.com/pricing/ and https://sendcutsend.com/services/anodizing/"
+  ],
+  "notes": "4 mm longer than the hub of OLGA Rail, same stem and same boss.",
+  "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote"
+ },
+ {
+  "cad": "Motor Plate (Iris)",
+  "id": "CU12",
+  "group": "custom metal",
+  "name": "Motor Plate, Iris",
+  "spec": "5052 or 6061, 3 mm, 58.8 x 54.8, 15 g",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: holds the motor under the top plate of the body",
+  "first": {
+   "supplier": "JLCCNC",
+   "part_number": "own drawing",
+   "description": "sheet metal, laser cut",
+   "option": "Aluminum 5052, 3.0 mm, as cut, countersinks in the note",
+   "link": "https://jlccnc.com/sheet-metal-quote",
+   "price": 12,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "made to order, 2 days build time and up; the sheet metal quote takes staff 2 to 4 hours",
+   "shipping_text": "JLCCNC shipping page to Canada, read at 0.1 / 0.3 / 0.5 / 1 kg: Global Standard Direct Line US$5.41 / 8.58 / 12.10 / 20.16, 8 to 12 business days (max 1.5 kg and US$99); UPS US$25.68 to 0.5 kg and 30.60 at 1 kg, 3 to 5; FedEx US$28.76 and 35.89, 4 to 6; DHL US$29.91 and 31.28, 2 to 4. The page opens on the United States: pick Canada and press Calculate. Duty and HST extra",
+   "date": "2027-01-01",
+   "seen": false,
+   "checked": "the PRICE IS AN ESTIMATE, NO QUOTE, because no file may be uploaded. Same guess as for the part of OLGA Rail",
+   "price_kind": "estimate, no quote",
+   "price_low": 5,
+   "price_likely": 12,
+   "price_high": 30,
+   "price_more_pieces": "2 pcs about US$8 to 10 each (estimate)"
+  },
+  "second": null,
+  "other": [],
+  "drawing": "STEP, PDF and DXF in the drawings folder of the hand",
+  "best_quantity": "1 has the lowest total",
+  "minimum_order": "No minimum order is stated on the JLCCNC pages; automatic price up to 20 pieces, staff confirm every price",
+  "tolerance": "JLC sheet metal: cut 0.1, general 0.2 mm (plus or minus); smallest hole 1 mm and at least half the thickness; alloy 5052 only, no 6061",
+  "finish": "anodize black, hard anodize, powder coat, none",
+  "local_3_axis": "One set-up on a waste plate, 4 mm cutter, 90 degree countersink, M3 tap. Easy",
+  "print_petcf": "Yes for a fit check. Not for use, same reason as the Link plate",
+  "price_basis": [
+   "JLCCNC home page: CNC milling from US$5.00, 3 days; sheet metal starting at US$0.4, 2 days: https://jlccnc.com/",
+   "Komacut quotes September 2026, 6061: diameter 25 simple 1 pc US$29.50, 3 pcs 12.24 each, 5 pcs 8.74, 10 pcs 5.99; diameter 55 with holes 1 pc 35.97, 10 pcs 12.86: https://www.komacut.com/blog/how-much-does-cnc-machining-cost/",
+   "Yeyuan list 25 July 2026, 1 to 10 pcs: 6061 simple 5 to 25, medium 25 to 80, complex 80 to 250+; 7075 6 to 30, 30 to 100, 100 to 300+; anodize +1 to 5, hard anodize +3 to 8 per part; 0.01 mm +20 to 100 %: https://yeyuancnc.com/pricing/",
+   "SendCutSend: small laser cut 5052 part US$19.51; 5052 0.125 inch 4 x 3.25 inch with bends, countersinks and anodize US$45.87 for one, 11.36 at 100: https://sendcutsend.com/pricing/ and https://sendcutsend.com/services/anodizing/"
+  ],
+  "notes": "Not the plate of OLGA Link or OLGA Rail. A half round notch in the edge shows the side of the motor plug.",
+  "checked_prices": "The price_basis pages were opened again on 2026-12-25 and the numbers looked up there agree. They are only a guide, not a quote"
  }
 ]

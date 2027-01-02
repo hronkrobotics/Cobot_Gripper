@@ -16,11 +16,11 @@ Words used here: the **front** is the side with the word OLGA, the **rear** the 
 
 - **Cam.** A flat metal disc sits straight on the motor. It has two spiral grooves, one for each side. A small ball bearing on each inner arm runs in a groove. When the disc turns 262 degrees, both arms open to 140 mm, always by the same amount.
 - **Arms.** Each finger hangs on two parallel arms, so it stays upright all the way. It moves on an arc: the fingertip drops 20 mm between closed and 140 mm. The robot program must follow this.
-- **Springs.** One spring between the two arms of each side closes the hand. When the power is lost, it still holds with about 25 N.
+- **Springs.** One spring between the two arms of each side closes the hand. When the power is lost, it still holds with about 25 N when it is almost closed and with more on wide parts.
 - **Careful: without power an open hand closes by itself.** It takes 0.1 to 0.3 s, with 240 mm/s per finger in the usual case and up to 1000 mm/s if the motor wires are cut (calculated). The board is meant to brake this to about 50 to 80 mm/s (simulated with the board, not tested). Keep your fingers out.
 - **Parking.** The last 5 degrees of the cam are round. There the hand stays open without power and without heat. Parking rests the motor, it does not protect your fingers. Before you reach in, put a block between the knuckles, 5 mm smaller than the opening. Then switch the power off. Then reach in.
 - **Body.** Two printed shells carry everything. They meet in one plane. The front is plain, no screws. All arms turn in ball bearings that sit in both shells.
-- **Foot.** A metal plate stays on the robot. The gripper goes over it and is held by four screws from the two narrow sides. Round each of them a small aluminum strip is glued into the shell, so the screw pulls on metal. OLGA Rail fits on the same plate, uses the same board, motor, cable and fingers.
+- **Foot.** A metal plate stays on the robot. The gripper goes over it and is held by four screws from the two narrow sides. Round each of them a small aluminum strip is glued into the shell, so the screw pulls on metal. OLGA Rail and OLGA Iris fit on the same plate and use the same board, motor and cable.
 
 ## Rules for the robot program
 
@@ -36,9 +36,9 @@ Words used here: the **front** is the side with the word OLGA, the **rear** the 
 |---|---|
 | Opening | 0 to 140 mm |
 | Grip, short (up to 5 minutes) | <!--=link.grip_short_low_N-->83<!--/--> to <!--=link.grip_short_high_N-->99<!--/--> N at each pad, for parts up to 134 mm wide. This counts friction against us. When friction helps it is more, but never above 100 N, the torque limit takes care of that. Wider than 134 mm only the springs grip |
-| Grip, all the time | The motor can hold 70 N, but only just: it needs 1.13 N m, the heat limit is 1.25 N m. 65 N when it is more than 110 mm open. The board warns above that (`grip.long_N` in `motion.json`). The plastic would like less: 50 N, and 35 N for parts wider than 70 mm, see the strength below |
-| Grip without power | about 25 N |
-| Mass with fingers, board, plug and cable | 1.27 kg (goal was 1.25, we are 18 g above it) |
+| Grip for hours | <!--=link.hours_0_N-->60<!--/--> N closed, <!--=link.hours_70_N-->50<!--/--> N at 70 mm, <!--=link.hours_100_N-->45<!--/--> N at 100 mm, <!--=link.hours_wide_N-->35<!--/--> N at 134 mm. The plastic round the glued pins sets this limit, see the strength below. The motor could hold 65 to 70 N. The board warns after 30 minutes above it (`grip.long_N` in `motion.json`). On parts wider than about 100 mm the springs alone press harder than that, 43 to 49 N. With the power on the motor holds them back, so do not leave a wide part in the hand for many hours with the power off |
+| Grip without power | 25 N closed, 37 N at 80 mm, 45 N at 134 mm, friction counted |
+| Mass with fingers, board, plug and cable | <!--=link.mass_kg-->1.29<!--/--> kg (the first goal was 1.25) |
 | Width closed, open | 119 mm, 219 mm |
 | Depth | 72 mm |
 | Robot flange to fingertip, closed, at 140 mm | 230.8 mm, 211.1 mm |
@@ -57,7 +57,7 @@ The whole hand on the final parts, finite elements ([all tables](../../dev/simul
 |---|---|---|---|---|
 | Springs alone, all the time | outer arm, plastic round its glued pins | 4.5 MPa across | 5 | ok |
 | 100 N grip on both pads | the same place | 7.2 MPa across | 8 | ok |
-| **70 N grip for hours** | the same place | 5.9 MPa across | 5 | **18 % above our limit.** Inside it: 64 N closed, 53 N at 70 mm, 38 N at 134 mm |
+| **70 N grip for hours** | the same place | 5.9 MPa across | 5 | **18 % above our limit.** Inside it: <!--=fea.link_grip_held_max_0_N-->60<!--/--> N closed, <!--=fea.link_grip_held_max_70_N-->50<!--/--> N at 70 mm, <!--=fea.link_grip_held_max_100_N-->45<!--/--> N at 100 mm, <!--=fea.link_grip_held_max_134_N-->35<!--/--> N at 134 mm |
 | 70 N grip for hours | next weakest place, inner arm | 9.2 MPa along | 10 | ok |
 | 50 N sideways on one fingertip, every opening | inner arm | 1.25 times reserve | | ok, up to about 75 N |
 | 100 N on one finger alone | outer arm, plastic round its glued pins | 7.2 MPa across | 8 | ok |
@@ -93,6 +93,10 @@ Folder `bench/`, scripts in `tools.py`. They are printed once and do not belong 
 | Cam Trial | 35, with its supports 42 | the cam in plastic, see below |
 
 Together 86 g of PET-CF and 5 h 40 of printing. Plates: `bench/print/plates/`.
+
+## All parts
+
+![Every part with its name, pulled apart](../../docs/img/link_parts.jpg)
 
 ## Parts to print
 
@@ -285,7 +289,7 @@ One calm shape from the 80 mm foot to the 119 mm shoulders. These numbers are th
 - The air between the moving arms and the shells is 0.5 to 0.6 mm at the narrowest places, wide open. Our rule for printed parts is 0.8. If something rubs in the trial, sand the shell there.
 - The Dobot manual gives 8 mm of thread in the CR3 flange. Nobody has measured it yet.
 - PET-CF strength values are data sheet values with reserve. Our own test bars do not exist yet. How much the printed plastic takes across the layers is the least certain number.
-- The heat models of the two grippers do not agree (1.25 and 1.05 N m). Test: hold 70 N for one hour and watch the motor temperature.
+- The heat models of the three hands do not agree (1.25 N m for OLGA Link, 1.05 for OLGA Rail, 1.10 for OLGA Iris). Test: hold 70 N for one hour and watch the motor temperature.
 
 ## Files
 

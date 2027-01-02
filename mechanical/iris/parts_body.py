@@ -169,6 +169,12 @@ def crown():
     cs = [_polar(P.SCREW_R, a) for a in P.SCREW_A]
     q.ext('xy', [circle(*u, P.COL_R) for u in cs], z0, zi + .5, JOIN, name='Columns of the screws')
     q.ext('xy', [move(rect(P.SCREW_R, -t, 75, t), rot=a) for a in P.SCREW_A], z0, zi + .5, JOIN, name='Webs to the wall')
+    R, w = P.COL_ROOT, t + P.WEB_ROOT
+    r = P.SCREW_R + math.sqrt(P.COL_R ** 2 - w ** 2)
+    q.ext('xy', [move(rounded([(P.SCREW_R, -w), (r, -w), (r + P.WEB_ROOT, -t), (r + P.WEB_ROOT, t), (r, w), (P.SCREW_R, w)]), rot=a) for a in P.SCREW_A], z0, zi + .5, JOIN, name='Webs, wider where they leave the column')
+    arc = [(P.COL_R + R - R * math.cos(math.radians(a)), zi - R + R * math.sin(math.radians(a))) for a in range(0, 91, 15)]
+    for i, u in enumerate(cs, 1):
+        q.turn(rounded([(0, zi - R), *arc, (P.COL_R + R, zi + .5), (0, zi + .5)]), JOIN, at=u, name=f'Column {i}, round root under the flat top')
     h = q.tool('Inside the skin')
     h.ext('xy', P.head(1.2), z0, z1 - 1.2, NEW, name='Inside the skin')
     h.chamfer(h.rim('z', z1 - 1.2), 4.6, 'Stays inside the soft edge')

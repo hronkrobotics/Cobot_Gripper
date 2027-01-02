@@ -1,9 +1,9 @@
 <!-- made by make_bom.py, do not edit -->
 # Parts for the board
 
-Everything for one controller board. OLGA Link and OLGA Rail use the same one, and it is already counted in both lists. **CAD and design complete, initial prototyping underway.**
+Everything for one controller board. All three hands use the same one, and it is already counted in each of their lists. **CAD and design complete, initial prototyping underway.**
 
-[OLGA Link](OLGA_LINK.md) · [OLGA Rail](OLGA_RAIL.md) · [Tools](TOOLS.md) · [Details](details.md)
+[OLGA Link](OLGA_LINK.md) · [OLGA Rail](OLGA_RAIL.md) · [OLGA Iris](OLGA_IRIS.md) · [Tools](TOOLS.md) · [Details](details.md)
 
 | Part | You need | You pay (C$) | Buy here | Or here |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Everything for one controller board. OLGA Link and OLGA Rail use the same one, a
 | U4: RS485 chip, 3.3 V | 1 | 12.75 | [DigiKey](https://www.digikey.ca/en/products/detail/texas-instruments/SN75HVD12P/522599) | [AliExpress](https://www.aliexpress.com/item/33025227461.html) |
 | **Brake, fuses and protection** |  |  |  |  |
 | Q1: MOSFET FQP27P06, the brake | 1 | 5.82 | [DigiKey](https://www.digikey.ca/en/products/detail/onsemi/FQP27P06/965349) | [DigiKey](https://www.digikey.ca/en/products/detail/infineon-technologies/IRF9Z34NPBF/811960) |
-| R11: resistor 1 ohm 1 W, wirewound | 1 | 0.27 | [DigiKey](https://www.digikey.ca/en/products/detail/yageo/KNP1WSJT-52-1R/9119596) | - |
+| R11: resistor 1 ohm 1 W, wirewound | 2 | 0.54 | [DigiKey](https://www.digikey.ca/en/products/detail/yageo/KNP1WSJT-52-1R/9119596) | - |
 | Z1: zener diode 15 V 0.5 W | 1 | 0.24 | [DigiKey](https://www.digikey.ca/en/products/detail/onsemi/1N5245B/977604) | [AliExpress](https://www.aliexpress.com/item/1005010146208787.html) |
 | F1: resettable fuse, 30 V, 1.35 A | 1 | 0.77 | [DigiKey](https://www.digikey.ca/en/products/detail/littelfuse-inc/RUEF135/5016005) | [AliExpress](https://www.aliexpress.com/item/1005005519954869.html) |
 | Thermal fuse 115 °C, one-time, for the robot lead (pack of 5) | 1 | 0.96 | [LCSC](https://www.lcsc.com/product-detail/C3032538.html) | [DigiKey](https://www.digikey.ca/en/products/detail/cantherm/SDF-DF119S/1014761) |
@@ -46,6 +46,6 @@ Everything for one controller board. OLGA Link and OLGA Rail use the same one, a
 | Heat shrink tube, small sizes (pack of 127) | 1 | 4.19 | [AliExpress](https://www.aliexpress.com/item/1005008146302901.html) | - |
 | **Delivery** |  |  |  |  |
 | From JLCPCB |  | 2.15 | - | - |
-| **Total** |  | **76.19** |  |  |
+| **Total** |  | **76.46** |  |  |
 
 Tax comes on top. You solder on [perfboard](../electrical/olga_board/BUILD_PERFBOARD.md)? Then buy [this one](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4786/13617527) and not the bare board. Prices were read on 25 December 2026.

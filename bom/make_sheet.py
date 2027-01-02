@@ -1,4 +1,4 @@
-"""Makes OLGA_bill_of_materials.xlsx, the four lists for Excel, from olga.json.
+"""Makes OLGA_bill_of_materials.xlsx, the lists for Excel, from olga.json. The sheet "All three" is one of each hand in one order.
 
     python bom/make_sheet.py            write the file and test it
     python bom/make_sheet.py --check    write nothing, say if the file is out of date (exit code 1)
@@ -23,9 +23,10 @@ from openpyxl.worksheet.hyperlink import Hyperlink
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'OLGA_bill_of_materials.xlsx')
 PAGE = 'https://github.com/hronkrobotics/Cobot_Gripper/blob/main/bom/'
-SHEETS = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'board': 'Board', 'tools': 'Tools'}
-UNDER = {'link': 'Metal prices are estimates, tax and some delivery come on top.', 'rail': 'Metal prices are estimates, tax and some delivery come on top.', 'board': 'Already counted in both hands. Tax comes on top.',
-         'tools': 'You need these once, for both hands. Tax and some delivery come on top.'}
+SHEETS = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'iris': 'OLGA Iris', 'board': 'Board', 'tools': 'Tools', 'three': 'All three'}
+MAKE = sorted(SHEETS, key=lambda k: k != 'board')      # the hands need the row of the board total, so the board comes first
+UNDER = {k: 'Metal prices are estimates, tax and some delivery come on top.' for k in ('link', 'rail', 'iris')} | {'board': 'Already counted in every hand. Tax comes on top.',
+         'tools': 'You need these once, for all hands. Tax and some delivery come on top.', 'three': 'One of each hand in one order, boards too, no tools. Metal prices are estimates, tax and some delivery come on top.'}
 HEAD = [('Got it', 8), ('Part', 66), ('You need', 11), ('You pay (C$)', 14), ('Buy here', 17), ('Or here', 17)]
 TOP = 3                                              # row of the header
 GRAY, DARK, BLUE = '8A8A8A', '333333', '1F5FA8'
@@ -104,7 +105,7 @@ def book(J):
     L, wb, last = J['lists'], Workbook(), {}
     wb.remove(wb.active)
     W = {k: wb.create_sheet(n) for k, n in SHEETS.items()}
-    for k in ('board', 'tools', 'link', 'rail'):                     # the two hands need the row of the board total
+    for k in MAKE:
         last[k] = sheet(W[k], L, k, last)
     day = datetime.datetime.fromisoformat(J['date'])
     wb.properties.creator, wb.properties.title, wb.properties.created = 'Haroon Khalid', 'OLGA parts lists', day
@@ -134,7 +135,7 @@ def test(data, J):
     if wb.sheetnames != list(SHEETS.values()):
         bad.append(f'sheets: {wb.sheetnames}')
     sums = {}
-    for k in ('board', 'tools', 'link', 'rail'):
+    for k in MAKE:
         w = wb[SHEETS[k]]
         total = next(r for r in range(TOP + 1, w.max_row + 1) if w.cell(r, 2).value == 'Total')
         a, b = map(int, re.fullmatch(r'=SUM\(D(\d+):D(\d+)\)', w.cell(total, 4).value).groups())

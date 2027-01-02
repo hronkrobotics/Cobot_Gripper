@@ -8,7 +8,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides and test B4: every screw that has a torque, 0.2 to 1.0 N m",
+  "use": "All three build guides and test B4: every screw that has a torque, 0.2 to 1.0 N m",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005004958881129",
@@ -84,7 +84,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides: bits for the torque screwdriver E65",
+  "use": "All three build guides: bits for the torque screwdriver E65",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005010413477380",
@@ -161,7 +161,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides: pull tests of springs, plugs and cables, up to 80 N. Also for the tests",
+  "use": "All three build guides: pull tests of springs, plugs and cables, up to 80 N. Also for the tests",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005009389094683",
@@ -207,7 +207,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides and most tests: measure motor, rails, sleeves and prints before you glue",
+  "use": "All three build guides and most tests: measure motor, rails, sleeves and prints before you glue",
   "first": {
    "supplier": "DigiKey.ca",
    "part_number": "1568-10997-ND",
@@ -253,7 +253,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides: springs, cutting, first run with power. Also for the tests",
+  "use": "All three build guides: springs, cutting, first run with power. Also for the tests",
   "first": {
    "supplier": "DigiKey.ca",
    "part_number": "3M155887-ND",
@@ -299,7 +299,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides: sanding and drilling printed parts, carbon fiber dust",
+  "use": "All three build guides: sanding and drilling printed parts, carbon fiber dust",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "5450T42",
@@ -345,7 +345,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides: epoxy and Loctite can cause an allergy that stays. Never at the drill press",
+  "use": "All three build guides: epoxy and Loctite can cause an allergy that stays. Never at the drill press",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "9359N15",
@@ -377,7 +377,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Link steps 12 and 13: press the springs. Step 13 of both guides and the tests: hold the foot. Holds a plate under the drill press",
+  "use": "Link steps 12 and 13: press the springs. Link and Rail step 13, Iris step 11 and the tests: hold the foot. Holds a plate under the drill press",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005009020994519",
@@ -638,7 +638,7 @@
   "unit": "set",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides: grit 120 roughens glue faces, 240 on a flat bar levels the rail seat",
+  "use": "All three build guides: grit 120 roughens glue faces, 240 on a flat bar levels the rail seat",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005004522823506",
@@ -684,7 +684,7 @@
   "unit": "bottle",
   "status": "tool",
   "owner_has": false,
-  "use": "Both build guides: clean every face before glue. Pads before a test",
+  "use": "All three build guides: clean every face before glue. Pads before a test",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "3190K809",
@@ -868,7 +868,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Rail step 4: three straight 1.5 mm keys stand in the screw holes at the same time. One is in E64",
+  "use": "Rail step 4 and Iris step 2: three straight 1.5 mm keys stand in the screw holes at the same time. One is in E64",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005011890654853",
@@ -903,7 +903,8 @@
   "drawing": null,
   "notes": "The keys of both offers have a ball on the long end. That is good enough to hold the pinion in place while the glue sets. Tighten slowly: a ball grips less than a straight end.",
   "qty_link": 0,
-  "qty_rail": 2
+  "qty_rail": 2,
+  "qty_iris": 2
  },
  {
   "cad": "",
@@ -1237,7 +1238,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Perfboard guide: open tight holes to 1.1 mm",
+  "use": "Board guides: open tight holes to 1.1 mm",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005006989823193",
@@ -1270,7 +1271,7 @@
   },
   "other": [],
   "drawing": null,
-  "notes": "Only for the perfboard, see E88.",
+  "notes": "Turn by hand.",
   "qty_link": 1,
   "qty_rail": 1
  },
@@ -1375,7 +1376,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Rail step 1: turned BY HAND through the dowel holes of the shells. Print coupon: only if the small holes come out too tight",
+  "use": "Rail step 1: turned BY HAND through the dowel holes of the shells. Print coupon: only if the small holes come out too tight. Iris step 8: three of them are the pins that hold the wound springs",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005004869114716",
@@ -1410,7 +1411,8 @@
   "drawing": null,
   "notes": "Turn by hand. The first page also has 3.5 mm (C$6.25 for 10) for the hole of the USB flap.",
   "qty_link": 0,
-  "qty_rail": 1
+  "qty_rail": 1,
+  "qty_iris": 3
  },
  {
   "cad": "",
@@ -1421,7 +1423,7 @@
   "unit": "pc",
   "status": "tool",
   "owner_has": false,
-  "use": "Rail step 1: turned BY HAND through the two upper dowel holes of the rear shell",
+  "use": "Rail step 1: turned BY HAND through the two upper dowel holes of the rear shell. Iris step 1: turned BY HAND through the three pin holes of the body",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "2958A63",
@@ -1456,7 +1458,41 @@
   "drawing": null,
   "notes": "Turn by hand. The second choice is a pack of 10.",
   "qty_link": 0,
-  "qty_rail": 1
+  "qty_rail": 1,
+  "qty_iris": 1
+ },
+ {
+  "cad": "",
+  "id": "E108",
+  "group": "tools",
+  "name": "Open-end wrench 10 mm",
+  "spec": "about 150 mm long",
+  "unit": "pc",
+  "status": "tool",
+  "owner_has": false,
+  "use": "Iris step 8: turns the steel core of a pivot to wind its spring, about 2 N at its end",
+  "first": {
+   "supplier": "Tenaquip",
+   "part_number": "TE504",
+   "description": "Gray Tools MC10, combination wrench, 165 mm long",
+   "option": null,
+   "link": "https://www.tenaquip.com/product/gray-tools-combination-wrench-12-point-10-mm-chrome-finish-mc10-te504",
+   "price": 26.6,
+   "currency": "CAD",
+   "pack": 1,
+   "stock_text": "In Stock",
+   "shipping_text": "free from C$150",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "second": null,
+  "other": [],
+  "drawing": null,
+  "notes": "Any 10 mm open-end wrench does it.",
+  "qty_link": 0,
+  "qty_rail": 0,
+  "qty_iris": 1
  },
  {
   "cad": "",
@@ -1621,7 +1657,7 @@
   },
   "other": [],
   "drawing": null,
-  "notes": "No stand: the printed Indicator Post holds it. Measure the stem of the first choice, it must be 8 mm.",
+  "notes": "OLGA Link and OLGA Rail need no stand, the printed Indicator Post holds it. OLGA Iris needs a magnetic stand on a steel plate of about 80 x 60 x 3 mm. Measure the stem of the first choice, it must be 8 mm.",
   "qty_link": 1,
   "qty_rail": 1
  },
@@ -1720,13 +1756,13 @@
  {
   "cad": "",
   "id": "E95",
-  "group": "tests",
-  "name": "Kapton tape, 10 mm",
+  "group": "tools",
+  "name": "Polyimide tape (Kapton), 10 mm",
   "spec": "polyimide, 33 m",
   "unit": "roll",
   "status": "tool",
   "owner_has": false,
-  "use": "binds the thermal fuse onto R11. T07 and T17: holds the sensors on hot metal, up to 100 °C",
+  "use": "binds the thermal fuse onto R11, in every hand. In tests T07 and T17 it holds the sensors on hot metal, up to 100 °C",
   "first": {
    "supplier": "AliExpress",
    "part_number": "1005007518587827",

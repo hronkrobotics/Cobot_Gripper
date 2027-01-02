@@ -4,10 +4,10 @@
 
 **When to order:** you can order the bought parts and print now. The metal parts wait:
 
-- **All of them:** until the printed [test coupon](PRINT.md#print-the-test-coupon-first) fits and you have measured your motor ([OLGA Link](link/BUILD.md#measure-these-things-first), [OLGA Rail](rail/BUILD.md#measure-these-things-first)).
+- **All of them:** until the printed [test coupon](PRINT.md#print-the-test-coupon-first) fits (its piece for the Foot Strip comes later) and you have measured your motor ([OLGA Link](link/BUILD.md#measure-these-things-first), [OLGA Rail](rail/BUILD.md#measure-these-things-first), [OLGA Iris](iris/BUILD.md#measure-these-things-first)).
 - **The Cam Disc of OLGA Link:** longer. It comes last, when the printed trial cam has run freely in step 11.
 
-They need 3 to 6 days to make, then 8 to 12 business days to Canada. What they cost: [OLGA Link](../bom/OLGA_LINK.md), [OLGA Rail](../bom/OLGA_RAIL.md). The prices are guesses.
+They need 3 to 6 days to make, then 8 to 12 business days to Canada. What they cost: [OLGA Link](../bom/OLGA_LINK.md), [OLGA Rail](../bom/OLGA_RAIL.md), [OLGA Iris](../bom/OLGA_IRIS.md). The prices are guesses, so [get one real quote](#get-one-real-quote-first) today. It costs nothing.
 
 **How:** upload STEP and PDF of a part at [JLCCNC](https://jlccnc.com/cnc-machining-quote), or DXF and PDF of a sheet part at its [sheet metal page](https://jlccnc.com/sheet-metal-quote). Set material, finish and quantity from the table, and ask the staff to follow the PDF. The first time, read [the order page line by line](#fill-in-the-order-page).
 
@@ -18,7 +18,7 @@ They need 3 to 6 days to make, then 8 to 12 business days to Canada. What they c
 |---|---|---|---|---|---|
 | Cam Disc | [STEP](link/drawings/cam_disc.step), [PDF](link/drawings/cam_disc.pdf), [DXF](link/drawings/cam_disc.dxf) | 1 | Aluminum 7075-T6 | Hard anodized black, layer 0.05 +/-20 %, half of it grows outward | **Last,** after step 11 of the build |
 | Robot Plate | [STEP](link/drawings/robot_plate.step), [PDF](link/drawings/robot_plate.pdf), [DXF](link/drawings/robot_plate.dxf) | 1 | Aluminum 6061-T6 | As machined, no coating | after the test coupon |
-| Motor Plate | [STEP](link/drawings/motor_plate.step), [PDF](link/drawings/motor_plate.pdf), [DXF](link/drawings/motor_plate.dxf) | 1 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | As cut, edges broken | after the test coupon |
+| Motor Plate, 90 x 71 mm | [STEP](link/drawings/motor_plate.step), [PDF](link/drawings/motor_plate.pdf), [DXF](link/drawings/motor_plate.dxf) | 1 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | As cut, edges broken | after the test coupon |
 | Lever Plate Left | [STEP](link/drawings/lever_plate_left.step), [PDF](link/drawings/lever_plate_left.pdf), [DXF](link/drawings/lever_plate_left.dxf) | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | after the test coupon |
 | Lever Plate Right | [STEP](link/drawings/lever_plate_right.step), [PDF](link/drawings/lever_plate_right.pdf), [DXF](link/drawings/lever_plate_right.dxf) | 1 | Aluminum 7075-T6 | Bead blasted, anodized black. Pin holes 5 and 8: masked, or reamed after anodizing | after the test coupon |
 | Foot Strip | [STEP](link/drawings/foot_strip.step), [PDF](link/drawings/foot_strip.pdf), [DXF](link/drawings/foot_strip.dxf) | 5, one for the test coupon | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | Anodized black, or as cut | after the test coupon |
@@ -26,8 +26,6 @@ They need 3 to 6 days to make, then 8 to 12 business days to Canada. What they c
 <!-- /table -->
 
 ![Metal parts of OLGA Link pulled apart: cam disc, two lever plates, motor plate, robot plate and four small foot strips](../docs/img/build_link_metal.jpg)
-
-**Foot Strip: order 5, not 4.** Four go into the hand, one is for the [test coupon](print_coupon/README.md).
 
 **Lever Plates:** they are [a mirror pair](#the-lever-plates-one-right-and-one-left). Order one of each, not two of one.
 
@@ -38,18 +36,41 @@ They need 3 to 6 days to make, then 8 to 12 business days to Canada. What they c
 |---|---|---|---|---|---|
 | Robot Plate | [STEP](rail/drawings/robot_plate.step), [PDF](rail/drawings/robot_plate.pdf), [DXF](rail/drawings/robot_plate.dxf) | 1 | Aluminum 6061-T6 | As machined, no coating | after the test coupon |
 | Jaw | [STEP](rail/drawings/jaw.step), [PDF](rail/drawings/jaw.pdf) | 2 | Aluminum 6061-T6 | Bead blasted, anodized black | after the test coupon |
-| Motor Plate | [STEP](rail/drawings/motor_plate.step), [PDF](rail/drawings/motor_plate.pdf), [DXF](rail/drawings/motor_plate.dxf) | 1 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | As cut, edges broken | after the test coupon |
+| Motor Plate, 70 x 60 mm | [STEP](rail/drawings/motor_plate.step), [PDF](rail/drawings/motor_plate.pdf), [DXF](rail/drawings/motor_plate.dxf) | 1 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | As cut, edges broken | after the test coupon |
 | Deck | [STEP](rail/drawings/deck.step), [PDF](rail/drawings/deck.pdf), [DXF](rail/drawings/deck.dxf) | 1 | Aluminum 5052, 1.5 sheet | Anodized black | after the test coupon |
-| Hub | [STEP](rail/drawings/hub.step), [PDF](rail/drawings/hub.pdf), [DXF](rail/drawings/hub.dxf) | 1 | Aluminum 6061-T6 | As machined, no coating | after the test coupon |
+| Hub, 14.1 mm long | [STEP](rail/drawings/hub.step), [PDF](rail/drawings/hub.pdf), [DXF](rail/drawings/hub.dxf) | 1 | Aluminum 6061-T6 | As machined, no coating | after the test coupon |
 | Foot Strip | [STEP](rail/drawings/foot_strip.step), [PDF](rail/drawings/foot_strip.pdf), [DXF](rail/drawings/foot_strip.dxf) | 5, one for the test coupon | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | Anodized black, or as cut | after the test coupon |
 
 <!-- /table -->
 
 ![Metal parts of OLGA Rail pulled apart: two long jaws, deck, hub, motor plate, robot plate and four small foot strips](../docs/img/build_rail_metal.jpg)
 
-**Foot Strip: order 5, not 4.** Four go into the hand, one is for the [test coupon](print_coupon/README.md).
+## OLGA Iris
 
-**You build both hands?** Robot Plate and Foot Strips are the same in both, order them once. The Motor Plates have the same name but are different parts.
+<!-- table iris metal_parts -->
+| Part | Upload | Quantity | Material | Finish | When to order |
+|---|---|---|---|---|---|
+| Robot Plate | [STEP](iris/drawings/robot_plate.step), [PDF](iris/drawings/robot_plate.pdf), [DXF](iris/drawings/robot_plate.dxf) | 1 | Aluminum 6061-T6 | As machined, no coating | after the test coupon |
+| Motor Plate, 59 x 55 mm | [STEP](iris/drawings/motor_plate.step), [PDF](iris/drawings/motor_plate.pdf), [DXF](iris/drawings/motor_plate.dxf) | 1 | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | As cut, edges broken | after the test coupon |
+| Hub, 18.1 mm long | [STEP](iris/drawings/hub.step), [PDF](iris/drawings/hub.pdf), [DXF](iris/drawings/hub.dxf) | 1 | Aluminum 6061-T6 | As machined, no coating | after the test coupon |
+| Foot Strip | [STEP](iris/drawings/foot_strip.step), [PDF](iris/drawings/foot_strip.pdf), [DXF](iris/drawings/foot_strip.dxf) | 5, one for the test coupon | Aluminum 5052-H32 or 6061-T6, 3.0 sheet | Anodized black, or as cut | after the test coupon |
+
+<!-- /table -->
+
+![Metal parts of OLGA Iris pulled apart: hub, motor plate, robot plate and four small foot strips](../docs/img/build_iris_metal.jpg)
+
+## More than one hand
+
+Robot Plate and Foot Strip are the same in all three hands, so order them together from one set of files. One Robot Plate for each robot is enough.
+
+Motor Plates and Hubs have the same name in each hand but are different parts. Write the name of the hand into the note for the staff and ask them to pack each hand apart. By size you can tell them apart, too:
+
+| | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---|---|
+| Motor Plate, outside | 90 x 71 mm | 70 x 60 mm | 59 x 55 mm |
+| Hub, length | has none | 14.1 mm | 18.1 mm |
+
+<!-- source: sizes: drawings/machining.csv of each hand -->
 
 ## Optional, for UR20 and UR30
 
@@ -66,7 +87,7 @@ They need 3 to 6 days to make, then 8 to 12 business days to Canada. What they c
 
 ## Get one real quote first
 
-Take the most expensive part: the **Cam Disc** for OLGA Link, the **Jaw** for OLGA Rail. Upload it, set all options as below, and look at the price. A quote costs nothing and you do not have to order. Is it far above our guess? Ask the staff which size makes it expensive, and ask a second shop.
+Take the most expensive part: the **Cam Disc** for OLGA Link, the **Jaw** for OLGA Rail, the **Hub** for OLGA Iris. Upload it, set all options as below, and look at the price. A quote costs nothing and you do not have to order. Is it far above our guess? Ask the staff which size makes it expensive, and ask a second shop.
 
 ## Fill in the order page
 
@@ -83,7 +104,7 @@ We describe [JLCCNC](https://jlccnc.com/cnc-machining-quote), because our prices
 9. **Compare page and drawing.** When they disagree, the web page wins. This is the most common way to get a wrong part.
 10. **Wait for the staff.** They look at the files and answer, often with a question. Answer it before you pay.
 
-**Sheet parts:** both Motor Plates, the Deck and the Foot Strips. The sheet metal page has only aluminum 5052, and that is fine for these parts. Laser cut sheet costs less than milling.
+**Sheet parts:** all Motor Plates, the Deck and the Foot Strips. The sheet metal page has only aluminum 5052, and that is fine for these parts. Laser cut sheet costs less than milling.
 
 **Delivery:** the cheap line takes parcels up to 1.5 kg and US$99 of goods. A bigger order goes by UPS and costs more. Tax and duty come on top.
 
@@ -118,7 +139,7 @@ The drawings show them with GD&T symbols per ASME Y14.5-2018. Sheet 2 of each dr
 | | step between plate and neck 2.95 +/-0.05 | The plate sits on the rail blocks, the neck stands beside the rail. The step decides how much air is left |
 | | plate 5.2 +/-0.05 thick. Its back flat within 0.05 over the four holes of each rail block, within 0.1 over all | It is screwed to the two rail blocks. A bent plate makes them run hard |
 | | the four holes over each rail block, +/-0.1 to each other, their middle 11.1 +/-0.1 below the finger seat | All four heads must sit, and both fingertips must have the same height |
-| **Hub** | stem 11.965 +/-0.02 | The gear slides on and is glued |
+| **Hub** of OLGA Rail and of OLGA Iris | stem 11.965 +/-0.02 | The gear slides on and is glued |
 | | boss 14.94 +/-0.02 | It keeps the gear in the middle of the motor |
 | | stem runs true to the boss within 0.05 (total runout) | Else the gear binds once in every turn |
 | | three screw holes on circle 27, place within dia 0.1 | Else the gear sits beside the middle |
@@ -133,7 +154,7 @@ The drawings show them with GD&T symbols per ASME Y14.5-2018. Sheet 2 of each dr
 
 **Measure your motor first.** The bosses of Cam Disc and Hub sit in a round recess of about 15 mm in the motor. The maker does not publish its tolerance. If yours is different, change the size before you order.
 
-<!-- source: DRAW entries in mechanical/link/table.py, mechanical/rail/table.py and mechanical/common/olga_shared.py. Best tolerance: mechanical/cadkit/DRAWINGS.md -->
+<!-- source: DRAW entries in mechanical/link/table.py, mechanical/rail/table.py, mechanical/iris/table.py and mechanical/common/olga_shared.py. Best tolerance: mechanical/cadkit/DRAWINGS.md -->
 
 ## What you do at home
 
@@ -167,7 +188,9 @@ Measure before you glue or screw anything. A shop only takes back a part that no
 | Jaw | Slide a finger into its groove | Slides in, hardly moves sideways |
 | Hub | Put the gear on without glue | Slides on, does not wobble |
 | Robot Plate | Push the 6 mm pin in | Firm thumb pressure |
-| Motor Plate, Deck, Jaw | Lay it on a sheet of glass | Does not rock, no light under it |
+| Jaw | Lay it on a sheet of glass | Does not rock, no light under it |
+| Motor Plate, Deck | The same, with a feeler gauge | May come bent, press it flat by hand: 0.1 mm for the Motor Plate, 0.3 mm for the Deck |
+| Motor Plate of OLGA Iris | Push it up through the foot into the empty body | It does not stick, and four M3 x 6 start by hand |
 
 **A size is wrong?** Take a photo with the caliper on it and send it to the shop with the drawing. Do not file a tight face.
 

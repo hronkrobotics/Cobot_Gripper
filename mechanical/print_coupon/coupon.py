@@ -9,7 +9,14 @@ Every numbered piece is CUT OUT of the real part: the part script of the hand dr
 and it is laid on the bed the same way up as the real part. Sizes of holes and seats are not typed here a second time, only the place of a few boxes. After a change in the hand run the commands again.
 Added by this script are only: flat strips with the numbers, plates and walls to hold a piece during the glue test, the rows of holes, and one round
 opening behind the glued bearing.
-This script works with the local back end only (build123d), not inside Fusion."""
+This script works with the local back end only (build123d), not inside Fusion.
+
+Not on the coupon: the hex sleeves of the lever plates of OLGA Link (the same lying hole as 13, with more play: try one in the real arm before you mix the glue), its inserts for the motor plate (same hole as 10,
+more plastic round it), its Spring Post and Spring Tube (a lot of play, put the real parts together by hand first), the door, the parting line of the shells and the deck of OLGA Rail (0.1 to 0.3 mm of play, a file
+corrects them), soft guards, grommet, caps and stops (they fit in any case), and long parts that bend up at the corners (look at the first shell on a flat table). The groove of the rail is only 30 mm long here,
+so it does not show if the full 151 mm are straight.
+Loads of the glue test: each joint gets about twice the highest load that we calculated for the hand. Pin 13: 22 N/mm2 (10.5 in an arm at 100 N grip, mechanical/link/calc.py). Foot Strip: 3.0 N/mm2 (1.5 with
+100 N from the side at a fingertip of OLGA Rail, 310 N on 206 mm2, mechanical/rail/fem_body.py). Bearing 12: 0.39 N/mm2 along its axis (0.2, mechanical/link/fem_body.py)."""
 import hashlib
 import importlib
 import math
@@ -773,7 +780,7 @@ class Draw:
     def tests(self, which, top):
         s, y0 = 8.0, top + 238                                         # pixels per mm, upper face of the boards
         self.d.rectangle((0, top, self.im.width, self.im.height), fill=(250, 250, 251))
-        self.text(40, top + 22, 'Glue tests, seen from the side. One full 10 litre bucket on a cord, that is 10 kg', 30)
+        self.text(40, top + 22, 'Glue tests, seen from the side. One full 10 liter bucket on a cord, that is 10 kg', 30)
         shows = [('pin', 40, 'Pin in 13: lies on its side'), ('strip', 690, 'Foot Strip in 3: turned over'), ('seat', 1300, 'Bearing in 12: turned over')] if which == 'link' else [('strip', 40, 'Foot Strip in 3: turned over')] if which == 'rail' else [('side', 40, 'Foot Strip in 11')]
         for kind, x0, name in shows:
             self.text(x0, top + 76, name, 27)

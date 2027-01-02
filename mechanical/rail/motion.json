@@ -75,8 +75,8 @@
   "closed_deg": -3.82,
   "open_deg": 335.66
  },
- "opens_with_positive_motor": true,
- "opens_note": "seen from the fingertips the pinion turns clockwise when the hand opens; check the sign of the motor once with the springs out",
+ "opens_clockwise": true,
+ "opens_note": "as you look at the turning face of the motor, from the fingertips. Which way the angle of a real motor counts is another question: its board learns that once, command direction",
  "loss": {
   "efficiency": 0.95,
   "drag_Nm": 0.136
@@ -128,7 +128,7 @@
   "rpm": 30,
   "Nm": 2.4,
   "homing_rpm": 10,
-  "why": "calculated: at full speed and full torque a jaw hits a rubber stop with 681 N. The plastic behind it is inside our own limits up to about 185 N at the open end and 235 N at the closed end. With this rule the open stop gets 158 N. The closed stop gets up to 280 N, because the springs push along, but only from a hand without fingers and a program that keeps pushing. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.8 N m at most, better 1.5 (dev/simulation/experiments/rail)"
+  "why": "calculated: at full speed and full torque a jaw hits a rubber stop with 681 N. The plastic behind it is inside our own limits up to about 185 N at the open end and 225 N at the closed end. With this rule the open stop gets 158 N. The closed stop gets up to 280 N, because the springs push along, but only from a hand without fingers and a program that keeps pushing. Our firmware lets go when the hand closes on nothing: 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.5 N m at most (dev/simulation/experiments/rail)"
  },
  "give_side_50N_mm": 1.24,
  "give_side_note": "hand open, 50 N across, jaw + body + printed finger, calculated; add up to 0.2 mm of play",

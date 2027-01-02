@@ -1,16 +1,21 @@
 """Step-by-step build guide of a gripper: one numbered picture per build step, and BUILD.md. Made from table.py and steps.json.
 
     python build_guide.py link                  all pictures and BUILD.md
-    python build_guide.py link 5 7              only the pictures of steps 5 and 7, then BUILD.md
+    python build_guide.py link 5 7c             only the pictures of step 5 and the file step_07c.jpg, then BUILD.md
     python build_guide.py link text             only BUILD.md
     python build_guide.py options tables        only the tables in the pages PRINT.md, ORDER_METAL.md and options/README.md. "text" does that, too
+    python build_guide.py drawing setup link x.jpg      only this drawing (functions drawing_... below), into this file
 Needs BPY_PYTHON like photo.py. Pictures: <gripper>/guide/step_01.jpg ... New parts are blue and carry a number, screws and pins stand a little out of
 their holes, on a thin line. The numbers in the picture are the numbers in the parts table of the step.
 
 Entries of steps.json that only this tool reads (all optional, the other entries are explained in dev/site/README.md):
     "show": ["Motor Plate", "ak45*"]    work on the bench: of the earlier parts only these are in the picture. [] shows only new parts
     "only": ["Hub", "pinion*"]          of the new parts only these are in the picture
-    "hide": ["Front Shell", "armL/*"]   leave these out. In every list a pattern is a part name or group/part, so "armL/*" is the whole left arm
+    "hide": ["Front Shell", "armL/*"]   leave these out. In every list a pattern is a part name or group/part, so "armL/*" is the whole left arm. "m6x12_csk@5" = only the ones of step 5,
+                                        "m6x12_csk#2" = of several in one group and step only the second, in the order of table.py
+    "done": ["Crown"]                   new parts, or parts of "again", that are in their place already: gray, without a number
+    "shift": {"ak45*": [0, 0, -60]}     a part stands off by so many mm, without a line. For a unit on its way in
+    "cut": {"Body": "y<-5"}             only this side of the part is drawn, here what lies behind y = -5. To look inside
     "half": "front"                     "front" or "rear": leave out every part whose middle lies more than 5 mm on the other side of the parting plane y = 0
     "photo": [60, 25]                   camera for this picture, like "view": angle round the gripper (90 front, 0 right side, -90 back), angle above the ground
     "focus": ["m2.5x8*"]                the picture is filled by these parts
@@ -21,7 +26,7 @@ Entries of steps.json that only this tool reads (all optional, the other entries
     "more": [{"text": "The spring in its lock", "open": 78, "only": ["Spring*"], "photo": [30, 20]}]
                                         more pictures of the same step. Each takes its own open, show, only, hide, half, photo, focus and pull
     "part": "b"                         in a picture: it belongs to this part of the step (see "text"), without it to the first part
-    "drawing": "lock"                   in "more": no photo, a drawing from the function drawing_lock below
+    "drawing": "lock"                   in "more": no photo, a drawing from the function drawing_lock below (also "leads" and "setup")
     "also": [{"part": "Thermal fuse", "pieces": 1, "id": "E105"}]
                                         rows for the parts table that the CAD does not have in this step. "id" finds the shop in bom/olga.json, "from": "step 8" says where it lies
     "again": ["Cam Disc"]               parts of an earlier step that get a number and the blue color once more
@@ -29,6 +34,20 @@ Entries of steps.json that only this tool reads (all optional, the other entries
     "stand_in": {"Cam Disc": {"make": "tools.cam_trial", "part": "Cam Trial", "folder": "bench", "name": "Trial cam"}}
                                         this bench tool takes the place of the part, in the pictures and in the table, until a step has the part in "again"
     "links": {"test T02": "../../dev/tests/..."}       these words of the text become a link in BUILD.md
+    "props": [{"no": "A", "rod": [[0, 23, 27], [0, 23, 88]], "d": 3}]
+                                        in a picture: things that the CAD does not have, in yellow, with a letter instead of a number. World places in mm.
+                                        "rod" = from, to. "wrench": 10 (size), "at": [x, y, z], "deg": 30, "long": 150. "arrow": 30 (radius), "at", "from": 0, "to": 90 degrees,
+                                        "front": true stands it upright, as seen from the front (0 degrees = right, 90 = up)
+                                        A row of "also" with the same "no" explains the letter in the parts table. A "no" of more than two letters is a word in a box.
+                                        "box": [[x, y, z], [x, y, z]]. "ball": [x, y, z], "d": 2. "loop": [60, 24] is a cable tie with this free inside, "at", "rot". "coils" is a spring, see coil().
+                                        "color": yellow, orange, gray, dark, wood, glass, blue, light
+    "free": [{"part": "Spring Stretcher", "make": "tools.spring_stretcher", "at": [0, 0, 0], "rot": [0, 0, 90]}]
+                                        in a picture: a part of the hand or a bench tool at any place, turned round x, y, z. Otherwise like "props"
+    "paint": {"spring*": "orange"}      in a picture: another color for these parts
+    "lay": "back"                       in a picture: everything lies on its back, or on its "face". All places are still those of the standing hand
+Entries beside "steps", for the whole file:
+    "names": {"standoff_m6_60": "Steel core M6 x 60"}  name for people. Goes before dev/site/content/part_names.json
+    "same": {"spring_up": "spring_low"} two drawn parts that are one thing in the hand: one number, one row, counted once
 "text": one line for each action. A line "Part a, metal cam in:" starts a part of the step with its own list and pictures. "Careful, " starts a warning. The
 website shows the same lines, so every line begins with a capital letter and ends with a full stop.
 A new part that no picture of the step shows is reported as HIDDEN. Change photo, show, hide or pull until every part can be seen.
@@ -36,7 +55,7 @@ BUILD.md = guide_start.md + the steps + guide_end.md, both written by hand, both
 
 Tables that nobody types. A line in guide_start.md or guide_end.md that is only one of these words is replaced:
     {printed_parts}   pieces, material, nozzle, time, grams, plate        from table.py, print/parts.csv, print/PLATES.md
-    {metal_parts}     pieces, material, finish, size, files, price guess   from table.py, drawings/machining.csv, bom/olga.json
+    {metal_parts}     pieces, material, finish, size, files                from table.py, drawings/machining.csv
     {bench_tools}     the printed tools of the bench, time and grams       from bench/print/parts.csv
     {print_plates}    the plates with a link to each file, time and grams  from print/PLATES.md
     {bench_plates}    the same for the bench tools                         from bench/print/PLATES.md
@@ -64,7 +83,101 @@ BLUES = [(.33, .60, .97), (.16, .43, .88), (.47, .72, 1.0)]                  # b
 DEEP = (.05, .20, .62)                                                 # new screws, pins, bearings
 GUIDE = {'petcf': (.47, .48, .50), 'asagf': (.62, .60, .57), 'tpu': (.93, .66, .42), 'peba': (.86, .86, .82), '6061': (.80, .81, .83), 'steel': (.70, .71, .73),
          'stainless': (.74, .75, .77), 'brass': (.80, .68, .42), 'pom': (.82, .82, .82), 'pcb': (.22, .50, .34), 'rubber': (.35, .35, .36), 'copper': (.75, .50, .36)}
-SMALL = re.compile(r'^(m\d[\d.]*x|insert_|dowel_|b\d{3}(_2rs|zz)?$|standoff|shim|m\d.*washer|m\d.*nut)')
+SMALL = re.compile(r'^(m\d[\d.]*x|insert_|dowel_|b\d{3,4}(_2rs|zz)?$|standoff|shim|wave_washer|m\d.*washer|m\d.*nut)')
+HANDS = ('Link', 'Rail', 'Iris')
+
+
+YELLOW = (.98, .74, .10)                                               # things that the CAD does not have: pins, a wrench, arrows
+PAINT = dict(yellow=YELLOW, orange=(1.0, .42, .04), gray=(.60, .62, .65), dark=(.20, .21, .23), wood=(.78, .58, .34), glass=(.66, .84, .92), blue=BLUES[1], light=BLUES[2])
+
+
+def turned(v, rot):
+    """points turned round x, then y, then z, in degrees"""
+    for k, deg in enumerate(rot or ()):
+        c, s = np.cos(np.radians(deg)), np.sin(np.radians(deg))
+        i, j = (k + 1) % 3, (k + 2) % 3
+        v = v.copy()
+        v[:, i], v[:, j] = c * v[:, i] - s * v[:, j], s * v[:, i] + c * v[:, j]
+    return v
+
+
+def coil(q):
+    """a spring along z from z = 0. "coils": [[5, 6], [44, 80.9], [5, 6]] = five coils on 6 mm, then 44 on 80.9, then five on 6"""
+    r, w = (q['od'] - q['wire']) / 2, q['wire'] / 2
+    ang, z = [0.0], [0.0]
+    for n, long in q['coils']:
+        k = int(n * 24)
+        ang += [ang[-1] + 2 * np.pi * n * (i + 1) / k for i in range(k)]
+        z += [z[-1] + long * (i + 1) / k for i in range(k)]
+    ang, z = np.array(ang), np.array(z)
+    m, ring = len(ang), np.linspace(0, 2 * np.pi, 10, endpoint=False)
+    out, up = np.stack([np.cos(ang), np.sin(ang), 0 * ang], 1), np.array([0, 0, 1.0])
+    mid = out * r + z[:, None] * up
+    v = (mid[:, None] + w * (np.cos(ring)[None, :, None] * out[:, None] + np.sin(ring)[None, :, None] * up)).reshape(-1, 3)
+    i, j = np.meshgrid(np.arange(m - 1), np.arange(10), indexing='ij')
+    a, b, c, d = i * 10 + j, i * 10 + (j + 1) % 10, (i + 1) * 10 + j, (i + 1) * 10 + (j + 1) % 10
+    return v, np.concatenate([np.stack([a, b, c], -1).reshape(-1, 3), np.stack([b, d, c], -1).reshape(-1, 3)])
+
+
+def prop(q):
+    """mesh of a thing that is only in the picture, see "props" above"""
+    import manifold3d as m3
+    circle = lambda r: m3.CrossSection.circle(r, 48)
+    if 'coils' in q:
+        v, t = coil(q)
+        return turned(v, q.get('rot')) + np.array(q['at'], float), t
+    if 'box' in q:
+        a, b = (np.array(p, float) for p in q['box'])
+        m = m3.Manifold.cube((b - a).tolist()).translate(a.tolist())
+    elif 'ball' in q:
+        m = m3.Manifold.sphere(q.get('d', 2) / 2, 32).translate(q['ball'])
+    elif 'loop' in q:                                                  # a cable tie: long and wide are the free inside, it lies in the plane z = 0 before "rot"
+        x, y = (k / 2 for k in q['loop'])
+        r = min(x, y, q.get('r', 8))
+        inner = m3.CrossSection([[[-x + r, -y + r], [x - r, -y + r], [x - r, y - r], [-x + r, y - r]]]) if x > r and y > r else m3.CrossSection.square([max(2 * (x - r), .02), max(2 * (y - r), .02)], True)
+        inner = inner.offset(r, m3.JoinType.Round, 2, 64)
+        band = q.get('band', 3.6)
+        m = m3.Manifold.extrude(inner.offset(1.3, m3.JoinType.Round, 2, 64) - inner, band).translate([0, 0, -band / 2])
+        if q.get('head', True):                                        # its lock
+            m += m3.Manifold.cube([6.5, 5.0, 5.6], True).translate([q.get('head_x', 0), y + 2.2, 0])
+        mesh = m.to_mesh()
+        return turned(np.array(mesh.vert_properties, float)[:, :3], q.get('rot')) + np.array(q['at'], float), np.array(mesh.tri_verts)
+    elif 'rod' in q:
+        a, b = (np.array(p, float) for p in q['rod'])
+        d = b - a
+        n = float(np.linalg.norm(d))
+        r = q.get('d', 3) / 2
+        m = m3.Manifold.extrude(circle(r), n)
+        if q.get('tip'):                                               # a straight arrow
+            m += m3.Manifold.cylinder(6.5 * r, 2.4 * r, 0.05, 48).translate([0, 0, n])
+        m = m.rotate([0, float(np.degrees(np.arccos(d[2] / n))), float(np.degrees(np.arctan2(d[1], d[0])))]).translate(a.tolist())
+    elif 'wrench' in q:                                                # open end, the jaw at "at", the handle points to "deg"
+        w, long = q['wrench'], q.get('long', 120)
+        hexagon = m3.CrossSection.circle(w / 3 ** .5, 6)                # two of its flats lie along the handle, so "deg" is the angle of a corner of the nut
+        c = circle(w * 1.1) + m3.CrossSection.square([long, w * .9]).translate([0, -w * .45]) + circle(w * .9).translate([long, 0])
+        c = c - hexagon - m3.CrossSection.square([w * 2, w]).translate([-w * 2, -w / 2]) - circle(w * .45).translate([long, 0])
+        m = m3.Manifold.extrude(c, q.get('t', 5)).rotate([0, 0, q.get('deg', 0)]).translate(q['at'])
+    else:                                                              # bent arrow round the upright axis through "at", with "front" round the axis that points to the front
+        r, a, b, w = q['arrow'], q.get('from', 0), q.get('to', 90), q.get('w', 2.4)
+        s = 1 if b > a else -1
+        n = max(4, int(abs(b - a) / 4))
+        on = lambda deg, k=r: [k * np.cos(np.radians(deg)), k * np.sin(np.radians(deg))]
+        angles = np.linspace(a, b, n + 1)
+        ring = [on(x, r + w / 2) for x in angles] + [on(x, r - w / 2) for x in angles[::-1]]
+        tip = [on(b, r + w * 1.6), on(b + s * np.degrees(w * 3.4 / r)), on(b, r - w * 1.6)]
+        c = m3.CrossSection([ring[::s]]) + m3.CrossSection([tip[::s]])      # the outline has to run counter-clockwise
+        m = m3.Manifold.extrude(c, q.get('t', 1.2))
+        m = m.transform([[-1, 0, 0, q['at'][0]], [0, 0, 1, q['at'][1]], [0, 1, 0, q['at'][2]]]) if q.get('front') else m.translate(q['at'])
+    mesh = m.to_mesh()
+    return np.array(mesh.vert_properties, float)[:, :3], np.array(mesh.tri_verts)
+
+
+def trim(m, cut):
+    """mesh of what is left of a part: "y<-5" keeps only what lies behind y = -5"""
+    k, side, at = re.match(r'([xyz])([<>])(-?[\d.]+)$', cut).groups()
+    d = 1 if side == '>' else -1
+    q = m.trim_by_plane([float(d * (x == k)) for x in 'xyz'], d * float(at)).to_mesh()
+    return np.array(q.vert_properties, float)[:, :3], np.array(q.tri_verts)
 
 
 def match(name, group, pats):
@@ -92,7 +205,7 @@ def plain(part, table):
     m = re.match(r'^insert_m([\d.]+)$', part)
     if m:
         return f'M{m[1]} heat-set insert'
-    m = re.match(r'^b(\d{3})$', part)
+    m = re.match(r'^b(\d{3,4})$', part)
     if m:
         return f'Ball bearing {m[1]}'
     m = re.match(r'^m([\d.]+)_washer$', part)
@@ -125,13 +238,15 @@ def buy_list(folder):
             items = json.load(h)['items']
     except FileNotFoundError:
         return out
-    for it in items:
-        for k in re.split(r',\s*', it['cad']):
-            for g in (' (Link)', ' (Rail)'):                            # "Motor Plate (Link)" is another part than "Motor Plate (Rail)"
-                if k.endswith(g):
-                    k = k[:-len(g)] if g[2:-1].lower() == hand else ''
-            if k and (it['status'] == 'required' or hand not in ('link', 'rail')):
-                out.setdefault(k, it)
+    for own in (True, False):                                           # "Hub (Iris)" is another part than "Hub", so the names with a hand in brackets come first
+        for it in items:
+            for k in re.split(r',\s*', it['cad']):
+                m = re.search(r' \((%s)\)$' % '|'.join(HANDS), k)
+                if bool(m) != own or m and m[1].lower() != hand:
+                    continue
+                k = k[:m.start()] if m else k
+                if k and (it['status'] == 'required' or hand.title() not in HANDS):
+                    out.setdefault(k, it)
     return out
 
 
@@ -139,6 +254,9 @@ def file_of(folder, sub, part, ends):
     """exact spelling of the file: GitHub knows capital letters, Windows does not"""
     d, want = os.path.join(folder, sub), part.lower().replace(' ', '_') + ends
     return next((f'{sub}/{f}' for f in sorted(os.listdir(d)) if f.lower() == want), None) if os.path.isdir(d) else None
+
+
+APART = {'Hub': lambda e: f', {e[2]:.1f} mm long', 'Motor Plate': lambda e: ', {:.0f} x {:.0f} mm'.format(*sorted(e)[:0:-1])}   # same name in more than one hand, but another part
 
 
 def us(text):
@@ -185,7 +303,7 @@ class Tables:
         d = os.path.join(self.dir, sub, 'plates')
         out = ['| Open this file | Parts on it | Plastic | Time | Filament |', '|---|---|---|---|---|']
         for c in lines:
-            f = next((q for q in sorted(os.listdir(d)) if q.startswith(f'plate_{c[0]}_')), None) if os.path.isdir(d) else None
+            f = next((q for q in sorted(os.listdir(d)) if f'_plate_{c[0]}_' in q), None) if os.path.isdir(d) else None
             name = f'[Plate {c[0]}]({self.link(sub + "/plates/" + f)})' if f else f'Plate {c[0]}'
             parts = re.sub(r'\b1 x ', '', c[2])
             out.append(f'| {name} | {parts} | {c[4]} | {c[5]} | {c[6]} g |')
@@ -235,12 +353,14 @@ class Tables:
         out = ['| Part | Upload | Quantity | Material | Finish | When to order |', '|---|---|---|---|---|---|']
         missing = False
         draw = {**getattr(sys.modules.get('olga_shared'), 'DRAW', {}), **getattr(self.T, 'DRAW', {})}   # shared parts: common/olga_shared.py
+        coupon = self.A.name.title() not in HANDS or os.path.isdir(os.path.join(REPO, 'mechanical', 'print_coupon', self.A.name))      # else the hand has a fit test in bench/
         for part, n in sorted(self.of('machined'), key=lambda q: -self.A.grams(q[0])):
             r, d = rows.get(part, {}), draw.get(part, {})
             files = [(q, file_of(self.dir, 'drawings', part, '.' + q.lower())) for q in ('STEP', 'PDF', 'DXF')]
             missing = missing or not files[0][1] or not files[1][1]
-            out.append(f"| {part} | {', '.join(f'[{q}]({self.link(f)})' for q, f in files if f) or '-'} | {f'{n + 1}, one for the test coupon' if part == 'Foot Strip' else n} | {us(r.get('material') or d.get('material', '-'))} | "
-                       f"{us(r.get('finish') or d.get('finish') or getattr(self.T, 'FINISH', '-'))} | {'**Last,** after step 11 of the build' if part == 'Cam Disc' else 'after the test coupon'} |")
+            name = part + (APART[part](np.ptp(self.A.mesh(part)[0], axis=0)) if part in APART else '')
+            out.append(f"| {name} | {', '.join(f'[{q}]({self.link(f)})' for q, f in files if f) or '-'} | {f'{n + 1}, one for the test coupon' if part == 'Foot Strip' and coupon else n} | {us(r.get('material') or d.get('material', '-'))} | "
+                       f"{us(r.get('finish') or d.get('finish') or getattr(self.T, 'FINISH', '-'))} | {'**Last,** after step 11 of the build' if part == 'Cam Disc' else 'after the test coupon' if coupon else 'after the fit test'} |")
         if missing:
             out += ['', f"A part without files has no drawing yet. {self.command('drawing.py')} makes it."]
         return out
@@ -262,9 +382,21 @@ def pages(A):
             print(p)
 
 
+def parts_of(text):
+    """[[letter, title, actions], ...] of one step. A line "Part b, three springs:" begins a new part, every other line is one action"""
+    parts = [['', '', []]]
+    for q in text.strip().split('\n'):
+        m = re.match(r'^Part ([a-z]), (.+):$', q)
+        if m:
+            parts.append([m[1], m[2], []])
+        else:
+            parts[-1][2].append(q)
+    return [q for q in parts if q[0] or q[2]]
+
+
 class Guide:
     def __init__(self, gripper):
-        self.A = asm.Asm(gripper)
+        self.A = gripper if isinstance(gripper, asm.Asm) else asm.Asm(gripper)
         self.dir = self.A.dir
         with open(os.path.join(self.dir, 'steps.json'), encoding='utf8') as h:
             self.src = json.load(h)
@@ -276,7 +408,14 @@ class Guide:
                 for i, p in enumerate(self.place):
                     if fnmatch.fnmatchcase(p[2], pat):
                         self.num[i] = s['step']
-        self.names = names()
+        seen = {}
+        self.nth = []                                                  # 1, 2, ... among the same parts of one group and step
+        for n, (_, g, part, _, _) in zip(self.num, self.place):
+            seen[n, g, part] = seen.get((n, g, part), 0) + 1
+            self.nth.append(seen[n, g, part])
+        self.names = {**self.src.get('names', {}), **names()}
+        self.names.update(self.src.get('names', {}))
+        self.same = self.src.get('same', {})
         self.buy = buy_list(self.dir)
         with open(os.path.join(REPO, 'bom', 'olga.json'), encoding='utf8') as h:
             self.shop = {it['id']: it for it in json.load(h)['items']}
@@ -287,11 +426,20 @@ class Guide:
             now = {k: v for k, v in {**now, **s.get('stand_in', {})}.items() if not match(k, '', s.get('again'))}
             self.stand[s['step']] = now
 
+    def back(self, i, pats):
+        """place i has one of these patterns: a part name or group/part, with "@5" only the ones of step 5, with "#2" only the second one of this step in its group"""
+        g, part = self.place[i][1:3]
+        for q in pats or ():
+            name, step, nth = re.match(r'([^@#]*)(?:@(\d+))?(?:#(\d+))?$', q).groups()
+            if match(part, g, [name]) and step in (None, str(self.num[i])) and nth in (None, str(self.nth[i])):
+                return True
+        return False
+
     def new(self, n):
         """[(part, count), ...] of step n, own parts first, then bought ones, small things last"""
         c, old = {}, next((s.get('again') for s in self.steps if s['step'] == n), None)
         for i, p in enumerate(self.place):
-            if self.num[i] == n or self.num[i] < n and match(p[2], p[1], old):
+            if p[2] not in self.same and (self.num[i] == n or self.num[i] < n and self.back(i, old)):
                 c[p[2]] = c.get(p[2], 0) + 1
         return sorted(c.items(), key=lambda q: (bool(SMALL.match(q[0])), -self.A.grams(q[0])))
 
@@ -316,18 +464,26 @@ class Guide:
         order = [q[0] for q in self.new(n)]
         arr, items = {}, []
         for (i, g, part, f, _), num in zip(A.place(float(s.get('open', 0))), self.num):
-            fresh = num == n or num < n and match(part, g, s.get('again'))
-            keep = s.get('only' if fresh else 'show')
-            if num > n or match(part, g, s.get('hide')) or (keep is not None and not match(part, g, keep)):
+            done = self.back(i, s.get('done'))
+            fresh = not done and (num == n or num < n and self.back(i, s.get('again')))
+            keep = None if done else s.get('only' if fresh else 'show')
+            if num > n or self.back(i, s.get('hide')) or (keep is not None and not self.back(i, keep)):
                 continue
             v, t = self.world(n, part, f)
+            cut = next((q for k, q in (s.get('cut') or {}).items() if self.back(i, [k])), None)
+            if cut:
+                v, t = trim(self.A.closed(v, t), cut)
             if s.get('half') and dict(front=1, rear=-1)[s['half']] * (v[:, 1].min() + v[:, 1].max()) / 2 < -5:
                 continue
-            it = dict(name=part, mat='', own=True, fit=not s.get('focus') or match(part, g, s['focus']))
+            off = next((q for k, q in (s.get('shift') or {}).items() if self.back(i, [k])), None)
+            v = v + np.array(off, float) if off else v
+            it = dict(name=part, mat='', own=True, fit=not s.get('focus') or self.back(i, s['focus']))
             d = A.T.PARTS[part]
+            paint = next((q for k, q in (s.get('paint') or {}).items() if self.back(i, [k])), None)
             if fresh:
-                it.update(col=DEEP if SMALL.match(part) else BLUES[order.index(part) % 3], label=order.index(part) + 1)
-                off = next((q for k, q in (s.get('pull') or {}).items() if match(part, g, [k])), None)
+                k = order.index(self.same.get(part, part))
+                it.update(col=DEEP if SMALL.match(part) else BLUES[k % 3], label=k + 1)
+                off = next((q for k, q in (s.get('pull') or {}).items() if self.back(i, [k])), None)
                 if off is None and SMALL.match(part):
                     z = np.array(f[3], float)
                     size = float(np.ptp(A.mesh(part)[0][:, 2]))
@@ -336,8 +492,25 @@ class Guide:
                     it['pull'] = dict(shift=[float(q) for q in off])
             else:
                 it['col'] = (.40, .41, .43) if part.startswith('ak45') else GUIDE['petcf'] if part in self.stand[n] else GUIDE.get(d.get('mat'), (.6, .6, .62))
+            if paint:
+                it['col'] = PAINT[paint]
             arr[f'v{len(items)}'], arr[f't{len(items)}'] = v.astype(np.float32), t.astype(np.int32)
             items.append(it)
+        for q in s.get('free', []) + s.get('props', []):
+            if 'part' in q:                                            # a part of the hand or a bench tool, anywhere in the picture
+                if q.get('make'):
+                    A.T.PARTS.setdefault(q['part'], dict(make=q['make'], kind='printed', mat='petcf'))
+                v, t = A.mesh(q['part'])
+                v = turned(v, q.get('rot')) + np.array(q['at'], float)
+            else:
+                v, t = prop(q)
+            arr[f'v{len(items)}'], arr[f't{len(items)}'] = v.astype(np.float32), t.astype(np.int32)
+            items.append(dict(name=q.get('part') or f"prop {q.get('no', '')}", mat='', own=True, fit=q.get('fit', not s.get('focus')), col=PAINT[q.get('color', 'yellow')], **({'label': q['no']} if q.get('no') else {})))
+        if s.get('lay'):                                               # "back": the front looks up. "face": the front looks down
+            sign = [1, -1, 1] if s['lay'] == 'back' else [1, 1, -1]
+            for k, it in enumerate(items):
+                arr[f'v{k}'] = arr[f'v{k}'][:, [0, 2, 1]] * np.array(sign, np.float32)
+                it.get('pull', {}).update({w: [q[0] * sign[0], q[2] * sign[1], q[1] * sign[2]] for w, q in it.get('pull', {}).items() if w in ('axis', 'shift')})
         az, el = (s.get('photo') or s.get('view') or [60, 25])[:2]
         a, e = np.radians(az), np.radians(el)
         npz = os.path.join(folder, name + '.npz')
@@ -349,7 +522,7 @@ class Guide:
         bpy = os.environ.get('BPY_PYTHON', '')
         if not bpy:
             sys.exit('Set BPY_PYTHON to the Python that has bpy (see photo.py).')
-        todo = [q for s in self.steps if not only or s['step'] in only for q in self.shots(s)]
+        todo = [q for s in self.steps for q in self.shots(s) if not only or str(s['step']) in only or q[0][5:-4].lstrip('0') in only]
         os.makedirs(self.out, exist_ok=True)
         for name, s in [q for q in todo if q[1].get('drawing')]:
             globals()['drawing_' + s['drawing']](os.path.join(self.out, name), self.A.name)
@@ -369,10 +542,12 @@ class Guide:
                 if os.path.exists(j['path'] + '.json'):
                     with open(j['path'] + '.json', encoding='utf8') as h:
                         marks = {k: m for k, m in json.load(h).items() if m['seen']}
-                seen.setdefault(s['step'], set()).update(int(k) for k in marks)
+                for k in {q['no'] for q in s.get('free', []) + s.get('props', []) if q.get('no')} - set(marks):
+                    print(f'guide/{name}  HIDDEN: prop {k}')
+                seen.setdefault(s['step'], set()).update(int(k) for k in marks if k.isdigit())
                 draw(j['path'], marks, os.path.join(self.out, name))
                 print(f'guide/{name}  {len(marks)} numbers')
-            for n, got in seen.items():
+            for n, got in seen.items() if not only or all(q.isdigit() for q in only) else ():
                 miss = [plain(p, self.names) for i, (p, _) in enumerate(self.new(n)) if i + 1 not in got]
                 if miss:
                     print(f'step {n} HIDDEN: {", ".join(miss)}')
@@ -429,14 +604,7 @@ class Guide:
                 out.append('> [!WARNING]\n> ' + linked(s['warn']) + '\n')
             new = [self.row(s, part, c) for part, c in self.new(s['step'])]
             also = [self.more_row(q) for q in s.get('also', [])]
-            parts, name = [('', '', [])], None                         # (letter, title, actions)
-            for q in s['text'].strip().split('\n'):
-                m = re.match(r'^Part ([a-z]), (.+):$', q)
-                if m:
-                    parts.append((m[1], m[2], []))
-                else:
-                    parts[-1][2].append(q)
-            parts = [q for q in parts if q[0] or q[2]]
+            parts = parts_of(s['text'])
             shots = self.shots(s)
             for i, (letter, title, do) in enumerate(parts):
                 mine = [(f, q) for f, q in shots if q.get('part', parts[0][0]) == letter]
@@ -444,7 +612,7 @@ class Guide:
                     out += self.show(mine, s, k)
                 if not i and (new or also):
                     out.append('| No. | Part | Pieces | From |\n|---|---|---|---|')
-                    out += [f'| {j + 1} | {q} |' for j, q in enumerate(new)] + [f'| | {q} |' for q in also] + ['']
+                    out += [f'| {j + 1} | {q} |' for j, q in enumerate(new)] + [f"| {d.get('no', '')} | {q} |".replace('|  |', '| |') for d, q in zip(s.get('also', []), also)] + ['']
                 if not i and s.get('tools'):
                     out.append('**Tools:** ' + ' · '.join(s['tools']) + '\n')
                 if not i and s.get('torque'):
@@ -538,58 +706,120 @@ def drawing_lock(path, hand):
     im.resize((W, 620), Image.LANCZOS).save(path, quality=88, optimize=True)
 
 
+def _plug(dr, x, y, n, name):
+    """board plug with its pin numbers"""
+    dr.rounded_rectangle([x, y, x + 200, y + n * 110], 18, fill=(255, 255, 255), outline=INK, width=5)
+    for i in range(n):
+        dr.text((x + 100, y + 55 + i * 110), str(i + 1), font=font(48), fill=INK, anchor='mm')
+    dr.text((x + 100, y - 40), name, font=font(40), fill=INK, anchor='mm')
+
+
+def _wire(dr, pts, col, width=13):
+    dr.line(pts, fill=INK, width=width + 7, joint='curve')
+    dr.line(pts, fill=col, width=width, joint='curve')
+
+
+RED, BLACK, WHITE, BLUE, GRAY, BROWN, YELLOW_, GREEN = (196, 40, 40), (40, 40, 44), (255, 255, 255), (38, 96, 200), (140, 146, 156), (134, 84, 44), (226, 176, 30), (40, 140, 80)
+ALARM, BRASS, TAPE = (170, 24, 24), (236, 206, 120), (244, 184, 84)
+
+
 def drawing_leads(path, hand):
-    """the two leads with their lengths. Pins from electrical/olga_board/README.md, lengths from the step"""
-    im, dr = sheet(900)
+    """the two leads with their lengths. Pins from electrical/olga_board/README.md, lengths from the step. Motor plug XT30(2+2): order of the contacts and the colors as on the power cable of the maker"""
+    im, dr = sheet(910)
     from PIL import Image
-    long = {'link': '105 mm from the back of the motor plug to the top of the board plug', 'rail': '50 mm from the motor plug to the board plug, 55 mm at most'}[hand]
-    red, black, yellow, green, gray, white, brown = (196, 40, 40), (40, 40, 44), (226, 176, 30), (40, 140, 80), (140, 146, 156), (255, 255, 255), (134, 84, 44)
-
-    def plug(x, y, n, name, side):
-        dr.rounded_rectangle([x, y, x + 200, y + n * 110], 18, fill=(255, 255, 255), outline=INK, width=5)
-        for i in range(n):
-            dr.text((x + 100, y + 55 + i * 110), str(i + 1), font=font(48), fill=INK, anchor='mm')
-        dr.text((x + 100, y - 40), name, font=font(40), fill=INK, anchor='mm')
-
-    def wire(pts, col):
-        dr.line(pts, fill=INK, width=20, joint='curve')
-        dr.line(pts, fill=col, width=13, joint='curve')
-
+    short = '50 mm from the motor plug to the board plug, 55 mm at most'
+    long = {'link': '105 mm from the back of the motor plug to the top of the board plug', 'rail': short, 'iris': short}[hand]
     dr.text((60, 60), 'Motor lead', font=font(60), fill=INK, anchor='lm')
     dr.text((420, 64), long, font=font(42, False), fill=INK, anchor='lm')
-    plug(2300, 180, 6, 'Board plug, 6 pins', 1)
-    cups = (('CAN H, small cup', 235, 70), ('CAN L, small cup', 345, 70), ('GND, big cup', 510, 150), ('24 V, big cup', 730, 150))
-    dr.text((420, 140), 'Motor plug, seen on its cups', font=font(40), fill=INK, anchor='mm')
-    dr.rounded_rectangle([180, 180, 660, 840], 24, fill=(255, 255, 255), outline=INK, width=5)
-    for name, y, d in cups:
-        dr.ellipse([600 - d / 2, y - d / 2, 600 + d / 2, y + d / 2], fill=(236, 206, 120), outline=INK, width=4)
-        dr.text((510, y), name, font=font(35), fill=INK, anchor='rm')
-    for i, (y, col) in enumerate(((235, green), (345, yellow), (485, black), (540, black), (705, red), (760, red))):
-        wire([(610, y), (1200, y), (1700, 235 + i * 110), (2298, 235 + i * 110)], col)
-    dr.text((1330, 890), 'Which big cup is plus? Step ' + {'link': '3b', 'rail': '6c'}[hand] + ' finds it out, before the lead goes onto the motor. The wire colors here are an example.', font=font(40, False), fill=(170, 24, 24), anchor='mm')
+    dr.text((470, 200), 'Motor plug, seen on its solder cups', font=font(40), fill=INK, anchor='mm')
+    dr.rounded_rectangle([120, 245, 820, 535], 24, fill=(255, 255, 255), outline=INK, width=5)
+    for x, y, d in ((240, 390, 170), (465, 390, 170), (740, 325, 66), (740, 455, 66)):
+        dr.ellipse([x - d / 2, y - d / 2, x + d / 2, y + d / 2], fill=BRASS, outline=INK, width=4)
+    for pts, col in (([(740, 325), (1000, 325), (1260, 235), (2298, 235)], WHITE), ([(740, 455), (1060, 455), (1380, 345), (2298, 345)], BLUE),
+                     ([(497, 420), (497, 600), (1180, 600), (1480, 455), (2298, 455)], BLACK), ([(433, 420), (433, 660), (1290, 660), (1560, 565), (2298, 565)], BLACK),
+                     ([(272, 420), (272, 720), (1400, 720), (1560, 675), (2298, 675)], RED), ([(208, 420), (208, 780), (1480, 780), (1560, 785), (2298, 785)], RED)):
+        _wire(dr, pts, col)
+    for x, t in ((240, '24 V'), (465, 'GND')):
+        dr.text((x, 360), t, font=font(44), fill=INK, anchor='mm')
+    for y, t in ((325, 'CAN H'), (455, 'CAN L')):
+        dr.text((694, y), t, font=font(34), fill=INK, anchor='rm')
+    for i, t in enumerate(('CAN H, white', 'CAN L, blue', 'GND, black', 'GND, black', '24 V, red', '24 V, red')):
+        dr.text((2260, 235 + i * 110 - 32), t, font=font(34, False), fill=INK, anchor='rm')
+    _plug(dr, 2300, 180, 6, 'Board plug, 6 pins')
+    dr.text((60, 866), 'Order and colors as on the power cable from the box of the motor. Lay that cable beside your plug, the same side up. Your own wires may have other colors.', font=font(38, False), fill=INK, anchor='lm')
+    dr.text((60, 922), 'Step ' + {'link': '3b', 'rail': '6c', 'iris': '4a'}[hand] + ' checks plus with a meter, before this lead goes onto the motor.', font=font(40), fill=ALARM, anchor='lm')
 
-    y0 = 1060
-    dr.text((60, y0 - 60), 'Robot lead', font=font(60), fill=INK, anchor='lm')
-    plug(2300, y0 + 100, 4, 'Board plug, 4 pins', 1)
-    rows = (('Gray, +24 V, round plug pin 5', gray), ('RED, GND, round plug pin 8', red), ('White, RS485 A, pin 1', white), ('Brown, RS485 B, pin 2', brown))
+    y0 = 1080
+    dr.text((60, y0 - 50), 'Robot lead', font=font(60), fill=INK, anchor='lm')
+    _plug(dr, 2300, y0 + 100, 4, 'Board plug, 4 pins')
+    rows = (('Gray, +24 V, round plug pin 5', GRAY), ('RED, GND, round plug pin 8', RED), ('White, RS485 A, pin 1', WHITE), ('Brown, RS485 B, pin 2', BROWN))
+    joint = lambda x, y: dr.ellipse([x - 24, y - 24, x + 24, y + 24], fill=(190, 196, 206), outline=INK, width=4)
     for i, (name, col) in enumerate(rows):
         y = y0 + 155 + i * 110
         dr.text((60, y), name, font=font(40), fill=INK, anchor='lm')
-        wire([(760, y), (2298, y)], col)
-        if i:
-            dr.ellipse([1866, y - 24, 1914, y + 24], fill=(190, 196, 206), outline=INK, width=4)
-            dr.text((2100, y - 34), '40 mm', font=font(36), fill=INK, anchor='mm')
+        _wire(dr, [(760, y), (2298, y)], col)
+        joint(1890, y)
+        dr.text((2100, y - 34), '40 mm', font=font(36), fill=INK, anchor='mm')
     y = y0 + 155
     dr.rounded_rectangle([1420, y - 46, 1760, y + 46], 22, fill=(250, 226, 150), outline=INK, width=5)
     dr.text((1590, y), 'Thermal fuse', font=font(40), fill=INK, anchor='mm')
-    for x in (1190, 1880):
-        dr.ellipse([x - 24, y - 24, x + 24, y + 24], fill=(190, 196, 206), outline=INK, width=4)
-    dr.ellipse([826, y - 24, 874, y + 24], fill=(190, 196, 206), outline=INK, width=4)
+    joint(1190, y)
+    joint(850, y)
     dr.text((1030, y - 44), '80 mm', font=font(40), fill=INK, anchor='mm')
-    dr.text((2100, y - 34), '40 mm', font=font(36), fill=INK, anchor='mm')
-    dr.text((1590, y - 80), 'both leads cut to 30 mm, one folded back', font=font(36, False), fill=INK, anchor='mm')
+    dr.text((1590, y - 80), 'folded and taped, see its page', font=font(36, False), fill=INK, anchor='mm')
     dr.text((60, y0 + 640), 'Gray dots are solder joints, each under a shrink sleeve. Insulate the other four robot wires one by one.', font=font(40, False), fill=INK, anchor='lm')
-    im.resize((W, 900), Image.LANCZOS).save(path, quality=88, optimize=True)
+    im.resize((W, 910), Image.LANCZOS).save(path, quality=88, optimize=True)
+
+
+def drawing_setup(path, hand=''):
+    """what is connected to what while the motor gets its settings. From the manual of the maker and software/firmware_ak/README.md, part A"""
+    im, dr = sheet(690)
+    from PIL import Image
+
+    def box(x0, y0, x1, y1, lines, fill=(255, 255, 255)):
+        dr.rounded_rectangle([x0, y0, x1, y1], 26, fill=fill, outline=INK, width=5)
+        for i, (t, size, bold) in enumerate(lines):
+            dr.text(((x0 + x1) / 2, (y0 + y1) / 2 + (i - (len(lines) - 1) / 2) * 58), t, font=font(size, bold), fill=INK, anchor='mm')
+
+    note = lambda x, y, t, size=38, col=INK, bold=False, anchor='mm': dr.text((x, y), t, font=font(size, bold), fill=col, anchor=anchor)
+    dr.text((60, 64), 'Motor settings: only these four things are connected', font=font(56), fill=INK, anchor='lm')
+    dr.ellipse([1110, 260, 1690, 840], fill=(222, 226, 232), outline=INK, width=6)
+    dr.ellipse([1270, 420, 1530, 680], fill=(246, 247, 249), outline=INK, width=4)
+    note(1400, 530, 'Motor', 48, bold=True)
+    note(1400, 584, 'AK45-10', 38)
+    for pts, col in (([(1100, 480), (900, 480), (800, 400), (545, 400)], RED), ([(1100, 520), (880, 520), (545, 520)], BLACK), ([(1100, 575), (900, 575), (820, 690), (700, 690)], WHITE), ([(1100, 615), (920, 615), (840, 780), (700, 780)], BLUE)):
+        _wire(dr, pts, col, 15)
+    dr.rounded_rectangle([1070, 450, 1170, 645], 12, fill=(250, 226, 150), outline=INK, width=5)
+    for y in (690, 780):
+        dr.rounded_rectangle([620, y - 26, 730, y + 26], 10, fill=TAPE, outline=INK, width=4)
+    box(80, 300, 540, 620, [('Bench supply', 48, True), ('24 V, limit 1 A', 40, False)])
+    for y, t, col in ((400, '+', RED), (520, '\u2212', BLACK)):
+        dr.ellipse([505, y - 36, 577, y + 36], fill=col, outline=INK, width=4)
+        dr.text((541, y - 3), t, font=font(56), fill=(255, 255, 255), anchor='mm')
+    note(590, 735, 'white and blue: tape', anchor='rm')
+    note(590, 781, 'round each bare end', anchor='rm')
+    note(840, 340, 'power cable from', anchor='lm')
+    note(840, 384, 'the motor box', anchor='lm')
+    for k, col in enumerate((BLACK, YELLOW_, GREEN)):
+        _wire(dr, [(1640, 522 + k * 24), (2000, 522 + k * 24)], col, 9)
+    dr.rounded_rectangle([1620, 495, 1700, 597], 10, fill=(255, 255, 255), outline=INK, width=5)
+    note(1850, 440, 'serial cable', bold=True)
+    note(1850, 660, 'into the white')
+    note(1850, 706, '3 pin socket')
+    box(2000, 400, 2380, 700, [('RUBIK LINK', 48, True), ('switch stays', 38, False), ('at 3.3 V', 38, False)])
+    _wire(dr, [(2382, 550), (2580, 550)], GRAY, 17)
+    note(2480, 500, 'USB', bold=True)
+    dr.rounded_rectangle([2580, 360, 2930, 640], 20, fill=(255, 255, 255), outline=INK, width=5)
+    dr.polygon([(2540, 740), (2970, 740), (2930, 645), (2580, 645)], fill=(222, 226, 232), outline=INK)
+    note(2755, 470, 'Windows PC', 46, bold=True)
+    note(2755, 530, 'CubeMarsTool', 38)
+    note(60, 960, 'The red wire should sit on the contact that was plus when you turned the bare motor by hand. If not, stop and ask the maker.', 40, ALARM, True, 'lm')
+    note(60, 1040, '1. Supply off. Clip red to plus and black to minus.', 40, anchor='lm')
+    note(60, 1100, '2. Plug in the serial cable, then USB.', 40, anchor='lm')
+    note(60, 1160, '3. Switch the 24 V on. Read the values, change them, write them.', 40, anchor='lm')
+    note(60, 1220, '4. Switch off and on, connect again and read once more: your values must be there.', 40, anchor='lm')
+    note(60, 1300, 'The control board and the robot stay unplugged.', 40, bold=True, anchor='lm')
+    im.resize((W, 690), Image.LANCZOS).save(path, quality=88, optimize=True)
 
 
 def draw(png, marks, path):
@@ -617,14 +847,18 @@ def draw(png, marks, path):
                     y[i] -= d / 2
                     y[i + 1] += d / 2
             y = [min(max(q, r * 1.3), H * S - r * 1.3) for q in y]
-        x = 1.5 * r if side == 0 else W * S - 1.5 * r
         for (k, m), v in zip(L, y):
             px, py = m['x'] * W * S, m['y'] * H * S
+            wide = dr.textlength(str(k), font=big) / 2 + .45 * r if len(str(k)) > 2 else 0      # a word instead of a number: a box as wide as the word
+            x = max(1.5 * r, wide + .5 * r) if side == 0 else W * S - max(1.5 * r, wide + .5 * r)
             for wd, col in ((5 * S, (255, 255, 255)), (2 * S, (38, 48, 66))):
                 dr.line([(x, v), (px, py)], fill=col, width=wd)
             q = 5 * S
             dr.ellipse([px - q, py - q, px + q, py + q], fill=(38, 48, 66), outline=(255, 255, 255), width=S)
-            dr.ellipse([x - r, v - r, x + r, v + r], fill=(255, 255, 255), outline=(26, 92, 219), width=3 * S)
+            if wide:
+                dr.rounded_rectangle([x - wide, v - .8 * r, x + wide, v + .8 * r], .4 * r, fill=(255, 255, 255), outline=(26, 92, 219), width=3 * S)
+            else:
+                dr.ellipse([x - r, v - r, x + r, v + r], fill=(255, 255, 255), outline=(26, 92, 219), width=3 * S)
             dr.text((x, v), str(k), font=big, fill=INK, anchor='mm')
     im.resize((W, H), Image.LANCZOS).save(path, quality=86, optimize=True)
 
@@ -633,12 +867,15 @@ def main(a):
     if not a:
         print(__doc__)
         return 2
+    if a[0] == 'drawing':
+        globals()['drawing_' + a[1]](a[3], a[2])
+        return 0
     if 'tables' in a[1:]:
         pages(asm.Asm(a[0]))
         return 0
     g = Guide(a[0])
     if 'text' not in a[1:]:
-        g.pictures([int(q) for q in a[1:]])
+        g.pictures(a[1:])
     g.text()
     pages(g.A)
     return 0

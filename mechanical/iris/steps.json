@@ -2,163 +2,1676 @@
  "steps": [
   {
    "step": 1,
-   "title": "Inserts and metal strips",
-   "minutes": 30,
-   "text": "Practice on a test piece first.\nLay the body upside down on a cold metal plate. Melt three M4 inserts into the three screw holes of the seam. They end below the cone at the bottom of each hole.\nTurn the body over. Melt four M3 inserts into the underside of its top plate, through the foot with a long tip. They end flush or up to 0.1 mm below.\nGlue the four metal strips into the foot, threads to the inside. Wait 24 hours.",
+   "title": "Everything that melts or needs glue",
+   "minutes": 95,
    "wait": "then 24 h for the glue",
    "wait_h": 24,
-   "torque": "none",
-   "check": "An M4 and an M3 screw turn in by hand in every insert",
+   "warn": "The iron and a fresh insert burn your skin. Epoxy can cause an allergy that stays: wear gloves for it.",
+   "text": "Part a, seven inserts:\nPractice on the test coupon first: number 8 is for an M4 insert, number 9 for an M3.\nStand the body on its foot.\nMelt an M4 insert into each of the three screw holes near the edge. It ends below the cone at the top of the hole.\nMelt an M3 insert into each of the four 4 mm holes round the middle, also from above. Stop 0.2 mm below the face. The lower ends are then flush with the underside, where the motor plate will lie.\nCut off melted plastic on both sides with a blade, away from your fingers.\nThe three 3 mm holes stay empty. Turn a 3.2 mm drill through them by hand, in step 8 pins go in there.\nPart b, foot strips:\nRoughen the strips and their pockets with sandpaper 120, with a dust mask on, and wipe both with alcohol.\nGlue them into the outside of the foot with a thin film of epoxy, countersinks outside.\nGrease the edges of the robot plate and the four M4 x 10 a little.\nStand the foot on the robot plate and put the four M4 x 10 in lightly. Wipe the rest of the glue off.\nPart c, big bearings:\nLay the crown upside down on a towel.\nTry each 6805 bearing dry in its round seat. It goes in by hand. Too tight: sand the seat.\nRub a thin film of epoxy on the outer ring. Nothing may reach the seal.\nPress each bearing in, only on its outer ring, until it lies on the lip all round.\nPart d, steel cores of the fingers:\nPush an M6 screw through the thin layer in the floor of the socket of each arm. The printer closed the hole there.\nClean three steel cores with alcohol and rub a thin film of epoxy on the lower 14 mm of each, as deep as the socket. No glue in the thread.\nPush a core into the socket of each arm until it stands on the floor, and fix it from below with an M6 x 12. Wipe off all glue that comes out: later the soft sleeve must lie on the arm.\nWait 24 hours, then take the robot plate off. No springs before 72 hours.",
+   "check": "The bare motor plate lies flat against its place from below, and four M3 x 6 turn into it by hand. An M4 x 35 turns into each of the three deep inserts by hand. All three big bearings turn freely, no edge of a strip can be felt, and no steel core moves in its arm",
    "tools": [
-    "soldering iron with a tip for inserts, one of them long",
-    "epoxy",
-    "M3 and M4 screw to try"
+    "torque screwdriver",
+    "soldering iron, 240 °C, with insert tips for M3 and M4",
+    "blade",
+    "drill 3.2 mm, turned by hand",
+    "sandpaper 240",
+    "2.5 mm hex key",
+    "4 mm hex key",
+    "grease",
+    "alcohol",
+    "towel",
+    "nitrile gloves",
+    "dust mask",
+    "sandpaper 120"
    ],
-   "warn": "The iron and a fresh insert burn your skin.",
-   "open": 3
+   "also": [
+    {
+     "part": "Motor Plate, to try",
+     "pieces": 1,
+     "from": "step 2"
+    },
+    {
+     "part": "M3 x 6 socket head screw, to try",
+     "pieces": 4,
+     "from": "step 7"
+    },
+    {
+     "part": "M4 x 35 countersunk screw, to try",
+     "pieces": 3,
+     "from": "step 5"
+    },
+    {
+     "part": "Robot Plate",
+     "pieces": 1,
+     "from": "step 12"
+    },
+    {
+     "part": "M4 x 10 countersunk screw",
+     "pieces": 4,
+     "from": "step 13"
+    },
+    {
+     "part": "Epoxy, slow, two parts",
+     "pieces": "a little",
+     "id": "SP20"
+    }
+   ],
+   "links": {
+    "test coupon": "../print_coupon/README.md"
+   },
+   "caption": "The seven inserts go in from above: three M4 near the edge, four M3 round the middle",
+   "view": [
+    60,
+    40,
+    1.0
+   ],
+   "open": 2.7,
+   "photo": [
+    65,
+    48
+   ],
+   "only": [
+    "Body",
+    "insert_*"
+   ],
+   "pull": {
+    "insert_*": [
+     0,
+     0,
+     26
+    ]
+   },
+   "more": [
+    {
+     "text": "A strip goes flush into the foot round each side screw, two on the right and two on the left",
+     "part": "b",
+     "only": [
+      "Foot Strip"
+     ],
+     "done": [
+      "Body"
+     ],
+     "photo": [
+      -24,
+      8
+     ],
+     "pull": {
+      "Foot Strip#1": [
+       16,
+       0,
+       0
+      ],
+      "Foot Strip#2": [
+       16,
+       0,
+       0
+      ],
+      "Foot Strip": 0
+     },
+     "focus": [
+      "Foot Strip"
+     ]
+    },
+    {
+     "text": "The crown from below: a big bearing goes into each round seat",
+     "part": "c",
+     "only": [
+      "Crown",
+      "b6805"
+     ],
+     "show": [],
+     "photo": [
+      60,
+      -50
+     ],
+     "pull": {
+      "b6805": [
+       0,
+       0,
+       -26
+      ],
+      "Crown": 0
+     }
+    },
+    {
+     "text": "One arm from below: the steel core is glued into its socket, the M6 x 12 comes from below",
+     "part": "d",
+     "only": [
+      "Arm",
+      "standoff_m6_60",
+      "m6x12_csk"
+     ],
+     "show": [],
+     "hide": [
+      "arm2/*",
+      "arm3/*"
+     ],
+     "photo": [
+      40,
+      -28
+     ],
+     "pull": {
+      "standoff_m6_60": [
+       0,
+       0,
+       30
+      ],
+      "m6x12_csk": [
+       0,
+       0,
+       -26
+      ],
+      "Arm": 0
+     }
+    }
+   ],
+   "torque": "M6: 0.5 N m"
   },
   {
    "step": 2,
    "title": "Motor unit",
    "minutes": 45,
-   "text": "Part a, gear on the hub:\nTry the lower boss of the hub in the round recess of the motor disc. It drops in with 0.04 to 0.08 mm of play.\nPut three M2.5 x 8 into the hub, heads toward the gear. They stay there.\nGlue the gear on the stem with Loctite 638. A tooth gap stands over each screw: keep a 1.5 mm key through each gap until the glue holds. Wait 24 hours.\nPart b, plate and hub on the motor:\nSet the motor in the PC tool of its maker as for OLGA Rail, and set its speed limit to 60 rpm. Then switch off and unplug it.\nScrew the Motor Plate to the motor with three M2.5 x 8, countersinks up, a small drop of Loctite 243 on each.\nScrew the hub to the turning disc through the tooth gaps, half a turn on each screw in turns.",
    "wait": "with one wait of 24 h for the glue",
    "wait_h": 24,
+   "warn": "Never take longer screws than M2.5 x 8 for the motor: the holes are 5 mm deep, only the last 1.6 mm have a thread. A screw that stands on the bottom feels tight and holds nothing.",
+   "text": "Part a, gear on the hub:\nTry the lower boss of the hub in the round recess of the motor disc. It drops in with 0.04 to 0.08 mm of play.\nPut the three M2.5 x 8 into the hub, heads toward the gear. They go into the turning disc: 5.9 mm may stand out at most, grind a longer one now, with glasses on. They stay there.\nTry the gear dry on the stem. It must slide on.\nGlue it on with Loctite 638, no glue on the screws. A tooth gap stands over each screw: keep a 1.5 mm key through each gap in its screw until the glue holds.\nWait 24 hours, no activator. Later it opens only with heat.\nPart b, motor settings:\nConnect the motor to a PC with its setup adapter.\nSet the Motor ERPM limit to Min -8400 and Max 8400. The tool counts electrical turns: 8400 is 60 rpm at the turning disc, 60 would be 0.43 rpm.\nSet the phase current to 1.4 A, the bus current to 1.5 A, CAN to 1 Mbps, the feedback to 500 Hz and the timeout to 100 ms.\nSwitch the 24 V off and on, and read all values back. Then switch off, wait 10 seconds and unplug the motor.\nThese values are only for OLGA Iris. A motor that moves to another hand needs the values of that hand.\nPart c, plate and hub on the motor:\nPush each M2.5 x 8 through the motor plate. What stands out must be 0.1 mm less than the depth of its hole in the motor, else grind the tip.\nTurn the plate until the half round notch in its edge stands on the side of the motor plug. Screw it on, countersinks up, a small drop of Loctite 243 on each screw.\nNew motor: do test T02, part B, and test T04 now, while its disc is free. No springs before both are good.\nScrew the hub to the turning disc through the tooth gaps, half a turn on each screw in turns.\nClamp a screwdriver so that its tip nearly touches a tooth and turn the gear once. The gap changes by 0.10 mm at most, try it with the feeler gauge. More: loosen the hub, turn it by one third and try all three places.\nLoosen the three hub screws once more, put a small drop of Loctite 243 on each tip and tighten them in the best place. Push the hub to the middle while you tighten.",
    "torque": "M2.5 in the motor ring: 0.25 N m, not more. M2.5 in the disc: 0.45 N m",
-   "check": "The teeth swing 0.10 mm at most over a full turn",
+   "check": "The teeth swing 0.10 mm at most over a full turn, the notch of the plate is on the side of the motor plug, and the three heads stand 0.1 to 0.25 mm above the plate. One that stands higher has hit the bottom of its hole",
    "tools": [
+    "torque screwdriver",
     "three 1.5 mm hex keys, straight",
-    "Loctite 638 and 243",
+    "caliper",
+    "Loctite 243",
     "setup adapter of the motor (RUBIK LINK)",
-    "24 V bench supply with a current limit"
+    "a PC",
+    "24 V bench supply with a current limit",
+    "safety glasses",
+    "nitrile gloves",
+    "alcohol",
+    "feeler gauge",
+    "screwdriver"
    ],
-   "warn": "Never take longer screws than M2.5 x 8 for the motor: they would stand on the bottom of the holes and hold nothing.",
-   "open": 3
+   "also": [
+    {
+     "part": "Loctite 638",
+     "pieces": "a little",
+     "id": "SP19"
+    }
+   ],
+   "links": {
+    "setup adapter": "../../software/firmware_ak/README.md#a-motor-settings",
+    "test T04": "../../dev/tests/protocols/1_before_power.md#t04-torque-of-the-motor-against-its-current",
+    "test T02": "../../dev/tests/protocols/1_before_power.md#t02-motor-alone"
+   },
+   "caption": "The gear goes onto the hub, with the three screws already inside",
+   "view": [
+    60,
+    35,
+    0.7
+   ],
+   "open": 2.7,
+   "show": [],
+   "only": [
+    "Hub",
+    "pinion*",
+    "pinion/m2.5x8_csk"
+   ],
+   "photo": [
+    60,
+    30
+   ],
+   "pull": {
+    "pinion*": [
+     0,
+     0,
+     30
+    ],
+    "Hub": 0,
+    "pinion/m2.5x8_csk": [
+     0,
+     0,
+     14
+    ]
+   },
+   "more": [
+    {
+     "text": "First the plate with its three screws, then the hub with its gear and the three screws inside",
+     "part": "c",
+     "show": [],
+     "photo": [
+      115,
+      24
+     ],
+     "pull": {
+      "pinion/*": [
+       0,
+       0,
+       50
+      ],
+      "Motor Plate": [
+       0,
+       0,
+       14
+      ],
+      "body/m2.5x8_csk": [
+       0,
+       0,
+       28
+      ],
+      "ak45*": 0
+     }
+    },
+    {
+     "text": "Seen from below: the half round notch of the plate is on the side of the motor plug. Later nobody can turn the plate",
+     "part": "c",
+     "show": [
+      "plug_iris"
+     ],
+     "only": [
+      "ak45*",
+      "Motor Plate"
+     ],
+     "photo": [
+      110,
+      -28
+     ],
+     "pull": {
+      "ak45*": 0,
+      "Motor Plate": 0
+     }
+    },
+    {
+     "text": "What is connected to what while the motor gets its settings",
+     "part": "b",
+     "drawing": "setup"
+    }
+   ]
   },
   {
    "step": 3,
-   "title": "Springs and sectors",
-   "minutes": 40,
-   "text": "Do this three times, one pivot after the other.\nPut a steel core into the hexagon of a sector and fix it from the narrow end with an M6 x 12.\nLay a wave washer on the ledge in the pocket of the body, then the small bearing 6802. It drops in.\nOil a spring and stand it on the bearing. Its lower leg goes into the slot beside the pocket.\nLower the sector through spring and bearing. Turn it until the upper leg of the spring lies in the groove under the sector.\nPut an arm on the sector for a moment, it is a good lever. Turn it about a quarter turn counter-clockwise, seen from above, until the small hole in the sector stands over the hole in the body. That takes about 8 N at the end of the arm.\nPush a 3 mm pin from below through the top plate into that hole. Now the sector stays where it is. Take the arm off.",
-   "torque": "M6: 1.0 N m",
-   "check": "All three sectors stand on their pins, with the teeth toward the middle",
+   "title": "Make the two leads",
+   "minutes": 60,
+   "warn": "Nothing is plugged in during this step. In the robot cable RED IS GROUND and gray is +24 V. Swapped, they kill the board. The motor lead does not go onto the motor yet: in step 4 you first find plus with a meter.",
+   "text": "Part a, motor lead:\nTake the two plugs with their wires that you made for the board tests.\nCut the six wires of the 6 pin plug, so that the finished lead measures 50 mm from the motor plug to the board plug, 55 mm at most.\nLay the power cable from the box of the motor beside the bare plug, the same side up. Your wires go where its wires are: 5 and 6 (24 V) to red, 3 and 4 (GND) to black, 1 (CAN H) to white, 2 (CAN L) to blue. Red must sit on the contact that was plus in test T02.\nSolder 5 and 6 straight into one big cup, 3 and 4 into the other. Solder 1 and 2 to the two loose small contacts, then push these into the plug. Put a short shrink sleeve over each joint.\nPart b, robot lead with the thermal fuse:\nCut the four wires of the 4 pin plug to 40 mm.\nMake the fuse lead between wire 1 and a wire of 80 mm, cut from the rests. The page has 14 short steps. Do not skip the tape: the folded lead carries 24 V.\nLeave the four ends free. In step 9 the long one goes to gray (24 V), wire 2 to RED (GND), 3 to white (A) and 4 to brown (B), at different heights.\nBeep through the thermal fuse. No beep means that it has opened: take a new one.\nCut the robot cable to about 450 mm from its round plug, take 45 mm of the jacket off and insulate its four spare wires one by one.",
+   "check": "The meter beeps from each contact to the right wire and to no other",
    "tools": [
-    "4 mm hex key",
-    "three pins of 3 mm, 40 mm or longer, for example drill shanks",
-    "light oil",
-    "safety glasses"
+    "soldering iron",
+    "long nose pliers",
+    "polyimide tape",
+    "wire stripper",
+    "side cutter",
+    "meter"
    ],
-   "warn": "Glasses on. A wound spring turns the arm back fast when it slips. Keep your other hand away from the teeth.",
-   "open": 3
+   "also": [
+    {
+     "part": "Board plug, 6 pins, with its six wires",
+     "from": "board page"
+    },
+    {
+     "part": "Board plug, 4 pins, with its four wires",
+     "from": "board page"
+    },
+    {
+     "part": "One-time thermal fuse",
+     "id": "E105"
+    },
+    {
+     "part": "Shrink sleeve, small sizes",
+     "pieces": "a little",
+     "id": "E41"
+    },
+    {
+     "part": "Robot cable",
+     "pieces": 1,
+     "from": "step 9"
+    }
+   ],
+   "links": {
+    "two plugs with their wires": "../../electrical/olga_board/BUILD_PCB.md#make-the-two-plugs",
+    "fuse lead": "../../electrical/olga_board/docs/THERMAL_FUSE.md#make-the-lead",
+    "test T02": "../../dev/tests/protocols/1_before_power.md#t02-motor-alone"
+   },
+   "caption": "Where the motor plug goes later. Do not plug it in now",
+   "view": [
+    100,
+    -20,
+    0.7
+   ],
+   "open": 2.7,
+   "show": [
+    "ak45*",
+    "Motor Plate",
+    "Hub",
+    "pinion*",
+    "m2.5x8*"
+   ],
+   "photo": [
+    95,
+    14
+   ],
+   "pull": {
+    "plug_iris": [
+     -18,
+     21.5,
+     0
+    ]
+   },
+   "focus": [
+    "ak45*",
+    "plug_iris"
+   ],
+   "more": [
+    {
+     "text": "Both leads, with their pins and lengths",
+     "part": "a",
+     "drawing": "leads"
+    }
+   ]
   },
   {
    "step": 4,
-   "title": "Crown",
-   "minutes": 20,
-   "text": "Push the three rubber stops into their slots in the crown.\nPress the three big bearings 6805 into the crown from below until they lie on the lip all round. Press on the outer ring only.\nSet the crown on the body. Three round noses find their holes, it fits in one way only: OLGA is on the front left, IRIS on the front right.\nPut in three M4 x 35 from above and tighten them in turns.\nHold the sectors and pull the three pins out, one after the other. Each sector moves back 2 mm and rests on its stop.",
-   "torque": "M4: 0.8 N m, in turns",
-   "check": "The line between crown and body is closed all round. Each sector turns by hand against its spring and comes back",
+   "title": "Motor test: find plus, feel the brake",
+   "minutes": 30,
+   "warn": "Plus and minus swapped kills the motor. Do not skip part a, also if you copied the cable of the maker.",
+   "text": "Part a, find plus:\nLay the tested board on dry cardboard. Push the robot lead and the board end of the motor lead into it, the motor end stays free.\nSet the supply to 24 V and 0.5 A and switch it off. Clip plus to the wire of pin 1, the one with the thermal fuse, minus to pin 2. The other two wires touch nothing. Switch on.\nMeasure in the free motor plug: write down which big contact is plus. The two small contacts show about 2.5 V, never 24 V. Switch off and wait 10 seconds.\nPlus of the lead must meet the contact that was plus when you turned the bare motor by hand in test T02. If not, change the two big contacts of the lead first.\nSet the jumper JP3 for your motor, take the supply off and plug the lead onto the motor. It is short, nothing may pull on it.\nPart b, brake by hand:\nHold the motor plate and turn the gear fast by hand. It must feel clearly heavier than without the board. That is the brake.\nCareful, if it does not feel heavier, stop here. The brake does not work, and no spring may go into this hand.\nClip the supply on again, 24 V with a limit of 0.5 A, and plug in the USB cable with its 5 V wire cut. Open the Serial Monitor and type `version`: you need firmware 2.11 or newer. Type `status`: the brake must read 0.00 A.\nType `listen`: about 500 messages in a second. No messages: switch off, swap wires 1 and 2 in the 6 pin board plug and try again. If it says `coarse`, type `motor setup` and answer yes twice.\nPart c, which way does it turn:\nType `direction`. Then turn the gear clockwise by hand, about a quarter turn, as you look at its face, and let go. You have 30 seconds.\nAfter a second the board says: ok, stored. It adds that the angle grows or that it falls, both are right.\nType `direction` and make the same turn once more. Now the answer must begin with: `ok, the same as before`. If it says `ok, stored again`, one of the two turns went the wrong way round: do it again until it is the same as before.\nCareful, do not go on before this is right. With the wrong direction the motor opens when it should close.\nSwitch off, wait 10 seconds, and take supply, USB cable and board off. The motor lead stays on the motor.",
+   "check": "With the board on its lead the gear is clearly heavier to turn, and the second answer begins with \"ok, the same as before\"",
    "tools": [
-    "2.5 mm hex key",
-    "vise or clamp with a wooden block"
+    "meter",
+    "24 V bench supply with a current limit",
+    "USB cable with its 5 V wire cut",
+    "a PC",
+    "dry cardboard"
    ],
-   "warn": "These three screws carry the twist of all three arms. Tighten them again after one day.",
-   "open": 3
+   "also": [
+    {
+     "part": "Motor unit",
+     "pieces": 1,
+     "from": "step 2"
+    },
+    {
+     "part": "Motor lead and robot lead",
+     "pieces": "1 each",
+     "from": "step 3"
+    },
+    {
+     "part": "Board, soldered and tested",
+     "pieces": 1,
+     "from": "[board page](../../electrical/olga_board/README.md)"
+    }
+   ],
+   "links": {
+    "test T02": "../../dev/tests/protocols/1_before_power.md#t02-motor-alone",
+    "jumper JP3": "../../electrical/olga_board/README.md#jumpers",
+    "Type `listen`": "../../software/firmware_ak/README.md#3-text-commands",
+    "firmware 2.11 or newer": "../../software/firmware_ak/README.md#1-flash-it",
+    "Type `direction`": "../../software/firmware_ak/README.md#b-listen-and-teach-the-direction",
+    "Serial Monitor": "../../software/firmware_ak/README.md#1-flash-it"
+   },
+   "caption": "Turn the gear clockwise, as you look at its face. It is the same turn for all three hands",
+   "view": [
+    60,
+    35,
+    0.7
+   ],
+   "open": 2.7,
+   "photo": [
+    70,
+    42
+   ],
+   "part": "c",
+   "show": [
+    "ak45*",
+    "Motor Plate",
+    "Hub",
+    "pinion*",
+    "m2.5x8*",
+    "plug_iris"
+   ],
+   "only": [],
+   "props": [
+    {
+     "arrow": 27,
+     "at": [
+      0,
+      0,
+      96
+     ],
+     "fit": true,
+     "from": 150,
+     "to": 20
+    }
+   ]
   },
   {
    "step": 5,
-   "title": "Motor unit into the body",
-   "minutes": 10,
-   "text": "Plug the motor lead in, outside the body.\nPush the motor unit up through the foot, its plug to the front left. Only this way it passes the ledges.\nTurn the motor a little to and fro until its gear slides between the three sectors. The tips of their teeth are slanted there.\nPut in four M3 x 6 from below.",
-   "torque": "M3 in plastic inserts: 0.3 N m",
-   "check": "Turn one sector by hand: the other two and the motor turn with it, without a tight place",
+   "title": "Sectors and crown, without springs",
+   "minutes": 40,
+   "warn": "Leave the springs in their box until step 8. Keep the body upright until the crown is on, the small bearings lie loose in it.",
+   "text": "Part a, sectors:\nPush a steel core into the hexagon on the toothed side of each sector until it stops. Fix it from the narrow end with an M6 x 12, a small drop of Loctite 243 on its last threads.\nTry a 6802 bearing on the narrow end. It slides on by hand, else sand the end. Take it off again.\nPush a 3 mm drill into the small hole under each sector. Too tight: turn the 3.2 mm drill in by hand.\nPart b, into the body:\nLay a wave washer into each of the three round pockets of the body, then a 6802 bearing on it. Push the bearing down: it springs back. If it sticks, sand the pocket.\nLower a sector into each pocket, its narrow end through the bearing, the teeth toward the middle.\nPart c, crown:\nSlide a rubber stop into the T-shaped slot beside each big bearing.\nSet the crown on the body, both words to the front, IRIS on the side of the USB window. It goes on in three ways, only the words show the right one.\nPut in the three M4 x 35 and tighten them in turns.",
+   "torque": "M6: 0.5 N m. M4: 0.5 N m, in turns",
+   "check": "The line between crown and body is closed all round. Each steel core turns by hand by about a third of a turn without a tight place. At one end a rubber stop holds it, at the other end the crown",
    "tools": [
-    "2.5 mm hex key, long"
+    "torque screwdriver",
+    "4 mm hex key",
+    "2.5 mm hex key",
+    "Loctite 243",
+    "drill 3 mm",
+    "drill 3.2 mm, turned by hand",
+    "sandpaper 240"
    ],
-   "warn": "Keep fingers off the teeth.",
-   "open": 3
+   "again": [
+    "Crown"
+   ],
+   "say": {
+    "Crown": {
+     "part": "Crown with its big bearings",
+     "from": "step 1"
+    }
+   },
+   "caption": "One sector, seen from below: the steel core goes in from the toothed side, its screw from the narrow end",
+   "view": [
+    55,
+    35,
+    1.0
+   ],
+   "open": 2.7,
+   "photo": [
+    -30,
+    -25
+   ],
+   "show": [],
+   "only": [
+    "Sector",
+    "standoff_m6_60",
+    "m6x12_csk"
+   ],
+   "hide": [
+    "arm2/*",
+    "arm3/*"
+   ],
+   "pull": {
+    "standoff_m6_60": [
+     0,
+     0,
+     40
+    ],
+    "m6x12_csk": [
+     0,
+     0,
+     -24
+    ]
+   },
+   "more": [
+    {
+     "text": "One pivot, from bottom to top: wave washer, small bearing, sector",
+     "part": "b",
+     "photo": [
+      75,
+      40
+     ],
+     "show": [
+      "Body"
+     ],
+     "only": [
+      "Sector",
+      "standoff_m6_60",
+      "m6x12_csk",
+      "b6802",
+      "wave_washer_24"
+     ],
+     "half": "front",
+     "hide": [
+      "arm2/*",
+      "arm3/*"
+     ],
+     "pull": {
+      "wave_washer_24": [
+       0,
+       0,
+       34
+      ],
+      "b6802": [
+       0,
+       0,
+       46
+      ],
+      "arm1/*": [
+       0,
+       0,
+       64
+      ]
+     },
+     "focus": [
+      "arm1/*",
+      "b6802",
+      "wave_washer_24"
+     ]
+    },
+    {
+     "text": "The crown from below: a rubber stop slides into the slot beside each big bearing",
+     "part": "c",
+     "show": [
+      "b6805"
+     ],
+     "done": [
+      "Crown"
+     ],
+     "only": [
+      "Stop Pad"
+     ],
+     "photo": [
+      60,
+      -50
+     ],
+     "pull": {
+      "Stop Pad": [
+       0,
+       0,
+       -24
+      ]
+     }
+    },
+    {
+     "text": "The crown goes onto the body, IRIS on the side of the USB window",
+     "part": "c",
+     "show": [
+      "Body",
+      "b6805",
+      "insert_m4_long",
+      "Foot Strip"
+     ],
+     "done": [
+      "Sector",
+      "standoff_m6_60",
+      "b6802"
+     ],
+     "only": [
+      "Crown",
+      "m4x35_csk"
+     ],
+     "photo": [
+      40,
+      24
+     ],
+     "pull": {
+      "Crown": [
+       0,
+       0,
+       34
+      ],
+      "m4x35_csk": [
+       0,
+       0,
+       70
+      ]
+     }
+    }
+   ]
   },
   {
    "step": 6,
-   "title": "Fingers",
-   "minutes": 10,
-   "text": "On the floor of each socket the printer has closed the screw hole with one thin layer. Push it out with a screw.\nPut a steel core into the socket of each arm until it stands on the floor. Fix it from below with an M6 x 12.\nWet the soft sleeve inside with a little alcohol and push it over the core until it lies on the arm.",
-   "torque": "M6: 1.0 N m",
-   "check": "The core does not move in its socket",
+   "title": "Fingers and arms on",
+   "minutes": 15,
+   "text": "Part a, fingers:\nWet a finger sleeve inside with a little alcohol and push it over the steel core until it lies on the arm. One that slides on without a firm push is too loose: print it again, a little hotter.\nPart b, arms on:\nTry the neck of each arm in its bearing in the crown. It slides in by hand. Too tight: sand the round neck, not the ribs.\nSet an arm on each sector, the ribs under it fit in one way only. Fix it from above with an M6 x 12, no Loctite yet: in step 8 the arms come off once more.\nPush the three fingers together until they touch and put a rubber band round them.",
+   "torque": "M6: 0.5 N m",
+   "check": "The three fingertips touch under the rubber band",
    "tools": [
+    "torque screwdriver",
     "4 mm hex key",
-    "alcohol"
+    "alcohol",
+    "sandpaper 240",
+    "rubber band"
    ],
-   "open": 3
+   "caption": "One finger: the soft sleeve goes over the steel core",
+   "view": [
+    60,
+    30,
+    1.0
+   ],
+   "open": 2.7,
+   "photo": [
+    40,
+    22
+   ],
+   "show": [
+    "standoff_m6_60@1",
+    "m6x12_csk@1"
+   ],
+   "only": [
+    "Arm",
+    "Finger Sleeve"
+   ],
+   "hide": [
+    "arm2/*",
+    "arm3/*"
+   ],
+   "pull": {
+    "Finger Sleeve": [
+     0,
+     0,
+     56
+    ]
+   },
+   "more": [
+    {
+     "text": "The arms go onto the sectors, one screw from above holds each of them",
+     "part": "b",
+     "photo": [
+      70,
+      30
+     ],
+     "hide": [
+      "ak45*",
+      "Motor Plate",
+      "Hub",
+      "pinion*",
+      "m2.5x8*",
+      "plug_iris"
+     ],
+     "pull": {
+      "m6x12_csk": [
+       0,
+       0,
+       64
+      ],
+      "arm*/*": [
+       0,
+       0,
+       36
+      ]
+     },
+     "focus": [
+      "Arm",
+      "Finger Sleeve",
+      "m6x12_csk@6",
+      "Crown"
+     ]
+    }
+   ],
+   "again": [
+    "Arm"
+   ],
+   "say": {
+    "Arm": {
+     "part": "Arm with its steel core",
+     "from": "step 1"
+    }
+   },
+   "done": [
+    "Arm"
+   ]
   },
   {
    "step": 7,
-   "title": "Arms on",
-   "minutes": 10,
-   "text": "Put the first arm on its sector. The ribs under it fit in one way only. Fix it with one M6 x 12 from above.\nPull it a little outward, the other two sectors follow. Hold it there and put the other two arms on.\nLet the hand close slowly.",
-   "torque": "M6: 1.0 N m",
-   "check": "The three fingertips meet in the middle. Pull one arm: all three open alike",
+   "title": "Motor unit in, trial without springs",
+   "minutes": 60,
+   "warn": "In part c the motor moves the fingers. Hands out, and nothing between the fingers.",
+   "text": "Part a, motor unit in:\nPut a thin film of light grease on the teeth of the gear.\nTurn the gear until one tooth points at each of the four screw holes of the motor plate.\nLay the hand on its side and push the motor unit up through the foot, the motor plug at the front left.\nIt stops before the plate lies flat: push the point of a pencil between the three fingertips until it goes in. Never press hard.\nPut in the four M3 x 6 from below and leave them one turn loose. Take the rubber band off.\nPart b, let the gear find the middle:\nPull one finger slowly outward as far as it goes and push it back, five times. The other two follow.\nClose the hand and tighten the four screws.\nStop at five openings and move each finger to and fro. It has a little play of its own everywhere. No play: loosen the screws and do it again.\nThe way feels the same from closed to 150 mm. Find a tight place now: a burr on a tooth, or an insert that stands out.\nPart c, trial run:\nLay the hand on its side at the edge of the table, the crown level with the edge. The arms stand free beyond it.\nPlug the board into the motor lead and lay it beside the foot on dry cardboard. Robot cable and USB cable are connected to nothing.\nPush the fingers by hand to about half open, then take your hands away. Clip the supply to the robot lead while it is off, plug in the USB cable with its 5 V wire cut, and switch on 24 V with a limit of 1 A.\nType `trial iris`. The fingers close first, then they open to their rubber stops, with 0.3 N m at most. If they open first, type `off`: the board has learned the wrong direction. Type `direction`, pull the fingers by hand about 5 cm apart, which turns the gear clockwise, and type `trial iris` again.\nRead the answer. It must say good, and the tightest place is 0.3 N m or less.\nType `trial iris` once more, and `silent 1000` while it moves. Write the answer into the sheet of test T07, line C5.\nSwitch the 24 V off, wait 10 seconds and take supply, USB cable and board off.",
+   "torque": "M3 in plastic inserts: 0.3 N m, crosswise",
+   "check": "Closed, all three fingertips touch. The hand ran over its full way with 0.3 N m or less. One finger stands 6 to 7 mm off: its sector is one tooth off. Put the rubber band on, take the motor unit out and push it in again",
    "tools": [
-    "4 mm hex key"
+    "torque screwdriver",
+    "2.5 mm hex key, long arm 80 mm or more",
+    "light grease",
+    "pencil",
+    "towel",
+    "24 V bench supply with a current limit",
+    "USB cable with its 5 V wire cut",
+    "a PC",
+    "dry cardboard"
    ],
-   "warn": "The springs close the hand. No fingers between the three fingers.",
-   "open": 80
+   "also": [
+    {
+     "part": "Motor unit with its lead",
+     "pieces": 1,
+     "from": "step 4"
+    },
+    {
+     "part": "Board, soldered and tested, with the robot lead",
+     "pieces": 1,
+     "from": "step 4"
+    }
+   ],
+   "links": {
+    "Type `trial iris`": "../../software/firmware_ak/README.md#c-first-run-without-springs",
+    "test T07": "../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass"
+   },
+   "caption": "One tooth of the gear points at each screw hole of the motor plate, along the yellow lines",
+   "view": [
+    90,
+    -25,
+    0.9
+   ],
+   "open": 2.7,
+   "photo": [
+    90,
+    80
+   ],
+   "show": [
+    "ak45*",
+    "Motor Plate",
+    "Hub",
+    "pinion*",
+    "m2.5x8*"
+   ],
+   "only": [],
+   "focus": [
+    "Motor Plate",
+    "pinion*"
+   ],
+   "props": [
+    {
+     "rod": [
+      [
+       14.722431864335459,
+       8.499999999999998,
+       74.3
+      ],
+      [
+       23.815698604072065,
+       13.749999999999998,
+       74.3
+      ]
+     ],
+     "d": 1.2
+    },
+    {
+     "rod": [
+      [
+       -14.722431864335459,
+       8.499999999999998,
+       74.3
+      ],
+      [
+       -23.815698604072065,
+       13.749999999999998,
+       74.3
+      ]
+     ],
+     "d": 1.2
+    },
+    {
+     "rod": [
+      [
+       -10.813329744721985,
+       -13.11761791759124,
+       74.3
+      ],
+      [
+       -17.492151057638505,
+       -21.2196760431623,
+       74.3
+      ]
+     ],
+     "d": 1.2
+    },
+    {
+     "rod": [
+      [
+       10.813329744721981,
+       -13.117617917591243,
+       74.3
+      ],
+      [
+       17.492151057638498,
+       -21.219676043162305,
+       74.3
+      ]
+     ],
+     "d": 1.2
+    }
+   ],
+   "more": [
+    {
+     "text": "The motor unit goes up through the foot, motor plug at the front left. Then the four screws",
+     "part": "a",
+     "only": [
+      "m3x6_cap"
+     ],
+     "photo": [
+      130,
+      -20
+     ],
+     "shift": {
+      "ak45*": [
+       0,
+       0,
+       -98
+      ],
+      "Motor Plate": [
+       0,
+       0,
+       -98
+      ],
+      "Hub": [
+       0,
+       0,
+       -98
+      ],
+      "pinion*": [
+       0,
+       0,
+       -98
+      ],
+      "m2.5x8*": [
+       0,
+       0,
+       -98
+      ],
+      "plug_iris": [
+       0,
+       0,
+       -98
+      ]
+     },
+     "pull": {
+      "m3x6_cap": [
+       0,
+       0,
+       -126
+      ]
+     },
+     "focus": [
+      "ak45*",
+      "Motor Plate",
+      "Hub",
+      "pinion*",
+      "m2.5x8*",
+      "plug_iris",
+      "m3x6_cap",
+      "Foot Strip",
+      "Body"
+     ]
+    },
+    {
+     "text": "Fully open, about 150 mm: here the rubber stops hold the sectors",
+     "part": "b",
+     "open": 150,
+     "photo": [
+      75,
+      40
+     ],
+     "only": []
+    },
+    {
+     "text": "About half open, before you type trial iris",
+     "part": "c",
+     "open": 80,
+     "photo": [
+      75,
+      30
+     ],
+     "only": []
+    }
+   ]
   },
   {
    "step": 8,
-   "title": "Robot plate on the robot",
-   "minutes": 10,
-   "text": "The same plate as for OLGA Link and OLGA Rail, it can stay on the robot.\nPress the 6 mm pin into the robot plate until 5.0 to 5.5 mm stand out on the side of the robot, and push the printed ring into the recess of the flange.\nFix the plate with four M6 x 10 low head screws.",
-   "torque": "M6: 5 N m, crosswise",
-   "check": "The plate lies flat on the flange",
+   "title": "Springs",
+   "minutes": 90,
+   "warn": "Glasses on for the whole step. A wound spring turns its sector back fast when it slips. Keep your fingers out of the teeth and never between the three fingers.",
+   "text": "Part a, take the hand apart:\nClose the hand. Take the four M3 x 6 out and lower the motor unit.\nTake the three M6 x 12 on top of the arms out and lift the arms off.\nTake the three M4 x 35 out, lift the crown off and take the three sectors out. The small bearings stay in the body.\nPart b, three springs, one pivot after the other:\nOil a spring lightly and push it over the narrow end of a sector, its upper leg into the groove under the teeth.\nLower both into their pocket, the lower leg into the slot beside it.\nStand the body at the edge of the table, so that the small hole beside this pivot hangs over the edge. A second person holds the body.\nWrap tape round the cutting end of a 3 mm drill, and mark its shank 14 mm from the end. Push it up from below, shank first, lightly against the sector.\nTurn the steel core counter-clockwise with a 10 mm wrench, seen from above, by about 80 degrees, until the drill slips into the sector. At the end of a 150 mm wrench that takes about 2 N.\nCareful, let go of the wrench only when the drill is in up to the mark.\nPart c, crown and arms on, no spring moves yet:\nSet the crown on, IRIS on the side of the USB window, and tighten the three M4 x 35 in turns.\nSet the arms on, each with its M6 x 12 and a small drop of Loctite 243 on the last threads. Push the arm outward while you tighten it, then all three stand nearly alike.\nThe drills hold the sectors, so the fingers stand 2 mm apart.\nPush two open cable ties through the two tunnels in the saddle on the rear wall, heads toward the side wall. Tape their ends flat to the wall. Nobody reaches the tunnels later, and the ties are closed only in step 9, when the motor unit is in.\nPart d, drills out, motor unit in:\nTurn the gear until one tooth points at each screw hole of the motor plate.\nPlug the board into the motor lead and connect it to nothing else. It stays there until step 9. It brakes only when the motor unit is in.\nCareful, from the first drill out until the motor unit is in, nothing slows a spring. Pull a finger only 1 to 2 mm.\nLay the hand on its side. Pull one finger a little outward on a loop of string, pull its drill out with pliers and let the finger back until it touches. Do the same with the other two.\nPush the motor unit up, motor plug at the front left, a little toward the window when it passes the cable ties. If it stops, push the point of a pencil between the three fingertips until it goes in.\nLay the board beside the foot on dry cardboard, its plug toward the foot. Put in the four M3 x 6, one turn loose.\nOpen the hand 20 mm on the string and let it back slowly, five times. So the gear finds the middle.\nClose the hand and tighten the four screws.\nPart e, first brake test, no power:\nHold the body with one hand. Pull one finger outward on the string until the hand is 20 mm open, each finger has then moved 9 mm. Film it with 240 pictures in a second and let the string go.\nCount the pictures until the hand is closed: 26 to 36 with the brake (0.11 to 0.15 s), about 17 without it (0.07 s).\nRight? Then the same from 40 mm, each finger 19 mm out: 51 to 73 with the brake (0.2 to 0.3 s), about 23 without it (0.1 s).\nCareful, if it is too fast even once, stop. Motor unit out, and look for the fault on the board with test T05.",
+   "torque": "M4: 0.5 N m, in turns. M6: 0.5 N m. M3: 0.3 N m, crosswise",
+   "check": "All three fingertips touch when the hand is closed, and it crept shut from 20 and from 40 mm",
    "tools": [
-    "4 mm hex key"
+    "torque screwdriver",
+    "safety glasses",
+    "10 mm open wrench",
+    "three drills 3 mm, about 61 mm long, as pins",
+    "tape",
+    "light oil",
+    "4 mm hex key",
+    "2.5 mm hex key, long arm 80 mm or more",
+    "Loctite 243",
+    "pliers",
+    "pencil",
+    "strong string",
+    "steel ruler",
+    "phone for slow motion video",
+    "towel",
+    "dry cardboard",
+    "a second person"
    ],
-   "warn": "The robot stands still, its stop button is pressed and its tool power is off.",
-   "open": 3
+   "also": [
+    {
+     "part": "Motor unit with its lead",
+     "pieces": 1,
+     "from": "step 7"
+    },
+    {
+     "part": "Board, soldered and tested",
+     "pieces": 1,
+     "from": "step 7"
+    },
+    {
+     "part": "Cable tie 2.5 x 99, open",
+     "pieces": 2,
+     "from": "step 9"
+    },
+    {
+     "no": "A",
+     "part": "3 mm drill as a pin",
+     "pieces": 3,
+     "from": "tools"
+    },
+    {
+     "no": "B",
+     "part": "10 mm wrench",
+     "pieces": 1,
+     "from": "tools"
+    }
+   ],
+   "links": {
+    "test T05": "../../dev/tests/protocols/1_before_power.md#t05-board-on-the-bench"
+   },
+   "caption": "One sector, seen from below: the spring goes over the narrow end, its upper leg into the groove under the teeth",
+   "view": [
+    60,
+    35,
+    0.9
+   ],
+   "open": 4.94,
+   "photo": [
+    240,
+    -28
+   ],
+   "part": "b",
+   "show": [],
+   "again": [
+    "Sector",
+    "standoff_m6_60@5"
+   ],
+   "say": {
+    "Sector": {
+     "from": "step 5"
+    },
+    "standoff_m6_60": {
+     "part": "Steel core, in the sector",
+     "from": "step 5"
+    }
+   },
+   "only": [
+    "spring_*",
+    "Sector",
+    "standoff_m6_60"
+   ],
+   "half": "front",
+   "hide": [
+    "arm2/*",
+    "arm3/*"
+   ],
+   "pull": {
+    "spring_*": [
+     0,
+     0,
+     -34
+    ],
+    "Sector": 0,
+    "standoff_m6_60": 0
+   },
+   "more": [
+    {
+     "text": "Sector and spring go into their pocket, the lower leg of the spring into the slot beside it",
+     "part": "b",
+     "show": [
+      "Body",
+      "b6802",
+      "wave_washer_24",
+      "m6x12_csk@5"
+     ],
+     "done": [
+      "Sector",
+      "standoff_m6_60@5"
+     ],
+     "only": [
+      "spring_*"
+     ],
+     "half": "front",
+     "hide": [
+      "arm2/*",
+      "arm3/*"
+     ],
+     "photo": [
+      50,
+      42
+     ],
+     "shift": {
+      "arm1/*": [
+       0,
+       0,
+       38
+      ],
+      "spring_*": [
+       0,
+       0,
+       38
+      ]
+     },
+     "focus": [
+      "arm1/*",
+      "spring_*",
+      "b6802"
+     ]
+    },
+    {
+     "text": "Cut through the pivot: the wrench turns the steel core counter-clockwise, and the drill goes in from below",
+     "part": "b",
+     "show": [
+      "Body",
+      "b6802",
+      "wave_washer_24",
+      "m6x12_csk@5"
+     ],
+     "done": [
+      "Sector",
+      "standoff_m6_60@5"
+     ],
+     "only": [
+      "spring_*"
+     ],
+     "half": "front",
+     "hide": [
+      "arm2/*",
+      "arm3/*"
+     ],
+     "cut": {
+      "Body": "x<0",
+      "Sector": "x<0"
+     },
+     "photo": [
+      8,
+      24
+     ],
+     "focus": [
+      "arm1/*"
+     ],
+     "props": [
+      {
+       "no": "A",
+       "rod": [
+        [
+         0,
+         23,
+         26
+        ],
+        [
+         0,
+         23,
+         87
+        ]
+       ],
+       "d": 3,
+       "fit": true
+      },
+      {
+       "no": "B",
+       "wrench": 10,
+       "at": [
+        0,
+        45,
+        104
+       ],
+       "deg": 104,
+       "long": 72,
+       "fit": true
+      },
+      {
+       "arrow": 20,
+       "at": [
+        0,
+        45,
+        119
+       ],
+       "fit": true,
+       "from": -50,
+       "to": 55
+      }
+     ]
+    },
+    {
+     "text": "The foot from below: crown and arms are on, the three drills still hold the sectors",
+     "part": "c",
+     "done": [
+      "Sector",
+      "standoff_m6_60@5",
+      "spring_*"
+     ],
+     "hide": [
+      "ak45*",
+      "Motor Plate",
+      "Hub",
+      "pinion*",
+      "m2.5x8*",
+      "plug_iris",
+      "m3x6_cap"
+     ],
+     "photo": [
+      -90,
+      -66
+     ],
+     "focus": [
+      "Foot Strip"
+     ],
+     "props": [
+      {
+       "no": "A",
+       "rod": [
+        [
+         0,
+         23,
+         27
+        ],
+        [
+         0,
+         23,
+         87
+        ]
+       ],
+       "d": 3
+      },
+      {
+       "rod": [
+        [
+         -19.92,
+         -11.5,
+         27
+        ],
+        [
+         -19.92,
+         -11.5,
+         87
+        ]
+       ],
+       "d": 3
+      },
+      {
+       "rod": [
+        [
+         19.92,
+         -11.5,
+         27
+        ],
+        [
+         19.92,
+         -11.5,
+         87
+        ]
+       ],
+       "d": 3
+      }
+     ]
+    },
+    {
+     "text": "The motor unit goes in, the drills are out and the fingers touch",
+     "part": "d",
+     "open": 2.7,
+     "done": [
+      "Sector",
+      "standoff_m6_60@5",
+      "spring_*"
+     ],
+     "hide": [
+      "m3x6_cap"
+     ],
+     "shift": {
+      "ak45*": [
+       0,
+       0,
+       -98
+      ],
+      "Motor Plate": [
+       0,
+       0,
+       -98
+      ],
+      "Hub": [
+       0,
+       0,
+       -98
+      ],
+      "pinion*": [
+       0,
+       0,
+       -98
+      ],
+      "m2.5x8*": [
+       0,
+       0,
+       -98
+      ],
+      "plug_iris": [
+       0,
+       0,
+       -98
+      ]
+     },
+     "photo": [
+      130,
+      -20
+     ],
+     "focus": [
+      "ak45*",
+      "Motor Plate",
+      "Hub",
+      "pinion*",
+      "m2.5x8*",
+      "plug_iris",
+      "Foot Strip",
+      "Body"
+     ]
+    },
+    {
+     "text": "20 mm open, here the first brake test starts",
+     "part": "e",
+     "open": 20,
+     "done": [
+      "Sector",
+      "standoff_m6_60@5",
+      "spring_*"
+     ],
+     "photo": [
+      90,
+      62
+     ]
+    }
+   ]
   },
   {
    "step": 9,
-   "title": "Cable and board",
+   "title": "Cable and board into the foot",
    "minutes": 60,
-   "text": "Exactly as in OLGA Rail: the same board, the same leads, the same robot cable. Follow the steps \"Make the two leads\" and \"Cable and board\" there.\nThe cable comes in through the rear wall and is tied to the saddle above it.\nPlug both leads into the board, push the board up onto its four posts and put in four M2 x 6.",
+   "warn": "The board comes off the motor lead in this step, so there is no brake. The tape round the fingers keeps the hand closed. The round plug is connected to nothing in this whole step. In the robot cable RED IS GROUND and gray is +24 V, the wrong way round may destroy the board. Keep the hot iron away from the printed foot and off your skin.",
+   "text": "Part a, robot cable in and soldered:\nWrap tape round the three closed fingers. Then take the board off the motor lead.\nPut the grommet on the robot cable.\nPush the cable from outside through the hole in the rear wall, between the ends of the two open ties, until it comes out at the bottom of the foot.\nSolder the four wires of the robot lead on, a shrink sleeve over each joint. The long wire with the thermal fuse goes to gray, 3 seconds at most. Pin 2 goes to RED, pin 3 to white, pin 4 to brown.\nBeep from the board plug to the round plug: pin 1 to 5, 2 to 8, 3 to 1, 4 to 2, and no other pair.\nPart b, cable tied:\nPull the cable back until its jacket ends about 28 mm inside the wall, and press the grommet in.\nClose both ties round the cable with long pliers from below, heads toward the side wall. Cut the tails.\nPull the cable with 50 N on the luggage scale. It must not move in its ties.\nPart c, board in:\nLead the motor wires straight down at the front left.\nPut both JP1 shunts on, the way your robot needs them. Plug both leads into the board now, later there is no room. Bend the wires flat right above the plugs, only 5 mm are free there.\nBind the thermal fuse onto the resistor R11 with two strips of polyimide tape and lay its two wires flat. Nothing may stand higher than 12 mm above the board.\nPush the board up onto its four posts. Start all four screws from below, then tighten them. One misses its post: open that hole of the board to 2.5 mm.\nTake the tape off the fingers.",
    "torque": "M2 in plastic: snug, no more",
    "check": "The meter reads 3 to 6 kohm between pin 5 (gray) and pin 8 (red) of the round plug, and the cable does not move",
    "tools": [
     "soldering iron",
-    "meter",
-    "long pliers"
+    "shrink sleeve",
+    "long pliers",
+    "small screwdriver for the M2",
+    "tape",
+    "polyimide tape in strips of 5 mm",
+    "tweezers",
+    "side cutter",
+    "luggage scale",
+    "meter"
+   ],
+   "also": [
+    {
+     "part": "Robot lead with its thermal fuse",
+     "pieces": 1,
+     "from": "step 3"
+    }
    ],
    "links": {
-    "Follow the steps": "../rail/BUILD.md"
+    "Bind the thermal fuse onto the resistor R11": "../../electrical/olga_board/docs/THERMAL_FUSE.md#lay-it-on-r11",
+    "JP1 shunts": "../../electrical/olga_board/README.md#jumpers"
    },
-   "warn": "In the robot cable RED IS GROUND and gray is +24 V. The wrong way round may destroy the board.",
-   "open": 3
+   "caption": "The cable goes in from outside through the rear wall, the soft grommet sits in the hole",
+   "view": [
+    -118,
+    -25,
+    0.75
+   ],
+   "open": 2.7,
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "only": [
+    "olga_robot_cable",
+    "Cable Grommet"
+   ],
+   "photo": [
+    -120,
+    12
+   ],
+   "shift": {
+    "olga_robot_cable": [
+     0,
+     -16,
+     0
+    ]
+   },
+   "pull": {
+    "olga_robot_cable": 0,
+    "Cable Grommet": [
+     0,
+     -16,
+     0
+    ]
+   },
+   "focus": [
+    "olga_robot_cable",
+    "Cable Grommet",
+    "Foot Strip"
+   ],
+   "more": [
+    {
+     "text": "The cable inside, with the front of the body cut away and without the motor: both ties hold it on the saddle",
+     "part": "b",
+     "cut": {
+      "Body": "y<-4"
+     },
+     "show": [
+      "Body",
+      "Foot Strip"
+     ],
+     "hide": [
+      "Foot Strip#1",
+      "Foot Strip#2",
+      "Foot Strip#3"
+     ],
+     "only": [
+      "olga_robot_cable",
+      "Cable Grommet",
+      "olga_cable_tie"
+     ],
+     "photo": [
+      100,
+      -22
+     ],
+     "focus": [
+      "Foot Strip",
+      "olga_cable_tie",
+      "Cable Grommet"
+     ],
+     "pull": {
+      "olga_robot_cable": 0,
+      "Cable Grommet": 0,
+      "olga_cable_tie": 0
+     }
+    },
+    {
+     "text": "The board goes up onto its four posts, USB socket at the window",
+     "part": "c",
+     "focus": [
+      "Board",
+      "m2x6_plastic",
+      "Foot Strip"
+     ],
+     "done": [
+      "olga_robot_cable",
+      "olga_cable_tie",
+      "Cable Grommet"
+     ],
+     "only": [
+      "Board",
+      "m2x6_plastic"
+     ],
+     "photo": [
+      60,
+      -38
+     ],
+     "pull": {
+      "Board": [
+       0,
+       0,
+       -40
+      ],
+      "m2x6_plastic": [
+       0,
+       0,
+       -58
+      ]
+     }
+    }
+   ],
+   "say": {
+    "Board": {
+     "part": "Board, soldered and tested",
+     "pieces": 1,
+     "from": "step 8"
+    }
+   }
   },
   {
    "step": 10,
    "title": "USB flap",
    "minutes": 2,
-   "text": "Push the pin of the soft flap into the small round hole beside the USB window, until it snaps in. Press the flap flush.",
-   "check": "It sits flush all round",
+   "text": "Push the pin of the soft flap into the small round hole beside the USB window, until it snaps in.\nPress the flap flush.",
+   "check": "It sits flush all round and opens with a fingernail",
    "tools": [],
-   "open": 3
+   "view": [
+    10,
+    12,
+    0.6
+   ],
+   "open": 2.7,
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "photo": [
+    35,
+    14
+   ],
+   "pull": {
+    "USB Flap": [
+     24,
+     0,
+     0
+    ]
+   },
+   "focus": [
+    "USB Flap",
+    "Foot Strip"
+   ],
+   "more": [
+    {
+     "text": "The flap from inside, with its pin",
+     "show": [],
+     "photo": [
+      150,
+      20
+     ],
+     "pull": {
+      "USB Flap": 0
+     }
+    }
+   ]
   },
   {
    "step": 11,
+   "title": "First tests on the bench",
+   "minutes": 120,
+   "warn": "Glasses on, hands out when the power is on. If only the motor driver stops while the 24 V stay on, the springs shut the hand in 0.05 to 0.25 seconds. From wide open the blow comes close to what the printed arms can take. Look at the arms around the steel cores of the fingers and at every tooth after that. A plug goes in or out only with the 24 V off, after 10 seconds, and with the hand closed.",
+   "text": "Part a, by hand, no power:\nGo through the list \"Check by hand, before any power\" at the end of the guide.\nLay the closed hand loose on the table. Lay a loop of string round one finger, close to the arm, and pull it outward with the luggage scale. At 21 to 37 N the hand starts to open (calculated).\nClose the hand and clamp the foot in a vise with soft jaws, only as tight as it needs.\nPart b, first run with power:\nPlug the bench cable onto the robot cable and clip the supply to it while it is off: plus to pin 5, minus to pin 8. Find the two wires with the beeper, never by color.\nPlug in the USB cable with its 5 V wire cut. Take your hands away from the fingers and switch on, 24 V with a limit of 1 A.\nType `home iris`. The fingers close gently, open slowly to their stops, close until they meet, and open a little, to 12 mm. There an empty hand waits. It takes less than 20 seconds. A wrong move: type `stop` or switch the power off.\nType `status`. It must show springs between 0.8 and 1.2 x drawing.\nDo the first slow moves: test T07, part A.\nPart c, brake test with power:\nOpen the hand to 40 mm and pull the robot cable off the supply: test T06, stage 2. The hand must creep shut, as in step 8.\nOnly if that was right: the same from 80 mm, the first time with a soft foam block between the fingers, then from 150 mm.\nDo the same with the switch of the supply: test T06, stage 3.\nParts B and C of test T07 wait for another day, before the robot: about two hours. Stop at the first \"no\".",
+   "check": "The hand creeps shut every time the power goes, from 150 mm in 1.0 to 1.4 seconds (calculated). If it snaps shut even once, stop, leave it closed, switch the 24 V off and look at the arms and at every tooth",
+   "tools": [
+    "vise with soft jaws",
+    "24 V bench supply with a current limit",
+    "USB cable with its 5 V wire cut",
+    "luggage scale",
+    "strong string",
+    "soft foam block",
+    "safety glasses",
+    "bench cable",
+    "meter",
+    "phone for slow motion video"
+   ],
+   "links": {
+    "\"Check by hand, before any power\"": "#check-by-hand-before-any-power",
+    "Type `home iris`": "../../software/firmware_ak/README.md#e-all-springs-in-home",
+    "test T07, part A": "../../dev/tests/protocols/2_brake_and_size.md#t07-first-run-size-and-mass",
+    "test T06, stage 2": "../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power",
+    "bench cable": "../../bom/TOOLS.md"
+   },
+   "caption": "Closed and not on the robot yet",
+   "view": [
+    62,
+    18,
+    1.0
+   ],
+   "open": 2.7,
+   "photo": [
+    -56,
+    20
+   ],
+   "more": [
+    {
+     "text": "Fully open at 150 mm, where the last brake test starts",
+     "part": "c",
+     "open": 150,
+     "photo": [
+      62,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Robot plate on the robot",
+   "minutes": 10,
+   "warn": "The robot stands still, its stop button is pressed and its tool power is off. An older UR5 (CB3) has threads of only 6 mm: grind the four screws to 9.0 mm for it, with glasses on. CR3, UR3e and UR5e have 8 mm by their manuals.",
+   "text": "Measure how deep the threads of your robot flange are. 7 mm or more is good, the screws go 6.3 mm in.\nPress the 6 mm pin into the robot plate until 5.0 to 5.5 mm stand out on the side of the robot.\nRub the pin with 1000 grit paper until it slides into the robot flange by hand. Its hole there has a floor, a pressed pin never comes out again.\nPush the printed ring into the round recess of the flange, by hand too. Sand it, wet or with a dust mask on, if it does not go in.\nLay the plate on, pockets up, and fix it with four M6 x 10 low head screws. It stays on the robot, OLGA Link and OLGA Rail fit on it too.\nIf the plate sits half a turn round, the hand still fits. The cable then leaves on the other side.",
+   "torque": "M6: 5 N m, crosswise",
+   "check": "The plate lies flat on the flange, no light shows under it",
+   "tools": [
+    "4 mm hex key",
+    "sandpaper 1000",
+    "caliper",
+    "dust mask",
+    "safety glasses",
+    "luggage scale for the 5 N m"
+   ],
+   "view": [
+    60,
+    -25,
+    0.8
+   ],
+   "open": 2.7,
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "show": [],
+   "photo": [
+    60,
+    35
+   ],
+   "more": [
+    {
+     "text": "The side toward the robot, with the pin and the printed ring",
+     "show": [],
+     "photo": [
+      60,
+      -32
+     ],
+     "pull": {
+      "m6x10_low": 0,
+      "dowel_6x12": 0
+     }
+    }
+   ]
+  },
+  {
+   "step": 13,
    "title": "Gripper onto the robot plate",
    "minutes": 5,
-   "text": "Put the foot over the plate, cable to the rear. It must sit flat without force.\nPut in the four M4 x 10 through the metal strips.\nAfter one day and after one week, tighten again: the three M4 of the crown, the three M6 on the arms and the side screws.",
+   "warn": "The hand is closed, nothing is in the fingers, the stop button is pressed, the tool power is off, and nobody stands under the hand. No power tool: the plastic beside the strips is thin. Do not pull the foot down with the screws.",
+   "text": "Close the hand. Put the foot over the plate, cable to the rear. It must sit flat without force.\nLook past each side screw. Fill a gap between foot and plate with strips of aluminum foil, else the screw bends the wall for as long as the hand is mounted.\nPut in four new M4 x 10 through the metal strips, each with a small drop of Loctite 222 on its tip. Wipe the rest off, it can crack plastic.\nCheck the port of the robot once with a meter, by pin number: +24 V on pin 5, GND on pin 8. Then switch the tool power off and wait 10 seconds.\nPlug the cable in. Lay the rest in a flat coil beside the foot and tie it there. Never tie it to the arm behind the last joint, it would wind up and tear.\nSet the collision limit of the robot to the lowest force that it offers.\nGo on with \"First run on the robot\" below the steps.\nAfter one day and after one week tighten the screws again, see \"Tighten again\" below the steps.",
    "torque": "M4: 1.0 N m, crosswise, by hand key only",
-   "check": "The foot lies on the plate all round",
+   "check": "The foot lies on the plate all round, the four heads are flush in their strips. When the tool power comes on, nothing moves. The hand never homes by itself: send the command for it, with everybody's hands away",
    "tools": [
     "2.5 mm hex key",
-    "Loctite 222"
+    "Loctite 222",
+    "meter",
+    "kitchen foil",
+    "cable tie or tape",
+    "cloth"
    ],
-   "warn": "The hand is closed, the stop button is pressed and the tool power is off.",
-   "open": 3
+   "links": {
+    "Check the port of the robot": "../../dev/tests/protocols/1_before_power.md#t01-checks-before-the-first-power",
+    "\"First run on the robot\"": "#first-run-on-the-robot",
+    "\"Tighten again\"": "#tighten-again"
+   },
+   "caption": "The foot goes straight down over the robot plate, cable to the rear",
+   "view": [
+    25,
+    12,
+    0.95
+   ],
+   "open": 2.7,
+   "photo": [
+    24,
+    14
+   ],
+   "only": [],
+   "shift": {
+    "Robot Plate": [
+     0,
+     0,
+     0
+    ],
+    "Centring Ring": [
+     0,
+     0,
+     0
+    ],
+    "m6x10_low": [
+     0,
+     0,
+     0
+    ],
+    "dowel_6x12": [
+     0,
+     0,
+     0
+    ],
+    "*": [
+     0,
+     0,
+     26
+    ]
+   },
+   "hide": [
+    "m4x10_csk"
+   ],
+   "focus": [
+    "Body",
+    "Robot Plate",
+    "Crown"
+   ],
+   "more": [
+    {
+     "text": "Seen from below, without the robot: two screws on each side. The foil goes into the gap between plate and foot",
+     "show": [
+      "Robot Plate",
+      "Centring Ring",
+      "Foot Strip",
+      "Body",
+      "m6x10_low",
+      "dowel_6x12"
+     ],
+     "photo": [
+      24,
+      -50
+     ],
+     "focus": [
+      "Robot Plate",
+      "m4x10_csk"
+     ]
+    }
+   ]
   }
  ],
+ "names": {
+  "Hub": "Hub, 18.1 mm long",
+  "pinion_m15_18_b12": "Gear, 18 teeth",
+  "plug_iris": "Motor plug, bare",
+  "standoff_m6_60": "Steel core, M6 x 60",
+  "wave_washer_24": "Wave washer, 24 mm",
+  "spring_low": "Closing spring",
+  "insert_m4_long": "M4 heat-set insert, 8.2 mm long"
+ },
+ "same": {
+  "spring_up": "spring_low"
+ },
  "explode": {
   "Crown": [
    0,

@@ -77,8 +77,8 @@
   "closed_deg": -5.83,
   "open_deg": 292.04
  },
- "opens_with_positive_motor": true,
- "opens_note": "seen from the fingertips the pinion turns clockwise when the hand opens, as in OLGA Rail; check the sign of the motor once with the arms off",
+ "opens_clockwise": true,
+ "opens_note": "as you look at the turning face of the motor, from the fingertips, as in OLGA Rail. Which way the angle of a real motor counts is another question: its board learns that once, command direction",
  "loss": {
   "efficiency": 0.95,
   "drag_Nm": 0.119
@@ -94,7 +94,7 @@
   [135.0, 1.65],
   [150.0, 0.75]
  ],
- "torque_limit_why": "one finger alone may get the whole motor and all three springs: printed teeth and arm stay below 30 MPa, three quarters of the yield point of PET-CF",
+ "torque_limit_why": "for three fingers that all press on the part, and never more: the printed arms are then at about our limit of 16 MPa. One finger alone would get up to 52 MPa beside its steel core, and the arm yields at 40. So the firmware always keeps torque_limit_one_printed_finger. Do the same in your own program",
  "torque_limit_one_printed_finger": [
   [4.0, 1.05],
   [20.0, 1.0],
@@ -106,7 +106,7 @@
   [135.0, 0.45],
   [150.0, 0.3]
  ],
- "torque_limit_one_printed_finger_why": "until all three fingers touch: then a finger that is blocked alone stays inside our own limit of 16 MPa. Wide open the springs alone reach it",
+ "torque_limit_one_printed_finger_why": "as long as one finger may be blocked alone: its arm then stays inside our own limit of 16 MPa, and wide open the springs alone reach it. Only right beside its steel core the arm gets more, 18 MPa closed to 39 at 150 mm. It yields at 40",
  "grip": {
   "max_N": 55.0,
   "long_N": [
@@ -118,14 +118,14 @@
    [100.0, 33.7],
    [120.0, 40.6],
    [135.0, 42.5],
-   [150.0, 59.3]
+   [150.0, 46.0]
   ],
-  "long_why": "force of each finger for hours, the smallest of three: what the motor holds with 1.10 N m (heat, simple calculated model), torque_limit_one_printed_finger, and 80 N for the printed arm (10 MPa held)"
+  "long_why": "force of each finger for hours, the smallest of three: what the motor holds with 1.10 N m (heat, simple calculated model), torque_limit_one_printed_finger, and 32 N closed to 46 N at 150 mm for crown and printed arm (strength run, 10 MPa held)"
  },
  "wait_opening_mm": 150.0,
  "wait_opening_why": "widest opening the motor may hold against the springs for ever, friction not counted. Only for the heat",
  "wait_above_part_mm": 10.0,
- "wait_above_part_why": "open only so much wider than the part. If the motor driver stops, the springs shut the hand on the part and put at most 43 MPa on the printed teeth, after 20 mm of free way 54",
+ "wait_above_part_why": "open only so much wider than the part. If the motor driver stops, the springs shut the hand on the part, and the printed arms take the blow: 23 MPa with a part of 80 mm, 34 with one of 140. From wide open it is 34 to 38 with every part, and at about 40 the plastic bends for good",
  "heat": {
   "for_ever_Nm": 1.1,
   "short": [
@@ -163,14 +163,16 @@
   "plug_pulled_mm_s": [62, 92],
   "driver_stops_s": 0.24,
   "driver_stops_mm_s": 439,
-  "driver_stops_MPa": 52,
+  "driver_stops_MPa": 30,
+  "driver_stops_arm_MPa": 34,
   "lead_open_s": 0.15,
   "lead_open_mm_s": 1113,
-  "lead_open_MPa": 133,
-  "why": "from 150 mm, nothing between the fingers. Brake of our board with a switch that begins to conduct at 2 to 4 V, as in dev/tests/expected_calc.py"
+  "lead_open_MPa": 77,
+  "lead_open_arm_MPa": 86,
+  "why": "from 150 mm, nothing between the fingers. MPa in the teeth and in the arms. Brake of our board with a switch that begins to conduct at 2 to 4 V, as in dev/tests/expected_calc.py"
  },
- "play_mm": 0.67,
- "play_note": "one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is 0.25 mm",
+ "play_mm": 0.74,
+ "play_note": "one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is 0.32 mm",
  "stiffness_N_mm": [
   [4.0, 137.0],
   [80.0, 147.0],
@@ -181,11 +183,11 @@
   "each_finger_side": 151,
   "in_output_inertia": true
  },
- "finger_with_pad_N_mm": 130,
+ "finger_with_pad_N_mm": 50,
  "motor_inertia_note": "AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10",
  "output_inertia_kgm2": 0.001656,
  "tip_height_closed": 170.1,
  "measured": false,
- "mass_g": 1494.0,
- "centre_of_mass": [-0.2, -0.2, 74.6]
+ "mass_g": 1495.0,
+ "centre_of_mass": [-0.2, -0.2, 74.7]
 }

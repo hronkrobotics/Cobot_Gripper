@@ -1,6 +1,6 @@
 # Parts and prices: the details
 
-You do not need this page to order. The lists are here: [OLGA Link](OLGA_LINK.md) · [OLGA Rail](OLGA_RAIL.md) · [Board](BOARD.md) · [Tools](TOOLS.md).
+You do not need this page to order. The lists are here: [OLGA Link](OLGA_LINK.md) · [OLGA Rail](OLGA_RAIL.md) · [OLGA Iris](OLGA_IRIS.md) · [Board](BOARD.md) · [Tools](TOOLS.md).
 
 **CAD and design complete, initial prototyping underway.** Prices come from shop pages and are in Canadian dollars, for delivery to Canada. The numbers in brackets, like CU04, are the line numbers in the spreadsheet files and in the build guides.
 
@@ -10,14 +10,15 @@ You do not need this page to order. The lists are here: [OLGA Link](OLGA_LINK.md
 
 1. **The metal parts wait.** Print the [test coupon](../mechanical/print_coupon/README.md) and all plastic parts first. For OLGA Link order the Cam Disc (CU04) as the very last part, when the printed cam has run freely.
 2. **Motor (MO01).** Take V3.0 and KV75. The old AK45-10 looks alike and is still sold. A new motor needs the setup adapter (MO02) once. Order both together, alone the adapter costs C$43 of delivery.
-3. **M2.5 x 8 screws (S03) and Motor Plate wait for the motor.** In the maker CAD the first 3 mm of the holes in the front ring have no thread. Measure yours first.
+3. **The Motor Plate waits for the motor.** In the maker CAD the first 3 mm of the holes in the front ring have no thread. Measure yours first.
 4. **Axle pins (SP03 to SP06).** Buy g6, not the usual m6 dowel pins. An m6 pin can be up to 0.023 mm too big for the bearing (calculated).
-5. **Bearings (SP01, SP02, SP25).** The sellers do not state the play. Turn each bearing by hand and measure the outside before you glue it in. The two cam bearings (SP02) must be 13.00 mm or a little less.
+5. **Bearings (SP01, SP02, SP25, SP33, SP34).** Most sellers do not state the play. Turn each bearing by hand and measure the outside before you glue it in. The two cam bearings (SP02) must be 13.00 mm or a little less.
 6. **Shims (SP11, SP12).** Only a few packs were left. If 5 x 7 x 0.5 is sold out, take 5 x 8 x 0.5 from the same page, press one on and turn the bearing. It must not rub.
-7. **Loctite 638 (SP19).** It carries the grip force of OLGA Rail and holds the pins of OLGA Link, so buy the original.
+7. **Loctite 638 (SP19).** It carries the grip force of OLGA Rail and OLGA Iris and holds the pins of OLGA Link, so buy the original.
 8. **Rails (MO04).** Rail and block must come from one maker. The AliExpress page opens on a block without a rail.
 9. **Robot cable (E36 or E37).** Look at the plug on your robot first. Wire by pin number, never by color: in the Same Sky cables **red is GND and gray is +24 V**.
 10. **Bare board (E03).** The files and the order page are explained in [ORDER.md](../electrical/olga_board/jlcpcb/ORDER.md).
+11. **Springs of OLGA Iris (SP32).** Order them early. Measure the free angle and the outside of one spring before you print the body, the slots for its legs depend on them.
 
 ### Metal parts made to order
 
@@ -35,6 +36,7 @@ The price on the list is for the choice named here.
 | Linear rail MGN9, 150 mm, with one MGN9C block (MO04) | West3D | MGN9C, 1R, 150 mm |
 | Rack, module 1, 78 mm long, three side holes (MO06) | JLCMC | S45C, Blackened, L Size Specification Type, HRC40~45, module 1.0, ZD, L 78, A 7, B 32, C 32 |
 | Pinion, module 1, 24 teeth, bore 12 mm (MO07) | JLCMC | S45C, Blackened, Round Hole Type, HRC40~45, 1.0, 24, B10, shape A, P12 |
+| Gear, module 1.5, 18 teeth, 15 mm wide, bore 12 mm (MO08) | JLCMC | S45C, Blackened, Round Hole Type, HRC40~45, 1.5, 18, B15, shape A, P12 |
 | Axle pin 8 x 24 mm, hardened, g6 (not m6) (SP03) | JLCMC | Material SUJ2; Surface treatment Hard Chrome Plating; D 8; L 24 |
 | Axle pin 8 x 12 mm, hardened, g6 (not m6) (SP04) | JLCMC | Material SUJ2; Surface treatment Hard Chrome Plating; D 8; L 12 |
 | Axle pin 5 x 36 mm, hardened, g6 (not m6) (SP05) | JLCMC | Material SUJ2; Surface treatment Hard Chrome Plating; D 5; L 36 |
@@ -148,6 +150,7 @@ The price on the list is for the choice named here.
 | Small rotary tool with cut-off discs (E82) | With 275pcs + US | us (the one at C$20.59) |
 | Steel ruler 150 mm (E83) | - | 15cm |
 | Needle files (E85) | - | 5pc |
+| Drills 1.1 mm (E89) | 1.1mm + 10PCS | - |
 | Drill, 5 mm (E97) | D5.00-62-92(2PCS) | 10Pcs 5mm |
 | Drill, 3 mm (E98) | 10Pcs 3mm | D3.00-42-71(2PCS) |
 | Drill, 3.2 mm (E107) | - | 10Pcs 3.2mm |
@@ -155,7 +158,7 @@ The price on the list is for the choice named here.
 | Kitchen scale, 5 kg in steps of 1 g (E91) | 5Kg-1g | White 5kg 1g |
 | Dial indicator, 10 mm travel, 0.01 mm (E92) | 10mm | 2046S |
 | Feeler gauge 0.02 to 1 mm (E93) | - | as pic2 |
-| Kapton tape, 10 mm (E95) | 10MM | 10mm |
+| Polyimide tape (Kapton), 10 mm (E95) | 10MM | 10mm |
 | Load cell 50 kg with HX711 board (E96) | RANGE 0-50KG | RANGE 0-50KG |
 | PET-CF, 1.75 mm (K01) | - | Black (71100) |
 | TPU, 1.75 mm, black (K04) | - | Black |
@@ -168,25 +171,28 @@ The price on the list is for the choice named here.
 Goods plus delivery for one hand in C$. A question mark means that the shop shows delivery only at checkout.
 
 <!-- suppliers -->
-| Shop | OLGA Link | OLGA Link, cheapest | OLGA Rail | OLGA Rail, cheapest |
-|---|---|---|---|---|
-| DigiKey | 145.99 | 109.48 + 15.00 | 145.29 | 108.78 + 15.00 |
-| McMaster-Carr | 241.41 + ? | 106.06 + ? | 297.39 + ? | 103.90 + ? |
-| AliExpress | 35.49 | 94.42 + 9.80 | 10.20 | 144.91 + 9.62 |
-| JLCMC | 29.51 + 11.47 | 29.51 + 11.47 | 19.33 + 11.47 | 19.33 + 11.47 |
-| JLCCNC | 265.98 + 36.82 | 265.98 + 15.51 | 286.07 + 36.82 | 286.07 + 27.82 |
-| JLCPCB | 2.87 + 2.15 | 2.87 + 2.15 | 2.87 + 2.15 | 2.87 + 2.15 |
-| LCSC | 0.96 + ? | 0.96 + ? | 0.96 + ? | 0.96 + ? |
-| CubeMars | 254.95 + 28.68 | 254.95 + 28.68 | 254.95 + 28.68 | 254.95 + 28.68 |
-| West3D | - | - | 100.00 + ? | - |
-| NorthPrint3D | 65.00 + ? | 65.00 + ? | 65.00 + ? | 65.00 + ? |
-| **Total** | **1,121.28** | **1,011.84** | **1,261.18** | **1,081.51** |
+| Shop | OLGA Link | OLGA Link, cheapest | OLGA Rail | OLGA Rail, cheapest | OLGA Iris | OLGA Iris, cheapest |
+|---|---|---|---|---|---|---|
+| DigiKey | 146.26 | 109.75 + 15.00 | 145.56 | 109.05 + 15.00 | 158.15 | 145.40 |
+| McMaster-Carr | 241.41 + ? | 106.06 + ? | 297.39 + ? | 103.90 + ? | 331.01 + ? | 180.66 + ? |
+| AliExpress | 35.49 | 94.42 + 9.80 | 10.20 | 144.91 + 9.62 | 7.08 + 2.92 | 48.52 |
+| JLCMC | 29.51 + 11.47 | 29.51 + 11.47 | 19.33 + 11.47 | 19.33 + 11.47 | 5.92 + 11.47 | 5.92 + 11.47 |
+| JLCCNC | 265.98 + 36.82 | 265.98 + 15.51 | 286.07 + 36.82 | 286.07 + 27.82 | 128.34 + 7.76 | 128.34 + 7.76 |
+| JLCPCB | 2.87 + 2.15 | 2.87 + 2.15 | 2.87 + 2.15 | 2.87 + 2.15 | 2.87 + 2.15 | 2.87 + 2.15 |
+| LCSC | 0.96 + ? | 0.96 + ? | 0.96 + ? | 0.96 + ? | 0.96 + ? | 0.96 + ? |
+| CubeMars | 254.95 + 28.68 | 254.95 + 28.68 | 254.95 + 28.68 | 254.95 + 28.68 | 254.95 + 28.68 | 254.95 + 28.68 |
+| West3D | - | - | 100.00 + ? | - | - | - |
+| Acxess Spring | - | - | - | - | 12.35 + ? | 12.35 + ? |
+| Smalley | - | - | - | - | 17.21 + ? | 17.21 + ? |
+| Bolt Depot | - | - | - | - | - | 3.74 + ? |
+| NorthPrint3D | 65.00 + ? | 65.00 + ? | 65.00 + ? | 65.00 + ? | 65.00 + ? | 65.00 + ? |
+| **Total** | **1,121.55** | **1,012.11** | **1,261.45** | **1,081.78** | **1,036.82** | **915.98** |
 <!-- /suppliers -->
 
 <!-- range -->
-- **The metal parts are a guess, not a quote.** They are C$266 of OLGA Link and C$286 of OLGA Rail. With our lowest and highest guess a whole hand costs C$963 to 1,465 and C$1,093 to 1,613.
-- **One of each** costs C$2,004, because many screws, glues and the filament come in packs that do both.
-- **You have the motor (set up), a XIAO and filament?** Then the parts cost C$729 for OLGA Link and C$869 for OLGA Rail.
+- **The metal parts are a guess, not a quote.** They are C$266 of OLGA Link, C$286 of OLGA Rail and C$128 of OLGA Iris. With our lowest and highest guess a whole hand costs C$963 to 1,465, C$1,093 to 1,613 and C$957 to 1,242.
+- **One OLGA Link and one OLGA Rail** cost C$2,004 together, because many screws, glues and the filament come in packs that do both. With OLGA Iris: [all three hands at once](README.md#all-three-hands-at-once).
+- **You have the motor (set up), a XIAO and filament?** Then the parts cost C$729 for OLGA Link, C$869 for OLGA Rail and C$644 for OLGA Iris.
 <!-- /range -->
 
 **Delivery time:** AliExpress about three weeks. JLCMC and JLCCNC 3 to 6 days to make the parts and 8 to 12 business days to send them. CubeMars 7 to 15 business days.
@@ -201,6 +207,7 @@ The column "cheapest" takes the second shop for some parts and the first shop fo
 <!-- cheapest -->
 - **OLGA Link:** U4: RS485 chip, 3.3 V; Robot cable, M8 8-pin, female, right angle, 1 m; M2.5 x 5 countersunk hex socket screw; M2.5 x 8 countersunk hex socket screw; M3 x 8 countersunk hex socket screw; M3 x 50 countersunk hex socket screw; M4 x 10 countersunk hex socket screw; M5 x 16 socket head cap screw; M6 x 10 low head screw; M3 heat-set insert, brass, 4.3 mm long; M5 flange nut, steel; Ball bearing 688-2RS, 8 x 16 x 5 mm; Lithium grease, small tube; Epoxy glue, two parts; Ball bearing 695-2RS, 5 x 13 x 4 mm, rubber seals, for the arms.
 - **OLGA Rail:** U4: RS485 chip, 3.3 V; Robot cable, M8 8-pin, female, right angle, 1 m; Linear rail MGN9, 150 mm, with one MGN9C block; M2.5 x 8 countersunk hex socket screw; M3 x 8 countersunk hex socket screw; M3 x 12 countersunk hex socket screw; M3 x 20 countersunk hex socket screw; M3 x 40 countersunk hex socket screw; M4 x 10 countersunk hex socket screw; M3 x 6 socket head cap screw; M3 x 12 socket head cap screw; M5 x 16 socket head cap screw; M6 x 10 low head screw; M2 x 6 screw for plastic, thread forming; M3 heat-set insert, brass, 4.3 mm long; Dowel pin 6 x 12 mm, m6; Dowel pin 3 x 12 mm, m6; Lithium grease, small tube; Epoxy glue, two parts.
+- **OLGA Iris:** U4: RS485 chip, 3.3 V; M2.5 x 8 countersunk hex socket screw; M4 x 10 countersunk hex socket screw; M3 x 6 socket head cap screw; M6 x 10 low head screw; M2 x 6 screw for plastic, thread forming; M3 heat-set insert, brass, 4.3 mm long; M6 x 12 countersunk hex socket screw; M4 x 35 countersunk hex socket screw; Lithium grease, small tube; Epoxy glue, two parts.
 <!-- /cheapest -->
 
 </details>
@@ -222,6 +229,7 @@ For these parts there is a second offer, but it could spoil the hand. The lists 
 | Loctite 638, strong glue for metal in metal (SP19), [AliExpress](https://www.aliexpress.com/item/1005008151712024.html) | This glue carries the grip force, so no copy |
 | Loctite 243, blue, holds screws (SP22), [AliExpress](https://www.aliexpress.com/item/1005008151712024.html) | The AliExpress bottle is a copy brand |
 | Loctite 222MS, purple, holds small screws (SP23), [AliExpress](https://www.aliexpress.com/item/1005008151712024.html) | The AliExpress bottle is a copy brand |
+| Wave washer for a 24 mm bearing, 3.56 mm high (SP35), [McMaster-Carr](https://www.mcmaster.com/9714K17/) | The McMaster washer is only 1.70 mm high when it is free, in 16 of 100 pivots it would lie loose (calculated). Use it only where it is tight |
 <!-- /kept -->
 
 ### Do not buy
@@ -243,7 +251,7 @@ For these parts there is a second offer, but it could spoil the hand. The lists 
 You do not need these for a first hand, and they are not in the totals.
 
 <!-- options_cost -->
-The camera with its screws costs about C$79 more, without the printed bracket. The adapter for UR20 and UR30 costs about C$97 more, its disc is a guess.
+The camera with its screws costs about C$79 more, without the printed bracket. The adapter for UR20 and UR30 costs about C$97 more, with OLGA Iris C$126, because its metal parts then need a dearer parcel. The price of the disc is a guess.
 <!-- /options_cost -->
 
 <!-- options -->
@@ -305,17 +313,16 @@ The camera with its screws costs about C$79 more, without the printed bracket. T
 | Thread taps M3 to M8 with wrench | 1 | 8.89 | [AliExpress](https://www.aliexpress.com/item/1005012366469478.html) | [AliExpress](https://www.aliexpress.com/item/1005005526025850.html) |
 | Hand reamer 6 mm H7 | 1 | 7.29 | [AliExpress](https://www.aliexpress.com/item/1005012959987571.html) | [AliExpress](https://www.aliexpress.com/item/1005012959809220.html) |
 | Drills 2.2 mm (pack of 10) | 1 | 8.44 | [AliExpress](https://www.aliexpress.com/item/1005006989823193.html) | [McMaster-Carr](https://www.mcmaster.com/2958A49/) |
-| Drills 1.1 mm (pack of 10) | 1 | 6.90 | [AliExpress](https://www.aliexpress.com/item/1005006989823193.html) | [McMaster-Carr](https://www.mcmaster.com/2958A27/) |
 | Supply leads, 4 mm plug to clip | 1 | 10.24 | [AliExpress](https://www.aliexpress.com/item/1005008671204782.html) | [AliExpress](https://www.aliexpress.com/item/1005007223969267.html) |
 | Hex key 3/16 in, L shape | 1 | 2.38 | [DigiKey](https://www.digikey.ca/en/products/detail/wiha/36959/512250) | [DigiKey](https://www.digikey.ca/en/products/detail/wiha/36957/1989163) |
 | Drill 1.8 mm | 1 | 3.99 | [McMaster-Carr](https://www.mcmaster.com/2958A42/) | [AliExpress](https://www.aliexpress.com/item/1005006989823193.html) |
 <!-- /if_needed -->
 
-**From home:** scissors, a sharp knife, marker, tape, string, rubber bands, kitchen foil, a glass plate, two wooden blocks, a flat stick, a towel, dry cardboard, foam, a vacuum cleaner and a phone with slow motion video.
+**From home:** scissors, a sharp knife, marker, pencil, a 4 mm drill bit (OLGA Rail), tape, strong string, light oil, rubber bands, kitchen foil, a glass plate, two wooden blocks, a flat stick, a towel, dry cardboard, foam, a vacuum cleaner and a phone with slow motion video. For the test coupon of OLGA Iris one large M4 washer, 12 mm outside.
 
 ### Only for the tests
 
-For the [bench tests](../dev/tests/README.md). You do not need them to build a hand.
+For the [bench tests](../dev/tests/README.md). T02 and T04 need the kitchen scale and the M2.5 x 10 screws while you build. The rest waits until the hand is built.
 
 <!-- tests -->
 | Part | You need | You pay (C$) | Buy here | Or here |
@@ -339,9 +346,8 @@ For the [bench tests](../dev/tests/README.md). You do not need them to build a h
 | Kitchen scale, 5 kg in steps of 1 g | 1 | 10.58 | [AliExpress](https://www.aliexpress.com/item/1005002241005587.html) | [AliExpress](https://www.aliexpress.com/item/1005008851937094.html) |
 | Dial indicator, 10 mm travel, 0.01 mm | 1 | 15.18 | [AliExpress](https://www.aliexpress.com/item/1005005896223542.html) | [AliExpress](https://www.aliexpress.com/item/1005012409496523.html) |
 | Thermometer with four wire sensors | 1 | 47.70 | [AliExpress](https://www.aliexpress.com/item/1005007039864912.html) | [AliExpress](https://www.aliexpress.com/item/1005009401414171.html) |
-| Kapton tape, 10 mm | 1 | 4.73 | [AliExpress](https://www.aliexpress.com/item/1005007518587827.html) | [AliExpress](https://www.aliexpress.com/item/1005009272060596.html) |
 | Load cell 50 kg with HX711 board | 1 | 59.99 | [AliExpress](https://www.aliexpress.com/item/1005008003955376.html) | [AliExpress](https://www.aliexpress.com/item/1005008003972994.html) |
-| **Total** |  | **294.30** |  |  |
+| **Total** |  | **289.57** |  |  |
 <!-- /tests -->
 
 The kitchen scale from home is enough if it shows single grams up to 5 kg. The M2.5 x 10 screws (S39) hold the printed Torque Lever on the motor. Any 18 mm board does for the bench stand, it needs 300 x 150 mm and two sides 320 mm high. The load cell (E96) is only for two tests, without it use the peak hold of the luggage scale.
@@ -350,25 +356,30 @@ The kitchen scale from home is enough if it shows single grams up to 5 kg. The M
 
 **Motor and drive**
 
-- The cable in the motor box may have a plug with a long head, and OLGA Rail has no room for it. So the bare plug (E39) is on the list. Put the CAN wires on its two small contacts first, then push them in. Measure plus and minus before the first power-on.
+- The cable in the motor box may have a plug with a long head, and OLGA Rail has no room for it. So the bare plug (E39) is on the list. Put the CAN wires on its two small contacts first, then push them in. On the cable of the maker red is plus, black is minus, white is CAN high and blue is CAN low. Measure plus and minus all the same before the first power-on.
 - The racks (MO06) are made from whole millimeters. The settings fit the holes in the Jaw.
 - Racks, pinion and axle pins come from one shop. Order them together.
+- The gear of OLGA Iris (MO08) has a plain bore and no keyway. Glue alone holds it on the hub, so clean both with alcohol.
 
 **Bearings, pins and springs**
 
 - SP02 and SP25 have the same size. The sealed ones (SP25) go into the arms, the two shielded ones (SP02) run in the cam groove. Do not mix them up.
 - The spring stock (SP14, SP15) has no hooks. The coils screw onto the printed Spring Plug. One length of each does five hands.
+- The springs of OLGA Iris (SP32) must be wound to the right. Another one of the same size does not fit: its free angle would be different, or it gets too narrow for its sleeve when it is wound.
+- The wave washers of OLGA Iris (SP35) press the small bearings up and take the play out of the pivots. A flat washer or a lower one does nothing. The shop shows the price only in the cart, we did not order, so it is a guess.
 - The rubber strip (SP16) is 1.59 mm thick, plus or minus 0.4. Measure it, because it sets where the hand stops.
 
 **Screws**
 
 - The M3 x 8 screws (S05) must not be longer, the holes in the rail blocks are 3 mm deep. The M6 x 10 screws (S20) must not be longer either. For an older UR5 (CB3) grind them to 9.0 mm.
+- OLGA Iris needs the long M4 inserts (S44), 8.2 mm. The short ones, 4.7 mm, go into the same hole, but half of the thread is missing. One is used up in the test coupon.
+- The steel cores of OLGA Iris (S45) have to be 9.8 to 10.0 mm wide over two flat sides. Measure all six.
 - The AliExpress insert (S26) is 0.2 mm thinner, and the thread shape of the AliExpress screw for plastic (S22) is not stated. Try one of each in the test coupon.
 
 **Glue**
 
 - Loctite is for metal in metal. Bearings and pins in printed parts get epoxy (SP20). No glue joint on PET-CF was tested yet, so glue one test ring first.
-- On aluminum Loctite 638 has about half its strength after a day and 60 % after a week, says the maker. Let the parts rest for a week. It also cures without the activator (SP26), which makes the start faster and the end strength lower.
+- On aluminum Loctite 638 has about half its strength after a day and 60 % after a week, says the maker. It also cures without the activator (SP26), which makes the start faster and the end strength lower.
 
 **Board and cables**
 
@@ -381,6 +392,7 @@ The kitchen scale from home is enough if it shows single grams up to 5 kg. The M
 
 - Never measure mains with the cheap multimeter (E57).
 - USB cable (E59): the window of the hand takes a plug body of 11.5 x 6.5 mm. Never plug in a normal USB cable while the hand has 24 V. Use the RS485 adapter (E60), or cut the 5 V wire of the second cable and mark it.
+- Drills of 3 mm (E98): three of them hold the wound springs of OLGA Iris as pins. Usual ones are 61 mm long, 40 mm is the least.
 - Torque screwdriver (E65): it ends at 1.2 N m. The M4 screws of the lever plates (1.5 N m) and the M6 screws on the robot (5 N m) go by hex key and luggage scale: 15 N or 50 N at 100 mm.
 - Long bits (E66): the finger screws lie up to 68 mm deep in a 6 mm hole. Shorter bits or bits with a colored sleeve do not reach them.
 - Vise (E71): the locked spring of OLGA Link is 107.6 mm long, so the vise must open 115 mm. Do not use a bar clamp or C-clamp for the spring.
@@ -390,10 +402,10 @@ The kitchen scale from home is enough if it shows single grams up to 5 kg. The M
 ## Printed parts and filament
 
 <!-- filament -->
-| Filament, with 10 % for brims and supports | OLGA Link | OLGA Rail |
-|---|---|---|
-| PET-CF | 570 g | 433 g |
-| TPU 95A | 12 g | 11 g |
+| Filament, with 10 % for brims and supports | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---|---|
+| PET-CF | 570 g | 433 g | 654 g |
+| TPU 95A | 12 g | 11 g | 33 g |
 <!-- /filament -->
 
 The test coupon, the trial cam and failed prints are not in these grams. Plan for a second spool of PET-CF, see [Print the parts](../mechanical/PRINT.md).
@@ -406,44 +418,48 @@ Whole packs leave spare parts, enough of most screws for many hands.
 <summary>Show the list</summary>
 
 <!-- left -->
-| Left over | OLGA Link | OLGA Rail |
-|---|---|---|
-| Bare board, made from our files (E03) | 4 of 5 | 4 of 5 |
-| Jumper, 2.54 mm (E24) | 6 of 10 | 6 of 10 |
-| Thermal fuse 115 °C, one-time, for the robot lead (E105) | 4 of 5 | 4 of 5 |
-| Cable tie 2.5 x 99 mm, some are spares (E38) | 4 of 7 | 4 of 6 |
-| Heat shrink tube, small sizes (E41) | 126 of 127 | 126 of 127 |
-| Foot Strip, one is for the print test (CU10) | 1 of 5 | 1 of 5 |
-| M2.5 x 5 countersunk hex socket screw (S01) | 23 of 25 | - |
-| M2.5 x 8 countersunk hex socket screw (S03) | 19 of 25 | 19 of 25 |
-| M3 x 8 countersunk hex socket screw (S05) | 95 of 100 | 84 of 100 |
-| M3 x 12 countersunk hex socket screw (S07) | - | 94 of 100 |
-| M3 x 20 countersunk hex socket screw (S08) | - | 98 of 100 |
-| M3 x 40 countersunk hex socket screw (S09) | - | 21 of 25 |
-| M3 x 50 countersunk hex socket screw (S10) | 48 of 50 | - |
-| M4 x 10 countersunk hex socket screw (S11) | 90 of 100 | 96 of 100 |
-| M3 x 6 socket head cap screw (S15) | - | 84 of 100 |
-| M3 x 12 socket head cap screw (S17) | - | 90 of 100 |
-| M5 x 16 socket head cap screw (S18) | 23 of 25 | 23 of 25 |
-| M6 x 10 low head screw (S20) | 46 of 50 | 46 of 50 |
-| M2 x 6 screw for plastic, thread forming (S22) | - | 21 of 25 |
-| M3 washer (S23) | - | 96 of 100 |
-| M5 washer (S24) | 98 of 100 | 98 of 100 |
-| M3 heat-set insert, brass, 4.3 mm long (S26) | 43 of 50 | 22 of 50 |
-| M5 flange nut, steel (S27) | 98 of 100 | - |
-| M3 hex nut (S29) | - | 96 of 100 |
-| Ball bearing 688-2RS, 8 x 16 x 5 mm (SP01) | 2 of 10 | - |
-| Ball bearing 695-2Z, 5 x 13 x 4 mm, metal shields, for the cam (SP02) | 8 of 10 | - |
-| Ball bearing 695-2RS, 5 x 13 x 4 mm, rubber seals, for the arms (SP25) | 2 of 10 | - |
-| Axle pin 8 x 24 mm, hardened, g6 (not m6) (SP03) | 4 of 10 | - |
-| Axle pin 5 x 36 mm, hardened, g6 (not m6) (SP05) | 6 of 10 | - |
-| Dowel pin 3 x 12 mm, m6 (SP08) | - | 46 of 50 |
-| Shim ring 5 x 7 x 0.5 mm (SP11) | 42 of 50 | - |
-| Shim ring 3 x 6 x 0.1 mm (SP12) | - | 34 of 50 |
-| Compression spring, 24.8 mm wide, 101.6 mm long (SP13) | 4 of 6 | - |
-| Extension spring 12.7 x 1.19 mm, 914 mm long, cut two of 64 mm (SP14) | - | 12 of 14 |
-| Extension spring 7.95 x 0.89 mm, 914 mm long, cut two of 83 mm (SP15) | - | 9 of 11 |
-| Rubber strip, 1.6 mm thick, self adhesive (SP16) | 96 of 100 | - |
+| Left over | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---|---|
+| Bare board, made from our files (E03) | 4 of 5 | 4 of 5 | 4 of 5 |
+| Jumper, 2.54 mm (E24) | 6 of 10 | 6 of 10 | 6 of 10 |
+| R11: resistor 1 ohm 1 W, wirewound (E33) | 1 of 2 | 1 of 2 | 1 of 2 |
+| Thermal fuse 115 °C, one-time, for the robot lead (E105) | 4 of 5 | 4 of 5 | 4 of 5 |
+| Cable tie 2.5 x 99 mm, some are spares (E38) | 4 of 7 | 4 of 6 | 4 of 6 |
+| Heat shrink tube, small sizes (E41) | 126 of 127 | 126 of 127 | 126 of 127 |
+| Foot Strip, one is for the print test (CU10) | 1 of 5 | 1 of 5 | 1 of 5 |
+| M2.5 x 5 countersunk hex socket screw (S01) | 23 of 25 | - | - |
+| M2.5 x 8 countersunk hex socket screw (S03) | 19 of 25 | 19 of 25 | 19 of 25 |
+| M3 x 8 countersunk hex socket screw (S05) | 95 of 100 | 84 of 100 | - |
+| M3 x 12 countersunk hex socket screw (S07) | - | 94 of 100 | - |
+| M3 x 20 countersunk hex socket screw (S08) | - | 98 of 100 | - |
+| M3 x 40 countersunk hex socket screw (S09) | - | 21 of 25 | - |
+| M3 x 50 countersunk hex socket screw (S10) | 48 of 50 | - | - |
+| M4 x 10 countersunk hex socket screw (S11) | 90 of 100 | 96 of 100 | 96 of 100 |
+| M3 x 6 socket head cap screw (S15) | - | 84 of 100 | 96 of 100 |
+| M3 x 12 socket head cap screw (S17) | - | 90 of 100 | - |
+| M5 x 16 socket head cap screw (S18) | 23 of 25 | 23 of 25 | - |
+| M6 x 10 low head screw (S20) | 46 of 50 | 46 of 50 | 46 of 50 |
+| M2 x 6 screw for plastic, thread forming (S22) | - | 21 of 25 | 21 of 25 |
+| M3 washer (S23) | - | 96 of 100 | - |
+| M5 washer (S24) | 98 of 100 | 98 of 100 | - |
+| M3 heat-set insert, brass, 4.3 mm long (S26) | 43 of 50 | 22 of 50 | 46 of 50 |
+| M5 flange nut, steel (S27) | 98 of 100 | - | - |
+| M3 hex nut (S29) | - | 96 of 100 | - |
+| M6 x 12 countersunk hex socket screw (S42) | - | - | 91 of 100 |
+| M4 x 35 countersunk hex socket screw (S43) | - | - | 47 of 50 |
+| M4 heat-set insert, brass, 8.2 mm long (S44) | - | - | 47 of 50 |
+| Ball bearing 688-2RS, 8 x 16 x 5 mm (SP01) | 2 of 10 | - | - |
+| Ball bearing 695-2Z, 5 x 13 x 4 mm, metal shields, for the cam (SP02) | 8 of 10 | - | - |
+| Ball bearing 695-2RS, 5 x 13 x 4 mm, rubber seals, for the arms (SP25) | 2 of 10 | - | - |
+| Axle pin 8 x 24 mm, hardened, g6 (not m6) (SP03) | 4 of 10 | - | - |
+| Axle pin 5 x 36 mm, hardened, g6 (not m6) (SP05) | 6 of 10 | - | - |
+| Dowel pin 3 x 12 mm, m6 (SP08) | - | 46 of 50 | - |
+| Shim ring 5 x 7 x 0.5 mm (SP11) | 42 of 50 | - | - |
+| Shim ring 3 x 6 x 0.1 mm (SP12) | - | 34 of 50 | - |
+| Compression spring, 24.8 mm wide, 101.6 mm long (SP13) | 4 of 6 | - | - |
+| Extension spring 12.7 x 1.19 mm, 914 mm long, cut two of 64 mm (SP14) | - | 12 of 14 | - |
+| Extension spring 7.95 x 0.89 mm, 914 mm long, cut two of 83 mm (SP15) | - | 9 of 11 | - |
+| Rubber strip, 1.6 mm thick, self adhesive (SP16) | 96 of 100 | - | - |
 <!-- /left -->
 
 </details>
@@ -453,8 +469,9 @@ Whole packs leave spare parts, enough of most screws for many hands.
 <!-- compare -->
 | Gripper | Stroke | Force | Price in C$ |
 |---|---|---|---|
-| **OLGA Link**, parts only | 140 mm | <!--=link.grip_short_low_N-->83<!--/--> to <!--=link.grip_short_high_N-->99<!--/--> N for a short time, <!--=link.grip_always_low_N-->65<!--/--> to <!--=link.grip_always_high_N-->70<!--/--> N without a time limit (calculated) | 1,121 |
-| **OLGA Rail**, parts only | 140 mm | <!--=rail.grip_short_low_N-->96<!--/--> to <!--=rail.grip_short_high_N-->97<!--/--> N for a short time, <!--=rail.grip_always_low_N-->62<!--/--> to <!--=rail.grip_always_high_N-->80<!--/--> N without a time limit (calculated) | 1,261 |
+| **OLGA Link**, parts only | 140 mm | <!--=link.grip_short_low_N-->83<!--/--> to <!--=link.grip_short_high_N-->99<!--/--> N for a short time, <!--=link.hours_low_N-->35<!--/--> to <!--=link.hours_high_N-->60<!--/--> N for hours (calculated) | 1,122 |
+| **OLGA Rail**, parts only | 140 mm | <!--=rail.grip_short_low_N-->96<!--/--> to <!--=rail.grip_short_high_N-->97<!--/--> N for a short time, <!--=rail.hours_low_N-->62<!--/--> to <!--=rail.hours_high_N-->80<!--/--> N for hours (calculated) | 1,261 |
+| **OLGA Iris**, parts only | 150 mm | <!--=iris.hours_low_N-->22<!--/--> to <!--=iris.hours_high_N-->46<!--/--> N from each of three fingers for hours (calculated) | 1,037 |
 | Ready-made gripper A | 140 mm | 10 to 125 N | 8,680 |
 | Ready-made gripper B | 145 mm | not stated on the shop page | 4,600 |
 | Ready-made gripper C | 95 mm | 45 to 160 N | 4,395 |
@@ -468,7 +485,7 @@ This is not a fair comparison. A bought gripper is assembled, tested and has a w
 ## How sure is this
 
 <!-- links -->
-- **Read on a page:** the price of every line except the metal parts. 287 product pages were read on 25 December 2026, 346 of the 349 offers were opened a second time.
+- **Read on a page:** the price of every line except the metal parts and the wave washer of OLGA Iris (SP35). 287 product pages were read on 25 December 2026, 346 of the 349 offers were opened a second time. The 18 pages with parts only for OLGA Iris were read once, on 1 and 2 January 2027.
 <!-- /links -->
 - **Guessed:** all metal parts, delivery from JLCMC and JLCCNC, and the filament for brims and supports.
 - **Counted:** the quantities come straight from the CAD and the board files.
@@ -479,10 +496,10 @@ This is not a fair comparison. A bought gripper is assembled, tested and has a w
 
 | File | What it is |
 |---|---|
-| `OLGA_bill_of_materials.xlsx` | the four lists for Excel, made by `make_sheet.py` |
-| `olga_link.csv`, `olga_rail.csv` | every line with order numbers, both shops, stock and notes |
+| `OLGA_bill_of_materials.xlsx` | all lists for Excel, and one with all three hands in one order, made by `make_sheet.py` |
+| `olga_link.csv`, `olga_rail.csv`, `olga_iris.csv` | every line with order numbers, both shops, stock and notes |
 | `olga.json` | the same for scripts, with all sums |
 | `make_bom.py` | makes all lists from the CAD, the board files and `catalogue/`. `--check` says when a list is older than the design |
 | `catalogue/` | links, prices and stock as they were read |
-| [fit](fit/link.md) | does every bought part fit its place: [OLGA Link](fit/link.md), [OLGA Rail](fit/rail.md), [electronics](fit/electronics.md) |
+| [fit](fit/link.md) | does every bought part fit its place: [OLGA Link](fit/link.md), [OLGA Rail](fit/rail.md), [OLGA Iris](../mechanical/tolerances/iris_fits.md), [electronics](fit/electronics.md) |
 | [first_design](first_design/README.md) | the list of the first design with a NEMA 17 motor |

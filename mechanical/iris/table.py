@@ -27,7 +27,7 @@ INSERTS, UNIT, LEADS, LEVERS, ARMS_ON, MOTOR_IN, SPRINGS, BOARD, PLATE, ON_ROBOT
 
 own = lambda f, mat, kind='printed', bom='', **k: dict(make=f, kind=kind, mat=mat, bom=bom or 'print it: ' + mat.upper(), **k)
 buy = lambda f, mat='steel', bom='', **k: dict(step=f + '.step', kind='bought', mat=mat, bom=bom or f, **k)
-GREY, BLACK, DARK, ZINC = (.24, .25, .27), (.10, .10, .11), (.17, .17, .18), (.72, .73, .75)
+BLACK, DARK, ZINC = (.10, .10, .11), (.17, .17, .18), (.72, .73, .75)
 
 PARTS, CH, FITS = S.shared(P.BOARD_Y, cable=P.CABLE, gripper='iris', y_out=-P.FOOT_Y, wall=2.6, below=False, step=PLATE, late=BOARD, out='down')
 CH = [(g, n, f, ON_ROBOT if n == 'm4x10_csk' else s) for g, n, f, s in CH]
@@ -36,10 +36,10 @@ PARTS |= _p
 CH += _c
 FITS += _f
 PARTS |= {
-    'Body': own('parts_body.body', 'petcf', up='-z', load='z', col=GREY),
-    'Crown': own('parts_body.crown', 'petcf', up='-z', load='x', col=GREY),
+    'Body': own('parts_body.body', 'petcf', up='-z', load='z'),
+    'Crown': own('parts_body.crown', 'petcf', up='-z', load='x'),
     'Stop Pad': own('parts_body.stop_pad', 'tpu', up='z', col=BLACK),
-    'Arm': own('parts_drive.arm', 'petcf', up='-z', load='x', film=True, col=(.20, .21, .23)),
+    'Arm': own('parts_drive.arm', 'petcf', up='-z', load='x', film=True),
     'Sector': own('parts_drive.sector', 'petcf', up='-z', load='x', col=(.33, .34, .36)),
     'Finger Sleeve': own('parts_drive.finger_sleeve', 'tpu', up='-z', col=(.93, .42, .08)),
     'Hub': own('parts_drive.hub', '6061', 'machined', 'JLCCNC 6061, turned, 4 mm longer than the hub of OLGA Rail'),
@@ -92,17 +92,17 @@ for n, a, (x, y) in zip(ARMS, D.PIVOTS, _piv):
     J('m6x12_csk', frame((0, 0, D.SLEEVE_Z + .1), ZP))
     B('b6805', at(x, y, mid(D.TOP_BRG)), INSERTS)
     B('Stop Pad', mul(at(x, y, 0), rot_z(a + P.STOP_A)), LEVERS)
-    J('standoff_m6_60', mul(at(D.L, 0, D.CORE_Z), rot_z(D.CORE_TURN)), ARMS_ON)
-    J('m6x12_csk', frame((D.L, 0, D.ARM_Z[0] + .1), ZP), ARMS_ON)
+    J('standoff_m6_60', mul(at(D.L, 0, D.CORE_Z), rot_z(D.CORE_TURN)), INSERTS)         # glued into the arm
+    J('m6x12_csk', frame((D.L, 0, D.ARM_Z[0] + .1), ZP), INSERTS)
+    J('Arm', at(), INSERTS)
     J('Finger Sleeve', at(), ARMS_ON)
-    J('Arm', at(), ARMS_ON)
     J('m6x12_csk', frame((0, 0, D.ARM_Z[1] - .1), ZM), ARMS_ON)
 B('Crown', at(), INSERTS)
 
 FITS += [
     ('m2.5x*', 'ak45_10', 'thread M2.5'), ('plug_iris', 'ak45_10', 'plug in its socket'), ('Hub', 'ak45_10', 'screwed onto the turning disc'),
     ('insert_*', 'Body', 'melted into plastic'), ('m3x6_cap', 'insert_m3', 'thread'), ('m4x35_csk', 'insert_m4_long', 'thread'),
-    ('m6x12_csk', 'standoff_m6_60', 'thread M6'), ('Finger Sleeve', 'standoff_m6_60', 'soft, 0.2 tight'),
+    ('m6x12_csk', 'standoff_m6_60', 'thread M6'), ('Finger Sleeve', 'standoff_m6_60', 'soft, 0.4 tight'),
 ]
 JOINTS, LINKS, DRIVE = fusion(groups, OPENINGS)
 STOPS = ('arm1 turn',)                                                  # one end stop is enough, the gear carries it to the others

@@ -8,7 +8,7 @@ All numbers are calculated, not measured. The CAD is `fingers.py`. The version b
 | Hard, 80 mm | The same, 18 mm more reach | 79 N, above that its foot begins to lift at the front |
 | Soft, 62 mm | Round, soft or odd parts up to about 40 mm. The finger bends and has three fins | 40 N, better 30 N |
 
-All fingers fit both grippers. Left and right are the same part. The hard and the soft 62 mm finger have the same tip height, so a taught point stays right.
+These fingers fit OLGA Link and OLGA Rail. Left and right are the same part. OLGA Iris has its own round sleeves. The hard and the soft 62 mm finger have the same tip height, so a taught point stays right.
 
 Pictures: `shots/fingers_v2_rail_hard62.png`, `_rail_soft62.png`, `_link_hard62.png`, `_link_soft62.png`, `_hard_section.png`, `_soft_section.png`. The gripper bodies in them are early studies, the fingers are the final ones.
 

@@ -99,7 +99,7 @@ WALL = 3.0
 
 # ---- knuckle and finger seat --------------------------------------------
 WEB_TOP = 19.0          # finger seat above the driver tip pin
-M5_X = 13.86            # finger screw behind the pad plane (same as common 2F fingertips)
+M5_X = 13.86            # finger screw behind the pad plane (same as common two-finger fingertips)
 KEY_X, KEY_W, KEY_H = 30.0, 6.0, 2.0   # cross key that stops the finger turning
 FINGER_L = 62.0         # hard finger length above its seat
 FINGER_W = 27.0

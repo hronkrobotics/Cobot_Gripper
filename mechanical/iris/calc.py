@@ -27,11 +27,26 @@ NEAR = dict(mm=6, rpm=30, Nm=1.2, max_Nm_open=1.5, homing_rpm=10)      # rule fo
 TOP_RPM, PLAN_RPM = 60, 48                           # speed limit that is set in the motor itself, for the case that a program is wrong. And what a program may plan with, so that the motor can follow
 FREE = 10                                            # mm wider than the part, so far a program opens before it grips: what is left of the way limits the blow when the driver stops
 POLES, LIMIT_A = 14, 1.4                             # pole pairs of the motor (its maker, firmware/ak45_can.cpp): the tool of the maker counts 60 rpm as 60 x 10 x 14. Phase current, second limit in the motor
-# Finite elements, MPa and mm for 100 N at one finger, largest value anywhere (fem_arm.py at 4, 80 and 150 mm, fem_tooth.py). Limits of the family: 16 along the layers and 8 across them for short loads, 10 and 5 held
+# Finite elements, MPa and mm for 100 N at one finger, largest value outside the socket of the finger core (fem_arm.py at 4, 80 and 150 mm, fem_tooth.py). Limits of the family: 16 along the layers and 8 across them for short loads, 10 and 5 held
 ARM = dict(along=(11.9, 12.3, 11.5), across=(5.2, 5.1, 5.3), tip=(.53, .48, .40))
 TOOTH, TOOTH_TIP = 16.7, 23.1                        # MPa at the root for 100 N on one tooth alone: where a good gear puts it, and at the very tip
 HOUSE = (.038, .043)                                 # mm at the upper and at the lower bearing seat for 100 N on each finger (crown 0.023 and body 0.015 under it, body alone)
+TIP_K = 50                                           # N/mm of one fingertip when all three grip. FE of the whole hand with the steel core glued into the arm: 0.97 mm at 50 N on every finger (dev/simulation/fea/olga/results/iris.md). The arm alone has about 130
+HOURS = ((2.6, 32), (40, 35), (80, 39), (120, 43), (150, 46))      # opening, N on a finger that crown and printed arm may hold for hours: 10 MPa along, 5 across the layers, with a fine mesh in the socket of the finger core (dev/simulation/fea/olga/results/iris.md). At 150 mm the arm would take 48, but the springs alone press 46, so the motor adds nothing there
+# When the fingers hit something the whole hand gives way: arm, sector, crown, body and foot. Opening, N/mm at a fingertip (the stiffest finger, the same force on all three), MPa in the arm beside the steel core of the finger for 100 N on each finger, at 150 N (dev/simulation/fea/olga)
+BLOW = ((2.6, 58, 26.7), (40, 60, 28.4), (80, 64, 27.7), (120, 72, 24.2), (150, 81, 21.5))
 SHORT, HELD, YIELD = 16.0, 10.0, 40.0
+
+
+def between(rows, o, i=1):
+    """column i at the opening o, between the rows of a table that begin with an opening"""
+    for p, q in zip(rows, rows[1:]):
+        if o <= q[0]:
+            return p[i] + (q[i] - p[i]) * max(0, o - p[0]) / (q[0] - p[0])
+    return rows[-1][i]
+
+
+hours = lambda o: between(HOURS, o)                  # N on a finger that crown and printed arm may hold for hours
 
 
 def head(t):
@@ -127,11 +142,11 @@ def strength(out):
     out['limit'] = lambda o: math.floor(20 * most(o, .75 * YIELD)) / 20
     print('  N m until all three touch    ' + ''.join(f'{out["one"](o):8.2f}' for o in OPS) + '   (16 MPa)')
     print('  N m never more               ' + ''.join(f'{out["limit"](o):8.2f}' for o in OPS) + f'   (30 MPa, {.75:.2f} of the yield point)')
-    line('so', f'an arm stands about {f16:.0f} N for a short time and {100 * HELD / max(ARM["along"]):.0f} N held. Wide open the springs alone already give one blocked finger {alone(0, 150):.0f} N')
+    line('so', f'an arm alone stands about {f16:.0f} N for a short time and {100 * HELD / max(ARM["along"]):.0f} N for hours, in the whole hand {hours(4):.0f} to {hours(150):.0f} N for hours. Wide open the springs alone already give one blocked finger {alone(0, 150):.0f} N')
     print('  WHAT THE FIRMWARE GIVES: it cannot see if one finger touches or three, so it stays below the 16 MPa row all the time')
     print('  N, each of three fingers     ' + ''.join(f'{pad(out["one"](o), o):8.0f}' for o in OPS))
     print('  N, if only one finger meets  ' + ''.join(f'{alone(out["one"](o), o):8.0f}' for o in OPS))
-    out.update(f16=f16, f30=f30, f_held=100 * HELD / max(ARM['along']))
+    out.update(f16=f16, f30=f30)
     head('NORMAL GRIP, all three touch')
     for T, n in ((out['one'](80), 'the most the firmware gives'), (2.43, 'the most of the motor')):
         f = tooth(T, 80, False)
@@ -144,15 +159,15 @@ def strength(out):
     line('upper seat', f'{u / (37 * 7):.1f} MPa on the plastic. The static load rating of a 6805 is about 4,500 N, of a 6802 about 1,300 N (usual catalogue values)')
     out['upper'] = u / 100
     head('SCREWS AND JOINTS')
-    clamp = 1000 / (.2 * 6) * 1.0                                        # N at 1.0 N m
+    clamp = 1000 / (.2 * 6) * .5                                         # N at 0.5 N m. More torque presses the plastic over its limit for years
     M1 = alone(1.05, 80) * lever(80) / 1000
     grip_r = (14.6 ** 3 - 12.5 ** 3) / (14.6 ** 2 - 12.5 ** 2) * 2 / 3
-    line('M6 on the arm, 1.0 N m', f'about {clamp:.0f} N, {clamp / (pi * (6.3 ** 2 - 3.3 ** 2)):.0f} MPa under the head. Friction alone turns the arm with {2 * .2 * clamp * grip_r / 1000:.1f} N m (neck on the bearing, bearing on the sector)')
+    line('M6 on the arm, 0.5 N m', f'about {clamp:.0f} N, {clamp / (pi * (6.3 ** 2 - 3.3 ** 2)):.0f} MPa under the head. Friction alone turns the arm with {.2 * clamp * grip_r / 1000:.1f} N m (from the neck to the bearing, and from there to the sector, one after the other)')
     k = P.KEY
     rib = (k['h'] - .1) * (k['r'][1] - k['r'][0]), sum(k['r']) / 2
     line('three ribs under the arm', f'one finger alone with 1.05 N m turns with {M1:.1f} N m. Without any friction that is {M1 * 1000 / 3 / rib[1] / rib[0]:.0f} MPa on their sides, a normal grip at 80 mm {pad(1.05, 80) * lever(80) / 3 / rib[1] / rib[0]:.0f}')
     lift = clamp * P.CORE['af'] / 2 / (PAD_Z - P.CORE_Z)
-    line('finger in its socket', f'the M6 holds the steel core down: it does not begin to tilt below about {lift:.0f} N. If the screw did nothing: 23 MPa for 100 N at the rim of the socket (FE, a sharp edge), 10 beside it')
+    line('finger in its socket', f'epoxy holds the steel core in the arm. The M6 with its 0.5 N m alone would let it begin to tilt at about {lift:.0f} N. Without glue and screw: 23 MPa for 100 N at the rim of the socket (FE, a sharp edge), 10 beside it')
     w = 2 * 8.0 * (P.TIP_R - P.CORE['af'] / 2)
     line('pull from inside', f'the thin side of the socket is {P.TIP_R - P.CORE["af"] / 2 - .05:.1f} thick. Our limit: 50 N per finger, the motor reaches {inside(NEAR["max_Nm_open"], 80):.0f} N at 80 mm')
     Tc = .5                                                              # N m on the three crown screws
@@ -186,7 +201,7 @@ def bearings(o, F):
 def play(out):
     head('PLAY at one fingertip, both ways added (low / typical / high)')
     g = (PAD_Z - UP) / (UP - LOW)
-    brg = [('upper bearing 6805', .005, .012, .020, 1 + g), ('lower bearing 6802', .003, .010, .018, g), ('lower bearing in its printed bore', 0, .05, .17, g), ('sector in the lower bearing', 0, .01, .10, g)]
+    brg = [('upper bearing 6805', .005, .012, .020, 1 + g), ('lower bearing 6802', .003, .010, .018, g), ('lower bearing in its printed bore', 0, .07, .19, g), ('sector in the lower bearing', 0, .05, .14, g)]
     dry = [('upper bearing in its printed bore, not glued', 0, .05, .17, 1 + g)]                 # printed sizes after the coupon, tolerances/process.json. All stacks: tolerances/iris_drive.md
     r = lambda o: lever(o) / P.RS
     drive = [('teeth', .10, P.THIN, .35, r(40)), ('gearbox of the motor', *[rad(a / 60) * P.RP for a in (10, 14, 18)], r(40))]
@@ -227,11 +242,12 @@ def hit(E, T, t=B.PAD['t']):
     return x, F, F * PAD_R / P.RS * TOOTH / 100
 
 
-def meet(E):
-    """the three soft fingers hit each other with E joule in all: force of each, stress in the teeth. An arm gives .5 mm for 100 N (FE), the soft sleeves a little more (assumed)"""
-    k = 1 / (ARM['tip'][0] / 100 + 1 / 1600)
+def meet(E, o=P.CLOSED):
+    """the three fingers hit each other, or a round part of the size o, with E joule in all: force of each, MPa in the teeth, MPa in the arm beside the steel core of its finger.
+    The hand gives way as a spring (BLOW), the soft sleeves a little more (1600 N/mm, assumed)"""
+    k = 1 / (1 / between(BLOW, o) + 1 / 1600)
     F = sqrt(2 * k * E / 3 * 1000)
-    return F, F * lever(P.CLOSED) / P.RS * TOOTH / 100
+    return F, F * lever(o) / P.RS * TOOTH / 100, F * between(BLOW, o, 2) / 100
 
 
 def stroke(open_, torque, rpm=PLAN_RPM, dt=2e-4):
@@ -285,16 +301,16 @@ def motion(out):
     for n, start, k in (*((f'plug pulled, Q1 from {v} V', 150, dict(threshold=v)) for v in (2, 3, 4)), *((f'driver stops, 24 V on, {o} mm', o, dict(robot=24.0)) for o in (150, 100, 60)), *((f'motor lead not in the board, {o} mm', o, dict(lead=False)) for o in (150, 80))):
         s, tip = snap(start, **k)
         E = .5 * J * (tip / lever(P.CLOSED) * P.RATIO) ** 2
-        F, q = meet(E)
-        line(n, f'{s:.2f} s, at the end a fingertip moves with {tip:.0f} mm/s, {E / 3:.2f} J per finger. The fingers meet with {F:.0f} N, {q:.0f} MPa in the teeth')
-        out['loss_' + n] = (s, tip, E / 3, F, q)
-    line('so', 'keep fingers out. The motor lead stays in the board whenever an arm can move with its spring: without the brake the hand shuts twice as hard. Look at all teeth after every snap')
-    head('DRIVER STOPS beside a round part, 24 V on: the free way counts, not how far the hand is open. MPa in the teeth')
-    parts = (4, 40, 80, 120)
-    print('  part, mm                     ' + ''.join(f'{o:8.0f}' for o in parts))
-    for way in (FREE, 20, 30):
-        q = [meet(.5 * J * (snap(o + way, 24.0, end=o)[1] / lever(o) * P.RATIO) ** 2)[1] for o in parts]
-        print(f'  opened {way:2d} mm wider           ' + ''.join(f'{x:8.0f}' for x in q))
+        F, q, arm = meet(E)
+        line(n, f'{s:.2f} s, at the end a fingertip moves with {tip:.0f} mm/s, {E / 3:.2f} J per finger. The fingers meet with {F:.0f} N, {q:.0f} MPa in the teeth and {arm:.0f} in the arms')
+        out['loss_' + n] = (s, tip, E / 3, F, q, arm)
+    line('so', 'keep fingers out. The motor lead stays in the board whenever an arm can move with its spring: without the brake the hand shuts twice as hard. Look at all teeth and at the arms around the steel cores after every snap')
+    head('DRIVER STOPS beside a round part, 24 V on. N on each finger, MPa in the teeth, MPa in the arms')
+    parts = (4, 40, 80, 120, 140)
+    print('  part, mm                     ' + ''.join(f'{o:14.0f}' for o in parts))
+    for way in (FREE, 20, 0):                        # 0 = from wide open
+        q = [meet(.5 * J * (snap(min(o + way, 150) if way else 150, 24.0, end=o)[1] / lever(o) * P.RATIO) ** 2, o) for o in parts]
+        print('  ' + (f'opened {way} mm wider' if way else 'wide open').ljust(29) + ''.join(f'{f:6.0f} {t:3.0f} {a:3.0f}' for f, t, a in q))
         out[f'free_{way}'] = q
 
 
@@ -352,26 +368,25 @@ def write_json(out, path=os.path.join(HERE, 'motion.json')):
     OPL = (4, 20, 40, 60, 80, 100, 120, 135, 150)
     ever = math.floor(out['ever_safe'] * 20) / 20
     gives = lambda o: pad(min(ever, out['one'](o)), o)                                          # for hours: heat, and never more than one finger alone may take
-    held = math.floor(out['f_held'] / 5) * 5
     d = dict(gripper='iris', name='OLGA Iris', source='mechanical/iris/calc.py', fingers=3, opening=[round(P.CLOSED, 1), P.OPEN_MAX], opening_note='diameter of a round part between the three fingers; at the smallest one the fingers touch each other',
              opening_soft=o0, curve=curve, curve_columns=['motor_deg', 'opening_mm', 'opening_mm_per_rad', 'spring_N', 'tip_drop_mm'], park=None,
-             stops=dict(closed_deg=round(-2.5 * P.RATIO, 2), open_deg=round(P.motor_deg(150) + B.OVER * P.RATIO, 2)), opens_with_positive_motor=True,
-             opens_note='seen from the fingertips the pinion turns clockwise when the hand opens, as in OLGA Rail; check the sign of the motor once with the arms off',
+             stops=dict(closed_deg=round(-2.5 * P.RATIO, 2), open_deg=round(P.motor_deg(150) + B.OVER * P.RATIO, 2)), opens_clockwise=True,
+             opens_note='as you look at the turning face of the motor, from the fingertips, as in OLGA Rail. Which way the angle of a real motor counts is another question: its board learns that once, command direction',
              loss=dict(efficiency=EFF, drag_Nm=round(BACK + 3 * DRAG / P.RATIO / 1000, 3)),
-             torque_limit=[[float(o), out['limit'](o)] for o in OPL], torque_limit_why='one finger alone may get the whole motor and all three springs: printed teeth and arm stay below 30 MPa, three quarters of the yield point of PET-CF',
-             torque_limit_one_printed_finger=[[float(o), out['one'](o)] for o in OPL], torque_limit_one_printed_finger_why='until all three fingers touch: then a finger that is blocked alone stays inside our own limit of 16 MPa. Wide open the springs alone reach it',
-             grip=dict(max_N=float(math.floor(max(pad(out['one'](o), o) for o in OPL) / 5) * 5), long_N=[[float(o), math.floor(10 * min(held, gives(o))) / 10] for o in OPL], long_why=f'force of each finger for hours, the smallest of three: what the motor holds with {ever:.2f} N m (heat, simple calculated model), torque_limit_one_printed_finger, and {held} N for the printed arm (10 MPa held)'),
+             torque_limit=[[float(o), out['limit'](o)] for o in OPL], torque_limit_why='for three fingers that all press on the part, and never more: the printed arms are then at about our limit of 16 MPa. One finger alone would get up to 52 MPa beside its steel core, and the arm yields at 40. So the firmware always keeps torque_limit_one_printed_finger. Do the same in your own program',
+             torque_limit_one_printed_finger=[[float(o), out['one'](o)] for o in OPL], torque_limit_one_printed_finger_why='as long as one finger may be blocked alone: its arm then stays inside our own limit of 16 MPa, and wide open the springs alone reach it. Only right beside its steel core the arm gets more, 18 MPa closed to 39 at 150 mm. It yields at 40',
+             grip=dict(max_N=float(math.floor(max(pad(out['one'](o), o) for o in OPL) / 5) * 5), long_N=[[float(o), math.floor(10 * min(hours(o), gives(o))) / 10] for o in OPL], long_why=f'force of each finger for hours, the smallest of three: what the motor holds with {ever:.2f} N m (heat, simple calculated model), torque_limit_one_printed_finger, and {hours(4):.0f} N closed to {hours(150):.0f} N at 150 mm for crown and printed arm (strength run, 10 MPa held)'),
              wait_opening_mm=float(out['wait_mm'] // 5 * 5), wait_opening_why='widest opening the motor may hold against the springs for ever, friction not counted. Only for the heat',
-             wait_above_part_mm=float(FREE), wait_above_part_why=f"open only so much wider than the part. If the motor driver stops, the springs shut the hand on the part and put at most {max(out[f'free_{FREE}']):.0f} MPa on the printed teeth, after 20 mm of free way {max(out['free_20']):.0f}",
+             wait_above_part_mm=float(FREE), wait_above_part_why=f"open only so much wider than the part. If the motor driver stops, the springs shut the hand on the part, and the printed arms take the blow: {out[f'free_{FREE}'][2][2]:.0f} MPa with a part of 80 mm, {max(q[2] for q in out[f'free_{FREE}']):.0f} with one of 140. From wide open it is {min(q[2] for q in out['free_0']):.0f} to {max(q[2] for q in out['free_0']):.0f} with every part, and at about {YIELD:.0f} the plastic bends for good",
              heat=dict(for_ever_Nm=ever, short=[[2.43, float(out['s243'])]], short_after_Nm=SHORT_AFTER, why='plastic at the motor 60 C at 25 C room, simple calculated model'),
              near_the_stops=NEAR | dict(why=f"calculated: at full speed and full torque the stops would put {out['crash_138'][2]:.0f} MPa on the printed teeth, they can break. With the speed limit in the motor it is {out['crash_' + str(TOP_RPM)][2]:.0f} MPa, with this rule {out['crash_' + str(NEAR['rpm'])][2]:.0f}"),
              torque_limit_opening=[[4.0, NEAR['max_Nm_open']], [P.OPEN_MAX, NEAR['max_Nm_open']]], torque_limit_opening_why=f"pulling the hand fully open takes {3 * (spring_T(150) + DRAG) / P.RATIO / 1000 / EFF + BACK:.2f} N m, with springs that are 10 % stronger {3 * (1.1 * spring_T(150) + DRAG) / P.RATIO / 1000 / EFF + BACK:.2f}",
              speed_limit=dict(motor_rpm=TOP_RPM, motor_erpm=TOP_RPM * 10 * POLES, plan_rpm=PLAN_RPM, phase_current_A=LIMIT_A, why=f"motor_erpm and phase_current_A are set in the motor itself with the tool of its maker (fields Motor ERPM limit and phase current). They are for a wrong command: {TOP_RPM} rpm into the open stop puts {out['crash_' + str(TOP_RPM)][2]:.0f} MPa on the printed teeth, full speed {out['crash_138'][2]:.0f}. The maker does not say if the speed limit also works in force control mode, bench test T02 has to show it. plan_rpm is the most a program may plan with, so that the motor can follow"),
              time_s=dict(open=round(out['time_open'], 1), close=round(out['time_close'], 1)),
-             power_loss=dict(plug_pulled_s=[round(out[f'loss_plug pulled, Q1 from {v} V'][0], 2) for v in (4, 2)], plug_pulled_mm_s=[round(out[f'loss_plug pulled, Q1 from {v} V'][1]) for v in (2, 4)], driver_stops_s=round(out['loss_driver stops, 24 V on, 150 mm'][0], 2), driver_stops_mm_s=round(out['loss_driver stops, 24 V on, 150 mm'][1]), driver_stops_MPa=round(out['loss_driver stops, 24 V on, 150 mm'][4]), lead_open_s=round(out['loss_motor lead not in the board, 150 mm'][0], 2), lead_open_mm_s=round(out['loss_motor lead not in the board, 150 mm'][1]), lead_open_MPa=round(out['loss_motor lead not in the board, 150 mm'][4]), why='from 150 mm, nothing between the fingers. Brake of our board with a switch that begins to conduct at 2 to 4 V, as in dev/tests/expected_calc.py'),
+             power_loss=dict(plug_pulled_s=[round(out[f'loss_plug pulled, Q1 from {v} V'][0], 2) for v in (4, 2)], plug_pulled_mm_s=[round(out[f'loss_plug pulled, Q1 from {v} V'][1]) for v in (2, 4)], driver_stops_s=round(out['loss_driver stops, 24 V on, 150 mm'][0], 2), driver_stops_mm_s=round(out['loss_driver stops, 24 V on, 150 mm'][1]), driver_stops_MPa=round(out['loss_driver stops, 24 V on, 150 mm'][4]), driver_stops_arm_MPa=round(out['loss_driver stops, 24 V on, 150 mm'][5]), lead_open_s=round(out['loss_motor lead not in the board, 150 mm'][0], 2), lead_open_mm_s=round(out['loss_motor lead not in the board, 150 mm'][1]), lead_open_MPa=round(out['loss_motor lead not in the board, 150 mm'][4]), lead_open_arm_MPa=round(out['loss_motor lead not in the board, 150 mm'][5]), why='from 150 mm, nothing between the fingers. MPa in the teeth and in the arms. Brake of our board with a switch that begins to conduct at 2 to 4 V, as in dev/tests/expected_calc.py'),
              play_mm=round(out['play no springs']['p50'], 2), play_note=f"one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is {out['play springs press']['p50']:.2f} mm",
              stiffness_N_mm=[[float(o), round(50 / q, 0)] for o, q in zip((4, 80, 150), out['flex'])], stiffness_note='one fingertip against a motor that holds, calculated for 50 N',
-             moving_mass_g=dict(each_finger_side=151, in_output_inertia=True), finger_with_pad_N_mm=130, motor_inertia_note='AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10', output_inertia_kgm2=round(J, 6), tip_height_closed=P.TIP_Z, measured=False)
+             moving_mass_g=dict(each_finger_side=151, in_output_inertia=True), finger_with_pad_N_mm=TIP_K, motor_inertia_note='AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10', output_inertia_kgm2=round(J, 6), tip_height_closed=P.TIP_Z, measured=False)
     if 'mass' in out:
         d.update(mass_g=round(out['mass'][0], 0), centre_of_mass=out['mass'][1])
     import re

@@ -63,7 +63,7 @@ def sector():
 
 
 def finger_sleeve():
-    """Finger Sleeve, soft. Pushed over the hexagon standoff, 0.2 tight"""
+    """Finger Sleeve, soft. Pushed over the hexagon standoff, 0.4 tight"""
     p = Part('Finger Sleeve')
     z0, z1, r, e = D.ARM_Z[1], D.TIP_Z, D.FINGER_R, D.SLEEVE['edge']
     k = e * (1 - math.sqrt(.5))

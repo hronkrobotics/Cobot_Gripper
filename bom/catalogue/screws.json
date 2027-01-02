@@ -154,7 +154,7 @@
   "unit": "pc",
   "status": "required",
   "owner_has": false,
-  "use": "Link: motor plate to the motor ring. Reaches 4.65 deep, the drawing depth is 5",
+  "use": "Link: motor plate to the motor ring. Reaches 4.65 deep, the drawing depth is 5. Iris: 3 for the motor plate, 3 for the hub",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "91294A035",
@@ -836,7 +836,7 @@
   ],
   "drawing": "https://www.mcmaster.com/91294A190/",
   "standard": "https://www.fasteners.eu/standards/ISO/10642/",
-  "notes": "Also right for the four side screws of both hands, see the hints. The drawing is the 2-D PDF on the McMaster page. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
+  "notes": "Also right for the four side screws of all three hands, see the hints. The drawing is the 2-D PDF on the McMaster page. Option trap: the page opens on 304 stainless and M4, pick \"10.9 class steel\" first. Its size chart gives the head diameter of our CAD.",
   "counts_today": {
    "link": 6,
    "rail": 0,
@@ -1020,7 +1020,8 @@
    }
   },
   "qty_link": 4,
-  "qty_rail": 4
+  "qty_rail": 4,
+  "qty_iris": 0
  },
  {
   "cad": "m3x6_cap",
@@ -1426,7 +1427,8 @@
    }
   },
   "qty_link": 1,
-  "qty_rail": 1
+  "qty_rail": 1,
+  "qty_iris": 0
  },
  {
   "cad": "m6x10_low",
@@ -1820,7 +1822,8 @@
    }
   },
   "qty_link": 2,
-  "qty_rail": 2
+  "qty_rail": 2,
+  "qty_iris": 0
  },
  {
   "cad": "insert_m3",
@@ -1831,7 +1834,7 @@
   "unit": "pc",
   "status": "required",
   "owner_has": false,
-  "use": "Shells, noses and spring plugs",
+  "use": "Shells, noses and spring plugs. Iris: 4 for the motor plate",
   "first": {
    "supplier": "McMaster-Carr",
    "part_number": "94459A130",
@@ -1865,7 +1868,7 @@
   "other": [],
   "drawing": "https://www.mcmaster.com/94459A130/",
   "standard": null,
-  "notes": "One pack of 50 is enough for both hands (39). The AliExpress insert is 0.2 thinner and 0.3 shorter: melt one into a test print with a 4.0 hole first. Its 4.6 x 4 version is sold out. The 4.6 x 5 one is in stock (49922, C$4.55 for 50), but it is too long for the 4.2 to 4.4 deep holes.",
+  "notes": "One pack of 50 is enough for all three hands (39) and their print tests (8). The AliExpress insert is 0.2 thinner and 0.3 shorter: melt one into a test print with a 4.0 hole first. Its 4.6 x 4 version is sold out. The 4.6 x 5 one is in stock (49922, C$4.55 for 50), but it is too long for the 4.2 to 4.4 deep holes.",
   "counts_today": {
    "link": 7,
    "rail": 32,
@@ -2017,7 +2020,8 @@
    }
   },
   "qty_link": 1,
-  "qty_rail": 1
+  "qty_rail": 1,
+  "qty_iris": 0
  },
  {
   "cad": "nut_m3",
@@ -2085,6 +2089,198 @@
     "second": 1
    }
   }
+ },
+ {
+  "cad": "m6x12_csk",
+  "id": "S42",
+  "group": "screws",
+  "name": "M6 x 12 countersunk hex socket screw",
+  "spec": "DIN 7991 / ISO 10642, black, 10.9 or stronger, hex key 4",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: 9, three in the sectors, three under the fingers, three on top of the arms",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A236",
+   "description": "black oxide, M6 x 1, 12 long",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A236/",
+   "price": 14.63,
+   "currency": "USD",
+   "pack": 100,
+   "stock_text": "not noted",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "second": {
+   "supplier": "Bolt Depot",
+   "part_number": "13279",
+   "description": "class 12.9, black oxide, fully threaded",
+   "option": null,
+   "link": "https://boltdepot.com/Product-Details?product=13279",
+   "price": 0.2,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "sold by the piece",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "Loctite 243 on the last threads of each one."
+ },
+ {
+  "cad": "m4x35_csk",
+  "id": "S43",
+  "group": "screws",
+  "name": "M4 x 35 countersunk hex socket screw",
+  "spec": "DIN 7991 / ISO 10642, black, 10.9 or stronger, hex key 2.5",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: 3, crown to body, into the long M4 inserts",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "91294A202",
+   "description": "black oxide, M4 x 0.7, 35 long",
+   "option": null,
+   "link": "https://www.mcmaster.com/91294A202/",
+   "price": 11.59,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "not noted",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "second": {
+   "supplier": "Bolt Depot",
+   "part_number": "13264",
+   "description": "class 12.9, black oxide, thread not up to the head",
+   "option": null,
+   "link": "https://boltdepot.com/Product-Details?product=13264",
+   "price": 0.27,
+   "currency": "USD",
+   "pack": 1,
+   "stock_text": "sold by the piece",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "0.5 N m, the plastic under the head is the limit."
+ },
+ {
+  "cad": "insert_m4_long",
+  "id": "S44",
+  "group": "screws",
+  "name": "M4 heat-set insert, brass, long",
+  "spec": "8.2 long, hole 5.6",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: 3, for the crown screws. One more is used up in the test coupon",
+  "first": {
+   "supplier": "McMaster-Carr",
+   "part_number": "94459A170",
+   "description": "8.2 long, hole 5.6",
+   "option": null,
+   "link": "https://www.mcmaster.com/94459A170/",
+   "price": 12.09,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock",
+   "shipping_text": "shown only at checkout. McMaster delivers to Canada, customs clearance is included in the standard delivery, no account needed (mcmaster.com/international)",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "second": {
+   "supplier": "Prusa",
+   "part_number": "heat-set-inserts-m4-standard-50-pcs",
+   "description": "M4 standard, 8.1 long, hole 5.6",
+   "option": null,
+   "link": "https://www.prusa3d.com/product/heat-set-inserts-m4-standard-50-pcs/",
+   "price": 11.99,
+   "currency": "USD",
+   "pack": 50,
+   "stock_text": "In stock, 4 to 7 business days to prepare",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "other": [],
+  "drawing": null,
+  "notes": "The short one (94459A150, 4.7 long) has the same hole and is not the right one: it would hold the crown with half the thread. Hole 5.6 and outside 6.3 of the second choice: https://www.3djake.com/cnc-kitchen/threaded-inserts-m4-standard"
+ },
+ {
+  "cad": "standoff_m6_60",
+  "id": "S45",
+  "group": "screws",
+  "name": "Hexagon standoff M6 x 60, steel",
+  "spec": "female thread at both ends, 10 across flats, zinc plated steel",
+  "unit": "pc",
+  "status": "required",
+  "owner_has": false,
+  "use": "Iris: 6, the steel cores of the three pivots and the three fingers",
+  "first": {
+   "supplier": "DigiKey.ca",
+   "part_number": "732-10675-ND",
+   "description": "Wurth 970600611",
+   "option": null,
+   "link": "https://www.digikey.ca/en/products/detail/w%C3%BCrth-elektronik/970600611/6174895",
+   "price": 2.89,
+   "currency": "CAD",
+   "pack": 1,
+   "stock_text": "not noted",
+   "shipping_text": "free over US$100 per order (page banner), else shown at checkout",
+   "date": "2027-01-01",
+   "seen": true,
+   "checked": "page read on 2027-01-01"
+  },
+  "second": {
+   "supplier": "Newark",
+   "part_number": "57AC8074",
+   "description": "Wurth 970600611, price on the page of a price search",
+   "option": null,
+   "link": "https://www.findchips.com/search/970600611",
+   "price": 3.07,
+   "currency": "CAD",
+   "pack": 1,
+   "stock_text": "246 in stock",
+   "shipping_text": "shown only at checkout",
+   "date": "2027-01-02",
+   "seen": true,
+   "checked": "page read on 2027-01-02"
+  },
+  "other": [
+   {
+    "supplier": "Mouser",
+    "part_number": "710-970600611",
+    "description": "Wurth 970600611",
+    "option": null,
+    "link": "https://www.findchips.com/search/970600611",
+    "price": 1.81,
+    "currency": "USD",
+    "pack": 1,
+    "stock_text": "1068 in stock",
+    "shipping_text": "shown only at checkout",
+    "date": "2027-01-02",
+    "seen": true,
+    "checked": "page read on 2027-01-02"
+   }
+  ],
+  "drawing": null,
+  "notes": "Measure the width over two flat sides: 9.8 to 10.0 mm is good, the printed sockets have 10.1."
  },
  {
   "cad": "",

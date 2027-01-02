@@ -10,13 +10,13 @@ Files in dev/simulation/robots/<gripper>/
     <gripper>_ros.urdf      the same with package://cobot_gripper_robots/... paths
     <gripper>.json          masses, forces, limits, frames, names. Read by dev/simulation/robots/gripper_sim.py
     <gripper>_curves.csv    every joint value, spring force and tip height over the opening
-    meshes/                 STL in mm: v_* to look at (one per group and colour), c_* convex pieces for contact
+    meshes/                 STL in mm: v_* to look at (one per group and colour), c_* convex pieces for contact. Coarse on purpose, see MESHES. Groups with equal shapes share their files
 
 Everything is calculated, nothing was measured. Masses are volume x density of asm.py, or the given grams.
 
 Optional field in table.py, every key is optional too:
     ROBOT = dict(motor='pinion',                        group that the motor turns
-                 fingers=('finR', 'finL'),              groups with the pads, the +x one first
+                 fingers=('finR', 'finL'),              groups with the pads, the +x one first. Three or more: round fingers that stand in a circle, like OLGA Iris
                  spring=((0, 25), (70, 36), (140, 48)), closing spring: (opening mm, N on every finger). This is the default, () = no spring
                  camera=(origin, x, y, z),              lens frame at the flange: z looks forward, x right, y down in the picture. Else the part cam_*
                  tip=62.0,                              finger length above its seat when the table has no finger parts
@@ -45,14 +45,19 @@ PACKAGE = 'cobot_gripper_robots'
 CREDIT = 'Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.'
 # AK45-10 V3.0 KV75, numbers of mechanical/common/hand_calc.py (maker page and calculation). Torque in N m at the output, kt_out in V s/rad.
 # hold: for ever from 0.6 A at 24 V, the 10 % loss of the motor's own gearbox is already taken off. efficiency: what rack, pins and bearings behind the motor leave (guess of the study)
+# brake: what the board does with a motor that has lost its power (electrical/olga_board/docs/BRAKE.md). Its switch Q1 begins to conduct at 2 to 4 V, here 3, and the diodes of the motor driver take 1.4 V. Then 3 ohm:
+# 2.2 of the motor, and the rest for Q1, which opens only as far as the current needs. The full model of this curve is in dev/tests/expected_calc.py, test_robot.py compares the times with it
 MOTOR = dict(name='AK45-10 V3.0 KV75', hold=2.43, rated=2.5, peak=7.0, inertia=157.33e-7 * 100, friction=0.1, noload_rpm=150.0, kt_out=10 / (75 * 2 * math.pi / 60),
-             brake_ohm=3.3 + 2.9, brake_volt=1.4, efficiency=0.95, kp=150.0)
+             brake_ohm=3.0, brake_volt=4.4, efficiency=0.95, kp=150.0)
 SPRING = ((0, 25.0), (70, 36.0), (140, 48.0))
 DRAG = 1.5                                                             # N, every sliding group on its rail. The .1 kg armature of class slide only makes the ties stiffer, next to the rotor (about 10 kg at a jaw) it is nothing
 PAD_MU, PAD_SPIN = 0.35, 0.0053                                        # friction rubber on part 0.3 to 0.4, arm of the contact patch against spinning in m
-CAMERA = dict(rail=(66.0, 63.1, 30.0), link=(66.0, 63.1, 24.0))         # lens y, z in mm and tilt in degrees when the table has no camera: the bracket of common/olga_camera.py with the 62 mm finger
+CAMERA = dict(rail=(66.0, 63.1, 30.0), link=(66.0, 63.1, 24.0))         # lens y, z in mm and tilt in degrees when the table has no camera: the bracket of common/olga_camera.py with the 62 mm finger. It does not fit on OLGA Iris, whose body is wider in front
 STOP = 0.5                                                             # mm of opening that the rubber end stops give at both ends
 MAX_TRI = 5800                                                         # 50 bytes each, so under 300 kB
+MESHES = 1.9e6                                                         # bytes, all mesh files of a hand together. They are in the repository, so everybody who clones it loads them
+TOL = (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.65, 0.8, 1.2, 2.0, 3.0)       # mm that a mesh to look at may differ from the part. The first one that fits into MESHES is taken
+ROUGH = 4                                                              # bought parts (motor, bearings, springs, screws) are mostly inside: they may differ this many times more
 MM = 1e-3
 
 
@@ -180,7 +185,8 @@ class Robot:
             sys.exit(f'no table.py for "{name}" in the folder mechanical')
         self.T = self.A.T
         self.name = os.path.basename(os.path.normpath(self.A.dir))
-        self.title = re.sub('--+', '-', self.T.NAME)                   # -- is not allowed in an XML comment
+        title = self.T.NAME if self.T.NAME != self.name else getattr(self.T, 'DOC', self.name)
+        self.title = re.sub('--+', '-', title)                         # -- is not allowed in an XML comment
         self.cfg = dict(getattr(self.T, 'ROBOT', {}))
         for what, got, may in (('ROBOT', self.cfg, ('motor', 'fingers', 'spring', 'camera', 'tip', 'motor_data')), ('ROBOT motor_data', self.cfg.get('motor_data', {}), MOTOR)):
             if set(got) - set(may):
@@ -222,10 +228,13 @@ class Robot:
         elif any(p not in N for p in pick):
             raise SystemExit(f'ROBOT fingers {pick}: groups are {N}')
         self.fingers, self.pad, self.standin = pick, {}, False
+        self.round = bool(pick) and len(pick) > 2
         self.tip = None
         if not pick:
             self.notes.append('no finger groups (finR, finL) in the table: model without pads and without grip tests')
             return
+        if self.round:
+            return self._round_fingers()
         rid = lambda g: [q for q in N if q == g or (q in self.joint_of and self.joint_of[q].kind == 'fixed' and self.joint_of[q].parent == g)]
         for k, g in enumerate(pick):
             s, box = 1 - 2 * k, None
@@ -253,24 +262,51 @@ class Robot:
         if abs(gap - self.M.lo) > 0.1:
             self.notes.append(f'pads are {gap:.2f} mm apart at opening {self.M.lo:g} in the table')
 
+    def _round_fingers(self):
+        """upright round fingers that stand in a circle: middle, radius and half height from the part with Finger in its name, in the frame of its group"""
+        from scipy.spatial import ConvexHull
+        for k, g in enumerate(self.fingers):
+            v = [self._in(f, self.A.mesh(p)[0]) for p, f in self.items[g] if fnmatch.fnmatch(p, '*Finger*')]
+            if not v:
+                raise SystemExit(f'group {g} has no part with Finger in its name')
+            v = np.vstack(v)
+            out = v[ConvexHull(v[:, :2]).vertices, :2]                 # corners of the outline, they lie on the circle
+            x, y, q = np.linalg.lstsq(np.column_stack([2 * out, np.ones(len(out))]), (out ** 2).sum(1), rcond=None)[0].round(6)
+            lo, hi = v[:, 2].min(), v[:, 2].max()
+            self.pad[g] = dict(side=str(k + 1), at=np.array([x, y, (lo + hi) / 2]), r=round(math.sqrt(q + x * x + y * y), 3), h=(hi - lo) / 2)
+        p = self.pad[self.fingers[0]]
+        self.pad_mid = self._in(self.F0[self.fingers[0]], p['at'][None])[0, 2]
+        self.tip = self.pad_mid + p['h']
+        gap = 2 * (self.from_middle(self.fingers[0], self.M.lo) - p['r'])
+        if abs(gap - self.M.lo) > 0.1:
+            self.notes.append(f'a round part of {gap:.2f} mm fits between the fingers at opening {self.M.lo:g} in the table')
+
+    def from_middle(self, g, o):
+        """distance of a round finger from the middle of the hand"""
+        return float(np.hypot(*(m4(self.M.frames(o)[g]) @ np.array([*self.pad[g]['at'], 1.0]))[:2]))
+
     @staticmethod
     def _in(f, v):
         return v @ f[:3, :3].T + f[:3, 3]
 
     def camera(self):
-        """4 x 4 of the lens at the flange and True when it comes from the table"""
+        """4 x 4 of the lens at the flange and True when it comes from the table. None: no camera"""
         if self.cfg.get('camera'):
             return m4(self.cfg['camera']), True
         for part, f in self.items[self.fixed]:                         # camera board of common/camera.py: lens along +Z, plug at +Y, eye 18.6 in front of the rear face
             if fnmatch.fnmatch(part, 'cam_*'):
                 return self.F0[self.fixed] @ f @ np.array([[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 18.6], [0, 0, 0, 1.0]]), True
+        if self.round:
+            return None, False
         y, z, a = CAMERA['link' if 'link' in self.name.lower() else 'rail']
         c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
         return np.array([[-1, 0, 0, 0], [0, -c, -s, y], [0, -s, c, z], [0, 0, 0, 1.0]]), False
 
     # ---- forces over the travel
     def finger_x(self, g, o):
-        """way of a finger along x since the first opening, outward positive"""
+        """way of a finger since the first opening, outward positive. Along x, or away from the middle for round fingers"""
+        if self.round:
+            return self.from_middle(g, o) - self.from_middle(g, self.M.lo)
         return self.pad[g]['sign'] * (self.M.frames(o)[g][0][0] - self.F0[g][0, 3])
 
     def _forces(self):
@@ -282,13 +318,22 @@ class Robot:
             return
         way = {g: np.array([self.finger_x(g, o) for o in self.o]) * MM for g in self.fingers}
         d = lambda y: np.gradient(y, self.o, edge_order=2)
-        self.lever = d(way[self.fingers[0]] + way[self.fingers[1]]) / d(self.qsi[self.drive.child])     # m of opening per rad of the motor
+        self.lever = d(way[self.fingers[0]] + way[self.fingers[1]]) / d(self.qsi[self.drive.child])     # m of opening per rad of the motor. Three fingers: the opening is the diameter, twice the way of one
         S = np.array(self.cfg.get('spring', SPRING) or ((0, 0),), float)
         if S.ndim != 2 or S.shape[1] != 2 or S.min() < 0 or np.any(np.diff(S[:, 0]) <= 0):
             raise SystemExit(f'ROBOT spring must be a list of (opening in mm, N on every finger) with rising openings, not {self.cfg["spring"]}')
         if 'spring' not in self.cfg:
             self.notes.append('spring force is the default of the design rules (25 N closed, 48 N open on every finger), not a spring from the table')
         self.spring = np.interp(self.o, S[:, 0], S[:, 1])
+        if self.round:                                                 # a torsion spring: its torque is a straight line over the angle of the arm, the force at the finger is not
+            j = self.joint_of[self.fingers[0]]
+            a = d(way[self.fingers[0]]) / d(self.qsi[j.child])         # m from the pivot to the line of the force
+            at = np.interp(S[:, 0], self.o, self.qsi[j.child]), S[:, 1] * np.interp(S[:, 0], self.o, a)
+            line = np.polyfit(*at, 1)
+            self.spring = np.polyval(line, self.qsi[j.child]) / a
+            e = np.abs(np.polyval(line, at[0]) / at[1] - 1).max() * 100
+            if e > 2:
+                self.notes.append(f'the forces of the spring in the table are up to {e:.0f} % off a straight line of torque over the angle')
         for g in self.fingers if self.spring.any() else ():                                         # one straight spring on the joint that holds each finger on the fixed group
             j = self.joint_of[g]
             while j.parent != self.fixed:
@@ -338,37 +383,49 @@ class Robot:
         return W * 1e-3, c * MM, J * 1e-9
 
     # ---- meshes
+    def put(self, folder, name, tri):
+        """writes a mesh file and returns its name, or the name of an equal one: the three arms of OLGA Iris share theirs"""
+        tri = np.asarray(tri, float).round(4) + 0.0
+        key = name[0], tri.tobytes()
+        if key not in self.files:
+            stl(os.path.join(folder, name), tri)
+            self.files[key] = name
+        return self.files[key]
+
+    def joined(self, L, k):
+        """triangles of these parts [(part, frame)] with TOL[k], or with a later one when a file would get too big"""
+        for tol in TOL[k:]:
+            tris = []
+            for part, f in L:
+                v, t = self.light(part, tol * (ROUGH if self.T.PARTS[part].get('kind') == 'bought' else 1))
+                tris.append(self._in(f, v)[t])
+            if sum(map(len, tris)) <= MAX_TRI:
+                return np.concatenate(tris)
+        for k in np.argsort([-len(t) for t in tris]):                  # still too many: the worst parts as their hull, then drop the smallest
+            if sum(map(len, tris)) > MAX_TRI:
+                me = self.solid(L[k][0]).hull().simplify(0.5).to_mesh()
+                tris[k] = self._in(L[k][1], np.array(me.vert_properties[:, :3], float))[np.array(me.tri_verts)]
+        tris.sort(key=lambda t: -np.ptp(t.reshape(-1, 3), axis=0).prod())
+        while sum(map(len, tris)) > MAX_TRI and len(tris) > 1:
+            tris.pop()
+        return np.concatenate(tris)
+
     def visuals(self, folder):
-        """{group: [(file, colour)]}, one light mesh per group and colour"""
-        out, big = {}, 0
+        """{group: [(file, colour)]}, one light mesh per group and colour. Together with the files that are in the folder already they stay below MESHES"""
+        L = {}
         for g in self.M.names:
-            col = {}
             for part, f in self.items[g]:
-                c = tuple(round(float(q), 2) for q in self.A.colour(part))
-                col.setdefault(c, []).append((part, f))
-            out[g] = []
-            for i, (c, L) in enumerate(sorted(col.items())):
-                for tol in (0.05, 0.1, 0.2, 0.3, 0.5, 0.8, 1.2, 2.0, 3.0):
-                    tris = []
-                    for part, f in L:
-                        v, t = self.light(part, tol)
-                        tris.append(self._in(f, v)[t])
-                    n = sum(map(len, tris))
-                    if n <= MAX_TRI:
-                        break
-                else:                                                  # still too many: the worst parts as their hull, then drop the smallest
-                    for k in np.argsort([-len(t) for t in tris]):
-                        if sum(map(len, tris)) > MAX_TRI:
-                            me = self.solid(L[k][0]).hull().simplify(0.5).to_mesh()
-                            tris[k] = self._in(L[k][1], np.array(me.vert_properties[:, :3], float))[np.array(me.tri_verts)]
-                    tris.sort(key=lambda t: -np.ptp(t.reshape(-1, 3), axis=0).prod())
-                    while sum(map(len, tris)) > MAX_TRI and len(tris) > 1:
-                        tris.pop()
-                fn = f'v_{self.body[g]}_{i}.stl'
-                stl(os.path.join(folder, fn), np.concatenate(tris))
-                big = max(big, os.path.getsize(os.path.join(folder, fn)))
-                out[g].append((fn, c))
-        self.biggest = big
+                L.setdefault((g, tuple(round(float(q), 2) for q in self.A.colour(part))), []).append((part, f))
+        room = MESHES - sum(os.path.getsize(os.path.join(folder, f)) for f in os.listdir(folder))
+        for k, self.tol in enumerate(TOL):
+            shape = {q: self.joined(l, k) for q, l in L.items()}
+            if sum(84 + 50 * n for n in {(t.round(4) + 0.0).tobytes(): len(t) for t in shape.values()}.values()) <= room:
+                break
+        out = {g: [] for g in self.M.names}
+        for g, c in sorted(shape):
+            out[g].append((self.put(folder, f'v_{self.body[g]}_{len(out[g])}.stl', shape[g, c]), c))
+        size = [os.path.getsize(os.path.join(folder, f)) for f in os.listdir(folder)]
+        self.biggest, self.all_meshes = max(size), sum(size)
         return out
 
     def solid(self, part):
@@ -384,9 +441,10 @@ class Robot:
         """(vertices, triangles) of a part with fewer triangles, tol = allowed difference in mm"""
         if (part, tol) not in self._light:
             m = self.solid(part)
-            s = m.simplify(tol) if tol > 0.05 else m
-            if s.is_empty() or s.volume() < 0.5 * m.volume():
-                s = m.hull().simplify(tol)                             # a coil spring becomes a rod
+            s, lost = m.simplify(tol) if tol > 0.05 else m, lambda s, m: s.is_empty() or s.volume() < 0.5 * m.volume()
+            if lost(s, m):
+                h = m.hull()                                           # a coil spring becomes a rod
+                s = next((q for q in (h.simplify(tol / k) for k in (1, 4, 16)) if not lost(q, h)), h)      # a part thinner than tol would vanish
             me = s.to_mesh()
             self._light[part, tol] = np.array(me.vert_properties[:, :3], float), np.array(me.tri_verts)
         return self._light[part, tol]
@@ -413,18 +471,18 @@ class Robot:
     def collisions(self, folder):
         """{group: [mesh file]}: convex pieces of the big parts; pieces that stay inside others are left out"""
         import manifold3d as m3
-        out = {}
+        out, self.files = {}, {}
         for g in self.M.names:
             P = []
             size = m3.Manifold.batch_hull([self.solid(part).transform(f[:3]) for part, f in self.items[g]]).volume() if self.items[g] else 0
             for part, f in self.items[g] if g not in self.M.stretched else ():      # a drawn spring has no contact, it would be at the wrong place
-                if fnmatch.fnmatch(part, '*Pad*') or fnmatch.fnmatch(part, '*cable*') or fnmatch.fnmatch(part, '*lead*'):
+                if fnmatch.fnmatch(part, '*Pad*') or fnmatch.fnmatch(part, '*cable*') or fnmatch.fnmatch(part, '*lead*') or self.round and fnmatch.fnmatch(part, '*Finger*'):
                     continue
                 m = self.solid(part)
                 m = (m.simplify(0.2) if m.num_tri() > 1000 else m).transform(f[:3])
                 if m.is_empty() or m.hull().volume() < 800:
                     continue
-                if self.fingers and fnmatch.fnmatch(part, '*Finger*'):          # stay 1.5 mm behind the pad face, only the pad touches the part
+                if self.fingers and not self.round and fnmatch.fnmatch(part, '*Finger*'):          # stay 1.5 mm behind the pad face, only the pad touches the part
                     for q, p in self.pad.items():
                         if g == q or (g in self.joint_of and self.joint_of[g].kind == 'fixed' and self.joint_of[g].parent == q):
                             w = np.linalg.inv(self.F0[g])
@@ -434,6 +492,9 @@ class Robot:
                 P += self._split(m, max(2000, 0.01 * size))
             P.sort(key=lambda m: -m.volume())
             keep, all_ = [], m3.Manifold()
+            if self.round and g in self.pad:                           # the round finger is a shape of its own, nothing inside it counts
+                p = self.pad[g]
+                all_ = m3.Manifold.cylinder(2 * p['h'], p['r'], p['r'], 48, True).translate(p['at'].tolist())
             for m in P:
                 left = (m - all_).volume()
                 if left > max(1000.0, 0.03 * m.volume(), 0.002 * size):
@@ -448,13 +509,11 @@ class Robot:
             for i, m in enumerate(keep):
                 s = m.simplify(0.4).hull()
                 me = (s if not s.is_empty() else m).to_mesh()
-                fn = f'c_{self.body[g]}_{i}.stl'
-                stl(os.path.join(folder, fn), np.array(me.vert_properties[:, :3], float)[np.array(me.tri_verts)])
-                out[g].append(fn)
+                out[g].append(self.put(folder, f'c_{self.body[g]}_{i}.stl', np.array(me.vert_properties[:, :3], float)[np.array(me.tri_verts)]))
         return out
 
     def side(self, g):
-        """'_r', '_l' or '' for the names of the contact shapes"""
+        """'_r', '_l', '_1' ... or '' for the names of the contact shapes"""
         while g != self.fixed and self.fingers:
             for f, p in self.pad.items():
                 j = self.joint_of[f]
@@ -466,6 +525,8 @@ class Robot:
                     j = self.joint_of[j.parent]
                 if g in chain:
                     return '_' + p['side']
+            if self.round:
+                return ''
             x = self.F0[g][0, 3]
             m = re.search(r'[a-z _]([RL])$', g)
             return '_' + m.group(1).lower() if m else ('' if abs(x) < 1 or self.joint_of[g] is self.drive else '_r' if x > 0 else '_l')
@@ -552,7 +613,9 @@ class Robot:
         kv = 2 * 0.9 * math.sqrt(mo['kp'] * mo['inertia'])
         base_inv = np.linalg.inv(self.F0[self.fixed])
         cam, own = self.camera()
-        if not own:
+        if cam is None:
+            self.notes.append('no camera in the table, and the bracket in common/olga_camera.py does not fit here: the model has no camera')
+        elif not own:
             self.notes.append('no camera in the table: the camera frame is the one of the bracket in common/olga_camera.py')
 
         def frame(f):
@@ -578,7 +641,11 @@ class Robot:
                 L.append(f'{s}  <geom class="gvis" type="mesh" mesh="{fn[:-4]}" rgba="{num(c_)} 1"/>')
             for i, fn in enumerate(col[g]):
                 L.append(f'{s}  <geom name="{self.geom_name(g, i)}" class="gcol" type="mesh" mesh="{fn[:-4]}"/>')
-            if self.fingers and g in self.pad:
+            if self.round and g in self.pad:
+                p = self.pad[g]
+                L.append(f'{s}  <geom name="pad_{p["side"]}" class="gpad" type="cylinder" size="{num(p["r"] * MM, p["h"] * MM)}" pos="{num(p["at"] * MM)}"/>')
+                L.append(f'{s}  <site name="pad_{p["side"]}" pos="{num(p["at"] * MM)}" class="mark"/>')
+            elif self.fingers and g in self.pad:
                 p, inv = self.pad[g], np.linalg.inv(self.F0[g])
                 mid = np.eye(4)
                 mid[:3, 3] = (p['lo'] + p['hi']) / 2
@@ -598,9 +665,10 @@ class Robot:
                     f = np.eye(4)
                     f[2, 3] = z
                     L.append(f'{s}  <site name="{n}" {frame(base_inv @ f)} class="mark"/>')
-                L.append(f'{s}  <site name="camera" {frame(base_inv @ cam)} class="mark"/>')
-                turn = np.diag([1.0, -1.0, -1.0, 1.0])                 # a MuJoCo camera looks along -z with y up
-                L.append(f'{s}  <camera name="wrist" {frame(base_inv @ cam @ turn)} fovy="68"/>')
+                if cam is not None:
+                    L.append(f'{s}  <site name="camera" {frame(base_inv @ cam)} class="mark"/>')
+                    turn = np.diag([1.0, -1.0, -1.0, 1.0])             # a MuJoCo camera looks along -z with y up
+                    L.append(f'{s}  <camera name="wrist" {frame(base_inv @ cam @ turn)} fovy="68"/>')
                 for b, C, _, _ in self.curv:
                     for n in self.helpers(b, C):                       # they carry nothing, they only pass the angle on
                         L.append(f'{s}  <body name="{n[:-6]}"><inertial pos="0 0 0" mass="1e-9" diaginertia="1e-9 1e-9 1e-9"/><joint name="{n}" type="hinge" axis="0 1 0" armature="1e-3"/></body>')      # lighter ones make the ties soft. It adds about 3 % to the rotor
@@ -620,14 +688,13 @@ class Robot:
             names = [jn(dr)] + self.helpers(b, C) + [jn(b)]
             for k, c in enumerate(C):
                 E.append(f'    <joint name="{jn(b)[:-6]}_curve{k + 1 if len(C) > 1 else ""}" joint1="{names[k + 1]}" joint2="{names[k]}" polycoef="0 {num(c)}" class="tie"/>')
-        meshes = '\n'.join(f'    <mesh name="{fn[:-4]}" file="{fn}" scale=".001 .001 .001"{x}/>' for D, x in (({g: [f for f, _ in v] for g, v in vis.items()}, ' inertia="shell"'), (col, ' maxhullvert="48"')) for v in D.values() for fn in v)
-        pair = f'''
-  <contact>
-    <pair name="pads" geom1="pad_r" geom2="pad_l" condim="3" friction="{PAD_MU} {PAD_MU} .005 .0001 .0001" solref=".008 1" solimp=".9 .97 .001"/>
-  </contact>''' if self.fingers else ''
+        meshes = '\n'.join(f'    <mesh name="{fn[:-4]}" file="{fn}" scale=".001 .001 .001"{x}/>' for D, x in (({g: [f for f, _ in v] for g, v in vis.items()}, ' inertia="shell"'), (col, ' maxhullvert="48"')) for fn in dict.fromkeys(fn for v in D.values() for fn in v))
+        n = [self.pad[g]['side'] for g in self.fingers or ()]
+        pairs = [('pads' if len(n) == 2 else f'pads_{a}_{b}', a, b) for i, a in enumerate(n) for b in n[i + 1:]]
+        pair = '\n  <contact>\n' + '\n'.join(f'    <pair name="{q}" geom1="pad_{a}" geom2="pad_{b}" condim="3" friction="{PAD_MU} {PAD_MU} .005 .0001 .0001" solref=".008 1" solimp=".9 .97 .001"/>' for q, a, b in pairs) + '\n  </contact>' if pairs else ''
         return f'''<mujoco model="{self.name}">
   <!-- {CREDIT}
-       {self.title}. Metres, kilograms, rad. Origin at the middle of the robot flange, +Z to the fingertips, X opens. All joints are 0 at opening {M.lo:g} mm.
+       {self.title}. Metres, kilograms, rad. Origin at the middle of the robot flange, +Z to the fingertips, {'the fingers stand round Z' if self.round else 'X opens'}. All joints are 0 at opening {M.lo:g} mm.
        The actuator holds an angle; its forcerange is the torque limit and so the grip force, see gripper_sim.py and the README one folder up. -->
   <compiler angle="radian" meshdir="meshes" autolimits="true"/>
   <option timestep=".001" integrator="implicitfast" cone="elliptic" impratio="50" iterations="50" tolerance="1e-9"/>
@@ -697,7 +764,11 @@ class Robot:
                 X.append(f'    <visual>{org(O)}<geometry><mesh filename="{prefix}{fn}" {scale}/></geometry><material name="c_{"_".join("%02x" % round(255 * q) for q in rgb)}"><color rgba="{num(rgb)} 1"/></material></visual>')
             for fn in col[g]:
                 X.append(f'    <collision>{org(O)}<geometry><mesh filename="{prefix}{fn}" {scale}/></geometry></collision>')
-            if self.fingers and g in self.pad:
+            if self.round and g in self.pad:
+                p, mid = self.pad[g], np.eye(4)
+                mid[:3, 3] = p['at']
+                X.append(f'    <collision name="pad_{p["side"]}">{org(O @ mid)}<geometry><cylinder radius="{num(p["r"] * MM)}" length="{num(2 * p["h"] * MM)}"/></geometry></collision>')
+            elif self.fingers and g in self.pad:
                 p = self.pad[g]
                 mid = np.eye(4)
                 mid[:3, 3] = (p['lo'] + p['hi']) / 2
@@ -723,7 +794,7 @@ class Robot:
                     X.append(f'    <mimic joint="{self.jname[lead.child]}" multiplier="{num(k)}" offset="0"/>')
             X.append('  </joint>')
         b = np.linalg.inv(self.F0[M.fixed])
-        frames = [('camera_optical', self.camera()[0])]
+        frames = [('camera_optical', self.camera()[0])] if self.camera()[0] is not None else []
         if self.fingers:
             t = np.eye(4)
             t[2, 3] = self.tip
@@ -731,6 +802,14 @@ class Robot:
         for n, f in frames:
             X.append(f'  <link name="{n}"/>\n  <joint name="{n}_fixed" type="fixed"><parent link="grip_base"/><child link="{n}"/>{org(b @ f)}</joint>')
         return '\n'.join(X + ['</robot>', ''])
+
+    def limits(self):
+        """what the strength of the parts allows, from motion.json beside the table: the highest motor torque over the opening when all fingers touch, and when one finger alone is blocked. Nothing without that file"""
+        p = os.path.join(self.A.dir, 'motion.json')
+        if not os.path.exists(p):
+            return {}
+        q = json.load(open(p, encoding='utf8'))
+        return dict(torque_limit_mm_Nm=q['torque_limit'], torque_limit_one_finger_mm_Nm=q['torque_limit_one_printed_finger'], speed_limit_rpm=q['speed_limit']['motor_rpm'])
 
     # ---- write everything
     def write(self, final):
@@ -740,7 +819,8 @@ class Robot:
         shutil.rmtree(folder, ignore_errors=True)
         os.makedirs(me)
         os.makedirs(old, exist_ok=True)
-        vis, col = self.visuals(me), self.collisions(me)
+        col = self.collisions(me)                                      # first: the meshes to look at get the room that is left
+        vis = self.visuals(me)
         put = lambda n, s: open(os.path.join(folder, n), 'w', encoding='utf8', newline='\n').write(s)
         put(self.name + '.xml', self.mjcf(vis, col))
         put(self.name + '.urdf', self.urdf(vis, col, 'meshes/'))
@@ -775,8 +855,10 @@ class Robot:
                  drag_N=DRAG, slides=[self.jname[j.child] for j in self.moving if j.kind == 'slide'],
                  springs=[dict(joint=self.jname[s['joint'].child], stiffness=s['k'], ref=s['ref'], worst_error_percent=round(float(s['error']), 2)) for s in self.springs],
                  tcp_mm=self.tip, pad_centre_mm=self.pad_mid if self.fingers else None, stretched=[self.body[g] for g in self.M.stretched], fingers=[self.body[g] for g in self.fingers] if self.fingers else None, standin_fingers=self.standin,
-                 camera_from_table=self.camera()[1], camera=self.camera()[0].round(6).tolist(),
-                 contact_shapes={self.body[g]: len(col[g]) for g in self.M.names}, biggest_mesh_kB=round(self.biggest / 1000, 1), notes=list(dict.fromkeys(self.notes)))
+                 camera_from_table=self.camera()[1], camera=None if self.camera()[0] is None else self.camera()[0].round(6).tolist(),
+                 contact_shapes={self.body[g]: len(col[g]) for g in self.M.names}, biggest_mesh_kB=round(self.biggest / 1000, 1), all_meshes_kB=round(self.all_meshes / 1000, 1), mesh_tolerance_mm=self.tol, notes=list(dict.fromkeys(self.notes)))
+        if self.round:
+            J |= dict(pads=[self.pad[g]['side'] for g in self.fingers], pad_radius_mm=round(float(self.pad[self.fingers[0]]['r']), 4), **self.limits())
         put(self.name + '.json', json.dumps(J, indent=1, default=float))
         if abs(tot - want) > 1e-6:
             raise SystemExit(f'mass of the model {tot:.6f} kg is not the mass of the table {want:.6f} kg')
@@ -805,7 +887,7 @@ def main(a):
     folder = os.path.abspath(os.path.join(kw.get('out') or OUT, R.name))
     J = R.write(folder)
     print(R.M.text())
-    print(f"{R.name}: {J['mass_kg'] * 1000:.1f} g, motor joint {J['motor']['joint']}, {sum(J['contact_shapes'].values())} contact pieces, biggest mesh {J['biggest_mesh_kB']} kB")
+    print(f"{R.name}: {J['mass_kg'] * 1000:.1f} g, motor joint {J['motor']['joint']}, {sum(J['contact_shapes'].values())} contact pieces, all meshes {J['all_meshes_kB'] / 1000:.2f} MB with {J['mesh_tolerance_mm']:g} mm, biggest {J['biggest_mesh_kB']} kB")
     for n in J['notes']:
         print('note:', n)
     print(f'wrote {folder} ({time.time() - t0:.1f} s)', flush=True)

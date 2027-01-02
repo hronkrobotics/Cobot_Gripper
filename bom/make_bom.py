@@ -1,12 +1,12 @@
-"""Makes the parts lists of OLGA Link and OLGA Rail.
+"""Makes the parts lists of OLGA Link, OLGA Rail and OLGA Iris.
 
     python bom/make_bom.py            write everything
     python bom/make_bom.py --check    write nothing, say what is out of date (exit code 1)
 
-It writes   OLGA_LINK.md, OLGA_RAIL.md, BOARD.md, TOOLS.md     the four lists, complete pages
+It writes   OLGA_LINK.md, OLGA_RAIL.md, OLGA_IRIS.md, BOARD.md, TOOLS.md     the lists, complete pages
             README.md, details.md                              only the parts between <!-- name --> and <!-- /name -->
-            olga.json                                          everything, for scripts. "lists" holds the four lists as they stand on the pages
-            olga_link.csv, olga_rail.csv                       every line with order numbers and both shops
+            olga.json                                          everything, for scripts. "lists" holds the lists as they stand on the pages, and "three": one of each hand in one order
+            olga_link.csv, olga_rail.csv, olga_iris.csv        every line with order numbers and both shops
 How many    from the CAD tables, mechanical/<gripper>/table.py, and from the board, electrical/olga_board*/design/board.py (the newest revision)
 What to buy from catalogue/*.json: links, prices and stock, keyed by the CAD part name
 Filament    from first_design/bom.json, grams from mechanical/<gripper>/print/parts.csv or from the CAD
@@ -28,9 +28,10 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-GRIPS = ('link', 'rail')
-SETS = {'link': ('link',), 'rail': ('rail',), 'both': GRIPS}
-NAME = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'both': 'Both'}
+GRIPS = ('link', 'rail', 'iris')
+TWO = ('link', 'rail')                              # the two-finger hands. Only these take the wrist camera
+SETS = {'link': ('link',), 'rail': ('rail',), 'iris': ('iris',), 'both': TWO, 'three': GRIPS}
+NAME = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'iris': 'OLGA Iris', 'both': 'Link + Rail', 'three': 'All three'}
 DATE = '2026-12-25'
 USD = 1.4339                                       # C$ for US$1, Bank of Canada, 24 December 2026
 RATE_LINK = 'https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/'
@@ -41,36 +42,44 @@ BOARD = dict(xiao_socket='E05', can='E06', buck='E07', rs485='E08', xh4='E09', x
 BOARD_EXTRA = {'113991114': 'E01', '1-2199298-2': 'E22', 'PREC040SAAN-RC': 'E23', 'QPC02SXGN-RC': 'E24', 'XHP-4': 'E12', 'XHP-6': 'E13', 'SXH-001T-P0.6': 'E15'}
 PIECES = {'SP14': 914 // 64, 'SP15': 914 // 83, 'SP16': 100}      # CAD pieces out of one length or strip: 64 and 83 mm of spring, 4.4 x 7 mm of rubber
 SPARE = {'CU10': 1, 'SP01': 1, 'SP03': 1, 'E38': 4}        # pieces more of a line for every hand that needs it. The first three are used up in the test coupon, cable ties: two for a repair, two for a slip
-ONE_FOR_BOTH = ('MO02', 'E40', 'E41', 'SP17', 'SP19', 'SP20', 'SP21', 'SP22')     # one spool, tube or bottle does both hands. All tools too
+ONCE_MORE = {'E33': 1}                              # pieces more in every order, however many hands: a second R11 is used up when you open a thermal fuse on purpose
+ONE_FOR_ALL = ('MO02', 'E40', 'E41', 'SP17', 'SP19', 'SP20', 'SP21', 'SP22')      # one spool, tube or bottle does all three hands. All tools too
+DRAWN_TWICE = ('spring_up',)                        # the CAD draws each spring of OLGA Iris in two halves, because its legs turn against each other. Only the lower half counts
 OWNED = {'MO01': 1, 'MO02': 1, 'E01': 99, 'MO03': 99, 'K01': 1e6, 'K04': 1e6}          # what one kind of builder has at home: one motor that is set up, some XIAO boards, filament
 IN_THE_BOX = {}                                    # {'E39': 'MO01'} would mean: comes with the motor, so it is never bought
 KEEP_FIRST = {                                     # the cheapest way does not use the second choice of these lines
     'SP04': 'the AliExpress pin is soft and has no stated tolerance', 'SP10': 'the hex width of the AliExpress sleeve is not stated', 'SP13': 'the AliExpress spring has no stated rate',
     'SP14': 'the AliExpress spring has no stated preload', 'SP15': 'the AliExpress spring has no stated preload', 'SP19': 'this glue carries the grip force, so no copy', 'SP22': 'the AliExpress bottle is a copy brand',
     'SP23': 'the AliExpress bottle is a copy brand', 'E10': 'wire gauge of the AliExpress set not stated, this plug carries the motor current', 'E13': 'see E10', 'E15': 'the AliExpress set covers only one of the two plugs',
-    'MO06': 'the AliExpress rack has no holes and is hardened'}
+    'MO06': 'the AliExpress rack has no holes and is hardened',
+    'SP35': 'the McMaster washer is only 1.70 mm high when it is free, in 16 of 100 pivots it would lie loose (calculated). Use it only where it is tight'}
+PARCEL = {'RobotShop': 15, 'Bolt Depot': 20, 'Bearings Canada': 15, 'Newark': 15, 'Prusa': 25}      # C$ for a parcel of a shop that shows it only at checkout, our guess. Only to find the cheapest way, in no total
 WASTE = 1.10                                       # filament for brims, supports and purge, assumed
 AS_NEEDED = {'E02': 1, 'E37': 1, 'E49': 1, 'E50': 1, 'E51': 1, 'E63': 1, 'MO03': 1, 'SP18': 1, 'MO05': 2,
-             'SP26': 1, 'E86': 1, 'E87': 1, 'E88': 1, 'E89': 1, 'E90': 1, 'E96': 1, 'S39': 3, 'SP31': 2, 'E100': 1, 'E101': 1, 'E102': 1, 'E103': 1}          # pieces of an option or tool, if you want it
+             'SP26': 1, 'E86': 1, 'E87': 1, 'E88': 1, 'E90': 1, 'E96': 1, 'S39': 3, 'SP31': 2, 'E100': 1, 'E101': 1, 'E102': 1, 'E103': 1}          # pieces of an option or tool, if you want it
+BENCH_CABLE = 'E37'                                  # an option of the hand, and for the bench everybody needs one. An arm with holes in its plug has it on the hand, then E36 is the bench cable
 MAY_HAVE = ('E102', 'E103')                          # dear tools that many builders have already. Also in AS_NEEDED, their price is told apart
 CAMERA = {'E42': 1, 'S13': 4, 'S18': 1, 'S19': 1, 'S22': 4, 'S24': 2, 'S25': 2, 'E38': 2}
 ADAPTER = {'CU09': 1, 'S21': 6, 'SP09': 1}         # UR20 and UR30
-# ---------------------------------------------------------------- the four lists
-READ_ON = '25 December 2026'                         # day of DATE in words
+# ---------------------------------------------------------------- the lists
+READ_ON, READ_LAST = '25 December 2026', '2 January 2027'          # day of DATE in words, and the day when the last parts of OLGA Iris were read
+IRIS_READ = '2027-01-01'                             # an offer with this date or a later one belongs to OLGA Iris
 METAL, WAIT = 'Metal parts', 'order these last, when the [printed trial](../mechanical/ORDER_METAL.md) fits'
-PLACE = [('Motor', ('MO01', 'MO02')), (METAL, ('CU',)), ({'link': 'Bearings and springs', 'rail': 'Rails, gears and springs'}, ('SP01', 'SP25', 'SP02', 'MO04', 'MO06', 'MO07', 'SP13', 'SP14', 'SP15')),
+PLACE = [('Motor', ('MO01', 'MO02')), (METAL, ('CU',)), ({'link': 'Bearings and springs', 'rail': 'Rails, gears and springs', 'iris': 'Gear, bearings and springs', 'three': 'Rails, gears, bearings and springs'},
+          ('SP01', 'SP25', 'SP02', 'MO04', 'MO06', 'MO07', 'MO08', 'SP33', 'SP34', 'SP35', 'SP13', 'SP14', 'SP15', 'SP32')),
          ('Screws and pins', ('S', 'SP03', 'SP04', 'SP05', 'SP06', 'SP07', 'SP08', 'SP10', 'SP11', 'SP12')), ('Glue and small stuff', ('SP17', 'SP19', 'SP20', 'SP21', 'SP22', 'SP23', 'SP16', 'E38')),
          ('Board and cables', ('E36', 'E39')), ('Filament for the [printed parts](../mechanical/PRINT.md)', ('K01', 'K04'))]              # the longest matching start of the number counts
 ON_BOARD = [('Board and modules', ('E03', 'E01', 'E07', 'E06', 'E08')), ('Brake, fuses and protection', ('E32', 'E33', 'E34', 'E16', 'E105', 'E17', 'E18', 'E19', 'E20')),
             ('Resistors, capacitors, button and light', ('E25', 'E26', 'E27', 'E28', 'E29', 'E21', 'E30', 'E31')), ('Sockets, plugs and wire', ('E05', 'E22', 'E23', 'E24', 'E09', 'E10', 'E12', 'E13', 'E15', 'E40', 'E41'))]
-AT_THE_BOARD = ('E52', 'E53', 'E54', 'E55', 'E56', 'E57', 'E58', 'E59', 'E60', 'E78', 'SP27')                                   # tools to solder and test the board
+AT_THE_BOARD = ('E52', 'E53', 'E54', 'E55', 'E56', 'E57', 'E58', 'E59', 'E60', 'E78', 'SP27', 'E89')                             # tools to solder and test the board
 PART = {'MO01': 'Motor CubeMars AK45-10, with driver', 'MO02': 'Setup adapter RUBIK LINK V3.0 for the motor', 'MO04': 'Linear rail MGN9, 150 mm, with one MGN9C block', 'MO06': 'Rack, module 1, 78 mm long, three side holes',
-        'MO07': 'Pinion, module 1, 24 teeth, bore 12 mm', 'CU05': 'Lever Plates, one right and one left', 'CU06': 'Motor Plate', 'CU07': 'Motor Plate', 'CU10': 'Foot Strip, one is for the print test',
+        'MO07': 'Pinion, module 1, 24 teeth, bore 12 mm', 'MO08': 'Gear, module 1.5, 18 teeth, 15 mm wide, bore 12 mm', 'CU05': 'Lever Plates, one right and one left', 'CU06': 'Motor Plate', 'CU07': 'Motor Plate', 'CU11': 'Hub', 'CU12': 'Motor Plate', 'CU10': 'Foot Strip, one is for the print test',
         'SP01': 'Ball bearing 688-2RS, 8 x 16 x 5 mm', 'SP25': 'Ball bearing 695-2RS, 5 x 13 x 4 mm, rubber seals, for the arms', 'SP02': 'Ball bearing 695-2Z, 5 x 13 x 4 mm, metal shields, for the cam',
         'SP03': 'Axle pin 8 x 24 mm, hardened, g6 (not m6)', 'SP04': 'Axle pin 8 x 12 mm, hardened, g6 (not m6)', 'SP05': 'Axle pin 5 x 36 mm, hardened, g6 (not m6)', 'SP06': 'Axle pin 5 x 10 mm, hardened, g6 (not m6)',
         'SP07': 'Dowel pin 6 x 12 mm, m6', 'SP08': 'Dowel pin 3 x 12 mm, m6', 'SP10': 'Threaded sleeve M4 x 8 mm, 7 mm hex', 'SP11': 'Shim ring 5 x 7 x 0.5 mm', 'SP12': 'Shim ring 3 x 6 x 0.1 mm',
         'SP13': 'Compression spring, 24.8 mm wide, 101.6 mm long', 'SP14': 'Extension spring 12.7 x 1.19 mm, 914 mm long, cut two of 64 mm', 'SP15': 'Extension spring 7.95 x 0.89 mm, 914 mm long, cut two of 83 mm',
-        'SP16': 'Rubber strip, 1.6 mm thick, self adhesive', 'SP17': 'Lithium grease, small tube', 'SP19': 'Loctite 638, strong glue for metal in metal', 'SP20': 'Epoxy glue, two parts', 'SP21': 'Super glue, small tube',
+        'SP16': 'Rubber strip, 1.6 mm thick, self adhesive', 'SP32': 'Torsion spring, 24.6 mm wide, wire 1.93 mm, 8.2 coils', 'SP33': 'Ball bearing 6805-2RS, 25 x 37 x 7 mm', 'SP34': 'Ball bearing 6802-2RS, 15 x 24 x 5 mm',
+        'SP35': 'Wave washer for a 24 mm bearing, 3.56 mm high', 'S44': 'M4 heat-set insert, brass, 8.2 mm long', 'S45': 'Hexagon standoff M6 x 60 mm, steel, 10 mm across flats', 'SP17': 'Lithium grease, small tube', 'SP19': 'Loctite 638, strong glue for metal in metal', 'SP20': 'Epoxy glue, two parts', 'SP21': 'Super glue, small tube',
         'SP22': 'Loctite 243, blue, holds screws', 'SP23': 'Loctite 222MS, purple, holds small screws', 'E38': 'Cable tie 2.5 x 99 mm, some are spares', 'E39': 'Motor plug XT30(2+2), female, bare', 'E40': 'Hook-up wire, solid, 22 AWG, 7.6 m',
         'E41': 'Heat shrink tube, small sizes', 'S22': 'M2 x 6 screw for plastic, thread forming', 'S26': 'M3 heat-set insert, brass, 4.3 mm long', 'S27': 'M5 flange nut, steel', 'S29': 'M3 hex nut', 'K01': 'PET-CF, 1.75 mm', 'K04': 'TPU, 1.75 mm, black',
         'E03': 'Bare board, made from our files', 'E105': 'Thermal fuse 115 °C, one-time, for the robot lead', 'E15': 'JST XH lead, contact on both ends, 22 AWG, 305 mm', 'SP27': 'Clear varnish for circuit boards',
@@ -78,8 +87,9 @@ PART = {'MO01': 'Motor CubeMars AK45-10, with driver', 'MO02': 'Setup adapter RU
         'E25': 'R1, R4, R5: resistor 4.7 k, 1/4 W', 'E26': 'R2: resistor 470 ohm, 1/4 W', 'E27': 'R6: resistor 1 k, 1/4 W', 'E28': 'R3, R9, R10: resistor 10 k, 1/8 W, small', 'E29': 'R7, R8: resistor 120 ohm, 1/8 W, small',
         'E30': 'SW1: push button, 6 x 6 mm', 'E32': 'Q1: MOSFET FQP27P06, the brake', 'E106': 'Nitrile gloves', 'E72': 'Drill, 8 mm', 'E97': 'Drill, 5 mm', 'E98': 'Drill, 3 mm', 'E107': 'Drill, 3.2 mm', 'E99': 'Long cable tie, 292 x 4.8 mm, for the springs'}
 SECOND = {'E32': 'IRF9Z34NPBF-ND'}                    # a second choice that stands under "other" in the catalogue
-NOTE = {'MO01': 'V3.0 KV75, not the older one', 'CU04': 'The very last one, after the printed cam runs freely', 'MO04': 'Rail and block must come from one maker', 'S03': 'Wait until you have measured the motor threads',
-        'SP19': 'Original Loctite only, not a copy', 'E36': 'Newer UR arms need the [male cable](%E37%) instead', 'E03': '[How to order it](../electrical/olga_board/jlcpcb/ORDER.md)', 'E05': 'Low type only, 8.5 mm sockets do not fit'}
+NOTE = {'MO01': 'V3.0 KV75, not the older one', 'CU04': 'The very last one, after the printed cam runs freely', 'MO04': 'Rail and block must come from one maker', 'E59': 'Cut the 5 V wire (red) in one, mark it', 'E108': 'Any 10 mm open-end wrench does it',
+        'SP19': 'Original Loctite only, not a copy', 'E36': 'Robot plug with holes (newer UR arms): the [male cable](%E37%)', 'E03': '[How to order it](../electrical/olga_board/jlcpcb/ORDER.md)', 'S44': 'The short one fits the same hole, but holds less', 'S45': 'The steel cores of pivots and fingers',
+        'SP32': 'Wound to the right, free angle 72 degrees', 'SP35': 'Price shown only in the cart, this is our guess', 'CU02': '14.1 mm long, the one of OLGA Iris is longer', 'CU11': '18.1 mm long, the one of OLGA Rail is shorter', 'CU12': 'Not the one of OLGA Link or OLGA Rail', 'E05': 'Low type only, 8.5 mm sockets do not fit'}
 SETTINGS = ('JLCMC',)                                 # shops where a part is put together from settings
 OPTIONS = [('Wrist camera', ('E42', 'E43', 'S13', 'S19', 'S25', 'S28', 'SP31')), ('Adapter for UR20 and UR30', ('CU09', 'S21', 'SP09')), ('In place of a part on the list', ('E37', 'E04', 'E02', 'MO05', 'SP18')),
            ('Extras', ('MO03', 'E49', 'E50', 'E51', 'K05'))]
@@ -164,19 +174,19 @@ def made(d, cad, say):
     """size, weight and drawing of a part made to order, from the drawing tool and the CAD"""
     files = []
     for c in d['cad'].split(', '):
-        m = re.match(r'(.+?)(?: \((Link|Rail)\))?$', c)
-        for g in ([m.group(2).lower()] if m.group(2) else ['link', 'rail', 'options']):
+        m = re.match(r'(.+?)(?: \((Link|Rail|Iris)\))?$', c)
+        for g in ([m.group(2).lower()] if m.group(2) else [*GRIPS, 'options']):
             p = os.path.join(ROOT, 'mechanical', g, 'drawings', 'machining.csv')
             for r in csv.DictReader(open(p, encoding='utf-8-sig')) if os.path.exists(p) else ():
                 if r['part'] not in (m.group(1), re.sub(' (Left|Right)$', '', m.group(1)), f"{m.group(1)} {g.capitalize()}") or (files and m.group(1) == d['cad']):
-                    continue                                          # one drawing is enough for a part that both hands share
+                    continue                                          # one drawing is enough for a part that the hands share
                 f = f"mechanical/{g}/drawings/{r['drawing']}"
                 if f in files:
                     continue
                 files.append(f)
                 al = ' or '.join(dict.fromkeys(re.findall(r'\b(?:6061|7075|5052)\b', r['material']))) or r['material']
                 size = ' x '.join(f'{float(v):g}' for v in r['size mm'].split(' x '))
-                gr = [cad[k][q]['g'] for k in GRIPS for q in (m.group(1), r['part']) if q in cad[k]] if g != 'options' else []
+                gr = [cad[k][q]['g'] for k in ((g,) if m.group(2) else GRIPS) for q in (m.group(1), r['part']) if q in cad[k]] if g != 'options' else []
                 w = f'{gr[0]:.1f} g' if gr else re.search(r'[\d.]+ g', d['spec']).group(0)
                 d['spec'] = f"{al}, {size} mm, {w}" + (' each' if ',' in d['cad'] else '')
                 black = 'anodi' in r['finish'].lower()
@@ -186,6 +196,11 @@ def made(d, cad, say):
         d['drawing'] = ', '.join(files)
     else:
         say.append(f"{d['id']} {d['name']}: no drawing found")
+
+
+def fixed(d, g):
+    """pieces of a line that is not in the CAD, as the catalogue says. A line without a number for OLGA Iris takes the smaller one of the two others"""
+    return (d[f'qty_{g}'] if f'qty_{g}' in d else min(d.get('qty_link') or 0, d.get('qty_rail') or 0) if g == 'iris' else 0) or 0
 
 
 def load():
@@ -200,7 +215,7 @@ def load():
     qty, seen, miss = {i: {g: 0 for g in GRIPS} for i in cat}, {i: False for i in cat}, []
     for g in GRIPS:
         for part, p in cad[g].items():
-            if p['kind'] == 'printed':
+            if p['kind'] == 'printed' or part in DRAWN_TWICE:
                 continue
             ids = by.get(part) or by.get(f'{part} ({g.capitalize()})')
             if not ids:
@@ -242,7 +257,7 @@ def load():
         elif i in set(BOARD.values()) | set(BOARD_EXTRA.values()):
             qty[i] = {g: 0 for g in GRIPS}
         elif not seen[i]:
-            qty[i] = {g: d.get(f'qty_{g}') or 0 for g in GRIPS}
+            qty[i] = {g: fixed(d, g) for g in GRIPS}
     # filament and printed parts
     first = {d['id']: d for d in json.load(open(os.path.join(HERE, 'first_design', 'bom.json'), encoding='utf8'))['items']}
     printed = {}
@@ -283,7 +298,8 @@ def cad_of(price, cur):
 def units(i, which, qty, cat, extra=None):
     n = [qty[i][g] for g in SETS[which]]
     n = [v + SPARE.get(i, 0) if v else 0 for v in n]
-    t = max(n) if i in ONE_FOR_BOTH or cat[i]['status'] == 'tool' else sum(n)
+    t = max(n) if i in ONE_FOR_ALL or cat[i]['status'] == 'tool' else sum(n)
+    t += ONCE_MORE.get(i, 0) if t else 0
     m = (extra or {}).get(i, 0)
     return max(t, m) if cat[i]['status'] == 'optional' else t + m       # the catalogue already names the pieces of an option
 
@@ -387,7 +403,7 @@ class Shop:
         t = 0.0
         for g in SETS[which]:
             for c in self.cat[i]['cad'].split(','):
-                m = re.match(r'(.+?)(?: \((Link|Rail)\))?$', c.strip())
+                m = re.match(r'(.+?)(?: \((Link|Rail|Iris)\))?$', c.strip())
                 if m.group(2) in (None, g.capitalize()):
                     p = self.cad[g].get(m.group(1))
                     t += p['n'] * p['g'] if p else 0
@@ -397,14 +413,17 @@ class Shop:
         """swap lines to the second choice, one and two at a time, as long as the sum with delivery gets smaller"""
         free = [i for i, d in self.cat.items() if d.get('second') and i not in KEEP_FIRST and i not in IN_THE_BOX and units(i, which, self.qty, self.cat, extra)
                 and (d['status'] in ('required', 'filament') or i in (extra or {}))]
+        def value(use):
+            sup, t = self.cost(which, owner, use, extra, cheap=True)
+            return t + sum(PARCEL.get(s, 0) for s in sup)
         best = None
         for start in (set(), set(free)):
             use = set(start)
-            cur = self.cost(which, owner, use, extra, cheap=True)[1]
+            cur = value(use)
             while True:
                 for n in (1, 2):                                      # pairs only when no single swap helps
                     moves = [use ^ set(c) for c in itertools.combinations(free, n)]
-                    t, k = min(((self.cost(which, owner, m, extra, cheap=True)[1], n) for n, m in enumerate(moves)), default=(cur, 0))
+                    t, k = min(((value(m), n) for n, m in enumerate(moves)), default=(cur, 0))
                     if t < cur - 0.005:
                         break
                 else:
@@ -418,7 +437,7 @@ class Shop:
 
 # ---------------------------------------------------------------- write
 CASES = [('all', 'Buy everything', False, False), ('owner', 'You have a motor, a XIAO and filament', True, False), ('cheap', 'Cheapest way, buy everything', False, True), ('cheap_owner', 'Cheapest way, you have motor, XIAO and filament', True, True)]
-ORDER = ['DigiKey.ca', 'McMaster-Carr', 'AliExpress', 'JLCMC', 'JLCCNC', 'JLCPCB', 'LCSC', 'CubeMars', 'West3D', 'NorthPrint3D']
+ORDER = ['DigiKey.ca', 'McMaster-Carr', 'AliExpress', 'JLCMC', 'JLCCNC', 'JLCPCB', 'LCSC', 'CubeMars', 'RobotShop', 'West3D', 'Acxess Spring', 'Smalley', 'Bolt Depot', 'Bearings Canada', 'Newark', 'Prusa', 'NorthPrint3D']
 SIGN = {'CAD': 'C$', 'USD': 'US$'}
 MAKER = {'JLCCNC', 'JLCPCB'}
 
@@ -438,16 +457,22 @@ def solve(shop):
     return out
 
 
-def add_on(shop, extra, cheap=True):
+def add_on(shop, extra, cheap=True, hands=GRIPS):
     """what an option costs on top, everything bought new, cheapest way or with the first choices"""
     r = {}
-    for w in GRIPS:
+    for w in hands:
         if not cheap:
             r[w] = shop.cost(w, False, extra=extra)[1] - shop.cost(w, False)[1]
             continue
         a, b = shop.cheapest(w, True), shop.cheapest(w, True, extra)
         r[w] = shop.cost(w, True, b, extra, cheap=True)[1] - shop.cost(w, True, a, cheap=True)[1]
     return max(r.values())
+
+
+def pieces(shop, i, w):
+    """what a hand or a set needs, without the spares"""
+    u = [g for g in SETS[w] if shop.qty[i][g]]
+    return units(i, w, shop.qty, shop.cat) - SPARE.get(i, 0) * len(u) - (ONCE_MORE.get(i, 0) if u else 0)
 
 
 def leftovers(shop, res):
@@ -460,7 +485,7 @@ def leftovers(shop, res):
             L = [(o, p, n) for j, o, p, n in res[w, 'all']['lines'] if j == i]
             if L:
                 o, p, _ = L[0]
-                need = units(i, w, shop.qty, shop.cat) - (SPARE.get(i, 0) * len([g for g in SETS[w] if shop.qty[i][g]]))
+                need = pieces(shop, i, w)
                 row[w] = dict(needed=need, bought=p * o['pack'] * PIECES.get(i, 1), left=p * o['pack'] * PIECES.get(i, 1) - need)
         if any(row[w]['left'] > 0 for w in SETS if w in row):
             rows.append(row)
@@ -488,7 +513,7 @@ def make_json(cad, board, cat, qty, printed, shop, res, left, addon, lists):
     for i, d in cat.items():
         if not any(qty[i].values()) and d['status'] == 'required':
             continue                                                  # a size the CAD does not use any more
-        items.append(dict(id=i, cad=d['cad'], group=d['group2'], name=d['name'], spec=d['spec'], use=text(d.get('use')), qty_link=qty[i]['link'], qty_rail=qty[i]['rail'], qty_both=units(i, 'both', qty, cat) - SPARE.get(i, 0) * sum(1 for g in GRIPS if qty[i][g]),
+        items.append(dict(id=i, cad=d['cad'], group=d['group2'], name=d['name'], spec=d['spec'], use=text(d.get('use')), **{f'qty_{w}': qty[i][w] if w in GRIPS else pieces(shop, i, w) for w in SETS},
                           unit=d['unit'], status=d['status'], owner_has=bool(d['owner_has']), primary=offer_json(i, d['first'], shop), alternative=offer_json(i, d.get('second'), shop),
                           alternative_note=KEEP_FIRST.get(i, ''), other_options=d.get('other') or [], drawing=d.get('drawing'), notes=d['notes'] if isinstance(d['notes'], list) else [d['notes']] if d['notes'] else []))
     cases = [dict(gripper=w, id=k, name=n, suppliers=res[w, k]['suppliers'], total_cad=res[w, k]['total'], total_usd=round(res[w, k]['total'] / USD, 2), total_cad_metal_low=res[w, k]['low'], total_cad_metal_high=res[w, k]['high'],
@@ -496,13 +521,13 @@ def make_json(cad, board, cat, qty, printed, shop, res, left, addon, lists):
              for w in SETS for k, n, *_ in CASES]
     f = json.load(open(os.path.join(HERE, 'first_design', 'bom.json'), encoding='utf8'))
     bought = dict(name='Two fingers, 140 mm', stroke='140 mm', force='10 to 125 N', price=8680.10, currency='CAD', price_cad=8680.10, delivery='ships in 4 weeks', link=None, source_note='price read on a shop page on 2026-12-25. The makers are not named here')
-    return dict(title='Bill of materials, OLGA Link and OLGA Rail', status='CAD and design complete, initial prototyping underway', date=DATE, scope='parts for one OLGA Link, one OLGA Rail, and one of each',
+    return dict(title='Bill of materials, OLGA Link, OLGA Rail and OLGA Iris', status='CAD and design complete, initial prototyping underway', date=DATE, scope='parts for one OLGA Link, one OLGA Rail and one OLGA Iris. "both" is one Link and one Rail in one order, "three" is one of each hand',
                 exchange_rate=dict(usd_cad=USD, meaning='1 USD in CAD', date='2026-12-24', source='Bank of Canada, daily exchange rates', link=RATE_LINK),
-                status_meaning=dict(required='needed, counted in the totals', optional='not needed for a basic build, not counted', filament='printed parts, whole spools', tool='tool, not counted, one does both hands'),
+                status_meaning=dict(required='needed, counted in the totals', optional='not needed for a basic build, not counted', filament='printed parts, whole spools', tool='tool, not counted, one does all three hands'),
                 delivery={'DigiKey.ca': 'free from US$100, else C$15 (charge from the first list)', 'McMaster-Carr': 'shown only at checkout', 'AliExpress': 'Choice items ship together, free from C$10. Other sellers as listed',
                           'JLCMC': 'about US$8 for one parcel (estimate from the pages)', 'JLCCNC': 'by weight, 8 to 12 business days up to US$99 of goods, else UPS', 'JLCPCB': 'US$1.50, 8 to 12 business days', 'LCSC': 'shown only at checkout. LCSC and JLCPCB can send both orders in one parcel',
-                          'CubeMars': 'US$20 from US$100, free from US$200', 'West3D': 'shown only at checkout', 'NorthPrint3D': 'shown only at checkout'},
-                counts_from=dict(link='mechanical/link/table.py', rail='mechanical/rail/table.py', board=f"{board['file']}, revision {board['rev']}"),
+                          'CubeMars': 'US$20 from US$100, free from US$200', **{s: 'shown only at checkout' for s in ORDER[ORDER.index('West3D'):]}},
+                counts_from=dict({g: f'mechanical/{g}/table.py' for g in GRIPS}, board=f"{board['file']}, revision {board['rev']}"),
                 items=items, lists=lists, printed_parts=printed, cost_cases=cases, options=dict(camera=dict(lines=CAMERA, about_cad=round(addon['camera'], 2), about_cad_first_choice=round(addon['camera1'], 2)), ur20_ur30_adapter=dict(lines=ADAPTER, about_cad=round(addon['adapter'], 2), about_cad_first_choice=round(addon['adapter1'], 2))), leftovers=left,
                 commercial_grippers=[bought] + [g for g in f['commercial_grippers'] if g['stroke'] not in ('140 mm', '160 mm')])      # sizes and prices only, no names of other makers
 
@@ -533,7 +558,7 @@ def make_csv(g, J, cat, shop):
     return f.getvalue()
 
 
-# ---------------------------------------------------------------- the four lists
+# ---------------------------------------------------------------- the lists
 def shop_name(o):
     return o['supplier'].replace('.ca', '')
 
@@ -587,35 +612,44 @@ def carriage(sup, shops, w):
 
 
 def make_lists(shop, cat, qty, res):
-    """the four lists as they stand on the pages, {link, rail, board, tools}"""
+    """the lists as they stand on the pages, {link, rail, iris, board, tools}, and "three": one of each hand in one order, only for the Excel file"""
     L = {}
-    for w in GRIPS:
+    for w in (*GRIPS, 'three'):
         sup, rows, board = res[w, 'all']['suppliers'], [], []
         for i, o, p, n in res[w, 'all']['lines']:
-            need = p if i in PIECES else n if o['pack'] == 1 or cat[i]['unit'] == 'g' else qty[i][w]
+            need = p if i in PIECES else n if o['pack'] == 1 or cat[i]['unit'] == 'g' else pieces(shop, i, w)
             (board if cat[i]['group2'] == 'board' else rows).append(row(i, cat, need, p))
+        if w == 'three':                                              # three boards in one order, so they stand in the list itself
+            for r in rows:
+                who = [g for g in GRIPS if qty[r['id']][g]]
+                r['part'] = r['part'].replace('one is for the print test', 'three are for the print tests') + (f', for {NAME[who[0]]}' if len(who) == 1 else '')
+            L[w] = dict(title='Parts for one OLGA Link, one OLGA Rail and one OLGA Iris', groups=grouped(rows, w, PLACE) + grouped(board, w, ON_BOARD) + [dict(name='Delivery', rows=carriage(sup, ORDER, w))])
+            L[w]['total'] = total(L[w]['groups'])
+            continue
         G = grouped(board, w, ON_BOARD) + [dict(name='Delivery', rows=carriage(sup, ('JLCPCB',), w))]
         if L.get('board', {}).get('groups', G) != G:
-            raise Stop('the two hands have different boards, then they need two lists')
+            raise Stop('the hands have different boards, then they need more than one list')
         L['board'] = dict(title='Parts for the board', groups=G, total=total(G))
         G = grouped(rows, w, PLACE)
         next(g for g in G if g['name'] == 'Board and cables')['rows'].insert(0, dict(id='board', part='Parts for the board', note='', need=1, pay=L['board']['total'], buy_here=dict(shop='the list', link='BOARD.md'), or_here=None))
         G.append(dict(name='Delivery', rows=carriage(sup, [s for s in ORDER if s != 'JLCPCB'], w)))
         L[w] = dict(title=f'Parts for {NAME[w]}', groups=G, total=total(G))
+    for w in (*GRIPS, 'three'):
         if abs(L[w]['total'] - res[w, 'all']['total']) > 0.004:
             raise Stop(f"the list of {NAME[w]} adds up to {L[w]['total']}, the total is {res[w, 'all']['total']}")
-    rows = {k: [] for k in ('To solder and test the board', 'To build a hand', 'Only for OLGA Link', 'Only for OLGA Rail')}
+    some = [c for n in range(1, len(GRIPS)) for c in itertools.combinations(GRIPS, n)]
+    rows = {k: [] for k in ('board', GRIPS, *some)}
     for i, d in cat.items():
         if d['group2'] == 'tools' and i not in AS_NEEDED:
-            k = 'To solder and test the board' if i in AT_THE_BOARD else 'Only for OLGA Link' if not qty[i]['rail'] else 'Only for OLGA Rail' if not qty[i]['link'] else 'To build a hand'
-            rows[k].append(alone(i, cat, max(qty[i].values()) or 1))
-    G = [dict(name=k, rows=v) for k, v in rows.items() if v]
+            rows['board' if i in AT_THE_BOARD else tuple(g for g in GRIPS if qty[i][g])].append(alone(i, cat, max(qty[i].values()) or 1))
+    rows[GRIPS].append(dict(alone(BENCH_CABLE, cat, 1), part='M8 cable with pins', note='The bench cable of the guides, between supply and hand'))
+    G = [dict(name='To solder and test the board' if k == 'board' else 'To build a hand' if k == GRIPS else 'Only for ' + ' and '.join(NAME[g] for g in k), rows=v) for k, v in rows.items() if v]
     L['tools'] = dict(title='Tools', groups=G, total=total(G))
-    return {k: L[k] for k in ('link', 'rail', 'board', 'tools')}
+    return {k: L[k] for k in (*GRIPS, 'board', 'tools', 'three')}
 
 
 def alone(i, cat, n):
-    """a line outside the two hands: its AliExpress delivery counts, because it may be ordered alone"""
+    """a line outside the hands: its AliExpress delivery counts, because it may be ordered alone"""
     o = cat[i]['first']
     p = packs(i, o, n)
     fee = re.match(r'C\$(\d+\.\d\d)', o.get('shipping_text') or '') if o['supplier'] == 'AliExpress' else None
@@ -646,32 +680,47 @@ def list_table(groups, sum_=True):
 
 
 def pages(L, cat):
-    """{file: text} of the four lists"""
-    F = {'link': 'OLGA_LINK.md', 'rail': 'OLGA_RAIL.md', 'board': 'BOARD.md', 'tools': 'TOOLS.md'}
-    short = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'board': 'Board', 'tools': 'Tools'}
+    """{file: text} of the lists"""
+    F = {g: f'OLGA_{g.upper()}.md' for g in GRIPS} | {'board': 'BOARD.md', 'tools': 'TOOLS.md'}
+    short = NAME | {'board': 'Board', 'tools': 'Tools'}
     perf = cat['E04']['first']
-    top = {'link': 'Everything for one OLGA Link. **CAD and design complete, initial prototyping underway.** You can order the bought parts and print now.', 'rail': 'Everything for one OLGA Rail. **CAD and design complete, initial prototyping underway.** You can order the bought parts and print now.',
-           'board': 'Everything for one controller board. OLGA Link and OLGA Rail use the same one, and it is already counted in both lists. **CAD and design complete, initial prototyping underway.**', 'tools': 'You need these once. They do both hands and are not counted in the lists of the hands.'}
-    end = {'link': 'Metal prices are estimates, tax and some delivery come on top.', 'rail': 'Metal prices are estimates, tax and some delivery come on top.',
-           'board': f"Tax comes on top. You solder on [perfboard](../electrical/olga_board/BUILD_PERFBOARD.md)? Then buy [this one]({perf['link']}) and not the bare board.",
-           'tools': 'Tax and some delivery come on top. Not counted: the 3D printer with a hardened nozzle, a drill, and a filament dryer or a small oven for PET-CF, see [details](details.md#drill-and-dryer).'}
+    state = '**CAD and design complete, initial prototyping underway.**'
+    top = {g: f"Everything for one {NAME[g]}{', the three-finger hand' if g == 'iris' else ''}. {state} You can order the bought parts and print now." for g in GRIPS} | {
+        'board': f'Everything for one controller board. All three hands use the same one, and it is already counted in each of their lists. {state}', 'tools': 'You need these once. They do all three hands and are not counted in the lists of the hands.'}
+    end = {g: 'Metal prices are estimates, tax and some delivery come on top.' for g in GRIPS} | {
+        'board': f"Tax comes on top. You solder on [perfboard](../electrical/olga_board/BUILD_PERFBOARD.md)? Then buy [this one]({perf['link']}) and not the bare board.",
+        'tools': 'Tax and some delivery come on top. Not counted: the 3D printer with a hardened nozzle, a drill, and a filament dryer or a small oven for PET-CF, see [details](details.md#drill-and-dryer).'}
     out = {}
     for k, f in F.items():
         nav = ' · '.join(f'[{short[j]}]({F[j]})' for j in F if j != k) + ' · [Details](details.md)'
-        out[f] = f"<!-- made by make_bom.py, do not edit -->\n# {L[k]['title']}\n\n{top[k]}\n\n{nav}\n\n{list_table(L[k]['groups'])}\n\n{end[k]} Prices were read on {READ_ON}.\n"
+        late = any((cat[r['id']]['first'].get('date') or '') >= IRIS_READ for g in L[k]['groups'] for r in g['rows'] if r['id'] in cat)
+        out[f] = f"<!-- made by make_bom.py, do not edit -->\n# {L[k]['title']}\n\n{top[k]}\n\n{nav}\n\n{list_table(L[k]['groups'])}\n\n{end[k]} Prices were read {f'between {READ_ON} and {READ_LAST}' if late else f'on {READ_ON}'}.\n"
     return out
+
+
+def three(cat, qty, shop, L, c):
+    """one of each hand in one order: the total, what is bought once, what for each hand"""
+    alone_, n = sum(L[g]['total'] for g in GRIPS), lambda i: packs(i, cat[i]['first'], units(i, 'three', qty, cat))
+    many = [PART.get(i, d['name']) for i, d in cat.items() if d['group2'] in ('screws', 'bearings') and d['first']['pack'] > 1 and sum(bool(v) for v in qty[i].values()) > 1 and n(i) > 1]
+    left = [f"[Tools](TOOLS.md), {c(L['tools']['total'])} on top", 'Setup adapter for the motor', 'Glue, threadlocker, grease, hook-up wire and heat shrink tube',
+            'One pack of each screw, pin and insert' + (f", but more of these: {', '.join(many)}" if many else ''), f"Filament: {n('K01')} spools of PET-CF ({units('K01', 'three', qty, cat) / 1000:.1f} kg), {n('K04')} of TPU ({units('K04', 'three', qty, cat)} g). One more of PET-CF for failed prints"]
+    right = ['Motor', 'Board with its parts, robot cable and motor plug', 'Robot Plate, or only one for each robot if the hands take turns', 'Four Foot Strips, one more for the print test', 'All other metal parts, gears, bearings and springs']
+    return (f"One OLGA Link, one OLGA Rail and one OLGA Iris cost about {c(L['three']['total'])} together, {c(alone_ - L['three']['total'])} less than one by one. [Tools](TOOLS.md) and [parts for the tests](details.md#only-for-the-tests) come on top. The sheet \"All three\" of the [Excel file](OLGA_bill_of_materials.xlsx) is this order, with the pieces of all hands added up.\n\n"
+            + table(['Buy once, it does all three', 'Buy for each hand'], list(zip(left, right))))
 
 
 def blocks(J, cat, qty, printed, shop, res, left, addon, L):
     """the made parts of README.md and details.md"""
     B = {}
     c = lambda v: f'C${v:,.0f}'
-    B['cost'] = f"All parts for one hand cost about {c(L['link']['total'])} for OLGA Link and {c(L['rail']['total'])} for OLGA Rail, before tax and some delivery."
+    each = lambda f: ', '.join(f(w) for w in GRIPS[:-1]) + ' and ' + f(GRIPS[-1])
+    B['cost'] = f"All parts for one hand cost about {each(lambda w: c(L[w]['total']) + ' for ' + NAME[w])}, before tax and some delivery."
     metal = {w: res[w, 'all']['suppliers']['JLCCNC']['goods'] for w in GRIPS}
     B['range'] = '\n'.join([
-        f"- **The metal parts are a guess, not a quote.** They are {c(metal['link'])} of OLGA Link and {c(metal['rail'])} of OLGA Rail. With our lowest and highest guess a whole hand costs {c(res['link', 'all']['low'])} to {res['link', 'all']['high']:,.0f} and {c(res['rail', 'all']['low'])} to {res['rail', 'all']['high']:,.0f}.",
-        f"- **One of each** costs {c(res['both', 'all']['total'])}, because many screws, glues and the filament come in packs that do both.",
-        f"- **You have the motor (set up), a XIAO and filament?** Then the parts cost {c(res['link', 'owner']['total'])} for OLGA Link and {c(res['rail', 'owner']['total'])} for OLGA Rail."])
+        f"- **The metal parts are a guess, not a quote.** They are {each(lambda w: c(metal[w]) + ' of ' + NAME[w])}. With our lowest and highest guess a whole hand costs " + each(lambda w: f"{c(res[w, 'all']['low'])} to {res[w, 'all']['high']:,.0f}") + '.',
+        f"- **One OLGA Link and one OLGA Rail** cost {c(res['both', 'all']['total'])} together, because many screws, glues and the filament come in packs that do both. With OLGA Iris: [all three hands at once](README.md#all-three-hands-at-once).",
+        f"- **You have the motor (set up), a XIAO and filament?** Then the parts cost {each(lambda w: c(res[w, 'owner']['total']) + ' for ' + NAME[w])}."])
+    B['three'] = three(cat, qty, shop, L, c)
     body = []
     for s in ORDER:
         r = [s.replace('.ca', '')]
@@ -684,7 +733,7 @@ def blocks(J, cat, qty, printed, shop, res, left, addon, L):
     if not set().union(*(res[w, k]['suppliers'] for w in SETS for k, *_ in CASES)) <= set(ORDER):
         raise Stop('a shop is missing in ORDER')
     body.append(['**Total**'] + [f"**{res[w, k]['total']:,.2f}**" for w in GRIPS for k in ('all', 'cheap')])
-    B['suppliers'] = table(['Shop', 'OLGA Link', 'OLGA Link, cheapest', 'OLGA Rail', 'OLGA Rail, cheapest'], body)
+    B['suppliers'] = table(['Shop'] + [NAME[w] + k for w in GRIPS for k in ('', ', cheapest')], body)
     name = lambda i: f"{PART.get(i, cat[i]['name'])} ({i})"
     B['cheapest'] = '\n'.join(f"- **{NAME[w]}:** " + '; '.join(PART.get(i, cat[i]['name']) for i in res[w, 'cheap']['second']) + '.' for w in GRIPS)
     B['kept'] = table(['Part', 'Why the second shop is not on the list'], [[f"{name(i)}, [{shop_name(cat[i]['second'])}]({cat[i]['second']['link']})", t[0].upper() + t[1:]] for i, t in sorted(KEEP_FIRST.items()) if any(qty[i].values()) and cat[i].get('second')])
@@ -704,27 +753,31 @@ def blocks(J, cat, qty, printed, shop, res, left, addon, L):
     miss = [i for i, d in cat.items() if d['group2'] == 'options' and not any(i in q for _, q in OPTIONS)]
     if miss:
         raise Stop('add these options to OPTIONS in make_bom.py: ' + ', '.join(miss))
-    B['options_cost'] = f"The camera with its screws costs about {c(addon['camera1'])} more, without the printed bracket. The adapter for UR20 and UR30 costs about {c(addon['adapter1'])} more, its disc is a guess."
+    B['options_cost'] = f"The camera with its screws costs about {c(addon['camera1'])} more, without the printed bracket. The adapter for UR20 and UR30 costs about {c(addon['adapter1'])} more, with OLGA Iris {c(addon['adapter_iris'])}, because its metal parts then need a dearer parcel. The price of the disc is a guess."
     extra = lambda g, skip=(): [alone(i, cat, max(qty[i].values()) or 1) for i, d in cat.items() if d['group2'] == g and i not in skip]
     B['drill'] = list_table([dict(name='Buy these only if you cannot borrow them', rows=[alone(i, cat, 1) for i in MAY_HAVE])], False)
     B['if_needed'] = list_table([dict(name='Not in the total', rows=[alone(i, cat, 1) for i, d in cat.items() if d['group2'] == 'tools' and i in AS_NEEDED and i not in MAY_HAVE])], False)
     B['tests'] = list_table([dict(name='On top of the tools', rows=extra('tests'))])
     grams = lambda i: [f'{qty[i][g]} g' for g in GRIPS]
-    B['filament'] = table(['Filament, with 10 % for brims and supports', 'OLGA Link', 'OLGA Rail'], [['PET-CF', *grams('K01')], ['TPU 95A', *grams('K04')]])
+    B['filament'] = table(['Filament, with 10 % for brims and supports'] + [NAME[w] for w in GRIPS], [['PET-CF', *grams('K01')], ['TPU 95A', *grams('K04')]])
     lr = lambda v: '-' if not v else f"{v['left']} of {v['bought']}"
-    B['left'] = table(['Left over', 'OLGA Link', 'OLGA Rail'], [[name(r['id']), lr(r.get('link')), lr(r.get('rail'))] for r in left if r.get('link', {}).get('left') or r.get('rail', {}).get('left')])
+    B['left'] = table(['Left over'] + [NAME[w] for w in GRIPS], [[name(r['id'])] + [lr(r.get(w)) for w in GRIPS] for r in left if any(r.get(w, {}).get('left') for w in GRIPS)])
     N = json.load(open(os.path.join(ROOT, 'dev', 'tools', 'numbers.json'), encoding='utf8'))
     v = lambda k: f"<!--={k}-->{N[k]['value']:.0f}<!--/-->"                      # dev/tools/text_numbers.py keeps the same number up to date
-    force = lambda w: f"{v(w + '.grip_short_low_N')} to {v(w + '.grip_short_high_N')} N for a short time, {v(w + '.grip_always_low_N')} to {v(w + '.grip_always_high_N')} N without a time limit (calculated)"
+    force = lambda w: f"{v(w + '.grip_short_low_N')} to {v(w + '.grip_short_high_N')} N for a short time, {v(w + '.hours_low_N')} to {v(w + '.hours_high_N')} N for hours (calculated)"
+    I = json.load(open(os.path.join(ROOT, 'mechanical', 'iris', 'motion.json'), encoding='utf8'))
     B['compare'] = table(['Gripper', 'Stroke', 'Force', 'Price in C$'], [
         ['**OLGA Link**, parts only', '140 mm', force('link'), f"{L['link']['total']:,.0f}"],
-        ['**OLGA Rail**, parts only', '140 mm', force('rail'), f"{L['rail']['total']:,.0f}"]]
+        ['**OLGA Rail**, parts only', '140 mm', force('rail'), f"{L['rail']['total']:,.0f}"],
+        ['**OLGA Iris**, parts only', f"{I['opening'][1]:.0f} mm", f"{v('iris.hours_low_N')} to {v('iris.hours_high_N')} N from each of three fingers for hours (calculated)", f"{L['iris']['total']:,.0f}"]]
         + [[f"Ready-made gripper {k}", g['stroke'], g['force'], f"{g['price_cad']:,.0f}"] for k, g in zip('ABCDEFGH', J['commercial_grippers'])])
     dont = [(d, o) for d in cat.values() for o in d.get('other') or [] if str(o.get('note') or o.get('description') or '').startswith('DO NOT BUY') or 'NOT advised' in str(o.get('description') or '')]
     why = {'E07': 'maker not stated, and its input limit of 28 V is close to the 24 V supply', 'E32': 'maker not stated or data sheet copied, and this part has to take the whole brake heat', 'E33': 'a fuse resistor, body size not stated, it may not fit the board'}
     B['dont'] = table(['Do not buy', 'For', 'Why'], [[f"[{shop_name(o)} {o.get('part_number') or re.sub('[^0-9]', '', o['link'].split('/')[-1])}]({o['link']})".replace(' ]', ']'), name(d['id']), re.sub('^DO NOT BUY: ', '', o['note']) if o.get('note') else why[d['id']]] for d, o in dont])
     offers = [o for d in cat.values() for k in ('first', 'second') for o in [d.get(k)] if o]
-    B['links'] = f"- **Read on a page:** the price of every line except the metal parts. {len({o['link'] for o in offers})} product pages were read on {READ_ON}, {sum(bool(o.get('checked')) for o in offers)} of the {len(offers)} offers were opened a second time."
+    old, new = ([o for o in offers if ((o.get('date') or '') >= IRIS_READ) == late] for late in (False, True))
+    B['links'] = (f"- **Read on a page:** the price of every line except the metal parts and the wave washer of OLGA Iris (SP35). {len({o['link'] for o in old})} product pages were read on {READ_ON}, {sum(bool(o.get('checked')) for o in old)} of the {len(old)} offers were opened a second time. "
+                  f"The {len({o['link'] for o in new if o['supplier'] != 'JLCCNC'})} pages with parts only for OLGA Iris were read once, on 1 and 2 January 2027.")
     return B
 
 
@@ -748,11 +801,11 @@ def main(check):
     shop = Shop(cad, cat, qty)
     res = solve(shop)
     left = leftovers(shop, res)
-    addon = dict(camera=add_on(shop, CAMERA), adapter=add_on(shop, ADAPTER), camera1=add_on(shop, CAMERA, False), adapter1=add_on(shop, ADAPTER, False))
+    addon = dict(camera=add_on(shop, CAMERA, hands=TWO), adapter=add_on(shop, ADAPTER, hands=TWO), camera1=add_on(shop, CAMERA, False, TWO), adapter1=add_on(shop, ADAPTER, False, TWO), adapter_iris=add_on(shop, ADAPTER, False, ('iris',)))
     L = make_lists(shop, cat, qty, res)
     J = make_json(cad, board, cat, qty, printed, shop, res, left, addon, L)
     B, used = blocks(J, cat, qty, printed, shop, res, left, addon, L), set()
-    out = {'olga.json': json.dumps(J, indent=1, ensure_ascii=False) + '\n', 'olga_link.csv': make_csv('link', J, cat, shop), 'olga_rail.csv': make_csv('rail', J, cat, shop)} | pages(L, cat)
+    out = {'olga.json': json.dumps(J, indent=1, ensure_ascii=False) + '\n', **{f'olga_{g}.csv': make_csv(g, J, cat, shop) for g in GRIPS}} | pages(L, cat)
     out |= {f: fill(read(f), B, used) for f in ('README.md', 'details.md')}
     if set(B) - used:
         raise Stop('README.md and details.md have no place for: ' + ', '.join(sorted(set(B) - used)))
@@ -760,7 +813,7 @@ def main(check):
         print('note:', t)
     print(f"board {board['file']}, revision {board['rev']}")
     for w in SETS:
-        print(f'{NAME[w]:10}', '  '.join(f"{k} C${res[w, k]['total']:.2f}" for k, *_ in CASES))
+        print(f'{NAME[w]:12}', '  '.join(f"{k} C${res[w, k]['total']:.2f}" for k, *_ in CASES))
     print('lists      ' + '  '.join(f"{k} C${v['total']:.2f}" for k, v in L.items()))
     bad = [f for f, t in out.items() if read(f) != t]
     if check:
