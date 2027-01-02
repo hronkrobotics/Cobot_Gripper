@@ -6,7 +6,7 @@ The controller board that sits inside the hand. You need this folder to build a 
 
 ![The OLGA board from above](olga_board/docs/board_top.png)
 
-One small board fits both hands. All parts have legs that go through holes, so you can solder it at home. Every part sits in the same hole on the PCB and on perfboard.
+One small board fits all three hands. All parts have legs that go through holes, so you can solder it at home. Every part sits in the same hole on the PCB and on perfboard.
 
 | I want to | Go to |
 |---|---|
@@ -17,4 +17,4 @@ One small board fits both hands. All parts have legs that go through holes, so y
 
 For people who change the board: `olga_board/design/board.py`, then `make.py` and `check.py` beside it. KiCad files are in `olga_board/kicad`, the wiring is also a [table](olga_board/docs/wiring_table.csv), and there is a [3D model](olga_board/3d/README.md).
 
-`stepper_board` is the [board of the first design](stepper_board/README.md) with a NEMA 17 motor. It does not fit these two hands: it has no CAN port and no brake.
+`stepper_board` is the [board of the first design](stepper_board/README.md) with a NEMA 17 motor. It does not fit these hands: it has no CAN port and no brake.

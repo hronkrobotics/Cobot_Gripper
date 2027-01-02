@@ -1,6 +1,6 @@
 // The gripper: commands in, motion out. Call tick() every millisecond.
 //
-// States: RESET -> ACTIVATING -> READY, plus the automatic release and faults, as in the common 2F register map.
+// States: RESET -> ACTIVATING -> READY, plus the automatic release and faults, as on common two-finger grippers with Modbus RTU.
 // The motor is only on while the fingers move and for a short time after. The self-locking screw keeps the grip.
 #pragma once
 #include "axis.h"

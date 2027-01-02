@@ -1,10 +1,10 @@
-"""Simulated gripper, rail or link. It follows software/registers/README.md: same registers, states, faults and error replies.
+"""Simulated gripper, rail, link or iris. It follows software/registers/README.md: same registers, states, faults and error replies.
 
 In one process:   sim = SimGripper('link', part=60); g = Gripper(RtuBus(sim))     or   g = Gripper('sim:link')
 Over TCP:         cobot-gripper sim link --part 60      then   g = Gripper('socket://127.0.0.1:5020')
 
 It is a test double, not a force model: constant speeds, no peak at the first touch. As in the simulation of software/firmware_ak
-the force grows with 400 N/s after the touch, and the fingers bend 0.05 mm for each N, so a part looks thinner under a high force.
+the force grows with 400 N/s after the touch, and each finger bends 0.05 mm for each N (Iris 0.02), so a part looks thinner under a high force.
 Springs, torque limits, heat and the parking place come from the motion file of the gripper (geometry.drive), like those of the firmware.
 The firmware version it reports is 2.99, so that a program can tell it from a real gripper.
 """
@@ -23,18 +23,17 @@ VERSION = 299
 TICK = 0.005                      # s
 HOME_SPEED = 40.0                 # mm/s of opening
 SPRING_SPEED = 20.0               # mm/s: fingers without motor force, the motor brakes
-CUT_SPEED = {reg.GripperType.RAIL: 115.0, reg.GripperType.LINK: 178.0}      # mm/s of opening: 24 V gone, the brake on the board slows them down. 140 mm in 1.22 s, 130 mm in 0.73 s (dev/tests/expected.json)
+CUT_SPEED = {reg.GripperType.RAIL: 115.0, reg.GripperType.LINK: 178.0, reg.GripperType.IRIS: 113.0}      # mm/s of opening: 24 V gone, the brake on the board slows them down. 140 mm in 1.22 s, 130 mm in 0.73 s (dev/tests/expected.json), 147 mm in 1.30 s (simulated)
 LONG_HOLD = 1800                  # s, as Tuning::longHold in the firmware
 REST = 0.2                        # s until the motor has let go of a parked hand
 SOFT_START = 0.3                  # s
-GENTLE = 3.3                      # mm/s of a finger for each N, if nobody knows the width (firmware_ak/CONTROL.md)
 SLOW_ZONE = 6.0                   # mm before the expected width
 LOST = 1.5                        # mm
 TOO_FAR = 5.0                     # mm past the point where the pads should meet
-GIVE = 0.1                        # mm of opening for each N, both fingers
 TOUCH = 5.0                       # N at the first touch
 RAMP = 400.0                      # N/s
 HOME_FORCE = 15.0                 # N that press the pads together while homing
+CHECK_TO = 100.0                  # mm: homing opens so far to measure friction and springs
 PADS_PLAY = 5.5                   # mm that the pads may meet too early or too late
 NM_PER_AMP = 1.13                 # of the AK45-10 at its output
 HOT, COOL = 85, 65                # C of the driver
@@ -52,17 +51,21 @@ class SimGripper:
     def __init__(self, kind='rail', part=None, homed=True, slave=reg.SLAVE_ID, clock=None):
         self.kind = as_type(kind)          # what it really is
         self.drive = drive(self.kind)
+        self.full, self.closed = float(self.drive.full), self.drive.closed      # mm, fully open and closed on nothing
+        self.give = 2 / self.drive.stiff   # mm of opening for each N: a finger bends, and every finger counts for half of the opening
+        if part is not None and not 0 <= part <= self.full:
+            raise ValueError(f'OLGA {self.kind.name.capitalize()} opens to {self.full:g} mm, a part of {part:g} mm cannot be between its fingers')
         self.hung = False                  # the program of the board hangs: no answer to anything, until the 24 V go off and on
         self.brake_broken = False          # the transistor of the brake lets a current through all the time
         self.part = part                   # width of a part between the pads in mm, None = nothing there
-        self.wall = reg.STROKE             # opening where something stops the opening fingers
+        self.wall = self.full              # opening where something stops the opening fingers
         self.homed_as = self.kind if homed else reg.GripperType.NOT_SET
         self.zero = 0.0                    # true opening where the gripper says 0
         self.volts, self.celsius = 24.0, 35
         self.settings = [reg.VALUES[n].standard for n in reg.SETTINGS_NAMES]
         self.settings[0] = slave
         self.clock = clock or (lambda: time.perf_counter())
-        self.mm = 0.0 if part is None else float(part)      # true opening. The springs have closed it
+        self.mm = self.closed if part is None else float(part)      # true opening. The springs have closed it
         self._t = self.clock()
         self._lock = threading.RLock()
         self._in, self._out = b'', b''
@@ -88,7 +91,7 @@ class SimGripper:
     @property
     def parked(self):
         """Fully open and held by the mechanism. Stays like that without power."""
-        return self.drive.parks and self.mm >= reg.STROKE - 0.01
+        return self.drive.parks and self.mm >= self.full - 0.01
 
     @property
     def newton(self):
@@ -98,7 +101,7 @@ class SimGripper:
     def _power_on(self):
         self.powered, self.hung, self.slave = True, False, self.settings[0]
         self.command = [0] * 3
-        self.goal, self.regrip = (reg.STROKE, float(reg.SPEED_MIN), float(reg.FORCE_MIN), 0.0), False        # mm, mm/s, N, mm
+        self.goal, self.regrip = (self.full, float(reg.SPEED_MIN), float(reg.FORCE_MIN), 0.0), False        # mm, mm/s, N, mm
         self.force = self.wanted = 0.0     # N on the part now and later
         self.state, self.fault, self.detail, self.stop_reason = S.OFF, F.NONE, D.NONE, R.NONE
         self.contact, self.holding, self.lost, self.hot = reg.Contact.MOVING, False, False, False
@@ -122,10 +125,10 @@ class SimGripper:
 
     def _grip(self, force):
         """Where the part, or the other pad, stops closing fingers."""
-        return max(self.part - GIVE * force, 0.0) if self._between() else 0.0
+        return max(self.part - self.give * force, self.closed) if self._between() else self.closed
 
     def _between(self):
-        return self.part is not None and self.mm > self.part - 2 * reg.FORCE_MAX * GIVE
+        return self.part is not None and self.mm > self.part - 2 * reg.FORCE_MAX * self.give
 
     def _advance(self):
         """Everything that happened since the last message."""
@@ -211,11 +214,11 @@ class SimGripper:
                     self.since = self._t
                 elif self._t - self.since >= SOFT_START:
                     self.state, self.known, self.contact = S.READY, True, reg.Contact.ARRIVED
-                    self.holding = self.shown > 1 and self._between()
+                    self.holding = self.shown > self.closed + 1 and self._between()
                     self.stop_reason = R.PART if self.holding else R.NONE
                     self.force = self.wanted = self._springs()
                     if self.parked:
-                        self.goal = (float(reg.STROKE), *self.goal[1:])
+                        self.goal = (self.full, *self.goal[1:])
                     self.regrip = True
                     if reg.rATR.get(self.command[0]):  # these two came together with rACT
                         self._release()
@@ -225,9 +228,9 @@ class SimGripper:
             self._home(dt)
         elif self.state == S.RELEASING:
             opens = reg.rARD.get(self.command[0])
-            if self._slide(min(reg.STROKE, self.wall) if opens else self._grip(self._springs()), HOME_SPEED, dt):
+            if self._slide(min(self.full, self.wall) if opens else self._grip(self._springs()), HOME_SPEED, dt):
                 self.state, self.fault = S.RELEASED, F.RELEASED        # and stays there
-                self.stop_reason = (R.TARGET if self.mm == reg.STROKE else R.BLOCKED_OPENING) if opens else R.PART if self.mm > 1 else R.CLOSED_EMPTY
+                self.stop_reason = (R.TARGET if self.mm == self.full else R.BLOCKED_OPENING) if opens else R.PART if self.mm > self.closed + 1 else R.CLOSED_EMPTY
         elif self._moves():
             self._go(dt)
         elif self.holding and self.mm > self._grip(self.force) + LOST:
@@ -251,40 +254,41 @@ class SimGripper:
 
     def _go(self, dt):
         opening, speed, force, width = self.goal
-        target = opening + self.zero if opening > 0 else 0.0           # 0 = until something stops the fingers
+        target = opening + self.zero if opening > self.closed else self.closed           # 0 = until something stops the fingers
         if target > self.mm:
             if self._slide(min(target, self.wall), 2 * speed, dt):
                 blocked = self.mm < target - 0.05
                 self.contact, self.stop_reason = (reg.Contact.OPENING, R.BLOCKED_OPENING) if blocked else (reg.Contact.ARRIVED, R.TARGET)
             return
         if not width or self.shown <= width + SLOW_ZONE or self.lost:
-            speed = min(speed, max(GENTLE * force, reg.SPEED_MIN))
+            speed = min(speed, max(force / self.drive.peak, reg.SPEED_MIN))       # gentle enough for this force
         stop = min(self._grip(TOUCH), self.mm)
         if self._slide(max(target, stop), 2 * speed, dt):
-            if self._between() and self.mm > target + 0.05 and self.shown > 1:
+            if self._between() and self.mm > target + 0.05 and self.shown > self.closed + 1:
                 self.contact, self.stop_reason, self.holding = reg.Contact.CLOSING, R.PART, True
                 self.force, self.wanted = TOUCH, force
             else:
-                self.contact, self.stop_reason = reg.Contact.ARRIVED, R.CLOSED_EMPTY if opening <= 0 else R.TARGET
-        if self.shown < -TOO_FAR:
+                self.contact, self.stop_reason = reg.Contact.ARRIVED, R.CLOSED_EMPTY if opening <= self.closed else R.TARGET
+        if self.shown < self.closed - TOO_FAR:
             self.fail(F.INTERNAL, D.WRONG_TYPE)
 
     def _home(self, dt):
-        """Pads, open stop, pads, and back to where the hand may wait. The travel of the motor and its springs must fit the type."""
-        end = reg.STROKE if self.drive.parks else min(100.0, self.drive.free_opening())
-        if not self._slide((min(self._grip(HOME_FORCE), self.mm), min(reg.STROKE, self.wall), self._grip(HOME_FORCE), min(end, self.wall))[self.step], HOME_SPEED, dt):
+        """Pads, open stop, pads, half open, and to where the empty hand may wait. The travel of the motor and its springs must fit the type."""
+        end = self.drive.home_end()
+        half = max(end, min(CHECK_TO, self.drive.free_opening()))
+        if not self._slide((min(self._grip(HOME_FORCE), self.mm), min(self.full, self.wall), self._grip(HOME_FORCE), min(half, self.wall), min(end, self.wall))[self.step], HOME_SPEED, dt):
             return
         self.step += 1
         if self.step == 1:
             self.shut = self.mm
         elif self.step == 2:
-            if self.kind != self.homing_as or self.drive.parks and self.mm < reg.STROKE:       # the springs of Link let go only at its real end
+            if self.kind != self.homing_as or self.drive.parks and self.mm < self.full:       # the springs of Link let go only at its real end
                 self.fail(F.ACTIVATION, D.WRONG_TYPE)
-            elif self.mm - self.shut < reg.STROKE - PADS_PLAY:
+            elif self.mm - self.shut < self.full - self.closed - PADS_PLAY:
                 self.fail(F.ACTIVATION, D.PADS_NOT_FOUND)
         elif self.step == 3:
-            self.zero = self.mm                            # a thin part is not noticed
-        elif self.step == 4:
+            self.zero = self.mm - self.closed              # a thin part is not noticed
+        elif self.step == 5:
             self.homed_as, self.state, self.known, self.stop_reason = self.homing_as, S.READY, True, R.TARGET
             self.goal = (self.shown, *self.goal[1:])
 
@@ -304,7 +308,7 @@ class SimGripper:
             return None
         self.holding = False
         here = abs(goal[0] - self.shown) < 0.05
-        self.contact, self.stop_reason = (reg.Contact.ARRIVED, R.TARGET if goal[0] > 0 else R.CLOSED_EMPTY) if here else (reg.Contact.MOVING, R.NONE)
+        self.contact, self.stop_reason = (reg.Contact.ARRIVED, R.TARGET if goal[0] > self.closed else R.CLOSED_EMPTY) if here else (reg.Contact.MOVING, R.NONE)
         return None
 
     def _command_goal(self):
@@ -375,6 +379,8 @@ class SimGripper:
             if self.state != S.READY:
                 raise Refused(NOT_NOW)
             goal = tuple(p.real(v) for p, v in zip(places, values))
+            if max(goal[0], goal[3]) > self.full:
+                raise Refused(BAD_VALUE)
             self._start_move(goal, True, True)
             self.command = reg.command(True, True, reg.count_from_mm(goal[0]), reg.byte_from_speed(goal[1]), reg.byte_from_force(goal[2]))
             return None
@@ -408,7 +414,7 @@ class SimGripper:
         fault = F.HOT if self.hot and self.fault in (F.NONE, F.NOT_ACTIVE, F.WAIT) else self.fault
         shown = min(max(self.shown, 0.0), 150.0)
         amps = self.torque / NM_PER_AMP
-        count = min(max(reg.count_from_mm(shown), reg.COUNT_OPEN), reg.COUNT_CLOSED) if known else 0
+        count = reg.count_from_mm(shown) if known else 0
         flags = reg.HOMING_NEEDED.put(0, self.homed_as == reg.GripperType.NOT_SET) | reg.HOLDING.put(0, self.holding)
         flags |= reg.PART_LOST.put(0, self.lost) | reg.LIMITED.put(0, self.holding and self._reach() < self.wanted - 0.5)
         flags |= reg.PARKED.put(0, ready and self.parked and self.rests) | reg.HEAT_WARNING.put(0, self.warned) | reg.LONG_HOLD.put(0, self.held_long)

@@ -13,7 +13,7 @@
 
 namespace app {
 
-constexpr int FIRMWARE = 10;            // 0 to 99. VERSION register = 100 x regs::MAP_VERSION + this
+constexpr int FIRMWARE = 11;            // 0 to 99. VERSION register = 100 x regs::MAP_VERSION + this
 
 // What the board gives.
 class Platform {
@@ -56,12 +56,20 @@ class App : public RegisterBank {
   struct Look {                         // for the text commands
     ak::Status motor;
     uint32_t frames;
-    float gap, volts, supplyAmps, friction, springs, padsMeet;
+    float gap, volts, supplyAmps, friction, springs, padsMeet, positionRange;
     uint8_t motorId;
     bool silent, fine, damaged;
+    int clockwise;                      // what a clockwise turn of its face does to the angle of the motor: 1 = grows, -1 = falls, 0 = not known
+    float sign;                         // 1 = the angle of the motor grows when the hand opens, -1 = it falls
+    float waitEmpty;                    // mm: no farther open may the empty hand wait, because its springs snap it shut without power. 0 = no such rule
   };
   Look look();
-  regs::Reply trial(bool link);         // first run without springs, see Controller::trial()
+  // Stores that. The motor has just turned, and somebody knows which way, see Console::direction(). Only while the hand is off. Another
+  // direction than before erases the homing.
+  regs::Reply learnDirection(int clockwise);
+  regs::Reply brake();                                     // the springs may close an open hand slowly. Only while it is off
+  static int closesClockwise(regs::GripperType type);      // how the face of the motor turns while this hand closes: 1 = clockwise, -1 = counterclockwise
+  regs::Reply trial(regs::GripperType type);               // first run without springs, see Controller::trial()
   grip::Trial trialResult();
   // What does the motor do when its data line goes silent? See Controller::silence(). Only for a person at the USB port, no register
   // starts it. While a trial turns, or it closes the hand by itself first.

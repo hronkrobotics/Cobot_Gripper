@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from cobot_gripper import gripper_registers as reg
 from cobot_gripper import modbus
-from cobot_gripper.geometry import drive, tip_move
+from cobot_gripper.geometry import KINDS, drive, tip_move
 from cobot_gripper.modbus import crc16, frame, write_frame
 from cobot_gripper.sim import SimGripper
 from ur_gripper import main
@@ -26,7 +26,7 @@ class Program:
         return self.call['gripper_' + name]
 
 
-@pytest.fixture(params=['rail', 'link'])
+@pytest.fixture(params=KINDS)
 def ur(clock, request):
     program = Program(request.param)
     program.connect()
@@ -58,7 +58,17 @@ def test_close_waits_for_the_force(ur):
     ur.open()
     ur.sim.part = 60
     ur.close(0, 80)
-    assert ur.sim.newton == 80
+    assert ur.sim.newton == pytest.approx(most(ur, 80), abs=.5)
+
+
+def most(ur, newton):
+    """Iris cannot press as hard as the other two."""
+    return min(newton, ur.sim.drive.possible_force(ur.sim.mm))
+
+
+def held(ur):
+    """mm that it shows with a part of 60 mm and the usual 30 N: the fingers bend."""
+    return 60 - ur.sim.give * most(ur, 30)
 
 
 def test_connect_sets_the_tool_port(ur):
@@ -67,19 +77,19 @@ def test_connect_sets_the_tool_port(ur):
 
 def test_grip_and_release(ur):
     ur.activate()
-    assert ur.mm() == 0 and ur.is_link() == (ur.sim.kind == 2)
+    assert ur.mm() == pytest.approx(ur.sim.closed, abs=.06) and ur.is_link() == (ur.sim.kind == 2) and ur.type() == ur.sim.kind
     ur.move(100, 50, 40)
     assert ur.sim.mm == pytest.approx(100, abs=.05) and not ur.is_holding()
     ur.sim.part = 60
     ur.close(60)
-    assert ur.is_holding() and ur.mm() == 57 and ur.sim.newton == 30
+    assert ur.is_holding() and ur.mm() == pytest.approx(held(ur), abs=.1) and ur.sim.newton == pytest.approx(most(ur, 30), abs=.5)
     ur.close(0, 85)                                 # more force on the same part
-    assert ur.is_holding() and ur.sim.newton == 85
+    assert ur.is_holding() and ur.sim.newton == pytest.approx(most(ur, 85), abs=.5)
     ur.open()
-    assert not ur.is_holding() and ur.mm() == 140
+    assert not ur.is_holding() and ur.mm() == ur.sim.full
     ur.sim.part = None
     ur.close()
-    assert not ur.is_holding() and ur.mm() == 0
+    assert not ur.is_holding() and ur.mm() == pytest.approx(ur.sim.closed, abs=.06)
     assert ur.robot.syncs > 1000                    # gives time back to the controller
 
 
@@ -91,21 +101,21 @@ def test_part_held_through_a_power_cut(ur, clock):
     ur.sim.power(False)
     ur.sim.power(True)
     ur.activate()
-    assert ur.is_holding() and ur.mm() == pytest.approx(60 - .1 * ur.sim.drive.spring(60), abs=.06)
+    assert ur.is_holding() and ur.mm() == pytest.approx(60 - ur.sim.give * ur.sim.drive.spring(60), abs=.06)
 
 
 def test_park(ur, clock):
     ur.activate()
     ur.move(130)
     link = ur.sim.kind == 2
-    assert ur.park() == link and ur.mm() == (140 if link else drive('rail').wait)
+    assert ur.park() == link and ur.mm() == (140 if link else min(130, ur.sim.drive.wait))
     ur.sim.power(False)
     clock[0] += 5
     ur.sim.power(True)
-    assert ur.sim.mm == (140 if link else 0)
+    assert ur.sim.mm == (140 if link else ur.sim.closed)
     ur.activate()
-    ur.move(30)
-    assert ur.park() == link and ur.mm() == (140 if link else 30)    # a rail gripper that is less open stays where it is
+    ur.move(10)
+    assert ur.park() == link and ur.mm() == (140 if link else 10)    # the others stay where they are if they are less open
     ur.open(100)
     ur.sim.part = 60
     ur.close()
@@ -157,8 +167,8 @@ def test_a_break_ends_a_move(ur, clock):
 
 def test_limits(ur):
     ur.activate()
-    for bad in ((141,), (50, 5), (50, 60, 101), (50, 60, 30, -1)):
-        with pytest.raises(Halt, match='0 to 140 mm'):
+    for bad in ((ur.sim.full + 1,), (50, 5), (50, 60, 101), (50, 60, 30, -1)):
+        with pytest.raises(Halt, match=f'0 to {ur.sim.full:g} mm'):
             ur.move(*bad)
 
 
@@ -213,7 +223,7 @@ def test_damaged_replies_are_asked_again(ur):
         data = read(n)
         return bytes([data[0], data[1] ^ 1]) + data[2:] if len(data) > 1 and bad and bad.pop() else data
     ur.sim.read = noisy
-    assert ur.mm() == 0 and not bad
+    assert ur.mm() == pytest.approx(ur.sim.closed, abs=.06) and not bad
 
 
 def test_rest_of_a_damaged_reply_is_dropped(ur, clock):
@@ -236,7 +246,7 @@ def test_rest_of_a_damaged_reply_is_dropped(ur, clock):
             return bytes([data[0] ^ 64]) + data[1:] if damage and damage.pop() else data
     ur.robot.connect = lambda host, port: Port()
     ur.robot.link = Port()
-    assert ur.mm() == 0 and not damage
+    assert ur.mm() == pytest.approx(ur.sim.closed, abs=.06) and not damage
 
 
 SILENT = 'No reply from the gripper board.*24 V were switched off.*HANDS AWAY.*only the springs hold it'
@@ -387,7 +397,7 @@ def test_late_answers(ur, clock):
     delays = [.35, .35, .35]
     line = on_line(ur, clock, delay=lambda: delays.pop() if delays else .002)
     for _ in range(3):
-        assert ur.is_holding() and ur.mm() == 57 and not ur.is_limited()
+        assert ur.is_holding() and ur.mm() == pytest.approx(held(ur), abs=.1) and ur.is_limited() == (ur.sim.kind == 3)      # Iris cannot press with 30 N there
     assert ur.robot.setup == [] and line.bytes == [] and not delays
 
 
@@ -395,7 +405,7 @@ def test_a_burst_of_garbage(ur, clock):
     grips(ur)
     line = on_line(ur, clock)
     line.bytes = [(clock[0] + i * .0001, 0x55 + i % 3) for i in range(60)]
-    assert ur.is_holding() and ur.mm() == 57 and ur.robot.setup == []
+    assert ur.is_holding() and ur.mm() == pytest.approx(held(ur), abs=.1) and ur.robot.setup == []
 
 
 @pytest.mark.parametrize('noise', [.0001, .0005, .005, .019, .059])
@@ -468,8 +478,8 @@ def test_python_example(capsys, monkeypatch):
     real = modbus.open_port
     monkeypatch.setattr(modbus, 'open_port', lambda port, baud, _: real(port, baud, 10))
     monkeypatch.setattr(reg, 'VALUES', reg.VALUES | {'SET_SILENCE': reg.SET_SILENCE._replace(standard=0)})
-    for kind in ('rail', 'link'):
+    for kind in KINDS:
         assert main(['--fake', kind]) == 0
         out = capsys.readouterr().out
-        assert 'holding a part, about 58 mm wide' in out and ('stays open' if kind == 'link' else 'cannot park') in out and 'type: ' + kind in out
+        assert f'holding a part, about {59 if kind == "iris" else 58} mm wide' in out and ('stays open' if kind == 'link' else 'cannot park') in out and 'type: ' + kind in out
     assert main(['socket://127.0.0.1:1']) == 1

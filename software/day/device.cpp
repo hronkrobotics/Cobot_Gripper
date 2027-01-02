@@ -23,8 +23,8 @@ struct Device {
   bool on = true;
   int bootMs = 300, motorBootMs = 300;                     // from 24 V until they talk, assumed
   uint32_t sentAtBoot = 0;
-  Device(bool link, double part, double opening) : rig(world(link, part), opening) { power(true); }
-  static sim::World world(bool link, double part) { sim::World w = worldOf(link); w.part = part; return w; }
+  Device(int kind, double part, double opening) : rig(world(kind, part), opening) { power(true); }               // kind: 0 rail, 1 link, 2 iris
+  static sim::World world(int kind, double part) { sim::World w = kind == 2 ? sim::irisWorld() : worldOf(kind == 1); w.part = part; return w; }
 
   void power(bool now) {
     on = now;
@@ -75,7 +75,7 @@ struct Device {
 #else
 #define API extern "C"
 #endif
-API Device* device_new(int link, double part, double opening) { return new Device(link, part, opening); }
+API Device* device_new(int kind, double part, double opening) { return new Device(kind, part, opening); }
 API void device_free(Device* d) { delete d; }
 API void device_run(Device* d, int ms) { while (ms-- > 0) d->step(); }
 API void device_send(Device* d, int port, const uint8_t* bytes, int n) {

@@ -86,10 +86,17 @@ class Rig : public app::CanBus {
   bool pressed = false, light = false;
   float brakeWatts = 0;
   bool needsCommand = true;                    // the ESP32-S3 does, the ESP32-C3 does not
-  explicit Rig(const sim::World& w = {}, double opening = 1, double zero = 0.7) : m(w, opening, zero) { m.w.steps = 20; reset(); }
+  // It knows already which way its motor turns, as after the command "direction"
+  explicit Rig(const sim::World& w = {}, double opening = 1, double zero = 0.7) : m(w, opening, zero) {
+    m.w.steps = 20;
+    reset();
+    app().learnDirection(w.clockwise);
+    board.saves = 0;
+  }
   app::App& app() { return brain->app; }
   Screen& screen() { return brain->screen; }
   void reset() { brain = std::make_unique<Brain>(board, brakeWatts, needsCommand); }
+  void forgetAll() { board.flash.clear(); reset(); }                                       // a new board
 
   void step() {
     m.before();
@@ -141,6 +148,11 @@ class Rig : public app::CanBus {
   int move(double mm, int speed, double force, double width = 0) {
     return write(1100, {static_cast<uint16_t>(mm * 10), static_cast<uint16_t>(speed), static_cast<uint16_t>(force * 10), static_cast<uint16_t>(width * 10)});
   }
+  // A part between the fingers. A hand that stands too far closed opens first, as a robot has to do it.
+  void put(double width) {
+    if (m.opening() < width + 3) { move(std::fmin(width + 20, m.g().gearing.maxOpening()), 125, 60); wait(); }
+    m.w.part = width;
+  }
   void wait(int limit = 100) { for (int i = 0; i < limit && bits(regs::gGTO) == 1 && bits(regs::gOBJ) == 0; i++) busy(100); busy(500); }
   void type(const char* text) { for (const char* p = text; *p; p++) brain->console.receive(static_cast<uint8_t>(*p)); brain->console.receive('\n'); }
 
@@ -150,4 +162,4 @@ class Rig : public app::CanBus {
   void send(const ak::Frame& f) override { m.command(f); }
 };
 
-inline sim::World worldOf(bool link) { return link ? sim::linkWorld() : sim::World{}; }
+inline sim::World worldOf(int link) { return link == 2 ? sim::irisWorld() : link ? sim::linkWorld() : sim::World{}; }

@@ -10,7 +10,12 @@ using regs::Reply;
 namespace {
 
 constexpr uint32_t RTU_GAP = 50, ANSWER_TIME = 20000, LISTEN = 500, LOOK = 20, LAST_WORDS = 300;              // ms
+constexpr uint32_t TURN_TIME = 30000, TURN_STILL = 600, TURN_GAVE_UP = 3000;                                   // ms: for the whole turn, at its end, after too little
+constexpr float DEG = 57.29578f;
+constexpr float TURN_ENOUGH = 45.0f / DEG, TURN_BACK = 15.0f / DEG, TURN_NONE = 3.0f / DEG, TURN_STEP = 1.0f / DEG;       // rad
 constexpr uint16_t ON = regs::rACT.mask();
+constexpr const char* NO_MOTOR = "nothing from the motor. Check its plug (24 V and data together), the 24 V and the periodic feedback in its PC tool";
+constexpr const char* NO_DIRECTION = "error: the board does not know yet which way its motor turns. Type direction first";
 
 bool isFunction(uint8_t b) { return b == 3 || b == 4 || b == 6 || b == 16 || b == 23; }
 
@@ -33,19 +38,29 @@ constexpr Entry COMMANDS[] = {
     {"status", "what the gripper does and measures"},
     {"listen", "shows what the motor says. Sends nothing. Any other line ends it"},
     {"motor setup", "once for a new motor: switches its fine angle on. Asks twice, writes to the motor's flash"},
+    {"direction", "once for a new motor: you turn it by hand, and the board learns which way its angle counts"},
+    {"direction <hand>", "the same in a finished hand, rail, link or iris: its springs turn the motor while they close it"},
     {"type", "which gripper this is. Homing sets it"},
-    {"home rail", "or home link: learns both ends. THE FINGERS MOVE. Nothing may be between them"},
-    {"trial rail", "or trial link: first run of a new hand WITHOUT springs. Once to each end, very gently"},
+    {"home <hand>", "rail, link or iris: learns both ends. THE FINGERS MOVE. Nothing may be between them"},
+    {"trial <hand>", "rail, link or iris: first run of a new hand WITHOUT springs. Once to each end, very gently"},
     {"silent <ms>", "a test: no command to the motor for 200 to 3000 ms. During a trial, or on foam. Says what the motor did"},
     {"on", "activate. Does not move the fingers"},
     {"off", "motor off, clears faults. The springs close the fingers slowly"},
-    {"goto <mm> [mm/s] [N]", "move to this opening, 0 to 140. Standard 30 mm/s and 30 N"},
+    {"goto <mm> [mm/s] [N]", "move to this opening, 0 to 140, iris to 150. Standard 30 mm/s and 30 N"},
     {"grip <N> [mm/s] [mm]", "close until something stops the fingers. The last number is the width of the part, if known"},
     {"stop", "stop and stand. A grip stays a grip"},
     {"log <ms>", "prints a CSV line every so many ms, 0 = off"},
     {"set [name value]", "shows or changes the four settings. Only while it is off"},
     {"flash", "before an upload of new firmware. Only while it is off and the hand is closed and empty, or parked"},
 };
+
+// rail, link, iris. NOT_SET = no such word
+regs::GripperType handOf(const char* word) {
+  constexpr struct { const char* name; regs::GripperType type; } HANDS[] = {{"rail", regs::GripperType::RAIL}, {"link", regs::GripperType::LINK}, {"iris", regs::GripperType::IRIS}};
+  for (const auto& h : HANDS)
+    if (word != nullptr && strcmp(word, h.name) == 0) return h.type;
+  return regs::GripperType::NOT_SET;
+}
 
 constexpr const char* SETTING_NAMES[] = {"id", "silence", "current", "scale"};
 constexpr const char* SETTING_HELP[] = {"Modbus id on RS485, used after the next power on", "ms without a Modbus message until it stops, 0 = never",
@@ -96,7 +111,7 @@ void Console::receive(uint8_t byte) {
     uint8_t reply[RTU_MAX];
     if (need > 0 && crc16(in_, n_) == 0) {
       logEvery_ = 0;                          // no text between the replies
-      talk_ = listen_ = false;
+      talk_ = listen_ = turn_.on = false;
       questions_ = 0;
       port_.send(reply, answer(in_, app_, reply));
     }
@@ -115,7 +130,9 @@ void Console::tick(uint32_t now) {
   if (flashAt_ != 0 && static_cast<int32_t>(now - flashAt_) >= 0) restart();
   if (listen_ && now - listenAt_ >= LISTEN) listenLine();
   if (logEvery_ > 0 && now - logAt_ >= logEvery_) logLine();
-  if (now - lookAt_ >= LOOK) report();
+  if (now - lookAt_ < LOOK) return;
+  report();
+  if (turn_.on) watchTurn();
 }
 
 // Tells a person what happened. Quiet while a program talks Modbus on this port.
@@ -145,7 +162,7 @@ void Console::report() {
     port_.print(Line(mark).s("ready, ").s(regs::text(static_cast<regs::GripperType>(from(s, regs::GRIPPER_TYPE.address)))).str());
   if (const grip::Trial t = app_.trialResult(); t.count != trials_) {
     trials_ = t.count;
-    const float turned = t.turn * 57.29578f, drawn = t.drawn * 57.29578f;
+    const float turned = t.turn * DEG, drawn = t.drawn * DEG;
     port_.print(Line(mark).s("turned ").f(turned, 0).s(" deg from end to end, the drawing says ").f(drawn, 0).str());
     port_.print(Line(mark).s("tightest place: ").f(t.closing, 2).s(" N m closing, ").f(t.opening, 2).s(" N m opening").str());
     port_.print(Line(mark).s(std::fabs(turned - drawn) < 8.0f ? "good, it runs over the whole way. The motor is off" : turned < drawn
@@ -168,11 +185,70 @@ void Console::listenLine() {
   const float rate = static_cast<float>(k.frames - frames_) * 1000.0f / static_cast<float>(now_ - listenAt_);
   listenAt_ = now_;
   frames_ = k.frames;
-  if (k.silent) return port_.print("nothing from the motor. Check its plug (24 V and data together), the 24 V and the periodic feedback in its PC tool");
+  if (k.silent) return port_.print(NO_MOTOR);
   Line l("motor id ");
-  l.n(k.motorId).s(": ").f(k.motor.position * 57.29578f, 2).s(k.fine ? " deg (fine), " : " deg (coarse), ").f(k.motor.speed, 2).s(" rad/s, ");
+  l.n(k.motorId).s(": ").f(k.motor.position * DEG, 2).s(k.fine ? " deg (fine), " : " deg (coarse), ").f(k.motor.speed, 2).s(" rad/s, ");
   l.f(k.motor.amps, 2).s(" A, ").f(k.motor.boardCelsius, 0).s(" C, fault ").s(ak::faultText(k.motor.fault)).s(", ").f(rate, 0).s(" messages/s");
   port_.print(l.str());
+}
+
+// ---- which way the angle of the motor counts -----------------------------------------------------------------------
+// A new motor: nobody knows if its angle grows or falls when its face turns clockwise. So a person turns it clockwise, the motor itself is off.
+// In a finished hand nobody can reach its face. There the springs close the hand, and it is known which way that turns the motor.
+void Console::direction(const char* hand) {
+  const regs::GripperType type = handOf(hand);
+  if (hand != nullptr && type == regs::GripperType::NOT_SET)
+    return port_.print("error: direction alone, or for a finished hand direction rail, direction link or direction iris");
+  const App::Look k = app_.look();
+  if ((app_.get(regs::ACTION) & ON) || app_.get(regs::STATE.address) != static_cast<uint16_t>(regs::State::OFF)) return port_.print("error: type off first");
+  if (k.silent) return port_.print(Line("error: ").s(NO_MOTOR).str());
+  if (hand != nullptr && app_.brake() != Reply::OK) return port_.print("error: type off first");
+  turn_ = Turn{};
+  turn_.on = true;
+  turn_.hand = type;
+  turn_.from = turn_.stillSince = now_;
+  turn_.last = turn_.low = turn_.high = k.motor.position;
+  port_.print(hand != nullptr ? "Pull the block out by its far end and keep your hands away. The springs close the fingers slowly. You have 30 s"
+                              : "Turn the metal disc of the motor CLOCKWISE by hand, about a quarter turn, as you look at its face. You have 30 s");
+}
+
+void Console::endTurn(const char* text) {
+  turn_.on = false;
+  port_.print(text);
+}
+
+void Console::watchTurn() {
+  const App::Look k = app_.look();
+  if (k.silent) return endTurn(Line("error: ").s(NO_MOTOR).str());
+  if (app_.get(regs::STATE.address) != static_cast<uint16_t>(regs::State::OFF)) return endTurn("error: somebody has switched the hand on. Nothing was stored. Type off, then direction");
+  const float now = k.motor.position;
+  if (std::fabs(now - turn_.last) > TURN_STEP) {
+    turn_.last = now;
+    turn_.stillSince = now_;
+  }
+  turn_.low = std::fmin(turn_.low, now);
+  turn_.high = std::fmax(turn_.high, now);
+  turn_.up = std::fmax(turn_.up, now - turn_.low);
+  turn_.down = std::fmax(turn_.down, turn_.high - now);
+  const float way = std::fmax(turn_.up, turn_.down), back = std::fmin(turn_.up, turn_.down);
+  const uint32_t still = now_ - turn_.stillSince;
+  if (now_ - turn_.from < TURN_TIME && (way < TURN_NONE || still < (way < TURN_ENOUGH ? TURN_GAVE_UP : TURN_STILL))) return;       // not done yet
+  const bool hand = turn_.hand != regs::GripperType::NOT_SET;
+  if (way < TURN_NONE)
+    return endTurn(hand ? "error: the fingers did not move. Nothing was stored. Put a block of 50 to 80 mm between them, then type it again"
+                        : "error: the disc did not turn. Nothing was stored. Type direction to try again");
+  if (back > TURN_BACK)
+    return endTurn(hand ? "error: the fingers moved both ways. Nothing was stored. Put the block in, then type it again"
+                        : "error: the disc turned both ways. Nothing was stored. Type direction, then turn it clockwise only");
+  if (way < TURN_ENOUGH)
+    return endTurn(Line(hand ? "error: the motor turned only " : "error: the disc turned only ").f(way * DEG, 0)
+                       .s(hand ? " deg. Nothing was stored. Take a block of 50 to 80 mm, then type it again" : " deg. Nothing was stored. Type direction, then turn it about 90 deg").str());
+  const int grew = turn_.up > turn_.down ? 1 : -1, clockwise = hand ? grew * App::closesClockwise(turn_.hand) : grew;
+  const bool known = k.clockwise != 0, same = k.clockwise == clockwise, homed = app_.get(regs::GRIPPER_TYPE.address) != 0;
+  if (app_.learnDirection(clockwise) != Reply::OK) return endTurn("error: the flash of the board did not take it. Type direction again");
+  endTurn(Line(same ? "ok, the same as before: " : "ok, stored: ").s("clockwise, the angle of this motor ").s(clockwise > 0 ? "grows" : "falls").s(same ? "" : ". Once for each motor is enough").str());
+  if (known && !same)
+    port_.print(homed ? "It was the other way round before, so the old homing is gone. Home the hand again" : "It was the other way round before. Do it once more, to be sure");
 }
 
 void Console::logLine() {
@@ -183,8 +259,8 @@ void Console::logLine() {
   Line l;
   l.n(static_cast<long>(now_)).s(",").n(from(s, regs::STATE.address)).s(",");
   if (from(s, regs::OPENING.address) != regs::NOT_KNOWN) l.f(real(s, regs::OPENING), 1);
-  l.s(",").n(static_cast<int16_t>(from(s, regs::SPEED.address))).s(",").f(real(s, regs::FORCE), 1).s(",").f(k.motor.position, 4).s(",");
-  l.f(k.motor.speed, 3).s(",").f(k.motor.amps, 2).s(",").f(k.supplyAmps, 2).s(",").f(k.volts, 1).s(",").f(k.motor.boardCelsius, 0);
+  l.s(",").n(static_cast<int16_t>(from(s, regs::SPEED.address))).s(",").f(real(s, regs::FORCE), 1).s(",").f(k.sign * k.motor.position, 4).s(",");   // plus = opens the hand
+  l.f(k.sign * k.motor.speed, 3).s(",").f(k.sign * k.motor.amps, 2).s(",").f(k.supplyAmps, 2).s(",").f(k.volts, 1).s(",").f(k.motor.boardCelsius, 0);
   port_.print(l.str());
 }
 
@@ -211,6 +287,7 @@ void Console::status() {
   const auto flag = [&s](const regs::Bits& b) { return b.get(from(s, regs::FLAGS)) != 0; };
   const auto line = [this](const char* name) { return Line("  ").s(name).pad(12); };
   port_.print(line("type").s(regs::text(static_cast<regs::GripperType>(from(s, regs::GRIPPER_TYPE.address)))).str());
+  port_.print(line("direction").s(k.clockwise == 0 ? "not known yet, type direction" : k.clockwise > 0 ? "clockwise, the angle of the motor grows" : "clockwise, the angle of the motor falls").str());
   Line a = line("state");
   a.s(regs::text(static_cast<regs::State>(from(s, regs::STATE.address)))).s(flag(regs::HOMING_NEEDED) ? ", needs homing" : "");
   a.s(flag(regs::HOLDING) ? ", holds a part" : "").s(flag(regs::PARKED) ? ", parked: stays open without power" : "");
@@ -226,6 +303,7 @@ void Console::status() {
   Line h = line("heat");
   h.n(spare(regs::HEAT_USED)).s(" % used").s(flag(regs::HEAT_WARNING) ? ", a strong grip gets weaker" : "").s(flag(regs::LONG_HOLD) ? ", too much force for hours, hold softer" : "");
   if (spare(regs::WAIT_OPENING) != regs::NOT_KNOWN) h.s(", may stand for ever up to ").f(regs::WAIT_OPENING.real(spare(regs::WAIT_OPENING)), 0).s(" mm");
+  if (k.waitEmpty > 0) h.s(", empty only up to ").f(k.waitEmpty, 0).s(" mm");
   port_.print(h.str());
   if (spare(regs::POSSIBLE_FORCE) != regs::NOT_KNOWN)
     port_.print(line("can grip").s("with about ").f(regs::POSSIBLE_FORCE.real(spare(regs::POSSIBLE_FORCE)), 0).s(" N at this opening").str());
@@ -237,12 +315,12 @@ void Console::status() {
   port_.print(c.str());
   Line d = line("motor");
   if (k.silent) d.s("silent");
-  else d.s("id ").n(k.motorId).s(", ").f(k.motor.amps, 2).s(" A, driver ").f(k.motor.boardCelsius, 0).s(" C, a message every ").f(k.gap, 1).s(" ms");
+  else d.s("id ").n(k.motorId).s(", ").f(k.sign * k.motor.amps, 2).s(" A, driver ").f(k.motor.boardCelsius, 0).s(" C, a message every ").f(k.gap, 1).s(" ms");
   port_.print(d.str());
   port_.print(line("supply").f(k.volts, 1).s(" V, about ").f(k.supplyAmps, 2).s(" A (calculated), brake ").f(regs::BRAKE_CURRENT.real(spare(regs::BRAKE_CURRENT)), 2).s(" A").str());
   if (!flag(regs::HOMING_NEEDED))
-    port_.print(line("homing").s("friction ").f(k.friction, 3).s(" N m, springs ").f(k.springs, 2).s(" x drawing, pads meet at ").f(k.padsMeet, 2).s(" mm").str());
-  if (k.damaged) port_.print("  the flash held a damaged record. Look at set, and home again");
+    port_.print(line("homing").s("friction ").f(k.friction, 3).s(" N m, springs ").f(k.springs, 2).s(" x drawing, pads meet at ").f(k.padsMeet, 2).s(" mm, position range ").f(k.positionRange, 2).s(" rad").str());
+  if (k.damaged) port_.print("  the flash held a damaged record. Look at set and at direction, and home again");
 }
 
 void Console::set(const char* name, const char* value) {
@@ -295,7 +373,7 @@ void Console::silent(const char* ms) {
 
 void Console::silentResult(const grip::Silence& q, const char* mark) {
   using grip::Alone;
-  if (q.ms == 0) return port_.print(Line(mark).s("silent: cancelled, it says nothing about the motor").str());
+  if (q.ms == 0) return port_.print(Line(mark).s("silent: canceled, it says nothing about the motor").str());
   const bool trial = q.motor == Alone::GOES_ON || q.motor == Alone::STOPPED;
   Line l(mark);
   l.s("silent for ").n(q.ms).s(" ms: ");
@@ -346,6 +424,7 @@ void Console::run(char* line) {
   if (words == 0) return;
   talk_ = true;
   listen_ = false;
+  if (turn_.on) endTurn("direction: canceled, nothing was stored");
   const auto is = [&word](const char* name) { return strcmp(word[0], name) == 0; };
   const auto second = [&word](const char* name) { return word[1] != nullptr && strcmp(word[1], name) == 0; };
 
@@ -363,6 +442,7 @@ void Console::run(char* line) {
   if (is("silent")) return silent(word[1]);
   if (is("flash")) return flash(false);
   if (is("motor") && second("setup")) return motorSetup(false);
+  if (is("direction")) return direction(word[1]);
   if (is("help") || is("?")) return help();
   if (is("version")) return version();
   if (is("status")) return status();
@@ -382,15 +462,19 @@ void Console::run(char* line) {
   }
   if (is("type"))
     return port_.print(Line("type: ").s(regs::text(static_cast<regs::GripperType>(app_.get(regs::GRIPPER_TYPE.address))))
-                           .s(". It can only be set by homing: home rail or home link").str());
+                           .s(". It can only be set by homing: home rail, home link or home iris").str());
   if (is("home")) {
-    if (!second("rail") && !second("link")) return port_.print("error: home rail (jaws on rails) or home link (arms)");
-    const Reply r = app_.byHand(regs::HOME.start, {static_cast<uint16_t>(regs::HOME_KEY.standard), static_cast<uint16_t>(second("rail") ? 1 : 2)});
+    const regs::GripperType hand = handOf(word[1]);
+    if (hand == regs::GripperType::NOT_SET) return port_.print("error: home rail (jaws on rails), home link (arms) or home iris (three fingers)");
+    if (app_.look().clockwise == 0) return port_.print(NO_DIRECTION);
+    const Reply r = app_.byHand(regs::HOME.start, {static_cast<uint16_t>(regs::HOME_KEY.standard), static_cast<uint16_t>(hand)});
     return port_.print(r == Reply::OK ? "ok, the fingers close, open slowly, close until the pads meet, and open again. off cancels it" : "error: type off first");
   }
   if (is("trial")) {
-    if (!second("rail") && !second("link")) return port_.print("error: trial rail or trial link, only without the springs");
-    const Reply r = app_.trial(second("link"));
+    const regs::GripperType hand = handOf(word[1]);
+    if (hand == regs::GripperType::NOT_SET) return port_.print("error: trial rail, trial link or trial iris, only without the springs");
+    if (app_.look().clockwise == 0) return port_.print(NO_DIRECTION);
+    const Reply r = app_.trial(hand);
     return port_.print(r == Reply::OK ? "ok, it closes, then it opens, with at most 0.3 N m. Springs must not be in yet. off cancels it" : "error: type off first");
   }
   const auto state = static_cast<regs::State>(app_.get(regs::STATE.address));
@@ -399,16 +483,17 @@ void Console::run(char* line) {
     return reply(app_.byHand(regs::ACTION, {ON}));
   }
   if (is("off")) return reply(app_.byHand(regs::ACTION, {0}));
-  if (is("stop")) return reply(app_.byHand(regs::ACTION, {state == regs::State::READY ? ON : uint16_t{0}}));             // a homing is cancelled
+  if (is("stop")) return reply(app_.byHand(regs::ACTION, {state == regs::State::READY ? ON : uint16_t{0}}));             // a homing is canceled
   if (is("goto") || is("grip")) {
     const bool grip = is("grip");
     float x[3] = {0.0f, 30.0f, grip ? 0.0f : 30.0f};
     for (int i = 0; i < 3; i++)
       if ((i == 0 || word[i + 1] != nullptr) && !number(word[i + 1], x[i])) return port_.print("error: a number is missing or wrong, type help");
     const float opening = grip ? 0.0f : x[0], force = grip ? x[0] : x[2], width = grip ? x[2] : 0.0f;
-    if (!(opening >= 0.0f && opening <= regs::STROKE && x[1] >= regs::SPEED_MIN && x[1] <= regs::SPEED_MAX && force >= regs::FORCE_MIN &&
-          force <= regs::FORCE_MAX && width >= 0.0f && width <= regs::STROKE))
-      return port_.print("error: 0 to 140 mm, 10 to 125 mm/s, 5 to 100 N");
+    const float widest = regs::strokeOf(static_cast<regs::GripperType>(app_.get(regs::GRIPPER_TYPE.address)));
+    if (!(opening >= 0.0f && opening <= widest && x[1] >= regs::SPEED_MIN && x[1] <= regs::SPEED_MAX && force >= regs::FORCE_MIN &&
+          force <= regs::FORCE_MAX && width >= 0.0f && width <= widest))
+      return port_.print(Line("error: 0 to ").f(widest, 0).s(" mm, 10 to 125 mm/s, 5 to 100 N").str());
     seen_[regs::STOP_REASON.address - regs::STATUS.start] = 0;                 // so that the end of this move is reported
     return reply(app_.byHand(regs::MOVE.start, {regs::MOVE_OPENING.pack(opening), regs::MOVE_SPEED.pack(x[1]), regs::MOVE_FORCE.pack(force),
                                                 regs::MOVE_PART_WIDTH.pack(width)}));

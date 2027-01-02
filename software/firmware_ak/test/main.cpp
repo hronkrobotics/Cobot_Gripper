@@ -4,6 +4,7 @@
 #include <cstring>
 
 #include "check.h"
+#include "plant.h"
 
 static int failures = 0;
 
@@ -29,9 +30,10 @@ int main(int argc, char** argv) {
   int bad = 0, count = 0;
   for (const TestCase& t : allTests()) {
     if (std::strstr(t.name, filter) == nullptr) continue;
-    failures = 0;
+    failures = sim::Machine::impossible = 0;
     const auto start = std::chrono::steady_clock::now();
     t.run();
+    if (sim::Machine::impossible > 0) { note("%d times a part or a wall came where the fingers were already. See put()", sim::Machine::impossible); failures++; }
     const double took = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
     printf("%s %s, %.1f s\n", failures != 0 ? "FAIL" : "PASS", t.name, took);
     fflush(stdout);

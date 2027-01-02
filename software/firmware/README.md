@@ -2,7 +2,7 @@
 
 # Gripper firmware
 
-For a XIAO ESP32-S3 or ESP32-C3. It finds both ends of the travel by itself, follows the screw with a magnetic encoder, estimates the grip force from the motor load, and answers Modbus RTU over RS485 and USB with the same registers as the common 2F grippers.
+For a XIAO ESP32-S3 or ESP32-C3. It finds both ends of the travel by itself, follows the screw with a magnetic encoder, estimates the grip force from the motor load, and answers Modbus RTU over RS485 and USB with the same first registers as common two-finger grippers with Modbus RTU.
 
 This is for the first design: a NEMA 17 stepper, a Tr8x2 screw and a rack that turns two sector gears. The grippers with an AK45-10 motor use [firmware_ak](../firmware_ak).
 

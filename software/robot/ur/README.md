@@ -47,13 +47,13 @@ The first run is with nothing between the fingers: they open and close. After th
     gripper_activate()
 
     # Robot Program
-    gripper_open(100)
+    gripper_open(70)            # 10 mm wider than the part
     # ... move to the part
     gripper_close(60, 20)       # part about 60 mm wide, 20 N. Width not known: gripper_close()
     if gripper_is_holding():
       # ... carry it away
     end
-    gripper_open(100)
+    gripper_open(70)
     gripper_park()              # hand empty, before a long break or switching off
 
 All functions are listed on top of the file. Order of the values: `gripper_move(mm, speed, force, width)`, `gripper_close(width, force, speed)`. Every function waits until the fingers stop.
@@ -113,28 +113,29 @@ No RS485 in the wrist. Take 24 V and GND from pins 5 and 8 (tool voltage 24 V in
 Z of the tool center depends on the opening for OLGA Link: take the width of your part.
 
 <!-- numbers, written by make_geometry.py in software/host, do not edit -->
-| Enter | Rail, 62 mm fingers | Rail, 80 mm fingers | Rail, soft fingers | Link, 62 mm fingers | Link, 80 mm fingers | Link, soft fingers |
-|---|---|---|---|---|---|---|
-| Mass, kg | 1.40 | 1.43 | 1.37 | 1.29 | 1.32 | 1.26 |
-| Center of mass X, mm | 0 | 0 | 0 | 0 | 0 | 0 |
-| Center of mass Y, mm | 0 | 0 | 0 | -1 | -1 | -1 |
-| Center of mass Z, mm | 71 | 73 | 70 | 84 | 87 | 81 |
-| Tool center X, Y, mm | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
-| Tool center Rx, Ry, Rz | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+| Enter | Rail, 62 mm fingers | Rail, 80 mm fingers | Rail, soft fingers | Link, 62 mm fingers | Link, 80 mm fingers | Link, soft fingers | Iris, its own fingers |
+|---|---|---|---|---|---|---|---|
+| Mass, kg | 1.40 | 1.43 | 1.37 | 1.29 | 1.32 | 1.26 | 1.50 |
+| Center of mass X, mm | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Center of mass Y, mm | 0 | 0 | 0 | -1 | -1 | -1 | 0 |
+| Center of mass Z, mm | 71 | 73 | 70 | 84 | 87 | 81 | 75 |
+| Tool center X, Y, mm | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| Tool center Rx, Ry, Rz | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
 
-| Opening, mm | 0 | 20 | 40 | 60 | 80 | 100 | 120 | 140 |
-|---|---|---|---|---|---|---|---|---|
-| Tool center Z, rail, 62 mm fingers, mm | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 |
-| Tool center Z, rail, 80 mm fingers, mm | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 |
-| Tool center Z, link, 62 mm fingers, mm | 230.8 | 232.3 | 232.4 | 231.3 | 228.8 | 224.9 | 219.1 | 211.1 |
-| Tool center Z, link, 80 mm fingers, mm | 248.8 | 250.3 | 250.4 | 249.3 | 246.8 | 242.9 | 237.1 | 229.1 |
+| Opening, mm | 0 | 20 | 40 | 60 | 80 | 100 | 120 | 140 | 150 |
+|---|---|---|---|---|---|---|---|---|---|
+| Tool center Z, rail, 62 mm fingers, mm | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | - |
+| Tool center Z, rail, 80 mm fingers, mm | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | - |
+| Tool center Z, link, 62 mm fingers, mm | 230.8 | 232.3 | 232.4 | 231.3 | 228.8 | 224.9 | 219.1 | 211.1 | - |
+| Tool center Z, link, 80 mm fingers, mm | 248.8 | 250.3 | 250.4 | 249.3 | 246.8 | 242.9 | 237.1 | 229.1 | - |
+| Tool center Z, iris, its own fingers, mm | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 |
 
 When OLGA Link opens from closed to 140 mm, its tips move 19.7 mm TOWARD THE ROBOT: up, away from the table, if the gripper points down. On the way, up to about 65 mm, they are at most 1.7 mm farther from the robot. Closing goes the other way: from 140 mm the tips go down 19.7 mm.
 
-Calculated from `mechanical/rail/table.py` and `mechanical/link/table.py`, not measured. Weigh yours.
+Calculated from the file `table.py` of each hand in `mechanical`, not measured. Weigh yours.
 <!-- end of numbers -->
 
-X is the direction in which the fingers open, +Y the camera side, Z points to the fingertips. If you mount the gripper turned, turn X and Y too. With a part: `cobot-gripper load link --part 0.2`.
+X is the direction in which the fingers open, +Y the camera side, Z points to the fingertips. OLGA Iris: +Y is the side with its name. Its three fingers stand 120 degrees apart and travel around the part while they open. The first one stands 13 degrees from +X toward +Y on a 25 mm part, 18 at 40 mm, 33 at 80 mm (`cobot-gripper tips iris`). Each finger needs 22 mm of free room beside the part: 17 mm for itself and 5 mm to open. If you mount the gripper turned, turn X and Y too. With a part: `cobot-gripper load link --part 0.2`.
 
 ## Fingertips of OLGA Link
 
@@ -148,14 +149,15 @@ X is the direction in which the fingers open, +Y the camera side, Z points to th
     movel(pose_trans(get_actual_tcp_pose(), p[0, 0, d / 1000, 0, 0, 0]), a=0.2, v=0.05)
     gripper_move(100)
 
-OLGA Rail needs none of this.
+OLGA Rail and OLGA Iris need none of this.
 
 ## Good to know
 
 * An emergency stop switches the tool 24 V off on e-Series arms, a safeguard stop does not. For CB3 arms the manual does not say. Without power only the springs hold the part: [how heavy a part may be](../../../SAFETY.md#how-heavy-a-part-may-be).
 * **Brake fault, detail 15:** the script switches the tool power off with `set_tool_voltage(0)` and stops the program.
-* **Warm motor:** `gripper_heat()` gives the heat in %, `gripper_is_limited()` says if the grip is weaker than asked, `gripper_is_held_too_long()` if it is too strong for hours. Grips of 60 N or less can stay for hours, stronger ones get weaker after one to five minutes.
+* **Warm motor:** `gripper_heat()` gives the heat in %, `gripper_is_limited()` says if the grip is weaker than asked, `gripper_is_held_too_long()` if it is too strong for hours. How hard each hand may grip for hours: [the list](../README.md#holding-for-hours). A grip of 100 N gets weaker after one to five minutes. Parts wider than 80 mm: 15 N or more on OLGA Rail and OLGA Link, else the motor gets warm from holding the springs back.
 * When the 24 V come back, the functions refuse to move until you call `gripper_activate()`. It does not open the fingers, so a held part is still held.
+* **A protective stop longer than 1.25 s in the middle of a finger move ends the program.** Nobody asks the hand in that time, so it stops. When the program goes on, the script says "Stopped before the target, fault 9". Start the program again. A grip stays a grip.
 * One status poll takes about 0.07 s (calculated).
 
 ## Messages
@@ -169,7 +171,7 @@ OLGA Rail needs none of this.
 | Fault 9 | no messages for 1.25 s |
 | Fault 10 | supply voltage too low: lower `peak_current` |
 | Fault 12, 14 | motor or its data cable, or too much current. Activate again. `cobot-gripper status` on a PC shows the reason |
-| "not homed" | `cobot-gripper home rail` or `home link` on a PC |
+| "not homed" | `cobot-gripper home rail`, `home link` or `home iris` on a PC |
 | "no messages from the motor" | its plug (24 V and data together), then `gripper_activate()` |
 | "BRAKE BROKEN" (detail 15) | the script has switched the tool 24 V off. Leave it off, support the part, repair the board |
 | SWITCH THE 24 V OF THE GRIPPER OFF NOW (Python) | the same as "No reply", but a PC cannot switch: do it now, see [Python on a PC](#python-on-a-pc) |

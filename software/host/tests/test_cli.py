@@ -67,6 +67,11 @@ def test_tips(capsys):
     assert main(['tips', 'link']) == 0
     text = capsys.readouterr().out
     assert len(text.splitlines()) == 17 and 'TOWARD THE ROBOT' in text
+    assert main(['tips', 'iris']) == 0
+    text = capsys.readouterr().out
+    assert '  40 mm   170.1   18.5\n' in text and '120 and 240 degrees further' in text
+    for bad, words in ((['link', '200', '0'], 'opens 0 to 140 mm, got 200'), (['iris', '0', '151'], 'opens 0 to 150 mm'), (['link', '60'], 'two openings'), (['link', '0', 'nan'], 'got nan')):
+        assert main(['tips', *bad]) == 1 and words in capsys.readouterr().err
 
 
 def test_load(capsys):
@@ -74,6 +79,13 @@ def test_load(capsys):
     text = capsys.readouterr().out
     assert 'own reading' in text and f'{geometry.numbers("rail")["mass"] + .2:.2f} kg' in text
     assert main(['load', 'link', '--part', '1.5', '--finger', '80']) == 1 and 'TOO HEAVY' in capsys.readouterr().out
+    for bad in ('-3', 'nan', 'inf'):
+        assert main(['load', 'link', '--part', bad]) == 1 and '0 kg or more' in capsys.readouterr().err
+
+
+@pytest.mark.parametrize('bad', ['-1', '141', 'nan'])
+def test_a_part_that_does_not_fit_between_the_fingers(capsys, bad):
+    assert main(['sim', 'link', '--part', bad]) == 1 and 'cannot be between its fingers' in capsys.readouterr().err
 
 
 def test_park_and_warnings(clock, monkeypatch, capsys):
@@ -107,7 +119,7 @@ def sheets(tmp_path_factory):
     if not PLAN.exists():
         pytest.skip('no test plan')
     folder = tmp_path_factory.mktemp('data')
-    for kind in ('rail', 'link'):
+    for kind in geometry.KINDS:
         subprocess.run([sys.executable, '-B', str(PLAN), kind, 'seed=1', f'to={folder / kind}'], check=True, stdout=subprocess.DEVNULL)
     return folder
 
@@ -115,23 +127,42 @@ def sheets(tmp_path_factory):
 ANSWERS = {'scale': '1200', 'caliper': '30', 'time': '', 'highest force': '20.5', 'force after': '10'}
 
 
-@pytest.mark.parametrize('kind', ['rail', 'link'])
-@pytest.mark.parametrize('test, part', [('T10', None), ('T11', 40), ('T12', None), ('T13', None), ('T14', 40), ('T17', 40), ('T18', None)])
-def test_bench(sheets, clock, kind, test, part):
+class Asked(Gripper):
+    """Writes down every closing move: N, and mm/s."""
+
+    def __init__(self, bus):
+        super().__init__(bus)
+        self.grips = []
+
+    def close(self, width=0, speed=60, force=30, wait=True, timeout=30):
+        self.grips.append(force)
+        return super().close(width, speed, force, wait, timeout)
+
+
+def on_the_bench(sheets, kind, test, answer=None):
+    """Run one sheet with a simulated hand. Returns (sheet, hand, the texts that it asked)."""
+    sheet, sim, texts = next((sheets / kind).glob(test + '*[a-z].csv')), SimGripper(kind), []
+
+    def ask(text):
+        texts.append(text)
+        if 'Make the block' in text:
+            sim.part = float(text.split()[3])
+        return answer(text) if answer else next((v for k, v in ANSWERS.items() if k in text), '25')
+    if test in ('T11', 'T14', 'T17'):                             # the block stands there, but the springs must not close on it at the start
+        sim.part = sim.mm = float(bench.BLOCK[kind])
+    g = Asked(RtuBus(sim))
+    return bench.run(g, sheet, ask), g, texts
+
+
+@pytest.mark.parametrize('kind', geometry.KINDS)
+@pytest.mark.parametrize('test', ['T10', 'T11', 'T12', 'T13', 'T14', 'T17', 'T18'])
+def test_bench(sheets, clock, capsys, kind, test):
     sheet = next((sheets / kind).glob(test + '*[a-z].csv'))
     if test == 'T18':                                             # fewer strokes, to save time
         sheet.write_bytes(sheet.read_bytes().replace(b',25,,', b',3,,'))
     before = sheet.read_bytes()
-    sim = SimGripper(kind)
-
-    def ask(text):
-        if 'spacer' in text:
-            sim.part = float(text.split()[3])
-        return next((v for k, v in ANSWERS.items() if k in text), '25')
-    if part:                                                      # the block stands there, but the springs must not close on it at the start
-        sim.part = part
-        sim.mm = float(part)
-    out = bench.run(Gripper(RtuBus(sim)), sheet, ask)
+    out, g, texts = on_the_bench(sheets, kind, test)
+    sim = g.bus.port
     assert sheet.read_bytes() == before and out.name.endswith('_simulated.csv')
     text = out.read_text(encoding='utf-8-sig')
     assert text.splitlines()[2] == '# data=made up'
@@ -139,6 +170,13 @@ def test_bench(sheets, clock, kind, test, part):
     first = {'T10': 'reading_mm', 'T11': 'scale_g', 'T12': 'scale_g', 'T13': 'time_s', 'T14': 'peak_N', 'T17': 'driver_C', 'T18': 'false_stops'}[test]
     assert all(r[first] or 'left out' in r['note'] for r in rows)
     logs = sorted((out.parent / 'logs').glob(out.stem + '_*.csv'))
+    assert sim.holding == (test == 'T17'), 'what it does now'
+    if test in ('T10', 'T13', 'T18'):
+        assert sim.parked or sim.mm <= sim.drive.wait, 'where it stands now'
+    else:
+        assert sim.mm < sim.part + 10.5 and 'take the block away' in capsys.readouterr().out, 'with the block between the fingers'
+    if test == 'T10':
+        assert all(('gap between fingers 1 and 2' in t) == (kind == 'iris') for t in texts), 'the words of the protocol'
     if test == 'T11':
         most = sim.drive.possible_force(30)                         # the link gripper does not reach 100 N there
         assert all(min(float(r['command_N']), most) - 1 <= float(r['gripper_says_N']) <= float(r['command_N']) for r in rows if r['scale_g'])
@@ -149,6 +187,36 @@ def test_bench(sheets, clock, kind, test, part):
     if test == 'T18':
         assert {r['false_stops'] for r in rows} == {'0'}
     assert len(logs) == sum(bool(r[first]) for r in rows)
+
+
+@pytest.mark.parametrize('kind, rule', [('rail', 60), ('link', 45), ('iris', 20)])
+def test_heat_test_keeps_the_rule_for_hours(sheets, clock, kind, rule):
+    """T17 holds a block for 90 minutes: never with more than the rule in software/registers/README.md, and no long_hold."""
+    _, g, _ = on_the_bench(sheets, kind, 'T17')
+    most = geometry.drive(kind).grip_for_ever(bench.BLOCK[kind])
+    assert g.grips and max(g.grips) <= min(rule, most), 'more than this hand may hold for hours'
+    d = g.details()
+    assert d['HOLDING'] and not d['LONG_HOLD'] and not d['HEAT_WARNING'] and abs(d['FORCE'] - max(g.grips)) < 1
+    text = (Path(bench.__file__).parents[2] / 'registers/README.md').read_text(encoding='utf-8')
+    assert f'| OLGA {kind.capitalize()} | {rule} N on ' in text, 'the rule on the page is another one'
+
+
+@pytest.mark.parametrize('kind, most', [('rail', 30), ('link', 30), ('iris', 20)])
+@pytest.mark.parametrize('test', ['T11', 'T12', 'T14', 'T17'])
+def test_first_touch_is_gentle(sheets, clock, kind, most, test):
+    """If one finger alone meets the block, it gets the whole force of the motor: dev/tests/protocols/4_force.md. So somebody looks, and may say no."""
+    no = iter(['n'])
+
+    def answer(text):
+        if 'touch' in text:
+            looks.append(text)
+            return next(no, '')
+        return next((v for k, v in ANSWERS.items() if k in text), '25')
+    looks = []
+    _, g, texts = on_the_bench(sheets, kind, test, answer)
+    blocks = len({r['opening_mm'] for r in bench.Sheet(next((sheets / kind).glob('T12*g.csv'))).rows}) if test == 'T12' else 1
+    assert len(looks) >= blocks + 1 and sum('Put it right' in t for t in texts) == 1
+    assert max(g.grips[:2]) <= most, 'the first touch, and the one after the no'
 
 
 def test_bench_goes_on_where_it_stopped(sheets, clock, tmp_path):
@@ -210,9 +278,12 @@ def test_bench_refuses(sheets, clock):
         bench.run(Gripper('sim'), next((sheets / 'rail').glob('T08*.csv')))
 
 
-def test_cycle(clock, capsys):
-    g = Gripper(RtuBus(SimGripper(part=40)))
+@pytest.mark.parametrize('kind', geometry.KINDS)
+def test_cycle(clock, capsys, kind):
+    g = Gripper(RtuBus(SimGripper(kind, part=bench.BLOCK[kind])))
     assert bench.cycle(g, 25, say=10) == 25 and capsys.readouterr().out.count('cycles') == 3
+    wide, force = bench.CYCLE[kind]
+    assert wide >= bench.BLOCK[kind] + 10 and force <= geometry.drive(kind).grip_for_ever(bench.BLOCK[kind])
     g.bus.port.part = None
     with pytest.raises(Exception, match='cycle 1: closed on nothing'):
         bench.cycle(g, 5)

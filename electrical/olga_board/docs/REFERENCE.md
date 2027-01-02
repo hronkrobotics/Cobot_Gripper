@@ -38,7 +38,7 @@ Follow the 24 V from the robot plug: it goes through a fuse and a diode to the m
 
 J1 and J2 are JST XH and stand upright along the left edge, the plug comes from above. They have 4 and 6 pins, so no plug fits the wrong header. The square pad is pin 1. It is the pin closest to the lower edge on both, so **the motor plug counts from the bottom**.
 
-* **Motor plug:** on the maker's photo red (+24 V) is the pin far from the two CAN pins, but that is only a photo. Measure it, [step 6](../README.md#first-power-on-step-by-step).
+* **Motor plug:** on the maker's photo red (+24 V) is the pin far from the two CAN pins, and other motor drivers with this plug have it there too. That is a good guess, no proof. Measure it, [step 6](../README.md#first-power-on-step-by-step).
 * Motor lead: 22 AWG, two wires side by side for 24 V and two for GND, CAN pair twisted. Length from the motor plug to the plug of the board: 100 mm for OLGA Link, 50 mm for OLGA Rail and OLGA Iris. A longer lead does not fit into the body.
 * Sensor: the AS5600 board runs on 3.3 V. Its DIR pin goes to GND. The pull-ups (R4, R5) are on this board. Solder its wires into the pads of J3 and tie them down.
 * Hold each cable with a tie on the gripper body, above the plugs. The contacts must not carry the pull.
@@ -73,7 +73,7 @@ The maker does not say if the motor has its own. Measure between the two CAN pin
 
 | | Fit | Leave out |
 |---|---|---|
-| Gripper with strong closing springs: **both OLGA hands** | everything | nothing |
+| Gripper with strong closing springs: **all OLGA hands** | everything | nothing |
 | Gripper without them | all other parts | the brake group **Q1, R9, R10, R11, Z1**. No wire or bridge is needed in its place |
 | No angle sensor and no touch sensor (normal for now) | all other parts | R4, R5. J3 has no part |
 

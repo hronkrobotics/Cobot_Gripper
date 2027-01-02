@@ -1,4 +1,4 @@
-// Modbus RTU slave: function codes 03, 04, 06, 16 and 23. Like the common 2F grippers it stays silent on anything
+// Modbus RTU slave: function codes 03, 04, 06, 16 and 23. Like common two-finger grippers it stays silent on anything
 // it does not understand, there are no exception replies.
 #pragma once
 #include <stddef.h>

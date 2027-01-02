@@ -1,5 +1,5 @@
 // Written by software/registers/gen.py from registers.json. Do not edit, your change would be lost.
-// Registers of both grippers. What they mean is in software/registers/README.md.
+// Registers of all grippers. What they mean is in software/registers/README.md.
 #pragma once
 #include <cmath>
 #include <cstdint>
@@ -10,7 +10,8 @@ constexpr int MAP_VERSION = 2;                    // VERSION register = 100 x th
 constexpr uint8_t SLAVE_ID = 9;
 constexpr uint32_t BAUD = 115200;                  // 8N1
 constexpr uint16_t NOT_KNOWN = 65535;
-constexpr float STROKE = 140.0f;                  // mm
+constexpr float STROKE = 140.0f;                  // mm. The scale of rPR and gPO on every hand
+constexpr float STROKE_IRIS = 150.0f;             // mm
 constexpr float COUNT_OPEN = 3.0f, COUNT_CLOSED = 230.0f;          // rPR and gPO at both ends
 constexpr float SPEED_MIN = 10.0f, SPEED_MAX = 125.0f;        // mm/s of each finger at rSP 0 and 255
 constexpr float FORCE_MIN = 5.0f, FORCE_MAX = 100.0f;         // N on each finger at rFR 0 and 255
@@ -90,15 +91,17 @@ enum class Detail : uint8_t {                   // register 2006
   ANGLE = 4,                // the motor angle does not fit the gripper: home it again
   NOT_HOMED = 5,            // home it first
   NO_OPEN_STOP = 6,         // open stop not found, does the motor turn the fingers?
-  PADS_NOT_FOUND = 7,       // the pads do not meet where they should, is something between them?
+  PADS_NOT_FOUND = 7,       // the pads do not meet where they should: is something between them, or is the gripper type wrong? If neither, do test T04
   TOO_LONG = 8,             // homing took too long, do the fingers move freely?
   SUPPLY = 9,               // check the 24 V and the fuse
   BOARD_HOT = 10,           // motor driver too hot, let it cool down
   TABLE = 11,               // wrong numbers in the firmware, report it
   SLOW_FEEDBACK = 12,       // the motor reports too seldom, set 500 Hz periodic feedback in its PC tool
-  POSITION_RANGE = 13,      // the motor does not go where it is told, is the motor type right?
-  WRONG_TYPE = 14,          // the travel or the springs do not fit this gripper type: home it as the other type
+  POSITION_RANGE = 13,      // the motor does not go where it is told: is the motor type right? If it is, do test T04
+  WRONG_TYPE = 14,          // the travel or the springs do not fit this gripper type: home it as the type that it is. Else a spring is missing, or do test T04
   BRAKE_ON = 15,            // THE BRAKE ON THE BOARD IS BROKEN AND GETS VERY HOT: switch the 24 V off now, then change the board
+  NO_DIRECTION = 16,        // the board does not know yet which way its motor turns: type direction at its USB port
+  WRONG_WAY = 17,           // the hand did not open, or it moved the wrong way: is it the type that you named, is something in its way, do the gears turn easily? Else type direction again
   MOTOR_WINDING_HOT = 21,   // motor: winding too hot
   MOTOR_OVER_CURRENT = 22,  // motor: too much current
   MOTOR_OVER_VOLTAGE = 23,  // motor: voltage too high, check the brake resistor
@@ -116,15 +119,17 @@ inline const char* text(Detail x) {
     case Detail::ANGLE: return "the motor angle does not fit the gripper: home it again";
     case Detail::NOT_HOMED: return "home it first";
     case Detail::NO_OPEN_STOP: return "open stop not found, does the motor turn the fingers?";
-    case Detail::PADS_NOT_FOUND: return "the pads do not meet where they should, is something between them?";
+    case Detail::PADS_NOT_FOUND: return "the pads do not meet where they should: is something between them, or is the gripper type wrong? If neither, do test T04";
     case Detail::TOO_LONG: return "homing took too long, do the fingers move freely?";
     case Detail::SUPPLY: return "check the 24 V and the fuse";
     case Detail::BOARD_HOT: return "motor driver too hot, let it cool down";
     case Detail::TABLE: return "wrong numbers in the firmware, report it";
     case Detail::SLOW_FEEDBACK: return "the motor reports too seldom, set 500 Hz periodic feedback in its PC tool";
-    case Detail::POSITION_RANGE: return "the motor does not go where it is told, is the motor type right?";
-    case Detail::WRONG_TYPE: return "the travel or the springs do not fit this gripper type: home it as the other type";
+    case Detail::POSITION_RANGE: return "the motor does not go where it is told: is the motor type right? If it is, do test T04";
+    case Detail::WRONG_TYPE: return "the travel or the springs do not fit this gripper type: home it as the type that it is. Else a spring is missing, or do test T04";
     case Detail::BRAKE_ON: return "THE BRAKE ON THE BOARD IS BROKEN AND GETS VERY HOT: switch the 24 V off now, then change the board";
+    case Detail::NO_DIRECTION: return "the board does not know yet which way its motor turns: type direction at its USB port";
+    case Detail::WRONG_WAY: return "the hand did not open, or it moved the wrong way: is it the type that you named, is something in its way, do the gears turn easily? Else type direction again";
     case Detail::MOTOR_WINDING_HOT: return "motor: winding too hot";
     case Detail::MOTOR_OVER_CURRENT: return "motor: too much current";
     case Detail::MOTOR_OVER_VOLTAGE: return "motor: voltage too high, check the brake resistor";
@@ -190,15 +195,19 @@ enum class GripperType : uint8_t {              // registers 1201 and 2014
   NOT_SET = 0,              // not known, home it
   RAIL = 1,                 // jaws on rails
   LINK = 2,                 // arms
+  IRIS = 3,                 // three fingers
 };
 inline const char* text(GripperType x) {
   switch (x) {
     case GripperType::NOT_SET: return "not known, home it";
     case GripperType::RAIL: return "jaws on rails";
     case GripperType::LINK: return "arms";
+    case GripperType::IRIS: return "three fingers";
   }
   return "unknown";
 }
+
+constexpr float strokeOf(GripperType type) { return type == GripperType::IRIS ? STROKE_IRIS : STROKE; }      // mm, fully open
 
 // ---- places --------------------------------------------------------------------------------------------------------
 struct Block {
@@ -243,12 +252,12 @@ constexpr Bits rPR{1001, 0, 8};             // target, 0 = open to 255 = closed.
 constexpr uint16_t SPEED_FORCE = 1002;
 constexpr Bits rSP{1002, 8, 8};             // speed of each finger, 0 = 10 mm/s to 255 = 125 mm/s
 constexpr Bits rFR{1002, 0, 8};             // force on each finger, 0 = 5 N and do not close again if the part is lost, to 255 = 100 N
-constexpr Value MOVE_OPENING{1100, 0.1f, false, 0, 1400, 0, "MOVE_OPENING"};      // mm: opening between the pads. 0 = close until something stops the fingers
+constexpr Value MOVE_OPENING{1100, 0.1f, false, 0, 1500, 0, "MOVE_OPENING"};      // mm: opening between the pads. 0 = close until something stops the fingers. More than 1400 only on OLGA Iris
 constexpr Value MOVE_SPEED{1101, 1.0f, false, 10, 125, 10, "MOVE_SPEED"};      // mm/s: speed of each finger, the opening changes twice as fast
 constexpr Value MOVE_FORCE{1102, 0.1f, false, 50, 1000, 50, "MOVE_FORCE"};      // N: force on each finger
-constexpr Value MOVE_PART_WIDTH{1103, 0.1f, false, 0, 1400, 0, "MOVE_PART_WIDTH"};      // mm: expected width of the part, for this move only: the fingers go fast and slow down just before it. 0 = not known
+constexpr Value MOVE_PART_WIDTH{1103, 0.1f, false, 0, 1500, 0, "MOVE_PART_WIDTH"};      // mm: expected width of the part, for this move only: the fingers go fast and slow down just before it. 0 = not known
 constexpr Value HOME_KEY{1200, 1.0f, false, 4663, 4663, 4663, "HOME_KEY"};      // always 4663 (HOME on a phone keypad)
-constexpr Value HOME_TYPE{1201, 1.0f, false, 1, 2, 1, "HOME_TYPE"};      // which gripper this is: 1 = rail, 2 = link
+constexpr Value HOME_TYPE{1201, 1.0f, false, 1, 3, 1, "HOME_TYPE"};      // which gripper this is: 1 = rail, 2 = link, 3 = iris
 constexpr uint16_t GRIPPER_STATUS = 2000;
 constexpr Bits gACT{2000, 8, 1};            // echo of rACT. Homing sets it too
 constexpr Bits gGTO{2000, 11, 1};           // 1 = a go to command is active
@@ -260,7 +269,7 @@ constexpr Bits gPR{2001, 0, 8};             // echo of the target, rPR
 constexpr uint16_t POSITION_CURRENT = 2002;
 constexpr Bits gPO{2002, 8, 8};             // position now, 3 = open to 230 = closed, 0 = not known
 constexpr Bits gCU{2002, 0, 8};             // motor current without sign, 10 mA steps, ends at 2.55 A
-constexpr Value OPENING{2003, 0.1f, false, 0, 1500, 0, "OPENING"};      // mm: opening between the pads. 65535 = not known, activate first
+constexpr Value OPENING{2003, 0.1f, false, 0, 1600, 0, "OPENING"};      // mm: opening between the pads, on OLGA Iris the diameter of a round part between its fingers: closed it reads about 26. 65535 = not known, activate first
 constexpr Value FORCE{2004, 0.1f, false, 0, 2000, 0, "FORCE"};      // N: force on each finger, calculated from the motor current. 0 without a grip
 constexpr Value STOP_REASON{2005, 1.0f, false, 0, 9, 0, "STOP_REASON"};      // why the fingers stopped last
 constexpr Value DETAIL{2006, 1.0f, false, 0, 27, 0, "DETAIL"};      // why there is a fault
@@ -271,18 +280,18 @@ constexpr Bits PART_LOST{2007, 2, 1};       // the part slipped away since the l
 constexpr Bits LIMITED{2007, 3, 1};         // less force than asked: this opening, the supply or the temperature allow no more
 constexpr Bits PARKED{2007, 4, 1};          // stands fully open without power, only the link gripper can do that. It stays open when the power goes
 constexpr Bits HEAT_WARNING{2007, 5, 1};    // the motor is nearly as warm as it may get: a strong grip slowly gets weaker, see register 2100
-constexpr Bits LONG_HOLD{2007, 7, 1};       // holds for more than 30 minutes with more force than the printed parts or the motor take for hours: hold softer, 60 N is always right. Only a warning
+constexpr Bits LONG_HOLD{2007, 7, 1};       // holds for more than 30 minutes with more force than the printed parts or the motor take for hours: hold softer. Always right: 60 N on rail, 45 N on link up to 100 mm and 35 N above, 20 N on iris. Only a warning
 constexpr Bits SWITCH_OFF_24V{2007, 6, 1};  // switch the 24 V off at once, the brake on the board is broken and gets very hot. Comes with detail 15
-constexpr Value TIP_SHIFT{2008, 0.1f, true, -400, 400, -400, "TIP_SHIFT"};      // mm: how much farther from the robot flange the fingertips are than when closed, below 0 = nearer. Always 0 on the rail gripper. Counts only when the opening is known
+constexpr Value TIP_SHIFT{2008, 0.1f, true, -400, 400, -400, "TIP_SHIFT"};      // mm: how much farther from the robot flange the fingertips are than when closed, below 0 = nearer. Always 0 on the rail gripper and on OLGA Iris. Counts only when the opening is known
 constexpr Value STATE{2009, 1.0f, false, 0, 6, 0, "STATE"};      // state, finer than gSTA
 constexpr Value SPEED{2010, 1.0f, true, -300, 300, -300, "SPEED"};      // mm/s: speed of each finger, below 0 = closing
 constexpr Value SUPPLY{2011, 0.1f, false, 0, 600, 0, "SUPPLY"};      // V: supply voltage at the board
 constexpr Value MOTOR_CURRENT{2012, 0.01f, true, -6000, 6000, -6000, "MOTOR_CURRENT"};      // A: motor current, below 0 = pushes to close. Not the current from the robot
 constexpr Value DRIVER_TEMPERATURE{2013, 1.0f, true, -40, 200, -40, "DRIVER_TEMPERATURE"};      // C: motor driver, not the winding
-constexpr Value GRIPPER_TYPE{2014, 1.0f, false, 0, 2, 0, "GRIPPER_TYPE"};      // stored by the last good homing
+constexpr Value GRIPPER_TYPE{2014, 1.0f, false, 0, 3, 0, "GRIPPER_TYPE"};      // stored by the last good homing
 constexpr Value VERSION{2015, 1.0f, false, 200, 299, 200, "VERSION"};      // firmware version x 100. The hundreds are the version of this register map
 constexpr Value HEAT_USED{2100, 1.0f, false, 0, 200, 0, "HEAT_USED"};      // %: how much of the heat that the motor may take is in it, calculated. Above 90 a strong grip gets weaker, by about 1 N in 0.1 s at most
-constexpr Value WAIT_OPENING{2101, 0.1f, false, 0, 1400, 0, "WAIT_OPENING"};      // mm: up to this opening the fingers may stand for ever. Farther open the motor gets warm, but the link gripper may also stay fully open, where it parks. 65535 = not known, home it first
+constexpr Value WAIT_OPENING{2101, 0.1f, false, 0, 1500, 0, "WAIT_OPENING"};      // mm: up to this opening the motor stays cool while the fingers stand open. Farther open the motor gets warm, but the link gripper may also stay fully open, where it parks. 65535 = not known, home it first
 constexpr Value POSSIBLE_FORCE{2102, 0.1f, false, 0, 2000, 0, "POSSIBLE_FORCE"};      // N: most force on each finger that this opening and the heat allow now. 65535 = not known, activate first
 constexpr Value BRAKE_CURRENT{2103, 0.01f, false, 0, 1000, 0, "BRAKE_CURRENT"};      // A: current through the brake on the board. Not 0 only for moments: while the springs close the fingers
 constexpr Value SET_SLAVE_ID{4000, 1.0f, false, 1, 247, 9, "SET_SLAVE_ID"};      // Modbus id on RS485, works after the next power on. On USB the id is always 9
@@ -298,7 +307,7 @@ inline uint16_t Value::pack(float x) const {
   return static_cast<uint16_t>(n <= static_cast<float>(low) ? low : n >= static_cast<float>(high) ? high : static_cast<int32_t>(std::lround(n)));
 }
 
-// ---- the bytes of the common 2F grippers to real values and back -----------------------------------------------------
+// ---- the bytes of 1000 to 1002 to real values and back ---------------------------------------------------------------
 inline float mmFromCount(unsigned count) {
   const float c = static_cast<float>(count);
   return c <= COUNT_OPEN ? STROKE : c >= COUNT_CLOSED ? 0.0f : (COUNT_CLOSED - c) * STROKE / (COUNT_CLOSED - COUNT_OPEN);

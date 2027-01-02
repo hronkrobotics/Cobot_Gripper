@@ -13,6 +13,7 @@
 
   "gripper": {
     "stroke_mm": 140,
+    "stroke_mm_iris": 150,
     "count_open": 3, "count_closed": 230,
     "speed_mm_s": [10, 125],
     "force_n": [5, 100],
@@ -64,15 +65,17 @@
         "4": ["ANGLE", "the motor angle does not fit the gripper: home it again"],
         "5": ["NOT_HOMED", "home it first"],
         "6": ["NO_OPEN_STOP", "open stop not found, does the motor turn the fingers?"],
-        "7": ["PADS_NOT_FOUND", "the pads do not meet where they should, is something between them?"],
+        "7": ["PADS_NOT_FOUND", "the pads do not meet where they should: is something between them, or is the gripper type wrong? If neither, do test T04"],
         "8": ["TOO_LONG", "homing took too long, do the fingers move freely?"],
         "9": ["SUPPLY", "check the 24 V and the fuse"],
         "10": ["BOARD_HOT", "motor driver too hot, let it cool down"],
         "11": ["TABLE", "wrong numbers in the firmware, report it"],
         "12": ["SLOW_FEEDBACK", "the motor reports too seldom, set 500 Hz periodic feedback in its PC tool"],
-        "13": ["POSITION_RANGE", "the motor does not go where it is told, is the motor type right?"],
-        "14": ["WRONG_TYPE", "the travel or the springs do not fit this gripper type: home it as the other type"],
+        "13": ["POSITION_RANGE", "the motor does not go where it is told: is the motor type right? If it is, do test T04"],
+        "14": ["WRONG_TYPE", "the travel or the springs do not fit this gripper type: home it as the type that it is. Else a spring is missing, or do test T04"],
         "15": ["BRAKE_ON", "THE BRAKE ON THE BOARD IS BROKEN AND GETS VERY HOT: switch the 24 V off now, then change the board"],
+        "16": ["NO_DIRECTION", "the board does not know yet which way its motor turns: type direction at its USB port"],
+        "17": ["WRONG_WAY", "the hand did not open, or it moved the wrong way: is it the type that you named, is something in its way, do the gears turn easily? Else type direction again"],
         "21": ["MOTOR_WINDING_HOT", "motor: winding too hot"],
         "22": ["MOTOR_OVER_CURRENT", "motor: too much current"],
         "23": ["MOTOR_OVER_VOLTAGE", "motor: voltage too high, check the brake resistor"],
@@ -114,7 +117,8 @@
       "values": {
         "0": ["NOT_SET", "not known, home it"],
         "1": ["RAIL", "jaws on rails"],
-        "2": ["LINK", "arms"]
+        "2": ["LINK", "arms"],
+        "3": ["IRIS", "three fingers"]
       }
     }
   },
@@ -122,7 +126,7 @@
   "blocks": [
     {
       "id": "COMMAND", "start": 1000, "count": 8, "access": "read and write",
-      "text": "Commands, the same as on the common 2F grippers. Registers that you do not write keep their value. 1003 to 1007 are spare: ignored, and read as 0.",
+      "text": "Commands, the same as on common two-finger grippers with Modbus RTU. Registers that you do not write keep their value. 1003 to 1007 are spare: ignored, and read as 0.",
       "registers": [
         {"at": 1000, "name": "ACTION", "bits": [
           {"name": "rACT", "bit": 8, "width": 1, "text": "1 = activate, 0 = off and clear faults"},
@@ -140,10 +144,10 @@
       "id": "MOVE", "start": 1100, "count": 4, "access": "read and write", "whole": true,
       "text": "Go to, in mm and N. Write all four in one message: that starts the move, like rGTO = 1. Works only when the gripper is ready. Reading gives the goal in force now, also after a command in 1000 to 1002.",
       "registers": [
-        {"at": 1100, "name": "MOVE_OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1400, "text": "opening between the pads. 0 = close until something stops the fingers"},
+        {"at": 1100, "name": "MOVE_OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1500, "text": "opening between the pads. 0 = close until something stops the fingers. More than 1400 only on OLGA Iris"},
         {"at": 1101, "name": "MOVE_SPEED", "unit": "mm/s", "scale": 1, "min": 10, "max": 125, "text": "speed of each finger, the opening changes twice as fast"},
         {"at": 1102, "name": "MOVE_FORCE", "unit": "N", "scale": 0.1, "min": 50, "max": 1000, "text": "force on each finger"},
-        {"at": 1103, "name": "MOVE_PART_WIDTH", "unit": "mm", "scale": 0.1, "min": 0, "max": 1400, "text": "expected width of the part, for this move only: the fingers go fast and slow down just before it. 0 = not known"}
+        {"at": 1103, "name": "MOVE_PART_WIDTH", "unit": "mm", "scale": 0.1, "min": 0, "max": 1500, "text": "expected width of the part, for this move only: the fingers go fast and slow down just before it. 0 = not known"}
       ]
     },
     {
@@ -151,12 +155,12 @@
       "text": "Homing. Write both in one message, only while rACT is 0. The fingers move at once.",
       "registers": [
         {"at": 1200, "name": "HOME_KEY", "min": 4663, "max": 4663, "text": "always 4663 (HOME on a phone keypad)"},
-        {"at": 1201, "name": "HOME_TYPE", "min": 1, "max": 2, "enum": "GripperType", "text": "which gripper this is: 1 = rail, 2 = link"}
+        {"at": 1201, "name": "HOME_TYPE", "min": 1, "max": 3, "enum": "GripperType", "text": "which gripper this is: 1 = rail, 2 = link, 3 = iris"}
       ]
     },
     {
       "id": "STATUS", "start": 2000, "count": 16, "access": "read only",
-      "text": "Status. The first three are the same as on the common 2F grippers. A Dobot V3 controller reads at most 4 registers at once over TCP, so they are sorted by use: 2000 to 2003 is enough for most programs.",
+      "text": "Status. The first three are the same as on common two-finger grippers with Modbus RTU. A Dobot V3 controller reads at most 4 registers at once over TCP, so they are sorted by use: 2000 to 2003 is enough for most programs.",
       "registers": [
         {"at": 2000, "name": "GRIPPER_STATUS", "bits": [
           {"name": "gACT", "bit": 8, "width": 1, "text": "echo of rACT. Homing sets it too"},
@@ -169,7 +173,7 @@
         {"at": 2002, "name": "POSITION_CURRENT", "bits": [
           {"name": "gPO", "bit": 8, "width": 8, "text": "position now, 3 = open to 230 = closed, 0 = not known"},
           {"name": "gCU", "bit": 0, "width": 8, "text": "motor current without sign, 10 mA steps, ends at 2.55 A"}]},
-        {"at": 2003, "name": "OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1500, "not_known": true, "text": "opening between the pads. 65535 = not known, activate first"},
+        {"at": 2003, "name": "OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1600, "not_known": true, "text": "opening between the pads, on OLGA Iris the diameter of a round part between its fingers: closed it reads about 26. 65535 = not known, activate first"},
         {"at": 2004, "name": "FORCE", "unit": "N", "scale": 0.1, "min": 0, "max": 2000, "text": "force on each finger, calculated from the motor current. 0 without a grip"},
         {"at": 2005, "name": "STOP_REASON", "min": 0, "max": 9, "enum": "StopReason", "text": "why the fingers stopped last"},
         {"at": 2006, "name": "DETAIL", "min": 0, "max": 27, "enum": "Detail", "text": "why there is a fault"},
@@ -180,15 +184,15 @@
           {"name": "LIMITED", "bit": 3, "width": 1, "text": "less force than asked: this opening, the supply or the temperature allow no more"},
           {"name": "PARKED", "bit": 4, "width": 1, "text": "stands fully open without power, only the link gripper can do that. It stays open when the power goes"},
           {"name": "HEAT_WARNING", "bit": 5, "width": 1, "text": "the motor is nearly as warm as it may get: a strong grip slowly gets weaker, see register 2100"},
-          {"name": "LONG_HOLD", "bit": 7, "width": 1, "text": "holds for more than 30 minutes with more force than the printed parts or the motor take for hours: hold softer, 60 N is always right. Only a warning"},
+          {"name": "LONG_HOLD", "bit": 7, "width": 1, "text": "holds for more than 30 minutes with more force than the printed parts or the motor take for hours: hold softer. Always right: 60 N on rail, 45 N on link up to 100 mm and 35 N above, 20 N on iris. Only a warning"},
           {"name": "SWITCH_OFF_24V", "bit": 6, "width": 1, "text": "switch the 24 V off at once, the brake on the board is broken and gets very hot. Comes with detail 15"}]},
-        {"at": 2008, "name": "TIP_SHIFT", "unit": "mm", "scale": 0.1, "signed": true, "min": -400, "max": 400, "text": "how much farther from the robot flange the fingertips are than when closed, below 0 = nearer. Always 0 on the rail gripper. Counts only when the opening is known"},
+        {"at": 2008, "name": "TIP_SHIFT", "unit": "mm", "scale": 0.1, "signed": true, "min": -400, "max": 400, "text": "how much farther from the robot flange the fingertips are than when closed, below 0 = nearer. Always 0 on the rail gripper and on OLGA Iris. Counts only when the opening is known"},
         {"at": 2009, "name": "STATE", "min": 0, "max": 6, "enum": "State", "text": "state, finer than gSTA"},
         {"at": 2010, "name": "SPEED", "unit": "mm/s", "scale": 1, "signed": true, "min": -300, "max": 300, "text": "speed of each finger, below 0 = closing"},
         {"at": 2011, "name": "SUPPLY", "unit": "V", "scale": 0.1, "min": 0, "max": 600, "text": "supply voltage at the board"},
         {"at": 2012, "name": "MOTOR_CURRENT", "unit": "A", "scale": 0.01, "signed": true, "min": -6000, "max": 6000, "text": "motor current, below 0 = pushes to close. Not the current from the robot"},
         {"at": 2013, "name": "DRIVER_TEMPERATURE", "unit": "C", "scale": 1, "signed": true, "min": -40, "max": 200, "text": "motor driver, not the winding"},
-        {"at": 2014, "name": "GRIPPER_TYPE", "min": 0, "max": 2, "enum": "GripperType", "text": "stored by the last good homing"},
+        {"at": 2014, "name": "GRIPPER_TYPE", "min": 0, "max": 3, "enum": "GripperType", "text": "stored by the last good homing"},
         {"at": 2015, "name": "VERSION", "min": 200, "max": 299, "text": "firmware version x 100. The hundreds are the version of this register map"}
       ]
     },
@@ -197,7 +201,7 @@
       "text": "What the gripper can do now, for programs that wait or grip for a long time.",
       "registers": [
         {"at": 2100, "name": "HEAT_USED", "unit": "%", "scale": 1, "min": 0, "max": 200, "text": "how much of the heat that the motor may take is in it, calculated. Above 90 a strong grip gets weaker, by about 1 N in 0.1 s at most"},
-        {"at": 2101, "name": "WAIT_OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1400, "not_known": true, "text": "up to this opening the fingers may stand for ever. Farther open the motor gets warm, but the link gripper may also stay fully open, where it parks. 65535 = not known, home it first"},
+        {"at": 2101, "name": "WAIT_OPENING", "unit": "mm", "scale": 0.1, "min": 0, "max": 1500, "not_known": true, "text": "up to this opening the motor stays cool while the fingers stand open. Farther open the motor gets warm, but the link gripper may also stay fully open, where it parks. 65535 = not known, home it first"},
         {"at": 2102, "name": "POSSIBLE_FORCE", "unit": "N", "scale": 0.1, "min": 0, "max": 2000, "not_known": true, "text": "most force on each finger that this opening and the heat allow now. 65535 = not known, activate first"},
         {"at": 2103, "name": "BRAKE_CURRENT", "unit": "A", "scale": 0.01, "min": 0, "max": 1000, "text": "current through the brake on the board. Not 0 only for moments: while the springs close the fingers"}
       ]

@@ -30,10 +30,10 @@ def generate_launch_description():
     def text(name):
         return ParameterValue(LaunchConfiguration(name), value_type=str)
     return LaunchDescription([
-        DeclareLaunchArgument('port', default_value='/dev/ttyACM0', description='serial device, socket://host:port, sim or sim:link'),
+        DeclareLaunchArgument('port', default_value='/dev/ttyACM0', description='serial device, socket://host:port, sim:rail, sim:link or sim:iris'),
         DeclareLaunchArgument('config', default_value=config, description='parameter file'),
-        DeclareLaunchArgument('models', default_value='', description='folder with rail/ and link/, default: package cobot_gripper_robots'),
-        DeclareLaunchArgument('view', default_value='none', choices=['none', 'rail', 'link'], description='show this gripper in RViz'),
+        DeclareLaunchArgument('models', default_value='', description='folder with rail/, link/ and iris/, default: package cobot_gripper_robots'),
+        DeclareLaunchArgument('view', default_value='none', choices=['none', 'rail', 'link', 'iris'], description='show this gripper in RViz'),
         Node(package='cobot_gripper_driver', executable='gripper_node', name='cobot_gripper', output='screen',
              parameters=[LaunchConfiguration('config'), {'port': text('port'), 'models': text('models')}]),
         OpaqueFunction(function=view),

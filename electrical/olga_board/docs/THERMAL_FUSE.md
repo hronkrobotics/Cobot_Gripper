@@ -27,6 +27,8 @@ flowchart LR
 
 Too much heat opens the fuse while you solder, and you cannot see that. So keep to the lengths. The wire from the plug to the fuse is 40 mm long. The wire from the fuse to the gray wire is 80 mm long, because it has to come back from R11 to the plug first. A shorter one would pull at the fuse. You need long nose pliers, shrink sleeve, a rubber band and polyimide tape (Kapton, list no. E95).
 
+![The fuse lead, drawn to scale: 30 mm of bare lead and 40 mm of wire to the plug, and the folded lead with 80 mm of wire to the robot cable](fuse_lead.png)
+
 1. Beep the new fuse. It must beep.
 2. Cut both leads to 30 mm, measured from the end of the body.
 3. Hold one lead with the pliers, right at the body. Bend the lead behind the pliers, never at the body: 3 mm stay straight.
@@ -45,6 +47,8 @@ Too much heat opens the fuse while you solder, and you cannot see that. So keep 
 ## Lay it on R11
 
 Do this with the board still outside the hand, the power off, both plugs in, and the XIAO, U2 and U4 in their sockets.
+
+![The fuse lies on R11, the fold ends before the middle of row 18, and both wires run over U4 and JP1 to the plug J1](fuse_on_r11.png)
 
 1. Cut two strips of polyimide tape, 5 mm wide and 60 mm long.
 2. Pull one strip halfway through the 2 mm gap under R11, sticky side up, beside rows 13 and 14. Tweezers help. The legs of Q1 are in the way further up.

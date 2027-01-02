@@ -1,4 +1,4 @@
-// Firmware for both grippers with the AK45-10 motor: connects lib/gripper_app to the XIAO board.
+// Firmware for all three hands with the AK45-10 motor: connects lib/gripper_app to the XIAO board.
 //
 //   control task    every ms: CAN, voltage of the robot, brake, motor control, button. Never waits for the other one
 //   loop()          Modbus on RS485 and USB, text commands, flash

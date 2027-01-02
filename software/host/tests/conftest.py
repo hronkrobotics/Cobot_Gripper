@@ -15,7 +15,7 @@ def clock(monkeypatch):
     return now
 
 
-@pytest.fixture(params=['rail', 'link'])
+@pytest.fixture(params=['rail', 'link', 'iris'])
 def sim(clock, request):
     return SimGripper(request.param)
 

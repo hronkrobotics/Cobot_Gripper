@@ -1,4 +1,4 @@
-"""Byte-exact frames of the common 2F grippers (from the maker's manual, CRCs checked again), and the rules of the registers."""
+"""Byte-exact frames of common two-finger grippers with Modbus RTU (published for them, CRCs checked again), and the rules of the registers."""
 import pytest
 
 from cobot_gripper import Status, modbus
@@ -47,7 +47,7 @@ def test_replies_of_the_manual(reply, values):
     assert {k: getattr(s, k) for k in values} == values
 
 
-@pytest.mark.parametrize('kind', ['rail', 'link'])
+@pytest.mark.parametrize('kind', ['rail', 'link', 'iris'])
 def test_a_program_for_a_2f_gripper_works(clock, kind):
     """Clear, activate, close, open, with the bytes of the manual."""
     def later(request):
@@ -67,7 +67,7 @@ def test_a_program_for_a_2f_gripper_works(clock, kind):
     sim.part = 60
     assert sim.handle(b('09 17 07 D0 00 03 03 E8 00 03 06 09 00 00 FF FF FF E6 3E'))[:7] == b('09 17 06 39 00 00 FF')     # moving in the same message
     reply = later('09 03 07 D0 00 03 04 0E')
-    assert reply[3] == 0xB9 and reg.mm_from_count(reply[7]) == pytest.approx(60 - .1 * min(100, sim.drive.possible_force(50)), abs=.5)     # the force bends the fingers
+    assert reply[3] == 0xB9 and reg.mm_from_count(reply[7]) == pytest.approx(60 - 2 * min(100, sim.drive.possible_force(50)) / sim.drive.stiff, abs=.5)     # the force bends the fingers
 
 
 # ---- rules of software/registers/README.md
@@ -87,7 +87,7 @@ def test_error_replies(ask, clock):
         return error(ask(16, first, len(values), *values))
     assert error(ask(3, 1500, 1)) == error(ask(3, 2000, 17)) == error(ask(3, 1007, 2)) == 2         # no such register
     assert write(2000, 1) == write(2100, 1) == 2 and error(ask(6, 2003, 5)) == 2                                       # only for reading
-    assert write(1100, 500, 60, 300) == write(1100, 500, 9, 300, 0) == write(1200, 4663, 3) == write(1200, 1, 1) == 3
+    assert write(1100, 500, 60, 300) == write(1100, 500, 9, 300, 0) == write(1200, 4663, 4) == write(1200, 1, 1) == 3
     assert write(1100, *reg.move(50)) == 6                                                           # not activated
     assert write(1000, 0, 0, 0) is None and write(1000, 256, 0, 0) is None
     assert write(4000, 5) == 6 and write(1200, 4663, 1) == 6                                         # only while it is off
@@ -110,14 +110,14 @@ def test_nothing_of_a_refused_function_23_happens(clock):
 
 
 def test_every_status_word_fits_its_place(clock):
-    for kind in ('rail', 'link'):
+    for kind in ('rail', 'link', 'iris'):
         sim = SimGripper(kind, homed=False)
-        send = [modbus.write_frame(9, reg.HOME, reg.home(kind == 'link' and 2 or 1))] + [modbus.read_frame(9, reg.STATUS, 16)] * 900
+        send = [modbus.write_frame(9, reg.HOME, reg.home(sim.kind))] + [modbus.read_frame(9, reg.STATUS, 16)] * 900
         for request in send:
             clock[0] += .02
             reply = sim.handle(request)
         d = reg.decode(reg.STATUS, [int.from_bytes(reply[i:i + 2], 'big') for i in range(3, 35, 2)])
-        assert d['gSTA'] == 3 and d['OPENING'] == pytest.approx(140 if kind == 'link' else min(100, sim.drive.free_opening()), abs=.1) and d['SUPPLY'] == 24 and d['GRIPPER_TYPE'] == sim.kind
+        assert d['gSTA'] == 3 and d['OPENING'] == pytest.approx({'rail': sim.drive.free_opening(), 'link': 140, 'iris': 12}[kind], abs=.1) and d['SUPPLY'] == 24 and d['GRIPPER_TYPE'] == sim.kind
         assert d['TIP_SHIFT'] == pytest.approx(reg.tip_shift(sim.kind, d['OPENING']), abs=.05)
 
 

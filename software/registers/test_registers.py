@@ -196,13 +196,14 @@ def test_the_rest_of_the_header(tmp_path):
 
 
 def test_values_out_of_range_never_leave_python():
-    for bad in (dict(opening=141), dict(opening=-1), dict(opening=50, force=4), dict(opening=50, speed=0), dict(opening=math.nan)):
-        with pytest.raises(ValueError):
+    for bad in (dict(opening=151), dict(opening=-1), dict(opening=50, force=4), dict(opening=50, speed=0), dict(opening=math.nan), dict(opening=math.inf),
+                dict(opening=50, part_width=-math.inf)):
+        with pytest.raises(ValueError, match='is out of range, allowed is'):
             reg.move(**bad)
     with pytest.raises(ValueError):
         reg.home(0)
     with pytest.raises(ValueError):
-        reg.home(3)
+        reg.home(4)
 
 
 def test_new_things_are_in_free_places():
@@ -229,7 +230,7 @@ def test_decode():
     assert reg.text(reg.StopReason.PART) == 'touched a part while closing and holds it'
 
 
-# ---- the common 2F grippers, and the firmware ----------------------------------------------------------------------
+# ---- common two-finger grippers with Modbus RTU, and the firmware ---------------------------------------------------
 def test_the_2f_registers_stay():
     """These places and values are what existing drivers use. This test is written by hand on purpose."""
     s = MAP['serial']
@@ -318,7 +319,7 @@ def test_readme_examples_are_allowed_and_mean_what_they_say():
                 for _, r in NUMBERS.values():
                     assert r['at'] != first + i or r['min'] <= word <= r['max']
     assert writes[1100] == [reg.move(50, 60, 30), reg.move(0, 60, 30, 40)]
-    assert writes[1200] == [reg.home(reg.GripperType.RAIL), reg.home(reg.GripperType.LINK)]
+    assert writes[1200] == [reg.home(t) for t in reg.GripperType if t]
     assert writes[1000][-1] == reg.command()[:1]
 
 

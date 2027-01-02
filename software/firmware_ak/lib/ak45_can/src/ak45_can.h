@@ -27,6 +27,7 @@ struct Motor {
   float torquePerAmp;       // N m at the output per A of Iq
   float ratio;
   float polePairs;          // product page
+  float fieldPerNm = 1.0f;  // torque field of the MIT frame for 1 N m: 1 = it is in N m, 1 / torquePerAmp = it is the Iq current in A. Test T04 tells
 };
 constexpr Motor AK45_10{"AK45-10", 12.56f, 20.0f, 8.0f, 500.0f, 5.0f, 1.1286f, 10.0f, 14.0f};
 constexpr Motor AK45_36{"AK45-36", 12.56f, 6.0f, 34.0f, 500.0f, 5.0f, 3.9790f, 36.0f, 14.0f};

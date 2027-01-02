@@ -4,17 +4,19 @@
     python software/update_from_cad.py --check    changes nothing. Says in about a minute what is out of date, exit code 1 if something is
     python software/update_from_cad.py --all      also the long tests: all of the firmware, and the whole day with every program
 
-First let the CAD write its motion files, "python calc.py --json" in mechanical/link and mechanical/rail. Then this. In this order it runs:
+First let the CAD write its motion files, "python calc.py --json" in mechanical/link, mechanical/rail and mechanical/iris. Then this. In this order it runs:
 
-    firmware_ak/tools/make_grippers.py    motion.json of both grippers -> firmware, its simulation, CONTROL.md
+    firmware_ak/tools/make_grippers.py    motion.json of all grippers -> firmware, its simulation, CONTROL.md
     registers/gen.py                      registers.json and the tip movement -> C++, Python, page of the registers
     host/make_geometry.py                 parts tables and motion.json -> tip height, mass, center of mass, forces, texts, Lua, URScript
 
 If one of them finds a mistake it stops there. Afterwards load the new firmware into the board and home the gripper again.
-Needs: pip install pyserial pytest build123d, a C++ compiler for the tests of the firmware, and lua or texlua (or its path in LUA) for the Lua
-script. What is missing is named at the end, exit code 1. No gripper: everything is calculated or simulated.
+Needs: pip install pyserial pytest, the CAD packages ("All steps with CAD" in dev/tools/README.md), a C++ compiler for the tests of the firmware
+(g++, clang++ or pip install ziglang), and lua or texlua (or its path in LUA) for the Lua script. What is missing is named at the end, exit code 1.
+No gripper: everything is calculated or simulated.
 """
 import argparse
+import importlib.util
 import os
 import re
 import shutil
@@ -29,6 +31,7 @@ DATA = HERE / 'host/cobot_gripper/geometry_data.py'
 ENDINGS = {'.h', '.py', '.json', '.md', '.lua', '.script'}
 PYTEST = '-m', 'pytest', '-q', '-p', 'no:cacheprovider'
 GENERATORS = 'firmware_ak/tools/make_grippers.py', 'registers/gen.py', 'host/make_geometry.py'
+NO_CAD = 2                                   # exit code of make_geometry.py: this Python has no CAD packages, all the rest is right
 QUICK = [                                    # name, folder, arguments for Python, needs a C++ compiler
     ('registers', 'registers', [*PYTEST, 'test_registers.py'], False),
     ('PC: geometry, frames, gripper', 'host', [*PYTEST, 'tests/test_geometry.py', 'tests/test_frames.py', 'tests/test_gripper.py'], False),
@@ -100,12 +103,12 @@ def differences(before, after):
 
 def tests(which):
     """Runs them one after the other. Returns the names that failed and the ones that could not run."""
-    compiler = os.environ.get('CXX') or any(map(shutil.which, ('g++', 'clang++')))
+    compiler = os.environ.get('CXX') or any(map(shutil.which, ('g++', 'clang++'))) or importlib.util.find_spec('ziglang')
     failed, skipped = [], []
     for name, folder, arguments, needs in which:
         if needs and not compiler:
             skipped.append(name)
-            print(f'  NOT RUN  {name}: no C++ compiler (g++ or clang++)')
+            print(f'  NOT RUN  {name}: no C++ compiler (g++ or clang++, or: pip install ziglang)')
             continue
         start = time.perf_counter()
         code, said = run(folder, arguments)
@@ -127,20 +130,22 @@ def main():
     if a.check and a.all:
         p.error('--check runs no tests')
 
-    before, bad = texts(), []
+    before, bad, no_cad = texts(), [], False
     for script in GENERATORS:
         folder, name = script.rsplit('/', 1)
         print(script, flush=True)
         code, said = run(folder, [name, *(['--check'] if a.check else [])])
         show(said)
-        if code:
+        if script == GENERATORS[-1] and code == NO_CAD:
+            no_cad = True
+        elif code:
             bad.append(script)
             if not a.check and script != GENERATORS[-1]:             # the last one goes on with the old CAD numbers by itself
                 print(f'\nSTOPPED: {script} found a mistake, see above. The scripts after it did not run.')
                 show('\n'.join(differences(before, texts())) or 'No file was changed.')
                 return 1
     if a.check:
-        print(f'\nOut of date or wrong: {", ".join(bad)}. Nothing was changed.' if bad else '\nEverything is up to date. Nothing was changed.')
+        print((f'\nOut of date or wrong: {", ".join(bad)}.' if bad else '\nEverything is up to date' + (', but the CAD part was not checked, its packages are missing.' if no_cad else '.')) + ' Nothing was changed.')
         return bool(bad)
 
     changed = differences(before, texts())
@@ -148,6 +153,7 @@ def main():
     show('\n'.join(changed), 200) if changed else None
     print('\nTests, all simulated:', flush=True)
     failed, skipped = tests(QUICK + LONG * a.all)
+    skipped += ['the CAD part, tip height and mass: its packages are missing'] * no_cad
     if skipped:
         print(f'\nNOT TESTED: {", ".join(skipped)}')
     if bad or failed:

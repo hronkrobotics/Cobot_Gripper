@@ -48,11 +48,11 @@ TEST(gearing_there_and_back) {
 TEST(gearing_refuses_bad_tables) {
   static constexpr Row tooFar[] = {{0, 0, 20, 30}, {7, 140, 20, 30}}, backwards[] = {{0, 0, 20, 30}, {1, 40, 20, 30}, {2, 30, 20, 30}},
                        wild[] = {{0, 0, 200, 30}, {1, 10, 200, 30}}, pushes[] = {{0, 0, 20, -5}, {1, 20, 20, 30}};
-  CHECK(!Gearing(tooFar, 2, 0.9f).good());                    // more than one turn: the angle is not known after power on
-  CHECK(!Gearing(backwards, 3, 0.9f).good());
-  CHECK(!Gearing(wild, 2, 0.9f).good());                      // the curve would run backwards between the rows
-  CHECK(!Gearing(pushes, 2, 0.9f).good());
-  CHECK(!Gearing(RAIL_ROWS, 1, 0.9f).good());
+  CHECK(!Gearing(tooFar, 2, 0.9f, 2).good());                    // more than one turn: the angle is not known after power on
+  CHECK(!Gearing(backwards, 3, 0.9f, 2).good());
+  CHECK(!Gearing(wild, 2, 0.9f, 2).good());                      // the curve would run backwards between the rows
+  CHECK(!Gearing(pushes, 2, 0.9f, 2).good());
+  CHECK(!Gearing(RAIL_ROWS, 1, 0.9f, 2).good());
 }
 
 TEST(supply_torque_limit_matches_the_power) {

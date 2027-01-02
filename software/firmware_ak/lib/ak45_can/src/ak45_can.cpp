@@ -55,10 +55,10 @@ const char* faultText(uint8_t code) {
 }
 
 Frame encodeMit(const Motor& m, uint8_t id, const Mit& c) {
-  const uint32_t kp = toBits(finite(c.kp), 0.0f, m.kpMax, 12), kd = toBits(finite(c.kd), 0.0f, m.kdMax, 12);
+  const uint32_t kp = toBits(finite(c.kp) * m.fieldPerNm, 0.0f, m.kpMax, 12), kd = toBits(finite(c.kd) * m.fieldPerNm, 0.0f, m.kdMax, 12);
   const uint32_t p = toBits(finite(c.position), -m.positionMax, m.positionMax, 16);
   const uint32_t v = toBits(finite(c.speed), -m.speedMax, m.speedMax, 12);
-  const uint32_t t = toBits(finite(c.torque), -m.torqueMax, m.torqueMax, 12);
+  const uint32_t t = toBits(finite(c.torque) * m.fieldPerNm, -m.torqueMax, m.torqueMax, 12);
   Frame f = frame(Mode::MIT, id, 8);
   put(f, 0, 3, static_cast<int32_t>(kp << 12 | kd));
   put(f, 3, 2, static_cast<int32_t>(p));

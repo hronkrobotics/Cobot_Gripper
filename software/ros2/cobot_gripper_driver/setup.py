@@ -16,7 +16,7 @@ setup(
     zip_safe=True,
     maintainer='Haroon Khalid',
     maintainer_email='noreply@hronk.ca',
-    description='ROS 2 driver of OLGA Rail and OLGA Link',
+    description='ROS 2 driver of OLGA Rail, OLGA Link and OLGA Iris',
     license='MIT',
     entry_points={'console_scripts': ['gripper_node = cobot_gripper_driver.gripper_node:main']},
 )

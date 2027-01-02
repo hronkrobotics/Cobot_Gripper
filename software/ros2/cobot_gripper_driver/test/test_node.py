@@ -19,7 +19,7 @@ import fake_ros  # noqa: E402
 
 fake_ros.install()
 from cobot_gripper import Gripper, RtuBus  # noqa: E402
-from cobot_gripper.geometry import drive  # noqa: E402
+from cobot_gripper.geometry import KINDS, drive  # noqa: E402
 from cobot_gripper.sim import SimGripper  # noqa: E402
 from cobot_gripper_driver import gripper_node  # noqa: E402
 
@@ -33,12 +33,14 @@ def until(condition, seconds=10):
         time.sleep(0.005)
 
 
-# joints as in the files of mechanical/cadkit/export_robot.py, made small: rail with one leading joint, link also with a rack
+# joints as in the files of mechanical/cadkit/export_robot.py, made small: rail and iris with one leading joint, link also with a rack
 TABLES = {
     'rail': (dict(finR_joint=('slide', True, False), finL_joint=('slide', False, True)),
              [['opening_mm', 'finR_joint_m', 'finL_joint_m'], [0, 0, 0], [140, .07, -.07]]),
     'link': (dict(arm_joint=('turn', True, False), other_joint=('turn', False, True), rack_joint=('slide', False, False)),
              [['opening_mm', 'arm_joint_rad', 'other_joint_rad', 'rack_joint_m'], [0, 0, 0, 0], [70, -.4, .4, .02], [140, -.9, .9, .05]]),
+    'iris': (dict(pinion_joint=('turn', False, True), arm1_joint=('turn', True, False), arm2_joint=('turn', False, True), arm3_joint=('turn', False, True)),
+             [['opening_mm', 'pinion_joint_rad', 'arm1_joint_rad', 'arm2_joint_rad', 'arm3_joint_rad'], [3, 0, 0, 0, 0], [150, -5, 2.1, 2.1, 2.1]]),
 }
 
 
@@ -73,10 +75,10 @@ def start(monkeypatch, models):
         node.destroy_node()
 
 
-@pytest.fixture(params=['rail', 'link'])
+@pytest.fixture(params=KINDS)
 def node(start, request):
     node = start(request.param)
-    assert node.services['~/activate']().success and node.sim.mm == 0
+    assert node.services['~/activate']().success and node.sim.mm == node.sim.closed
     assert node.send(0.14).wait() == 'succeeded'
     return node
 
@@ -103,6 +105,19 @@ def test_not_homed(start):
     until(lambda: node.topics['/diagnostics'] and node.topics['/diagnostics'][-1].status[0].level == b'\2')
 
 
+@pytest.mark.parametrize('kind', list(TABLES))
+def test_homed_while_the_node_runs(start, kind):
+    """The first day of a new hand: somebody homes it over USB, the node listens on RS485 since before."""
+    node = start(kind, homed=False)
+    assert not node.services['~/activate']().success
+    Gripper(RtuBus(node.sim)).home(kind, confirmed=True)
+    assert node.services['~/activate']().success
+    until(lambda: node.topics['joint_states'])
+    assert node.send(0.1).wait() == 'succeeded'
+    answer = node.services['~/park']()
+    assert answer.success and ('stays open' in answer.message) == (kind == 'link')
+
+
 def test_move(node):
     goal = node.send(0.1)
     assert goal.wait() == 'succeeded' and goal.result.reached_goal and not goal.result.stalled
@@ -110,6 +125,8 @@ def test_move(node):
     state = node.topics['joint_states'][-1]
     if node.sim.kind == 1:
         assert state.name == ['finR_joint'] and state.position == [pytest.approx(.05, abs=.0002)]
+    elif node.sim.kind == 3:
+        assert state.name == ['arm1_joint'] and state.position == [pytest.approx(2.1 * 97 / 147, abs=.003)]
     else:
         assert state.name == ['arm_joint', 'rack_joint'] and state.position[0] == pytest.approx(-.4 - .5 * 30 / 70, abs=.002)
     seen = [f.position for f in goal.feedback]
@@ -125,7 +142,7 @@ def test_grip(node, asked, real):
     goal = node.send(0.0, asked)
     assert goal.wait() == 'succeeded' and goal.result.stalled and not goal.result.reached_goal
     real = min(real, node.sim.drive.possible_force(node.sim.mm))              # OLGA Link does not reach 100 N there
-    assert goal.result.position == pytest.approx(0.06 - real / 10000, abs=0.0002) and goal.result.effort == pytest.approx(real, abs=.5)
+    assert goal.result.position == pytest.approx(0.06 - node.sim.give * real / 1000, abs=0.0002) and goal.result.effort == pytest.approx(real, abs=.5)
     assert node.sim.newton == pytest.approx(real, abs=.5)
 
 
@@ -142,7 +159,21 @@ def test_limited_grip_says_so(start):
     assert node.topics['/diagnostics'][-1].status[0].level == b'\1' and float(newest(node)['heat']) > 50
 
 
-@pytest.mark.parametrize('kind, text, mm', [('rail', 'cannot park', drive('rail').wait), ('link', 'stays open without power', 140)])
+@pytest.mark.parametrize('kind, may, text', [('rail', 90, 'gets warm'), ('link', 58, 'gets warm'), ('iris', 12, 'snap it shut')])
+def test_an_empty_hand_that_waits_far_open(start, kind, may, text):
+    """The diagnostics say up to where it may wait, and why. It is a hint, no fault: the level stays OK."""
+    node = start(kind)
+    node.services['~/activate']()
+    node.send(0.12).wait()
+    until(lambda: text in node.topics['/diagnostics'][-1].status[0].message)
+    assert f'{float(newest(node)["wait_opening"]):.0f} mm or less' in node.topics['/diagnostics'][-1].status[0].message
+    assert float(newest(node)['wait_opening']) == pytest.approx(may, abs=1) and node.topics['/diagnostics'][-1].status[0].level == b'\0'
+    assert node.services['~/park']().success
+    until(lambda: text not in node.topics['/diagnostics'][-1].status[0].message)
+
+
+@pytest.mark.parametrize('kind, text, mm', [('rail', 'cannot park', drive('rail').wait), ('link', 'stays open without power', 140),
+                                            ('iris', 'cannot park', drive('iris').wait)])
 def test_park_service(start, kind, text, mm):
     node = start(kind)
     assert not node.services['~/park']().success                  # not active yet
@@ -217,19 +248,25 @@ def test_stop_service(node):
     assert goal.wait() == 'aborted' and node.sim.mm > 0
 
 
-@pytest.mark.parametrize('position', [100.0, -0.01, 0.1412, math.nan])
+@pytest.mark.parametrize('position', [100.0, -0.01, 0.1512, math.nan])
 def test_wrong_unit_is_rejected(node, position):
     assert node.send(position) is None and 'opening in m' in node.log[-1]
 
 
-@pytest.mark.parametrize('kind, value, mm', [('rail', .03, 60), ('link', -.2, 35), ('link', -.9, 140)])
+@pytest.mark.parametrize('kind, value, mm', [('rail', .03, 60), ('link', -.2, 35), ('link', -.9, 140), ('iris', 1.05, 76.5), ('iris', 2.1, 150)])
 def test_joint_goals(start, kind, value, mm):
     node = start(kind, goal_is_joint=True)
     assert node.services['~/activate']().success
     goal = node.send(value)
     assert goal.wait() == 'succeeded' and node.sim.mm == pytest.approx(mm, abs=.1)
     assert goal.result.position == pytest.approx(value, abs=.001)
-    assert node.send(1.5) is None and 'limits' in node.log[-1]
+    assert node.send(2.5) is None and 'limits' in node.log[-1]
+
+
+def test_every_hand_opens_as_far_as_it_can(node):
+    full = node.sim.full / 1000
+    assert node.send(full).wait() == 'succeeded' and node.sim.mm == node.sim.full
+    assert node.send(full + .002) is None and f'outside 0 to {full:g}' in node.log[-1]
 
 
 def test_without_model_files(start, tmp_path):
@@ -307,7 +344,7 @@ def test_main_closes_the_port(start, monkeypatch):
 REAL = HERE.parents[4] / 'dev/simulation/robots'
 
 
-@pytest.mark.parametrize('kind', ['rail', 'link'])
+@pytest.mark.parametrize('kind', KINDS)
 def test_exported_model(kind):
     """The files of the CAD, if they are there: names in the table fit the URDF, and all meshes exist."""
     if not (REAL / kind / f'{kind}_curves.csv').exists():
@@ -318,10 +355,13 @@ def test_exported_model(kind):
     assert {n for n, j in joints.items() if j.find('mimic') is None} == set(model.published)
     for name in model.published:
         limit = joints[name].find('limit')
-        for mm in (0, 70, 140):
+        for mm in (0, 70, drive(kind).full):
             assert float(limit.get('lower')) - 1e-6 <= model.value(name, mm) <= float(limit.get('upper')) + 1e-6
-    for mm in range(0, 141, 7):
+    for mm in range(0 if kind != 'iris' else 7, int(drive(kind).full) + 1, 7):       # the fingers of Iris touch at 2.6 mm
         assert model.opening(model.value(model.lead, mm)) == pytest.approx(mm, abs=.01)
     start = 'package://cobot_gripper_robots/'
     meshes = {m.get('filename') for m in root.iter('mesh')}
-    assert meshes and all(m.startswith(start) and (REAL / m[len(start):]).exists() for m in meshes)
+    assert meshes and all(m.startswith(start) for m in meshes)
+    if not (REAL / kind / 'meshes').exists():
+        pytest.skip(f'no meshes in this copy. They come from: python mechanical/cadkit/export_robot.py {kind} notest')
+    assert all((REAL / m[len(start):]).exists() for m in meshes)

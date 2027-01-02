@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 from cobot_gripper import ModbusError, RtuBus
 from cobot_gripper import gripper_registers as reg
-from cobot_gripper.geometry import drive, tip_move
+from cobot_gripper.geometry import KINDS, drive, tip_move
 from cobot_gripper.sim import SimGripper
 
 HERE = Path(__file__).resolve().parent
@@ -25,12 +25,16 @@ class Robot:
     def __init__(self, kind='rail', part=None):
         self.sim, self.calls, self.printed = SimGripper(kind, part=part), [], []
         self.sim.power(False)
-        self.bus = None
+        self.bus, self.links = None, set()                         # the controller has room for 5 links
 
     def ModbusCreate(self, ip, port, slave, rtu):
         assert (ip, port, rtu) == ('127.0.0.1', '60000', '1')
+        free = sorted(set(range(5)) - self.links)
+        if not free:
+            return -1, 0
+        self.links.add(free[0])
         self.bus = RtuBus(self.sim, slave=int(slave), retries=0)
-        return 0, 0
+        return 0, free[0]
 
     def GetHoldRegs(self, _, addr, n, kind):
         assert kind == 'U16' and int(n) <= 13
@@ -48,7 +52,8 @@ class Robot:
             pass                                                   # the script sees nothing of it
         return []
 
-    def ModbusClose(self, _):
+    def ModbusClose(self, link):
+        self.links.discard(int(link))
         self.bus = None
         return [0]
 
@@ -93,15 +98,25 @@ def script(tmp_path, robot, lines):
     return robot.run(FILES[0], main)
 
 
-@pytest.mark.parametrize('kind', ['rail', 'link'])
-@pytest.mark.parametrize('part, text', [(60, 'holding a part, about 58 mm wide'), (None, 'nothing between the pads')])
+@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('part, text', [(60, 'holding a part, about {} mm wide'), (None, 'nothing between the pads')])
 def test_example(clock, kind, part, text):
     robot = Robot(kind, part)
     assert robot.run(*FILES), robot.printed
     link = kind == 'link'
-    assert robot.printed[0] == text and ('parked' if link else 'cannot park') in robot.printed[-1]
-    assert robot.sim.mm == pytest.approx(140 if link else min(100, drive('rail').wait), abs=0.1) and robot.bus is None
-    assert robot.calls.count('Sync') == (4 if link or drive('rail').wait < 100 else 3)     # one before every move. Rail may already stand where it may wait
+    assert robot.printed[0] == text.format(59 if kind == 'iris' else 58) and ('parked' if link else 'cannot park') in robot.printed[-1]       # the fingers bend, those of Iris less
+    wait = 140 if link else min(70, drive(kind).wait)                    # the example opens to 70 mm
+    if part and wait < part:                                             # OLGA Iris waits nearly closed, and nobody took the part away: it stands at the part again
+        wait = part - robot.sim.give * robot.sim.force
+    assert robot.sim.mm == pytest.approx(wait, abs=0.1) and robot.bus is None
+    assert robot.calls.count('Sync') == (4 if link or drive(kind).wait < 70 else 3)      # one before every move. Rail already stands where it may wait
+
+
+def test_links_left_over_from_programs_that_were_stopped(clock, tmp_path):
+    robot = Robot('rail')
+    robot.links = set(range(5))
+    assert script(tmp_path, robot, 'GripperActivate() print(GripperStatus().ready)'), robot.printed
+    assert robot.printed == ['true'] and robot.links == {0}
 
 
 def test_park_and_flags(clock, tmp_path):
@@ -120,6 +135,9 @@ def test_warnings(clock, tmp_path):
     robot = Robot('rail')
     assert script(tmp_path, robot, 'GripperActivate() GripperOpen() print(GripperWarnings()[1]) print(GripperReserve().wait > 80)'), robot.printed
     assert 'GripperPark' in robot.printed[0] and robot.printed[1] == 'true'
+    robot = Robot('iris')                       # its motor stays cool, but the springs may snap the open hand shut
+    assert script(tmp_path, robot, 'GripperActivate() GripperOpen() print(GripperWarnings()[1]) print(GripperReserve().wait) GripperPark() print(#GripperWarnings())'), robot.printed
+    assert 'snap it shut' in robot.printed[0] and 'warm' not in robot.printed[0] and [float(t) for t in robot.printed[1:]] == [12, 0]
 
 
 @pytest.mark.parametrize('action', ['GripperHolding()', 'GripperOpen()', 'GripperWarnings()', 'GripperPark()'])
@@ -171,7 +189,7 @@ def test_too_hot_to_close(clock, tmp_path):
     assert 'did not take the move, fault 8' in ' '.join(robot.printed) and robot.sim.mm == 100
 
 
-@pytest.mark.parametrize('kind', ['rail', 'link'])
+@pytest.mark.parametrize('kind', KINDS)
 def test_tip_move_is_the_same_as_in_python(clock, tmp_path, kind):
     pairs = [(140, 60), (0, 140), (33, 7.5), (140, 140), (-3, 150)]
     robot = Robot(kind)
@@ -298,6 +316,7 @@ def test_nothing_switches_the_power_on_again(clock, tmp_path):
     ('GripperClose()', 'Only the springs hold a part. Call GripperActivate first'),
     ('GripperActivate() GripperMove(141)', 'gripper: allowed are 0 to 140 mm'),
     ('GripperActivate() GripperMove(50, 50, 101)', 'gripper: allowed are 0 to 140 mm'),
+    ('GripperActivate() GripperMove(50, 50, 30, 141)', 'gripper: allowed are 0 to 140 mm'),
     # the gripper ends a move by itself if it is too hot or was left alone for too long
     ('GripperActivate() GripperWait = function() Sleep(2000) return GripperStatus() end GripperMove(140, 10)', 'gripper: stopped before the target, fault 9'),
 ])
@@ -305,6 +324,13 @@ def test_clear_errors(clock, tmp_path, lines, text):
     robot = Robot()
     assert not script(tmp_path, robot, lines)
     assert text in ' '.join(robot.printed)
+
+
+def test_iris_opens_to_150(clock, tmp_path):
+    robot = Robot('iris')
+    assert script(tmp_path, robot, 'GripperActivate() GripperMove(141) GripperOpen() print(GripperStatus().mm, GripperPark(), GripperStatus().mm)'), robot.printed
+    assert robot.printed == ['150.0\tfalse\t12.0'] and robot.sim.mm == 12 == drive('iris').wait
+    assert not script(tmp_path, robot, 'GripperActivate() GripperMove(151)') and 'allowed are 0 to 150 mm' in ' '.join(robot.printed)
 
 
 def test_other_errors(clock, tmp_path):

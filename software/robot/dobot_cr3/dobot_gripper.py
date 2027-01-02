@@ -3,7 +3,7 @@
     PC --TCP port 29999--> controller --RS485 in the wrist connector--> gripper
 
     python dobot_gripper.py 192.168.5.1       run the demo
-    python dobot_gripper.py --fake            same demo against a fake controller, no robot needed (--fake link: link gripper)
+    python dobot_gripper.py --fake            same demo against a fake controller, no robot needed (--fake link, --fake iris)
 
 The demo moves only the gripper, never the arm. Home the gripper on a PC before, once after the assembly (software/host).
 Call park() before you switch the robot off or press the stop button on purpose. BrakeBroken and BoardSilent mean: switch the tool power off at once.
@@ -22,7 +22,7 @@ try:
 except ImportError:                       # not installed: use the copy in this repository
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'host'))
 from cobot_gripper import PATIENCE, BoardSilent, BrakeBroken, Gripper, GripperError
-from cobot_gripper.geometry import tip_move
+from cobot_gripper.geometry import KINDS, tip_move
 from cobot_gripper.gripper_registers import BAUD, SLAVE_ID, STATUS
 from cobot_gripper.modbus import PAUSE
 
@@ -165,11 +165,11 @@ def demo(g):
     print('activate, open fingers close first:', g.activate())
     kind = g.type
     print('type:', kind.name.lower())
-    print('open to 100 mm:', g.open(100))
+    print('open to 70 mm:', g.open(70))                   # 10 mm wider than the part
     s = g.close(width=60, force=20)
     print(f'holding a part, about {s.mm:.0f} mm wide' if s.holding else 'nothing between the pads')
-    print(f'fingertips: from 100 to {s.mm:.0f} mm the arm must move {tip_move(kind, 100, s.mm):.1f} mm along its tool Z to keep them at one height')
-    print('open again:', g.open(100))
+    print(f'fingertips: from 70 to {s.mm:.0f} mm the arm must move {tip_move(kind, 70, s.mm):.1f} mm along its tool Z to keep them at one height')
+    print('open again:', g.open(70))
     for text in g.warnings():
         print('WARNING:', text)
     print('park:', 'stays open without power' if g.park() else 'this gripper cannot park, without the 24 V its fingers close')
@@ -179,7 +179,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='Gripper demo through a Dobot CR3 controller (V3).')
     ap.add_argument('ip', nargs='?', default='192.168.5.1', help='controller address (192.168.5.1)')
     ap.add_argument('--port', type=int, default=29999)
-    ap.add_argument('--fake', nargs='?', const='rail', choices=('rail', 'link'), help='start a fake controller with a simulated gripper')
+    ap.add_argument('--fake', nargs='?', const='rail', choices=KINDS, help='start a fake controller with a simulated gripper')
     a = ap.parse_args(argv)
     if a.fake:
         from fake_dobot import FakeDobot, FakeServer

@@ -1,6 +1,6 @@
-"""A normal working day of both grippers, played on this computer: the real firmware against every program that can drive it.
+"""A normal working day of all three grippers, played on this computer: the real firmware against every program that can drive it.
 
-    python day.py                      all programs, both grippers, 15 to 30 minutes
+    python day.py                      all programs, all grippers, 10 to 45 minutes
     python day.py rail dobot-lua       only these
 
 The motor, the fingers and the cables are simulated, the firmware and the programs are the real ones. After every step the
@@ -21,11 +21,12 @@ from contextlib import suppress
 from device import RS485, SOFTWARE, USB, Clock, Device, Port, library, real_sleep
 
 from cobot_gripper import Gripper, GripperError, GripperType, RtuBus
-from cobot_gripper.geometry import drive
+from cobot_gripper.geometry import KINDS, drive
+from cobot_gripper.gripper_registers import WAIT_OPENING
 
 PICKS = 50
-SOFT = 3.0                       # mm that soft pads give way: closed on nothing the real opening is below 0, and reads as 0
-CUT = {'rail': 75, 'link': 120}  # mm/s of each finger that the brake on the board may let through when the 24 V go away
+SOFT = 3.0                       # mm that soft pads give way: closed on nothing the real opening is below Drive.closed
+CUT = {'rail': 75, 'link': 120, 'iris': 95}  # mm/s of each finger that the brake on the board may let through when the 24 V go away
 HOLD = 600                       # s of the long grip
 
 
@@ -301,7 +302,16 @@ class Day:
         self.d = Device(lib, self.clock, kind)
         self.pc = Gripper(RtuBus(self.d.port(USB)))                             # somebody with a laptop
         self.step, self.drive = '', drive(kind)
-        self.home_end = 140 if self.drive.parks else min(100, self.drive.free_opening())
+        self.full, self.closed = self.drive.full, self.drive.closed
+        self.home_end = self.drive.home_end()
+
+    def can(self, force, mm=60):
+        """N that this hand presses a part of this width with, when a program asks for force."""
+        return min(force, self.drive.possible_force(mm))
+
+    def springs(self, mm=60):
+        """N that the springs hold at least without the motor. Friction takes a part away."""
+        return min(20, .6 * self.drive.spring(mm))
 
     def check(self, good, text):
         self.checks += 1
@@ -371,9 +381,9 @@ class Day:
         self.d.part = width
         self.p.close(width, force, speed)
 
-    def empty(self, mm=140):
+    def empty(self, mm=None):
         """Open, then the part is taken away."""
-        self.p.open(mm)
+        self.p.open(mm or self.full)
         self.d.part = None
 
     # ---- the steps
@@ -391,8 +401,10 @@ class Day:
         self.pc.home(self.kind, confirmed=True)
         self.check(self.pc.type.name.lower() == self.kind, 'the type was not stored')
         self.near(d.mm, self.home_end, 1.5, 'opening after homing')
-        waits, says = self.pc.reserve().wait_opening, self.drive.free_opening()          # near the middle the torque hardly changes over many mm
-        self.check(abs(self.drive.pull(waits) - self.drive.pull(says)) < .05, f'the waiting opening of the firmware is {waits}, not {says:.1f}')
+        waits, says = WAIT_OPENING.real(self.pc.bus.read(WAIT_OPENING.address, 1)[0]), self.drive.free_opening()
+        self.check(abs(self.drive.pull(waits) - self.drive.pull(says)) < .05,             # near the middle the torque hardly changes over many mm
+                   f'the waiting opening of the firmware is {waits}, not {says:.1f}')
+        self.check(self.pc.reserve().wait_opening == min(waits, self.drive.wait), 'the PC program names another place to wait')
         self.p.activate()
         self.near(self.p.mm(), d.mm, .5, 'opening after the activation')
 
@@ -401,12 +413,12 @@ class Day:
         self.worst = 0
         for i in range(PICKS):
             self.step = f'pick {i + 1}'
-            part = None if i % 8 == 5 else dice.randint(6, 260) / 2
+            part = None if i % 8 == 5 else max(dice.randint(6, 260) / 2, 3 + self.closed)
             force, speed = dice.randint(20, 90), dice.randint(15, 125)
             width = part if part and dice.random() < .5 else 0
-            goal = min(140, (part or 60) + dice.randint(8, 40))
+            goal = min(self.full, (part or 60) + dice.randint(8, 40))
             if d.part:
-                self.empty(min(140, d.part + 10))
+                self.empty(min(self.full, d.part + 10))
             p.open(goal)
             self.near(d.mm, goal, .5, 'opened')
             self.near(p.mm(), d.mm, .3, 'opening shown')
@@ -420,16 +432,16 @@ class Day:
             newton, mm = d.newton, d.mm                                         # now the robot would lift
             self.check(p.holding() == bool(part), f'{what}: says holding = {p.holding()}')
             if not part:
-                self.near(p.mm(), 0, .5, f'{what}: opening shown')
+                self.near(p.mm(), max(mm, 0), .7, f'{what}: opening shown')
                 continue
-            most = min(force, self.drive.possible_force(part))                  # wide open OLGA Link cannot press with everything
+            most = self.can(force, part)                                        # wide open OLGA Link cannot press with everything, OLGA Iris nowhere
             self.near(newton, most, max(2.5, .1 * force), f'{what}: real force')
             self.near(p.mm(), max(mm, 0), .5, f'{what}: opening shown')
             self.worst = max(self.worst, d.peak / force)
             if i % 5 == 0:
                 force = dice.randint(20, 90)
                 p.close(0, force, speed)
-                self.near(d.newton, min(force, self.drive.possible_force(part)), max(2.5, .1 * force), f'{what}, then {force} N: real force')
+                self.near(d.newton, self.can(force, part), max(2.5, .1 * force), f'{what}, then {force} N: real force')
                 self.check(p.holding(), 'lost it while the force changed')
 
     def lost_part(self):
@@ -441,14 +453,14 @@ class Day:
         for _ in range(20):
             self.clock.sleep(.1)
             p.holding()
-        self.near(d.mm, 0, SOFT, 'the fingers did not follow, opening')
+        self.near(d.mm, self.closed, SOFT, 'the fingers did not follow, opening')
         self.check(not p.holding(), 'says it holds nothing at all')
         self.grip(60)
         d.part = 40                                                             # it slips and is caught again at a thinner place
         for _ in range(20):
             self.clock.sleep(.1)
             p.holding()
-        self.check(p.holding() and d.newton > 20, 'did not catch it again')
+        self.check(p.holding() and d.newton > self.springs(40), 'did not catch it again')
         self.check(self.pc.details()['PART_LOST'], 'does not tell that it slipped')
 
     def robot_stop(self):
@@ -462,14 +474,14 @@ class Day:
         self.near(d.mm, here, .2, 'standing fingers')
         self.near(p.mm(), here, .3, 'opening shown')
         p.close(0, 30, 60)
-        self.near(d.mm, 0, SOFT, 'opening after the next command')
+        self.near(d.mm, self.closed, SOFT, 'opening after the next command')
         self.grip(50, 40)
         self.pause()
-        self.near(d.newton, 40, 4, 'force while nobody talks')
+        self.near(d.newton, self.can(40, 50), 4, 'force while nobody talks')
         self.check(p.holding(), 'forgot the part')
         p.close(0, 60, 60)
-        self.near(d.newton, 60, 6, 'force after the pause')
-        p.open(140)
+        self.near(d.newton, self.can(60, 50), 6, 'force after the pause')
+        p.open(self.full)
 
     def stop_call(self):
         d, p = self.d, self.p
@@ -487,21 +499,22 @@ class Day:
         self.grip(60, 60)
         d.power(False)
         self.clock.sleep(1)
-        self.check(d.newton > 20, f'the springs hold only {d.newton:.0f} N')
+        self.check(d.newton > self.springs(), f'the springs hold only {d.newton:.0f} N')
+        self.note(f'60 mm part, 24 V off: {d.newton:.0f} N on each finger')
         self.refused('reply|power|connect', p.holding)
         d.power(True)
         self.clock.sleep(2)
-        self.check(d.commands == 0 and d.newton > 20, 'something happened without a command')
+        self.check(d.commands == 0 and d.newton > self.springs(), 'something happened without a command')
         with suppress(Problem):                                                 # the program that was running
             self.refused('activ', p.close, 0, 30, 60)
-        self.check(d.newton > 20, 'the old program let the part go')
+        self.check(d.newton > self.springs(), 'the old program let the part go')
         p.start()
         p.activate()
         self.check(p.holding(), 'does not know about the held part')
         self.near(p.mm(), d.mm, .5, 'opening shown')
-        self.check(d.newton > 20, 'lost force in the activation')
+        self.check(d.newton > self.springs(), 'lost force in the activation')
         p.close(0, 45, 60)
-        self.near(d.newton, 45, 5, 'force after the activation')
+        self.near(d.newton, self.can(45), 5, 'force after the activation')
         p.open(120)
         d.part = None
         d.power(False)                                                          # open fingers close
@@ -510,7 +523,7 @@ class Day:
         self.clock.sleep(2)
         p.start()
         p.activate()
-        self.near(p.mm(), 0, .7, 'opening shown')
+        self.near(p.mm(), max(d.mm, 0), .5, 'opening shown')
         self.check(not p.holding(), 'says it holds nothing at all')
         d.set(d.MOTOR_BOOT, 1500)                                               # the motor starts later than the board
         d.power(False)
@@ -540,25 +553,25 @@ class Day:
         self.p.activate()
 
     def parking(self):
-        """Open fully, park, and switch the 24 V off for a while. OLGA Link must stay open, OLGA Rail closes and the program says so."""
+        """Open fully, park, and switch the 24 V off for a while. OLGA Link must stay open, the others close and the program says so."""
         d, p, link = self.d, self.p, self.drive.parks
         self.empty(110)
         self.check(p.park() == link, 'the answer to "does it stay open without power" is wrong')
         self.clock.sleep(1)
-        at, s = 140 if link else min(110, self.drive.wait), self.pc.details()
+        at, s = self.full if link else min(110, self.drive.wait), self.pc.details()
         self.near(d.mm, at, .7, 'where it waits')
         self.check(bool(s['PARKED']) == link, f'register 2007 says parked = {s["PARKED"]}')
         self.check(not link or abs(s['MOTOR_CURRENT']) < .02, f'a parked hand needs {s["MOTOR_CURRENT"]} A')
         fastest = self.cut(30 if link else 4)
-        self.near(d.mm, 140 if link else 0, .7 if link else SOFT, 'opening without the 24 V')
-        self.check(fastest < (1 if link else CUT['rail']), f'a finger moved with {fastest:.0f} mm/s')
+        self.near(d.mm, self.full if link else self.closed, .7 if link else SOFT, 'opening without the 24 V')
+        self.check(fastest < (1 if link else CUT[self.kind]), f'a finger moved with {fastest:.0f} mm/s')
         self.back()
         self.near(p.mm(), max(d.mm, 0), .5, 'opening shown')
-        self.near(d.mm, 140 if link else 0, .7 if link else SOFT, 'opening after the activation')
+        self.near(d.mm, self.full if link else self.closed, .7 if link else SOFT, 'opening after the activation')
         self.clock.sleep(.5)
         self.check(bool(self.pc.details()['PARKED']) == link, 'after power on the parked hand is not recognised')
         self.grip(60, 40)                                                       # and it works on
-        self.near(d.newton, 40, 5, 'force after parking')
+        self.near(d.newton, self.can(40), 5, 'force after parking')
         self.refused('part is held|put it down', p.park)
         self.check(p.holding(), 'park() dropped the part')
 
@@ -568,29 +581,30 @@ class Day:
         self.empty(100)
         fastest = self.cut()
         self.note(f'power cut at 100 mm: {fastest:.0f} mm/s')
-        self.near(d.mm, 0, SOFT, 'opening without the 24 V')
+        self.near(d.mm, self.closed, SOFT, 'opening without the 24 V')
         self.check(10 < fastest < CUT[self.kind], f'a finger moved with {fastest:.0f} mm/s')
         self.back()
-        self.near(p.mm(), 0, .7, 'opening shown')
+        self.near(p.mm(), max(d.mm, 0), .5, 'opening shown')
 
     def wide_part(self):
-        """100 N on a part of 138 mm. The motor of OLGA Link can add little there, more once the fingers have bent. If it is not enough, it
+        """100 N on a part that is 2 mm smaller than the open hand. The motor of OLGA Link can add little there, more once the fingers have bent. If it is not enough, it
         must say so."""
-        d, p = self.d, self.p
-        p.open(140)
-        d.part = 138
+        d, p, wide = self.d, self.p, self.full - 2
+        p.open(self.full)
+        d.part = wide
         p.close(0, 100, 60)
         self.clock.sleep(1)
         s, r = self.pc.details(), self.pc.reserve()
         self.check(p.holding(), 'does not hold the wide part')
         self.check(bool(s['LIMITED']) or d.newton > 90, f'does not say limited, but grips with {d.newton:.0f} N')
         self.near(s['FORCE'], d.newton, 10, 'force shown')
-        self.note(f'100 N at 138 mm: {d.newton:.0f} N real, {s["FORCE"]:.0f} N shown, {r.possible_force:.0f} N called possible, limited = {s["LIMITED"]}')
-        self.check(d.newton > .85 * self.drive.spring(138), f'only {d.newton:.0f} N')
-        self.check(d.newton > 90 or self.kind == 'link', f'only {d.newton:.0f} N')
-        p.close(0, 40, 60)
-        self.check(p.holding() and not self.pc.details()['LIMITED'], '40 N are possible, but it says limited')
-        p.open(140)
+        self.note(f'100 N at {wide:g} mm: {d.newton:.0f} N real, {s["FORCE"]:.0f} N shown, {r.possible_force:.0f} N called possible, limited = {s["LIMITED"]}')
+        self.check(d.newton > .85 * self.drive.spring(wide), f'only {d.newton:.0f} N')
+        self.check(d.newton > 90 or self.kind != 'rail', f'only {d.newton:.0f} N')
+        easy = 40 if self.kind != 'iris' else 30
+        p.close(0, easy, 60)
+        self.check(p.holding() and not self.pc.details()['LIMITED'], f'{easy} N are possible, but it says limited')
+        p.open(self.full)
 
     def long_grip(self):
         """100 N for ten minutes: first the warning, then slowly less force, and the part stays."""
@@ -604,8 +618,13 @@ class Day:
                 if warned is None and self.pc.details()['HEAT_WARNING']:
                     warned = second, d.newton
             forces.append(d.newton)
-        ever = self.drive.grip_for_ever(60)
+        ever = self.drive.force_when_warm(60)
         self.note(f'100 N on 60 mm: {first:.0f} N, warning after {warned and warned[0]} s, {forces[-1]:.0f} N after {HOLD} s, heat {self.pc.reserve().heat} %')
+        if self.drive.possible_force(60) <= ever:                               # OLGA Iris: the plastic allows less than the heat of the motor
+            self.check(warned is None and min(forces) > first - 1, f'a warning after {warned}, or the force fell to {min(forces):.0f} N')
+            p.open(100)
+            d.part = None
+            return
         self.check(warned is not None, 'no heat warning')
         self.check(warned is None or warned[1] > first - 3, 'the force fell before the warning came')
         self.check(min(forces) > ever - 6, f'only {min(forces):.0f} N left, {ever:.0f} N may stay for ever')
@@ -630,7 +649,7 @@ class Day:
             self.refused('24 V', p.activate)                                    # still broken
         d.power(False)                                                          # else a person does it
         self.clock.sleep(5)
-        self.check(d.newton > 20, 'dropped the part')
+        self.check(d.newton > self.springs(), 'dropped the part')
         d.set(d.BRAKE, 0)                                                       # a new board
         self.back()
         self.check(p.holding() and not self.pc.details()['SWITCH_OFF_24V'], 'does not work with the new board')
@@ -652,12 +671,12 @@ class Day:
         with suppress(Problem):
             self.check(not p.holding(), 'says it holds the part, but nothing is measured any more')
         self.clock.sleep(3)
-        self.check(d.newton > 20, 'dropped the part')
+        self.check(d.newton > self.springs(70), 'dropped the part')
         d.cable(True)
         self.clock.sleep(1)
         p.activate()
-        self.check(p.holding() and d.newton > 20, 'lost the part in the activation')
-        p.open(140)
+        self.check(p.holding() and d.newton > self.springs(70), 'lost the part in the activation')
+        p.open(self.full)
 
     def heat_and_dips(self):
         d, p = self.d, self.p
@@ -666,7 +685,7 @@ class Day:
         self.clock.sleep(.2)
         self.refused('hot', p.close, 0, 30, 60)
         self.near(d.mm, 100, .5, 'hot fingers')
-        p.open(140)
+        p.open(self.full)
         d.set(d.CELSIUS, 35)
         self.clock.sleep(.2)
         self.grip(60, 40)
@@ -674,10 +693,10 @@ class Day:
         self.clock.sleep(.1)
         d.set(d.VOLTS, 24)
         self.refused('24 V|10', p.close, 0, 40, 60)
-        self.check(d.newton > 20, 'the springs do not hold')
+        self.check(d.newton > self.springs(), 'the springs do not hold')
         p.activate()
         self.check(p.holding(), 'does not know about the held part')
-        p.open(140)
+        p.open(self.full)
 
     def two_masters(self):
         """The laptop reads over USB while the robot works. Somebody also types."""
@@ -691,7 +710,7 @@ class Day:
         self.near(s['FORCE'], d.newton, 5, 'force shown')
         self.near(s['OPENING'], d.mm, .3, 'opening shown')
         self.check(p.holding() and s['HOLDING'], 'the two do not agree')
-        p.open(140)
+        p.open(self.full)
 
     def bad_cable(self):
         """One byte in 1500 arrives damaged, in both directions."""
@@ -700,7 +719,7 @@ class Day:
         d.noise, before = 1 / 1500, d.damaged
         for i in range(8):
             self.grip(20 + 12 * i, 30 + 5 * i)
-            self.near(d.newton, 30 + 5 * i, 5, 'real force')
+            self.near(d.newton, self.can(30 + 5 * i, 20 + 12 * i), 5, 'real force')
             self.check(p.holding(), 'does not know about the part')
         self.empty()
         d.noise = 0
@@ -716,7 +735,7 @@ class Day:
             self.clock.sleep(8)
             self.refused('type', self.pc.home, self.other, True)
             if part:
-                self.refused('between', self.pc.home, self.kind, True)
+                self.refused('between|in its way', self.pc.home, self.kind, True)      # a wide part holds the fingers where the homing may not pull hard enough
             d.part = None
             self.check(self.pc.type == GripperType.NOT_SET, 'a homing that failed was stored')
             self.pc.off()
@@ -740,11 +759,11 @@ class Day:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('only', nargs='*', help='rail, link, ' + ', '.join(PROGRAMS))
+    ap.add_argument('only', nargs='*', help=', '.join([*KINDS, *PROGRAMS]))
     only = ap.parse_args().only
-    if bad := set(only) - {'rail', 'link', *PROGRAMS}:
+    if bad := set(only) - {*KINDS, *PROGRAMS}:
         ap.error(f'unknown: {", ".join(bad)}')
-    kinds = [k for k in ('rail', 'link') if k in only] or ['rail', 'link']
+    kinds = [k for k in KINDS if k in only] or list(KINDS)
     names = [n for n in PROGRAMS if n in only] or list(PROGRAMS)
     lib, wrong = library(), 0
     for kind in kinds:

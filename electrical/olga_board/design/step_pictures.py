@@ -2,6 +2,7 @@
 
     python step_pictures.py              draws docs/pcb_step_N.png and docs/perf_step_N.png and writes the tables of both pages
     python step_pictures.py pcb 3        only this picture
+    python step_pictures.py fuse         only the two pictures of the thermal fuse, docs/fuse_lead.png and docs/fuse_on_r11.png
     python step_pictures.py tables       only the tables
     python step_pictures.py check        changes nothing: are the tables up to date, and is every meter reading in them right?
 
@@ -622,9 +623,109 @@ def picture_modules(kind, n, path):
     save(fig, path)
 
 
+# ------------------------------------------------------------------ the two pictures of docs/THERMAL_FUSE.md
+WIRE, TAPE, CERAMIC = "#8b93a0", "#f0a83c", "#fbf7ea"
+
+
+def _wire(ax, k, pts, width=1.5, z=14):
+    xs, ys = zip(*pts)
+    ax.plot(xs, ys, color="#1c2433", lw=(width + 0.35) * k, solid_capstyle="round", solid_joinstyle="round", zorder=z)
+    ax.plot(xs, ys, color=WIRE, lw=width * k, solid_capstyle="round", solid_joinstyle="round", zorder=z + 0.1)
+
+
+def picture_fuse_lead(path):
+    """The fuse with its two leads, drawn to scale. Lengths from "Make the lead" in docs/THERMAL_FUSE.md. x in mm, the fold is at 0"""
+    fig, ax, k = W._axes(119, 39, 1700, False, (1.5, 0.5, -4, 3.5))
+    INK, LEAD = "#1c2433", "#c3c8cf"
+    say = lambda x, y, t, size=1.75, **kw: ax.text(x, y, t, fontsize=size * k, color=kw.pop("color", INK), ha=kw.pop("ha", "center"), va=kw.pop("va", "center"), zorder=30, **kw)
+
+    def lead(pts):
+        xs, ys = zip(*pts)
+        ax.plot(xs, ys, color=INK, lw=0.95 * k, solid_capstyle="butt", zorder=10)
+        ax.plot(xs, ys, color=LEAD, lw=0.65 * k, solid_capstyle="butt", zorder=10.1)
+
+    def length(x0, x1, y, t, edge):
+        for x in (x0, x1):
+            ax.plot([x, x], [y - 0.9, edge], color=INK, lw=0.09 * k, zorder=5)
+        ax.annotate("", (x0, y), (x1, y), arrowprops=dict(arrowstyle="<->", lw=0.16 * k, color=INK, shrinkA=0, shrinkB=0), zorder=5)
+        ax.text((x0 + x1) / 2, y, t, fontsize=1.75 * k, fontweight="bold", color=INK, ha="center", va="center", zorder=6, bbox=dict(facecolor="white", edgecolor="none", pad=0.25 * k))
+
+    top, low = 27.0, 22.4                                   # the straight lead lies above, the folded one below
+    body = (4.0, 20.0)
+    ax.add_patch(FancyBboxPatch((3.2, 20.9), 18.6, 8.6, boxstyle="round,pad=0,rounding_size=1.6", facecolor=TAPE, edgecolor="#8a5a10", lw=0.2 * k, alpha=0.45, zorder=8))
+    ax.add_patch(FancyBboxPatch((0.0, 20.9), 5.0, 8.6, boxstyle="round,pad=0,rounding_size=1.6", facecolor=TAPE, edgecolor="#8a5a10", lw=0.2 * k, alpha=0.45, zorder=8))
+    lead([(body[1], top), (50, top)])
+    t = np.linspace(-np.pi / 2, np.pi / 2, 30)
+    lead([(body[0], top), (2.6, top)] + [(2.6 - 1.9 * np.cos(q), (top + low) / 2 + (top - low) / 2 * np.sin(q)) for q in t[::-1]] + [(2.6, low), (27, low)])
+    ax.add_patch(FancyBboxPatch((body[0], top - 1.9), 16, 3.8, boxstyle="round,pad=0,rounding_size=0.9", facecolor=CERAMIC, edgecolor=INK, lw=0.24 * k, zorder=12))
+    say(12, top, "Thermal fuse", 1.6, fontweight="bold")
+    _wire(ax, k, [(50, top), (90, top)])
+    _wire(ax, k, [(27, low), (107, low)])
+    for x, y in ((50, top), (27, low)):
+        ax.add_patch(Circle((x, y), 1.3, facecolor="#dfe3e8", edgecolor=RED, lw=0.42 * k, zorder=16))
+    ax.add_patch(FancyBboxPatch((90, top - 3.2), 11, 6.4, boxstyle="round,pad=0,rounding_size=0.7", facecolor="white", edgecolor=INK, lw=0.26 * k, zorder=15))
+    say(95.5, top, "J1\npin 1", 1.6, fontweight="bold")
+    length(20, 50, 34.5, "30 mm", top + 1)
+    length(50, 90, 34.5, "40 mm", top + 1)
+    length(27, 107, 13.5, "80 mm", low - 1)
+    length(0, 4, 34.5, "", top + 3)
+    say(-0.2, 38.0, "Fold: 4 mm\nat most", 1.6, ha="left")
+    say(0, 17.4, "One layer of\npolyimide tape over\nbody, folded lead\nand fold", 1.6, ha="left", va="top")
+    say(107.8, low, "to the gray\nrobot wire", 1.6, ha="left")
+    say(67, 39.6, "Red rings: the two solder joints, 3 seconds at most each. Pliers on the bare lead take the heat away.", 1.6, color=RED)
+    say(67, 7.6, "A shrink sleeve goes over each joint, up to the tape. No bare metal may show.", 1.6)
+    save(fig, path)
+
+
+def picture_fuse_place(path):
+    """The fuse tied onto R11, seen from above. The fold ends under the middle of row 18"""
+    fig, ax, k = W._axes(L, H, 1700, False, (19, 4, 3.4, 9.8))
+    base(ax, k, "pcb")
+    rim(ax, k, 1.9)
+    ax.text(-18, H + 8.0, "The thermal fuse on R11, seen from above", ha="left", va="center", fontsize=2.3 * k, fontweight="bold")
+    for w in geom.wires():
+        draw_wire(ax, k, w, False)
+    for r in B.PARTS:
+        if B.PARTS[r].get("bom") is not False:
+            draw_part(ax, k, r, r == "R11")
+    m, usb = geom.rects("U1", "module")
+    ax.add_patch(FancyBboxPatch((m[0], m[1]), m[2] - m[0], m[3] - m[1], boxstyle="round,pad=0,rounding_size=1.2", facecolor=OLD, edgecolor=OLD_EDGE, lw=0.2 * k, zorder=7))
+    at = geom.hole_xy
+    x, y18 = at("P12")[0], at("A18")[1]
+    top = y18 - 0.5
+    ax.plot([-1, L + 1], [y18, y18], color=RED, lw=0.2 * k, ls=(0, (5, 3)), zorder=20)
+    ax.add_patch(FancyBboxPatch((x - 2.4, top - 20.2), 4.8, 20.2, boxstyle="round,pad=0,rounding_size=1.2", facecolor=TAPE, edgecolor="#8a5a10", lw=0.18 * k, alpha=0.95, zorder=15))
+    ax.add_patch(FancyBboxPatch((x - 1.9, top - 20), 3.8, 16, boxstyle="round,pad=0,rounding_size=0.9", facecolor=CERAMIC, edgecolor="#1c2433", lw=0.22 * k, zorder=16))
+    ax.text(x, top - 12, "fuse", rotation=90, ha="center", va="center", fontsize=1.7 * k, fontweight="bold", zorder=19)
+    y0 = (at("P13")[1] + at("P14")[1]) / 2
+    ax.add_patch(Rectangle((x - 3.0, y0 - 2.5), 6.0, 5.0, facecolor=TAPE, edgecolor="#8a5a10", lw=0.18 * k, alpha=0.8, zorder=17))
+    end, jp, j1 = top - 20, at("H7"), at("A5")
+    _wire(ax, k, [(x - 0.9, end), (x - 2.2, at("A8")[1] + 0.4), (x - 6, at("A7")[1] + 1.0), (jp[0], at("A7")[1] + 1.0), (j1[0] + 7, at("A6")[1] - 0.4), (j1[0], j1[1])])
+    _wire(ax, k, [(x + 0.9, end), (x - 1.2, at("A7")[1] + 0.2), (x - 6, at("A6")[1] + 1.2), (jp[0], at("A6")[1] + 1.2), (j1[0] + 8, at("A4")[1] + 0.6), (j1[0] - 2, at("A3")[1] + 0.6), (-15, at("A3")[1] + 0.6)])
+    ax.add_patch(Circle(j1, 1.1, facecolor="white", edgecolor=RED, lw=0.42 * k, zorder=21))
+    halo = dict(path_effects=W._halo(k, 0.35), zorder=25)
+    for px, py, t, ha, col in ((L / 2 + 2, H + 4.7, "The fold must not reach the red line, the middle of row 18", "center", RED), (x + 4.0, y0 + 0.4, "two strips of\npolyimide tape", "left", "#1c2433"), (at("K1")[0], at("A3")[1] - 0.6, "Both wires flat over U4 and JP1\nto the plug J1, away from Q1", "center", "#1c2433"),
+                                 (-18, at("A5")[1] + 0.9, "short wire:\nJ1 pin 1", "left", "#1c2433"), (-18, at("A1")[1] + 0.9, "long wire:\ngray robot\nwire", "left", "#1c2433")):
+        ax.text(px, py, t, ha=ha, va="center", fontsize=1.65 * k, color=col, fontweight="bold", **halo)
+    for r, t in (("U4", "U4"), ("Q1", "Q1"), ("J1", "J1")):
+        b = geom.bodies(r)[0]
+        ax.text((b[0] + b[2]) / 2 + (0 if r != "J1" else 0), b[3] - 1.4, t, ha="center", va="center", fontsize=1.5 * k, color="#5a6067", fontweight="bold", zorder=13)
+    ax.text((m[0] + m[2]) / 2, (m[1] + m[3]) / 2, "XIAO", ha="center", va="center", fontsize=1.9 * k, color="#5a6067", fontweight="bold", zorder=13)
+    save(fig, path)
+
+
+FUSE = {"fuse_lead": picture_fuse_lead, "fuse_on_r11": picture_fuse_place}
+
+
 def main(args):
     if args[:1] == ["check"]:
         return check()
+    if "fuse" in args or not args:
+        for name, draw in FUSE.items():
+            draw(os.path.join(ROOT, "docs", name + ".png"))
+            print(name + ".png")
+        if args:
+            return 0
     kinds = [a for a in args if a in PAGES] or list(PAGES)
     only = [int(a) for a in args if a.isdigit()]
     if "tables" not in args:

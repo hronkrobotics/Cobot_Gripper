@@ -1,6 +1,6 @@
 # Use a hand
 
-You have a built OLGA Link or OLGA Rail. This page takes you to its first grip. Still building? Go to the [first start of a new hand](firmware_ak/README.md#2-first-start-step-by-step).
+You have a built OLGA Link, OLGA Rail or OLGA Iris. This page takes you to its first grip. Still building? Go to the [first start of a new hand](firmware_ak/README.md#2-first-start-step-by-step).
 
 > [!WARNING]
 > - **Springs close the fingers, also without power.** Hands out, and nobody under the hand.
@@ -28,7 +28,7 @@ Measure 24 V from pin 5 to pin 8 **before** you connect the hand.
 
 This needs [PlatformIO](firmware_ak/README.md#1-flash-it). A second upload needs [one more command](firmware_ak/README.md#1-flash-it).
 
-**3. Grip.** Connect the PC with a USB to RS485 adapter, or a USB cable with its **5 V wire cut**. In the main folder:
+**3. Grip.** Connect the PC with a USB to RS485 adapter, or a USB cable with its **5 V wire cut**. You need Python 3.10 or newer. In the main folder:
 
     pip install -e software/host
     cobot-gripper ports
@@ -39,11 +39,11 @@ from cobot_gripper import Gripper
 
 with Gripper('COM5') as g:                  # your port
     g.activate()
-    g.open(100)
-    input('Put a soft block between the pads, with pliers. Then press Enter ')
+    g.open(70)                              # 10 mm wider than the block
+    input('Put a soft block of 60 mm between the pads, with pliers. Then press Enter ')
     print(g.close(force=20).holding)        # True = it holds the block
     input('Hold the block with pliers. Then press Enter ')
-    g.open(100)
+    g.open(70)
     g.park()                                # always before you switch the 24 V off
 ```
 
@@ -66,5 +66,5 @@ Everything. [What was tested, and how](day/README.md).
 
 - [firmware_ak](firmware_ak/README.md): the program on the board. [CONTROL.md](firmware_ak/CONTROL.md) explains the motor control, [DETAILS.md](firmware_ak/DETAILS.md) the pins and the code.
 - `python software/test.py` runs all quick tests and names the tools that are missing. The long one is [a whole day](day/README.md).
-- [First day with a real motor](firmware_ak/FIRST_MOTOR_DAY.md): what nobody knows yet.
+- [Open questions about the motor](firmware_ak/FIRST_MOTOR_DAY.md): what nobody knows yet.
 - [firmware](firmware/README.md) belongs to the first design with a stepper motor. You do not need it.

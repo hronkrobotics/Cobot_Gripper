@@ -38,9 +38,9 @@ With Python on a PC:
        pip install -e software/host
        python software/robot/dobot_cr3/dobot_gripper.py 192.168.5.1
 
-Or with Lua, without a PC:
+Or with Lua:
 
-1. Send `SetTerminal485(115200)` to port 29999 once, or run the Python example once. The V3 Lua guide has no baud rate command. The guide says the value stays after leaving TCP mode.
+1. Run the Python example above once. It sets the baud rate, and by the Dobot guide the controller keeps it.
 2. Back to online mode, new script project, copy `lua/global.lua` and `lua/src0.lua` into the files with the same names.
 3. Run it.
 
@@ -58,17 +58,17 @@ from dobot_gripper import DobotBus
 
 with Gripper(DobotBus('192.168.5.1')) as g:
     g.activate()
-    g.open(100)
+    g.open(70)                            # 10 mm wider than the part
     if g.close(width=60, force=20).holding:
         ...                               # carry it away
-    g.open(100)
+    g.open(70)
     g.park()                              # hand empty, before a long break or switching off
 ```
 
-| Function | |
+| Lua function | |
 |---|---|
 | `GripperConnect()`, `GripperActivate()` | once at the start |
-| `GripperOpen(mm)`, `GripperClose(width, force, speed)` | everything in brackets can be left out |
+| `GripperOpen(mm)`, `GripperClose(width, force, speed)` | everything in brackets can be left out. Python has another order: width, speed, force |
 | `GripperMove(mm, speed, force, width)` | |
 | `GripperHolding()`, `GripperStatus()` | |
 | `GripperPark()` | to where the hand may wait. true = stays open without power |
@@ -106,28 +106,29 @@ Lua and Python ask again: three times at once, then every 0.2 s. If no good answ
 Z of the tool center depends on the opening for OLGA Link: take the width of your part.
 
 <!-- numbers, written by make_geometry.py in software/host, do not edit -->
-| Enter | Rail, 62 mm fingers | Rail, 80 mm fingers | Rail, soft fingers | Link, 62 mm fingers | Link, 80 mm fingers | Link, soft fingers |
-|---|---|---|---|---|---|---|
-| Mass, kg | 1.40 | 1.43 | 1.37 | 1.29 | 1.32 | 1.26 |
-| Center of mass X, mm | 0 | 0 | 0 | 0 | 0 | 0 |
-| Center of mass Y, mm | 0 | 0 | 0 | -1 | -1 | -1 |
-| Center of mass Z, mm | 71 | 73 | 70 | 84 | 87 | 81 |
-| Tool center X, Y, mm | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
-| Tool center Rx, Ry, Rz | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+| Enter | Rail, 62 mm fingers | Rail, 80 mm fingers | Rail, soft fingers | Link, 62 mm fingers | Link, 80 mm fingers | Link, soft fingers | Iris, its own fingers |
+|---|---|---|---|---|---|---|---|
+| Mass, kg | 1.40 | 1.43 | 1.37 | 1.29 | 1.32 | 1.26 | 1.50 |
+| Center of mass X, mm | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Center of mass Y, mm | 0 | 0 | 0 | -1 | -1 | -1 | 0 |
+| Center of mass Z, mm | 71 | 73 | 70 | 84 | 87 | 81 | 75 |
+| Tool center X, Y, mm | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| Tool center Rx, Ry, Rz | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
 
-| Opening, mm | 0 | 20 | 40 | 60 | 80 | 100 | 120 | 140 |
-|---|---|---|---|---|---|---|---|---|
-| Tool center Z, rail, 62 mm fingers, mm | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 |
-| Tool center Z, rail, 80 mm fingers, mm | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 |
-| Tool center Z, link, 62 mm fingers, mm | 230.8 | 232.3 | 232.4 | 231.3 | 228.8 | 224.9 | 219.1 | 211.1 |
-| Tool center Z, link, 80 mm fingers, mm | 248.8 | 250.3 | 250.4 | 249.3 | 246.8 | 242.9 | 237.1 | 229.1 |
+| Opening, mm | 0 | 20 | 40 | 60 | 80 | 100 | 120 | 140 | 150 |
+|---|---|---|---|---|---|---|---|---|---|
+| Tool center Z, rail, 62 mm fingers, mm | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | 168.5 | - |
+| Tool center Z, rail, 80 mm fingers, mm | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | 186.5 | - |
+| Tool center Z, link, 62 mm fingers, mm | 230.8 | 232.3 | 232.4 | 231.3 | 228.8 | 224.9 | 219.1 | 211.1 | - |
+| Tool center Z, link, 80 mm fingers, mm | 248.8 | 250.3 | 250.4 | 249.3 | 246.8 | 242.9 | 237.1 | 229.1 | - |
+| Tool center Z, iris, its own fingers, mm | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 | 170.1 |
 
 When OLGA Link opens from closed to 140 mm, its tips move 19.7 mm TOWARD THE ROBOT: up, away from the table, if the gripper points down. On the way, up to about 65 mm, they are at most 1.7 mm farther from the robot. Closing goes the other way: from 140 mm the tips go down 19.7 mm.
 
-Calculated from `mechanical/rail/table.py` and `mechanical/link/table.py`, not measured. Weigh yours.
+Calculated from the file `table.py` of each hand in `mechanical`, not measured. Weigh yours.
 <!-- end of numbers -->
 
-X is the direction in which the fingers open, +Y the camera side, Z points to the fingertips. This fits the flange of the robot only if the camera side shows to its +Y at J6 = 0 degrees. If you mount the gripper turned by 90 degrees, turn X and Y too.
+X is the direction in which the fingers open, +Y the camera side, Z points to the fingertips. OLGA Iris: +Y is the side with its name. Its three fingers stand 120 degrees apart and travel around the part while they open. The first one stands 13 degrees from +X toward +Y on a 25 mm part, 18 at 40 mm, 33 at 80 mm (`cobot-gripper tips iris`). Each finger needs 22 mm of free room beside the part: 17 mm for itself and 5 mm to open. This fits the flange of the robot only if the camera side shows to its +Y at J6 = 0 degrees. If you mount the gripper turned by 90 degrees, turn X and Y too.
 
 With a part: `cobot-gripper load link --part 0.2` gives mass and center of mass with a 0.2 kg part, also for `--finger 80` and `--finger soft`.
 
@@ -144,6 +145,7 @@ The CR3 manual allows 3 kg with the center of mass up to 80 mm in front of the f
 | Link, 62 mm fingers | 84 mm | 0.55 kg | none |
 | Link, 80 mm fingers | 87 mm | 0.50 kg | none |
 | Link, soft fingers | 81 mm | 0.55 kg | none |
+| Iris, its own fingers | 75 mm | 0.75 kg | 0.05 kg |
 
 This is a part held at the fingertips with the gripper level, the worst case. Calculated, not tried. Gripper and part together must stay below 3 kg in every position. Ask Dobot before you go to the limit.
 <!-- end of numbers -->
@@ -156,14 +158,14 @@ This is a part held at the fingertips with the gripper level, the worst case. Ca
 
 **Both at one height:** if the open fingers must reach the table too, the arm has to go back while the fingers close. `GripperTipMove(140, 60)` in Lua and `tip_move('link', 140, 60)` in Python say how far: about -20 mm along the tool axis, minus = away from the table. The functions here do not start arm and fingers together. Do it in steps: close to 100, move the arm by `GripperTipMove(140, 100)`, close to 80 and so on. The arm first when it goes back.
 
-OLGA Rail needs none of this.
+OLGA Rail and OLGA Iris need none of this.
 
 ## Good to know
 
 * The Dobot manual does not say whether an emergency stop cuts the tool power, so expect it. Without power only the springs hold the part: [how heavy a part may be](../../../SAFETY.md#how-heavy-a-part-may-be). When the 24 V come back, call activate, then a held part is still held.
 * **Current:** Dobot publishes no limit for this port. The connector of the cable it names is rated 1 A, and that is the setting `peak_current` of a new hand. If the 24 V drop under load (`cobot-gripper status` shows it), set 0.6 on the PC: `cobot-gripper off`, then `cobot-gripper settings peak_current 0.6`. The hand is then slower, not weaker once it holds.
 * **Brake fault, detail 15:** a resistor on the board gets very hot, the tool power must go off at once. The Lua functions do that themselves. The Python program stops with `BrakeBroken` and asks you.
-* **Warm motor:** `GripperWarnings()` or `g.warnings()` say when. Grips of 60 N or less can stay for hours, stronger ones get weaker after one to five minutes.
+* **Warm motor:** `GripperWarnings()` or `g.warnings()` say when. How hard each hand may grip for hours: [the list](../README.md#holding-for-hours). A grip of 100 N gets weaker after one to five minutes. Parts wider than 80 mm: 15 N or more on OLGA Rail and OLGA Link, else the motor gets warm from holding the springs back.
 * The V3 Lua guide lists slave ids 0 to 4. Dobot's own [plugin example](https://toadyokai.github.io/dobotplus/examples/Basic/grip) uses id 9 with the same call. Not tried on a real controller yet.
 
 ## Problems
@@ -175,7 +177,7 @@ OLGA Rail needs none of this.
 | **SWITCH THE 24 V OF THE GRIPPER OFF NOW** (Python), `no reply from the board` (Lua) | power off, see [If the board does not answer](#if-the-board-does-not-answer). Then check the plug, swap A and B, id 9, 115200 baud, and that somebody had switched the tool power on |
 | `The gripper answers, but it refused this` | the command does not fit now: `g.details()` says why |
 | `not activated` | after power on, or the board started again. Look why, then activate |
-| `not homed`, `home it first` | home it on a PC: `cobot-gripper home rail` or `home link` |
+| `not homed`, `home it first` | home it on a PC: `cobot-gripper home rail`, `home link` or `home iris` |
 | `no messages from the motor` | its plug (24 V and data together), then activate again |
 | **SWITCH THE 24 V OFF** (detail 15) | do it now, support the part. The board has to be repaired |
 | any other fault with a detail number | [list of the details](../../registers/README.md) |
@@ -200,7 +202,7 @@ What goes over the wire (gripper id 9, at most 4 registers per command):
     SetHoldRegs(0,1000,3,{0,0,0},U16)            clear, needed before every activation
     SetHoldRegs(0,1000,3,{256,0,0},U16)          activate
     GetHoldRegs(0,2000,4,U16)                    -> 0,{12544,0,58880,0},...    ready, 0.0 mm open
-    SetHoldRegs(0,1100,4,{1000,60,300,0},U16)    move: 100.0 mm, 60 mm/s, 30.0 N, width not known
+    SetHoldRegs(0,1100,4,{700,60,300,0},U16)     move: 70.0 mm, 60 mm/s, 30.0 N, width not known
     SetHoldRegs(0,1100,4,{0,60,200,600},U16)     close with 20.0 N on a part of about 60.0 mm
     ModbusClose(0)
 

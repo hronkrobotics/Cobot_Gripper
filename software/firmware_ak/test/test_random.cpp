@@ -4,11 +4,12 @@
 #include "rig.h"
 
 namespace {
-std::mt19937 random_(11);
+std::mt19937 random_;                           // every test and every round sets its own start, so that each of them can run alone
 int pick(int n) { return static_cast<int>(random_() % static_cast<unsigned>(n)); }
 }  // namespace
 
 TEST(random_garbage_on_both_ports_does_nothing) {
+  random_.seed(11);
   Rig r;
   r.run(100);
   const auto before = r.read(4000, 4);
@@ -33,6 +34,7 @@ TEST(random_garbage_on_both_ports_does_nothing) {
 }
 
 TEST(random_damage_of_good_messages_is_always_noticed) {
+  random_.seed(12);
   Rig r;
   int answered = 0;
   for (const Bytes& good : {writeFrame(1000, {0x0900, 255, 0xFFFF}), writeFrame(1200, {4663, 1}), writeFrame(4000, {5, 0, 20, 50})})
@@ -55,26 +57,30 @@ TEST(random_damage_of_good_messages_is_always_noticed) {
 
 // The rules that must hold whatever anybody sends, checked after every command.
 TEST(random_million_commands_without_a_wrong_state) {
-  constexpr int COUNT = 1000000, ROUNDS = 20;
+  constexpr int COUNT = 1000000, ROUNDS = 20, FIRST_SEED = 100;
   double worst = 0, overMs = 0, allMs = 0, push = 0;
   int homings = 0, ready = 0, grips = 0, resets = 0, faults = 0, kinds[16] = {};
   for (int round = 0; round < ROUNDS; round++) {
-    const bool link = round % 2;
+    const int link = round % 3;
+    random_.seed(FIRST_SEED + round);
     Rig r(worldOf(link));
     r.m.w.steps = 10;
-    int last = 0;
+    int last = 0, named = link + 1;
     // The first command after a gap is a few ms old: only the current limit in the motor counts in these ms, see test_grip.cpp.
     const auto comesBack = [&r] { const double before = r.m.overLimit, pushed = r.m.overPush; r.run(10); r.m.overLimit = before; r.m.overPush = pushed; };
     for (int i = 0; i < COUNT / ROUNDS; i++) {
       const auto any = [] { return static_cast<uint16_t>(pick(4) ? pick(300) : pick(65536)); };
       const auto byte = [] { return static_cast<uint16_t>(pick(256)); };
       bool homeSent = false, restarted = false;
+      const double pushed = r.m.overPush;
+      const uint32_t above = r.m.overMs;
       if (i % 250 == 0 && (round > 1 || i > 5000)) {                  // now and then somebody repairs everything
         r.m.canUp = true;
         r.m.motorFault = 0;
         comesBack();
         r.m.w.boardCelsius = 40;
-        if (r.bits(regs::HOMING_NEEDED)) { r.m.w.part = -1; r.home(link ? 2 : 1); homeSent = true; homings++; }
+        if (named != link + 1) { r.write(1000, {0}); r.run(50); r.m.overPush = pushed; r.m.overMs = above; }      // ends a homing under a wrong name, see below
+        if (r.bits(regs::HOMING_NEEDED)) { r.m.w.part = -1; named = link + 1; r.home(named); homeSent = true; homings++; }
         else for (int k = 0; k < 90 && r.state() != 2; k++) { if (k % 30 == 0) r.activate(); else r.busy(100); }
       }
       switch (pick(4) ? 100 : pick(200)) {                             // three of four commands are moves
@@ -85,7 +91,7 @@ TEST(random_million_commands_without_a_wrong_state) {
         case 4: r.m.motorFault = static_cast<uint8_t>(pick(256)); break;
         case 5: r.m.motorFault = 0; break;
         case 6: if (pick(5) == 0) { r.m.cutPower(); r.run(pick(60)); r.m.restorePower(); comesBack(); } break;
-        case 7: if (pick(10) == 0) { homeSent = true; r.write(1000, {0}); r.write(1200, {4663, static_cast<uint16_t>(1 + pick(2))}); homings++; } break;
+        case 7: if (pick(10) == 0) { const int name = 1 + pick(3); homeSent = true; r.write(1000, {0}); if (r.write(1200, {4663, static_cast<uint16_t>(name)}) == 0) named = name; homings++; } break;
         case 8: if (pick(5) == 0) { r.reset(); restarted = true; resets++; } break;
         case 9: r.m.w.boardCelsius = 40 + pick(60); break;
         case 10: r.write(1000, {0x1900}); break;
@@ -114,6 +120,9 @@ TEST(random_million_commands_without_a_wrong_state) {
 
       const auto s = r.read(2000, 16);
       if (s.size() != 16) { CHECK(s.size() == 16); return; }
+      // Homed under a wrong name it may press the closed fingers for a second as the other hand allows it. All fingers share that, and the
+      // limit here is the one of a single finger. test_direction.cpp and test_olga.cpp look at these cases.
+      if (named != link + 1 && s[14] == 0) { r.m.overPush = pushed; r.m.overMs = above; }
       const auto bit = [&s](const regs::Bits& b) { return b.get(s[b.address - 2000]); };
       const int state = s[9], sta = static_cast<int>(bit(regs::gSTA)), obj = static_cast<int>(bit(regs::gOBJ)), fault = static_cast<int>(bit(regs::gFLT));
       CHECK(state <= 6);
@@ -121,10 +130,11 @@ TEST(random_million_commands_without_a_wrong_state) {
       CHECK((state == 1 || state == 3) == (sta == 1));
       CHECK(obj == 0 || (sta == 3 && bit(regs::gGTO)));               // never "arrived" or "holds" without a command
       CHECK(obj != 2 || bit(regs::HOLDING));
-      CHECK(state != 2 || !bit(regs::HOMING_NEEDED));                 // ready only after a homing
+      CHECK(state != 2 || !bit(regs::HOMING_NEEDED));                 // ready only after a homing,
+      CHECK(state != 2 || s[14] == link + 1);                         // and never as another hand
       CHECK(state != 6 || fault != 0);
       CHECK((s[3] == 65535) == ((s[2] >> 8) == 0));
-      CHECK(s[14] <= 2 && (s[14] == 0) == (bit(regs::HOMING_NEEDED) == 1));
+      CHECK(s[14] <= 3 && (s[14] == 0) == (bit(regs::HOMING_NEEDED) == 1));
       CHECK(!bit(regs::gGTO) || sta == 3);
       CHECK(s[3] == 65535 || s[3] <= 1500);
       CHECK(s[5] <= 9);

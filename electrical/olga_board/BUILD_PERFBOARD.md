@@ -59,7 +59,7 @@ Three warnings:
 * **U2 must be an MCP2562.** An MCP2551 or MCP2561 sends 5 V into the XIAO and destroys it.
 * **C1 must be an 8 mm can.** A 10 mm can is too high for the hands.
 
-**Tools:** soldering iron, solder **with lead** (63/37 or 60/40), flux, side cutters, tweezers, multimeter with beeper and diode test, a small screwdriver, a bench supply with a current limit, a USB-C data cable. Where to buy them: [tools](../../bom/TOOLS.md).
+**Tools:** soldering iron, solder **with lead** (63/37 or 60/40), flux, side cutters, tweezers, multimeter with beeper and diode test, a small screwdriver, a bench supply with a current limit, two USB-C data cables, one with its 5 V wire cut. Where to buy them: [tools](../../bom/TOOLS.md).
 
 * **Why solder with lead?** The low sockets of the XIAO do not stand the heat of lead-free solder. Open a window and wash your hands afterwards.
 * **Why a bench supply?** Test 5 cannot be done without a current limit, and in tests 3 and 4 the limit protects the board from a mistake.
@@ -85,7 +85,7 @@ You need **24 x 18 holes on 70.0 x 50.0 mm**, 2.54 mm from hole to hole, with a 
 * **Cut every leg to 2 mm** below the board as you go. Only 3 mm are free there in the hands. **Keep the cut-off legs** for the runs.
 * Lowest parts first. So every part lies flat when the board is upside down.
 * A pin does not go in? The end pins of J1 and J2, the legs of Q1 and the pins of the jumpers are tight. Open this hole to 1.1 mm with the drill bit between your fingers. Check that the ring still holds.
-* No strong closing springs in your gripper? Then leave out Q1, R9, R10, R11 and Z1. Both OLGA hands have such springs, so **fit them**.
+* No strong closing springs in your gripper? Then leave out Q1, R9, R10, R11 and Z1. All OLGA hands have such springs, so **fit them**.
 
 Steps 1 to 6 are the parts, steps 7 to 13 are the wire runs on the solder side, step 14 is the XIAO. In the pictures orange is new, gray is already there. The small picture shows the joints from below.
 
@@ -438,7 +438,7 @@ Meter on ohms, black probe on GND (J1 pin 2) if nothing else is written.
 <!-- test 3 -->
 ### Test 3: 24 V on the board, modules still out
 
-Switch off, plug in, switch on. Better with a bench supply: 24 V, 0.1 A limit.
+Bench supply on 24 V, limit 0.1 A. Switch off, plug in, switch on.
 
 | Measure to GND | Expect |
 |---|---|
@@ -459,7 +459,6 @@ Always switch off, wait 10 seconds, plug in, switch on.
 1. XIAO in. 3V3 reads 3.2 to 3.4 V.
 2. U4 in. Pin 8 reads 3.3 V, pin 3 reads below 0.4 V.
 3. U2 in, shunt on JP3. Pin 3 reads 5 V, pin 5 reads 3.3 V, pin 8 reads 0 V. J2 pins 1 and 2 read about 2.5 V each.
-4. Both JP1 shunts on.
 <!-- /test 4 -->
 
 <!-- test 5 -->
@@ -482,7 +481,7 @@ For this test the easy way is the 6 pin plug you made: clip plus to wire 6 and m
 
 For this you need a USB cable **with its 5 V wire cut**.
 
-1. Leave the bench supply on J1, 24 V, limit 0.1 A. XIAO, U2 and U4 are in, nothing is on J2.
+1. Take the plug out of J2. Set the supply to 24 V, 0.1 A, switch it off and connect it to J1 as in test 3. XIAO, U2 and U4 are in.
 2. Connect the USB cable and open the serial monitor.
 3. Type `status`. It must show about 24 V and a brake current of 0.00 A. A message about the missing motor is normal.
 
@@ -494,7 +493,7 @@ Write your numbers into the sheet of [test T05](../../dev/tests/protocols/1_befo
 |---|---|---|
 | [Test 2](README.md#first-power-on-step-by-step) | the robot plug alone, before it goes into the board. First beep through the thermal fuse, pin 1 to gray | when the robot cable is soldered to its plug |
 | [Test 6](README.md#first-power-on-step-by-step) | the motor lead: which contact is plus | **before the motor is plugged in for the first time.** Plus and minus swapped kills it |
-| [Test 7](README.md#first-power-on-step-by-step) | the brake with springs, first with one weak spring | when the hand is built |
+| [Test 7](README.md#first-power-on-step-by-step) | the brake with springs, as your build guide says | when the hand is built |
 
 Nobody has run test 7 yet. Until it has passed, treat an open hand as if it had no brake. Even with a good brake an open powered hand can snap shut in about 0.2 s when the motor driver fails. Keep your hands away from it. The board page lists all [known limits](README.md#known-limits-and-the-next-board-version).
 <!-- source: mechanical/link/DESIGN.md line 18 (0.1 to 0.3 s), README.md What the brake does not stop -->
@@ -503,9 +502,9 @@ Jumpers for normal use: JP1 with two shunts, G6 to H6 and G7 to H7. JP2 empty. J
 
 ## Put it into the hand
 
-Step 10 of the build guide shows it: [OLGA Link](../../mechanical/link/BUILD.md#step-10-board) or [OLGA Rail](../../mechanical/rail/BUILD.md#step-10-cable-and-board).
+The build guide shows it: [OLGA Link](../../mechanical/link/BUILD.md#step-10-board), [OLGA Rail](../../mechanical/rail/BUILD.md#step-10-cable-and-board) or [OLGA Iris](../../mechanical/iris/BUILD.md#step-9-cable-and-board-into-the-foot).
 
-In both hands the plugs go in and the thermal fuse is [bound onto R11](docs/THERMAL_FUSE.md#lay-it-on-r11) **before** the board is in its place. A fuse that hangs loose does not notice a hot R11. The USB socket looks to the window in the side of the foot, else the board is turned round.
+In every hand the plugs go in and the thermal fuse is [bound onto R11](docs/THERMAL_FUSE.md#lay-it-on-r11) **before** the board is in its place. A fuse that hangs loose does not notice a hot R11. The USB socket looks to the window in the side of the foot, else the board is turned round.
 
 ## Common mistakes
 

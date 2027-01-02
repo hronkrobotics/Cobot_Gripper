@@ -4,13 +4,13 @@ import time
 
 import pytest
 from cobot_gripper import BoardSilent, BrakeBroken, Gripper, GripperError
-from cobot_gripper.geometry import tip_move
+from cobot_gripper.geometry import KINDS, tip_move
 import dobot_gripper
 from dobot_gripper import Dashboard, DobotBus, DobotError, demo, main
 from fake_dobot import FakeDobot, FakeServer
 
 
-@pytest.fixture(params=['rail', 'link'])
+@pytest.fixture(params=KINDS)
 def robot(request, monkeypatch):
     """In real time. A busy computer may need long for a reply, so nobody loses patience here."""
     monkeypatch.setattr(Dashboard.__init__, '__defaults__', (29999, 60))
@@ -50,10 +50,10 @@ def test_at_most_four_registers():
 def test_demo(robot, capsys):
     assert main(['127.0.0.1', '--port', str(robot.port)]) == 0
     out = capsys.readouterr().out
-    assert 'holding a part, about 58 mm wide' in out and f'type: {robot.sim.kind.name.lower()}' in out
-    s = 58                                                               # 60 mm, bent by 20 N
-    assert f'must move {tip_move(robot.sim.kind, 100, s):.1f} mm' in out
-    assert ('cannot park' if robot.sim.kind == 1 else 'stays open without power') in out
+    s = 60 - 20 * robot.sim.give                                         # the fingers bend with 20 N
+    assert f'holding a part, about {s:.0f} mm wide' in out and f'type: {robot.sim.kind.name.lower()}' in out
+    assert f'must move {tip_move(robot.sim.kind, 70, s):.1f} mm' in out
+    assert ('stays open without power' if robot.sim.kind == 2 else 'cannot park') in out
     assert robot.masters == {}                                           # the link was released
     names = {c.split('(')[0] for c in robot.log}
     assert names == {'SetTerminal485', 'ModbusCreate', 'GetHoldRegs', 'SetHoldRegs', 'ModbusClose'}

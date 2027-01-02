@@ -1,13 +1,14 @@
-"""ROS 2 node of OLGA Rail and OLGA Link. The board says which one it is.
+"""ROS 2 node of OLGA Rail, OLGA Link and OLGA Iris. The board says which one it is.
 
-Action    ~/gripper_cmd     control_msgs/action/GripperCommand, position = opening in m, max_effort = N on each finger
+Action    ~/gripper_cmd     control_msgs/action/GripperCommand, position = opening in m, max_effort = N on each finger.
+                            OLGA Iris: the opening is the diameter of a round part between the three fingers
 Services  ~/activate        std_srvs/srv/Trigger, once after power on. Does not open the fingers
           ~/stop            std_srvs/srv/Trigger, stand still. A grip stays a grip
           ~/park            std_srvs/srv/Trigger, the empty hand goes to where it may wait. Before a break and before the 24 V go off
 Topics    joint_states      the joints that robot_state_publisher cannot work out by itself
           /diagnostics      once per second. ERROR with "SWITCH THE 24 V ... OFF": do it at once, the brake on the board is broken
 
-Homing is not here, because somebody must look at the pads: cobot-gripper home rail (or link), once after the assembly.
+Homing is not here, because somebody must look at the pads: cobot-gripper home rail (or link, or iris), once after the assembly.
 """
 import threading
 import time
@@ -31,9 +32,9 @@ from std_srvs.srv import Trigger
 class GripperNode(Node):
     def __init__(self):
         super().__init__('cobot_gripper')
-        self.port = self.param('port', '/dev/ttyACM0', 'serial device, socket://host:port, sim or sim:link')
+        self.port = self.param('port', '/dev/ttyACM0', 'serial device, socket://host:port, sim:rail, sim:link or sim:iris')
         self.slave = self.param('slave_id', reg.SLAVE_ID, 'Modbus id of the gripper')
-        self.models = self.param('models', '', 'folder with rail/ and link/, empty = package cobot_gripper_robots')
+        self.models = self.param('models', '', 'folder with rail/, link/ and iris/, empty = package cobot_gripper_robots')
         self.use_joint = self.param('goal_is_joint', False, 'goals are the value of the leading joint, for MoveIt')
         self.period = 1 / self.param('rate', 20.0, 'status reads per second, keep it above 2')
         self.param('speed', 60.0, 'mm/s of each finger')
@@ -117,6 +118,11 @@ class GripperNode(Node):
         self.gripper = self.status = None
 
     @property
+    def stroke(self):
+        """mm, fully open."""
+        return reg.stroke_of(self.kind)
+
+    @property
     def busy(self):
         s = self.status
         return s is not None and s.moving
@@ -137,8 +143,8 @@ class GripperNode(Node):
             problem = f'{s}. Call ~/activate first'
         elif self.use_joint and not self.model:
             problem = 'goal_is_joint needs the model files'
-        elif not self.use_joint and not -.001 <= position <= reg.STROKE / 1000 + .001:
-            problem = f'{position} is outside 0 to {reg.STROKE / 1000}. Goals are the opening in m'
+        elif not self.use_joint and not -.001 <= position <= self.stroke / 1000 + .001:
+            problem = f'{position} is outside 0 to {self.stroke / 1000}. Goals are the opening in m'
         elif self.use_joint and not self.in_reach(position):
             problem = f'{position} is outside the limits of {self.model.lead}'
         if problem:
@@ -146,7 +152,7 @@ class GripperNode(Node):
         return GoalResponse.REJECT if problem else GoalResponse.ACCEPT
 
     def in_reach(self, value):
-        ends = sorted(self.model.value(self.model.lead, mm) for mm in (0, reg.STROKE))
+        ends = sorted(self.model.value(self.model.lead, mm) for mm in (0, self.stroke))
         slack = (ends[1] - ends[0]) / 100
         return ends[0] - slack <= value <= ends[1] + slack
 
@@ -163,7 +169,7 @@ class GripperNode(Node):
             if self.stops != stops:                       # ~/stop came while this goal waited for the port
                 raise GripperError('stopped before it started')
             self.goal = goal                              # older goals see this and end
-            return gripper.move(min(max(mm, 0.0), reg.STROKE), speed, force, width, wait=False)
+            return gripper.move(min(max(mm, 0.0), self.stroke), speed, force, width, wait=False)
         try:
             self.ask(start)
         except (GripperError, ValueError) as e:           # not active any more, too hot, or a parameter out of range
@@ -238,7 +244,7 @@ class GripperNode(Node):
             time.sleep(self.period)
         s = self.status
         parked = self.kind == reg.GripperType.LINK and bool(self.read(lambda g: g.parked, False))
-        response.success = bool(s and s.ready and not s.blocked) and (parked or self.kind == reg.GripperType.RAIL)
+        response.success = bool(s and s.ready and not s.blocked) and (parked or self.kind != reg.GripperType.LINK)
         response.message = (self.error or self.reason() if not s or not s.ready else 'parked, stays open without power' if parked else
                             'may wait here, but this gripper cannot park: without the 24 V its fingers close' if response.success else
                             f'does not stand parked: {s}. Without the 24 V the fingers close')
@@ -282,11 +288,15 @@ class GripperNode(Node):
     def more(self):
         """Everything from the second half of the status registers and from the reserve, as text. Also sets self.warnings."""
         def everything(g):
-            d, r = g.details(), g.reserve()
+            d = g.details()
+            r = g.reserve(d['GRIPPER_TYPE'])
             return d, r, g.warnings(d, r)
         values, reserve, self.warnings = self.read(everything, ({}, None, []))
         if not values:
             return {}
+        kind = reg.GripperType(values['GRIPPER_TYPE'])
+        if kind != self.kind:                             # homed while this node was running
+            self.kind, self.model = kind, self.load(kind)
         words = {k: reg.text(v) for k, v in values.items() if type(v) in reg.TEXTS} | {'GRIPPER_TYPE': self.kind.name if self.kind is not None else ''}
         flags = {k.lower(): 'yes' if values[k] else 'no' for k in ('HOLDING', 'PART_LOST', 'LIMITED', 'PARKED', 'HEAT_WARNING', 'LONG_HOLD', 'SWITCH_OFF_24V')}
         flags |= {k: 'not known' if v is None else f'{v:g}' for k, v in vars(reserve).items()}

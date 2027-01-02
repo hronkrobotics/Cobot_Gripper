@@ -31,7 +31,23 @@ class Guard {
   Platform& p_;
 };
 
-const grip::Gripper& gripperOf(GripperType t) { return t == GripperType::LINK ? grip::LINK : grip::RAIL; }
+struct Hand {
+  GripperType type;
+  const grip::Gripper* gripper;
+};
+constexpr Hand HANDS[] = {{GripperType::RAIL, &grip::RAIL}, {GripperType::LINK, &grip::LINK}, {GripperType::IRIS, &grip::IRIS}};
+
+const grip::Gripper& gripperOf(GripperType t) {
+  for (const Hand& h : HANDS)
+    if (h.type == t) return *h.gripper;
+  return grip::RAIL;                                       // never, HOME_TYPE.allowed() comes first
+}
+
+GripperType typeOf(const grip::Gripper& g) {
+  for (const Hand& h : HANDS)
+    if (h.gripper == &g) return h.type;
+  return GripperType::NOT_SET;
+}
 
 uint8_t nearestByte(float x, float low, float high) { return static_cast<uint8_t>(std::lround((x - low) / (high - low) * 255.0f)); }
 
@@ -40,10 +56,15 @@ struct SettingsRecord {
   uint16_t mark, value[regs::SETTINGS.count], crc;
 };
 struct HomingRecord {
-  uint16_t mark, type, table, crc;                         // table = check sum of curve, stops and parking place: new CAD numbers need a new homing
+  uint16_t mark, type, table, crc;                         // table = check sum of curve, stops, parking place and direction: new numbers need a new homing
   float zero, padsMeet, friction, springScale, positionScale;
 };
-constexpr uint16_t SETTINGS_MARK = 0x5331, HOMING_MARK = 0x4831;
+struct DirectionRecord {
+  uint16_t mark;
+  int16_t clockwise;                                       // as in App::Look, 1 or -1
+  uint16_t crc;
+};
+constexpr uint16_t SETTINGS_MARK = 0x5331, HOMING_MARK = 0x4831, DIRECTION_MARK = 0x4431;
 
 template <class R>
 uint16_t sumOf(R r) {
@@ -53,7 +74,7 @@ uint16_t sumOf(R r) {
   return crc16(bytes, sizeof r);
 }
 
-uint16_t tableOf(const grip::Gripper& g) {
+uint16_t tableOf(const grip::Gripper& g, int clockwise) {
   uint16_t sum = 0;
   for (int i = 0; i < g.gearing.count(); i++) {
     uint8_t bytes[sizeof(grip::Row)];
@@ -61,7 +82,7 @@ uint16_t tableOf(const grip::Gripper& g) {
     sum = static_cast<uint16_t>(sum * 31u + crc16(bytes, sizeof bytes));
   }
   // The zero comes from the open stop, so a stop that moved makes the old homing wrong too.
-  const float places[] = {g.stopClosed, g.stopOpen, g.parkFrom, g.parkAt, g.parkTo, g.direction};
+  const float places[] = {g.stopClosed, g.stopOpen, g.parkFrom, g.parkAt, g.parkTo, g.direction * static_cast<float>(clockwise), g.gearing.pairs(), g.meetAt};
   uint8_t bytes[sizeof places];
   std::memcpy(bytes, places, sizeof bytes);
   return static_cast<uint16_t>(sum * 31u + crc16(bytes, sizeof bytes));
@@ -90,14 +111,17 @@ void App::begin() {
   const int found = loadRecord(platform_, "settings", SETTINGS_MARK, s);
   for (int i = 0; found == 1 && i < SETTINGS; i++)
     if (regs::SETTING[i]->allowed(s.value[i])) setting_[i] = s.value[i];
+  DirectionRecord d;
+  const int direction = loadRecord(platform_, "direction", DIRECTION_MARK, d);
   HomingRecord h;
   const int homing = loadRecord(platform_, "homing", HOMING_MARK, h);
-  damaged_ = found < 0 || homing < 0;
+  damaged_ = found < 0 || direction < 0 || homing < 0;
   Guard g(platform_);
   applySettings();
-  if (homing != 1 || !regs::HOME_TYPE.allowed(h.type)) return;
+  if (direction == 1 && (d.clockwise == 1 || d.clockwise == -1)) c_.setClockwise(d.clockwise);
+  if (homing != 1 || c_.clockwise() == 0 || !regs::HOME_TYPE.allowed(h.type)) return;
   const grip::Gripper& gripper = gripperOf(static_cast<GripperType>(h.type));
-  if (h.table != tableOf(gripper)) return;
+  if (h.table != tableOf(gripper, c_.clockwise())) return;
   grip::Calibration k;
   k.valid = true;
   k.zero = h.zero;
@@ -117,7 +141,7 @@ void App::applySettings() {
 }
 
 GripperType App::type() const {
-  return !c_.calibration().valid || saving_ ? GripperType::NOT_SET : &c_.gripper() == &grip::LINK ? GripperType::LINK : GripperType::RAIL;
+  return !c_.calibration().valid || saving_ ? GripperType::NOT_SET : typeOf(c_.gripper());
 }
 
 // ---- control task --------------------------------------------------------------------------------------------------
@@ -146,7 +170,7 @@ void App::control(uint32_t now, float volts, CanBus& bus, float brakeAmps) {
 // What the gripper decides by itself shows up in the command registers.
 void App::settle() {
   const State s = c_.state();
-  if (trial_ && s == State::OFF) action_ = 0;              // done, or cancelled
+  if (trial_ && s == State::OFF) action_ = 0;              // done, or canceled
   trial_ = trial_ && s == State::HOMING;
   if (waiting_ && (c_.fault() == grip::Fault::NO_HOST || s == State::OFF || s == State::FAULT)) {
     waiting_ = false;                                      // nobody is there any more: do not start late
@@ -170,13 +194,13 @@ void App::serve() {
   // The power has just gone: do not begin to write in the last ms. A homing that is not stored is no homing, that is safe.
   if (now_ != poweredAt_ && now_ - poweredAt_ < DYING_MS) return;
   HomingRecord h{};
-  h.table = tableOf(c_.gripper());                         // cannot change while saving_ is set
+  h.table = tableOf(c_.gripper(), c_.clockwise());         // cannot change while saving_ is set
   {
     Guard g(platform_);
     const grip::Calibration& k = c_.calibration();
     const grip::Gripper& gripper = c_.gripper();
     h.mark = HOMING_MARK;
-    h.type = static_cast<uint16_t>(&gripper == &grip::LINK ? GripperType::LINK : GripperType::RAIL);
+    h.type = static_cast<uint16_t>(typeOf(gripper));
     h.zero = k.zero;
     h.padsMeet = k.padsMeet;
     h.friction = k.friction;
@@ -210,8 +234,35 @@ App::Look App::look() {
   Guard g(platform_);
   const ak::Link& l = drive_.link;
   const grip::Calibration& k = c_.calibration();
-  return {l.status(), l.frames(), c_.messageGap(), volts_, c_.supply().amps(), k.friction, k.springScale, k.padsMeet, l.id(), l.silent(now_), l.fine(now_), damaged_};
+  return {l.status(), l.frames(), c_.messageGap(), volts_, c_.supply().amps(), k.friction, k.springScale, k.padsMeet, ak::AK45_10.positionMax * k.positionScale, l.id(), l.silent(now_), l.fine(now_), damaged_, c_.clockwise(), c_.sign(), type() == GripperType::IRIS ? c_.gripper().waitEmpty : 0.0f};
 }
+
+Reply App::learnDirection(int clockwise) {
+  if (clockwise != 1 && clockwise != -1) return Reply::BAD_VALUE;
+  {
+    Guard g(platform_);
+    if ((action_ & ACT) || saving_ || c_.state() != State::OFF) return Reply::NOT_NOW;
+    if (c_.clockwise() == clockwise) return Reply::OK;
+  }
+  DirectionRecord d{DIRECTION_MARK, static_cast<int16_t>(clockwise), 0};
+  d.crc = sumOf(d);
+  // The homing goes first: it was made with the other direction. So nothing wrong stays behind if the power fails in between.
+  const bool good = platform_.erase("homing") && platform_.save("direction", &d, sizeof d);
+  Guard g(platform_);
+  if (c_.state() != State::OFF) {                          // the button was pressed meanwhile
+    c_.reset();
+    action_ = 0;
+  }
+  c_.setClockwise(good ? clockwise : 0);
+  return good ? Reply::OK : Reply::NOT_NOW;
+}
+
+Reply App::brake() {
+  Guard g(platform_);
+  return !(action_ & ACT) && !saving_ && c_.brake() ? Reply::OK : Reply::NOT_NOW;
+}
+
+int App::closesClockwise(GripperType type) { return gripperOf(type).direction > 0.0f ? -1 : 1; }
 
 bool App::setUpMotor() {
   Guard g(platform_);
@@ -226,8 +277,8 @@ App::Rest App::rest() {
   if (saving_ || (action_ & ACT) || c_.state() != State::OFF) return Rest::BUSY;
   if (!c_.located()) return Rest::UNKNOWN;
   if (std::fabs(c_.speed()) > STILL_SPEED) return Rest::BUSY;
-  const bool parked = c_.gripper().parks() && c_.opening() > regs::STROKE - 0.5f;          // off, and it stands there without the motor
-  return parked || c_.opening() < CLOSED_ROOM ? Rest::YES : Rest::OPEN;
+  const bool parked = c_.gripper().parks() && c_.opening() > regs::strokeOf(type()) - 0.5f;          // off, and it stands there without the motor
+  return parked || c_.opening() < c_.gripper().meetAt + CLOSED_ROOM ? Rest::YES : Rest::OPEN;
 }
 
 // ---- writing -------------------------------------------------------------------------------------------------------
@@ -258,7 +309,7 @@ void App::act() {
   waiting_ = !done && (saving_ || c_.state() == State::STARTING || c_.state() == State::HOMING);
 }
 
-// 1000 to 1002, the way of the common 2F grippers. Never refused.
+// 1000 to 1002, the way of common two-finger grippers with Modbus RTU. Never refused.
 Reply App::command(uint16_t first, uint16_t count, const uint16_t* in, bool host) {
   Guard g(platform_);
   const uint16_t before = action_;
@@ -324,6 +375,8 @@ Reply App::move(const uint16_t* in, bool host) {
   for (int i = 0; i < 4; i++)
     if (!VALUES[i]->allowed(in[i])) return Reply::BAD_VALUE;
   Guard g(platform_);
+  const float widest = regs::strokeOf(type()) + 0.01f;
+  if (regs::MOVE_OPENING.real(in[0]) > widest || regs::MOVE_PART_WIDTH.real(in[3]) > widest) return Reply::BAD_VALUE;
   if (c_.state() != State::READY || saving_) return Reply::NOT_NOW;
   if (c_.hot() && !c_.holding() && regs::MOVE_OPENING.real(in[0]) <= c_.opening()) return Reply::NOT_NOW;
   std::memcpy(move_, in, sizeof move_);
@@ -338,8 +391,8 @@ Reply App::move(const uint16_t* in, bool host) {
 }
 
 // 1200 and 1201: the only way to start a homing. It says which gripper this is.
-Reply App::trial(bool link) {
-  const uint16_t in[2] = {static_cast<uint16_t>(regs::HOME_KEY.standard), static_cast<uint16_t>(link ? 2 : 1)};
+Reply App::trial(GripperType type) {
+  const uint16_t in[2] = {static_cast<uint16_t>(regs::HOME_KEY.standard), static_cast<uint16_t>(type)};
   return home(in, false, true);
 }
 
@@ -455,7 +508,7 @@ void App::readStatus(uint16_t (&out)[regs::STATUS.count]) const {
   const bool going = ready && (action_ & GTO), known = c_.located() && !saving_;
   const bool holding = ready && c_.holding();              // after a fault nobody can tell, although the springs may hold it
   const ak::Status& m = drive_.link.status();
-  const float opening = known ? c_.opening() : NAN, amps = c_.gripper().direction * m.amps;
+  const float opening = known ? c_.opening() : NAN, amps = c_.sign() * m.amps;
   const auto put = [&out](uint16_t address, uint16_t x) { out[address - regs::STATUS.start] |= x; };
   const auto bits = [&put](const regs::Bits& b, unsigned x) { put(b.address, b.put(0, x)); };
   const auto value = [&put](const regs::Value& v, float x) { put(v.address, v.pack(x)); };
@@ -474,7 +527,7 @@ void App::readStatus(uint16_t (&out)[regs::STATUS.count]) const {
   bits(regs::HOMING_NEEDED, !c_.calibration().valid || saving_);
   bits(regs::HOLDING, holding);
   bits(regs::PART_LOST, c_.partLost());
-  bits(regs::LIMITED, c_.limited() || (ready && goal().force > regs::FORCE_MAX + 0.5f));
+  bits(regs::LIMITED, c_.limited() || (ready && goal().force > c_.gripper().gripMost + 0.5f));
   bits(regs::PARKED, known && ready && c_.parked());
   bits(regs::HEAT_WARNING, c_.warm());
   bits(regs::LONG_HOLD, c_.heldLong());

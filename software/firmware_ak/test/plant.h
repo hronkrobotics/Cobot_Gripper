@@ -20,7 +20,7 @@ namespace sim {
 // The mechanics as the CAD wrote them down.
 class Real {
  public:
-  explicit Real(const char* name) : m(std::strcmp(name, "link") == 0 ? LINK : RAIL) {}
+  explicit Real(const char* name) : m(std::strcmp(name, "link") == 0 ? LINK : std::strcmp(name, "iris") == 0 ? IRIS : RAIL) {}
   const Mechanics& m;
   struct Point { double opening, slope, spring; };
   Point at(double angle) const {
@@ -92,6 +92,8 @@ struct World {
   double speedNoise = 0.0;                    // rad/s rms at the output, reported and inside the motor's own loop
   double cogging = 0.0;                       // N m amplitude at the output, 84 times per rotor turn. Not in the reported current
   double lossScale = 1.0;                     // 0.8 = cold copper, takes up less of the energy that comes back
+  int clockwise = 1;                          // the angle of the motor while its face turns clockwise: 1 = grows, -1 = falls
+  bool mirrored = false;                      // the hand opens with the other turn than motion.json says: its opens_clockwise is wrong
   uint8_t id = 1;                             // CAN id of the motor
   bool fine = true;                           // the extra frame with the fine angle is switched on
   int steps = 100;                            // of the calculation in each ms. 20 is five times faster and still stable
@@ -114,6 +116,7 @@ class Machine {
   double overPush = 0;                        // N m s, the most that one stay above the limit added to the rotor. A move at full speed gives it 0.017.
                                               // Not while the CAN cable is broken: then the motor goes on alone, with at most phaseTorque
   double wallForce = 0;                       // N on the finger that meets the wall
+  static inline int impossible = 0;           // how often a part or a wall appeared so far inside the fingers that no grip bends them that much
   Real real;
 
   // more than 140 = parked, if the gripper can do that
@@ -123,7 +126,8 @@ class Machine {
   double fingerSpeed() const { return pinionSpeed_ * real.at(pinion_).slope / 2; }       // mm/s, opening = plus
   double rotorSpeed() const { return rotorSpeed_; }
   double angle() const { return pinion_; }                                               // rad of the cam or pinion, 0 = closed
-  void turnBy(double angle) { rotor_ += angle; pinion_ += angle; }                       // somebody turned it
+  void turnBy(double angle) { rotor_ += angle; pinion_ += angle; }                       // somebody turned it, rad, opening = plus
+  void turnFace(double clockwise) { turnBy(clockwise * g().direction * (w.mirrored ? -1 : 1)); }          // the same as you look at the face of the motor
 
   void losePlace(double angle) { turns_ += angle; }                                 // the encoder of the motor jumps, without a restart
   void cutPower() { powered = false; hasCommand_ = false; }
@@ -138,6 +142,9 @@ class Machine {
 
   void before() {
     now++;
+    if (w.part != part_ || w.wall != wall_) impossible += std::max(w.part - opening(), opening() - w.wall) / 2 * w.fingerStiffness > 110;
+    part_ = w.part;
+    wall_ = w.wall;
     if (powered && canUp) {
       if (boots_) { toBoard_.push_back({now + w.busDelay, bootFrame()}); boots_ = false; }
       if (now % w.feedbackEvery == 0) {
@@ -209,9 +216,9 @@ class Machine {
   uint32_t commandAt_ = 0;
   mutable std::mt19937 random_{7};
   double noise(double rms) const { return rms > 0 ? std::normal_distribution<double>(0.0, rms)(random_) : 0.0; }
-  double shake_ = 0, brakeAmps_ = 0, push_ = 0;
+  double shake_ = 0, brakeAmps_ = 0, push_ = 0, part_ = -1, wall_ = 1e9;
 
-  double sign() const { return g().direction; }                // of the motor angle, 1 = positive opens
+  double sign() const { return g().direction * w.clockwise * (w.mirrored ? -1 : 1); }    // 1 = the angle of the motor grows when the hand opens
   double seenAngle() const { return sign() * (w.outputEncoder ? pinion_ : rotor_) + zero_ + turns_; }
 
   ak::Frame make(ak::Mode mode, uint8_t length) const {
@@ -287,7 +294,8 @@ class Machine {
       if (teeth * twist < 0.0) teeth = 0.0;
     }
     // fingers, all forces on the opening coordinate; + opens. One finger alone moves only half of the opening, so it counts half
-    const double at = here.opening, speed = pinionSpeed_ * here.slope, share = w.oneFinger ? 0.5 : 1.0;
+    const double pairs = real.m.fingers / 2.0;              // the opening is twice the way of one finger, and the motor carries all of them
+    const double at = here.opening, speed = pinionSpeed_ * here.slope, share = w.oneFinger ? 1.0 / real.m.fingers : 1.0;
     padForce = wallForce = 0.0;
     const auto press = [&](double deep, double in) { return deep > 0 ? std::max(0.0, w.fingerStiffness * deep / 2 + w.fingerDamping * in / 2) : 0.0; };
     const double pads = press(w.padsMeet - at, -speed), part = w.part >= 0 ? press(w.part - at, -speed) : 0.0;
@@ -298,11 +306,11 @@ class Machine {
     const auto rubber = [&](double deep, double in) { return deep > 0 ? std::max(0.0, w.stopStiffness * deep + 0.1 * in) : 0.0; };
     const double stop = rubber(real.m.stopClosed - pinion_, -pinionSpeed_) - rubber(pinion_ - real.m.stopOpen, pinionSpeed_);
     const double pull = w.springScale * here.spring;
-    const double net = teeth + stop + (hold - pull - wallForce * share + hand) * arm;
-    const double drag = (w.jawDrag + w.meshLoss * (hold + wallForce * share)) * arm;
+    const double net = teeth + stop + (hold - pull - wallForce * share + hand) * arm * pairs;
+    const double drag = (w.jawDrag + w.meshLoss * (hold + wallForce * share)) * arm * pairs;
     const double inside = std::max(1e-5, real.m.inertia - ROTOR);                         // cam and hub
     move(rotorSpeed_, torque - teeth + w.cogging * std::sin(84 * w.motor.ratio * rotor_), w.rotorFriction, ROTOR, dt);
-    move(pinionSpeed_, net, drag, inside + 2.0 * real.m.fingerMass * (arm / 2) * (arm / 2), dt);
+    move(pinionSpeed_, net, drag, inside + real.m.fingers * real.m.fingerMass * (arm / 2) * (arm / 2), dt);
     rotor_ += rotorSpeed_ * dt;
     pinion_ += pinionSpeed_ * dt;
     return torque * rotorSpeed_ + w.lossScale * g().lossPerTorque2 * torque * torque;
@@ -314,17 +322,27 @@ class Plant : public Machine {
  public:
   grip::Drive drive;
   Plant(const World& world, const grip::Tuning& tuning, double opening, double zero = 0.7)
-      : Machine(world, opening, zero), drive(world.motor, world.id, *world.gripper, tuning) {}
+      : Machine(world, opening, zero), drive(world.motor, world.id, *world.gripper, tuning) { c().setClockwise(world.clockwise); }
   grip::Controller& c() { return drive.control; }
   void calibrate() {                          // as if it had been homed before
     grip::Calibration k;
     k.valid = true;
     k.zero = static_cast<float>(zero_);
-    k.padsMeet = static_cast<float>(w.padsMeet);
+    k.padsMeet = static_cast<float>(w.padsMeet - real.m.meetAt);
     k.friction = g().friction;
     c().load(k);
   }
   void run(int ms) { for (int i = 0; i < ms; i++) step(); }
+  // A part between the fingers. A hand that stands too far closed opens first, as a robot has to do it.
+  void put(double width) {
+    if (opening() < width + 3) {
+      c().goTo({static_cast<float>(width) + 20, 125, 60, -1, true});
+      for (int i = 0; i < 8000 && c().motion() == grip::Motion::MOVING; i++) step();
+      run(500);
+      peakForce = 0;
+    }
+    w.part = width;
+  }
   void step() {                               // one millisecond
     before();
     ak::Frame f;
@@ -334,10 +352,28 @@ class Plant : public Machine {
   }
 };
 
+// Does a homing under the name of another hand end with a fitting detail? A hand that opens the other way round moves the wrong way. One that
+// opens the same way is found by its springs or its travel, or it does not open: a start for the springs of OLGA Rail is too gentle for OLGA Link.
+inline bool saysWrongHand(grip::Detail d, const grip::Gripper& real, const grip::Gripper& named, bool learnedRight = true) {
+  if (d == grip::Detail::WRONG_WAY) return true;
+  return (real.direction == named.direction) == learnedRight && (d == grip::Detail::WRONG_TYPE || d == grip::Detail::PADS_NOT_FOUND);
+}
+
 inline World linkWorld() {
   World w;
   w.gripper = &grip::LINK;
   w.meshLoss = 1 - LINK.efficiency;
+  return w;
+}
+
+inline World irisWorld() {
+  World w;
+  w.gripper = &grip::IRIS;
+  w.meshLoss = 1 - IRIS.efficiency;
+  w.jawDrag = 0.33;                          // 15 N mm in the seals of each arm (calc.py), on a lever of 45 mm
+  w.fingerStiffness = IRIS.fingerStiffness;
+  w.padsMeet = IRIS.meetAt;
+  w.phaseTorque = 1.58;                       // 1.4 A, set in the motor itself
   return w;
 }
 

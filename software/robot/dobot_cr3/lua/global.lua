@@ -1,7 +1,7 @@
--- OLGA Rail or OLGA Link on a Dobot CR arm, controller firmware V3 (DobotStudio Pro).
+-- OLGA Rail, OLGA Link or OLGA Iris on a Dobot CR arm, controller firmware V3 (DobotStudio Pro).
 -- Copy this text into global.lua of a script project. src0.lua shows how to use it.
--- Opening in mm (0 closed, 140 open), speed in mm/s of each finger (10 to 125), force in N on each finger (5 to 100).
--- Home the gripper on a PC first, once after the assembly: cobot-gripper home rail (or link)
+-- Opening in mm (0 closed, 140 open. OLGA Iris: diameter of a round part, 150 open), speed in mm/s of each finger (10 to 125), force in N on each finger (5 to 100).
+-- Home the gripper on a PC first, once after the assembly: cobot-gripper home rail (or link, or iris)
 -- Before you switch the robot off or press the stop button on purpose: GripperPark(). Without power the springs close open fingers,
 -- only a parked OLGA Link stays open.
 -- If the brake on the gripper board is broken, or the board gives no answer for GRIPPER_PATIENCE, these functions switch the tool power off and
@@ -13,7 +13,8 @@ GRIPPER_ID = 9                 -- Modbus slave id
 GRIPPER_COMMAND, GRIPPER_MOVE, GRIPPER_STATUS = 1000, 1100, 2000      -- first registers
 GRIPPER_DETAIL, GRIPPER_FLAGS, GRIPPER_TYPE = 2006, 2007, 2014
 GRIPPER_RESERVE = 2100         -- heat used in %, waiting opening 0.1 mm, possible force 0.1 N, current of the brake 0.01 A
-GRIPPER_WAIT = 90              -- mm, Rail may wait for ever up to here. Link waits parked at 140
+GRIPPER_STROKES = {140, 140, 150}    -- mm, fully open, by the type in register 2014: 1 Rail, 2 Link, 3 Iris
+GRIPPER_WAITS = {90, 140, 12}       -- mm, an empty hand may wait up to here. Link is parked there
 GRIPPER_TIPS = {0, 0.9, 1.5, 1.7, 1.6, 1.2, 0.5, -0.5, -2, -3.7, -5.9, -8.6, -11.7, -15.4, -19.7}      -- Link, mm, every 10 mm of opening. Below 0 = nearer to the robot
 -- end of numbers
 
@@ -28,6 +29,12 @@ function GripperConnect()
   ToolAnalogMode(0)            -- pins 1 and 2 are RS485, not analog inputs
   Sleep(1500)                  -- the gripper board starts up
   local err, id = ModbusCreate("127.0.0.1", 60000, GRIPPER_ID, 1)
+  if err ~= 0 then             -- all 5 links taken, left over from programs that were stopped
+    for i = 0, 4 do
+      ModbusClose(i)
+    end
+    err, id = ModbusCreate("127.0.0.1", 60000, GRIPPER_ID, 1)
+  end
   if err ~= 0 then
     error("gripper: ModbusCreate failed, code " .. tostring(err))
   end
@@ -91,7 +98,7 @@ function GripperHelp(s)        -- why the gripper takes no commands. Register 20
   if detail == 15 then
     GripperBrakeFault()
   elseif detail == 5 then
-    return "gripper: not homed. Home it on a PC: cobot-gripper home rail (or link)"
+    return "gripper: not homed. Home it on a PC: cobot-gripper home rail (or link, or iris)"
   elseif detail == 1 then
     return "gripper: no messages from the motor. Check its plug and the 24 V, then call GripperActivate"
   end
@@ -123,12 +130,13 @@ end
 function GripperMove(mm, speed, force, width)  -- width of the part: saves time, leave it out if you do not know it
   Sync()                       -- arm moves are queued, Modbus is not: wait for the arm first
   speed, force, width = speed or 60, force or 30, width or 0
-  if mm < 0 or mm > 140 or speed < 10 or speed > 125 or force < 5 or force > 100 or width < 0 or width > 140 then
-    error("gripper: allowed are 0 to 140 mm, 10 to 125 mm/s, 5 to 100 N")
-  end
   local s = GripperStatus()
   if not s.ready then
     error(GripperHelp(s))
+  end
+  local most = GRIPPER_STROKES[GripperType()]
+  if mm < 0 or mm > most or speed < 10 or speed > 125 or force < 5 or force > 100 or width < 0 or width > most then
+    error("gripper: allowed are 0 to " .. most .. " mm, 10 to 125 mm/s, 5 to 100 N")
   end
   local function whole(x) return math.floor(x + 0.5) end
   local goal = {whole(mm * 10), whole(speed), whole(force * 10), whole(width * 10)}
@@ -157,7 +165,7 @@ function GripperMove(mm, speed, force, width)  -- width of the part: saves time,
 end
 
 function GripperOpen(mm)
-  return GripperMove(mm or 140, 100, 30)
+  return GripperMove(mm or GRIPPER_STROKES[GripperType()], 100, 30)
 end
 
 function GripperClose(width, force, speed)
@@ -181,7 +189,7 @@ end
 function GripperReserve()      -- table: heat in %, wait in mm (nil = not homed), force in N possible now (nil = not activated), brake in A
   local r = GripperRead(GRIPPER_RESERVE, 4)
   local s = {heat = r[1], brake = r[4] / 100}
-  if r[2] < 65535 then s.wait = r[2] / 10 end
+  if r[2] < 65535 then s.wait = math.min(r[2] / 10, GRIPPER_WAITS[GripperType()]) end      -- the register only knows the heat of the motor
   if r[3] < 65535 then s.force = r[3] / 10 end
   return s
 end
@@ -192,13 +200,17 @@ function GripperWarnings()     -- list of texts for the operator, empty = all is
     list[#list + 1] = "gripper: less force than asked. This opening, the heat or the supply allow no more"
   end
   if f.warm then
-    list[#list + 1] = "gripper: motor warm, " .. r.heat .. " % of the allowed heat. A strong grip slowly gets weaker. Hold with 60 N or less"
+    list[#list + 1] = "gripper: motor warm, " .. r.heat .. " % of the allowed heat. A strong grip slowly gets weaker: hold with less force. A gentle grip on a wide part: hold with more, the motor holds the springs back"
   end
   if f.long then
-    list[#list + 1] = "gripper: held for more than half an hour with more force than the plastic or the motor take for hours. Hold with 60 N or less"
+    list[#list + 1] = "gripper: held for more than half an hour with more force than the plastic or the motor take for hours. Hold with less force"
   end
-  if s.ready and not s.moving and not f.holding and not f.parked and r.wait and s.mm and s.mm > r.wait + 1 then
-    list[#list + 1] = "gripper: the motor holds the fingers open and gets warm. For a long break call GripperPark"
+  if s.ready and not s.moving and not f.holding and not f.parked and r.wait and s.mm and s.mm > r.wait + 3 then
+    if GripperType() == 3 then
+      list[#list + 1] = "gripper: the empty hand stands open. If its motor driver stops, the springs snap it shut, and the printed teeth can break. For a break call GripperPark"
+    else
+      list[#list + 1] = "gripper: the motor holds the fingers open and gets warm. For a long break call GripperPark"
+    end
   end
   return list
 end
@@ -207,12 +219,14 @@ function GripperPark()         -- the empty hand goes to where it may wait for e
   if GripperFlags().holding then
     error("gripper: a part is held. Put it down first, parking opens the fingers")
   end
-  if not GripperIsLink() then  -- OLGA Rail cannot park, without power its fingers close
-    local s = GripperStatus()
-    if not s.mm or s.mm > GRIPPER_WAIT then GripperOpen(GRIPPER_WAIT) end
+  local kind = GripperType()
+  if kind ~= 2 then            -- only OLGA Link can park. Without power the fingers of the others close
+    local s, wait = GripperStatus(), GRIPPER_WAITS[kind]
+    if not s.ready then error(GripperHelp(s)) end
+    if s.mm > wait then GripperOpen(wait) end
     return false
   end
-  GripperOpen(140)
+  GripperOpen()
   for i = 1, 150 do
     if GripperFlags().parked then return true end
     Sleep(20)
@@ -220,8 +234,12 @@ function GripperPark()         -- the empty hand goes to where it may wait for e
   error("gripper: fully open but it does not stay parked. Without power the fingers close. Look for dirt or wear at the cam")
 end
 
+function GripperType()          -- 1 OLGA Rail, 2 OLGA Link, 3 OLGA Iris, 0 not homed
+  return GripperRead(GRIPPER_TYPE, 1)[1]
+end
+
 function GripperIsLink()
-  return GripperRead(GRIPPER_TYPE, 1)[1] == 2
+  return GripperType() == 2
 end
 
 local function tip(mm)         -- how much farther the tips are than when closed

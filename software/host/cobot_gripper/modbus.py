@@ -120,10 +120,6 @@ class RtuBus:
         if self._ask(request, 8) != request:
             raise ModbusError('wrong write reply')
 
-    def read_write(self, addr, n, write_addr, values):
-        """Function 23. The gripper writes first, then reads."""
-        return self._words(self._ask(read_write_frame(self.slave, addr, n, write_addr, values), 5 + 2 * n), n)
-
     def close(self):
         try:                         # RTS first: an ESP32 USB port resets if DTR drops while RTS is on
             self.port.rts = False
@@ -183,7 +179,7 @@ class RtuBus:
             if len(reply) >= 5 and crc16(reply) == 0 and reply[0] == request[0]:
                 if reply[1] == request[1] and len(reply) == length:
                     if tries > 1:                             # the answers to the first tries may still come. The next request drops them
-                        time.sleep(self.timeout + PAUSE)
+                        time.sleep(time.perf_counter() - start + PAUSE)
                     return reply
                 if reply[1] == request[1] | 0x80:
                     raise ModbusError(f'the gripper refused: {EXCEPTIONS.get(reply[2], "error")} (error {reply[2]})', reply[2])

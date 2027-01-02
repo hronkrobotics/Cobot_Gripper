@@ -1,0 +1,25 @@
+# The quick software tests and the checks of generated files, on every push. No hand, board or robot is needed, everything is simulated.
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - run: pip install -e "software/host[test]"
+      - run: python software/firmware_ak/tools/make_grippers.py --check
+      - run: python software/registers/gen.py --check
+      - run: python software/host/make_geometry.py --no-cad --check
+      - run: python software/test.py --strict
+      - run: python dev/tools/check_repo.py

@@ -20,6 +20,8 @@ constexpr float MOST_SAID = 7.5f;                                        // N m,
 constexpr float BOUNCE_MS = 12.0f;                                       // how long a high speed is remembered
 constexpr uint32_t BRAKE_MS = 100;                                       // how long a motor that started again is asked to brake
 constexpr int HOMING_CONTACT_MS = 6;                                     // the pads are looked for slowly, so there is time not to believe noise
+constexpr int WRONG_BRAKE_MS = 10, WRONG_MS = 30;                        // the springs seem to open the hand: longer than bouncing off the pads, and for sure
+constexpr float CHECK_TO = 100.0f;                                       // mm: homing opens so far to measure friction and springs
 constexpr int PARK_TRIES = 3;
 constexpr int BRAKE_FULL = 3000;                                         // see watchBrake()
 constexpr uint32_t WARM_EVERY = 64;                                      // ms
@@ -53,6 +55,7 @@ float Gripper::holdForce(float opening) const {
 void Controller::take(const Gripper& gripper) {
   if (g_ != &gripper) heat_.setup(gripper.heatForEver, gripper.heatWarm, gripper.heatTime);
   g_ = &gripper;
+  sign_ = clockwise_ < 0 ? -gripper.direction : gripper.direction;
   steepest_ = gripper.gearing.steepest();
   strongestPull_ = gripper.gearing.strongestPull();
   strongest_ = 0.0f;
@@ -68,8 +71,8 @@ void Controller::locate(float angle) {
   slope_ = p.slope;
   grade_ = most(slope_, 0.8f * steepest_);
   const float arm = slope_ * 0.0005f;                                   // m of finger per rad
-  inertia_ = g_->inertia + 2.0f * g_->fingerMass * arm * arm;
-  drawnSpring_ = blind_ ? 0.0f : p.spring * slope_ * 0.001f;
+  inertia_ = g_->inertia + 2.0f * g_->gearing.pairs() * g_->fingerMass * arm * arm;
+  drawnSpring_ = blind_ ? 0.0f : p.spring * slope_ * 0.001f * g_->gearing.pairs();
 }
 
 // Blind: the angle says nothing about the place. Then the observer finds out what the springs do.
@@ -81,14 +84,17 @@ void Controller::blind(bool on) {
   outside_ = 0.0f;
 }
 
-float Controller::forceOf(float torque) const { return torque * 1000.0f / most(slope_, 0.25f * steepest_) * g_->gearing.efficiency(); }
+float Controller::forceOf(float torque) const { return torque * 1000.0f / most(slope_, 0.25f * steepest_) * g_->gearing.efficiency() / g_->gearing.pairs(); }
 
 // The most that the motor may give here, closing and opening. No state may leave this out: see finish().
 Limit Controller::limitNow() const {
   if (blind_) {
     // Only what every place allows, and on top what the springs take. Where the cam gets flat they take little, and so little is allowed.
-    const float p = g_->homePush, open = least(1.1f * pull_ + p, most(p, 2.2f * pull_));
-    return {0.0f, p, least(open, strongest_)};
+    const float p = g_->homePush;
+    const auto room = [p](float pull) { return least(1.1f * pull + p, most(p, 2.2f * pull)); };
+    // If the springs seem to open the hand, the sign is wrong, and what seems to be a closing torque has to brake them.
+    const bool wrong = wrongWay_ ? closing_ < 0.0f && outside_ > 0.0f : wrongMs_ > WRONG_BRAKE_MS;
+    return {0.0f, wrong ? least(room(outside_), g_->limits[0].close) : p, least(room(pull_), strongest_)};
   }
   const float soon = opening_ - closing_ * t_.latency * slope_;         // where the fingers are when the command arrives
   const Limit a = g_->limit(opening_), b = g_->limit(soon);
@@ -96,29 +102,32 @@ Limit Controller::limitNow() const {
 }
 
 float Controller::contactTorque() const {
-  return t_.contactForce * most(slope_, 0.5f * steepest_) * 0.001f / g_->gearing.efficiency() + 0.35f * friction();
+  return t_.contactForce * most(slope_, 0.5f * steepest_) * 0.001f / g_->gearing.efficiency() * g_->gearing.pairs() + 0.35f * friction();
 }
 // Torque that closes with this pad force. On the way up friction and tooth losses are added, on the way down they help.
 float Controller::pressTorque(float force) const {
   const float loss = 1.0f + (1.0f / g_->gearing.efficiency() - 1.0f) * forceSign_;
-  return force * slope_ * 0.001f * loss + forceSign_ * friction();
+  return force * slope_ * 0.001f * loss * g_->gearing.pairs() + forceSign_ * friction();
 }
 // The MIT frame ends at kd = 5. A heavy rotor (AK45-36) reaches that first, then the loop has to be slower.
 float Controller::bandwidth() const { return least(t_.bandwidth, 4.9f / (2.0f * inertia())); }
+// How far the torque rises until a closed hand starts to open: two fifths more than its springs take there, and homePush. With the wrong
+// sign, or with another hand than the one that was named, this torque presses the fingers together. So it stays below the limit for that.
+float Controller::startPull() const { return least(1.4f * g_->gearing.pull(0), (g_->limits[0].close - g_->homePush) / 1.1f); }
 // Soft, because a wrong range pulls with it. Where no springs pull the motor may push only a little, there it has to be softer still.
 float Controller::rangeKp() const { return (pull_ > 0.5f * strongestPull_ ? 0.5f : 0.25f) * kp(); }
 // While homing, friction and springs are only known from the drawing. Leave room for a quarter more spring and twice the friction.
 float Controller::guess() const { return state_ == State::HOMING ? 0.25f * springTorque() + 1.2f * g_->friction : 0.0f; }
 float Controller::pressKd() const {
-  const float stiffness = g_->fingerStiffness * slope_ * slope_ / 2000.0f;           // N m/rad, both fingers
+  const float stiffness = g_->fingerStiffness * slope_ * slope_ / 2000.0f * g_->gearing.pairs();           // N m/rad, all fingers
   return clamp(t_.pressDamping * 2.0f * std::sqrt(stiffness * inertia()), kd(), 4.5f);
 }
-float Controller::touchSpeed(float force) const { return clamp(force / t_.peakPerSpeed, t_.minSpeed, t_.maxSpeed); }
+float Controller::touchSpeed(float force) const { return clamp(force / (t_.peakPerSpeed > 0.0f ? t_.peakPerSpeed : g_->peakPerSpeed), t_.minSpeed, t_.maxSpeed); }
 
 float Controller::force() const {
   if (!awake_ || motion_ == Motion::MOVING || !(contact_ == Contact::CLOSING)) return 0.0f;
   const float loss = 1.0f + (1.0f / g_->gearing.efficiency() - 1.0f) * forceSign_;
-  return most(0.0f, (torqueSeen_ + springTorque() - forceSign_ * friction()) * 1000.0f / (loss * most(slope_, 0.25f * steepest_)));
+  return most(0.0f, (torqueSeen_ + springTorque() - forceSign_ * friction()) * 1000.0f / (loss * most(slope_, 0.25f * steepest_)) / g_->gearing.pairs());
 }
 
 float Controller::possibleForce() const {
@@ -156,13 +165,21 @@ Fault Controller::fault() const {
 // ---- calibration ---------------------------------------------------------------------------------------------------
 float Controller::lowestAngle() const {
   const float press = g_->gearing.spring(0.0f) + g_->gearing.force(g_->friction, 0.0f);
-  return most(g_->stopClosed, g_->gearing.angle(cal_.padsMeet - 2.0f * press / g_->fingerStiffness));
+  return most(g_->stopClosed, g_->gearing.angle(g_->meetAt + cal_.padsMeet - 2.0f * press / g_->fingerStiffness));
 }
 
 void Controller::setLimits(int hostTimeout, const SupplyLimits& supply) {
   t_.hostTimeout = hostTimeout;
   t_.supply = supply;
   supply_.setup(supply, g_->lossPerTorque2);
+}
+
+void Controller::setClockwise(int counts) {
+  if (counts == clockwise_) return;
+  clockwise_ = counts;
+  take(*g_);
+  cal_ = Calibration{};                                                 // made with the other sign
+  blind(true);
 }
 
 bool Controller::load(const Calibration& c) {
@@ -189,6 +206,7 @@ void Controller::fail(Fault f, Detail d) {
   detail_ = d;
   motion_ = keep ? Motion::GRIPPING : Motion::STANDING;
   if (!cal_.valid) blind(true);                                         // a homing that did not finish
+  wrongWay_ = wrongWay_ || d == Detail::WRONG_WAY;
   reason_ = StopReason::FAULT;
   enter(State::FAULT);
 }
@@ -203,6 +221,14 @@ void Controller::reset() {
   reason_ = StopReason::NONE;
   lost_ = hostLost_ = watchHost_ = false;
   enter(State::OFF);
+}
+
+// No push, only a brake. That works on a hand that the board knows nothing about, with either sign.
+bool Controller::brake() {
+  if (state_ != State::OFF || silent_) return false;
+  awake_ = placed_ = true;
+  quiets_ = false;
+  return true;
 }
 
 void Controller::homingNotStored() {
@@ -228,7 +254,8 @@ bool Controller::motorStarts() const { return !known_ && ms_ - bootAt_ < MOTOR_S
 bool Controller::home() { return home(*g_); }
 
 Detail Controller::homingProblem(const Gripper& gripper) const {
-  return !gripper.gearing.good() ? Detail::TABLE : silent_ ? Detail::MOTOR_SILENT : gap_ > 4.5f ? Detail::SLOW_FEEDBACK : Detail::NONE;
+  return !gripper.gearing.good() ? Detail::TABLE : clockwise_ == 0 ? Detail::NO_DIRECTION : silent_ ? Detail::MOTOR_SILENT
+         : gap_ > 4.5f           ? Detail::SLOW_FEEDBACK : Detail::NONE;
 }
 
 bool Controller::home(const Gripper& gripper) {
@@ -240,7 +267,7 @@ bool Controller::home(const Gripper& gripper) {
   }
   take(gripper);
   cal_ = Calibration{};
-  ranging_ = started_ = trial_ = false;
+  ranging_ = started_ = trial_ = wrongWay_ = false;
   bias_ = 0.0f;
   cal_.zero = raw_;                     // for now. The open stop gives the real one
   turns_ = 0.0f;
@@ -283,10 +310,10 @@ bool Controller::goTo(const Goal& wanted) {
     if (goal.opening < opening() + 0.5f) return true;                   // it already pushes against the part: only the force changes
   } else if (motion_ == Motion::MOVING) {
     return true;                                                        // the running plan takes the new target
-  } else if (goal.opening < t_.emptyWidth ? opening() < t_.emptyWidth :
-             letGo_ && opening() > t_.emptyWidth ? full(goal.opening) : std::fabs(target_ - angle_) * grade_ < 0.2f) {
+  } else if (goal.opening < emptyUpTo() ? opening() < emptyUpTo() :
+             letGo_ && opening() > emptyUpTo() ? full(goal.opening) : std::fabs(target_ - angle_) * grade_ < 0.2f) {
     contact_ = Contact::ARRIVED;
-    reason_ = goal.opening < t_.emptyWidth ? StopReason::CLOSED_EMPTY : StopReason::TARGET;
+    reason_ = goal.opening < emptyUpTo() ? StopReason::CLOSED_EMPTY : StopReason::TARGET;
     lost_ = false;
     return true;
   }
@@ -333,11 +360,11 @@ void Controller::read(const Sense& in) {
   }
   raw_ = in.angle;
   known_ = true;
-  locate(g_->direction * (in.angle - cal_.zero) + turns_);
-  closing_ = -g_->direction * in.speed;
+  locate(sign_ * (in.angle - cal_.zero) + turns_);
+  closing_ = -sign_ * in.speed;
   fastest_ = most(std::fabs(closing_), fastest_ * (1.0f - least(1.0f, gap / BOUNCE_MS)));
   calm_ += 0.05f * (closing_ - calm_);
-  push_ = -g_->direction * in.torque;
+  push_ = -sign_ * in.torque;
   torqueSeen_ += 0.02f * (push_ - torqueSeen_);
   if (motion_ == Motion::MOVING && gap > 10.0f) {                       // what happened in between is not a contact
     observer_ = inertia() * closing_;
@@ -354,6 +381,8 @@ void Controller::observe() {
   const float drag = moving * std::copysign(friction(), closing_) + (1.0f - moving) * clamp(applied, -friction(), friction());
   observer_ += (applied - drag - outside_) * DT;
   outside_ = t_.observer * (observer_ - momentum);
+  // Springs only ever close a hand. If they seem to open it, the board has the wrong sign.
+  wrongMs_ = blind_ && closing_ < -0.3f * homeRate() && outside_ > g_->homePush + 0.1f ? wrongMs_ + 1 : 0;
   if (!blind_) return;
   const float seen = most(0.0f, -outside_);
   if (trial_ && state_ == State::HOMING && step_ == Step::OPEN_STOP) {  // no springs, so nothing is added to the gentle push
@@ -368,7 +397,7 @@ void Controller::observe() {
     pull_ += off < -0.1f ? 0.2f * (off + 0.1f) - step : clamp(0.05f * off, -step, step);
     started_ = started_ || angle_ - shutAt_ > PADS_FREE;
   } else if (!started_) {
-    pull_ = least(pull_ + 1.5f * DT, 1.4f * strongestPull_);            // until they start. Blocked later on it stays as it is
+    pull_ = least(pull_ + 1.5f * DT, startPull());                      // until they start. Blocked later on it stays as it is
   }
 }
 
@@ -437,7 +466,7 @@ void Controller::supervise(const Sense& in) {
   if (state_ == State::READY && angle_ > g_->stopOpen + 6.0f / steepest_) fail(Fault::INTERNAL, Detail::ANGLE);
   // Further closed than the pads allow, after taking out the bend of the fingers: the wrong gripper type, or the drive slipped.
   if ((state_ == State::READY || state_ == State::RELEASING) &&
-      opening() + 2.0f * most(0.0f, outsideForce()) / g_->fingerStiffness < -t_.pastClosed) fail(Fault::INTERNAL, Detail::WRONG_TYPE);
+      opening() + 2.0f * most(0.0f, outsideForce()) / g_->fingerStiffness < g_->meetAt - t_.pastClosed) fail(Fault::INTERNAL, Detail::WRONG_TYPE);
   if (in.boardCelsius >= t_.hotFault) hot_ = true;
   if (in.boardCelsius < t_.hotOver) hot_ = false;
   watchBrake(in);
@@ -454,9 +483,9 @@ void Controller::supervise(const Sense& in) {
 void Controller::aim() {
   const Gearing& g = g_->gearing;
   if (full(goal_.opening) && g_->parks()) target_ = g_->parkAt;
-  else if (goal_.opening < 0.5f * t_.emptyWidth) target_ = g.angle(cal_.padsMeet - 10.0f);              // the pads end it
+  else if (goal_.opening < g_->meetAt + 0.5f * t_.emptyWidth) target_ = g.angle(g_->meetAt + cal_.padsMeet - 10.0f);              // the pads end it
   else target_ = least(g.angle(goal_.opening + cal_.padsMeet), g_->stopOpen - 0.3f / steepest_);
-  slowFrom_ = g.angle(most(goal_.expected, 0.0f) + cal_.padsMeet + t_.slowZone);
+  slowFrom_ = g.angle(most(goal_.expected, g_->meetAt) + cal_.padsMeet + t_.slowZone);
   nearFrom_ = g.angle(g_->nearClosed + most(cal_.padsMeet, 0.0f));
 }
 
@@ -468,7 +497,8 @@ float Controller::nearStop(float way) const {
 
 void Controller::startMove() {
   planAt_ = angle_;
-  planSpeed_ = clamp(-closing_, -2.0f * t_.maxSpeed / grade_, 2.0f * t_.maxSpeed / grade_);
+  const float top = least(2.0f * t_.maxSpeed / grade_, g_->topRate);
+  planSpeed_ = clamp(-closing_, -top, top);
   contactMs_ = stallMs_ = movedMs_ = doneMs_ = 0;
   contact_ = Contact::MOVING;
   reason_ = StopReason::NONE;
@@ -508,7 +538,7 @@ void Controller::rest() {
 // One step of a speed-limited move that can stop in time. speed and acceleration of one finger.
 void Controller::plan(float speed) {
   const float rate = 2.0f * t_.acceleration / grade_, way = target_ - planAt_;
-  const float top = least(2.0f * speed / grade_, std::sqrt(2.0f * 0.9f * rate * std::fabs(way)));
+  const float top = least(least(2.0f * speed / grade_, g_->topRate), std::sqrt(2.0f * 0.9f * rate * std::fabs(way)));
   const float wanted = way >= 0.0f ? top : -top, before = planSpeed_;
   planSpeed_ = clamp(wanted, planSpeed_ - rate * DT, planSpeed_ + rate * DT);
   planAcc_ = (planSpeed_ - before) / DT;
@@ -557,14 +587,14 @@ void Controller::stepReady() {
     if (movedMs_ <= 50) movedMs_++;                                     // a robot may stream targets for weeks
     const float against = closes ? outside_ : -outside_;
     // While speeding up or slowing down, the inertia and the delays make the estimate less sure.
-    const bool pads = state_ == State::HOMING && step_ == Step::CLOSE && opening_ < NEAR_PADS;           // there bias_ is known
+    const bool pads = state_ == State::HOMING && step_ == Step::CLOSE && opening_ < g_->meetAt + NEAR_PADS;           // there bias_ is known
     const float unsure = 0.3f * inertia() * std::fabs(planAcc_) + (pads ? bias_ : guess());
     contactMs_ = against > contactTorque() + unsure ? contactMs_ + 1 : 0;
     const bool slow = std::fabs(calm_) < 0.1f * std::fabs(planSpeed_) || std::fabs(planAt_ - angle_) * grade_ > 0.98f * LEAD;
     stallMs_ = slow && movedMs_ > 50 ? stallMs_ + 1 : 0;
     if (contactMs_ >= (pads ? HOMING_CONTACT_MS : t_.contactMs) || stallMs_ > 80) {
       if (!closes) stand(Contact::OPENING, StopReason::BLOCKED_OPENING);
-      else if (opening() < t_.emptyWidth || state_ == State::HOMING) stand(Contact::ARRIVED, StopReason::CLOSED_EMPTY);
+      else if (opening() < emptyUpTo() || state_ == State::HOMING) stand(Contact::ARRIVED, StopReason::CLOSED_EMPTY);
       else startPress(Contact::CLOSING);
       return;
     }
@@ -592,7 +622,7 @@ void Controller::stepReady() {
     forceNow_ += clamp(way, -step, step);
     // Much further than the fingers can bend: it was a tight spot or the part slipped out. Come again at touch speed.
     if (closed > 2.0f * forceNow_ / g_->fingerStiffness + 2.0f * t_.lostWay && closing_ * grade_ * 0.5f > 5.0f) {
-      if (opening() < t_.emptyWidth) return stand(Contact::ARRIVED, StopReason::CLOSED_EMPTY);
+      if (opening() < emptyUpTo()) return stand(Contact::ARRIVED, StopReason::CLOSED_EMPTY);
       goal_.speed = least(goal_.speed, touchSpeed(goal_.force));
       startMove();
       return;
@@ -712,7 +742,8 @@ bool Controller::muted() {
 // with what the springs take and a little more, until the open stop ends it. From there on the place is known.
 void Controller::stepBlind() {
   const bool opens = step_ == Step::OPEN_STOP;
-  const bool waits = soft_ < 1.0f || (!trial_ && opens && !started_ && pull_ < 1.4f * strongestPull_);
+  const bool waits = soft_ < 1.0f || (!trial_ && opens && !started_ && pull_ < startPull());
+  if (wrongMs_ > WRONG_MS) return fail(Fault::ACTIVATION, Detail::WRONG_WAY);
   if (trial_ && std::fabs(calm_) > 0.5f * homeRate()) {                  // the tightest place on the way, not the push against the stops
     float& tight = opens ? trialResult_.opening : trialResult_.closing;
     tight = most(tight, std::fabs(torqueSeen_));
@@ -732,6 +763,7 @@ void Controller::stepBlind() {
     trialResult_.count++;
     return reset();
   }
+  if (!started_) return fail(Fault::ACTIVATION, Detail::WRONG_WAY);     // it presses the closed fingers together, or something holds them
   if (!ranging_) {
     ranging_ = true;                                                    // homeCommand() now asks for this place, with rangeKp()
     standAt_ = angle_;
@@ -739,23 +771,24 @@ void Controller::stepBlind() {
   }
   // The manual gives two different position ranges for the MIT frame, 12.56 and 12.5 rad. Standing still, the measured
   // torque shows which one is true: a wrong one shifts the commanded angle by 0.5 %.
-  const float told = g_->direction * (standAt_ - turns_) + cal_.zero;
-  const float shift = g_->direction * (-torqueSeen_ - asked_) / rangeKp();
-  if (std::fabs(shift) > 0.0024f * std::fabs(told) + 0.002f) {
+  const float told = sign_ * (standAt_ - turns_) + cal_.zero;
+  const float shift = sign_ * (-torqueSeen_ - asked_) / rangeKp();
+  // Near the zero of the motor both ranges mean almost the same, and the last bits of the frame and of the current would decide.
+  if (std::fabs(told) > 2.0f && std::fabs(shift) > 0.0024f * std::fabs(told) + 0.002f) {
     if (std::fabs(1.0f + shift / told - 12.5f / 12.56f) > 0.002f) return fail(Fault::ACTIVATION, Detail::POSITION_RANGE);
     cal_.positionScale = 12.5f / 12.56f;
   }
   // Two things tell the grippers apart: whether the springs still pull at the open end, and how far the motor turned.
   const float miss = (angle_ - shutAt_ - (g_->stopOpen - lowestAngle())) * steepest_;                      // mm
   const Gearing::Point end = g_->gearing.at(g_->stopOpen);
-  const bool pulls = std::fabs(pull_ - end.spring * end.slope * 0.001f) < 0.5f * strongestPull_;
+  const bool pulls = std::fabs(pull_ - end.spring * end.slope * 0.001f * g_->gearing.pairs()) < 0.5f * strongestPull_;
   if ((started_ && !pulls) || miss > t_.pastClosed) return fail(Fault::ACTIVATION, Detail::WRONG_TYPE);
   if (miss < -t_.pastClosed) return fail(Fault::ACTIVATION, Detail::PADS_NOT_FOUND);
   // The stop is stiff, so it gives a better zero than the pads. The place counts where the fingers stood before the angles were compared:
   // a wrong range has pulled them off a little since then.
-  cal_.zero = told - g_->direction * g_->stopOpen;
+  cal_.zero = told - sign_ * g_->stopOpen;
   turns_ = 0.0f;
-  angle_ = g_->direction * (raw_ - cal_.zero);
+  angle_ = sign_ * (raw_ - cal_.zero);
   blind(false);
   goal_ = Goal{0.0f, t_.homeSpeed, t_.moveForce, -1.0f, false};
   step_ = Step::CLOSE;
@@ -766,38 +799,53 @@ void Controller::stepBlind() {
 void Controller::stepHoming() {
   if (ms_ - stateAt_ > HOME_TIMEOUT) return fail(Fault::ACTIVATION, Detail::TOO_LONG);
   if (blind_) return stepBlind();
-  const bool steady = motion_ == Motion::MOVING && planAcc_ == 0.0f && opening_ > 25.0f && opening_ < 85.0f;
+  const bool steady = motion_ == Motion::MOVING && planAcc_ == 0.0f && opening_ > 25.0f && opening_ < 85.0f && step_ != Step::REST;
   if (steady) {
     (step_ == Step::CLOSE ? meanClose_ : meanOpen_).add(-push_);
     if (step_ == Step::CLOSE) meanSpring_.add(drawnSpring_);
   }
   // What the observer sees while nothing touches is the error of the drawn springs and friction. Just before the pads it is taken out.
-  if (step_ == Step::CLOSE && opening_ > NEAR_PADS && opening_ < 25.0f) bias_ += 0.02f * (outside_ - bias_);
+  if (step_ == Step::CLOSE && opening_ > g_->meetAt + NEAR_PADS && opening_ < 25.0f) bias_ += 0.02f * (outside_ - bias_);
   const float touched = forceOf(outside_ - bias_);
   stepReady();
   if (motion_ == Motion::MOVING) return;
   if (step_ == Step::CLOSE) {
     // Take the bend of the fingers out. On the rubber stop nobody can tell how much of the force the pads carry: then the drawing counts.
-    float meet = opening_ + 2.0f * most(0.0f, touched) / g_->fingerStiffness;
+    float meet = opening_ - g_->meetAt + 2.0f * most(0.0f, touched) / g_->fingerStiffness;
     if (onClosedStop(angle_)) meet = least(meet, 0.0f);
     if (std::fabs(meet) > t_.pastClosed) return fail(Fault::ACTIVATION, Detail::PADS_NOT_FOUND);
     cal_.padsMeet = meet;
     // Pads that meet too late use up the free part of the turn. After power off the angle could then be read a turn wrong.
     if (g_->stopOpen - lowestAngle() > TURN - TURN_ROOM) return fail(Fault::ACTIVATION, Detail::PADS_NOT_FOUND);
-    // It ends where the hand may stay for hours: on the parking place, or not quite open.
-    goal_ = Goal{g_->parks() ? g_->gearing.maxOpening() : least(100.0f, waitOpening()), t_.homeSpeed, t_.moveForce, -1.0f, false};
-    step_ = Step::BACK;
-    aim();
-    startMove();
-    return;
+    return homeTo(Step::BACK, g_->parks() ? g_->gearing.maxOpening() : least(CHECK_TO, waitOpening()));
   }
-  if (contact_ != Contact::ARRIVED) return fail(Fault::ACTIVATION, Detail::TOO_LONG);
+  if (contact_ != Contact::ARRIVED || (step_ == Step::REST && reason_ != StopReason::TARGET)) return fail(Fault::ACTIVATION, Detail::TOO_LONG);
+  if (step_ == Step::REST) return homed();
   // Same way, both directions: half the difference is friction, the mean is the springs.
   cal_.friction = clamp(0.5f * (meanOpen_.value() - meanClose_.value()), 0.3f * g_->friction, 3.0f * g_->friction);
-  if (meanSpring_.value() > 0.05f) cal_.springScale = clamp(0.5f * (meanOpen_.value() + meanClose_.value()) / meanSpring_.value(), 0.6f, 1.4f);
+  if (meanSpring_.value() > 0.05f) {
+    const float found = 0.5f * (meanOpen_.value() + meanClose_.value()) / meanSpring_.value();
+    // Three springs: with one missing it reads 0.67. And a Rail with a part of about 20 mm between its jaws turns as far as an Iris, but reads above 1.27.
+    if (g_->gearing.pairs() > 1.0f && std::fabs(found - 1.0f) > 0.2f) return fail(Fault::ACTIVATION, Detail::WRONG_TYPE);
+    cal_.springScale = clamp(found, 0.6f, 1.4f);
+  }
   // So much friction that the gentle push of the first steps may have ended before the stop. Springs that still pull there leave more room.
   const float spare = g_->homePush + 0.1f * cal_.springScale * g_->gearing.pull(g_->gearing.count() - 1);
   if (cal_.friction > 0.85f * spare) return fail(Fault::ACTIVATION, Detail::TOO_LONG);
+  // It ends where the empty hand may stay for hours: on the parking place, or not quite open. An Iris that stands wide open breaks its teeth
+  // if the motor lets go, so it closes again.
+  if (!g_->parks() && g_->waitEmpty < opening_ - 1.0f) return homeTo(Step::REST, g_->waitEmpty);
+  homed();
+}
+
+void Controller::homeTo(Step step, float opening) {
+  goal_ = Goal{opening, t_.homeSpeed, t_.moveForce, -1.0f, false};
+  step_ = step;
+  aim();
+  startMove();
+}
+
+void Controller::homed() {
   cal_.valid = save_ = true;
   enter(State::READY);
 }
@@ -811,7 +859,7 @@ ak::Mit Controller::moveCommand() {
   c.kd = kd();
   // The springs where the fingers will be when the motor hears this. At the end of the cam their pull goes to nothing within some ms.
   const Gearing::Point soon = g_->gearing.at(angle_ - closing_ * t_.latency);
-  c.torque = cal_.springScale * soon.spring * soon.slope * 0.001f + 0.8f * friction() * clamp(planSpeed_ * grade_ / 5.0f, -1.0f, 1.0f) + inertia() * planAcc_;
+  c.torque = cal_.springScale * soon.spring * soon.slope * 0.001f * g_->gearing.pairs() + 0.8f * friction() * clamp(planSpeed_ * grade_ / 5.0f, -1.0f, 1.0f) + inertia() * planAcc_;
   if (motion_ != Motion::STANDING) return c;
   if (letGo_) c.kd = kd() + (dampCommand().kd - kd()) * (1.0f - hold_);              // somebody may pull the closed fingers open: no snapping back
   c.kp *= hold_;
@@ -878,7 +926,8 @@ Output Controller::finish(ak::Mit c, float low, float high) {
     c.kd *= part;
     sum = ak::commandedTorque(c, then, -closing_);
   }
-  limited_ = grips && std::fabs(given - wanted) > 0.02f && soft_ >= 1.0f;
+  // On its closed stop the drive cannot follow the fingers any more: what the motor adds there goes into the rubber, not into the part.
+  limited_ = grips && (std::fabs(given - wanted) > 0.02f || onClosedStop(angle_) || goal_.force > possibleForce() + 2.0f) && soft_ >= 1.0f;
   asked_ = given;
   // The motor goes on with its last command if it hears nothing more. What should only brake stays a pure brake, a weaker one if it
   // has to: a torque that makes up for a kd that is too strong would drive the fingers as soon as they get slower.
@@ -893,7 +942,7 @@ Output Controller::finish(ak::Mit c, float low, float high) {
   } else if (std::fabs(sum) > std::fabs(given)) c.kd *= given / sum;
   Output out;
   out.send = awake_;
-  out.command = {(cal_.zero + g_->direction * (c.position - turns_)) / cal_.positionScale, g_->direction * c.speed, c.kp, c.kd, g_->direction * c.torque};
+  out.command = {(cal_.zero + sign_ * (c.position - turns_)) / cal_.positionScale, sign_ * c.speed, c.kp, c.kd, sign_ * c.torque};
   return out;
 }
 
@@ -922,7 +971,7 @@ Output Controller::tick(const Sense& in) {
       }
       const float half = 0.5f * (lowestAngle() + g_->stopOpen);         // choose the turn nearest to the middle of the real way
       turns_ = 0.0f;
-      const float plain = g_->direction * (raw_ - cal_.zero);
+      const float plain = sign_ * (raw_ - cal_.zero);
       turns_ = -TURN * std::floor((plain - half) / TURN + 0.5f);
       angle_ = plain + turns_;
       blind(false);
@@ -938,7 +987,7 @@ Output Controller::tick(const Sense& in) {
       goal_ = Goal{};
       parkTries_ = 0;
       const float held = cal_.springScale * g_->gearing.spring(angle_);
-      if (held > 0.0f && opening() > t_.emptyWidth && opening() < g_->gearing.maxOpening() - 1.0f && std::fabs(calm_ * grade_) < 2.0f) {
+      if (held > 0.0f && opening() > emptyUpTo() && opening() < g_->gearing.maxOpening() - 1.0f && std::fabs(calm_ * grade_) < 2.0f) {
         // The springs stand on something. Take the grip over as it is instead of moving.
         contact_ = Contact::CLOSING;
         reason_ = StopReason::PART;
@@ -949,7 +998,7 @@ Output Controller::tick(const Sense& in) {
       } else {
         // Parked or closed on nothing it goes on without torque: nothing moves.
         stand(Contact::ARRIVED, StopReason::NONE);
-        letGo_ = letGo_ || opening() < t_.emptyWidth;
+        letGo_ = letGo_ || opening() < emptyUpTo();
         if (letGo_) hold_ = 0.0f;
         if (full(opening())) goal_.opening = g_->gearing.maxOpening();
       }
@@ -993,7 +1042,7 @@ Output Controller::tick(const Sense& in) {
   const ak::Mit c = moveCommand();
   const float allowed = motion_ == Motion::MOVING ? most(2.0f * t_.contactForce, least(goal_.force, t_.moveForce)) : 2.0f * t_.moveForce;
   const float late = 0.0015f * std::fabs(closing_) * c.kp;              // the delay is not known better than this
-  const float room = allowed * grade_ * 0.001f / g_->gearing.efficiency() + friction() + late + guess();
+  const float room = allowed * grade_ * 0.001f / g_->gearing.efficiency() * g_->gearing.pairs() + friction() + late + guess();
   return finish(c, c.torque - room, c.torque + room);
 }
 

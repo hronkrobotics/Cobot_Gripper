@@ -45,8 +45,8 @@ def tips(motion, step, stroke):
 
 def springs():
     """Table of the closing springs for README.md, N on each finger at some openings."""
-    rows = ['| Opening, mm | ' + ' | '.join(map(str, range(0, 141, 20))) + ' |', '|---' * 9 + '|']
-    for name in ('rail', 'link'):
+    rows = ['| Opening, mm | closed | ' + ' | '.join(map(str, [*range(20, 141, 20), 150])) + ' |', '|---' * 10 + '|']
+    for name in ('rail', 'link', 'iris'):
         motion = json.loads((MECHANICS / name / 'motion.json').read_text(encoding='utf-8'))
         opening, spring = (motion['curve_columns'].index(c) for c in ('opening_mm', 'spring_N'))
         points = sorted((row[opening], row[spring]) for row in motion['curve'])
@@ -55,7 +55,7 @@ def springs():
             i = next((i for i in range(1, len(points) - 1) if points[i][0] >= mm), len(points) - 1)
             (a, low), (b, high) = points[i - 1], points[i]
             return low + (high - low) * min((mm - a) / (b - a), 1)
-        rows.append(f'| {name.capitalize()}, N on each finger | ' + ' | '.join(f'{at(mm):.0f}' for mm in range(0, 141, 20)) + ' |')
+        rows.append(f'| {name.capitalize()}, N on each finger | ' + ' | '.join(f'{at(mm):.0f}' if mm <= motion['opening'][1] else '' for mm in [max(motion['opening'][0], 0), *range(20, 141, 20), 150]) + ' |')
     return '\n'.join(rows)
 
 
@@ -127,7 +127,7 @@ def quote(text):
 def cpp(m):
     s, g = m['serial'], m['gripper']
     out = [f'''// Written by software/registers/gen.py from registers.json. Do not edit, your change would be lost.
-// Registers of both grippers. What they mean is in software/registers/README.md.
+// Registers of all grippers. What they mean is in software/registers/README.md.
 #pragma once
 #include <cmath>
 #include <cstdint>
@@ -138,7 +138,8 @@ constexpr int MAP_VERSION = {m['map_version']};                    // VERSION re
 constexpr uint8_t SLAVE_ID = {s['slave_id']};
 constexpr uint32_t BAUD = {s['baud']};                  // {s['data_bits']}{s['parity']}{s['stop_bits']}
 constexpr uint16_t NOT_KNOWN = {m['not_known']};
-constexpr float STROKE = {g['stroke_mm']:.1f}f;                  // mm
+constexpr float STROKE = {g['stroke_mm']:.1f}f;                  // mm. The scale of rPR and gPO on every hand
+constexpr float STROKE_IRIS = {g['stroke_mm_iris']:.1f}f;             // mm
 constexpr float COUNT_OPEN = {g['count_open']:.1f}f, COUNT_CLOSED = {g['count_closed']:.1f}f;          // rPR and gPO at both ends
 constexpr float SPEED_MIN = {g['speed_mm_s'][0]:.1f}f, SPEED_MAX = {g['speed_mm_s'][1]:.1f}f;        // mm/s of each finger at rSP 0 and 255
 constexpr float FORCE_MIN = {g['force_n'][0]:.1f}f, FORCE_MAX = {g['force_n'][1]:.1f}f;         // N on each finger at rFR 0 and 255
@@ -157,6 +158,7 @@ enum class Reply : uint8_t {{                          // Modbus exception codes
         out += [f'    case {name}::{member}: return {quote(text)};' for member, text in e['values'].values()]
         out.append('  }\n  return "unknown";\n}\n')
 
+    out.append('constexpr float strokeOf(GripperType type) { return type == GripperType::IRIS ? STROKE_IRIS : STROKE; }      // mm, fully open\n')
     out.append('''// ---- places --------------------------------------------------------------------------------------------------------
 struct Block {
   uint16_t start, count;
@@ -206,7 +208,7 @@ struct Value {                      // a whole register that is one number
   return static_cast<uint16_t>(n <= static_cast<float>(low) ? low : n >= static_cast<float>(high) ? high : static_cast<int32_t>(std::lround(n)));
 }}
 
-// ---- the bytes of the common 2F grippers to real values and back -----------------------------------------------------
+// ---- the bytes of 1000 to 1002 to real values and back ---------------------------------------------------------------
 inline float mmFromCount(unsigned count) {{
   const float c = static_cast<float>(count);
   return c <= COUNT_OPEN ? STROKE : c >= COUNT_CLOSED ? 0.0f : (COUNT_CLOSED - c) * STROKE / (COUNT_CLOSED - COUNT_OPEN);
@@ -277,8 +279,8 @@ class Value(NamedTuple):
         """mm, N and so on to register. Raises ValueError if it is out of range."""
         if x is None and self.can_be_unknown:
             return NOT_KNOWN
-        n = round(x / self.scale)
-        if not self.low <= n <= self.high:
+        n = round(x / self.scale) if abs(x) < 1e6 else None      # None also for inf and nan
+        if n is None or not self.low <= n <= self.high:
             low, high = (round(v * self.scale, 2) for v in (self.low, self.high))
             raise ValueError(f'{x} is out of range, allowed is {low} to {high} {self.unit}'.rstrip())
         return n & 0xFFFF
@@ -330,7 +332,7 @@ def byte_from_force(newton):
 
 
 def command(activate=True, go=False, count=0, speed=0, force=0, release=False, release_open=False):
-    """The three registers to write to 1000, as every driver for the common 2F grippers does."""
+    """The three registers to write to 1000, as drivers for common two-finger grippers with Modbus RTU do."""
     action = rACT.put(0, activate) | rGTO.put(0, go) | rATR.put(0, release) | rARD.put(0, release_open)
     return [action, rPR.put(0, count), rSP.put(0, speed) | rFR.put(0, force)]
 
@@ -338,6 +340,11 @@ def command(activate=True, go=False, count=0, speed=0, force=0, release=False, r
 def move(opening, speed=50, force=30, part_width=0):
     """The four registers to write to 1100: opening in mm, speed of each finger in mm/s, force in N, width of the part in mm."""
     return [MOVE_OPENING.pack(opening), MOVE_SPEED.pack(speed), MOVE_FORCE.pack(force), MOVE_PART_WIDTH.pack(part_width)]
+
+
+def stroke_of(gripper_type):
+    """mm, fully open."""
+    return STROKE_IRIS if gripper_type == GripperType.IRIS else STROKE
 
 
 def home(gripper_type):
@@ -357,13 +364,13 @@ def tip_shift(gripper_type, opening):
 
 def python(m):
     s, g = m['serial'], m['gripper']
-    out = ['"""Registers of both grippers. Written by software/registers/gen.py from registers.json. Do not edit, your change would be lost.',
+    out = ['"""Registers of all grippers. Written by software/registers/gen.py from registers.json. Do not edit, your change would be lost.',
            '', 'What they mean is in software/registers/README.md.', '"""',
            'from enum import IntEnum', 'from typing import NamedTuple', '',
            f'MAP_VERSION = {m["map_version"]}                    # hundreds of the register VERSION',
            f'SLAVE_ID, BAUD, PARITY, STOP_BITS = {s["slave_id"]}, {s["baud"]}, {s["parity"]!r}, {s["stop_bits"]}',
            f'NOT_KNOWN = {m["not_known"]}',
-           f'STROKE = {g["stroke_mm"]}                       # mm',
+           f'STROKE, STROKE_IRIS = {g["stroke_mm"]}, {g["stroke_mm_iris"]}     # mm. STROKE is the scale of rPR and gPO on every hand',
            f'COUNT_OPEN, COUNT_CLOSED = {g["count_open"]}, {g["count_closed"]}   # rPR and gPO at both ends',
            f'SPEED_MIN, SPEED_MAX = {g["speed_mm_s"][0]}, {g["speed_mm_s"][1]}       # mm/s of each finger',
            f'FORCE_MIN, FORCE_MAX = {g["force_n"][0]}, {g["force_n"][1]}        # N on each finger',
@@ -433,11 +440,12 @@ EXAMPLES = (                         # what, first register, values to write or 
     ('read the whole status', 2000, 16),
     ('go to 50 mm, 60 mm/s, 30 N', 1100, [500, 60, 300, 0]),
     ('the same for a part that is about 40 mm wide: close on it', 1100, [0, 60, 300, 400]),
-    ('close, full speed and force, 2F style', 1000, [2304, 255, 65535]),
-    ('open, full speed and force, 2F style', 1000, [2304, 0, 65535]),
+    ('close, full speed and force, in bytes', 1000, [2304, 255, 65535]),
+    ('open, full speed and force, in bytes', 1000, [2304, 0, 65535]),
     ('stop', 1000, [256]),
     ('home the rail gripper, **the fingers move**', 1200, [4663, 1]),
     ('home the link gripper, **the fingers move**', 1200, [4663, 2]),
+    ('home OLGA Iris, **the fingers move**', 1200, [4663, 3]),
 )
 
 
@@ -488,7 +496,7 @@ def tables(m):
         values = f'{x} registers' if isinstance(x, int) else ', '.join(map(str, x))
         rows.append(f'| {what} | {"03" if isinstance(x, int) else 16} | {first} | {values} | `{frame.hex(" ").upper()}` |')
     out['examples'] = '\n'.join(rows)
-    if all((MECHANICS / name / 'motion.json').exists() for name in ('rail', 'link')):                 # else the table stays as it is
+    if all((MECHANICS / name / 'motion.json').exists() for name in ('rail', 'link', 'iris')):         # else the table stays as it is
         out['springs'] = springs()
     g = m['gripper']
     pairs = [(i * g['tip_step_mm'], x / 10) for i, x in enumerate(g['tip_shift_link'])][::2]

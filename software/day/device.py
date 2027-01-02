@@ -12,6 +12,7 @@ import sys
 import tempfile
 import threading
 import time
+import traceback
 from contextlib import suppress
 from pathlib import Path
 
@@ -20,6 +21,8 @@ SOFTWARE = HERE.parent
 for folder in ('host', 'robot/dobot_cr3', 'robot/dobot_cr3/tests', 'robot/ur', 'robot/ur/tests',
                'ros2/cobot_gripper_driver', 'ros2/cobot_gripper_driver/test'):
     sys.path.append(str(SOFTWARE / folder))
+
+from cobot_gripper.geometry import KINDS  # noqa: E402
 
 RS485, USB = 0, 1
 real_sleep = time.sleep
@@ -38,9 +41,10 @@ def library():
                         '-o', str(out)], capture_output=True, text=True)
     if r.returncode:
         sys.exit(r.stderr)
-    for old in set(folder.iterdir()) - {out}:                # left over from earlier runs. One that is still in use stays
+    for old in set(folder.iterdir()) - {out}:                # left over from earlier runs. Not the one that another run has just built
         with suppress(OSError):
-            old.unlink()
+            if time.time() - old.stat().st_mtime > 7200:
+                old.unlink()
     lib = ctypes.CDLL(str(out))
     number, whole, pointer, text = ctypes.c_double, ctypes.c_int, ctypes.c_void_p, ctypes.c_char_p
     for name, result, *arguments in (
@@ -66,11 +70,16 @@ class Clock:
             threading.Thread(target=self._run, daemon=True).start()
 
     def _run(self):
-        while self.live:
-            real_sleep(.001)
-            with self.moved:
-                self.now += .001 * self.live
-                self.moved.notify_all()
+        try:
+            while self.live:
+                real_sleep(.001)
+                with self.moved:
+                    self.now += .001 * self.live
+                    self.moved.notify_all()
+        except BaseException:                                # nothing moves the time any more, and every program would wait for ever
+            traceback.print_exc()
+            print('THE CLOCK OF THE SIMULATION STOPPED with the error above. The day cannot go on.', file=sys.stderr, flush=True)
+            os._exit(1)
 
     def sleep(self, seconds):
         if self.live:
@@ -99,7 +108,7 @@ class Device:
         self.noise, self.damaged, self.dice = 0.0, 0, random.Random(3)          # part of the bytes that arrive damaged
         self.lock = threading.RLock()
         self.t = clock.now
-        self.d = lib.device_new(kind == 'link', -1.0 if part is None else part, part if part and part > opening else opening)
+        self.d = lib.device_new(KINDS.index(kind), -1.0 if part is None else part, part if part and part > opening else opening)
 
     def _catch_up(self):
         ms = round((self.clock.now - self.t) * 1000)

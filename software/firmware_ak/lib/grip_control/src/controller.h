@@ -44,8 +44,12 @@ struct Gripper {                    // the mechanics, written by tools/make_grip
   float friction;                   // N m at the motor output. Homing measures it
   float homePush;                   // N m that homing may push against a stop
   float heatForEver, heatWarm, heatTime;                // N m, N m, s: see heat.h
-  float direction;                  // 1 if a positive motor angle opens, else -1
-  float fingerStiffness = 20.0f;    // N/mm of one finger with its pad, estimate
+  float direction;                  // 1 if the hand opens while the turning face of the motor turns clockwise, as you look at it, else -1
+  float meetAt;                     // mm of opening where the pads of the drawing touch each other: 0 with two fingers, 2.6 where three round tips meet
+  float topRate;                    // rad/s, the most that a move asks for
+  float waitEmpty;                  // mm: the widest place where homing leaves the empty hand. Not for a hand that parks
+  float fingerStiffness;            // N/mm of one finger with its pad, estimate
+  float peakPerSpeed;               // N per mm/s: contact peak on a hard part, from the simulation
   float lossPerTorque2 = 2.18f;     // W per (N m)^2, hot winding and driver: 1.236 / 0.95 / (10 x 0.9 x 0.0858)^2
   constexpr bool parks() const { return parkTo > 0.0f; }
   Limit limit(float opening) const;
@@ -60,7 +64,7 @@ struct Tuning {
   float contactForce = 4.0f;        // N on top of the friction margin that counts as contact
   int contactMs = 2;
   float moveForce = 15.0f;          // N that the fingers may push before contact is noticed
-  float peakPerSpeed = 0.30f;       // N per mm/s: contact peak on a hard part, from the simulation
+  float peakPerSpeed = 0.0f;        // N per mm/s: contact peak on a hard part. 0 = what Gripper says, another number is for experiments
   float minSpeed = 10.0f, maxSpeed = 125.0f;            // mm/s of one finger
   float minForce = 5.0f, maxForce = 100.0f;             // N on each finger
   float acceleration = 1250.0f;     // mm/s2 of one finger
@@ -90,7 +94,7 @@ struct Trial {                      // found by trial(): how far the hand turned
 enum class Alone : uint8_t { NOT_HEARD, GOES_ON, STOPPED, STANDS, LETS_GO };
 struct Silence {
   Alone motor = Alone::NOT_HEARD;
-  int ms = 0, after = 0;            // how long the board was silent, 0 = it was cancelled. After how many ms the motor changed what it did
+  int ms = 0, after = 0;            // how long the board was silent, 0 = it was canceled. After how many ms the motor changed what it did
   float way = 0.0f;                 // in that time: deg of the motor in a trial, else mm of one finger
   int count = 0;                    // goes up with every finished test
 };
@@ -123,14 +127,14 @@ struct Output {
 
 enum class State : uint8_t { OFF, STARTING, READY, HOMING, RELEASING, RELEASED, FAULT };
 enum class Motion : uint8_t { STANDING, MOVING, PRESSING, GRIPPING };
-enum class Contact : uint8_t { MOVING = 0, OPENING = 1, CLOSING = 2, ARRIVED = 3 };       // as gOBJ of the 2F grippers
-enum class Fault : uint8_t {                                                             // as gFLT of the 2F grippers
+enum class Contact : uint8_t { MOVING = 0, OPENING = 1, CLOSING = 2, ARRIVED = 3 };       // as gOBJ in the register map
+enum class Fault : uint8_t {                                                             // as gFLT in the register map
   NONE = 0, WAIT = 5, NOT_ACTIVE = 7, HOT = 8, NO_HOST = 9, LOW_VOLTAGE = 10, RELEASING = 11, INTERNAL = 12, ACTIVATION = 13,
   OVERLOAD = 14, RELEASED = 15
 };
 enum class Detail : uint8_t {
   NONE = 0, MOTOR_SILENT, MOTOR_RESTARTED, MOTOR_FAULT, ANGLE, NOT_HOMED, NO_OPEN_STOP, PADS_NOT_FOUND, TOO_LONG, SUPPLY, BOARD_HOT, TABLE,
-  SLOW_FEEDBACK, POSITION_RANGE, WRONG_TYPE, BRAKE_ON,
+  SLOW_FEEDBACK, POSITION_RANGE, WRONG_TYPE, BRAKE_ON, NO_DIRECTION, WRONG_WAY,
   MOTOR_WINDING_HOT = 21, MOTOR_OVER_CURRENT, MOTOR_OVER_VOLTAGE, MOTOR_UNDER_VOLTAGE, MOTOR_ENCODER, MOTOR_BOARD_HOT, MOTOR_STALL  // 20 + ak::Fault
 };
 enum class StopReason : uint8_t { NONE = 0, TARGET, PART, BLOCKED_OPENING, CLOSED_EMPTY, STOPPED, PART_LOST, ROBOT_SILENT, FAULT, TOO_HOT };
@@ -147,6 +151,11 @@ class Controller {
  public:
   Controller(const Gripper& gripper, const Tuning& tuning) : t_(tuning) { take(gripper); }
   void setLimits(int hostTimeout, const SupplyLimits& supply);            // settings that may change while it runs
+  // What a clockwise turn of the motor face does to the angle that this motor reports: 1 = it grows, -1 = it falls, 0 = nobody knows, then
+  // nothing starts. Only while the hand is off. Another one than before ends the homing.
+  void setClockwise(int counts);
+  int clockwise() const { return clockwise_; }
+  float sign() const { return sign_; }                                    // 1 if the hand opens while the angle of the motor grows, else -1
   bool load(const Calibration& c);        // false = broken: home again
   bool load(const Gripper& gripper, const Calibration& c) { take(gripper); return load(c); }              // before the first activation
   const Gripper& gripper() const { return *g_; }
@@ -173,6 +182,7 @@ class Controller {
   void stop();                      // brakes and stands. A grip stays a grip
   bool release(bool open);          // slow, then needs a new activation
   void reset();                     // rACT = 0. The motor only damps, springs may close the fingers slowly
+  bool brake();                     // while it is off: makes the motor damp also if nobody has activated it since power on
   void hostAlive() { hostAt_ = ms_; watchHost_ = true; hostLost_ = false; }      // call for every message of the robot
   void hostIgnore() { watchHost_ = hostLost_ = false; }                   // a person gives the commands: nobody has to keep talking
 
@@ -212,7 +222,7 @@ class Controller {
 
  private:
   static constexpr float PARK_PLAY = 0.035f;                              // rad, 2 deg. That near to the flat place friction holds it too
-  enum class Step : uint8_t { SHUT, OPEN_STOP, CLOSE, BACK };             // of the homing. In the first two nobody knows the place
+  enum class Step : uint8_t { SHUT, OPEN_STOP, CLOSE, BACK, REST };       // of the homing. In the first two nobody knows the place
   enum class Mute : uint8_t { NO, WAITS, SILENT, LISTENS };               // of silence(): for an even motion, then silent, then for news from the motor
   struct Mean {
     float sum = 0.0f;
@@ -222,6 +232,8 @@ class Controller {
   };
 
   const Gripper* g_ = nullptr;
+  int clockwise_ = 0;
+  float sign_ = 1.0f;
   Tuning t_;
   Supply supply_;
   Heat heat_;
@@ -258,7 +270,7 @@ class Controller {
   uint32_t muteAt_ = 0;
   float muteFrom_ = 0.0f, muteRate_ = 0.0f;                               // rad and rad/s when the silence began
   int heldMs_ = 0;                                                       // with more force than Gripper::holds
-  int contactMs_ = 0, stallMs_ = 0, stillMs_ = 0, lowMs_ = 0, movedMs_ = 0, doneMs_ = 0, brake_ = 0, parkTries_ = 0;
+  int contactMs_ = 0, stallMs_ = 0, stillMs_ = 0, lowMs_ = 0, movedMs_ = 0, doneMs_ = 0, wrongMs_ = 0, brake_ = 0, parkTries_ = 0;
   bool known_ = false, lost_ = false, limited_ = false, hot_ = false, warm_ = false, save_ = false, silent_ = true;
   bool booted_ = false;                                                   // the first tick is over
   bool awake_ = false;                                                    // the motor gets commands
@@ -268,6 +280,7 @@ class Controller {
   bool blind_ = true;                                                     // nobody knows the place: no springs from the table, smallest limits
   bool letGo_ = false, resting_ = false;                                  // standing without torque: wanted, and reached
   bool started_ = false;                                                  // homing: the fingers have begun to open
+  bool wrongWay_ = false;                                                 // the last homing found a wrong sign
   bool watchHost_ = false, hostLost_ = false, refused_ = false, relax_ = false, ranging_ = false;
 
   void take(const Gripper& gripper);
@@ -278,6 +291,7 @@ class Controller {
   float friction() const { return cal_.valid || cal_.friction > 0.0f ? cal_.friction : g_->friction; }
   float forceOf(float torque) const;                                      // N on each finger. On the flat end only an estimate
   Limit limitNow() const;
+  float emptyUpTo() const { return g_->meetAt + t_.emptyWidth; }           // mm of opening. Less than this is an empty grip
   bool full(float opening) const { return opening > g_->gearing.maxOpening() - 0.3f; }
   bool motorStarts() const;                                               // not heard yet, and the power has just come
   float contactTorque() const;
@@ -303,8 +317,11 @@ class Controller {
   void endSilence(int ms);
   void stepReady();
   void stepHoming();
+  void homeTo(Step step, float opening);
+  void homed();
   void stepBlind();
   float homeRate() const { return g_->homeRate; }                         // rad/s
+  float startPull() const;                                                // N m
   float nearStop(float way) const;
   float rangeKp() const;
   ak::Mit moveCommand();

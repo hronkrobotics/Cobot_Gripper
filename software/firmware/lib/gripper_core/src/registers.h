@@ -1,4 +1,4 @@
-// Modbus register map. The command and status blocks are laid out like on the common 2F grippers, so their robot
+// Modbus register map. The command and status blocks are laid out like on common two-finger grippers, so their robot
 // drivers work. The other blocks are our own. Function codes 03 and 04 read the same registers.
 //
 //    500  6 characters of firmware text, 510  8 characters of serial number

@@ -6,6 +6,7 @@
 using regs::Detail;
 
 namespace {
+const char* const HAND[] = {"rail", "link", "iris"};
 int d(Detail x) { return static_cast<int>(x); }
 std::string hexText(const Bytes& b) {
   std::string s;
@@ -27,7 +28,7 @@ TEST(modbus_published_frames_on_the_real_registers) {
   Rig r;
   CHECK(r.home(1));
   const auto x = [&r](const char* request) { return hexText(r.exchange(hex(request))); };
-  // The bytes that common 2F drivers send, and the replies that were published for them
+  // The bytes that drivers for common two-finger grippers send, and the replies that were published for them
   CHECK_EQ(x("09 10 03 E8 00 03 06 00 00 00 00 00 00 73 30"), "09 10 03 E8 00 03 01 30");
   r.run(20);
   CHECK_EQ(x("09 10 03 E8 00 03 06 01 00 00 00 00 00 72 E1"), "09 10 03 E8 00 03 01 30");
@@ -63,11 +64,11 @@ TEST(modbus_error_replies) {
   CHECK_EQ(error(readFrame(2000, 126)), 3);
   CHECK_EQ(error(writeFrame(2000, {1})), 2);                          // status cannot be written
   CHECK_EQ(error(writeFrame(1100, {500, 60, 300})), 3);               // not the whole block
-  CHECK_EQ(error(writeFrame(1100, {1401, 60, 300, 0})), 3);
+  CHECK_EQ(error(writeFrame(1100, {1501, 60, 300, 0})), 3);
   CHECK_EQ(error(writeFrame(1100, {500, 60, 300, 0})), 6);            // not active
   CHECK_EQ(error(writeFrame(1200, {4663})), 3);
   CHECK_EQ(error(writeFrame(1200, {4662, 1})), 3);
-  CHECK_EQ(error(writeFrame(1200, {4663, 3})), 3);
+  CHECK_EQ(error(writeFrame(1200, {4663, 4})), 3);
   CHECK_EQ(error(writeFrame(4000, {9, 1250, 10, 201})), 3);
   CHECK_EQ(error(writeFrame(4003, {100, 1})), 2);
   CHECK_EQ(error(withCrc({9, 6, 0x03, 0xE8, 0, 0})), 0);
@@ -99,7 +100,7 @@ TEST(modbus_same_on_usb_and_mixed_with_text) {
   CHECK(r.screen().shows("state") && r.screen().shows("needs homing"));
 }
 
-// ---- 2F rules ------------------------------------------------------------------------------------------------------
+// ---- the rules of common two-finger grippers with Modbus RTU --------------------------------------------------------
 TEST(registers_after_power_on_a_robot_that_just_goes_on_talking_starts_nothing) {
   Rig r;
   CHECK(r.home(1));
@@ -124,10 +125,10 @@ TEST(registers_after_power_on_a_robot_that_just_goes_on_talking_starts_nothing) 
 }
 
 TEST(registers_both_ways_to_move_agree) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1}) {
     Rig r(worldOf(link));
-    CHECK(r.home(link ? 2 : 1));
-    CHECK_EQ(r.get(2014), link ? 2 : 1);
+    CHECK(r.home(link + 1));
+    CHECK_EQ(r.get(2014), link + 1);
     CHECK_EQ(r.move(50, 60, 30), 0);
     CHECK_EQ(r.bits(regs::gOBJ), 0u);
     CHECK_EQ(r.get(1000), 0x0900);
@@ -136,8 +137,8 @@ TEST(registers_both_ways_to_move_agree) {
     CHECK_NEAR(r.opening(), 50, 0.3);
     CHECK_EQ(r.reason(), 1);
     CHECK_EQ(r.bits(regs::gOBJ), 3u);
-    CHECK_NEAR(static_cast<int16_t>(r.get(2008)) * 0.1, regs::tipShift(static_cast<regs::GripperType>(link ? 2 : 1), 50), 0.11);
-    r.write(1001, {3});                        // 2F style, only the position
+    CHECK_NEAR(static_cast<int16_t>(r.get(2008)) * 0.1, regs::tipShift(static_cast<regs::GripperType>(link + 1), 50), 0.11);
+    r.write(1001, {3});                        // only the position, as a byte
     r.wait();
     CHECK_NEAR(r.opening(), 140, 0.5);
     CHECK_EQ(r.get(1100), 1400);
@@ -195,7 +196,7 @@ TEST(force_scale_corrects_what_is_asked_and_shown) {
 
 // ---- type and homing -----------------------------------------------------------------------------------------------
 TEST(type_is_set_only_by_a_good_homing) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     Rig r(worldOf(link));
     CHECK_EQ(r.get(2014), 0);
     r.run(100);
@@ -204,40 +205,44 @@ TEST(type_is_set_only_by_a_good_homing) {
     CHECK_EQ(r.fault(), 13);
     CHECK_EQ(r.detail(), d(Detail::NOT_HOMED));
     CHECK_EQ(r.write(1200, {4663, 1}), 6);     // rACT is still 1
-    CHECK(!r.home(link ? 1 : 2));              // the wrong one
-    CHECK_EQ(r.fault(), 13);
-    CHECK_EQ(r.detail(), d(Detail::WRONG_TYPE));
-    CHECK_EQ(r.get(2014), 0);
-    CHECK(r.board.flash.count("homing") == 0);
-    CHECK(r.home(link ? 2 : 1));
-    CHECK_EQ(r.get(2014), link ? 2 : 1);
+    for (int other : {0, 1, 2}) {                     // the wrong ones
+      if (other == link) continue;
+      CHECK(!r.home(other + 1));
+      CHECK_EQ(r.fault(), 13);
+      CHECK(sim::saysWrongHand(static_cast<grip::Detail>(r.detail()), r.m.g(), *worldOf(other).gripper));
+      CHECK_EQ(r.get(2014), 0);
+      CHECK(r.board.flash.count("homing") == 0);
+    }
+    CHECK(r.home(link + 1));
+    CHECK_EQ(r.get(2014), link + 1);
     CHECK_EQ(r.bits(regs::HOMING_NEEDED), 0u);
     r.reset();                                 // the board starts again: type and homing are still there
-    CHECK_EQ(r.get(2014), link ? 2 : 1);
+    CHECK_EQ(r.get(2014), link + 1);
     r.busy(300);
     r.activate();
     r.busy(8000);
     CHECK_EQ(r.state(), 2);
-    CHECK_NEAR(r.opening(), link ? 140 : 0, 0.6);            // link was parked. The springs have closed rail
+    CHECK_NEAR(r.opening(), (link == 1) ? 140 : r.m.g().meetAt, 0.6);            // link was parked. The springs have closed rail
     CHECK_EQ(r.write(1200, {4663, 1}), 6);     // not while it is active
     r.write(1000, {0});
-    r.write(1200, {4663, static_cast<uint16_t>(link ? 2 : 1)});
+    r.write(1200, {4663, static_cast<uint16_t>(link + 1)});
     r.busy(1000);
-    r.write(1000, {0});                        // cancelled: the old one is gone too
+    r.write(1000, {0});                        // canceled: the old one is gone too
     r.reset();
     CHECK_EQ(r.get(2014), 0);
   }
 }
 
 TEST(homing_with_a_part_between_the_fingers_is_refused) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double part : {8.0, 25.0, 60.0, 120.0}) {
       sim::World w = worldOf(link);
       w.part = part;
       Rig r(w, part + 1);
-      CHECK(!r.home(link ? 2 : 1));
+      CHECK(!r.home(link + 1));
       CHECK_EQ(r.fault(), 13);
-      CHECK_EQ(r.detail(), d(Detail::PADS_NOT_FOUND));
+      // The start is made for closed fingers. On a wide part the springs pull harder, then the hand does not open at all.
+      CHECK(r.detail() == d(Detail::PADS_NOT_FOUND) || (part > 50 && r.detail() == d(Detail::WRONG_WAY)));
       CHECK_EQ(r.get(2014), 0);
       CHECK_EQ(r.get(2003), 65535);
     }
@@ -323,17 +328,17 @@ TEST(settings_are_stored_at_once) {
 
 // ---- things that go wrong ------------------------------------------------------------------------------------------
 TEST(power_cut_while_holding) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     Rig r(worldOf(link));
-    CHECK(r.home(link ? 2 : 1));
-    r.m.w.part = 60;
+    CHECK(r.home(link + 1));
+    r.put(60);
     r.move(0, 60, 60);
     r.wait();
     CHECK_EQ(r.bits(regs::HOLDING), 1u);
     r.m.cutPower();
     r.run(200);
     const double left = r.m.padForce;
-    CHECK(left > 25);
+    CHECK(left > (link == 2 ? 5 : 25));
     CHECK_EQ(r.fault(), 10);
     r.reset();                                 // the board has lost its power too
     r.m.restorePower();
@@ -348,7 +353,7 @@ TEST(power_cut_while_holding) {
     CHECK_EQ(r.bits(regs::HOLDING), 1u);       // takes the grip over
     CHECK_EQ(r.bits(regs::gGTO), 0u);
     CHECK_NEAR(r.m.padForce, left, 3);
-    note("%s: %.0f N on each finger after the power cut", link ? "link" : "rail", left);
+    note("%s: %.0f N on each finger after the power cut", HAND[link], left);
   }
 }
 
@@ -533,7 +538,7 @@ TEST(text_commands_from_first_start_to_a_grip) {
   r.run(100);
   r.type("help");
   r.type("version");
-  CHECK(r.screen().shows("motor setup") && r.screen().shows("firmware  2.10"));
+  CHECK(r.screen().shows("motor setup") && r.screen().shows("firmware  2.11"));
   r.type("goto 50");
   CHECK(r.screen().shows("not now"));
   r.type("home");
@@ -631,7 +636,7 @@ TEST(motor_setup_asks_twice_and_writes_once) {
 
 // The command before an upload. The motor hears nothing while new firmware is written, so the hand must be closed and empty, or parked.
 TEST(flash_command_only_with_a_hand_that_is_off_and_empty) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     Rig r(worldOf(link));
     const auto tries = [&r](const char* answer) {
       restartsForFlash = 0;
@@ -654,7 +659,7 @@ TEST(flash_command_only_with_a_hand_that_is_off_and_empty) {
     r.type("yes");                                                    // too late
     r.run(1000);
     CHECK_EQ(restartsForFlash, 0);
-    CHECK(r.home(link ? 2 : 1));
+    CHECK(r.home(link + 1));
     CHECK_EQ(tries("not now"), 0);                                    // active
     r.move(100, 60, 30);
     CHECK_EQ(tries("not now"), 0);                                    // moves
@@ -662,7 +667,7 @@ TEST(flash_command_only_with_a_hand_that_is_off_and_empty) {
     r.move(0, 60, 40);
     r.wait();
     CHECK_EQ(tries("not now"), 0);                                    // holds a part
-    CHECK_NEAR(r.m.padForce, 40, 5);
+    CHECK_NEAR(r.m.padForce, link == 2 ? 27.5 : 40, 5);
     r.type("off");
     r.run(2000);
     CHECK_EQ(tries("a part is in it"), 0);                            // off, but the springs hold it
@@ -685,7 +690,7 @@ TEST(flash_command_only_with_a_hand_that_is_off_and_empty) {
     r.run(1000);
     CHECK_EQ(restartsForFlash, 1);
     CHECK(r.screen().shows("somebody has just moved the hand"));
-    if (link) {
+    if (link == 1) {
       r.run(9000);
       r.type("goto 140 80");
       r.run(6000);
@@ -737,23 +742,23 @@ TEST(button_opens_closes_and_never_homes) {
 
 // ---- what is new with the OLGA drives ------------------------------------------------------------------------------
 TEST(registers_show_the_parking_place) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     Rig r(worldOf(link));
-    CHECK(r.home(link ? 2 : 1));
+    CHECK(r.home(link + 1));
     r.move(140, 100, 30);
     CHECK_EQ(r.bits(regs::PARKED), 0u);        // not before it is there
     r.wait();
     CHECK_EQ(r.reason(), 1);
     CHECK_EQ(r.bits(regs::gOBJ), 3u);
-    CHECK_EQ(r.bits(regs::PARKED), link ? 1u : 0u);
+    CHECK_EQ(r.bits(regs::PARKED), (link == 1) ? 1u : 0u);
     CHECK_NEAR(r.opening(), 140, 0.4);
-    CHECK((std::fabs(r.m.torque) < 0.02) == link);
+    CHECK((std::fabs(r.m.torque) < 0.02) == (link == 1));
     r.type("status");
-    CHECK(r.screen().shows("parked") == link);
+    CHECK(r.screen().shows("parked") == (link == 1));
     r.write(1000, {0});                        // off: the bit goes, the hand stays open
     r.busy(500);
     CHECK_EQ(r.bits(regs::PARKED), 0u);
-    if (!link) continue;
+    if (link != 1) continue;
     CHECK(r.m.opening() > 139.9);
     r.m.cutPower();
     r.run(3000);
@@ -773,24 +778,25 @@ TEST(registers_show_the_parking_place) {
 }
 
 TEST(registers_of_the_reserve) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     Rig r(worldOf(link));
     r.run(50);
     auto s = r.read(2100, 4);
     CHECK(s.size() == 4 && s[1] == 65535 && s[2] == 65535 && s[3] == 0 && s[0] > 50 && s[0] < 95);
     CHECK_EQ(r.write(2100, {1}), 2);
     CHECK(r.read(2100, 5).empty() && r.read(2099, 1).empty());
-    CHECK(r.home(link ? 2 : 1));
+    CHECK(r.home(link + 1));
     s = r.read(2100, 4);
-    CHECK(s[1] > (link ? 500 : 800) && s[1] < 1400);
+    CHECK(s[1] > ((link == 1) ? 500 : 800) && s[1] <= (link == 2 ? 1500 : 1399));
     r.move(40, 100, 30);
     r.wait();
     const auto at = r.m.real.at(r.m.angle());                // the motion file decides how much is possible, losses take a part of it
-    const double most = std::fmin(100, at.spring + r.m.real.most(r.m.opening(), false) * 1000 / at.slope), told = r.get(2102) * 0.1;
-    CHECK(told <= most + 1 && told >= 0.85 * most);
-    note("%s: heat %d %%, may stand up to %.0f mm, can give %.0f N at 40 mm", link ? "link" : "rail", s[0], s[1] * 0.1, r.get(2102) * 0.1);
+    const double most = std::fmin(100, at.spring + r.m.real.most(r.m.opening(), false) * 1000 / ((r.m.real.m.fingers / 2.0) * at.slope)), told = r.get(2102) * 0.1;
+    CHECK(told <= most + 1 && told >= (link == 2 ? 0.8 : 0.85) * most);
+    note("type %d: heat %d %%, may stand up to %.0f mm, can give %.0f N at 40 mm, by the motion file %.0f N", link + 1, s[0], s[1] * 0.1, told, most);
     r.type("status");
     CHECK(r.screen().shows("may stand for ever up to") && r.screen().shows("can grip"));
+    CHECK_EQ(r.screen().shows(", empty only up to 12 mm"), link == 2);          // without power the springs of OLGA Iris snap an empty hand shut
   }
 }
 
@@ -816,36 +822,46 @@ TEST(registers_warn_before_a_strong_grip_gets_weaker) {
 }
 
 TEST(registers_warn_when_a_strong_grip_stays_for_long) {
-  for (bool link : {false, true}) for (float width : {30.0f, 120.0f}) {
-    Rig r(worldOf(link));
-    CHECK(r.home(link ? 2 : 1));
-    r.m.w.part = width;
+  struct Case { int link; double width, calm, strong; };              // calm: N, the rule on all pages. strong: N that are there when 100 are asked
+  for (const Case& c : {Case{0, 30, 60, 60}, Case{0, 120, 60, 60}, Case{1, 30, 45, 60}, Case{1, 120, 35, 60}, Case{2, 148, 20, 48}}) {      // OLGA Iris only from 140 mm on
+    Rig r(worldOf(c.link));
+    CHECK(r.home(c.link + 1));
+    r.put(c.width);
     r.type("status");
-    r.move(0, 60, 60);
+    r.move(0, 60, c.calm);
     r.wait();
     for (int s = 0; s < 40 * 60; s++) r.busy(1000);
-    CHECK_EQ(r.bits(regs::LONG_HOLD), 0u);                              // 60 N are always right
+    CHECK_EQ(r.bits(regs::LONG_HOLD), 0u);
     r.move(0, 60, 100);
     int warned = -1;
     for (int s = 0; s < 40 * 60 && warned < 0; s++) { r.busy(1000); if (r.bits(regs::LONG_HOLD)) warned = s; }
-    note("%s, %.0f mm: 100 N asked, %.0f N there, warning after %d s", link ? "link" : "rail", width, r.m.padForce, warned);
+    note("%s, %.0f mm: 100 N asked, %.0f N there, warning after %d s", HAND[c.link], c.width, r.m.padForce, warned);
     CHECK(warned > 29 * 60 && warned < 31 * 60);
-    CHECK(r.bits(regs::HOLDING) && r.m.padForce > 60);                  // only a warning
-    r.move(0, 60, 50);
+    CHECK(r.bits(regs::HOLDING) && r.m.padForce > c.strong);            // only a warning
+    r.move(0, 60, c.calm);
     for (int s = 0; s < 120; s++) r.busy(1000);
     CHECK_EQ(r.bits(regs::LONG_HOLD), 0u);
   }
 }
+// The rule that stands on all pages must fit to the tables, at every opening.
+TEST(the_rule_for_hours_fits_to_every_part) {
+  for (int mm = 0; mm <= 150; mm++) {
+    const auto at = static_cast<float>(mm);
+    if (mm <= 140) CHECK(grip::RAIL.holdForce(at) >= 60);
+    if (mm <= 140) CHECK(grip::LINK.holdForce(at) >= (mm <= 100 ? 45 : 35));
+    CHECK(grip::IRIS.holdForce(at) >= 20);
+  }
+}
 
 TEST(trial_run_without_springs) {
-  for (bool link : {false, true}) for (double start : {1.0, 70.0, 138.0}) for (int fault : {0, 1, 2}) {      // fine, something in the way, springs forgotten
+  for (int link : {0, 1, 2}) for (double start : {1.0, 70.0, 138.0}) for (int fault : {0, 1, 2}) {      // fine, something in the way, springs forgotten
     if (fault && start > 2.0) continue;
     sim::World w = worldOf(link);
     if (fault != 2) w.springScale = 0.0;
     if (fault == 1) w.wall = 60;
     Rig r(w, start);
     r.run(100);
-    r.type(link ? "trial link" : "trial rail");
+    r.type(link == 2 ? "trial iris" : link == 1 ? "trial link" : "trial rail");
     CHECK(r.screen().shows("at most 0.3 N m"));
     r.type("home rail");
     CHECK(r.screen().shows("type off first"));
@@ -857,9 +873,9 @@ TEST(trial_run_without_springs) {
     CHECK(most < 0.32);
     CHECK(r.screen().shows(fault ? "NOT GOOD" : "good, it runs over the whole way"));
     CHECK_EQ(r.bits(regs::HOMING_NEEDED), 1u);                          // it is no homing
-    note("%s from %.0f mm, %s: %.1f s, at most %.2f N m. %s", link ? "link" : "rail", start, fault == 1 ? "blocked" : fault ? "with springs" : "free", ms / 1000.0, most,
+    note("%s from %.0f mm, %s: %.1f s, at most %.2f N m. %s", HAND[link], start, fault == 1 ? "blocked" : fault ? "with springs" : "free", ms / 1000.0, most,
          r.screen().lines.size() > 2 ? r.screen().lines[r.screen().lines.size() - 2].c_str() : "");
-    if (!fault) CHECK(r.home(link ? 2 : 1) == false);                    // without springs a homing says so
+    if (!fault) CHECK(r.home(link + 1) == false);                    // without springs a homing says so
   }
 }
 
@@ -877,14 +893,14 @@ static int silentTest(Rig& r) {
 }
 
 TEST(silent_motor_line_in_a_trial) {
-  for (bool link : {false, true}) for (sim::Quiet quiet : {sim::Quiet::GOES_ON, sim::Quiet::HOLDS, sim::Quiet::LETS_GO}) for (int timeout : {100, 1000}) {
+  for (int link : {0, 1, 2}) for (sim::Quiet quiet : {sim::Quiet::GOES_ON, sim::Quiet::HOLDS, sim::Quiet::LETS_GO}) for (int timeout : {100, 1000}) {
     sim::World w = worldOf(link);
     w.springScale = 0.0;
     w.quiet = quiet;
     w.motorTimeout = timeout;
     Rig r(w, 135);
     r.run(100);
-    r.type(link ? "trial link" : "trial rail");
+    r.type(link == 2 ? "trial iris" : link == 1 ? "trial link" : "trial rail");
     r.run(600);
     r.type("silent 1500");
     CHECK(r.screen().shows("ok, the motor gets no command"));
@@ -894,21 +910,21 @@ TEST(silent_motor_line_in_a_trial) {
     CHECK_EQ(r.detail(), d(Detail::MOTOR_SILENT));
     r.type("off");
     CHECK_EQ(r.fault(), 0);
-    for (const auto& l : r.screen().lines) if (l.find("silent for") == 0) note("%s: %s", link ? "link" : "rail", l.c_str());
+    for (const auto& l : r.screen().lines) if (l.find("silent for") == 0) note("%s: %s", HAND[link], l.c_str());
   }
 }
 
 // Springs that somebody forgot: the trial brakes them, and the line is never cut without the question. Seen before: 940 mm/s.
 TEST(trial_with_springs_in_never_snaps_and_never_goes_silent) {
-  for (bool link : {false, true}) for (double springs : {0.3, 0.6, 1.0}) for (double start : {1.0, 40.0, 100.0, 137.0, 141.0}) {
-    if (!link && start > 140) continue;
+  for (int link : {0, 1, 2}) for (double springs : {0.3, 0.6, 1.0}) for (double start : {1.0, 40.0, 100.0, 137.0, 141.0}) {
+    if (link != 1 && start > 140) continue;
     sim::World w = worldOf(link);
     w.motorTimeout = 100;
     w.springScale = springs;
     Rig r(w, start);
-    r.m.hand = start > 140 ? 0 : 70 * springs;  // a stick holds it open
+    r.m.hand = start > 140 ? 0 : (link == 2 ? 30 : 70) * springs;  // a stick holds it open
     r.run(100);
-    r.type(link ? "trial link" : "trial rail");
+    r.type(link == 2 ? "trial iris" : link == 1 ? "trial link" : "trial rail");
     r.type("silent 1500");
     r.m.hand = 0;
     double fast = 0;
@@ -925,13 +941,13 @@ TEST(trial_with_springs_in_never_snaps_and_never_goes_silent) {
     r.run(100);
     CHECK(fast < 50);
     CHECK_EQ(r.state(), 0);
-    CHECK(r.screen().shows("silent: cancelled") && r.screen().shows("NOT GOOD"));
+    CHECK(r.screen().shows("silent: canceled") && r.screen().shows("NOT GOOD"));
   }
 }
 
 // Springs so weak that 0.3 N m opens them, as in the brake test with weak springs. The motor lets go: the board must brake at once.
 TEST(trial_with_weak_springs_ends_the_silence_when_they_close) {
-  for (bool link : {false, true}) for (double springs : {0.1, 0.15}) {
+  for (int link : {0, 1, 2}) for (double springs : {0.1, 0.15}) {
     sim::World w = worldOf(link);
     w.quiet = sim::Quiet::LETS_GO;
     w.motorTimeout = 100;
@@ -940,25 +956,25 @@ TEST(trial_with_weak_springs_ends_the_silence_when_they_close) {
     w.jawDrag = 0.2;
     Rig r(w, 1);
     r.run(100);
-    r.type(link ? "trial link" : "trial rail");
+    r.type(link == 2 ? "trial iris" : link == 1 ? "trial link" : "trial rail");
     r.type("silent 1500");
     double fast = 0;
     for (int ms = 0; ms < 20000 && r.state() != 0; ms++) {
       r.step();
       if (!r.screen().shows("silent:")) fast = std::max(fast, -r.m.fingerSpeed());
     }
-    CHECK(r.screen().shows("silent: cancelled"));
+    CHECK(r.screen().shows("silent: canceled"));
     CHECK(fast < 30);
   }
 }
 
 TEST(silent_motor_line_on_foam) {
-  for (bool link : {false, true}) for (sim::Quiet quiet : {sim::Quiet::GOES_ON, sim::Quiet::HOLDS, sim::Quiet::LETS_GO}) {
+  for (int link : {0, 1, 2}) for (sim::Quiet quiet : {sim::Quiet::GOES_ON, sim::Quiet::HOLDS, sim::Quiet::LETS_GO}) {
     sim::World w = worldOf(link);
     w.quiet = quiet;
     w.motorTimeout = 100;
     Rig r(w);
-    CHECK(r.home(link ? 2 : 1));
+    CHECK(r.home(link + 1));
     r.move(120, 60, 30);
     r.wait();
     r.m.w.part = 30;
@@ -977,7 +993,7 @@ TEST(silent_motor_line_on_foam) {
     const double fast = std::fabs(r.m.fingerSpeed());
     r.run(3000);
     CHECK(r.m.peakForce < 80);                 // braked, no snap
-    for (const auto& l : r.screen().lines) if (l.find("silent for") == 0) note("%s: %s, then %.0f mm/s, peak %.0f N", link ? "link" : "rail", l.c_str(), fast, r.m.peakForce);
+    for (const auto& l : r.screen().lines) if (l.find("silent for") == 0) note("%s: %s, then %.0f mm/s, peak %.0f N", HAND[link], l.c_str(), fast, r.m.peakForce);
     r.type("off");
     r.type("on");
     r.run(6000);
@@ -1026,7 +1042,7 @@ TEST(silent_motor_line_only_when_a_person_asks_and_it_is_safe) {
     if (how == 0) r.move(30, 125, 100); else if (how == 1) r.move(140, 125, 30); else r.write(1000, {0x1100});     // the last one opens and lets go
     CHECK(r.screen().shows("ok, it closes"));
     CHECK(silentTest(r) < 20);
-    CHECK(r.screen().shows("silent: cancelled"));
+    CHECK(r.screen().shows("silent: canceled"));
     r.activate();
     r.busy(8000);
     r.move(120, 60, 30);
@@ -1045,7 +1061,7 @@ TEST(silent_motor_line_only_when_a_person_asks_and_it_is_safe) {
     if (robot) r.move(120, 60, 30); else r.type("off");
     r.run(30);
     CHECK(r.m.sent > before);
-    CHECK(r.screen().shows("silent: cancelled"));
+    CHECK(r.screen().shows("silent: canceled"));
     CHECK_EQ(r.fault(), robot ? 12 : 0);
     r.activate();
     r.busy(8000);
@@ -1065,7 +1081,7 @@ TEST(silent_motor_line_only_when_a_person_asks_and_it_is_safe) {
   CHECK(r.m.sent > sent);
   r.m.canUp = true;
   r.run(100);
-  CHECK(r.screen().shows("silent: cancelled"));
+  CHECK(r.screen().shows("silent: canceled"));
   r.activate();
   r.busy(8000);
   r.move(120, 60, 30);

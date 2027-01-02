@@ -33,7 +33,7 @@ The controller board inside all three hands. It feeds the motor, talks to the ro
 |  | 4 | GND | U15 | GND | AS5600 board GND and DIR |
 <!-- /connectors -->
 
-* **Motor plug: measure first.** CubeMars does not publish which contact is plus. Plus and minus swapped kills the motor. Step 6 below shows how to find out.
+* **Motor plug: measure first.** On the power cable from the motor's box the red wire is plus and the black one minus. Plus and minus swapped kills the motor, so do step 6 below all the same.
 * Cut back and insulate the other robot wires (green, yellow, pink, blue).
 * Push J1 and J2 in while the board is still outside the hand. Later there is no room.
 
@@ -85,7 +85,7 @@ XIAO, U2 and U4 out of their sockets. No shunts on JP1 and JP3. Motor and sensor
 | pin 1 to pin 2 | **23 to 26.5 V**. If it shows minus, stop: the two wires are swapped. If it shows 0 V, the thermal fuse is open or the robot gives no power. More than 28 V is too much for this board. Write the number down for step 3 |
 | pin 3 to pin 2, and pin 4 to pin 2 | between 0 and 5 V. Never 24 V |
 
-**Step 3, 24 V on the board, modules still out.** Switch off, plug in, switch on. Better with a bench supply: 24 V, 0.1 A limit.
+**Step 3, 24 V on the board, modules still out.** Bench supply on 24 V, limit 0.1 A. Switch off, plug in, switch on.
 
 | Measure to GND | Expect |
 |---|---|
@@ -102,7 +102,6 @@ XIAO, U2 and U4 out of their sockets. No shunts on JP1 and JP3. Motor and sensor
 1. XIAO in. 3V3 reads 3.2 to 3.4 V.
 2. U4 in. Pin 8 reads 3.3 V, pin 3 reads below 0.4 V.
 3. U2 in, shunt on JP3. Pin 3 reads 5 V, pin 5 reads 3.3 V, pin 8 reads 0 V. J2 pins 1 and 2 read about 2.5 V each.
-4. Both JP1 shunts on.
 
 **Step 5, the brake, without a motor.** Robot plug out, motor unplugged. Connect a bench supply to the motor header, plus to J2 pin 6 and minus to J2 pin 3. The easy way: plug the board end of the motor lead into J2 and clip the supply to its free end. Set **0.3 A** first, start at 0 V and turn the voltage up slowly to 8 V at most. It takes a few seconds, not minutes.
 
@@ -116,10 +115,10 @@ If the supply reaches 8 V without current, the brake does not work: check Q1, R9
 
 **Step 6, the motor lead.** Plug only the board end of the lead into J2. The motor end stays free. Switch 24 V on and measure in the free plug.
 
-1. Find which contact of this lead carries plus. Then find plus on the motor itself: turn the bare motor by hand and measure at its plug, test [T02 A1](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) shows how. If the motor gives no voltage, compare with the markings on the motor and with the maker's drawing, or ask CubeMars. **Do not go by the wire colors alone, and do not plug in until you are sure.**
+1. Find which contact of this lead carries plus. Then find plus on the motor itself: turn the bare motor by hand and measure at its plug, test [T02 A1](../../dev/tests/protocols/1_before_power.md#t02-motor-alone) shows how. On the power cable from the motor's box the red wire should be plus. **Do not go by the colors alone, and do not plug in until you are sure.**
 2. Check that the two CAN contacts show about 2.5 V and never 24 V.
 3. Switch off, wait 10 seconds, set JP3 as in the table above, plug the motor in.
-4. Feed the board from the bench supply instead of the robot, 24 V and 1 A limit, plus to J1 pin 1 and minus to J1 pin 2. First only listen, with the limit at 0.5 A, and check the direction. Then do the trial without springs, with the limit at 1 A. These are parts B and C of the [first start](../../software/firmware_ak/README.md#2-first-start-step-by-step).
+4. Feed the board from the bench supply instead of the robot, 24 V and 0.5 A limit, plus to J1 pin 1 and minus to J1 pin 2. Then go on with parts B and C of the [first start](../../software/firmware_ak/README.md#b-listen-and-teach-the-direction).
 
 **Step 7, the brake with springs.** This is test [T06](../../dev/tests/protocols/2_brake_and_size.md#t06-closing-without-power), and you do it when the hand is built. Follow that page, it has the times to compare with. No hands near the fingers, safety glasses on. The fingers must creep shut every time, never snap. One snap is enough to stop.
 

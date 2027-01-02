@@ -1,4 +1,4 @@
-"""The gripper API, the same for OLGA Rail and OLGA Link."""
+"""The gripper API, the same for OLGA Rail, OLGA Link and OLGA Iris."""
 import time
 from contextlib import suppress
 from dataclasses import dataclass
@@ -29,14 +29,15 @@ BRAKE_TEXT = ('SWITCH THE 24 V OF THE GRIPPER OFF NOW. The brake on its board is
 class Reserve:
     """What the gripper can do now, registers 2100 to 2103. For programs that wait or grip for a long time."""
     heat: int                      # %, how much of the heat that the motor may take is in it, calculated. Above 90 a strong grip gets weaker
-    wait_opening: float | None     # mm, up to here open fingers may stand for ever. None = not homed
+    wait_opening: float | None     # mm, up to here the empty hand may stand open for hours. None = not homed. See Gripper.park()
     possible_force: float | None   # N on each finger that this opening and the heat allow now. None = not activated
     brake_current: float           # A through the brake on the board. Not 0 only for moments
 
     @classmethod
-    def decode(cls, words):
+    def decode(cls, words, kind):
         d = reg.decode(reg.RESERVE, words)
-        return cls(d['HEAT_USED'], d['WAIT_OPENING'], d['POSSIBLE_FORCE'], d['BRAKE_CURRENT'])
+        cool = d['WAIT_OPENING']                         # up to here the motor stays cool. On OLGA Iris that is the whole way, its own limit is smaller
+        return cls(d['HEAT_USED'], min(cool, drive(kind).wait) if kind and cool is not None else None, d['POSSIBLE_FORCE'], d['BRAKE_CURRENT'])
 
 
 @dataclass(frozen=True)
@@ -92,10 +93,11 @@ class Status:
 
 
 class Gripper:
-    """port: 'COM5', '/dev/ttyUSB0', 'socket://host:port', 'sim', 'sim:link',
+    """port: 'COM5', '/dev/ttyUSB0', 'socket://host:port', 'sim:rail', 'sim:link', 'sim:iris',
     or any object with read(addr, n) and write(addr, values), such as the Dobot bus in software/robot.
 
-    Opening in mm between the pads, 0 to 140. Speed in mm/s of EACH finger, 10 to 125. Force in N on EACH finger, 5 to 100.
+    Opening in mm between the pads, 0 to 140. On OLGA Iris it is the diameter of a round part between the three fingers, 0 to 150, and
+    closed on nothing it reads 2 to 3. Speed in mm/s of EACH finger, 10 to 125. Force in N on EACH finger, 5 to 100.
     The force is calculated from the motor current, nothing measures it.
     Keep polling while the fingers move, wait() does it: after 1.25 s of silence the gripper stops. A grip stays a grip.
     Use it in a "with" block: then an error or Ctrl+C stops moving fingers at once. Another thread may call stop() at any time.
@@ -124,10 +126,10 @@ class Gripper:
 
     # ---- start
     def home(self, kind, confirmed=False, timeout=60):
-        """Once after the assembly: finds both ends and stores which gripper this is, 'rail' or 'link'.
+        """Once after the assembly: finds both ends and stores which gripper this is, 'rail', 'link' or 'iris'.
 
-        THE FINGERS MOVE AT ONCE, for 13 to 19 s: they close gently, open fully, close until the pads meet, and open again. OLGA Link
-        then stands parked at 140 mm, OLGA Rail at about 90 mm. Nothing and no hand may be between them. Say so with confirmed=True.
+        THE FINGERS MOVE AT ONCE, for 13 to 20 s: they close gently, open fully, close until the pads meet, and open again. OLGA Link
+        then stands parked at 140 mm, OLGA Rail at about 90 mm, OLGA Iris at 12 mm. Nothing and no hand may be between them. Say so with confirmed=True.
         The wrong type and a thick part between the pads are noticed. Something thinner than about 5 mm is not, so look.
         """
         kind = as_type(kind)
@@ -179,10 +181,11 @@ class Gripper:
             raise GripperError(f'hit something while opening, at {s.mm} mm')
         return s
 
-    def open(self, mm=reg.STROKE, speed=100, force=30, wait=True, timeout=30):
-        """Fully open OLGA Link parks: the motor lets go and the hand stays open. OLGA Rail holds itself open with the motor, there wait
-        at 90 mm or less. See park()."""
-        return self.move(mm, speed, force, 0, wait, timeout)
+    def open(self, mm=None, speed=100, force=30, wait=True, timeout=30):
+        """mm=None: fully open, as far as this gripper goes. Fully open OLGA Link parks: the motor lets go and the hand stays open. OLGA Rail
+        holds itself open with the motor, there wait at 90 mm or less. Open OLGA Iris only about 10 mm wider than the part: if its motor
+        driver stops, the springs shut a wide open hand so fast that the printed teeth can break. See park()."""
+        return self.move(reg.stroke_of(self.type) if mm is None else mm, speed, force, 0, wait, timeout)
 
     def close(self, width=0, speed=60, force=30, wait=True, timeout=30):
         """Close until a part or the other pad stops the fingers. Then look at .holding and .mm of the result.
@@ -194,19 +197,21 @@ class Gripper:
         """Bring the empty hand to where it may wait for ever. Do this before a long break, and before you switch the 24 V off or press the
         stop button on purpose. Returns True if the hand also STAYS OPEN without power.
 
-        OLGA Link: opens to 140 mm and stands parked, True. OLGA Rail cannot park: it goes to 90 mm or less and returns False. When the
-        24 V go away, its fingers close.
+        OLGA Link: opens to 140 mm and stands parked, True. OLGA Rail and OLGA Iris cannot park: they go to where they may
+        wait, Rail 90 mm or less, Iris 12 mm or less, and return False. When the 24 V go away, their fingers close.
         """
         d = self.details()
         if d['HOLDING']:
             raise GripperError('a part is held. Put it down first, parking opens the fingers')
-        links = d['GRIPPER_TYPE'] == reg.GripperType.LINK
-        far = reg.STROKE if links else min(drive('rail').wait, self.reserve().wait_opening or 0)
+        if d['GRIPPER_TYPE'] == reg.GripperType.NOT_SET:
+            raise self._error()
+        hand = drive(d['GRIPPER_TYPE'])
+        far = hand.full if hand.parks else self.reserve(d['GRIPPER_TYPE']).wait_opening or 0
         moves = d['gGTO'] and d['gOBJ'] == Contact.MOVING                 # on the way it says nothing where it will stand
-        if not links and not moves and d['OPENING'] is not None and d['OPENING'] <= far:
+        if not hand.parks and not moves and d['OPENING'] is not None and d['OPENING'] <= far:
             return False                                 # it waits well where it is
         self.open(far, speed, wait=wait, timeout=timeout)
-        if not links or not wait:
+        if not hand.parks or not wait:
             return False
         end = time.perf_counter() + REST
         while not self.parked:
@@ -236,9 +241,10 @@ class Gripper:
         """Every status value as {name of gripper_registers.py: value in mm, N, A, V and so on}."""
         return reg.decode(reg.STATUS, self.bus.read(reg.STATUS, reg.STATUS_COUNT))
 
-    def reserve(self):
-        """Heat, waiting opening and possible force, see Reserve."""
-        return Reserve.decode(self.bus.read(reg.RESERVE, reg.RESERVE_COUNT))
+    def reserve(self, kind=None):
+        """Heat, waiting opening and possible force, see Reserve. kind: the gripper type if you have just read it, saves one read."""
+        kind = self.bus.read(reg.GRIPPER_TYPE.address, 1)[0] if kind is None else kind
+        return Reserve.decode(self.bus.read(reg.RESERVE, reg.RESERVE_COUNT), kind)
 
     def _flags(self):
         """Register 2007. A broken brake counts more than any answer."""
@@ -270,24 +276,35 @@ class Gripper:
             while self._parks_soon(d) and time.perf_counter() < end:
                 time.sleep(POLL)
                 d = self.details()
-        r, out = r or self.reserve(), []
+        r, out = r or self.reserve(d['GRIPPER_TYPE']), []
         if d['SWITCH_OFF_24V']:
             out.append(BRAKE_TEXT)
         if d['LIMITED']:
             out.append(f'less force than asked: {d["FORCE"]:.0f} N on each finger. This opening, the heat or the supply allow no more')
-        if d['HEAT_WARNING']:
-            out.append(f'the motor is warm, {r.heat} % of the allowed heat. A strong grip slowly gets weaker, a new one starts weaker. '
-                       'Hold with 60 N or less, and let it wait where it needs no force')
-        if d['LONG_HOLD']:
-            out.append(f'held with {d["FORCE"]:.0f} N for more than half an hour. That is too much for hours at this opening, plastic creeps. Hold with 60 N or less')
+        hand = drive(d['GRIPPER_TYPE']) if d['GRIPPER_TYPE'] and d['OPENING'] is not None else None
+        calm = hand.grip_for_ever(d['OPENING']) // 5 * 5 if hand else 0
         waits = d['gSTA'] == Activation.READY and not d['HOLDING'] and not d['PARKED'] and not (d['gGTO'] and d['gOBJ'] == Contact.MOVING)
-        if waits and r.wait_opening is not None and d['OPENING'] is not None and d['OPENING'] > r.wait_opening + 1:
+        far = waits and r.wait_opening is not None and d['OPENING'] is not None and d['OPENING'] > r.wait_opening + 3      # homing leaves OLGA Rail at 92
+        if d['HEAT_WARNING'] and hand and d['HOLDING'] and hand.torque(d['OPENING'], d['FORCE']) < 0:
+            out.append(f'the motor is warm, {r.heat} % of the allowed heat. The springs press harder than this grip, and the motor holds them back. '
+                       f'With about {min(hand.spring(d["OPENING"]), calm):.0f} N it stays cool')
+        elif d['HEAT_WARNING'] and waits and not far:
+            out.append(f'the motor is warm, {r.heat} % of the allowed heat. The empty hand may wait here, but the next strong grip can be weaker')
+        elif d['HEAT_WARNING']:
+            out.append(f'the motor is warm, {r.heat} % of the allowed heat. A strong grip slowly gets weaker, a new one starts weaker. '
+                       f'Hold with {calm:.0f} N or less, and let it wait where it needs no force')
+        if d['LONG_HOLD']:
+            out.append(f'held with {d["FORCE"]:.0f} N for more than half an hour. That is too much for hours at this opening, plastic creeps. Hold with {calm:.0f} N or less')
+        if far and d['GRIPPER_TYPE'] == reg.GripperType.IRIS:
+            out.append('the empty hand stands open. If its motor driver stops, the springs snap it shut, and the printed teeth can break. '
+                       f'For a break call park(), or wait at {r.wait_opening:.0f} mm or less, or about 10 mm wider than the next part')
+        elif far:
             out.append(f'the motor holds the fingers open and gets warm. For a long break call park(), or wait at {r.wait_opening:.0f} mm or less')
         return out
 
     @property
     def type(self):
-        """GripperType.RAIL or .LINK, stored by the homing. NOT_SET = home it."""
+        """GripperType.RAIL, .LINK or .IRIS, stored by the homing. NOT_SET = home it."""
         return self.details()['GRIPPER_TYPE']
 
     def tip_height(self, finger=None):
@@ -318,7 +335,7 @@ class Gripper:
         if d['SWITCH_OFF_24V']:
             return BRAKE_TEXT
         if d['HOMING_NEEDED'] and d['gFLT'] in (Fault.NONE, Fault.NOT_ACTIVE) or d['DETAIL'] == reg.Detail.NOT_HOMED:
-            return 'home it first, once after the assembly: cobot-gripper home rail (or link)'
+            return 'home it first, once after the assembly: cobot-gripper home rail (or link, or iris)'
         if d['gFLT'] in (Fault.NONE, Fault.NOT_ACTIVE):
             return 'not activated, call activate() first'
         return f'fault {d["gFLT"]}, {reg.text(d["gFLT"])}' + (f': {reg.text(d["DETAIL"])}' if d['DETAIL'] else '')
@@ -352,4 +369,7 @@ class Gripper:
                 raise self._error() from None
             if s.fault == Fault.HOT:
                 raise GripperError('too hot to close, wait. Opening works') from None
+            full = reg.stroke_of(self.type)
+            if address == reg.MOVE and max(reg.MOVE_OPENING.real(values[0]), reg.MOVE_PART_WIDTH.real(values[3])) > full:
+                raise ValueError(f'out of range: this gripper opens to {full} mm') from None
             raise

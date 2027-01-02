@@ -15,6 +15,7 @@ try:
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'host'))
 from cobot_gripper import ModbusError, RtuBus
+from cobot_gripper.geometry import KINDS
 from cobot_gripper.sim import SimGripper
 
 SIZES = {'U16': 1}           # the real controller also knows U32, F32 and F64
@@ -143,7 +144,7 @@ class _Handler(socketserver.BaseRequestHandler):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description='Fake Dobot V3 controller with a simulated gripper.')
-    ap.add_argument('type', nargs='?', choices=('rail', 'link'), default='rail')
+    ap.add_argument('type', nargs='?', choices=KINDS, default='rail')
     ap.add_argument('--part', type=float, metavar='MM', help='width of a part between the pads')
     ap.add_argument('--port', type=int, default=29999)
     a = ap.parse_args()

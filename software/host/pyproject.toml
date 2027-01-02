@@ -1,24 +1,28 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cobot-gripper"
-version = "0.2.0"
-description = "Modbus RTU client, command line tool and simulator for two low-cost two-finger robot grippers"
+dynamic = ["version"]
+description = "Modbus RTU client, command line tool and simulator for the OLGA robot grippers"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
 dependencies = ["pyserial>=3.5"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]
-test = ["pytest"]
+test = ["pytest", "pymodbus", "matplotlib>=3.6"]
 
 [project.scripts]
 cobot-gripper = "cobot_gripper.cli:main"
 
 [tool.setuptools]
 packages = ["cobot_gripper"]
+
+[tool.setuptools.dynamic]
+version = {attr = "cobot_gripper.__version__"}
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

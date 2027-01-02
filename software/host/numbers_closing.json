@@ -4,5 +4,8 @@
  "rail.snap_speed_mm_s": [277, 0],
  "link.shut_speed_low_mm_s": [58, 0],
  "link.shut_speed_high_mm_s": [81, 0],
- "link.snap_speed_mm_s": [348, 0]
+ "link.snap_speed_mm_s": [348, 0],
+ "iris.shut_speed_low_mm_s": [62, 0],
+ "iris.shut_speed_high_mm_s": [92, 0],
+ "iris.snap_speed_mm_s": [439, 0]
 }

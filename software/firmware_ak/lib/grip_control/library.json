@@ -1,7 +1,7 @@
 {
   "name": "grip_control",
   "version": "0.1.0",
-  "description": "One controller for OLGA Rail and OLGA Link with an AK45 motor. No hardware needed.",
+  "description": "One controller for OLGA Rail, OLGA Link and OLGA Iris with an AK45 motor. No hardware needed.",
   "dependencies": {"ak45_can": "*"},
   "frameworks": "*",
   "platforms": "*"

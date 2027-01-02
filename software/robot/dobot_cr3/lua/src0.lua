@@ -2,7 +2,7 @@
 
 GripperConnect()
 GripperActivate()              -- open fingers close first, nothing opens
-GripperOpen(100)               -- 100 mm open
+GripperOpen(70)                -- 10 mm wider than the part
 
 -- arm: go to the part. Teach this pose for the width of the part, see "Fingertips" in the README
 
@@ -13,7 +13,7 @@ if GripperHolding() then
 else
   print("nothing between the pads")
 end
-GripperOpen(100)
+GripperOpen(70)                -- 10 mm wider than the part
 for _, text in ipairs(GripperWarnings()) do print(text) end
 
 -- At the end of the work, and before you switch the robot off:

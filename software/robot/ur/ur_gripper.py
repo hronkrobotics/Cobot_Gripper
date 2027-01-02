@@ -6,7 +6,7 @@ e-Series, tool RS485 forwarded by the "RS485" URCap:
 CB3, or any arm with a USB-RS485 adapter on the PC:
     python ur_gripper.py COM5
 No robot:
-    python ur_gripper.py --fake           (--fake link: link gripper)
+    python ur_gripper.py --fake           (--fake link, --fake iris: the other hands)
 Home the gripper before, once after the assembly (software/host).
 BoardSilent and BrakeBroken mean: switch the tool 24 V off at once. This program cannot do that, see the README.
 """
@@ -20,7 +20,7 @@ try:
 except ImportError:                       # not installed: use the copy in this repository
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'host'))
 from cobot_gripper import PATIENCE, BoardSilent, BrakeBroken, Gripper, GripperError
-from cobot_gripper.geometry import tip_move
+from cobot_gripper.geometry import KINDS, tip_move
 
 
 HOW_OFF = ('On an e-Series arm: tab I/O on the teach pendant, Tool Output, Voltage 0. Not at hand, or the voltage cannot be changed there: press the '
@@ -47,11 +47,11 @@ def demo(g):
     print('activate, open fingers close first:', g.activate())
     kind = g.type
     print('type:', kind.name.lower())
-    print('open to 100 mm:', g.open(100))
+    print('open to 70 mm:', g.open(70))                   # 10 mm wider than the part
     s = g.close(width=60, force=20)
     print(f'holding a part, about {s.mm:.0f} mm wide' if s.holding else 'nothing between the pads')
-    print(f'fingertips: from 100 to {s.mm:.0f} mm the arm must move {tip_move(kind, 100, s.mm):.1f} mm along its tool Z to keep them at one height')
-    print('open again:', g.open(100))
+    print(f'fingertips: from 70 to {s.mm:.0f} mm the arm must move {tip_move(kind, 70, s.mm):.1f} mm along its tool Z to keep them at one height')
+    print('open again:', g.open(70))
     for text in g.warnings():
         print('WARNING:', text)
     print('park:', 'stays open without power' if g.park() else 'this gripper cannot park, without the 24 V its fingers close')
@@ -60,7 +60,7 @@ def demo(g):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('port', nargs='?', help='socket://ROBOT_IP:54321, /tmp/ttyUR or COM5')
-    ap.add_argument('--fake', nargs='?', const='rail', choices=('rail', 'link'), help='use a simulated gripper behind a TCP port')
+    ap.add_argument('--fake', nargs='?', const='rail', choices=KINDS, help='use a simulated gripper behind a TCP port')
     a = ap.parse_args(argv)
     if a.fake:
         from cobot_gripper.sim import SimGripper, SimServer

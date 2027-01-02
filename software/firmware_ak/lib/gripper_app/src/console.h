@@ -32,6 +32,12 @@ class Console {
   bool sure_ = false;                   // somebody has looked that the hand is closed
   uint32_t flashAt_ = 0;                // 0 = no, else the restart for new firmware comes then
   bool binary_ = false, tooLong_ = false, talk_ = false, listen_ = false;
+  struct Turn {                         // the command direction: somebody, or the springs of a finished hand, turn the motor, and the board watches its angle
+    bool on = false;
+    regs::GripperType hand = regs::GripperType::NOT_SET;                      // the finished hand, NOT_SET = a person turns the disc
+    uint32_t from = 0, stillSince = 0;  // ms
+    float last = 0.0f, low = 0.0f, high = 0.0f, up = 0.0f, down = 0.0f;       // rad. up and down: the longest way in each direction
+  } turn_;
   uint16_t seen_[regs::STATUS.count] = {};
 
   void endRequest();
@@ -45,6 +51,9 @@ class Console {
   void restart();
   void silentResult(const grip::Silence& s, const char* mark);
   void listenLine();
+  void direction(const char* hand);
+  void watchTurn();
+  void endTurn(const char* text);
   void logLine();
   void report();
   void reply(regs::Reply r);

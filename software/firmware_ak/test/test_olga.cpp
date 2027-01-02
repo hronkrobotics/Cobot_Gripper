@@ -11,8 +11,8 @@ namespace {
 
 constexpr double ROOM = 0.06;                 // N m that a limit may be passed by: the motor answers between two of our commands
 
-World world(bool link) { return link ? sim::linkWorld() : World{}; }
-const char* name(bool link) { return link ? "link" : "rail"; }
+World world(int link) { return link == 2 ? sim::irisWorld() : link ? sim::linkWorld() : World{}; }
+const char* name(int link) { return link == 2 ? "iris" : link ? "link" : "rail"; }
 Goal goal(float opening, float speed, float force, float expected = -1.0f, bool regrip = true) { return {opening, speed, force, expected, regrip}; }
 
 bool finish(Plant& p) {
@@ -179,7 +179,7 @@ TEST(a_hand_that_parks_can_be_told_something_else_on_the_way) {
 }
 
 TEST(openings_close_to_the_end_are_reached) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (float mm : {130.0f, 134.0f, 136.0f, 138.0f, 139.0f, 139.5f}) {
       Plant p(world(link), {}, 1);
       homed(p);
@@ -197,7 +197,7 @@ TEST(openings_close_to_the_end_are_reached) {
 
 // ---- torque limits over the opening --------------------------------------------------------------------------------
 TEST(one_finger_alone_never_gets_more_than_the_parts_stand) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     double worst = -9, at = 0, peak = 0;
     for (double width : {3.0, 30.0, 70.0, 110.0, 125.0, 131.0, 135.0, 137.0, 138.5, 139.5})
       for (float speed : {20.0f, 125.0f})
@@ -206,7 +206,7 @@ TEST(one_finger_alone_never_gets_more_than_the_parts_stand) {
           homed(p);
           p.c().goTo(goal(140, 125, 100));
           waitStill(p);
-          p.w.part = width;
+          p.w.part = std::fmax(width, p.g().meetAt + 3);
           p.w.oneFinger = true;
           p.c().goTo(goal(0, speed, 100, expected));
           waitStill(p);
@@ -220,7 +220,7 @@ TEST(one_finger_alone_never_gets_more_than_the_parts_stand) {
 }
 
 TEST(a_part_in_the_way_of_the_opening_fingers) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (bool one : {false, true})
       for (double wall : {40.0, 100.0, 132.0, 137.0, 139.0, 139.7})
         for (float speed : {20.0f, 125.0f}) {
@@ -248,7 +248,7 @@ TEST(a_part_in_the_way_of_the_opening_fingers) {
 }
 
 TEST(a_wide_part_gets_what_the_opening_allows) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double width : {120.0, 130.0, 134.0, 137.0, 139.0, 139.6}) {
       Plant p(world(link), {}, 1);
       homed(p);
@@ -258,11 +258,11 @@ TEST(a_wide_part_gets_what_the_opening_allows) {
       CHECK(p.c().goTo(goal(0, 100, 100)));
       waitStill(p);
       CHECK(p.c().holding() && p.c().motion() == Motion::GRIPPING);
-      const double at = p.opening(), possible = p.real.at(p.angle()).spring + p.real.most(at, false) * 1000 / std::fmax(p.real.at(p.angle()).slope, 1);
+      const double at = p.opening(), possible = p.real.at(p.angle()).spring + p.real.most(at, false) * 1000 / std::fmax((p.real.m.fingers / 2.0) * p.real.at(p.angle()).slope, 1);
       CHECK_NEAR(p.padForce, std::fmin(100, possible), 8);     // the numbers of the CAD decide if 100 N are possible there
       if (possible > 108) CHECK(!p.c().limited());
       if (p.padForce < 88) CHECK(p.c().limited());             // never less than asked without saying so
-      CHECK(p.padForce > 45);                                  // at least what the springs do
+      CHECK(p.padForce > (link == 2 ? 35 : 45));                                  // at least what the springs do
       CHECK(p.overLimit < ROOM);
       note("%s, %.0f mm part, asked 100 N: %.0f N, shown %.0f N, possible %.0f N%s", name(link), width, p.padForce, static_cast<double>(p.c().force()),
            possible, p.c().limited() ? ", limited" : "");
@@ -274,7 +274,7 @@ TEST(a_wide_part_gets_what_the_opening_allows) {
       CHECK(!p.c().holding() && p.c().stopReason() == StopReason::CLOSED_EMPTY);
       p.c().goTo(goal(140, 100, 30));
       waitStill(p);
-      CHECK(p.c().parked() == link);
+      CHECK(p.c().parked() == (link == 1));
     }
 }
 
@@ -300,28 +300,28 @@ TEST(more_force_than_the_opening_allows_is_called_limited) {
 }
 
 TEST(an_easy_grip_is_not_called_limited) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (float force : {10.0f, 40.0f, 80.0f}) {
       Plant p(world(link), {}, 1);
       homed(p);
-      p.w.part = 60;
-      p.c().goTo(goal(0, 100, force));
+      p.put(60);
+      p.c().goTo(goal(0, 100, link == 2 ? 0.3f * force : force));
       waitStill(p);
       p.run(3000);
       CHECK(!p.c().limited());
-      CHECK(p.c().possibleForce() > 90);
+      CHECK(p.c().possibleForce() > (link == 2 ? 20 : 90));
     }
 }
 
 // ---- homing --------------------------------------------------------------------------------------------------------
 TEST(homing_from_everywhere_against_the_rubber_stops) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     double worst = -9, longest = 0, push = 0;
     for (double from : {-0.4, 0.0, 5.0, 70.0, 130.0, 137.0, 139.5, 141.0})
       for (double rubber : {15.0, 100.0, 600.0}) {
         World w = world(link);
         w.stopStiffness = rubber;
-        Plant p(w, {}, from);
+        Plant p(w, {}, from < 1 ? w.padsMeet + from : from);
         const uint32_t start = p.now;
         CHECK(homeFrom(p, *w.gripper));
         longest = std::fmax(longest, (p.now - start) / 1000.0);
@@ -331,7 +331,7 @@ TEST(homing_from_everywhere_against_the_rubber_stops) {
         push = std::fmax(push, p.peakForce);
         CHECK_NEAR(p.c().calibration().zero, 0.7, rubber < 20 ? 0.04 : 0.02);
         CHECK_NEAR(p.c().calibration().padsMeet, 0, 0.8);
-        CHECK(p.c().parked() == link);
+        CHECK(p.c().parked() == (link == 1));
       }
     CHECK(worst < ROOM && longest < 20);
     note("%s: at most %.1f s, %+.2f N m from the limit, %.0f N on the pads", name(link), longest, worst, push);
@@ -339,7 +339,7 @@ TEST(homing_from_everywhere_against_the_rubber_stops) {
 }
 
 TEST(homing_with_one_finger_blocked_stays_gentle) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double at : {20.0, 80.0, 120.0, 134.0, 138.0}) {
       for (bool closing : {false, true}) {
         World w = world(link);
@@ -356,27 +356,32 @@ TEST(homing_with_one_finger_blocked_stays_gentle) {
 }
 
 TEST(every_wrong_type_is_found) {
-  for (bool link : {false, true})
-    for (double from : {0.0, 70.0, 141.0})
-      for (double part : {-1.0, 15.0, 40.0, 60.0}) {
-        if (part > from) continue;
-        World w = world(link);
-        w.part = part;
-        Plant p(w, {}, from);
-        CHECK(!homeFrom(p, link ? RAIL : LINK));
-        const Detail d = p.c().detail();
-        CHECK(part < 0 ? d == Detail::WRONG_TYPE : d == Detail::WRONG_TYPE || d == Detail::PADS_NOT_FOUND);
-        CHECK(!p.c().calibration().valid);
-        CHECK(p.overLimit < 2.5 * ROOM);      // the other gripper bounces off its stop faster
-        if (p.overLimit >= 2.5 * ROOM) note("%s as %s from %.0f, part %.0f: %.2f over at %.1f mm, detail %d", name(link), name(!link), from, part, p.overLimit, p.overAt, static_cast<int>(d));
-      }
+  for (int link : {0, 1, 2})
+    for (bool learnedRight : {true, false})     // one that opens the other way round is found by that. With the direction learned wrong it looks right
+      for (double from : {0.0, 70.0, 141.0})
+        for (double part : {-1.0, 15.0, 40.0, 60.0}) {
+          if (part > from) continue;
+          World w = world(link);
+          w.part = part;
+          Plant p(w, {}, std::fmax(from, w.gripper->meetAt));
+          p.c().setClockwise(learnedRight ? 1 : -1);
+          const Gripper& named = link == 1 ? RAIL : LINK;
+          CHECK(!homeFrom(p, named));
+          CHECK(sim::saysWrongHand(p.c().detail(), *w.gripper, named, learnedRight));
+          CHECK(!p.c().calibration().valid);
+          // The other gripper bounces off its stop faster. And the springs of OLGA Link need more than closed fingers of OLGA Iris may get: named
+          // link it presses them together with that, each with a third of it.
+          CHECK(p.overLimit < (link == 2 && learnedRight ? 0.5 : 2.5 * ROOM));
+          if (p.overLimit >= 2.5 * ROOM)
+            note("%s as %s from %.0f, part %.0f, direction %s: %.2f over at %.1f mm, detail %d", name(link), named.name, from, part, learnedRight ? "right" : "wrong", p.overLimit, p.overAt, static_cast<int>(p.c().detail()));
+        }
   // How far the motor turns from stop to stop
   note("rail %.0f deg, link %.0f deg", (RAIL.stopOpen - RAIL.stopClosed) * 180 / M_PI, (LINK.stopOpen - LINK.stopClosed) * 180 / M_PI);
 }
 
 // ---- closing on nothing --------------------------------------------------------------------------------------------
 TEST(closed_on_nothing_rests_quietly_on_the_pads) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double pads : {8.0, 20.0, 60.0}) {   // N/mm: soft pads, normal, hard fingers
       World w = world(link);
       w.fingerStiffness = pads;
@@ -388,12 +393,13 @@ TEST(closed_on_nothing_rests_quietly_on_the_pads) {
       p.c().goTo(goal(0, 100, 100, 0));
       waitStill(p);
       CHECK(p.c().stopReason() == StopReason::CLOSED_EMPTY && !p.c().holding());
+      p.run(300);                             // the motor lets go within a second
       const double at = p.angle();
       const double torque = mostTorque(p, 10000);
       CHECK(torque < 0.03);                   // the springs do it, the motor has nothing to do
       if (torque >= 0.03) note("%s, pads %.0f N/mm: %.3f N m", name(link), pads, torque);
       CHECK_NEAR(p.angle(), at, 0.01);
-      CHECK(p.c().opening() < 0.5);
+      CHECK(p.c().opening() < p.g().meetAt + 0.5);
       CHECK(p.peakForce < 55);
       CHECK(p.c().goTo(goal(0, 100, 100, 0)) && p.c().contact() == Contact::ARRIVED);          // again: nothing happens
       p.run(100);
@@ -406,7 +412,7 @@ TEST(closed_on_nothing_rests_quietly_on_the_pads) {
 // ---- heat ----------------------------------------------------------------------------------------------------------
 // Twice the noise that the other tests assume: homing must still find the right place, or refuse.
 TEST(homing_with_noise) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (int seed = 0; seed < 12; seed++) {
       World w = world(link);
       w.currentNoise = 0.1;
@@ -426,7 +432,7 @@ TEST(homing_with_noise) {
 
 // Homing pushes gently, so it cannot tell the open stop from very stiff gears. Then it must say so, never find a wrong zero.
 TEST(homing_with_stiff_gears) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double friction : {0.5, 1.0, 1.5, 2.0, 3.0, 4.0}) {
       World w = world(link);
       w.rotorFriction *= friction;
@@ -435,9 +441,9 @@ TEST(homing_with_stiff_gears) {
       p.run(9000);
       CHECK(p.c().home());
       const bool done = finish(p);
-      if (friction < 1.6 || (!link && friction < 2.1)) CHECK(done);
+      if (friction < 1.6 || (link == 0 && friction < 2.1)) CHECK(done);
       if (done) CHECK_NEAR(p.c().opening(), p.opening(), 0.4);
-      else CHECK(p.c().detail() == Detail::TOO_LONG || p.c().detail() == Detail::PADS_NOT_FOUND || p.c().detail() == Detail::NO_OPEN_STOP);
+      else CHECK(p.c().detail() == Detail::TOO_LONG || p.c().detail() == Detail::PADS_NOT_FOUND || p.c().detail() == Detail::NO_OPEN_STOP || (friction > 2 && p.c().detail() == Detail::WRONG_WAY));
       // Friction that nobody knows looks like a spring. The motor may then give a little more, which this friction takes away again.
       CHECK(p.overLimit < ROOM + (friction > 2 ? 0.1 * friction : 0.0));
       if (friction >= 1.5) note("%s, friction x %.1f: %s, detail %d, %.2f N m from the limit at %.1f mm", name(link), friction, done ? "homed" : "refused", static_cast<int>(p.c().detail()), p.overLimit, p.overAt);
@@ -489,17 +495,18 @@ TEST(heat_account_alone) {
 }
 
 TEST(a_long_strong_grip_gets_weaker_slowly_and_keeps_the_part) {
-  for (bool link : {false, true}) {
-    Gripper quick = link ? LINK : RAIL;       // the clock of the heat runs faster, so that the test does not take an hour
+  for (int link : {0, 1, 2}) {
+    Gripper quick = link == 2 ? IRIS : link ? LINK : RAIL;       // the clock of the heat runs faster, so that the test does not take an hour
+    const double there = link == 2 ? 27.5 : 100;                 // more than one finger of OLGA Iris may get
     quick.heatTime *= 0.02f;
     World w = world(link);
     w.gripper = &quick;
     Plant p(w, {}, 1);
     homed(p);
-    p.w.part = 60;
+    p.put(60);
     p.c().goTo(goal(0, 100, 100));
     waitStill(p);
-    CHECK_NEAR(p.padForce, 100, 7);
+    CHECK_NEAR(p.padForce, there, link == 2 ? 4 : 7);
     bool warned = false;
     double before = p.padForce, worst = 0, warnedAt = 0;
     for (int i = 0; i < 3000; i++) {
@@ -510,12 +517,13 @@ TEST(a_long_strong_grip_gets_weaker_slowly_and_keeps_the_part) {
     }
     CHECK(p.c().holding());
     CHECK(worst < 3);
-    if (p.c().limited()) {
+    if (link == 2) CHECK(p.padForce > there - 3);                // less than its motor may hold for ever. The warning may come after hours
+    else if (p.c().limited()) {
       CHECK(warned && warnedAt > 93);                          // the warning comes first
       CHECK(std::fabs(p.torque) < static_cast<double>(quick.heatForEver) + 0.05);
       CHECK(p.c().heatUsed() < 1.01f);
     }
-    CHECK(p.padForce > 60);
+    CHECK(p.padForce > 0.6 * there);
     note("%s, 100 N for ever: %.0f N at the end, motor %.2f N m, at most %.1f N less in 0.1 s", name(link), p.padForce, std::fabs(p.torque), worst);
     p.w.part = -1;                            // nothing to do any more: it cools down and is strong again
     p.run(400000);
@@ -548,7 +556,7 @@ TEST(standing_open_too_wide_warns_and_never_moves) {
 }
 
 TEST(waiting_opening) {
-  for (bool link : {false, true}) {
+  for (int link : {0, 1, 2}) {
     Plant p(world(link), {}, 1);
     homed(p);
     const double mm = p.c().waitOpening();
@@ -556,14 +564,14 @@ TEST(waiting_opening) {
     waitStill(p);
     p.run(5000);
     CHECK(std::fabs(p.torque) <= static_cast<double>(p.g().heatForEver) + 0.02);
-    CHECK(mm > (link ? 50 : 90) && mm < 140);
+    CHECK(mm > ((link == 1) ? 50 : 90) && mm <= (link == 2 ? 150 : 139));
     note("%s: up to %.0f mm, there the motor gives %.2f N m", name(link), mm, p.torque);
   }
 }
 
 // ---- brake and power cut -------------------------------------------------------------------------------------------
 TEST(power_cut_with_an_open_hand_closes_gently) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double volts : {1.2, 2.2, 4.0})
       for (double open : {60.0, 130.0, 138.0, 141.0}) {
         World w = world(link);
@@ -585,8 +593,8 @@ TEST(power_cut_with_an_open_hand_closes_gently) {
         }
         p.run(500);
         CHECK(told || p.c().state() == State::FAULT);
-        if (link && open > 140) { CHECK_NEAR(p.opening(), 140, 0.01); continue; }
-        CHECK(p.opening() < 1);
+        if (link == 1 && open > 140) { CHECK_NEAR(p.opening(), 140, 0.01); continue; }
+        CHECK(p.opening() < p.g().meetAt + 1);
         CHECK(fastest < 160);
         CHECK(p.peakForce < 80);
         CHECK(p.c().detail() == Detail::SUPPLY);               // a working brake is no broken brake
@@ -595,14 +603,14 @@ TEST(power_cut_with_an_open_hand_closes_gently) {
 }
 
 TEST(a_broken_brake_is_a_fault_in_every_state) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (int state = 0; state < 6; state++) {
       Plant p(world(link), {}, 1);
       if (state > 0) homed(p);
       if (state == 1) p.c().reset();
       if (state == 2) { p.c().goTo(goal(80, 100, 30)); waitStill(p); }
       if (state == 3) { p.c().goTo(goal(0, 50, 30)); p.run(400); }
-      if (state >= 4) { p.w.part = 60; p.c().goTo(goal(0, 100, 60)); waitStill(p); }
+      if (state >= 4) { p.put(60); p.c().goTo(goal(0, 100, 60)); waitStill(p); }
       if (state == 5) { p.motorFault = 2; p.run(5); p.motorFault = 0; }
       const double held = p.padForce;
       p.w.brakeBroken = true;
@@ -625,7 +633,7 @@ TEST(a_broken_brake_is_a_fault_in_every_state) {
 // The motor goes on with the last command it heard. One that should only brake must not push anywhere when the fingers slow down.
 TEST(a_braking_command_never_pushes) {
   double furthest = 0;
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (bool homing : {false, true})
       for (int when : {300, 600, 900, 2200, 3200, 4200, 5200, 6200})
         for (int heard : {2, 4, 8, 20}) {
@@ -659,7 +667,7 @@ TEST(a_braking_command_never_pushes) {
 TEST(a_brake_that_works_is_no_fault) {
   Tuning t;
   t.supply.brakeWatts = 1000.0f;              // closes as fast as it can, the brake takes the energy
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double volts : {1.2, 4.0}) {
       World w = world(link);
       w.brakeVolts = volts;
@@ -667,7 +675,7 @@ TEST(a_brake_that_works_is_no_fault) {
       homed(p);
       double most = 0;
       for (int i = 0; i < 10; i++) {
-        p.c().goTo(goal(link ? 139.0f : 140.0f, 125, 100));
+        p.c().goTo(goal((link == 1) ? 139.0f : 140.0f, 125, 100));
         for (int k = 0; k < 1500; k++) { p.step(); most = std::fmax(most, static_cast<double>(p.brakeAmps())); }
         p.c().goTo(goal(0, 125, 100, 0));
         for (int k = 0; k < 1500; k++) { p.step(); most = std::fmax(most, static_cast<double>(p.brakeAmps())); }
@@ -698,11 +706,11 @@ TEST(a_power_cut_is_known_at_once_if_the_brake_works) {
 
 // ---- the tables ----------------------------------------------------------------------------------------------------
 TEST(limits_and_places_of_the_tables) {
-  for (bool link : {false, true}) {
-    const Gripper& g = link ? LINK : RAIL;
+  for (int link : {0, 1, 2}) {
+    const Gripper& g = *world(link).gripper;
     const sim::Real real(g.name);
     CHECK(g.gearing.good());
-    CHECK(g.parks() == link);
+    CHECK(g.parks() == (link == 1));
     for (double o = -3; o < 145; o += 0.1) {
       const Limit l = g.limit(static_cast<float>(o));
       CHECK_NEAR(l.close, real.most(o, false), 0.002);

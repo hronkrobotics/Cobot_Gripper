@@ -1,4 +1,4 @@
-"""Registers of both grippers. Written by software/registers/gen.py from registers.json. Do not edit, your change would be lost.
+"""Registers of all grippers. Written by software/registers/gen.py from registers.json. Do not edit, your change would be lost.
 
 What they mean is in software/registers/README.md.
 """
@@ -8,7 +8,7 @@ from typing import NamedTuple
 MAP_VERSION = 2                    # hundreds of the register VERSION
 SLAVE_ID, BAUD, PARITY, STOP_BITS = 9, 115200, 'N', 1
 NOT_KNOWN = 65535
-STROKE = 140                       # mm
+STROKE, STROKE_IRIS = 140, 150     # mm. STROKE is the scale of rPR and gPO on every hand
 COUNT_OPEN, COUNT_CLOSED = 3, 230   # rPR and gPO at both ends
 SPEED_MIN, SPEED_MAX = 10, 125       # mm/s of each finger
 FORCE_MIN, FORCE_MAX = 5, 100        # N on each finger
@@ -61,6 +61,8 @@ class Detail(IntEnum):       # register 2006
     POSITION_RANGE = 13
     WRONG_TYPE = 14
     BRAKE_ON = 15
+    NO_DIRECTION = 16
+    WRONG_WAY = 17
     MOTOR_WINDING_HOT = 21
     MOTOR_OVER_CURRENT = 22
     MOTOR_OVER_VOLTAGE = 23
@@ -97,6 +99,7 @@ class GripperType(IntEnum):       # registers 1201 and 2014
     NOT_SET = 0
     RAIL = 1
     LINK = 2
+    IRIS = 3
 
 
 TEXTS = {
@@ -132,15 +135,17 @@ TEXTS = {
         4: 'the motor angle does not fit the gripper: home it again',
         5: 'home it first',
         6: 'open stop not found, does the motor turn the fingers?',
-        7: 'the pads do not meet where they should, is something between them?',
+        7: 'the pads do not meet where they should: is something between them, or is the gripper type wrong? If neither, do test T04',
         8: 'homing took too long, do the fingers move freely?',
         9: 'check the 24 V and the fuse',
         10: 'motor driver too hot, let it cool down',
         11: 'wrong numbers in the firmware, report it',
         12: 'the motor reports too seldom, set 500 Hz periodic feedback in its PC tool',
-        13: 'the motor does not go where it is told, is the motor type right?',
-        14: 'the travel or the springs do not fit this gripper type: home it as the other type',
+        13: 'the motor does not go where it is told: is the motor type right? If it is, do test T04',
+        14: 'the travel or the springs do not fit this gripper type: home it as the type that it is. Else a spring is missing, or do test T04',
         15: 'THE BRAKE ON THE BOARD IS BROKEN AND GETS VERY HOT: switch the 24 V off now, then change the board',
+        16: 'the board does not know yet which way its motor turns: type direction at its USB port',
+        17: 'the hand did not open, or it moved the wrong way: is it the type that you named, is something in its way, do the gears turn easily? Else type direction again',
         21: 'motor: winding too hot',
         22: 'motor: too much current',
         23: 'motor: voltage too high, check the brake resistor',
@@ -174,6 +179,7 @@ TEXTS = {
         0: 'not known, home it',
         1: 'jaws on rails',
         2: 'arms',
+        3: 'three fingers',
     },
 }
 
@@ -217,8 +223,8 @@ class Value(NamedTuple):
         """mm, N and so on to register. Raises ValueError if it is out of range."""
         if x is None and self.can_be_unknown:
             return NOT_KNOWN
-        n = round(x / self.scale)
-        if not self.low <= n <= self.high:
+        n = round(x / self.scale) if abs(x) < 1e6 else None      # None also for inf and nan
+        if n is None or not self.low <= n <= self.high:
             low, high = (round(v * self.scale, 2) for v in (self.low, self.high))
             raise ValueError(f'{x} is out of range, allowed is {low} to {high} {self.unit}'.rstrip())
         return n & 0xFFFF
@@ -246,12 +252,12 @@ rARD = Bits(1000, 13, 1)
 rPR = Bits(1001, 0, 8)
 rSP = Bits(1002, 8, 8)
 rFR = Bits(1002, 0, 8)
-MOVE_OPENING = Value(1100, 'mm', 0.1, False, 0, 1400, None, None, False)
+MOVE_OPENING = Value(1100, 'mm', 0.1, False, 0, 1500, None, None, False)
 MOVE_SPEED = Value(1101, 'mm/s', 1, False, 10, 125, None, None, False)
 MOVE_FORCE = Value(1102, 'N', 0.1, False, 50, 1000, None, None, False)
-MOVE_PART_WIDTH = Value(1103, 'mm', 0.1, False, 0, 1400, None, None, False)
+MOVE_PART_WIDTH = Value(1103, 'mm', 0.1, False, 0, 1500, None, None, False)
 HOME_KEY = Value(1200, '', 1, False, 4663, 4663, None, None, False)
-HOME_TYPE = Value(1201, '', 1, False, 1, 2, None, GripperType, False)
+HOME_TYPE = Value(1201, '', 1, False, 1, 3, None, GripperType, False)
 gACT = Bits(2000, 8, 1)
 gGTO = Bits(2000, 11, 1)
 gSTA = Bits(2000, 12, 2, Activation)
@@ -260,7 +266,7 @@ gFLT = Bits(2001, 8, 4, Fault)
 gPR = Bits(2001, 0, 8)
 gPO = Bits(2002, 8, 8)
 gCU = Bits(2002, 0, 8)
-OPENING = Value(2003, 'mm', 0.1, False, 0, 1500, None, None, True)
+OPENING = Value(2003, 'mm', 0.1, False, 0, 1600, None, None, True)
 FORCE = Value(2004, 'N', 0.1, False, 0, 2000, None, None, False)
 STOP_REASON = Value(2005, '', 1, False, 0, 9, None, StopReason, False)
 DETAIL = Value(2006, '', 1, False, 0, 27, None, Detail, False)
@@ -278,10 +284,10 @@ SPEED = Value(2010, 'mm/s', 1, True, -300, 300, None, None, False)
 SUPPLY = Value(2011, 'V', 0.1, False, 0, 600, None, None, False)
 MOTOR_CURRENT = Value(2012, 'A', 0.01, True, -6000, 6000, None, None, False)
 DRIVER_TEMPERATURE = Value(2013, 'C', 1, True, -40, 200, None, None, False)
-GRIPPER_TYPE = Value(2014, '', 1, False, 0, 2, None, GripperType, False)
+GRIPPER_TYPE = Value(2014, '', 1, False, 0, 3, None, GripperType, False)
 VERSION = Value(2015, '', 1, False, 200, 299, None, None, False)
 HEAT_USED = Value(2100, '%', 1, False, 0, 200, None, None, False)
-WAIT_OPENING = Value(2101, 'mm', 0.1, False, 0, 1400, None, None, True)
+WAIT_OPENING = Value(2101, 'mm', 0.1, False, 0, 1500, None, None, True)
 POSSIBLE_FORCE = Value(2102, 'N', 0.1, False, 0, 2000, None, None, True)
 BRAKE_CURRENT = Value(2103, 'A', 0.01, False, 0, 1000, None, None, False)
 SET_SLAVE_ID = Value(4000, '', 1, False, 1, 247, 9, None, False)
@@ -346,7 +352,7 @@ def byte_from_force(newton):
 
 
 def command(activate=True, go=False, count=0, speed=0, force=0, release=False, release_open=False):
-    """The three registers to write to 1000, as every driver for the common 2F grippers does."""
+    """The three registers to write to 1000, as drivers for common two-finger grippers with Modbus RTU do."""
     action = rACT.put(0, activate) | rGTO.put(0, go) | rATR.put(0, release) | rARD.put(0, release_open)
     return [action, rPR.put(0, count), rSP.put(0, speed) | rFR.put(0, force)]
 
@@ -354,6 +360,11 @@ def command(activate=True, go=False, count=0, speed=0, force=0, release=False, r
 def move(opening, speed=50, force=30, part_width=0):
     """The four registers to write to 1100: opening in mm, speed of each finger in mm/s, force in N, width of the part in mm."""
     return [MOVE_OPENING.pack(opening), MOVE_SPEED.pack(speed), MOVE_FORCE.pack(force), MOVE_PART_WIDTH.pack(part_width)]
+
+
+def stroke_of(gripper_type):
+    """mm, fully open."""
+    return STROKE_IRIS if gripper_type == GripperType.IRIS else STROKE
 
 
 def home(gripper_type):

@@ -1,12 +1,20 @@
-"""Builds study.cpp with the real controller, runs it, prints the tables and draws contact.png. Takes some minutes.
+"""Builds study.cpp with the real controller, runs it for all three hands, prints the tables and draws contact.png. Takes some minutes.
 
-python study.py            needs the same C++ compiler as tools/run_tests.py; matplotlib for the picture
+python study.py            all tables. Needs the same C++ compiler as tools/run_tests.py, and matplotlib for the picture
+python study.py hours      only this one. Their names:
+    peak           the first touch on a hard part, for some forces and speeds. This one also draws the picture
+    peakPerSpeed   the number that the firmware takes to choose a gentle speed
+    stroke         one full stroke each way: time, speed of a finger and of the motor, current
+    hours          a part held for three hours, or the hand standing open: force, current, heat, warning
+    gains          other gains of the controller
+    robust         friction, play, delays and springs that are not as assumed
 Simulated. Nothing was measured.
 """
 import csv
 import io
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,6 +22,7 @@ sys.path.insert(0, str(HERE.parent / 'tools'))
 sys.dont_write_bytecode = True
 from run_tests import build  # noqa: E402
 
+BLOCKS = 'peak', 'peakPerSpeed', 'stroke', 'hours', 'gains', 'robust'
 INK, SOFT, GRID = '#191919', '#666666', '#e7e7e7'
 COLOURS = {25: '#86b6ef', 50: '#257de0', 100: '#0d366b'}         # one hue, light to dark = slow to fast
 
@@ -53,15 +62,20 @@ def draw(trace):
 
 
 if __name__ == '__main__':
+    wanted = sys.argv[1:] or BLOCKS
+    if set(wanted) - set(BLOCKS):
+        sys.exit(f'{__doc__}\nNo table has the name {", ".join(sorted(set(wanted) - set(BLOCKS)))}')
     program = build([HERE / 'study.cpp'], 'study')
     trace = program.parent / 'trace.csv'
-    text = subprocess.run([str(program), str(trace)], capture_output=True, text=True, check=True)
-    for block in text.stdout.split('#')[1:]:
-        title, _, body = block.partition('\n')
-        print(f'\n{title}')
-        table = list(csv.reader(io.StringIO(body)))
-        wide = [max(len(r[i]) for r in table) for i in range(len(table[0]))]
-        for r in table:
-            print('  '.join(c.ljust(n) for c, n in zip(r, wide)))
-    print(text.stderr)
-    draw(trace)
+    with ThreadPoolExecutor(3) as pool:
+        runs = pool.map(lambda name: subprocess.run([str(program), name, *([str(trace)] if name == 'peak' else [])], capture_output=True, text=True, check=True), wanted)
+        for name, run in zip(wanted, runs):
+            print(f'\n{name}')
+            table = list(csv.reader(io.StringIO(run.stdout.partition('\n')[2])))
+            wide = [max(len(r[i]) for r in table) for i in range(len(table[0]))]
+            for r in table:
+                print('  '.join(c.ljust(n) for c, n in zip(r, wide)).rstrip())
+            if run.stderr:
+                print(run.stderr)
+    if 'peak' in wanted:
+        draw(trace)

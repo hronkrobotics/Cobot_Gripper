@@ -10,7 +10,7 @@ from . import gripper_registers as reg
 from .gripper import Gripper, GripperError
 
 USB_VENDORS = (0x303A, 0x2886)      # Espressif and Seeed, the two ids a XIAO board shows
-HOMING = """The fingers move at once and for 13 to 19 s: gently closed, fully open, closed until the pads meet, open again.
+HOMING = """The fingers move at once and for 13 to 20 s: gently closed, fully open, closed until the pads meet, open again.
 Nothing and no hand may be between or near them."""
 
 
@@ -23,13 +23,13 @@ def find_port():
     found = [p.device for p in list_ports() if p.vid in USB_VENDORS]
     if len(found) == 1:
         return found[0]
-    raise SystemExit('Give the port with -p, for example -p COM5. "ports" lists them, "-p sim" simulates.')
+    raise SystemExit('Give the port with -p, for example -p COM5. "ports" lists them, "-p sim:rail" simulates.')
 
 
 def parser():
-    ap = argparse.ArgumentParser(prog='cobot-gripper', description='Talk to OLGA Rail or OLGA Link.')
+    ap = argparse.ArgumentParser(prog='cobot-gripper', description='Talk to OLGA Rail, OLGA Link or OLGA Iris.')
     ap.add_argument('-p', '--port', default=os.environ.get('COBOT_GRIPPER_PORT'),
-                    help='COM5, /dev/ttyUSB0, socket://127.0.0.1:5020, sim or sim:link. Default: $COBOT_GRIPPER_PORT, or the only XIAO board on USB')
+                    help='COM5, /dev/ttyUSB0, socket://127.0.0.1:5020, sim:rail, sim:link or sim:iris. Default: $COBOT_GRIPPER_PORT, or the only XIAO board on USB')
     ap.add_argument('--id', type=int, default=reg.SLAVE_ID, help=f'Modbus slave id ({reg.SLAVE_ID})')
     sub = ap.add_subparsers(dest='cmd', required=True, metavar='command')
 
@@ -37,13 +37,13 @@ def parser():
         return sub.add_parser(name, help=text, description=text)
     add('ports', 'list serial ports')
     p = add('home', 'once after the assembly: find both ends and store the type')
-    p.add_argument('type', choices=('rail', 'link'))
+    p.add_argument('type', choices=geometry.KINDS)
     p.add_argument('--yes', action='store_true', help='do not ask, for scripts')
     add('activate', 'after every power on. The fingers do not open')
     for name, text in (('open', 'open fully'), ('close', 'close until a part or the other pad stops the fingers'), ('move', 'move to an opening in mm')):
         p = add(name, text)
         if name == 'move':
-            p.add_argument('mm', type=float, help=f'0 closed to {reg.STROKE} open')
+            p.add_argument('mm', type=float, help='0 closed to 140 open, on iris 150')
         if name != 'open':
             p.add_argument('--width', type=float, default=0, metavar='MM', help='how wide the part is, if you know it. Saves time')
         p.add_argument('--speed', type=float, default=60, metavar='MM_S', help=f'of each finger, {reg.SPEED_MIN} to {reg.SPEED_MAX} (60)')
@@ -59,15 +59,15 @@ def parser():
     p.add_argument('name', nargs='?')
     p.add_argument('value', nargs='?', type=float)
     p = add('tips', 'where the fingertips are, and how far a robot must move while the fingers go from one opening to another')
-    p.add_argument('type', choices=('rail', 'link'))
+    p.add_argument('type', choices=geometry.KINDS)
     p.add_argument('start', nargs='?', type=float)
     p.add_argument('end', nargs='?', type=float)
     p = add('load', 'mass and center of mass for the settings of the robot, and the heaviest part on a CR3')
-    p.add_argument('type', choices=('rail', 'link'))
-    p.add_argument('--finger', choices=('62', '80', 'soft'), default='62')
+    p.add_argument('type', choices=geometry.KINDS)
+    p.add_argument('--finger', choices=('62', '80', 'soft'), help='of rail and link: 62 or 80 mm long, or soft (62). Iris has its own')
     p.add_argument('--part', type=float, default=0, metavar='KG')
     p = add('sim', 'run a simulated gripper on a TCP port')
-    p.add_argument('type', nargs='?', choices=('rail', 'link'), default='rail')
+    p.add_argument('type', nargs='?', choices=geometry.KINDS, default='rail')
     p.add_argument('--part', type=float, metavar='MM', help='width of a part between the pads')
     p.add_argument('--not-homed', action='store_true', help='like a new gripper')
     p.add_argument('--tcp', type=int, default=5020, metavar='PORT')
@@ -115,11 +115,18 @@ def do_sim(a):
 
 
 def do_tips(a):
+    full = geometry.drive(a.type).full
+    if a.start is not None and a.end is None:
+        raise ValueError('give two openings, from and to, or none for the whole table')
+    for mm in (a.start, a.end):
+        if mm is not None and not 0 <= mm <= full:
+            raise ValueError(f'OLGA {a.type.capitalize()} opens 0 to {full} mm, got {mm:g}')
     if a.end is None:
-        print('opening   robot flange to fingertip, mm, calculated, with 62 mm fingers')
-        for mm in range(0, reg.STROKE + 1, reg.TIP_STEP):
-            print(f'{mm:4d} mm   {geometry.tip_height(a.type, mm):.1f}')
-        print(geometry.tip_words(a.type))
+        round_ = a.type == 'iris'
+        print('opening   robot flange to fingertip, mm, calculated' + (', and the first finger, degrees from +X toward +Y' if round_ else ', with 62 mm fingers'))
+        for mm in range(0, full + 1, reg.TIP_STEP):
+            print(f'{mm:4d} mm   {geometry.tip_height(a.type, mm):.1f}' + (f'   {geometry.finger_angle(mm):.1f}' if round_ else ''))
+        print(geometry.tip_words(a.type) + (' The two other fingers stand 120 and 240 degrees further.' if round_ else ''))
         return 0
     move, deeper = geometry.tip_move(a.type, a.start, a.end), geometry.dip(a.type, a.start, a.end)
     print(f'{a.start:g} to {a.end:g} mm: ' + (f'move the robot {abs(move):.1f} mm {"toward" if move > 0 else "away from"} the table while the fingers move'
@@ -186,7 +193,7 @@ def do_activate(g, _):
 
 
 def do_open(g, a):
-    return _move(g, a, reg.STROKE)
+    return _move(g, a, reg.stroke_of(g.type))
 
 
 def do_close(g, a):
@@ -219,7 +226,7 @@ def do_park(g, a):
     stays = g.park(a.speed)
     print(g.status())
     print('parked. The motor is without force, and the hand stays open when the 24 V go away' if stays else
-          'OLGA Rail cannot park. It may wait here for ever, but WITHOUT THE 24 V ITS FINGERS CLOSE. Keep hands out when you switch off')
+          f'OLGA {g.type.name.capitalize()} cannot park. It may wait here for ever, but WITHOUT THE 24 V ITS FINGERS CLOSE. Keep hands out when you switch off')
 
 
 def do_off(g, _):
@@ -240,7 +247,7 @@ def do_status(g, a):
                 print(f'  {name.lower():20s} {"not known" if value is None else getattr(value, "name", None) or format(value, "g")} {reg.VALUES[name].unit}{words}')
         r = g.reserve()
         for name, value in (('heat_used', f'{r.heat} % of what the motor may take, calculated'),
-                            ('may_wait_up_to', 'not known' if r.wait_opening is None else f'{r.wait_opening:.0f} mm for ever' + (', or parked' if d['GRIPPER_TYPE'] == 2 else '')),
+                            ('may_wait_up_to', 'not known' if r.wait_opening is None else f'{r.wait_opening:.0f} mm for hours' + (', or parked' if d['GRIPPER_TYPE'] == reg.GripperType.LINK else '')),
                             ('possible_force', 'not known' if r.possible_force is None else f'{r.possible_force:.0f} N on each finger at this opening'),
                             ('brake_current', f'{r.brake_current:g} A')):
             print(f'  {name:20s} {value}')
@@ -265,6 +272,7 @@ def do_bench(g, a):
     from . import bench
     sheet = bench.run(g, a.sheet)
     print('saved', sheet)
+    warn(g)
     logs = sorted((sheet.parent / 'logs').glob(sheet.stem + '_[0-9]*.csv'))
     if logs:
         print('drawn', bench.plot(logs, Path(sheet.parent / 'logs' / (sheet.stem + '.png'))))

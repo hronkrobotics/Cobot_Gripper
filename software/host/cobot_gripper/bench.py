@@ -17,6 +17,12 @@ SIMULATED = 299                 # firmware version of the simulator
 LOG = {'opening_mm': 'OPENING', 'speed_mm_s': 'SPEED', 'motor_A': 'MOTOR_CURRENT', 'supply_V': 'SUPPLY', 'force_N': 'FORCE',
        'driver_C': 'DRIVER_TEMPERATURE', 'contact': 'gOBJ', 'fault': 'gFLT', 'stop_reason': 'STOP_REASON'}
 
+# Numbers of dev/tests/protocols for OLGA Rail, OLGA Link and OLGA Iris
+BLOCK = {'rail': 40, 'link': 40, 'iris': 50}            # mm, the block of the force tests. Three fingers need a round one
+TOUCH = {'rail': 20, 'link': 20, 'iris': 10}            # N of the first touch: if one finger alone meets the block, it gets the whole force of the motor
+LONG = {'rail': 50, 'link': 45, 'iris': 20}             # N in T17, 90 minutes. Never more than the rule for hours in software/registers/README.md
+CYCLE = {'rail': (100, 50), 'link': (100, 50), 'iris': (60, 20)}       # mm and N in T21. OLGA Iris never gives more than about 25 N on its block
+
 
 def record(g, start, seconds=60, stop=True):
     """Run start(g), then log until the fingers have stopped (stop=False: for the whole time). Returns (last status, rows)."""
@@ -85,7 +91,11 @@ class Bench:
     """One method for each test the gripper can help with. It gets a row and returns what goes into the sheet."""
 
     def __init__(self, g, ask=input):
-        self.g, self.ask, self.logs, self.fitted, self.started = g, ask, [], None, None
+        self.g, self.ask, self.logs, self.fitted, self.started, self.strokes = g, ask, [], None, None, 0
+
+    @property
+    def iris(self):
+        return self.g.type == reg.GripperType.IRIS
 
     def reading(self, text, standard=''):
         """Ask for a number. Enter = the standard value, or leave the cell empty."""
@@ -116,6 +126,31 @@ class Bench:
             raise GripperError('closed on nothing. Is the block between the pads?')
         return s
 
+    def free(self, width):
+        """Open just enough for the block."""
+        self.g.open(min(width + 10, reg.stroke_of(self.g.type)))
+
+    def touch(self, width):
+        """A block that is new between the fingers: first touch it gently, and somebody looks."""
+        if width == self.fitted:
+            return
+        look = 'Do all three fingers touch, and finger 1 the middle of the nose?' if self.iris else 'Do both pads touch the block?'
+        while True:
+            self.free(width)
+            self.grip(TOUCH[kind_of(self.g)])
+            if not self.ask(f'  {look} Enter = yes, n = no: ').strip().lower().startswith('n'):
+                break
+            self.free(width)
+            self.ask('  Put it right, hands off, then press Enter ')
+        self.fitted, self.logs = width, []                    # the course of this touch belongs to no row
+
+    def pause(self, seconds):
+        """Stand still. The gripper wants to hear something all the time."""
+        end = time.perf_counter() + seconds
+        while time.perf_counter() < end:
+            self.g.status()
+            time.sleep(1)
+
     @staticmethod
     def speed(percent):
         return max(float(percent) * reg.SPEED_MAX / 100, reg.SPEED_MIN)
@@ -123,38 +158,42 @@ class Bench:
     # ---- tests
     def T10(self, row):
         target = float(row['target_mm'])
-        self.g.move(min(target + 30, reg.STROKE) if row['way'] == 'closing' else max(target - 30, 0))
+        self.g.move(min(target + 30, reg.stroke_of(self.g.type)) if row['way'] == 'closing' else max(target - 30, 0))
         self.stroke(target)
-        return {'reading_mm': self.reading('opening between the pads, mm')}
+        # no caliper reaches the opening between three round fingers. analyse.py makes it out of the gap between two of them
+        return {'reading_mm': self.reading('gap between fingers 1 and 2, inner jaws of the caliper, mm' if self.iris else 'opening between the pads, mm')}
 
     def T11(self, row):
-        force = float(row['command_N'])
+        force, width = float(row['command_N']), float(row['opening_mm'])
         if force > reg.FORCE_MAX:
             return {'note': f'left out, the gripper takes {reg.FORCE_MAX} N at most'}
-        self.g.open(float(row['opening_mm']) + 10)
+        self.touch(width)
+        self.free(width)
         if row['way'] == 'from above':
             self.grip(min(force + 20, reg.FORCE_MAX))
         self.grip(force)
         time.sleep(3)
         says = self.g.details()['FORCE']
         out = {'scale_g': self.reading('scale, g'), 'gripper_says_N': f'{says:g}'}
-        self.g.open()
+        self.free(width)                                      # not further, there the motor may rest
         return out
 
     def T12(self, row):
-        if row['opening_mm'] != self.fitted:
-            self.g.open()
-            self.ask(f'  Make the block {row["opening_mm"]} mm wide (spacer), hands off, then press Enter ')
-            self.fitted = row['opening_mm']
-        self.g.open(min(float(row['opening_mm']) + 10, reg.STROKE))
+        width = float(row['opening_mm'])
+        if width != self.fitted:
+            self.g.open(100 if self.iris else None)           # wide enough for its blocks. Its fingers snap shut if the motor driver stops
+            self.ask(f'  Make the block {width:g} mm wide ({"round half" if self.iris else "spacer"}), hands off, then press Enter ')
+            self.touch(width)
+        self.free(width)
         self.grip(float(row['command_N']))
         time.sleep(3)
         out = {'scale_g': self.reading('scale, g')}
-        self.g.open()
+        self.free(width)
         return out
 
     def T13(self, row):
-        start, end = (0, reg.STROKE) if row['way'] == 'opening' else (reg.STROKE, 0)
+        full = reg.stroke_of(self.g.type)
+        start, end = (0, full) if row['way'] == 'opening' else (full, 0)
         self.g.move(start)
         own = round(stop_time(self.stroke(end, speed=self.speed(row['speed_pct']), force=50)), 2)
         seconds = self.reading('time from the video, s. Enter = the time of the gripper', own)
@@ -162,19 +201,20 @@ class Bench:
                 'note': 'time from the log' if float(seconds or own) == own else ''}
 
     def T14(self, row):
+        self.touch(BLOCK[kind_of(self.g)])
         self.g.open(100)
         # a wrong width of 1 mm switches the gentle speed off, or the gripper would never hit the block that fast
         self.grip(float(row['command_N']), float(row['speed_mm_s']), width=1)
         out = {'peak_N': self.reading('highest force in the first second, N'), 'settled_N': self.reading('force after 3 s, N')}
-        self.g.open(100)
+        self.free(self.fitted)
         return out
 
     def T17(self, row):
         if self.started is None:
             if float(row['time_min']):
                 raise GripperError('this test cannot go on after a break, the motor has cooled down. Start with a fresh sheet')
-            self.g.open(50)
-            self.grip(50)
+            self.touch(BLOCK[kind_of(self.g)])
+            self.grip(LONG[kind_of(self.g)])
             self.started = time.perf_counter()
         left = self.started + 60 * float(row['time_min']) - time.perf_counter()
         while left > 0:                                       # one line each second is enough
@@ -189,6 +229,11 @@ class Bench:
     def T18(self, row):
         start, end = (5, 135) if row['way'] == 'opening' else (135, 5)
         false = 0
+        if self.strokes and not self.iris:                    # the motor cools down between two rows
+            self.g.move(60, wait=False)
+            self.g.wait()
+            self.pause(120)
+        self.strokes += int(row['strokes'])
         for _ in range(int(row['strokes'])):
             self.g.move(start, wait=False)
             self.g.wait()                                     # a false stop on the way back is not counted, but it does not end the test
@@ -227,6 +272,11 @@ def run(g, path, ask=input):
         if bench.logs:
             save_log(sheet.path.parent / 'logs' / f'{sheet.path.stem}_{int(row["run"]):03d}.csv', bench.logs, simulated,
                      f'{setting}={row[setting]}')
+    if todo and (bench.fitted or g.is_holding()):             # nobody knows how long the hand will stand there now
+        print('The block is still between the fingers. Do not leave the hand like this: take the block away, then type: cobot-gripper park')
+    elif todo:
+        print('the hand goes to where it may wait. Hands off')
+        g.park()
     return sheet.path
 
 
@@ -237,9 +287,15 @@ def _blank(sheet):
     return [c for c in [*filled[sheet.test], 'note'] if c in sheet.columns]
 
 
-def cycle(g, count, wide=100, force=50, say=1000):
+def kind_of(g):
+    """'rail', 'link' or 'iris'"""
+    return reg.GripperType(g.type).name.lower()
+
+
+def cycle(g, count, wide=None, force=None, say=1000):
     """Wear test T21: open and close on a block again and again. Stops as soon as it closes on nothing. Returns the cycles done."""
     g.activate()
+    wide, force = wide or CYCLE[kind_of(g)][0], force or CYCLE[kind_of(g)][1]
     for n in range(1, count + 1):
         g.open(wide)
         if not g.close(force=force).holding:
@@ -263,7 +319,10 @@ def read_log(path):
 
 def plot(files, out):
     """Opening, speed and motor current over the time, one line for each log. Needs matplotlib. Returns the path of the picture."""
-    import matplotlib
+    try:
+        import matplotlib
+    except ImportError:
+        raise GripperError('pictures need matplotlib. In the main folder: pip install "software/host[plot]"') from None
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     logs = [read_log(f) for f in files]

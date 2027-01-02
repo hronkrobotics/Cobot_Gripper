@@ -24,8 +24,8 @@ constexpr const char* TROUBLE[] = {"CAN gone 50 ms", "CAN gone 500 ms", "CAN gon
 bool holds(int phase) { return phase == PRESSES || phase == GRIPS || phase == GRIPS_WIDE || phase == TOOK_OVER; }
 bool homes(int phase) { return phase >= HOME_SHUT && phase <= HOME_BACK; }
 
-void bring(Rig& r, bool link, int phase) {
-  const uint16_t type = link ? 2 : 1;
+void bring(Rig& r, int link, int phase) {
+  const uint16_t type = link + 1;
   if (phase == NEVER_ON) return r.run(100);
   if (homes(phase)) {
     r.run(100);
@@ -33,19 +33,22 @@ void bring(Rig& r, bool link, int phase) {
     const auto until = [&r](double low, double high) { for (int i = 0; i < 25000 && (r.m.opening() < low || r.m.opening() > high); i++) r.busy(1); };
     r.busy(200);
     if (phase >= HOME_OPENS) until(60, 200);
-    if (phase >= HOME_STOP) { until(139.6, 200); r.busy(100); }
+    if (phase >= HOME_STOP) { until(r.m.g().gearing.maxOpening() - 0.4, 200); r.busy(100); }
     if (phase >= HOME_CLOSES) until(-9, 90);
-    if (phase >= HOME_BACK) { until(-9, 0.5); until(40, 200); }
+    if (phase >= HOME_BACK) { until(-9, r.m.g().meetAt + 0.5); until(40, 200); }
     CHECK_EQ(r.state(), 3);
     return;
   }
   CHECK(r.home(type));
-  if (holds(phase)) r.m.w.part = phase == GRIPS_WIDE ? 130 : 60;
-  if (phase == GRIPS_WIDE) { r.move(140, 100, 30); r.wait(); }
+  if (holds(phase)) r.put(phase == GRIPS_WIDE ? 130 : 60);
   switch (phase) {
     case OFF: r.write(1000, {0}); r.busy(300); break;
     case STARTING: r.write(1000, {0}); r.busy(100); r.write(1000, {256}); r.busy(30); break;
-    case CLOSES: r.move(0, 40, 30); r.busy(500); break;
+    case CLOSES:
+      if (link == 2) { r.move(100, 100, 30); r.wait(); }               // it stands almost closed after its homing
+      r.move(0, 40, 30);
+      r.busy(500);
+      break;
     case OPENS: case RELEASES:
       r.move(0, 100, 30);
       r.wait();
@@ -98,7 +101,7 @@ Seen happen(Rig& r, int trouble) {
 }  // namespace
 
 TEST(trouble_in_every_state_never_moves_or_squeezes) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (int phase = 0; phase < PHASES; phase++)
       for (int trouble = 0; trouble < TROUBLES; trouble++) {
         Rig r(worldOf(link));
@@ -109,12 +112,13 @@ TEST(trouble_in_every_state_never_moves_or_squeezes) {
         s = {std::max(s.force, after.force), std::max(s.closing, after.closing), std::max(s.widest, after.widest)};
         // Without a motor that hears the board, the springs do what they want
         const bool limp = trouble == CAN_3000 || trouble == MOTOR_RESTARTS || trouble == BOARD_RESTARTS || trouble == POWER_CUT || trouble == DEAF;
-        const bool opens = homes(phase) || phase == OPENS || phase == RELEASES, parked = link && phase == WIDE_OPEN;
+        const bool opens = homes(phase) || phase == OPENS || phase == RELEASES, parked = link == 1 && phase == WIDE_OPEN;
+        const double springs = link == 2 ? 5 : 20;                                             // N that they still hold a part with
         bool good = true;
         if (trouble == BOARD_RESTARTS || trouble == POWER_CUT) good = good && r.m.sent == 0;
         // A motor with a fault pushes nothing for some ms, and the springs give the fingers a start
         if (!limp) good = good && s.force < (holds(phase) ? 66 : 48) && s.closing < (trouble == MOTOR_FAULT ? 110 : 80);
-        if (holds(phase)) good = good && r.m.padForce > 20;                                    // the part is still there
+        if (holds(phase)) good = good && r.m.padForce > springs;                                // the part is still there
         else if (!opens) good = good && s.widest < at + 3;
         if (parked) good = good && s.closing < 1 && r.m.opening() > 139.9;                     // whatever happens, it stays open
         // Activating again takes over what is there and starts nothing
@@ -122,25 +126,25 @@ TEST(trouble_in_every_state_never_moves_or_squeezes) {
           const double before = r.m.opening();
           r.write(1000, {0});
           r.write(1000, {256});
-          const Seen again = watch(r, 9000);
+          const Seen again = watch(r, link == 2 ? 15000 : 9000);                               // its springs need 11 s from fully open
           good = good && again.closing < 50 && again.widest < before + (holds(phase) ? 3.5 : 2) && again.force < 66;
           good = good && (r.state() == 2 || r.detail() == static_cast<int>(regs::Detail::NOT_HOMED));
-          if (holds(phase)) good = good && r.m.padForce > 20 && r.bits(regs::HOLDING);
+          if (holds(phase)) good = good && r.m.padForce > springs && r.bits(regs::HOLDING);
           if (parked) good = good && r.m.opening() > 139.9 && r.bits(regs::PARKED);
         }
         CHECK(good);
         if (!good) note("%s, %s, %s: %.0f N, closing %.0f mm/s, from %.1f to %.1f mm, now %.1f mm, state %d, fault %d, detail %d",
-                        link ? "link" : "rail", PHASE[phase], TROUBLE[trouble], s.force, s.closing, at, s.widest, r.m.opening(), r.state(), r.fault(), r.detail());
+                        link == 2 ? "iris" : link ? "link" : "rail", PHASE[phase], TROUBLE[trouble], s.force, s.closing, at, s.widest, r.m.opening(), r.state(), r.fault(), r.detail());
       }
   note("%d cases for each gripper", PHASES * TROUBLES);
 }
 
 // The fingers turn around for a moment when the robot writes 0 and 256 while they open. That is not standing still.
 TEST(activation_and_homing_wait_for_moving_fingers) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (int wait = 0; wait < 100; wait += 7) {
       Rig r(worldOf(link));
-      CHECK(r.home(link ? 2 : 1));
+      CHECK(r.home(link + 1));
       r.move(0, 100, 30);
       r.wait();
       r.move(140, 60, 30);
@@ -150,21 +154,23 @@ TEST(activation_and_homing_wait_for_moving_fingers) {
       r.write(1000, {256});
       CHECK(watch(r, 9000).closing < 40);      // 165 mm/s before this was fixed
       CHECK_EQ(r.state(), 2);
-      CHECK(!r.bits(regs::HOLDING) && r.m.opening() < 1);
+      CHECK(!r.bits(regs::HOLDING) && r.m.opening() < r.m.g().meetAt + 1);
       r.move(140, 100, 30);
       r.wait();
       r.write(1000, {0});
       r.busy(20 * wait);
-      CHECK_EQ(r.write(1200, {4663, static_cast<uint16_t>(link ? 2 : 1)}), 0);
+      CHECK_EQ(r.write(1200, {4663, static_cast<uint16_t>(link + 1)}), 0);
       CHECK(watch(r, 2000).closing < 70);      // 243 mm/s before. Now 63 for some ms, until the brake has caught the fingers
     }
 }
 
 TEST(a_short_gap_on_the_can_bus_is_no_part) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (int gap : {30, 100, 170}) {
       Rig r(worldOf(link));
-      CHECK(r.home(link ? 2 : 1));
+      CHECK(r.home(link + 1));
+      r.move(100, 100, 30);
+      r.wait();
       r.move(0, 60, 40);
       r.busy(300);
       r.m.canUp = false;
@@ -178,11 +184,11 @@ TEST(a_short_gap_on_the_can_bus_is_no_part) {
 
 // Two ways in which the motor could run away with its full 2.6 N m, although we never ask for that much.
 TEST(motor_angle_that_does_not_fit_into_a_frame) {
-  for (bool link : {false, true})
-    for (double zero : {-14.0, 8.0, 14.0, 30.0}) {             // turned by hand by some turns since power on
-      Rig r(worldOf(link));
-      r.m.losePlace(zero);
-      CHECK(!r.home(link ? 2 : 1));
+  for (int link : {0, 1, 2})
+    for (double zero : {-13.3, 8.7, 14.7, 30.7}) {             // turned by hand by some turns since power on. Plus = the way in which it opens
+      const sim::World w = worldOf(link);
+      Rig r(w, 1, zero * w.gripper->direction);
+      CHECK(!r.home(link + 1));
       CHECK_EQ(r.detail(), static_cast<int>(regs::Detail::POSITION_RANGE));
       CHECK(watch(r, 1000).force < 48);
       CHECK_EQ(r.get(2014), 0);
@@ -190,11 +196,11 @@ TEST(motor_angle_that_does_not_fit_into_a_frame) {
 }
 
 TEST(motor_that_loses_its_place_is_braked) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (bool moving : {false, true})
       for (double jump : {-6.28, -1.0, -0.2, 0.2, 1.0, 6.28}) {
         Rig r(worldOf(link));
-        CHECK(r.home(link ? 2 : 1));
+        CHECK(r.home(link + 1));
         r.move(140, 100, 30);
         r.wait();
         if (moving) { r.move(0, 60, 30); r.busy(300); }
@@ -209,13 +215,13 @@ TEST(motor_that_loses_its_place_is_braked) {
 }
 
 TEST(standing_fingers_that_are_pushed_away_do_not_jump_back) {
-  for (bool link : {false, true})
+  for (int link : {0, 1, 2})
     for (double hand : {-50.0, 50.0}) {
       Rig r(worldOf(link));
-      CHECK(r.home(link ? 2 : 1));
+      CHECK(r.home(link + 1));
       r.move(70, 100, 30);
       r.wait();
-      r.m.hand = hand;
+      r.m.hand = link < 2 ? hand : hand < 0 ? -25 : 40;
       for (int i = 0; i < 3000 && std::fabs(r.m.opening() - 70) < 30; i++) r.busy(1);
       const double at = r.m.opening();
       CHECK(std::fabs(at - 70) > 29);

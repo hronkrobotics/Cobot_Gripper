@@ -1,17 +1,17 @@
-# OLGA Rail or OLGA Link on a Universal Robots e-Series arm, over the RS485 pins of the tool connector.
+# OLGA Rail, OLGA Link or OLGA Iris on a Universal Robots e-Series arm, over the RS485 pins of the tool connector.
 #
 # Needs the free "RS485" URCap from Universal Robots, which forwards the tool RS485 to TCP port 54321.
 # In PolyScope: BeforeStart > Script > File > this file, then gripper_connect() and gripper_activate().
-# Home the gripper on a PC before, once after the assembly: cobot-gripper home rail (or link)
+# Home the gripper on a PC before, once after the assembly: cobot-gripper home rail (or link, or iris)
 #
 #   gripper_connect()                        24 V on, 115200 baud, open the link
 #   gripper_activate()                       once after power on. Does not open, a held part stays held
-#   gripper_move(mm, speed, force, width)    opening 0 to 140 mm, 10 to 125 mm/s and 5 to 100 N for each finger
+#   gripper_move(mm, speed, force, width)    opening 0 to 140 mm (OLGA Iris 150), 10 to 125 mm/s and 5 to 100 N for each finger
 #   gripper_open(mm)                         all values in brackets can be left out
 #   gripper_close(width, force, speed)       width = how wide the part is, 0 = not known. Saves time
 #   gripper_is_holding()                     True while a part is held
 #   gripper_is_limited()                     True while it grips weaker than asked: opening, heat or supply allow no more
-#   gripper_is_held_too_long()               True after half an hour with more force than plastic and motor take for hours. Hold with 60 N
+#   gripper_is_held_too_long()               True after half an hour with more force than plastic and motor take for hours. Hold with less, see the README
 #   gripper_heat()                           heat of the motor in %. From 85 a warning, above 90 a strong grip slowly gets weaker
 #   gripper_possible_force()                 N on each finger that this opening and the heat allow now
 #   gripper_park()                           empty hand to where it may wait for ever. True = it also stays open without power
@@ -39,7 +39,8 @@ global gripper_detail_register = 2006
 global gripper_flags_register = 2007
 global gripper_type_register = 2014
 global gripper_reserve_register = 2100
-global gripper_wait_mm = 90.0     # mm, Rail may wait for ever up to here. Link waits parked at 140
+global gripper_strokes = [0, 140, 140, 150]     # mm, fully open, by the type: 0 not homed, 1 Rail, 2 Link, 3 Iris
+global gripper_waits = [0, 90, 140, 12]     # mm, an empty hand may wait up to here. Link is parked there
 global gripper_tips = [0.0, 0.9, 1.5, 1.7, 1.6, 1.2, 0.5, -0.5, -2.0, -3.7, -5.9, -8.6, -11.7, -15.4, -19.7]     # Link, mm, every 10 mm of opening. Below 0 = nearer to the robot
 # end of numbers
 
@@ -210,7 +211,7 @@ def gripper_help(fault):
     gripper_brake_fault()
   end
   if r[5] == 5:
-    gripper_fail("The gripper is not homed. Home it on a PC: cobot-gripper home rail (or link)")
+    gripper_fail("The gripper is not homed. Home it on a PC: cobot-gripper home rail (or link, or iris)")
   end
   if r[5] == 1:
     gripper_fail("No messages from the motor. Check its plug and the 24 V, then call gripper_activate().")
@@ -254,13 +255,21 @@ def gripper_activate():
   end
 end
 
+def gripper_type():
+  # 1 OLGA Rail, 2 OLGA Link, 3 OLGA Iris, 0 not homed
+  local r = gripper_read(gripper_type_register, 1)
+  return r[5]
+end
+
 def gripper_move(mm, speed=60, force=30, width=0):
-  if mm < 0 or mm > 140 or speed < 10 or speed > 125 or force < 5 or force > 100 or width < 0 or width > 140:
-    gripper_fail("Allowed are 0 to 140 mm, 10 to 125 mm/s and 5 to 100 N.")
-  end
+  # mm: opening. OLGA Iris: diameter of a round part between its three fingers
   local s = gripper_status()
   if s[0] != 3:
     gripper_help(s[3])
+  end
+  local most = gripper_strokes[gripper_type()]
+  if mm < 0 or mm > most or speed < 10 or speed > 125 or force < 5 or force > 100 or width < 0 or width > most:
+    gripper_fail("Allowed are 0 to " + to_str(most) + " mm, 10 to 125 mm/s and 5 to 100 N.")
   end
   local m = floor(mm * 10 + 0.5)
   local v = floor(speed + 0.5)
@@ -283,8 +292,13 @@ def gripper_move(mm, speed=60, force=30, width=0):
   end
 end
 
-def gripper_open(mm=140):
-  gripper_move(mm, 100, 30, 0)
+def gripper_open(mm=-1):
+  # without a number: all the way
+  if mm == -1:
+    gripper_move(gripper_strokes[gripper_type()], 100, 30, 0)
+  else:
+    gripper_move(mm, 100, 30, 0)
+  end
 end
 
 def gripper_close(width=0, force=30, speed=60):
@@ -338,7 +352,7 @@ def gripper_park():
   end
   local i = 0
   if gripper_is_link():
-    gripper_move(140, 100, 30, 0)
+    gripper_open()
     while i < 40:
       if gripper_flag(16):
         return True
@@ -348,10 +362,11 @@ def gripper_park():
     end
     gripper_fail("Fully open, but it does not stay parked. Without power the fingers close. Look for dirt or wear at the cam.")
   end
-  # OLGA Rail cannot park, without power its fingers close
+  # OLGA Rail and OLGA Iris cannot park, without power their fingers close
   local s = gripper_status()
-  if s[4] > gripper_wait_mm:
-    gripper_move(gripper_wait_mm, 100, 30, 0)
+  local wait = gripper_waits[gripper_type()]
+  if s[4] > wait:
+    gripper_move(wait, 100, 30, 0)
   end
   return False
 end
@@ -365,12 +380,11 @@ def gripper_mm():
 end
 
 def gripper_is_link():
-  local r = gripper_read(gripper_type_register, 1)
-  return r[5] == 2
+  return gripper_type() == 2
 end
 
 def gripper_tip(mm):
-  # link gripper: how much farther from the robot the tips are than when closed
+  # OLGA Link: how much farther from the robot the tips are than when closed
   local x = mm / 10.0
   if x < 0:
     x = 0
@@ -386,7 +400,7 @@ def gripper_tip(mm):
 end
 
 def gripper_tip_move(from_mm, to_mm):
-  # above 0 = toward the part, below 0 = back. Always 0 for the rail gripper
+  # above 0 = toward the part, below 0 = back. Always 0 for OLGA Rail and OLGA Iris
   if gripper_is_link():
     return gripper_tip(from_mm) - gripper_tip(to_mm)
   end

@@ -39,7 +39,7 @@ TEST(crc_check_value) {
   CHECK_EQ(crc16(digits, 9), 0x4B37);
 }
 
-// Requests and replies published for the common 2F grippers.
+// Requests and replies published for common two-finger grippers with Modbus RTU.
 TEST(published_frames) {
   Fixed b;
   const auto status = [&b](uint16_t r0, uint16_t r1, uint16_t r2) {

@@ -1,4 +1,4 @@
-"""PC side of OLGA Rail and OLGA Link. Start with Gripper('COM5') or Gripper('sim')."""
+"""PC side of OLGA Rail, OLGA Link and OLGA Iris. Start with Gripper('COM5') or Gripper('sim:rail')."""
 from .gripper import BrakeBroken, Gripper, GripperError, Reserve, Status
 from .gripper_registers import GripperType
 from .modbus import PATIENCE, BoardSilent, ModbusError, RtuBus

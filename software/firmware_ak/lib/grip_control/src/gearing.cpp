@@ -50,7 +50,7 @@ float Gearing::strongestPull() const {
 }
 
 bool Gearing::good() const {
-  if (count_ < 2 || !(efficiency_ > 0.0f && efficiency_ <= 1.0f) || !(maxAngle() - rows_[0].angle < 5.93f)) return false;           // 340 deg
+  if (count_ < 2 || !(pairs_ >= 1.0f && pairs_ <= 1.5f) || !(efficiency_ > 0.0f && efficiency_ <= 1.0f) || !(maxAngle() - rows_[0].angle < 5.93f)) return false;           // 340 deg
   for (int i = 0; i < count_; i++) {
     if (!(rows_[i].spring >= 0.0f) || !(rows_[i].slope > 0.0f || (i == count_ - 1 && rows_[i].slope >= 0.0f))) return false;       // flat only at the end
     if (i > 0 && !(rows_[i].angle > rows_[i - 1].angle && rows_[i].opening > rows_[i - 1].opening)) return false;
