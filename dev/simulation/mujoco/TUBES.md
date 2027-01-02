@@ -43,12 +43,173 @@ python tubes.py table
 python tubes_report.py
 ```
 
-The first three take a few minutes each with 4 processes, `table` about half an hour. `--quick` does a few runs into `results_quick/`. `tubes_report.py` writes the tables below and draws the pictures.
+With 4 processes `off` takes about 14 minutes, `pull` and `room` a few minutes and `table` about 45 minutes. `--quick` does a few runs into `results_quick/`. `tubes_report.py` writes the tables below. The charts are on the page about [round parts](../../../docs/results/round_parts.md).
+
+We ran `table` twice with the same tables, because the first version of the program did not save where each tube stood. Every other number came out the same.
 
 ## Results
 
 <!-- results: written by tubes_report.py -->
 
-No runs yet.
+### Test 4, the robot
+
+Every line: 30 tables with six tubes each. In brackets the 95 % interval. 100 to 100 only says that none of the 30 tables went wrong. Up to about one table in ten could still go wrong.
+
+| Between the tubes | Hand | On the mark, 3 mm or less | On the mark, further off | Left on the table | Fallen | Share of 3 mm or less | Beside the mark, median | Time for six tubes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 10 mm | OLGA Link | **98** | 73 | 9 | 0 | 54 % (47 to 62) | 2.7 mm | 46 s |
+| 10 mm | OLGA Rail | **99** | 72 | 9 | 0 | 55 % (47 to 62) | 2.7 mm | 44 s |
+| 10 mm | OLGA Iris | **27** | 0 | 152 | 1 | 15 % (9 to 21) | 0.1 mm | no table done |
+| 15 mm | OLGA Link | **105** | 75 | 0 | 0 | 58 % (50 to 66) | 2.7 mm | 46 s |
+| 15 mm | OLGA Rail | **106** | 74 | 0 | 0 | 59 % (51 to 67) | 2.7 mm | 43 s |
+| 15 mm | OLGA Iris | **112** | 0 | 67 | 1 | 62 % (48 to 76) | 0.1 mm | 43 s |
+| 25 mm | OLGA Link | **111** | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 45 s |
+| 25 mm | OLGA Rail | **111** | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 43 s |
+| 25 mm | OLGA Iris | **180** | 0 | 0 | 0 | 100 % (100 to 100) | 0.1 mm | 43 s |
+| 35 mm | OLGA Link | **98** | 82 | 0 | 0 | 54 % (49 to 60) | 2.8 mm | 44 s |
+| 35 mm | OLGA Rail | **98** | 82 | 0 | 0 | 54 % (49 to 60) | 2.8 mm | 42 s |
+| 35 mm | OLGA Iris | **178** | 0 | 2 | 0 | 99 % (97 to 100) | 0.1 mm | 43 s |
+
+The same tables compared one by one. If the interval leaves out 0, we call the difference clear.
+
+| Between the tubes | Compared | Difference in the share of 3 mm or less | Clear? |
+| --- | --- | --- | --- |
+| 10 mm | OLGA Iris against OLGA Link | -39 points (-49 to -30) | yes |
+| 10 mm | OLGA Iris against OLGA Rail | -40 points (-49 to -31) | yes |
+| 10 mm | OLGA Rail against OLGA Link | +1 points (+0 to +2) | no |
+| 15 mm | OLGA Iris against OLGA Link | +4 points (-11 to +18) | no |
+| 15 mm | OLGA Iris against OLGA Rail | +3 points (-12 to +18) | no |
+| 15 mm | OLGA Rail against OLGA Link | +1 points (+0 to +2) | no |
+| 25 mm | OLGA Iris against OLGA Link | +38 points (+31 to +46) | yes |
+| 25 mm | OLGA Iris against OLGA Rail | +38 points (+31 to +46) | yes |
+| 25 mm | OLGA Rail against OLGA Link | +0 points (+0 to +0) | no |
+| 35 mm | OLGA Iris against OLGA Link | +44 points (+39 to +49) | yes |
+| 35 mm | OLGA Iris against OLGA Rail | +44 points (+39 to +49) | yes |
+| 35 mm | OLGA Rail against OLGA Link | +0 points (+0 to +0) | no |
+
+The controls.
+
+| Control | Hand | On the mark, 3 mm or less | On the mark, further off | Left on the table | Fallen | Share of 3 mm or less | Beside the mark, median | Time for six tubes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Friction 0.2, 25 mm between the tubes | OLGA Link | **111** | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 46 s |
+| Friction 0.2, 25 mm between the tubes | OLGA Rail | **111** | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 43 s |
+| Friction 0.2, 25 mm between the tubes | OLGA Iris | **180** | 0 | 0 | 0 | 100 % (100 to 100) | 0.2 mm | 42 s |
+| Friction 0.6, 25 mm between the tubes | OLGA Link | **111** | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 45 s |
+| Friction 0.6, 25 mm between the tubes | OLGA Rail | **111** | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 43 s |
+| Friction 0.6, 25 mm between the tubes | OLGA Iris | **150** | 0 | 30 | 0 | 83 % (77 to 89) | 0.7 mm | 48 s |
+| Every tube gripped twice, 35 mm between the tubes | OLGA Link | **174** | 6 | 0 | 0 | 97 % (93 to 99) | 0.2 mm | 69 s |
+| Every tube gripped twice, 35 mm between the tubes | OLGA Rail | **174** | 6 | 0 | 0 | 97 % (93 to 99) | 0.2 mm | 65 s |
+| Every tube gripped twice, 35 mm between the tubes | OLGA Iris | **178** | 0 | 2 | 0 | 99 % (97 to 100) | 0.1 mm | 66 s |
+| The camera is right, 25 mm between the tubes | OLGA Link | **180** | 0 | 0 | 0 | 100 % (100 to 100) | 0.2 mm | 46 s |
+| The camera is right, 25 mm between the tubes | OLGA Rail | **180** | 0 | 0 | 0 | 100 % (100 to 100) | 0.2 mm | 42 s |
+| The camera is right, 25 mm between the tubes | OLGA Iris | **180** | 0 | 0 | 0 | 100 % (100 to 100) | 0.1 mm | 43 s |
+
+### Test 1, off the middle
+
+Friction 0.4. Beside the middle of the hand after the grip, mean and worst of 24 directions, in mm.
+
+| Hand | Grips | Tube | Was 4 mm off | Was 8 mm off | Was 12 mm off | 1 mm or less from every side, up to |
+| --- | --- | --- | --- | --- | --- | --- |
+| OLGA Link | one | 20 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Link | one | 40 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Link | one | 60 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Link | one | 80 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Link | one | 100 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Link | two | 20 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 12 mm |
+| OLGA Link | two | 40 mm | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.0 | 12 mm |
+| OLGA Link | two | 60 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 12 mm |
+| OLGA Link | two | 80 mm | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
+| OLGA Link | two | 100 mm | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
+| OLGA Rail | one | 20 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Rail | one | 40 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Rail | one | 60 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Rail | one | 80 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Rail | one | 100 mm | 2.5 / 4.0 | 5.1 / 8.0 | 7.6 / 12.0 | 0 mm |
+| OLGA Rail | two | 20 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 12 mm |
+| OLGA Rail | two | 40 mm | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
+| OLGA Rail | two | 60 mm | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
+| OLGA Rail | two | 80 mm | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
+| OLGA Rail | two | 100 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 12 mm |
+| OLGA Iris | one | 20 mm | 0.5 / 3.6 | 3.6 / 7.7 | 6.4 / 11.8 | 2 mm |
+| OLGA Iris | one | 40 mm | 0.0 / 0.1 | 3.2 / 7.3 | 5.9 / 11.3 | 4 mm |
+| OLGA Iris | one | 60 mm | 0.0 / 0.1 | 0.0 / 0.1 | 5.0 / 11.7 | 8 mm |
+| OLGA Iris | one | 80 mm | 0.0 / 0.1 | 0.0 / 0.1 | 4.0 / 11.3 | 10 mm |
+| OLGA Iris | one | 100 mm | 0.1 / 0.1 | 0.1 / 0.2 | 3.2 / 22.4 | 10 mm |
+| OLGA Iris | two | 20 mm | 0.0 / 0.0 | 0.1 / 1.6 | 1.0 / 3.2 | 6 mm |
+| OLGA Iris | two | 40 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 12 mm |
+| OLGA Iris | two | 60 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 12 mm |
+| OLGA Iris | two | 80 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 12 mm |
+| OLGA Iris | two | 100 mm | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
+
+How far off the tube may stand so that one grip still centres it to 1 mm or less from every side.
+
+| Hand | Tube | Friction 0.2 | Friction 0.3 | Friction 0.4 | Friction 0.6 |
+| --- | --- | --- | --- | --- | --- |
+| OLGA Link | 20 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Link | 40 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Link | 60 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Link | 80 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Link | 100 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Rail | 20 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Rail | 40 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Rail | 60 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Rail | 80 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Rail | 100 mm | 0 mm | 0 mm | 0 mm | 0 mm |
+| OLGA Iris | 20 mm | 6 mm | 4 mm | 2 mm | 0 mm |
+| OLGA Iris | 40 mm | 10 mm | 8 mm | 4 mm | 0 mm |
+| OLGA Iris | 60 mm | 12 mm | 10 mm | 8 mm | 0 mm |
+| OLGA Iris | 80 mm | 12 mm | 12 mm | 10 mm | 0 mm |
+| OLGA Iris | 100 mm | 12 mm | 12 mm | 10 mm | 2 mm |
+
+### Test 2, pull
+
+Friction 0.4. Force at which the tube slips, in the weakest and in the strongest direction.
+
+| Hand | Tube | Middle, weakest | Middle, strongest | Lower end, weakest | Lower end, strongest |
+| --- | --- | --- | --- | --- | --- |
+| OLGA Link | 20 mm | **26 N** | 70 N | **6 N** | 25 N |
+| OLGA Link | 40 mm | **22 N** | 62 N | **5 N** | 28 N |
+| OLGA Link | 60 mm | **19 N** | 64 N | **4 N** | 28 N |
+| OLGA Link | 80 mm | **16 N** | 64 N | **4 N** | 30 N |
+| OLGA Link | 100 mm | **14 N** | 67 N | **3 N** | 32 N |
+| OLGA Rail | 20 mm | **28 N** | 76 N | **7 N** | 27 N |
+| OLGA Rail | 40 mm | **26 N** | 76 N | **6 N** | 30 N |
+| OLGA Rail | 60 mm | **24 N** | 63 N | **6 N** | 31 N |
+| OLGA Rail | 80 mm | **26 N** | 64 N | **6 N** | 33 N |
+| OLGA Rail | 100 mm | **26 N** | 63 N | **6 N** | 34 N |
+| OLGA Iris | 20 mm | **53 N** | 67 N | **20 N** | 22 N |
+| OLGA Iris | 40 mm | **54 N** | 66 N | **22 N** | 24 N |
+| OLGA Iris | 60 mm | **54 N** | 68 N | **24 N** | 26 N |
+| OLGA Iris | 80 mm | **55 N** | 68 N | **26 N** | 28 N |
+| OLGA Iris | 100 mm | **56 N** | 69 N | **27 N** | 30 N |
+
+The 40 mm tube with other friction, weakest direction, at the middle of the grip and at the lower end.
+
+| Hand | Friction 0.2 | Friction 0.3 | Friction 0.4 | Friction 0.6 |
+| --- | --- | --- | --- | --- |
+| OLGA Link | 11 N / 2 N | 16 N / 4 N | 22 N / 5 N | 28 N / 7 N |
+| OLGA Rail | 13 N / 3 N | 20 N / 4 N | 26 N / 6 N | 37 N / 9 N |
+| OLGA Iris | 45 N / 18 N | 50 N / 20 N | 54 N / 22 N | 60 N / 26 N |
+
+The check of the simulation: pulled straight down the tubes slip at 0.77 to 1.24 times friction x force. OLGA Link 0.96 to 1.24, OLGA Rail 1.02 to 1.07, OLGA Iris 0.77 to 1.01.
+
+### Test 3, room
+
+Smallest gap between the tubes that still lets the hand get down over the one in the middle.
+
+| Hand | Tube | In a row | Square pattern | Honeycomb pattern |
+| --- | --- | --- | --- | --- |
+| OLGA Link | 20 mm | 0 mm | 21 mm | 31 mm |
+| OLGA Link | 40 mm | 0 mm | 15 mm | 29 mm |
+| OLGA Link | 60 mm | 0 mm | 9 mm | 27 mm |
+| OLGA Link | 80 mm | 0 mm | 2 mm | 24 mm |
+| OLGA Rail | 20 mm | 0 mm | 21 mm | 31 mm |
+| OLGA Rail | 40 mm | 0 mm | 15 mm | 29 mm |
+| OLGA Rail | 60 mm | 0 mm | 10 mm | 27 mm |
+| OLGA Rail | 80 mm | 0 mm | 4 mm | 25 mm |
+| OLGA Iris | 20 mm | 19 mm | 24 mm | 19 mm |
+| OLGA Iris | 40 mm | 17 mm | 24 mm | 17 mm |
+| OLGA Iris | 60 mm | 13 mm | 23 mm | 13 mm |
+| OLGA Iris | 80 mm | 12 mm | 23 mm | 12 mm |
 
 <!-- end of results -->

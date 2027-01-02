@@ -494,7 +494,7 @@ def table(name, seed, gap=25, sees=SEES, twice=0, mu=MU, verbose=False, record_h
         up = c.d.xmat[c.pid[i]][8] > .98
         state = 'on its mark' if k is not None and up else 'fallen' if not up else 'left'
         R.append(dict(hand=name, seed=seed, gap=gap, sees=sees, twice=int(twice), mu=mu, tube=i + 1, D=q['D'], state=state, why='' if state == 'on its mark' else o.get('why') or job.stop,
-                      beside_mark_mm=math.dist(x[:2], MARKS[k]) if state == 'on its mark' else float('nan'), camera_off_mm=math.hypot(*err[i]), tries=o.get('tries', 0), room_mm=o.get('room_mm', float('nan')),
+                      beside_mark_mm=math.dist(x[:2], MARKS[k]) if state == 'on its mark' else float('nan'), dx_mm=x[0] - MARKS[k][0] if state == 'on its mark' else float('nan'), dy_mm=x[1] - MARKS[k][1] if state == 'on its mark' else float('nan'), camera_off_mm=math.hypot(*err[i]), tries=o.get('tries', 0), room_mm=o.get('room_mm', float('nan')),
                       wider_mm=o.get('wider_mm', float('nan')), second_grip=int(o.get('second_grip', 0)), width_off_mm=o.get('width_off_mm', float('nan')), time_s=o.get('time_s', float('nan')), pushed_mm=math.dist(x[:2], P[i]) if state == 'left' else 0.0,
                       total_s=c.d.time - c.t0, stop=job.stop))
     if save:

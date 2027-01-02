@@ -1,4 +1,5 @@
-"""The tables of the tube tests. Reads results/tubes/*.csv, writes results/tubes/summary.json and the tables in TUBES.md.
+"""The tables of the tube tests. Reads results/tubes/*.csv, writes results/tubes/summary.json, results/tubes/numbers_tubes.json (the numbers
+that other pages, the report and the website use) and the tables in TUBES.md.
 
     python tubes_report.py            the runs that count
     python tubes_report.py --quick    the few runs in results_quick/, only on the screen
@@ -58,6 +59,9 @@ def off(R):
                     rows = [dict(e=e, mean=float(np.mean(x)), worst=max(x), worst_from=choose(Q, e=e)[int(np.argmax(x))]['phi'], centred=sum(v <= CENTRED for v in x), of=len(x))
                             for e in E for x in [[r['beside_mm'] for r in choose(Q, e=e)]]]
                     good = [q['e'] for i, q in enumerate(rows) if all(p['centred'] == p['of'] for p in rows[:i + 1])]
+                    if (D, mu) == (40, .4):                              # for the picture from above: direction before the grip, place after it
+                        for q in rows:
+                            q['points'] = [[r['phi'], r['x_mm'], r['y_mm']] for r in choose(Q, e=q['e'])]
                     out.append(dict(hand=h, D=D, mu=mu, twice=twice, rows=rows, always_centred_up_to=max(good, default=0.0), not_held=sum(not r['held'] for r in Q), runs=len(Q)))
     return out
 
@@ -91,6 +95,7 @@ def table(R):
             near = lambda r: r['state'] == 'on its mark' and r['beside_mark_mm'] <= NEAR
             S[h] = {s: np.mean([near(r) for r in q]) for s, q in T.items()}
             b = sorted(r['beside_mark_mm'] for r in Q if r['state'] == 'on its mark')
+            seen = [[round(r['dx_mm'], 2), round(r['dy_mm'], 2)] for r in Q if r['state'] == 'on its mark'] if (sees, twice, mu) == (6, 0, .4) else []      # for the picture from above
             full = [q[0]['total_s'] for q in T.values() if all(r['state'] == 'on its mark' for r in q)]
             why = {}
             for r in Q:
@@ -98,12 +103,55 @@ def table(R):
                     why[r['why']] = why.get(r['why'], 0) + 1
             out.append(k | dict(hand=h, tables=len(T), tubes=len(Q), near=sum(map(near, Q)), further=sum(r['state'] == 'on its mark' and not near(r) for r in Q), left=sum(r['state'] == 'left' for r in Q),
                                 fallen=sum(r['state'] == 'fallen' for r in Q), share=interval(list(S[h].values())), beside=dict(median=float(np.median(b)), p95=float(np.percentile(b, 95)), max=b[-1]) if b else None,
-                                second_try=sum(r['tries'] > 1 for r in Q), whole_tables=len(full), table_s=float(np.median(full)) if full else None, why=why))
+                                second_try=sum(r['tries'] > 1 for r in Q), whole_tables=len(full), table_s=float(np.median(full)) if full else None, why=why, places=seen))
         for a, b in PAIRS:
             if a in S and b in S:
                 d = interval([S[a][s] - S[b][s] for s in S[a] if s in S[b]])
                 diff.append(k | dict(first=a, second=b, difference=d, clear=bool(d[1] > 0 or d[2] < 0)))
     return out, diff
+
+
+def numbers(S):
+    """single numbers for sentences elsewhere: name -> [value, digits]. Filled in by dev/tools/text_numbers.py, dev/tools/report.py and the website"""
+    N, one = {}, lambda rows, **k: next(iter(choose(rows, **k)))
+    N['tubes.tubes_total'], N['tubes.tables_total'] = [sum(t['tubes'] for t in S['table']), 0], [sum(t['tables'] for t in S['table']), 0]
+    N['tubes.gap_mm'], N['tubes.camera_mm'], N['tubes.near_mm'] = [25, 0], [tubes.SEES, 0], [NEAR, 0]
+    N['tubes.runs_off'], N['tubes.runs_pull'] = [S['runs']['off'], 0], [S['runs']['pull'], 0]
+    main = dict(sees=6, twice=0, mu=.4)
+    for h in HANDS:
+        m = one(S['table'], hand=h, gap=25, **main)
+        N['tubes.tables'], N['tubes.per_hand'] = [m['tables'], 0], [m['tubes'], 0]
+        for k, v in zip(('near', 'near_low', 'near_high'), m['share']):
+            N[f'tubes.{h}_{k}_percent'] = [100 * v, 0]
+        N[f'tubes.{h}_near'] = [m['near'], 0]
+        N[f'tubes.{h}_beside_median_mm'], N[f'tubes.{h}_beside_max_mm'], N[f'tubes.{h}_table_s'] = [m['beside']['median'], 1], [m['beside']['max'], 1], [m['table_s'], 0]
+        for name, t in [(f'gap{g}', one(S['table'], hand=h, gap=g, **main)) for g in (10, 15, 35)] + [(f'mu{round(10 * mu)}', one(S['table'], hand=h, gap=25, sees=6, twice=0, mu=mu)) for mu in (.2, .6)] + \
+                [('twice', one(S['table'], hand=h, gap=35, sees=6, twice=1, mu=.4)), ('right', one(S['table'], hand=h, gap=25, sees=0, twice=0, mu=.4))]:
+            N[f'tubes.{h}_{name}_percent'], N[f'tubes.{h}_{name}_near'], N[f'tubes.{h}_{name}_left'] = [100 * t['share'][0], 0], [t['near'], 0], [t['left'] + t['fallen'], 0]
+            if name == 'twice':
+                N[f'tubes.{h}_twice_s'], N[f'tubes.{h}_once_s'] = [t['table_s'], 0], [one(S['table'], hand=h, gap=35, **main)['table_s'], 0]
+                N[f'tubes.{h}_twice_longer_percent'] = [100 * (t['table_s'] / one(S['table'], hand=h, gap=35, **main)['table_s'] - 1), 0]
+        for q in choose(S['off'], hand=h, mu=.4):
+            g, D = 'twice_' * q['twice'], round(q['D'])
+            N[f'tubes.{h}_{g}centres_{D}_mm'] = [q['always_centred_up_to'], 0]
+            for r in q['rows']:
+                if r['e'] in (4, 8, 12):
+                    N[f"tubes.{h}_{g}off{r['e']:g}_{D}_mean_mm"], N[f"tubes.{h}_{g}off{r['e']:g}_{D}_worst_mm"] = [r['mean'], 1], [r['worst'], 1]
+        for q in choose(S['pull'], hand=h, mu=.4):
+            N[f"tubes.{h}_pull_{q['way']}_{round(q['D'])}_low_N"], N[f"tubes.{h}_pull_{q['way']}_{round(q['D'])}_high_N"] = [q['weakest'], 0], [q['strongest'], 0]
+        for way in ('middle', 'end'):
+            w = [q['weakest'] for q in choose(S['pull'], hand=h, mu=.4, way=way)]
+            N[f'tubes.{h}_pull_{way}_from_N'], N[f'tubes.{h}_pull_{way}_to_N'] = [min(w), 0], [max(w), 0]
+        for field in ('row', 'square', 'hexagon'):
+            w = [q['gap_mm'] for q in choose(S['room'], hand=h, field=field)]
+            N[f'tubes.{h}_{field}_from_mm'], N[f'tubes.{h}_{field}_to_mm'] = [min(w), 0], [max(w), 0]
+    for d in S['table_differences']:
+        if (d['gap'], d['sees'], d['twice'], d['mu']) == (25, 6, 0, .4):
+            for k, v in zip(('', '_low', '_high'), d['difference']):
+                N[f"tubes.{d['first']}_{d['second']}{k}_points"] = [100 * v, 0]
+    x = [q['ratio'] for q in S['down']]
+    N['tubes.check_low'], N['tubes.check_high'] = [min(x), 2], [max(x), 2]
+    return {k: [round(float(v), 4), n] for k, (v, n) in N.items()}
 
 
 # ---- words and tables ---------------------------------------------------------------------------------------------------------------------------
@@ -126,7 +174,7 @@ def words(S):
         main = [t for t in T if (t['sees'], t['twice'], t['mu']) == (6, 0, .4)]
         row = lambda t, first: [first, NAME[t['hand']], f"**{t['near']}**", t['further'], t['left'], t['fallen'], pct(t['share']), f"{t['beside']['median']:.1f} mm" if t['beside'] else 'none on a mark', f"{t['table_s']:.0f} s" if t['table_s'] else 'no table done']
         head = ['', 'Hand', 'On the mark, 3 mm or less', 'On the mark, further off', 'Left on the table', 'Fallen', 'Share of 3 mm or less', 'Beside the mark, median', 'Time for six tubes']
-        out += [f"### Test 4, the robot\n\nEvery line: {main[0]['tables']} tables with six tubes each. In brackets the 95 % interval.", md(['Between the tubes'] + head[1:], [row(t, f"{t['gap']:g} mm") for t in main])]
+        out += [f"### Test 4, the robot\n\nEvery line: {main[0]['tables']} tables with six tubes each. In brackets the 95 % interval. 100 to 100 only says that none of the 30 tables went wrong. Up to about one table in ten could still go wrong.", md(['Between the tubes'] + head[1:], [row(t, f"{t['gap']:g} mm") for t in main])]
         D = [d for d in S['table_differences'] if (d['sees'], d['twice'], d['mu']) == (6, 0, .4)]
         out += ['The same tables compared one by one. If the interval leaves out 0, we call the difference clear.',
                 md(['Between the tubes', 'Compared', 'Difference in the share of 3 mm or less', 'Clear?'], [[f"{d['gap']:g} mm", f"{NAME[d['first']]} against {NAME[d['second']]}", points(d['difference']), 'yes' if d['clear'] else 'no'] for d in D])]
@@ -186,6 +234,8 @@ def main():
         S['table'], S['table_differences'] = table(R['table'])
     tidy = lambda x: {k: tidy(v) for k, v in x.items()} if isinstance(x, dict) else [tidy(v) for v in x] if isinstance(x, list) else round(x, 4) if isinstance(x, float) else x
     (d / 'summary.json').write_text(json.dumps(tidy(S), indent=1) + '\n', encoding='utf-8', newline='\n')
+    if not a.quick:
+        (d / 'numbers_tubes.json').write_text('{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v)}' for k, v in numbers(S).items()) + '\n}\n', encoding='utf-8', newline='\n')
     t = words(S)
     if a.quick:
         print(t)
