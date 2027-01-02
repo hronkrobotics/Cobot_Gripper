@@ -19,4 +19,4 @@ In the runs of the main folders the hand always comes straight from above. In th
 - The program knows the exact place of every part. A real camera makes errors.
 - **The program that leans the hand is a patch**, see [improved](../../improved/README.md). Without it the programs in `dev/simulation/mujoco` pick straight from above.
 
-A full run with the final parts and the leaning hand, 40 fresh piles for each container, was planned with seeds 420 to 459. It has not been run.
+A full run with the final parts and the leaning hand, 40 fresh piles for each container, was planned. It has not been run.

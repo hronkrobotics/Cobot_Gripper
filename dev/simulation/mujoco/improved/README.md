@@ -32,9 +32,10 @@ All data and the limits of this trial: [results/trial_leaning](../results/trial_
 
 ## How to use it
 
-You need the simulation set up as on its [own page](../README.md#run-it), and `patch`, which comes with Git for Windows. In the folder `dev/simulation/mujoco`:
+You need the simulation set up as on its [own page](../README.md#run-it), and `patch`, which comes with Git for Windows. The patch belongs to the program of December 2026. So the first line brings that version back. In the folder `dev/simulation/mujoco`:
 
 ```
+git checkout 062c003 -- .
 patch -p1 --dry-run < improved/leaning_hand.patch
 patch -p1 < improved/leaning_hand.patch
 python run_all.py --gripper link --quick
@@ -42,7 +43,7 @@ python run_all.py --gripper link
 python run_all.py --gripper rail
 ```
 
-- The first line changes nothing. Go on only when it prints no `FAILED`.
+- The line with `--dry-run` changes nothing. Go on only when it prints no `FAILED`.
 - `--quick` takes about 15 to 20 minutes and shows if all works on your computer.
-- A full run takes 2 to 4 hours for each hand and uses the seeds 420 to 459, which nobody has looked at. It writes its results over the ones in `results/` and on the page of the simulation. Look at a few films before you believe a number.
-- `patch -R -p1 < improved/leaning_hand.patch` takes the change back.
+- A full run takes 2 to 4 hours for each hand. It writes its results over the ones in `results/` and on the page of the simulation. Look at a few films before you believe a number.
+- `git checkout main -- .` brings the program and the results of today back.

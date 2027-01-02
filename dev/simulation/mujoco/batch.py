@@ -4,8 +4,9 @@
   python batch.py --gripper rail --bin shallow --seeds 0-15 --out X     other seeds, other folder
 
 Seed history: 0 to 15, 100 to 116 and 200 to 279 were looked at while the planner and the first model were improved, 280 to 319 are the
-published runs of the first design. None of them may count as a result of the OLGA grippers. Which seeds were used while the OLGA
-models were built is written in the README.
+published runs of the first design. None of them may count as a result of the OLGA grippers. 320 to 399 were the runs of 25 December 2026,
+400 to 415 the short trial of a program that leans the hand. 420 to 459 were kept aside for the final parts, nobody had looked at them
+before the runs of 2 January 2027.
 """
 import argparse
 import hashlib
@@ -21,7 +22,7 @@ for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
 import common                                                          # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-RESULT_SEEDS = '360-399'
+RESULT_SEEDS = '420-459'
 
 
 def seeds(text):
