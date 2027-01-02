@@ -7,66 +7,84 @@
 
 Can the hand take parts out of a container? A simulated robot arm (CR3) with the hand picks mixed parts from one container and puts them into another one. Every run has a number, the seed. It decides how the parts fall.
 
+OLGA Iris was made for round parts that stand free. Its own tests are on the page about [round parts](round_parts.md). Here it gets the same bins as the other two hands, and you can see where it does not fit.
+
 There are two sets of numbers, and they cannot be compared with each other, because the piles are not the same:
 
-| | Runs of 25 December | Short trial |
+| | Runs of 2 January 2027 | Short trial |
 |---|---|---|
-| Hands | earlier parts of both hands | the parts of 25 December, 13:34, also earlier ones |
+| Hands | all three, with the parts of today | OLGA Link and OLGA Rail with earlier parts |
 | Picking program | comes straight from above | may also lean the hand by up to 35° |
-| Runs | 40 for each hand and bin, seeds 360 to 399 | 16 for each line, seeds 400 to 415. The program was tuned on the first eight |
+| Runs | 40 for each hand and bin, seeds 420 to 459 | 16 for each line, seeds 400 to 415. The program was tuned on the first eight |
 | Good for | how many parts to expect in the two bins, straight from above | whether leaning helps |
+
+The runs of 25 December had earlier parts and other piles. They gave nearly the same shares: OLGA Link 78 % in the low and 25 % in the deep bin, OLGA Rail 79 and 5 %.
 
 ## Not run yet
 
-- The full run with the final parts and the leaning hand: 40 fresh piles for each hand and container, seeds 420 to 459.
-- The tray with the final parts of OLGA Rail.
+- The full run with a hand that may lean.
 - Any run with the camera on the hand, or with a cable along the arm.
 
 Nothing was picked with a real hand.
 
 | Question | State |
 |---|---|
-| [How many parts do the hands take out of a bin?](#how-many-parts-do-the-hands-take-out-of-a-bin) | earlier parts and program |
+| [How many parts do the hands take out of a bin?](#how-many-parts-do-the-hands-take-out-of-a-bin) | final |
 | [Does it help when the hand may lean?](#does-it-help-when-the-hand-may-lean) | short trial |
-| [Which parts come out of the low bin?](#which-parts-come-out-of-the-low-bin) | earlier parts and program |
-| [Which parts come out of the deep bin?](#which-parts-come-out-of-the-deep-bin) | earlier parts and program |
-| [Why do parts stay behind?](#why-do-parts-stay-behind) | earlier parts and program |
-| [How many grips fail, and why?](#how-many-grips-fail-and-why) | earlier parts and program |
-| [How long does one pick take?](#how-long-does-one-pick-take) | earlier parts and program |
-| [Does the hand overload the robot flange?](#does-the-hand-overload-the-robot-flange) | earlier parts and program |
-| [How well does OLGA Rail pick small parts from a tray?](#how-well-does-olga-rail-pick-small-parts-from-a-tray) | earlier parts and program |
+| [Which parts come out of the low bin?](#which-parts-come-out-of-the-low-bin) | final |
+| [Which parts come out of the deep bin?](#which-parts-come-out-of-the-deep-bin) | final |
+| [Why do parts stay behind?](#why-do-parts-stay-behind) | final |
+| [How many grips fail, and why?](#how-many-grips-fail-and-why) | final |
+| [How long does one pick take?](#how-long-does-one-pick-take) | final |
+| [Does the hand overload the robot flange?](#does-the-hand-overload-the-robot-flange) | final |
+| [How well do the hands pick small parts from a tray?](#how-well-do-the-hands-pick-small-parts-from-a-tray) | final |
 | [Do longer fingers pick more?](#do-longer-fingers-pick-more) | short trial |
-| [Does the simulated hand behave like the calculated one?](#does-the-simulated-hand-behave-like-the-calculated-one) | older parts |
+| [Does the simulated hand behave like the calculated one?](#does-the-simulated-hand-behave-like-the-calculated-one) | final |
 | [Would other finger shapes pick more?](#would-other-finger-shapes-pick-more) | earlier parts and program |
 
-<!-- made from bins.link=80ddcbb33d47:earlier_parts_and_program bins.rail=6960fdc836a9:earlier_parts_and_program -->
+<!-- made from bins.link=6b1b0d77e49f:final bins.rail=3015f855e530:final bins.iris=4dc49632d95f:final -->
 ## How many parts do the hands take out of a bin?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** OLGA Link took 78 % of the parts out of the best container (low bin, 55 mm high) and 25 % out of the worst one (deep bin, 120 mm high). OLGA Rail took 79 % of the parts out of the best container (low bin, 55 mm high) and 5 % out of the worst one (deep bin, 120 mm high). No container was empty at the end of every run. The best was OLGA Rail with the low bin, 55 mm high: empty in 6 of 40 runs. So plan for the parts that stay behind. The difference between the two hands is larger than chance here: deep bin, 120 mm high (OLGA Link is better). The hand of our first design, on the same seeds, still moves more parts here: low bin, 55 mm high.
+**For a builder:** Out of the low bin (55 mm high) OLGA Link took 80 % of the parts, OLGA Rail 76 % and OLGA Iris 17 %. Out of the deep bin (120 mm high) OLGA Link took 24 % of the parts, OLGA Rail 3 % and OLGA Iris 0.4 %. Plan for the parts that stay behind: even the best pair, OLGA Link and the low bin (55 mm high), ended with an empty bin in only 4 of 40 runs. Between OLGA Link and OLGA Rail the difference is larger than chance here: deep bin, 120 mm high (OLGA Link is better). OLGA Iris needs room on three sides of a part. In a bin that room is rarely there, so it is the wrong hand for this work. The hand of our first design, on the same seeds, still moves more parts here: low bin, 55 mm high.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_moved_dark.svg">
-  <img src="img/picking_moved_light.svg" width="520" alt="Parts moved: OLGA Link 25 to 78%, OLGA Rail 5 to 79%. Low bin, 55 mm high: OLGA Link 78 percent, OLGA Rail 79 percent; Deep bin, 120 mm high: OLGA Link 25 percent, OLGA Rail 5 percent.">
+  <img src="img/picking_moved_light.svg" width="520" alt="Parts moved: OLGA Link 24 to 80%, OLGA Rail 3 to 76%, OLGA Iris 0 to 17%. Low bin, 55 mm high: OLGA Link 80 percent, OLGA Rail 76 percent, OLGA Iris 17 percent; Deep bin, 120 mm high: OLGA Link 24 percent, OLGA Rail 3 percent, OLGA Iris 0 percent.">
 </picture>
 </p>
 
-**How far to trust it:** Good for comparing hands, fingers and containers, weak for the exact share. The parts of the hands and the program are older than the hands of today. The program knows the place of every part exactly. A real camera makes errors, so a real robot will move fewer parts. The range in the chart shows only the luck of the seeds. It does not know errors of the model. The robot program was first made with the hand of the first design, and that can favor that hand.
+<p>
+<img src="../../dev/simulation/mujoco/results/link/media/grip.jpg" width="520" alt="OLGA Link closes on a part, simulated">
+<br><sub>OLGA Link closes on a part, simulated</sub>
+</p>
+
+<p>
+<img src="../../dev/simulation/mujoco/results/rail/media/grip.jpg" width="520" alt="OLGA Rail closes on a part, simulated">
+<br><sub>OLGA Rail closes on a part, simulated</sub>
+</p>
+
+<p>
+<img src="../../dev/simulation/mujoco/results/iris/media/grip.jpg" width="520" alt="OLGA Iris closes on a part, simulated">
+<br><sub>OLGA Iris closes on a part, simulated</sub>
+</p>
+
+**How far to trust it:** Good for comparing hands and containers, weak for the exact share. The program knows the place of every part exactly. A real camera makes errors, so a real robot will move fewer parts. The range in the chart shows only the luck of the seeds. It does not know errors of the model. The robot program was first made with the hand of the first design, and that can favor that hand.
 
 <details><summary>All numbers of the chart</summary>
 
 | Container | Hand | Parts moved | Share | 95 % range | Empty at the end | Pushes to free a part | Runs ended by an arm stop |
 |---|---|---|---:|---|---|---:|---:|
-| Low bin, 55 mm high | OLGA Link | 376 of 480 | 78.3 % | 73 to 83 % | 5 of 40 | 344 | 0 |
-| Low bin, 55 mm high | OLGA Rail | 380 of 480 | 79.2 % | 74 to 84 % | 6 of 40 | 319 | 0 |
-| Deep bin, 120 mm high | OLGA Link | 118 of 480 | 24.6 % | 20 to 29 % | 0 of 40 | 295 | 3 |
-| Deep bin, 120 mm high | OLGA Rail | 23 of 480 | 4.8 % | 3 to 6 % | 0 of 40 | 23 | 0 |
-| Low bin, 55 mm high | First design | 469 of 480 | 97.7 % | 96 to 99 % | 35 of 40 | 149 | 0 |
-| Deep bin, 120 mm high | First design | 55 of 480 | 11.5 % | 8 to 15 % | 0 of 40 | 187 | 1 |
+| Low bin, 55 mm high | OLGA Link | 382 of 480 | 79.6 % | 76 to 83 % | 4 of 40 | 324 | 0 |
+| Low bin, 55 mm high | OLGA Rail | 364 of 480 | 75.8 % | 71 to 81 % | 1 of 40 | 357 | 0 |
+| Low bin, 55 mm high | OLGA Iris | 83 of 480 | 17.3 % | 13 to 22 % | 0 of 40 | 466 | 2 |
+| Deep bin, 120 mm high | OLGA Link | 116 of 480 | 24.2 % | 20 to 28 % | 0 of 40 | 316 | 0 |
+| Deep bin, 120 mm high | OLGA Rail | 16 of 480 | 3.3 % | 2 to 5 % | 0 of 40 | 28 | 0 |
+| Deep bin, 120 mm high | OLGA Iris | 2 of 480 | 0.4 % | 0 to 1 % | 0 of 40 | 9 | 0 |
+| Low bin, 55 mm high | First design | 459 of 480 | 95.6 % | 91 to 99 % | 32 of 40 | 142 | 0 |
+| Deep bin, 120 mm high | First design | 52 of 480 | 10.8 % | 8 to 14 % | 0 of 40 | 247 | 0 |
 
 </details>
 
@@ -75,13 +93,13 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | 12 mixed parts in two bins: low bin, 55 mm high; deep bin, 120 mm high |
-| **Settings** | Seeds 360 to 399, the same for both hands. The place, size, mass and friction of the parts change with the seed<br>Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most. The hand always comes straight from above |
+| **Settings** | Seeds 420 to 459, the same for all hands. The place, size, mass and friction of the parts change with the seed<br>Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most. The hand always comes straight from above |
 | **Number of runs** | 40 for each hand and each container |
-| **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep), [iris/shallow](../../dev/simulation/mujoco/results/iris/shallow), [iris/deep](../../dev/simulation/mujoco/results/iris/deep) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
@@ -160,19 +178,17 @@ State: **short trial, a small sample with earlier parts.**
 
 More: [the trial and its limits](../../dev/simulation/mujoco/results/trial_leaning/README.md).
 
-<!-- made from bin_shallow.link=dee017c4919a:earlier_parts_and_program bin_shallow.rail=d2ac02c2dd69:earlier_parts_and_program -->
+<!-- made from bin_shallow.link=870ba5a32432:final bin_shallow.rail=8cce51343b90:final bin_shallow.iris=a91e1d5d6e98:final -->
 ## Which parts come out of the low bin?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** Many parts come out of this container, but not all of them. The hardest parts are bar (64 %), cube (65 %) and roller (68 %), the easiest is slug (99 %), as the mean of the hands shown.
+**For a builder:** With OLGA Link and OLGA Rail many parts come out of this container, but not all of them. The hardest parts are cube (59 %), roller (68 %) and rod (70 %), the easiest is slug (98 %), the mean of these two hands. OLGA Iris moved carton (42 %) and slug (32 %) most often.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_shallow_dark.svg">
-  <img src="img/picking_shallow_light.svg" width="520" alt="Low bin, 55 mm high. OLGA Link moves 78%, OLGA Rail moves 79% of the parts. bar: OLGA Link 62 percent, OLGA Rail 65 percent; cube: OLGA Link 65 percent, OLGA Rail 65 percent; roller: OLGA Link 70 percent, OLGA Rail 65 percent; block: OLGA Link 68 percent, OLGA Rail 75 percent; bottle: OLGA Link 70 percent, OLGA Rail 78 percent; printed: OLGA Link 75 percent, OLGA Rail 82 percent; rod: OLGA Link 82 percent, OLGA Rail 80 percent; carton: OLGA Link 85 percent, OLGA Rail 78 percent; pin: OLGA Link 82 percent, OLGA Rail 88 percent; ring: OLGA Link 90 percent, OLGA Rail 88 percent; tube: OLGA Link 90 percent, OLGA Rail 90 percent; slug: OLGA Link 100 percent, OLGA Rail 98 percent.">
+  <img src="img/picking_shallow_light.svg" width="520" alt="Low bin, 55 mm high. OLGA Link moves 80%, OLGA Rail moves 76%, OLGA Iris moves 17% of the parts. cube: OLGA Link 60 percent, OLGA Rail 58 percent, OLGA Iris 18 percent; roller: OLGA Link 68 percent, OLGA Rail 68 percent, OLGA Iris 12 percent; rod: OLGA Link 72 percent, OLGA Rail 68 percent, OLGA Iris 8 percent; bottle: OLGA Link 70 percent, OLGA Rail 70 percent, OLGA Iris 12 percent; bar: OLGA Link 75 percent, OLGA Rail 70 percent, OLGA Iris 5 percent; block: OLGA Link 78 percent, OLGA Rail 72 percent, OLGA Iris 10 percent; tube: OLGA Link 85 percent, OLGA Rail 75 percent, OLGA Iris 28 percent; printed: OLGA Link 85 percent, OLGA Rail 82 percent, OLGA Iris 18 percent; ring: OLGA Link 82 percent, OLGA Rail 85 percent, OLGA Iris 8 percent; pin: OLGA Link 90 percent, OLGA Rail 80 percent, OLGA Iris 15 percent; carton: OLGA Link 90 percent, OLGA Rail 88 percent, OLGA Iris 42 percent; slug: OLGA Link 100 percent, OLGA Rail 95 percent, OLGA Iris 32 percent.">
 </picture>
 </p>
 
@@ -180,20 +196,20 @@ State: **made with earlier parts and an earlier picking program.**
 
 <details><summary>All numbers of the chart, with the 95 % range</summary>
 
-| Part | Size, mm | Mass, g | Material | OLGA Link | OLGA Rail |
-|---|---|---:|---|---|---|
-| bar | 15 x 15 x 55 | 33 | metal | 25 of 40 (47 to 76 %) | 26 of 40 (50 to 78 %) |
-| cube | 30 x 30 x 30 | 73 | metal | 26 of 40 (50 to 78 %) | 26 of 40 (50 to 78 %) |
-| roller | 25 x 40 | 28 | plastic | 28 of 40 (55 to 82 %) | 26 of 40 (50 to 78 %) |
-| block | 50 x 25 x 20 | 68 | metal | 27 of 40 (52 to 80 %) | 30 of 40 (60 to 86 %) |
-| bottle | 38 x 84 | 90 | plastic | 28 of 40 (55 to 82 %) | 31 of 40 (62 to 88 %) |
-| printed | 80 x 30 x 20 | 40 | plastic | 30 of 40 (60 to 86 %) | 33 of 40 (68 to 91 %) |
-| rod | 18 x 62 | 43 | metal | 33 of 40 (68 to 91 %) | 32 of 40 (65 to 90 %) |
-| carton | 55 x 42 x 25 | 20 | cardboard | 34 of 40 (71 to 93 %) | 31 of 40 (62 to 88 %) |
-| pin | 28 x 50 | 242 | metal | 33 of 40 (68 to 91 %) | 35 of 40 (74 to 95 %) |
-| ring | 42 x 34 x 26 | 98 | metal | 36 of 40 (77 to 96 %) | 35 of 40 (74 to 95 %) |
-| tube | 32 x 25 x 62 | 27 | plastic | 36 of 40 (77 to 96 %) | 36 of 40 (77 to 96 %) |
-| slug | 45 x 56 | 700 | metal | 40 of 40 (91 to 100 %) | 39 of 40 (87 to 100 %) |
+| Part | Size, mm | Mass, g | Material | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---:|---|---|---|---|
+| cube | 30 x 30 x 30 | 73 | metal | 24 of 40 (45 to 74 %) | 23 of 40 (42 to 71 %) | 7 of 40 (9 to 32 %) |
+| roller | 25 x 40 | 28 | plastic | 27 of 40 (52 to 80 %) | 27 of 40 (52 to 80 %) | 5 of 40 (5 to 26 %) |
+| rod | 18 x 62 | 43 | metal | 29 of 40 (57 to 84 %) | 27 of 40 (52 to 80 %) | 3 of 40 (3 to 20 %) |
+| bottle | 38 x 84 | 90 | plastic | 28 of 40 (55 to 82 %) | 28 of 40 (55 to 82 %) | 5 of 40 (5 to 26 %) |
+| bar | 15 x 15 x 55 | 33 | metal | 30 of 40 (60 to 86 %) | 28 of 40 (55 to 82 %) | 2 of 40 (1 to 17 %) |
+| block | 50 x 25 x 20 | 68 | metal | 31 of 40 (62 to 88 %) | 29 of 40 (57 to 84 %) | 4 of 40 (4 to 23 %) |
+| tube | 32 x 25 x 62 | 27 | plastic | 34 of 40 (71 to 93 %) | 30 of 40 (60 to 86 %) | 11 of 40 (16 to 43 %) |
+| printed | 80 x 30 x 20 | 40 | plastic | 34 of 40 (71 to 93 %) | 33 of 40 (68 to 91 %) | 7 of 40 (9 to 32 %) |
+| ring | 42 x 34 x 26 | 98 | metal | 33 of 40 (68 to 91 %) | 34 of 40 (71 to 93 %) | 3 of 40 (3 to 20 %) |
+| pin | 28 x 50 | 242 | metal | 36 of 40 (77 to 96 %) | 32 of 40 (65 to 90 %) | 6 of 40 (7 to 29 %) |
+| carton | 55 x 42 x 25 | 20 | cardboard | 36 of 40 (77 to 96 %) | 35 of 40 (74 to 95 %) | 17 of 40 (29 to 58 %) |
+| slug | 45 x 56 | 700 | metal | 40 of 40 (91 to 100 %) | 38 of 40 (83 to 99 %) | 13 of 40 (20 to 48 %) |
 
 </details>
 
@@ -202,31 +218,29 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | 12 mixed parts, thrown into the container. Low bin, 55 mm high |
-| **Settings** | Seeds 360 to 399, the same for both hands. The place, size, mass and friction of the parts change with the seed<br>Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most. The hand always comes straight from above |
+| **Settings** | Seeds 420 to 459, the same for all hands. The place, size, mass and friction of the parts change with the seed<br>Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most. The hand always comes straight from above |
 | **Number of runs** | 40 for each hand and each container |
-| **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/by_part.csv](../../dev/simulation/mujoco/results/link/shallow/by_part.csv), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/by_part.csv](../../dev/simulation/mujoco/results/rail/shallow/by_part.csv), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [iris/shallow](../../dev/simulation/mujoco/results/iris/shallow) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
 More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from bin_deep.link=d15ca8e5a777:earlier_parts_and_program bin_deep.rail=81ab47457253:earlier_parts_and_program -->
+<!-- made from bin_deep.link=28e45f317128:final bin_deep.rail=5affa9eace34:final bin_deep.iris=e6f07089e4ab:final -->
 ## Which parts come out of the deep bin?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** This container does not work with these hands: most parts stay in it. The hardest parts are rod (9 %), block (10 %) and roller (10 %), the easiest is slug (26 %), as the mean of the hands shown.
+**For a builder:** This container does not work with these hands: most parts stay in it. The hardest parts are roller (6 %), bar (8 %) and rod (8 %), the easiest is carton (30 %), the mean of these two hands. OLGA Iris moved next to nothing.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_deep_dark.svg">
-  <img src="img/picking_deep_light.svg" width="520" alt="Deep bin, 120 mm high. OLGA Link moves 25%, OLGA Rail moves 5% of the parts. rod: OLGA Link 18 percent, OLGA Rail 0 percent; block: OLGA Link 20 percent, OLGA Rail 0 percent; roller: OLGA Link 20 percent, OLGA Rail 0 percent; ring: OLGA Link 18 percent, OLGA Rail 2 percent; cube: OLGA Link 18 percent, OLGA Rail 5 percent; bar: OLGA Link 22 percent, OLGA Rail 2 percent; pin: OLGA Link 25 percent, OLGA Rail 2 percent; tube: OLGA Link 20 percent, OLGA Rail 10 percent; printed: OLGA Link 20 percent, OLGA Rail 12 percent; bottle: OLGA Link 35 percent, OLGA Rail 5 percent; carton: OLGA Link 35 percent, OLGA Rail 10 percent; slug: OLGA Link 45 percent, OLGA Rail 8 percent.">
+  <img src="img/picking_deep_light.svg" width="520" alt="Deep bin, 120 mm high. OLGA Link moves 24%, OLGA Rail moves 3%, OLGA Iris moves 0% of the parts. roller: OLGA Link 12 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; bar: OLGA Link 12 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; rod: OLGA Link 15 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; cube: OLGA Link 15 percent, OLGA Rail 2 percent, OLGA Iris 2 percent; tube: OLGA Link 18 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; ring: OLGA Link 15 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; pin: OLGA Link 22 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; bottle: OLGA Link 20 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; block: OLGA Link 30 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; printed: OLGA Link 30 percent, OLGA Rail 12 percent, OLGA Iris 2 percent; slug: OLGA Link 48 percent, OLGA Rail 8 percent, OLGA Iris 0 percent; carton: OLGA Link 52 percent, OLGA Rail 8 percent, OLGA Iris 0 percent.">
 </picture>
 </p>
 
@@ -234,20 +248,20 @@ State: **made with earlier parts and an earlier picking program.**
 
 <details><summary>All numbers of the chart, with the 95 % range</summary>
 
-| Part | Size, mm | Mass, g | Material | OLGA Link | OLGA Rail |
-|---|---|---:|---|---|---|
-| rod | 18 x 62 | 43 | metal | 7 of 40 (9 to 32 %) | 0 of 40 (0 to 9 %) |
-| block | 50 x 25 x 20 | 68 | metal | 8 of 40 (10 to 35 %) | 0 of 40 (0 to 9 %) |
-| roller | 25 x 40 | 28 | plastic | 8 of 40 (10 to 35 %) | 0 of 40 (0 to 9 %) |
-| ring | 42 x 34 x 26 | 98 | metal | 7 of 40 (9 to 32 %) | 1 of 40 (0 to 13 %) |
-| cube | 30 x 30 x 30 | 73 | metal | 7 of 40 (9 to 32 %) | 2 of 40 (1 to 17 %) |
-| bar | 15 x 15 x 55 | 33 | metal | 9 of 40 (12 to 38 %) | 1 of 40 (0 to 13 %) |
-| pin | 28 x 50 | 242 | metal | 10 of 40 (14 to 40 %) | 1 of 40 (0 to 13 %) |
-| tube | 32 x 25 x 62 | 27 | plastic | 8 of 40 (10 to 35 %) | 4 of 40 (4 to 23 %) |
-| printed | 80 x 30 x 20 | 40 | plastic | 8 of 40 (10 to 35 %) | 5 of 40 (5 to 26 %) |
-| bottle | 38 x 84 | 90 | plastic | 14 of 40 (22 to 50 %) | 2 of 40 (1 to 17 %) |
-| carton | 55 x 42 x 25 | 20 | cardboard | 14 of 40 (22 to 50 %) | 4 of 40 (4 to 23 %) |
-| slug | 45 x 56 | 700 | metal | 18 of 40 (31 to 60 %) | 3 of 40 (3 to 20 %) |
+| Part | Size, mm | Mass, g | Material | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---:|---|---|---|---|
+| roller | 25 x 40 | 28 | plastic | 5 of 40 (5 to 26 %) | 0 of 40 (0 to 9 %) | 0 of 40 (0 to 9 %) |
+| bar | 15 x 15 x 55 | 33 | metal | 5 of 40 (5 to 26 %) | 1 of 40 (0 to 13 %) | 0 of 40 (0 to 9 %) |
+| rod | 18 x 62 | 43 | metal | 6 of 40 (7 to 29 %) | 0 of 40 (0 to 9 %) | 0 of 40 (0 to 9 %) |
+| cube | 30 x 30 x 30 | 73 | metal | 6 of 40 (7 to 29 %) | 1 of 40 (0 to 13 %) | 1 of 40 (0 to 13 %) |
+| tube | 32 x 25 x 62 | 27 | plastic | 7 of 40 (9 to 32 %) | 0 of 40 (0 to 9 %) | 0 of 40 (0 to 9 %) |
+| ring | 42 x 34 x 26 | 98 | metal | 6 of 40 (7 to 29 %) | 1 of 40 (0 to 13 %) | 0 of 40 (0 to 9 %) |
+| pin | 28 x 50 | 242 | metal | 9 of 40 (12 to 38 %) | 0 of 40 (0 to 9 %) | 0 of 40 (0 to 9 %) |
+| bottle | 38 x 84 | 90 | plastic | 8 of 40 (10 to 35 %) | 1 of 40 (0 to 13 %) | 0 of 40 (0 to 9 %) |
+| block | 50 x 25 x 20 | 68 | metal | 12 of 40 (18 to 45 %) | 1 of 40 (0 to 13 %) | 0 of 40 (0 to 9 %) |
+| printed | 80 x 30 x 20 | 40 | plastic | 12 of 40 (18 to 45 %) | 5 of 40 (5 to 26 %) | 1 of 40 (0 to 13 %) |
+| slug | 45 x 56 | 700 | metal | 19 of 40 (33 to 63 %) | 3 of 40 (3 to 20 %) | 0 of 40 (0 to 9 %) |
+| carton | 55 x 42 x 25 | 20 | cardboard | 21 of 40 (37 to 67 %) | 3 of 40 (3 to 20 %) | 0 of 40 (0 to 9 %) |
 
 </details>
 
@@ -256,47 +270,50 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | 12 mixed parts, thrown into the container. Deep bin, 120 mm high |
-| **Settings** | Seeds 360 to 399, the same for both hands. The place, size, mass and friction of the parts change with the seed<br>Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most. The hand always comes straight from above |
+| **Settings** | Seeds 420 to 459, the same for all hands. The place, size, mass and friction of the parts change with the seed<br>Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most. The hand always comes straight from above |
 | **Number of runs** | 40 for each hand and each container |
-| **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/deep/summary.json](../../dev/simulation/mujoco/results/link/deep/summary.json), [link/deep/by_part.csv](../../dev/simulation/mujoco/results/link/deep/by_part.csv), [link/deep/inputs.json](../../dev/simulation/mujoco/results/link/deep/inputs.json), [rail/deep/summary.json](../../dev/simulation/mujoco/results/rail/deep/summary.json), [rail/deep/by_part.csv](../../dev/simulation/mujoco/results/rail/deep/by_part.csv), [rail/deep/inputs.json](../../dev/simulation/mujoco/results/rail/deep/inputs.json) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/deep](../../dev/simulation/mujoco/results/rail/deep), [iris/deep](../../dev/simulation/mujoco/results/iris/deep) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
 More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from left_over.link=e4eb540e08ef:earlier_parts_and_program left_over.rail=f126aedb1b6c:earlier_parts_and_program -->
+<!-- made from left_over.link=a473c00172ef:final left_over.rail=ee5a84d80f0d:final left_over.iris=6bfaa656ddec:final -->
 ## Why do parts stay behind?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** In 89 % of the cases a wall of the container is part of the problem. So a wider container, or parts that do not lie at the wall, help more than another grip. No run ended because the arm hit something.
+**For a builder:** With OLGA Link and OLGA Rail a wall of the container is part of the problem in 91 % of the cases. So a wider container, or parts that do not lie at the wall, help more than another grip. With OLGA Iris other parts are in the way in 84 % of the cases, often a wall as well. Its three fingers close from three sides. 21 of these parts stayed because the arm had hit something and the run ended there.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_left_over_dark.svg">
-  <img src="img/picking_left_over_light.svg" width="520" alt="The wall is in the way: 57% of the parts that stay. The wall is in the way: 117 parts; A wall on one side, a part on the other: 53 parts; Other parts are in the way: 19 parts; A wall and also other parts: 12 parts; Moved, but together with another part: 2 parts; A grip fits, but no way in, or given up: 1 parts.">
+  <img src="img/picking_left_over_light.svg" width="520" alt="Two fingers: a wall is in the way of 91% of the parts that stay. Three fingers: other parts, 84%. The wall is in the way: 215 parts; A wall and also other parts: 177 parts; Other parts are in the way: 162 parts; A wall on one side, a part on the other: 50 parts; A grip fits, but no way in, or given up: 4 parts; Moved, but together with another part: 3 parts.">
 </picture>
+</p>
+
+<p>
+<img src="../../dev/simulation/mujoco/results/link/media/left_over.jpg" width="520" alt="OLGA Link, end of the run that left the most parts behind, simulated">
+<br><sub>OLGA Link, end of the run that left the most parts behind, simulated</sub>
 </p>
 
 **How far to trust it:** The reason is the opinion of our robot program. It looks only at the end of a run. A smarter program can find grips that ours does not see, and the short trial above shows that.
 
 <details><summary>All numbers of the chart, in parts</summary>
 
-| Reason | low bin, Link | low bin, Rail |
-|---|---:|---:|
-| The wall is in the way | 60 | 57 |
-| A wall on one side, a part on the other | 26 | 27 |
-| Other parts are in the way | 9 | 10 |
-| A wall and also other parts | 8 | 4 |
-| Moved, but together with another part | 1 | 1 |
-| A grip fits, but no way in, or given up | 0 | 1 |
-| All parts in the container | 480 | 480 |
+| Reason | low bin, Link | low bin, Rail | low bin, Iris |
+|---|---:|---:|---:|
+| The wall is in the way | 76 | 75 | 64 |
+| A wall and also other parts | 1 | 2 | 174 |
+| Other parts are in the way | 4 | 16 | 142 |
+| A wall on one side, a part on the other | 17 | 23 | 10 |
+| A grip fits, but no way in, or given up | 0 | 0 | 4 |
+| Moved, but together with another part | 0 | 0 | 3 |
+| All parts in the container | 480 | 480 | 480 |
 
 </details>
 
@@ -305,38 +322,36 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | Every part that was not moved by its own grip. For parts that were left we took away the walls, then the other parts, and asked the program again if a grip fits |
-| **Settings** | Seeds 360 to 399, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
+| **Settings** | Seeds 420 to 459, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
 | **Number of runs** | 40 for each hand, low bin only |
-| **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [link/shallow/failures.csv](../../dev/simulation/mujoco/results/link/shallow/failures.csv), [link/shallow/left_over.csv](../../dev/simulation/mujoco/results/link/shallow/left_over.csv), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json), [rail/shallow/failures.csv](../../dev/simulation/mujoco/results/rail/shallow/failures.csv), [rail/shallow/left_over.csv](../../dev/simulation/mujoco/results/rail/shallow/left_over.csv) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [iris/shallow](../../dev/simulation/mujoco/results/iris/shallow) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
 More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from grips.link=152f4a7f6190:earlier_parts_and_program grips.rail=6fb033027ca2:earlier_parts_and_program -->
+<!-- made from grips.link=fa1ae4a419e3:final grips.rail=86c703289b30:final grips.iris=08fdfb1db56d:final -->
 ## How many grips fail, and why?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** When the hand can close on a part, it nearly always holds it: OLGA Link 494 of 500 grips and OLGA Rail 403 of 407 grips. In 3 failed grips the arm hit something and stopped. Look at these runs before you let a real robot do it. A grip that worked is not always clean: the worst one let the part slide 21 mm in the hand (OLGA Link, low bin, 55 mm high).
+**For a builder:** When the hand can close on a part, it nearly always holds it: OLGA Link 498 of 499 grips and OLGA Rail 380 of 380 grips. Less sure is OLGA Iris 85 of 108 grips. In 2 failed grips the arm hit something and stopped. Look at these runs before you let a real robot do it. A grip that worked is not always clean: the worst one let the part slide 4 mm in the hand (OLGA Rail, low bin, 55 mm high).
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_grips_dark.svg">
-  <img src="img/picking_grips_light.svg" width="520" alt="10 of 907 grips failed. Low bin, 55 mm high, OLGA Link: 376 of 376 worked; Low bin, 55 mm high, OLGA Rail: 380 of 383 worked; Deep bin, 120 mm high, OLGA Link: 118 of 124 worked; Deep bin, 120 mm high, OLGA Rail: 23 of 24 worked.">
+  <img src="img/picking_grips_light.svg" width="520" alt="With two flat fingers 1 of 879 grips failed, with three round ones 23 of 108. Low bin, 55 mm high, OLGA Link: 382 of 382 worked; Low bin, 55 mm high, OLGA Rail: 364 of 364 worked; Low bin, 55 mm high, OLGA Iris: 83 of 106 worked; Deep bin, 120 mm high, OLGA Link: 116 of 117 worked; Deep bin, 120 mm high, OLGA Rail: 16 of 16 worked; Deep bin, 120 mm high, OLGA Iris: 2 of 2 worked.">
 </picture>
 </p>
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_failed_grips_dark.svg">
-  <img src="img/picking_failed_grips_light.svg" width="520" alt="Most frequent fault: arm stopped, hit something. arm stopped, hit something: 3; stuck on the way up: 2; slipped out: 2; wrong width: 1; blocked on the way down: 1; slipped out, fell into the second bin: 1.">
+  <img src="img/picking_failed_grips_light.svg" width="520" alt="Most frequent fault: wrong width. wrong width: 13; stuck on the way up: 3; blocked on the way down: 2; arm stopped, hit something: 2; slipped out: 2; slipped out, fell outside: 1; slipped out, fell into the second bin: 1.">
 </picture>
 </p>
 
@@ -346,10 +361,12 @@ State: **made with earlier parts and an earlier picking program.**
 
 | Container | Hand | Worked | Failed | Worked, 95 % range | Slide in the hand, middle | 95 of 100 below | Most | Faults |
 |---|---|---:|---:|---|---|---|---|---|
-| Low bin, 55 mm high | OLGA Link | 376 | 0 | 99 to 100 % | 0.18 mm | 0.52 mm | 21.4 mm |  |
-| Low bin, 55 mm high | OLGA Rail | 380 | 3 | 98 to 100 % | 0.17 mm | 0.57 mm | 9 mm | wrong width: 1, stuck on the way up: 1, slipped out: 1 |
-| Deep bin, 120 mm high | OLGA Link | 118 | 6 | 90 to 98 % | 0.3 mm | 0.7 mm | 2.5 mm | arm stopped, hit something: 3, blocked on the way down: 1, stuck on the way up: 1, slipped out, fell into the second bin: 1 |
-| Deep bin, 120 mm high | OLGA Rail | 23 | 1 | 80 to 99 % | 0.3 mm | 0.84 mm | 1.5 mm | slipped out: 1 |
+| Low bin, 55 mm high | OLGA Link | 382 | 0 | 99 to 100 % | 0.19 mm | 0.52 mm | 2.8 mm |  |
+| Low bin, 55 mm high | OLGA Rail | 364 | 0 | 99 to 100 % | 0.19 mm | 0.51 mm | 3.6 mm |  |
+| Low bin, 55 mm high | OLGA Iris | 83 | 23 | 70 to 85 % | 0.2 mm | 1.39 mm | 2.8 mm | wrong width: 13, blocked on the way down: 2, stuck on the way up: 2, arm stopped, hit something: 2, slipped out: 2, slipped out, fell outside: 1, slipped out, fell into the second bin: 1 |
+| Deep bin, 120 mm high | OLGA Link | 116 | 1 | 95 to 100 % | 0.23 mm | 0.77 mm | 1.5 mm | stuck on the way up: 1 |
+| Deep bin, 120 mm high | OLGA Rail | 16 | 0 | 81 to 100 % | 0.24 mm | 0.72 mm | 0.7 mm |  |
+| Deep bin, 120 mm high | OLGA Iris | 2 | 0 | 34 to 100 % | 0.21 mm | 0.27 mm | 0.3 mm |  |
 
 </details>
 
@@ -358,31 +375,29 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | Every try to grip a part, good and bad |
-| **Settings** | Seeds 360 to 399, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
+| **Settings** | Seeds 420 to 459, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
 | **Number of runs** | 40 for each hand and each container |
-| **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [link/deep/summary.json](../../dev/simulation/mujoco/results/link/deep/summary.json), [link/deep/inputs.json](../../dev/simulation/mujoco/results/link/deep/inputs.json), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json), [rail/deep/summary.json](../../dev/simulation/mujoco/results/rail/deep/summary.json), [rail/deep/inputs.json](../../dev/simulation/mujoco/results/rail/deep/inputs.json) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep), [iris/shallow](../../dev/simulation/mujoco/results/iris/shallow), [iris/deep](../../dev/simulation/mujoco/results/iris/deep) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
 More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from pick_time.link=152f4a7f6190:earlier_parts_and_program pick_time.rail=6fb033027ca2:earlier_parts_and_program -->
+<!-- made from pick_time.link=fa1ae4a419e3:final pick_time.rail=86c703289b30:final pick_time.iris=08fdfb1db56d:final -->
 ## How long does one pick take?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** With pushing and failed tries the robot moves 2.7 to 5 parts per minute, without the time for the camera. Where pushing takes the largest share, it is 24 s of a run.
+**For a builder:** In the low bin (55 mm high) the robot moves 5.1 parts per minute with OLGA Link, 4.7 with OLGA Rail and 1.4 with OLGA Iris. Pushing and failed tries are counted, the time for the camera is not.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_time_dark.svg">
-  <img src="img/picking_time_light.svg" width="520" alt="One pick takes 5.3 to 6.1 s, middle value. Low bin, 55 mm high, OLGA Link: 6.1 s; Low bin, 55 mm high, OLGA Rail: 6.0 s; Deep bin, 120 mm high, OLGA Link: 6.0 s; Deep bin, 120 mm high, OLGA Rail: 5.3 s.">
+  <img src="img/picking_time_light.svg" width="520" alt="One pick takes 5.0 to 6.1 s, middle value. Low bin, 55 mm high, OLGA Link: 6.1 s; Low bin, 55 mm high, OLGA Rail: 6.1 s; Low bin, 55 mm high, OLGA Iris: 5.6 s; Deep bin, 120 mm high, OLGA Link: 6.0 s; Deep bin, 120 mm high, OLGA Rail: 5.0 s; Deep bin, 120 mm high, OLGA Iris: 5.4 s.">
 </picture>
 </p>
 
@@ -392,10 +407,12 @@ State: **made with earlier parts and an earlier picking program.**
 
 | Container | Hand | 1 of 10 is faster | Middle | 9 of 10 are faster | Slowest | Parts per minute | Run: down | close | carry | open | push | other |
 |---|---|---|---|---|---|---:|---|---|---|---|---|---|
-| Low bin, 55 mm high | OLGA Link | 5.02 s | 6.1 s | 7.13 s | 8.2 s | 4.8 | 28 s | 4 s | 25 s | 3 s | 29 s | 28 s |
-| Low bin, 55 mm high | OLGA Rail | 5.03 s | 5.95 s | 6.9 s | 8 s | 5.0 | 28 s | 4 s | 25 s | 3 s | 27 s | 27 s |
-| Deep bin, 120 mm high | OLGA Link | 4.86 s | 5.98 s | 6.8 s | 8 s | 2.7 | 8 s | 1 s | 9 s | 1 s | 24 s | 23 s |
-| Deep bin, 120 mm high | OLGA Rail | 4.78 s | 5.35 s | 6.26 s | 7.1 s | 4.0 | 1 s | 0 s | 2 s | 0 s | 2 s | 3 s |
+| Low bin, 55 mm high | OLGA Link | 5.06 s | 6.11 s | 7.02 s | 8.1 s | 5.1 | 28 s | 4 s | 26 s | 3 s | 27 s | 25 s |
+| Low bin, 55 mm high | OLGA Rail | 5.02 s | 6.06 s | 6.88 s | 8 s | 4.7 | 27 s | 3 s | 24 s | 3 s | 31 s | 29 s |
+| Low bin, 55 mm high | OLGA Iris | 4.88 s | 5.63 s | 6.59 s | 7.6 s | 1.4 | 8 s | 1 s | 6 s | 1 s | 41 s | 34 s |
+| Deep bin, 120 mm high | OLGA Link | 4.98 s | 6 s | 7.09 s | 8.2 s | 2.6 | 8 s | 1 s | 8 s | 1 s | 26 s | 23 s |
+| Deep bin, 120 mm high | OLGA Rail | 4.65 s | 5.03 s | 6.02 s | 6.4 s | 3.3 | 1 s | 0 s | 1 s | 0 s | 2 s | 3 s |
+| Deep bin, 120 mm high | OLGA Iris | 4.94 s | 5.44 s | 5.94 s | 6.1 s | 1.4 | 0 s | 0 s | 0 s | 0 s | 1 s | 1 s |
 
 </details>
 
@@ -404,38 +421,36 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | Time from the plan to the release, only picks that worked |
-| **Settings** | Seeds 360 to 399, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
+| **Settings** | Seeds 420 to 459, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
 | **Number of runs** | 40 for each hand and each container |
-| **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [link/shallow/summary.json](../../dev/simulation/mujoco/results/link/shallow/summary.json), [link/shallow/inputs.json](../../dev/simulation/mujoco/results/link/shallow/inputs.json), [link/deep/summary.json](../../dev/simulation/mujoco/results/link/deep/summary.json), [link/deep/inputs.json](../../dev/simulation/mujoco/results/link/deep/inputs.json), [rail/shallow/summary.json](../../dev/simulation/mujoco/results/rail/shallow/summary.json), [rail/shallow/inputs.json](../../dev/simulation/mujoco/results/rail/shallow/inputs.json), [rail/deep/summary.json](../../dev/simulation/mujoco/results/rail/deep/summary.json), [rail/deep/inputs.json](../../dev/simulation/mujoco/results/rail/deep/inputs.json) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep), [iris/shallow](../../dev/simulation/mujoco/results/iris/shallow), [iris/deep](../../dev/simulation/mujoco/results/iris/deep) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
 More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from flange_load.link=6bf6556cc41f:earlier_parts_and_program flange_load.rail=ca5be7d9788e:earlier_parts_and_program -->
+<!-- made from flange_load.link=e1b6fcadb904:final flange_load.rail=47e5903a5df5:final flange_load.iris=53fb2631777d:final -->
 ## Does the hand overload the robot flange?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** Held level, OLGA Link may carry about 550 g before the robot flange is at its limit of 2.35 N m. Held level, OLGA Rail may carry about 800 g before the robot flange is at its limit of 2.35 N m. In the good picks the load is over the limit for 0.4 s at most. The limit is made for a steady load, and nobody told us if the robot takes such knocks. In 3 grips the arm hit something and stopped. The highest load there was 24 N m.
+**For a builder:** Held level, OLGA Link may carry about 550 g, OLGA Rail 800 g and OLGA Iris 750 g. With more than that the robot flange is over its limit of 2.35 N m. In the good picks the load is over the limit for 1.24 s at most. The limit is made for a steady load, and nobody told us if the robot takes such knocks. In 2 grips the arm hit something and stopped. The highest load there was 11 N m.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_flange_still_dark.svg">
-  <img src="img/picking_flange_still_light.svg" width="520" alt="OLGA Link with the heaviest part: over the limit. Limit 2.35 N m. OLGA Link alone 1.04 N m, with the heaviest part 2.83 N m; OLGA Rail alone 0.97 N m, with the heaviest part 2.27 N m.">
+  <img src="img/picking_flange_still_light.svg" width="520" alt="OLGA Link and OLGA Iris with the heaviest part: over the limit. Limit 2.35 N m. OLGA Link alone 1.06 N m, with the heaviest part 2.93 N m; OLGA Rail alone 0.97 N m, with the heaviest part 2.30 N m; OLGA Iris alone 1.10 N m, with the heaviest part 2.36 N m.">
 </picture>
 </p>
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_flange_knocks_dark.svg">
-  <img src="img/picking_flange_knocks_light.svg" width="520" alt="78 of 907 picks go over the limit for a moment. The worst pick has 24.2 N m. Low bin, 55 mm high, OLGA Link: 30 of 376 over, highest 6.3 N m; Low bin, 55 mm high, OLGA Rail: 31 of 383 over, highest 8.3 N m; Deep bin, 120 mm high, OLGA Link: 16 of 124 over, highest 24.2 N m; Deep bin, 120 mm high, OLGA Rail: 1 of 24 over, highest 4.7 N m.">
+  <img src="img/picking_flange_knocks_light.svg" width="520" alt="111 of 987 picks go over the limit for a moment. The worst pick has 12.7 N m. Low bin, 55 mm high, OLGA Link: 32 of 382 over, highest 5.4 N m; Low bin, 55 mm high, OLGA Rail: 25 of 364 over, highest 4.6 N m; Low bin, 55 mm high, OLGA Iris: 37 of 106 over, highest 11.4 N m; Deep bin, 120 mm high, OLGA Link: 15 of 117 over, highest 12.7 N m; Deep bin, 120 mm high, OLGA Rail: 1 of 16 over, highest 3.5 N m; Deep bin, 120 mm high, OLGA Iris: 1 of 2 over, highest 7.4 N m.">
 </picture>
 </p>
 
@@ -445,10 +460,12 @@ State: **made with earlier parts and an earlier picking program.**
 
 | Container | Hand | Middle pick | 95 of 100 below | Worst pick | Picks over the limit | Longest time over it, good picks | Heaviest part, held level | Highest twist, limit |
 |---|---|---:|---:|---:|---|---|---:|---|
-| Low bin, 55 mm high | OLGA Link | 0.63 | 2.68 | 6.25 | 30 of 376 | 0.4 s | 2.76 | 0.49 of 1.77 |
-| Low bin, 55 mm high | OLGA Rail | 0.34 | 2.82 | 8.34 | 31 of 383 | 0.4 s | 2.27 | 2.06 of 1.77 |
-| Deep bin, 120 mm high | OLGA Link | 0.74 | 4.20 | 24.20 | 16 of 124 | 0.08 s | 2.83 | 0.80 of 1.77 |
-| Deep bin, 120 mm high | OLGA Rail | 0.41 | 1.95 | 4.74 | 1 of 24 | 0 s | 2.25 | 0.43 of 1.77 |
+| Low bin, 55 mm high | OLGA Link | 0.63 | 2.65 | 5.42 | 32 of 382 | 0.4 s | 2.81 | 0.90 of 1.77 |
+| Low bin, 55 mm high | OLGA Rail | 0.37 | 2.53 | 4.62 | 25 of 364 | 0.04 s | 2.20 | 1.40 of 1.77 |
+| Low bin, 55 mm high | OLGA Iris | 1.68 | 6.78 | 11.44 | 37 of 106 | 1.24 s | 2.36 | 1.31 of 1.77 |
+| Deep bin, 120 mm high | OLGA Link | 0.77 | 3.72 | 12.66 | 15 of 117 | 0.52 s | 2.93 | 1.08 of 1.77 |
+| Deep bin, 120 mm high | OLGA Rail | 0.48 | 1.74 | 3.48 | 1 of 16 | 0.12 s | 2.30 | 0.22 of 1.77 |
+| Deep bin, 120 mm high | OLGA Iris | 4.44 | 7.14 | 7.44 | 1 of 2 | 0.04 s | 1.21 | 0.94 of 1.77 |
 
 </details>
 
@@ -457,31 +474,29 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | Bending moment at the robot flange: held still with the heaviest part, and the highest value in every pick |
-| **Settings** | Seeds 360 to 399, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
+| **Settings** | Seeds 420 to 459, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings. The hand always comes straight from above |
 | **Number of runs** | 40 for each hand and each container |
-| **State** | OLGA Link: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it.<br>OLGA Rail: Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [link/shallow](../../dev/simulation/mujoco/results/link/shallow), [link/deep](../../dev/simulation/mujoco/results/link/deep), [rail/shallow](../../dev/simulation/mujoco/results/rail/shallow), [rail/deep](../../dev/simulation/mujoco/results/rail/deep), [iris/shallow](../../dev/simulation/mujoco/results/iris/shallow), [iris/deep](../../dev/simulation/mujoco/results/iris/deep) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper link`<br>`python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
 More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- made from tray=c58f1ecfb4f4:earlier_parts_and_program -->
-## How well does OLGA Rail pick small parts from a tray?
+<!-- made from tray.rail=ac6226d1d011:final tray.iris=612f6896647a:final -->
+## How well do the hands pick small parts from a tray?
 
-State: **made with earlier parts and an earlier picking program.**
+State: **final.**
 
-> **Made with earlier parts and an earlier picking program.** The numbers do not describe the hand of today exactly.
-
-**For a builder:** Small parts of 0.4 to 5.3 g that lie apart from each other are easy for OLGA Rail: 100 % were moved. No kind of part was left behind. The robot must know the place of the parts exactly, for example from a tray with fixed places.
+**For a builder:** The parts weigh 0.4 to 5.3 g and lie apart from each other. OLGA Rail moved 100 % of them and left no kind of part behind. OLGA Iris moved 74 % of them, and the worst were clip (38 %), chip (40 %) and plate (48 %). OLGA Iris found no free grip for 123 of 480 parts. The parts lie about 45 mm apart, and three fingers often need more room than that. The grips that failed were all on the clip and the LED. For such trays take two flat fingers. The robot must know the place of the parts exactly, for example from a tray with fixed places.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/picking_tray_dark.svg">
-  <img src="img/picking_tray_light.svg" width="520" alt="480 of 480 small parts were moved. nut 100 percent, pin3 100 percent, dowel 100 percent, spacer 100 percent, key 100 percent, chip 100 percent, cube8 100 percent, bushing 100 percent, led 100 percent, clip 100 percent, magnet 100 percent, plate 100 percent.">
+  <img src="img/picking_tray_light.svg" width="520" alt="OLGA Rail moves 100%, OLGA Iris moves 74% of the small parts. clip: OLGA Rail 100 percent, OLGA Iris 38 percent; chip: OLGA Rail 100 percent, OLGA Iris 40 percent; plate: OLGA Rail 100 percent, OLGA Iris 48 percent; nut: OLGA Rail 100 percent, OLGA Iris 78 percent; key: OLGA Rail 100 percent, OLGA Iris 80 percent; pin3: OLGA Rail 100 percent, OLGA Iris 82 percent; dowel: OLGA Rail 100 percent, OLGA Iris 82 percent; spacer: OLGA Rail 100 percent, OLGA Iris 82 percent; led: OLGA Rail 100 percent, OLGA Iris 82 percent; magnet: OLGA Rail 100 percent, OLGA Iris 88 percent; cube8: OLGA Rail 100 percent, OLGA Iris 90 percent; bushing: OLGA Rail 100 percent, OLGA Iris 100 percent.">
 </picture>
 </p>
 
@@ -489,20 +504,20 @@ State: **made with earlier parts and an earlier picking program.**
 
 <details><summary>All numbers of the chart</summary>
 
-| Part | Moved |
-|---|---|
-| nut | 40 of 40 |
-| pin3 | 40 of 40 |
-| dowel | 40 of 40 |
-| spacer | 40 of 40 |
-| key | 40 of 40 |
-| chip | 40 of 40 |
-| cube8 | 40 of 40 |
-| bushing | 40 of 40 |
-| led | 40 of 40 |
-| clip | 40 of 40 |
-| magnet | 40 of 40 |
-| plate | 40 of 40 |
+| Part | OLGA Rail | OLGA Iris |
+|---|---|---|
+| nut | 40 of 40 | 31 of 40 |
+| pin3 | 40 of 40 | 33 of 40 |
+| dowel | 40 of 40 | 33 of 40 |
+| spacer | 40 of 40 | 33 of 40 |
+| key | 40 of 40 | 32 of 40 |
+| chip | 40 of 40 | 16 of 40 |
+| cube8 | 40 of 40 | 36 of 40 |
+| bushing | 40 of 40 | 40 of 40 |
+| led | 40 of 40 | 33 of 40 |
+| clip | 40 of 40 | 15 of 40 |
+| magnet | 40 of 40 | 35 of 40 |
+| plate | 40 of 40 | 19 of 40 |
 
 </details>
 
@@ -511,13 +526,13 @@ State: **made with earlier parts and an earlier picking program.**
 | | |
 |---|---|
 | **What we loaded or changed** | 12 small parts that lie apart from each other on a flat tray |
-| **Settings** | Seeds 360 to 399. Grip 10 or 15 N. The fingertips stay 0.8 mm above the tray. The hand always comes straight from above |
-| **Number of runs** | 40, with 12 parts each |
-| **State** | Made with earlier parts and an earlier picking program. Run of 25 December 2026, seeds 360 to 399. The hands and the picking program changed after it. |
-| **Result of** | 2026-12-25 |
-| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo. The programs of today make new numbers, not these |
-| **Raw data** | [summary.json](../../dev/simulation/mujoco/results/rail/tray/summary.json), [inputs.json](../../dev/simulation/mujoco/results/rail/tray/inputs.json), [runs.csv](../../dev/simulation/mujoco/results/rail/tray/runs.csv), [by_part.csv](../../dev/simulation/mujoco/results/rail/tray/by_part.csv) |
-| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper rail` |
+| **Settings** | Seeds 420 to 459. Grip 10 or 15 N. The fingertips stay 0.8 mm above the tray. OLGA Link is not in this test, because its fingertips move down while they close. The hand always comes straight from above |
+| **Number of runs** | 40 for each hand, with 12 parts each |
+| **State** | OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [run_all.py](../../dev/simulation/mujoco/run_all.py), physics by MuJoCo |
+| **Raw data** | in [rail/tray](../../dev/simulation/mujoco/results/rail/tray), [iris/tray](../../dev/simulation/mujoco/results/iris/tray) |
+| **Make it again** | `python dev/simulation/mujoco/run_all.py --gripper rail`<br>`python dev/simulation/mujoco/run_all.py --gripper iris` |
 
 </details>
 
@@ -569,36 +584,34 @@ State: **short trial, a small sample with earlier parts.**
 
 More: [the trial and its limits](../../dev/simulation/mujoco/results/trial_leaning/README.md).
 
-<!-- made from hand_model_checks.link=07a4ffc5ed7c:older_parts hand_model_checks.rail=beed6013fba5:older_parts -->
+<!-- made from hand_model_checks.link=45aa1f21c967:final hand_model_checks.rail=2172e374f6e4:final hand_model_checks.iris=2fccab2b0523:final -->
 ## Does the simulated hand behave like the calculated one?
 
-State: **made with older parts.**
-
-> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
+State: **final.**
 
 **For a builder:** 2 checks failed. Read them before you use the numbers above:
 
-- **OLGA Link:** Holds 0.7 kg without power, shaken with 0.5 g (part moves 1.99 mm at most); Load on the robot with 0.7 kg, held level (2.47 of 2.35 N m).
+- **OLGA Link:** Holds 0.7 kg without power while it is shaken (part moves 1.6 mm at most at 0.5 g); Load on the robot with 0.7 kg, held level (2.49 of 2.35 N m).
 
 **How far to trust it:** This compares two calculations of ours. It shows that both say the same, not that a real hand does it.
 
 <details><summary>All checks</summary>
 
-| Check | OLGA Link | OLGA Rail |
-|---|---|---|
-| Opens over the whole range | passed, -0.12 to 136.08 mm | passed, -0.17 to 139.27 mm |
-| Opening for each motor angle, with play and springs | passed, 1.888 mm off at most | passed, 0.709 mm off at most |
-| Height of the fingertips | passed, 0.013 mm off at most | passed, 0 mm off at most |
-| Pivots stay together | passed, gap of 0.0005 mm | passed, gap of 0 mm |
-| Pads stay parallel | passed, 0.0017° | passed, 0° |
-| Same movement as motion.json | passed, 0.052 mm off | passed, 0.001 mm off |
-| Less than one turn of the motor | passed, 261.8° | passed, 334.2° |
-| Force that the controller reaches | passed, 0.55 to 3.36 N off | passed, -0.09 to 3.89 N off |
-| Force for a given motor torque | passed, 1.12 % off | passed, 0.02 % off |
-| Feels every part | passed | passed |
-| Holds 0.7 kg without power, shaken with 0.5 g | **FAILED**, part moves 1.99 mm at most | passed, part moves 0.09 mm at most |
-| Load on the robot with 0.7 kg, held level | **FAILED**, 2.47 of 2.35 N m | passed, 1.98 of 2.35 N m |
-| Contact shapes follow the CAD | passed, 1.67 mm too big at most | passed, 1.92 mm too big at most |
+| Check | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---|---|
+| Opens over the whole range | passed, -0.12 to 136.03 mm | passed, -0.09 to 139.13 mm | passed, 2.83 to 146.76 mm |
+| Opening for each motor angle, with play and springs | passed, 1.94 mm off at most | passed, 0.854 mm off at most | passed, 1.26 mm off at most |
+| Height of the fingertips | passed, 0.012 mm off at most | passed, 0 mm off at most | passed, 0 mm off at most |
+| Pivots stay together | passed, gap of 0.0005 mm | passed, gap of 0 mm | passed, gap of 0 mm |
+| Pads stay parallel | passed, 0.0017° | passed, 0° | passed, 0° |
+| Same movement as motion.json | passed, 0.052 mm off | passed, 0.001 mm off | passed, 0.004 mm off |
+| Less than one turn of the motor | passed, 261.8° | passed, 334.2° | passed, 288° |
+| Force that the controller reaches | passed, 0.54 to 3.37 N off | passed, -0.13 to 4.12 N off | passed, -0.21 to 1.49 N off |
+| Force for a given motor torque | passed, 1.13 % off | passed, 0.02 % off | passed, 1.18 % off |
+| Feels every part | passed | passed | passed |
+| Holds 0.7 kg without power while it is shaken | **FAILED**, part moves 1.6 mm at most at 0.5 g | passed, part moves 0.18 mm at most at 0.5 g | passed, part moves 0.02 mm at most at 0.25 g, as the robot does |
+| Load on the robot with 0.7 kg, held level | **FAILED**, 2.49 of 2.35 N m | passed, 1.98 of 2.35 N m | passed, 2.11 of 2.35 N m |
+| Contact shapes follow the CAD | passed, 2.58 mm too big at most | passed, 1.89 mm too big at most | passed, 1.92 mm too big at most |
 
 </details>
 
@@ -608,11 +621,11 @@ State: **made with older parts.**
 |---|---|
 | **What we loaded or changed** | Stroke, force, tilt and springs of the simulated hand, compared with the calculation in motion.json |
 | **Settings** | Each check has its own limit, written down in the program |
-| **State** | OLGA Link: Made with older parts. The result is older than the last change of: parts of OLGA Link.<br>OLGA Rail: Made with older parts. The result is older than the last change of: parts of OLGA Rail. |
-| **Result of** | OLGA Link: 2026-12-25<br>OLGA Rail: 2026-12-25 |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
 | **Program** | [olga_checks.py](../../dev/simulation/mujoco/olga_checks.py) |
-| **Raw data** | [results/link/checks.json](../../dev/simulation/mujoco/results/link/checks.json), [results/rail/checks.json](../../dev/simulation/mujoco/results/rail/checks.json) |
-| **Make it again** | `python dev/simulation/mujoco/olga_checks.py link`<br>`python dev/simulation/mujoco/olga_checks.py rail` |
+| **Raw data** | [results/link/checks.json](../../dev/simulation/mujoco/results/link/checks.json), [results/rail/checks.json](../../dev/simulation/mujoco/results/rail/checks.json), [results/iris/checks.json](../../dev/simulation/mujoco/results/iris/checks.json) |
+| **Make it again** | `python dev/simulation/mujoco/olga_checks.py link`<br>`python dev/simulation/mujoco/olga_checks.py rail`<br>`python dev/simulation/mujoco/olga_checks.py iris` |
 
 </details>
 
@@ -664,4 +677,4 @@ State: **made with earlier parts and an earlier picking program.**
 
 More: [the simulation, its rules and its limits](../../dev/simulation/mujoco/README.md).
 
-<!-- text d3a861073acb -->
+<!-- text 740be3c6ebde -->

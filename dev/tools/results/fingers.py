@@ -1,11 +1,13 @@
-"""Hard and soft fingers: do they hold, how far do they bend, and how were the sizes chosen? Both hands use the same fingers, so the charts are in the neutral color."""
+"""Hard and soft fingers: do they hold, how far do they bend, and how were the sizes chosen? OLGA Link and OLGA Rail use the same fingers, so the charts are in the neutral color."""
+import math
+
 import numpy as np
 
 from .core import FINAL, OLDER, Campaign, Chart, down, listed, program, signed
 
 TITLE = 'Fingers'
 INTRO = """
-Both hands use the same fingers. The hard finger is stiff, for exact work. The soft finger bends around the part. We searched the sizes of both in the computer and calculated the winners again with a finer model.
+OLGA Link and OLGA Rail use the same fingers. The hard finger is stiff, for exact work. The soft finger bends around the part. We searched the sizes of both in the computer and calculated the winners again with a finer model. OLGA Iris has its own round fingers, they are on the page about [strength](docs/results/strength.md).
 """
 F = 'dev/simulation/finray/'
 R = F + 'results/'
@@ -50,6 +52,11 @@ def held(c):
     return [(p, min(margins(r, allowed()[1])) * 100 / HOLD_GRIP) for p, l, r in hard(c) if l == 'grip 100 N']
 
 
+def share(margin):
+    """how much of its limit a part uses, in percent, rounded up as on the strength page"""
+    return math.ceil(100 / margin - 1e-6)
+
+
 def hard_rows(c):
     rows = [(f'{LOAD[l]}, {PART[p]}', margins(r, allowed()[0]), r['margin']) for p, l, r in hard(c)]
     rows += [(f'Grip {HOLD_GRIP} N for hours, {PART[p]}', [v * 100 / HOLD_GRIP for v in margins(r, allowed()[1])], m) for (p, m), r in zip(held(c), [r for _, l, r in hard(c) if l == 'grip 100 N'])]
@@ -60,12 +67,13 @@ def hard_charts(c):
     rows = hard_rows(c)
     bad = [n for n, _, m in rows if m < 1]
     title = 'Hard finger: every load is inside our limit' if not bad else f'Hard finger: {len(bad)} of {len(rows)} loads over our limit'
-    draw = lambda T: T.dot_rows(title, 'Big dot: weakest place of the plastic. Gray: other places. The screw joint is not in this chart.', [(n, v, f'margin {down(m)}') for n, v, m in rows], T.same, zone='too much', xmax=6.0, axis_name='margin')
+    from .strength import share_rows
+    draw = lambda T: share_rows(T, title, 'How much of its limit the weakest place of the plastic uses.', [(*n.rpartition(', ')[::2], share(m)) for n, _, m in rows], T.same, '100% = our limit')
     G = [(l, [(p, r) for p, k, r in sorted(hard(c)) if k == l]) for l in ('grip 100 N', 'side 50 N')]
     most = max(r['moves_at_load_mm'] for _, q in G for _, r in q)
     t2 = f'At 100 N the hard finger gives way {mm(most)} mm' if most == max(r['moves_at_load_mm'] for _, r in G[0][1]) else f'The hard finger gives way {mm(most)} mm'
     d2 = lambda T: T.bar_rows(t2, 'Movement at the point of the load, 5 mm below the tip.', [(LOAD[l] if i == 0 else '', r['moves_at_load_mm'], T.same if p == '62' else T.gray, f'{PART[p]} finger: {mm(r["moves_at_load_mm"])} mm') for l, q in G for i, (p, r) in enumerate(q)])
-    return [Chart('fingers_hard', f'{title}. ' + '; '.join(f'{n}: margin {down(m)}' for n, _, m in rows) + '.', draw),
+    return [Chart('fingers_hard', f'{title}. Used share of the limit: ' + '; '.join(f'{n}: {share(m)}%' for n, _, m in rows) + '.', draw),
             Chart('fingers_hard_bend', f'{t2}. ' + '; '.join(f'{LOAD[l]}, {PART[p]}: {mm(r["moves_at_load_mm"])} mm' for l, q in G for p, r in q) + '.', d2)]
 
 
@@ -73,8 +81,8 @@ def hard_meaning(c):
     rows, h, j = hard_rows(c), dict(held(c)), c.get('', 1)
     n, _, m = rows[0]
     grip = max(r['moves_at_load_mm'] for _, l, r in hard(c) if l == 'grip 100 N')
-    t = f'The hard fingers carry a grip of 100 N with a margin of {down(min(r["margin"] for _, l, r in hard(c) if l == "grip 100 N"))} and give way {mm(grip)} mm at the point of the load.'
-    t += f' For a grip that lasts for hours, take {HOLD_GRIP} N or less: the margin is then only {down(min(h.values()))}, because printed plastic gives way slowly.'
+    t = f'With a grip of 100 N the hard fingers use {share(min(r["margin"] for _, l, r in hard(c) if l == "grip 100 N"))} % of our limit and give way {mm(grip)} mm at the point of the load.'
+    t += f' For a grip that lasts for hours, take {HOLD_GRIP} N or less. Printed plastic gives way slowly, so the limit for hours is lower, and {HOLD_GRIP} N already use {share(min(h.values()))} % of it.'
     stop = ''
     if m < 1:
         t += f' The load "{n}" is over our limit.'

@@ -1,18 +1,19 @@
-"""The picking film of the website: one simulated run in MuJoCo, drawn with the real CAD in Blender.
+"""The robot films of the website: a simulated run in MuJoCo, drawn with the real CAD in Blender.
 
-    python dev/tools/hero_film.py run                        simulates one run (seed 2, shallow bin) and saves the pose of every body
+    python dev/tools/hero_film.py run                        simulates one run (seed 2, shallow bin) and saves the pose of every body. movie=tubes with every
+                                                         command: the other film, OLGA Iris and the standing tubes
     python dev/tools/hero_film.py frames                     renders the frames (about 520 at 1920 x 1080), goes on where it stopped
     python dev/tools/hero_film.py frames at=2.6,11.0         only these seconds of the film, to look at them
     python dev/tools/hero_film.py film                       frames to dev/site/video/picking.mp4, picking_small.mp4 and dev/site/img/picking.webp
     python dev/tools/hero_film.py stills [name] [quick=1]    render_on_robot, render_link_bin and render_rail_tray for the site (simulates OLGA Rail on
-                                                         the tray first), pick_grip and pick_carry for the report
+                                                         the tray first), render_iris_tubes, pick_grip and pick_carry for the report
 
 Words after the command: work=<folder for the replays and the frames>, sim=<another dev/simulation/mujoco folder>, cad=<another mechanical folder>.
 Needs the Python of the simulation (dev/simulation/mujoco/requirements.txt), the Python of the CAD kit, imageio-ffmpeg, and BPY_PYTHON for
-the frames (see mechanical/cadkit/photo.py). First make the simulated hands fit the CAD: python dev/simulation/mujoco/from_cad.py link   and rail
+the frames (see mechanical/cadkit/photo.py). First make the simulated hands fit the CAD: python dev/simulation/mujoco/from_cad.py link   and rail, iris
 
 The poses come from the simulation and nothing else: the film runs in real time and no pose is changed by hand. The simulation draws the
-hand with coarse meshes, here every part of mechanical/link sits on the same moving body with its real mesh."""
+hand with coarse meshes, here every part of the CAD sits on the same moving body with its real mesh."""
 import json
 import math
 import os
@@ -26,17 +27,24 @@ SITE, FIG = os.path.join(ROOT, 'dev', 'site'), os.path.join(ROOT, 'docs', 'repor
 
 # camera: look at (m, cell frame), distance (m), azimuth, elevation (deg), vertical field of view (deg). 'tool' = look at the fingertips, smoothed
 #         start s, end s, camera at the start, camera at the end
-#         The seconds belong to FILM, the run below. When the simulation has changed, 'run' prints the new times of the picks: put them here
-SHOTS = [(0.0, 5.67, ((.34, .24, .95), 1.62, 130, -17, 30), ((.39, .26, .92), 1.25, 122, -20, 30)),
-         (5.67, 12.79, (('tool', 0, 0, .055), .62, 112, -24, 30), (('tool', 0, 0, .055), .66, 138, -22, 30)),
-         (12.79, 19.4, ((.40, .28, .90), 1.10, 146, -25, 30), ((.34, .24, .95), 1.62, 130, -17, 30))]
+#         The seconds belong to the run of the film. When the simulation has changed, 'run' prints the new times of the picks: put them here
+# files: name, width, height, quality, limit in MB
+FILMS = {
+    'picking': dict(run=('link', 'shallow', 2), files=[('picking.mp4', W, H, 20, 6), ('picking_small.mp4', 960, 540, 22, 2)],
+                    shots=[(0.0, 5.67, ((.34, .24, .95), 1.62, 130, -17, 30), ((.39, .26, .92), 1.25, 122, -20, 30)),
+                           (5.67, 12.79, (('tool', 0, 0, .055), .62, 112, -24, 30), (('tool', 0, 0, .055), .66, 138, -22, 30)),
+                           (12.79, 19.4, ((.40, .28, .90), 1.10, 146, -25, 30), ((.34, .24, .95), 1.62, 130, -17, 30))]),
+    'tubes': dict(run=('iris', 'tubes', 100), files=[('tubes.mp4', 1280, 720, 21, 3)],
+                  shots=[(26.4, 39.4, ((.41, .30, .85), .88, 126, -28, 30), ((.43, .33, .85), .82, 118, -30, 30))]),
+}
 LEAVE_OUT = ('laptop', 'screen')                                         # things of the cell that only stand in the way of the picture. The pole behind the bed goes too
 # single pictures: hand, what the parts lie in, seed, second, camera, size
 STILLS = {'render_on_robot': ('link', 'shallow', 2, 13.45, (('tool', 0, -.05, .155), 1.05, 138, -18, 30), (1600, 1200)),
           'render_link_bin': ('link', 'shallow', 2, 9.75, (('tool', 0, 0, .05), .62, 116, -22, 30), (1600, 1200)),
-          'render_rail_tray': ('rail', 'tray', 3, 13.35, (('tool', .024, .006, .016), .44, 116, -30, 30), (1600, 1200))}
-FILM = ('link', 'shallow', 2)
+          'render_rail_tray': ('rail', 'tray', 3, 13.35, (('tool', .024, .006, .016), .44, 116, -30, 30), (1600, 1200)),
+          'render_iris_tubes': ('iris', 'tubes', 100, 9.0, (('tool', .01, .02, .035), .56, 118, -28, 30), (1600, 1200))}
 REPORT = {'pick_grip': 9.0, 'pick_carry': 11.35}                          # frames of the film for the report, seconds
+ALSO = {'render_iris_tubes': 'tubes_setup.jpg'}                           # a still that the report shows too
 
 
 # ---- simulate, and collect meshes and poses ----------------------------------------------------------------------
@@ -46,6 +54,9 @@ def words(a):
     k.setdefault('work', os.path.join(tempfile.gettempdir(), 'olga_hero_film'))
     k.setdefault('sim', os.path.join(ROOT, 'dev', 'simulation', 'mujoco'))
     k.setdefault('cad', os.path.join(ROOT, 'mechanical'))
+    k.setdefault('movie', 'picking')
+    if k['movie'] != 'picking':                                        # every film has a folder of its own
+        k['work'] = os.path.join(k['work'], k['movie'])
     os.makedirs(k['work'], exist_ok=True)
     return k
 
@@ -56,10 +67,16 @@ def folder(k, hand, bin_):
     return f
 
 
-def run(k, hand=FILM[0], bin_=FILM[1], seed=FILM[2]):
+def run(k, *of):
     """one run, saved 60 times a second"""
     from pathlib import Path
+    hand, bin_, seed = of or FILMS[k['movie']]['run']
     sys.path.insert(0, k['sim'])
+    if bin_ == 'tubes':                                                # test 4 with the standing tubes, 25 mm between them, the camera up to 6 mm wrong
+        import tubes
+        for r in tubes.table(hand, seed, record_hz=60, save=os.path.join(folder(k, hand, bin_), f'replay_seed{seed:03d}.npz'), verbose=True):
+            print('  ' + ', '.join(f'{a} {r[a]:.2f}' if isinstance(r[a], float) else f'{a} {r[a]}' for a in ('tube', 'D', 'state', 'beside_mark_mm', 'camera_off_mm', 'time_s')))
+        return
     import common
     import pick_place
     common.select(hand, bin_)
@@ -69,7 +86,7 @@ def run(k, hand=FILM[0], bin_=FILM[1], seed=FILM[2]):
         print(f"  {p['part']:8} {p['result']:4} start {p['t_start']:.2f}  lift {p['lift_t']:.2f}  end {p['t_end']:.2f}")
 
 
-def collect(k, times, out=None, hand=FILM[0], bin_=FILM[1], seed=FILM[2]):
+def collect(k, times, out=None, *of):
     """scene.npz and scene.json in the folder out: every visible mesh in the frame of its body, and the pose of every body at the given seconds"""
     import mujoco
     import numpy as np
@@ -80,10 +97,19 @@ def collect(k, times, out=None, hand=FILM[0], bin_=FILM[1], seed=FILM[2]):
     import asm
     import common
     from frames import matrix4
-    from scene_model import compile_scene
-    common.select(hand, bin_)
+    hand, bin_, seed = of or FILMS[k['movie']]['run']
+    marks = []
+    if bin_ == 'tubes':
+        import tubes
+        common.select(hand, 'shallow')
+        scene_model, _, _ = tubes.table_parts()
+        m, info = scene_model.compile_scene(seed, parts=tubes.make_tubes(seed), table=tubes.CELL)
+        marks = [(x / 1000, y / 1000, info['bins']['target'][2]) for x, y in tubes.MARKS]
+    else:
+        from scene_model import compile_scene
+        common.select(hand, bin_)
+        m, _ = compile_scene(seed)
     J = common.load(hand)
-    m, _ = compile_scene(seed)
     d = mujoco.MjData(m)
     z = np.load(os.path.join(folder(k, hand, bin_), f'replay_seed{seed:03d}.npz'))
     qt, qp = z['t'], z['qpos']
@@ -129,8 +155,13 @@ def collect(k, times, out=None, hand=FILM[0], bin_=FILM[1], seed=FILM[2]):
         col = (m.mat_rgba[mt] if mt >= 0 else m.geom_rgba[i])[:3]
         add(v, t, name or f'geom{i}', int(m.geom_bodyid[i]), dict(rgb=col.tolist(), metal=float(max(0, m.mat_metallic[mt])), rough=float(m.mat_roughness[mt]) if m.mat_roughness[mt] >= 0 else .5, box=bool(typ == mujoco.mjtGeom.mjGEOM_BOX)), T)
 
+    for x, y, z_ in marks:                                             # where the tubes have to stand: a cross on the table
+        for a, b in ((.040, .0009), (.0009, .040)):
+            add([[x - a, y - b, z_ + .0004], [x + a, y - b, z_ + .0004], [x + a, y + b, z_ + .0004], [x - a, y + b, z_ + .0004]], [[0, 1, 2], [0, 2, 3]], 'mark', 0, dict(rgb=[.10, .12, .15], metal=0., rough=.8), np.eye(4))
+
     # the hand: every part of the CAD on the body of the simulation it belongs to
     A = asm.Asm(os.path.join(k['cad'], hand))
+    first = A.T.OPENINGS[0]                                            # the bodies of the simulation have their frames where the closed hand has them
     into = lambda g: g if g in J['bodies'] else None
     ids = {g: b for b, g in group.items()}
     spring = {}
@@ -140,7 +171,7 @@ def collect(k, times, out=None, hand=FILM[0], bin_=FILM[1], seed=FILM[2]):
         mat = dict(mat=q.get('mat') or '', col=A.colour(part), own='col' in q)
         F = np.array(matrix4(f), float)
         if into(g):
-            T = np.array(matrix4(A.T.groups(0)[g]), float) @ F
+            T = np.array(matrix4(A.T.groups(first)[g]), float) @ F
             T[:3] /= 1000
             T[:3, 3] -= np.array(J['bodies'][g]['origin']) / 1000
             add(v, t, part, ids[g], mat, T)
@@ -193,17 +224,16 @@ def N0(A, matrix4, b, keep={}):
     """place of a moving group with the hand closed (mm)"""
     import numpy as np
     if b not in keep:
-        keep[b] = np.array(matrix4(A.T.groups(0)[b]), float)
+        keep[b] = np.array(matrix4(A.T.groups(A.T.OPENINGS[0])[b]), float)
     return keep[b]
 
 
-def film_times():
+def film_times(k):
     """second and shot of every frame"""
-    out, t = [], 0
-    end = SHOTS[-1][1]
-    for n in range(int(round(end * FPS)) + 1):
+    out, shots = [], FILMS[k['movie']]['shots']
+    for n in range(int(round(shots[0][0] * FPS)), int(round(shots[-1][1] * FPS)) + 1):
         s = n / FPS
-        i = max(j for j, q in enumerate(SHOTS) if s >= q[0] - 1e-9)
+        i = max(j for j, q in enumerate(shots) if s >= q[0] - 1e-9)
         out.append((s, i))
     return out
 
@@ -219,7 +249,7 @@ def cameras(k, times, idx):
         tool = np.stack([np.convolve(np.pad(tool[:, c], n, mode='edge'), w / w.sum(), 'valid') for c in range(3)], 1)
     out = []
     for s, i in zip(times, idx):
-        t0, t1, a, b = SHOTS[i]
+        t0, t1, a, b = FILMS[k['movie']]['shots'][i]
         u = min(1, max(0, (s - t0) / (t1 - t0)))
         u = u * u * (3 - 2 * u) if i != 1 else u
 
@@ -234,17 +264,18 @@ def cameras(k, times, idx):
 
 
 def frames(k):
-    all_ = film_times()
+    all_ = film_times(k)
     if 'at' in k:
         want = [float(q) for q in k['at'].split(',')]
         all_ = [min(all_, key=lambda q: abs(q[0] - w)) for w in want]
     times, idx = [q[0] for q in all_], [q[1] for q in all_]
     if 'at' in k:                                                      # the smoothed camera needs the whole path
-        collect(k, [q[0] for q in film_times()])
+        collect(k, [q[0] for q in film_times(k)])
     elif not os.path.exists(os.path.join(k['work'], 'scene.json')) or 'fresh' in k:
         collect(k, times)
-    cam = cameras(k, [q[0] for q in film_times()], [q[1] for q in film_times()])
-    job = dict(work=k['work'], cad=k['cad'], cam=cam, only=[round(t * FPS) for t in times] if 'at' in k else None, w=int(k.get('w', W)), h=int(k.get('h', H)), samples=int(k.get('samples', 48)))
+    n0 = round(film_times(k)[0][0] * FPS)                                # a film may begin in the middle of a run: its first frame is frame 0
+    cam = cameras(k, [q[0] for q in film_times(k)], [q[1] for q in film_times(k)])
+    job = dict(work=k['work'], cad=k['cad'], cam=cam, only=[round(t * FPS) - n0 for t in times] if 'at' in k else None, w=int(k.get('w', W)), h=int(k.get('h', H)), samples=int(k.get('samples', 48)))
     blender(job)
 
 
@@ -277,7 +308,10 @@ def stills(k):
         quick = 'quick' in k
         blender(dict(work=out, cad=k['cad'], cam=[dict(eye=eye(look, r, az, el), look=look, fov=fov, shot=0, focus=r)], only=[0], w=w // (2 if quick else 1), h=h // (2 if quick else 1), samples=32 if quick else 256))
         if not quick:
-            webp(Image.open(os.path.join(out, 'look', 'f0000.png')).convert('RGB'), n)
+            pic = Image.open(os.path.join(out, 'look', 'f0000.png')).convert('RGB')
+            webp(pic, n)
+            if n in ALSO:
+                pic.save(os.path.join(FIG, ALSO[n]), quality=90, optimize=True)
     if not k['names'] or 'report' in k['names']:
         os.makedirs(FIG, exist_ok=True)
         for n, t in REPORT.items():
@@ -289,11 +323,11 @@ def film(k):
     """the frames to two films and the first picture. The last FADE frames run into the start, so that the loop has no jump"""
     import imageio_ffmpeg
     from PIL import Image
-    d = os.path.join(k['work'], 'frames')
-    n = len(film_times())
+    d, files = os.path.join(k['work'], 'frames'), FILMS[k['movie']]['files']
+    n = len(film_times(k))
     pic = lambda i: Image.open(os.path.join(d, f'f{i:04d}.png')).convert('RGB')
     os.makedirs(os.path.join(SITE, 'video'), exist_ok=True)
-    jobs = [('picking.mp4', W, H, k.get('crf', '20'), 6), ('picking_small.mp4', 960, 540, k.get('crf_small', '22'), 2)]
+    jobs = [(f, w, h, k.get('crf', str(q)) if not i else k.get('crf_small', str(q)), mb) for i, (f, w, h, q, mb) in enumerate(files)]
     enc = [subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an', '-vf', f'scale={w}:{h}:flags=lanczos:out_color_matrix=bt709',
                              '-c:v', 'libx264', '-preset', 'slow', '-crf', crf, '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-map_metadata', '-1',
                              '-threads', '4', os.path.join(SITE, 'video', f)], stdin=subprocess.PIPE) for f, w, h, crf, _ in jobs]
@@ -309,7 +343,7 @@ def film(k):
         mb = os.path.getsize(os.path.join(SITE, 'video', f)) / 1e6
         print(f'{f}: {w} x {h}, {(n - FADE) / FPS:.1f} s, {mb:.2f} MB' + ('' if mb < limit else f'  TOO BIG, limit {limit} MB: use a higher crf'))
     from renders import webp
-    webp(pic(FADE), 'picking')
+    webp(pic(FADE), k['movie'])
 
 
 def blender(job):

@@ -1,6 +1,6 @@
-"""The moving pictures of the open hands: both without their front shell, closed to open to closed, drawn with the real CAD in Blender.
+"""The moving pictures of the open hands, closed to open to closed, drawn with the real CAD in Blender: OLGA Link and OLGA Rail without their front shell, OLGA Iris without its crown.
 
-    python dev/tools/mechanism_film.py                       both hands: frames, films, first pictures and GIFs. Goes on where it stopped
+    python dev/tools/mechanism_film.py                       all hands: frames, films, first pictures and GIFs. Goes on where it stopped
     python dev/tools/mechanism_film.py frames link           only the frames of one hand
     python dev/tools/mechanism_film.py frames rail at=0,.5,1 only these places of the way (0 closed, 1 open), into the folder look, to see them
     python dev/tools/mechanism_film.py film                  frames to dev/site/video/mechanism_*.mp4, dev/site/img/mechanism_*.webp and docs/img/*_moving.gif
@@ -11,7 +11,7 @@ Needs the Python of the CAD kit, Pillow, imageio-ffmpeg, and BPY_PYTHON for the 
 Every place of every part comes from groups() in mechanical/<hand>/table.py, the same table the overlap check uses, springs included.
 The motor angle runs like a pendulum, so the hand never stops hard, and the way back is the same frames in reverse.
 Orange: what the motor turns. Blue: what it pushes. Everything else is gray, whatever its real color. What stands in front of the drive is
-left out: HANDS says what. The lower ends of the blue levers are see-through, so that the rollers behind them are seen."""
+left out: HANDS says what. The lower ends of the blue levers are see-through, so that the rollers behind them are seen. So are the arms of OLGA Iris, which lie above the gears."""
 import fnmatch
 import json
 import math
@@ -29,7 +29,7 @@ BACK = (0xEE, 0xF0, 0xF3)
 #         color, metallic, roughness
 LOOK = {'drive': ((.93, .36, .06), 0, .42), 'push': ((.10, .36, .78), 0, .42), 'body': ((.50, .52, .55), 0, .60), 'arm': ((.74, .755, .78), 0, .55), 'finger': ((.62, .635, .66), 0, .55),
         'pad': ((.30, .31, .33), 0, .7), 'motor': ((.36, .37, .40), .3, .45), 'steel': ((.80, .81, .83), 1, .28), 'roller': ((.97, .97, .97), .2, .25), 'spring': ((.10, .11, .13), .2, .38),
-        'dark': ((.20, .21, .23), .2, .5), 'board': ((.42, .50, .46), 0, .6)}
+        'dark': ((.20, .21, .23), .2, .5), 'board': ((.42, .50, .46), 0, .6), 'glass': ((.74, .755, .78), 0, .55, .42)}                       # a fourth number: how much you see of it
 # hide: (group, part, where) not drawn, where: 'front' = only the half in front of the middle, seen in the closed hand. look: (group, part, look), first line that fits counts
 # cut: (group, part, half that stays). view: direction from the hand to the camera, +y is the front
 HANDS = {
@@ -39,7 +39,10 @@ HANDS = {
     'rail': dict(view=(0, 1, .55), cut=[('jawR', 'Jaw', 'x>1.6')],      # the long arm of the front jaw, its rail and its spring stand in front of the gear. The rear ones are the same parts
                  hide=[('*', q, '') for q in ('Front Shell', 'Deck', 'Foot Strip', 'm3x40*', 'm4x10*', 'insert_m3', 'olga_robot_cable', 'Cable Grommet', 'olga_cable_tie', 'm6*', 'Centring Ring', 'nut_m3')]
                  + [('*', q, 'front') for q in ('spring_*', 'Spring Plug', 'Stop*', 'mgn9*', 'm3x6*', 'm3x8*', 'm3x20*', 'shim_3x6*', 'Nose')] + [('jawR', 'm3x12_c*', ''), ('body', 'm3x12_cap', 'front'), ('body', 'm3_washer', 'front')],
-                 look=[('*', 'pinion*', 'drive'), ('*', 'Hub', 'drive'), ('*', 'rack*', 'push'), ('*', 'spring_*', 'spring'), ('*', 'Jaw', 'arm'), ('*', 'Nose', 'arm'), ('*', 'Spring Plug', 'arm'), ('*', 'Stop*', 'dark')])}
+                 look=[('*', 'pinion*', 'drive'), ('*', 'Hub', 'drive'), ('*', 'rack*', 'push'), ('*', 'spring_*', 'spring'), ('*', 'Jaw', 'arm'), ('*', 'Nose', 'arm'), ('*', 'Spring Plug', 'arm'), ('*', 'Stop*', 'dark')]),
+    'iris': dict(view=(.25, -.70, 1.25), cut=[],
+                 hide=[('*', q, '') for q in ('Crown', 'm4x35_csk', 'm6x12_csk', 'b6805', 'olga_robot_cable', 'Cable Grommet', 'olga_cable_tie', 'Foot Strip', 'm4x10_csk', 'Centring Ring')],
+                 look=[('*', 'pinion*', 'drive'), ('*', 'Hub', 'drive'), ('*', 'Sector', 'push'), ('*', 'Arm', 'glass'), ('*', 'Body', 'body'), ('*', 'Finger Sleeve', 'finger'), ('*', 'spring_*', 'spring')])}
 REST = [('Hard Finger*', 'finger'), ('TPU Pad*', 'pad'), ('ak45*', 'motor'), ('*Shell', 'body'), ('Rear Door', 'body'), ('Pin Cap', 'arm'), ('Stop*', 'dark'), ('olga_board*', 'board'), ('*board*', 'board'), ('plug*', 'dark'), ('USB*', 'body')]
 
 
@@ -53,11 +56,12 @@ def words(a):
 # ---- the CAD -----------------------------------------------------------------------------------------------------
 def way(A, hand):
     """place 0 to 1 -> opening (mm): the motor angle swings like a pendulum. Turned back from the angle, because near its parking place the disc of OLGA Link turns while the fingers stand still"""
-    turn = A.T.D.phi if hand == 'link' else A.T.TD.P.motor_deg
-    end = turn(140.0)
+    turn = {'link': lambda: A.T.D.phi, 'rail': lambda: A.T.TD.P.motor_deg, 'iris': lambda: A.T.D.motor_deg}[hand]()
+    first, last = A.T.D.CLOSED if hand == 'iris' else 0.0, max(A.T.OPENINGS)
+    end = turn(last)
 
     def opening(u):
-        want, lo, hi = end * (1 - math.cos(math.pi * u)) / 2, 0.0, 140.0
+        want, lo, hi = end * (1 - math.cos(math.pi * u)) / 2, first, last
         for _ in range(60):
             m = (lo + hi) / 2
             lo, hi = (m, hi) if turn(m) < want else (lo, m)
@@ -79,7 +83,7 @@ def collect(hand, folder, places):
     A = asm.Asm(hand)
     o = way(A, hand)
     G = [A.T.groups(o(u)) for u in places]
-    G0 = A.T.groups(0)
+    G0 = A.T.groups(min(A.T.OPENINGS))
     arr, items, seen, pose = {}, [], {}, []
     R = HANDS[hand]
     rollers = {g: f[0] for g, p, f, _ in A.T.CH if p == 'b695zz'}
@@ -142,13 +146,13 @@ def film(k):
         im = Image.alpha_composite(Image.new('RGBA', im.size, (*BACK, 255)), im).convert('RGB')
         return im if im.width == w else im.resize((w, round(w * H / W / 2) * 2), Image.LANCZOS)
 
-    def both(i):
-        a, b = pic('link', i, 450), pic('rail', i, 450)
-        im = Image.new('RGB', (900, a.height + 34), BACK)
-        im.paste(a, (0, 0)); im.paste(b, (450, 0))
+    def every(i):
+        ps = [pic(h, i, 360) for h in HANDS]
+        im = Image.new('RGB', (360 * len(ps), ps[0].height + 34), BACK)
         d, font = ImageDraw.Draw(im), ImageFont.load_default(19)
-        for x, t in ((225, 'OLGA Link'), (675, 'OLGA Rail')):
-            d.text((x, a.height + 14), t, (71, 85, 105), font, 'mm')
+        for n, (h, q) in enumerate(zip(HANDS, ps)):
+            im.paste(q, (360 * n, 0))
+            d.text((360 * n + 180, q.height + 14), 'OLGA ' + h.capitalize(), (71, 85, 105), font, 'mm')
         return im
 
     def encode(path, one, seq, args, limit, inp):
@@ -169,8 +173,8 @@ def film(k):
         bad |= encode(os.path.join(ROOT, 'docs', 'img', f'{h}_moving.gif'), lambda i: pic(h, i, 560), order[::2], gif, 4, ['-r', '100/7'])
         from renders import webp
         webp(pic(h, order[0], W), 'mechanism_' + h, 90_000)
-    if len(names) > 1:
-        bad |= encode(os.path.join(ROOT, 'docs', 'img', 'olga_moving.gif'), both, order[::2], gif, 6, ['-r', '100/7'])
+    if len(names) == len(HANDS):
+        bad |= encode(os.path.join(ROOT, 'docs', 'img', 'olga_moving.gif'), every, order[::2], gif, 6, ['-r', '100/7'])
     return bad
 
 
@@ -200,9 +204,11 @@ def draw(jobfile):
         m.use_nodes = True
         nt = m.node_tree
         b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
-        rgb, metal, rough = LOOK[look]
+        rgb, metal, rough, *clear = LOOK[look]
         b.inputs['Base Color'].default_value = (*(q ** 2.2 for q in rgb), 1)
         b.inputs['Metallic'].default_value, b.inputs['Roughness'].default_value = metal, rough
+        if clear:
+            b.inputs['Alpha'].default_value = clear[0]
         if window is not None:
             tc, di, ra = nt.nodes.new('ShaderNodeTexCoord'), nt.nodes.new('ShaderNodeVectorMath'), nt.nodes.new('ShaderNodeMapRange')
             fl = nt.nodes.new('ShaderNodeVectorMath')

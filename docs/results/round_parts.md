@@ -7,7 +7,7 @@
 
 OLGA Iris has three round fingers, OLGA Link and OLGA Rail have two flat ones. What does the third finger do for round parts, and what does it cost? Here every hand grips tubes that stand upright on a table.
 
-The tubes are aluminium, 80 mm tall, with a 2.5 mm wall. The fingers reach 42 mm down over them. All fingers of a hand press with 60 N together, so 2 x 30 N or 3 x 20 N. The friction is 0.4, our value for metal. The plan was written down [before the runs](../../dev/simulation/mujoco/TUBES.md), with the limits and with what could speak against OLGA Iris.
+The tubes are aluminum, 80 mm tall, with a 2.5 mm wall. The fingers reach 42 mm down over them. All fingers of a hand press with 60 N together, so 2 x 30 N or 3 x 20 N. The friction is 0.4, our value for metal. The plan was written down [before the runs](../../dev/simulation/mujoco/TUBES.md), with the limits and with what could speak against OLGA Iris.
 
 Round parts in a bin, mixed with other parts, are on the page about [picking](picking.md).
 
@@ -18,12 +18,12 @@ Round parts in a bin, mixed with other parts, are on the page about [picking](pi
 | [How hard can you pull before a round part slips?](#how-hard-can-you-pull-before-a-round-part-slips) | final |
 | [How close together may round parts stand?](#how-close-together-may-round-parts-stand) | final |
 
-<!-- made from round_table=6a08e6dbe421:final -->
+<!-- made from round_table=3d89504da80c:final -->
 ## Does the robot put round parts on their marks?
 
 State: **final.**
 
-**For a builder:** With 25 mm between the tubes OLGA Iris put 180 of 180 tubes within 3 mm of their mark, OLGA Link 111 and OLGA Rail 111. Two flat fingers push a tube to the middle in one direction only. In the other direction the error of the camera stays. That is why their dots lie on two lines: the robot turned the hand in one of two ways, to where it had the most room.
+**For a builder:** With 25 mm between the tubes OLGA Iris put 179 of 180 tubes within 3 mm of their mark, OLGA Link 111 and OLGA Rail 111. Two flat fingers push a tube to the middle in one direction only. In the other direction the error of the camera stays. That is why their dots lie on two lines: the robot turned the hand in one of two ways, to where it had the most room.
 
 The price is room. With 10 mm between the tubes the three fingers fit around few of them, and OLGA Iris left 153 of 180 behind. The two others left 9 and 9.
 
@@ -32,18 +32,18 @@ A hand with two fingers can do it too, when it grips every tube twice from two s
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/round_marks_dark.svg">
-  <img src="img/round_marks_light.svg" width="520" alt="Three squares seen from above, one for each hand, with the mark in the middle. OLGA Link: 111 of 180 tubes inside the ring of 3 mm, the furthest 5.9 mm off. OLGA Rail: 111 of 180 tubes inside the ring of 3 mm, the furthest 5.9 mm off. OLGA Iris: 180 of 180 tubes inside the ring of 3 mm, the furthest 0.4 mm off.">
+  <img src="img/round_marks_light.svg" width="520" alt="Three squares seen from above, one for each hand, with the mark in the middle. OLGA Link: 111 of 180 tubes inside the ring of 3 mm, the furthest 5.9 mm off. OLGA Rail: 111 of 180 tubes inside the ring of 3 mm, the furthest 5.9 mm off. OLGA Iris: 179 of 180 tubes inside the ring of 3 mm, the furthest 0.4 mm off.">
 </picture>
 </p>
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/round_gaps_dark.svg">
-  <img src="img/round_gaps_light.svg" width="520" alt="Bars for 35, 25, 15 and 10 mm between the tubes. 35 mm: Link 98 near, 0 not on a mark, Rail 98 near, 0 not on a mark, Iris 178 near, 2 not on a mark. 25 mm: Link 111 near, 0 not on a mark, Rail 111 near, 0 not on a mark, Iris 180 near, 0 not on a mark. 15 mm: Link 105 near, 0 not on a mark, Rail 106 near, 0 not on a mark, Iris 112 near, 68 not on a mark. 10 mm: Link 98 near, 9 not on a mark, Rail 99 near, 9 not on a mark, Iris 27 near, 153 not on a mark.">
+  <img src="img/round_gaps_light.svg" width="520" alt="Bars for 35, 25, 15 and 10 mm between the tubes. 35 mm: Link 98 near, 0 not on a mark, Rail 98 near, 0 not on a mark, Iris 178 near, 2 not on a mark. 25 mm: Link 111 near, 0 not on a mark, Rail 111 near, 0 not on a mark, Iris 179 near, 1 not on a mark. 15 mm: Link 105 near, 0 not on a mark, Rail 106 near, 0 not on a mark, Iris 113 near, 67 not on a mark. 10 mm: Link 98 near, 9 not on a mark, Rail 99 near, 9 not on a mark, Iris 27 near, 153 not on a mark.">
 </picture>
 </p>
 
-**How far to trust it:** The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would centre a tube as well. We have not made such jaws, so they are not in this comparison. All numbers of this test come from 30 tables. When none of 30 goes wrong, up to about one table in ten could still go wrong.
+**How far to trust it:** The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would center a tube as well. We have not made such jaws, so they are not in this comparison. All numbers of this test come from 30 tables. When none of 30 goes wrong, up to about one table in ten could still go wrong.
 
 <details><summary>Every line: 30 tables with six tubes</summary>
 
@@ -51,13 +51,13 @@ A hand with two fingers can do it too, when it grips every tube twice from two s
 |---|---|---:|---:|---:|---:|---|---|---|
 | 10 mm | OLGA Link | 98 | 73 | 9 | 0 | 54 % (47 to 62) | 2.7 mm | 46 s |
 | 10 mm | OLGA Rail | 99 | 72 | 9 | 0 | 55 % (47 to 62) | 2.7 mm | 44 s |
-| 10 mm | OLGA Iris | 27 | 0 | 152 | 1 | 15 % (9 to 21) | 0.1 mm |  |
+| 10 mm | OLGA Iris | 27 | 0 | 153 | 0 | 15 % (9 to 21) | 0.1 mm |  |
 | 15 mm | OLGA Link | 105 | 75 | 0 | 0 | 58 % (50 to 66) | 2.7 mm | 46 s |
 | 15 mm | OLGA Rail | 106 | 74 | 0 | 0 | 59 % (51 to 67) | 2.7 mm | 43 s |
-| 15 mm | OLGA Iris | 112 | 0 | 67 | 1 | 62 % (48 to 76) | 0.1 mm | 43 s |
+| 15 mm | OLGA Iris | 113 | 0 | 66 | 1 | 63 % (49 to 76) | 0.1 mm | 43 s |
 | 25 mm | OLGA Link | 111 | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 45 s |
 | 25 mm | OLGA Rail | 111 | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 43 s |
-| 25 mm | OLGA Iris | 180 | 0 | 0 | 0 | 100 % (100 to 100) | 0.1 mm | 43 s |
+| 25 mm | OLGA Iris | 179 | 0 | 1 | 0 | 99 % (98 to 100) | 0.1 mm | 43 s |
 | 35 mm | OLGA Link | 98 | 82 | 0 | 0 | 54 % (49 to 60) | 2.8 mm | 44 s |
 | 35 mm | OLGA Rail | 98 | 82 | 0 | 0 | 54 % (49 to 60) | 2.8 mm | 42 s |
 | 35 mm | OLGA Iris | 178 | 0 | 2 | 0 | 99 % (97 to 100) | 0.1 mm | 43 s |
@@ -73,10 +73,10 @@ A hand with two fingers can do it too, when it grips every tube twice from two s
 | friction 0.2, 25 mm | OLGA Iris | 180 | 0 | 0 | 0 | 100 % (100 to 100) | 0.2 mm | 42 s |
 | friction 0.6, 25 mm | OLGA Link | 111 | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 45 s |
 | friction 0.6, 25 mm | OLGA Rail | 111 | 69 | 0 | 0 | 62 % (54 to 69) | 2.4 mm | 43 s |
-| friction 0.6, 25 mm | OLGA Iris | 150 | 0 | 30 | 0 | 83 % (77 to 89) | 0.7 mm | 48 s |
+| friction 0.6, 25 mm | OLGA Iris | 158 | 0 | 22 | 0 | 88 % (82 to 93) | 0.7 mm | 48 s |
 | gripped twice, 35 mm | OLGA Link | 174 | 6 | 0 | 0 | 97 % (93 to 99) | 0.2 mm | 69 s |
 | gripped twice, 35 mm | OLGA Rail | 174 | 6 | 0 | 0 | 97 % (93 to 99) | 0.2 mm | 65 s |
-| gripped twice, 35 mm | OLGA Iris | 178 | 0 | 2 | 0 | 99 % (97 to 100) | 0.1 mm | 66 s |
+| gripped twice, 35 mm | OLGA Iris | 178 | 0 | 2 | 0 | 99 % (97 to 100) | 0.1 mm | 67 s |
 | camera right, 25 mm | OLGA Link | 180 | 0 | 0 | 0 | 100 % (100 to 100) | 0.2 mm | 46 s |
 | camera right, 25 mm | OLGA Rail | 180 | 0 | 0 | 0 | 100 % (100 to 100) | 0.2 mm | 42 s |
 | camera right, 25 mm | OLGA Iris | 180 | 0 | 0 | 0 | 100 % (100 to 100) | 0.1 mm | 43 s |
@@ -90,11 +90,11 @@ A hand with two fingers can do it too, when it grips every tube twice from two s
 | 10 mm | OLGA Iris against OLGA Link | −39 points | −49 to −30 | yes |
 | 10 mm | OLGA Iris against OLGA Rail | −40 points | −49 to −31 | yes |
 | 10 mm | OLGA Rail against OLGA Link | +1 points | 0 to +2 | no |
-| 15 mm | OLGA Iris against OLGA Link | +4 points | −11 to +18 | no |
-| 15 mm | OLGA Iris against OLGA Rail | +3 points | −12 to +18 | no |
+| 15 mm | OLGA Iris against OLGA Link | +4 points | −11 to +19 | no |
+| 15 mm | OLGA Iris against OLGA Rail | +4 points | −11 to +18 | no |
 | 15 mm | OLGA Rail against OLGA Link | +1 points | 0 to +2 | no |
-| 25 mm | OLGA Iris against OLGA Link | +38 points | +31 to +46 | yes |
-| 25 mm | OLGA Iris against OLGA Rail | +38 points | +31 to +46 | yes |
+| 25 mm | OLGA Iris against OLGA Link | +38 points | +30 to +46 | yes |
+| 25 mm | OLGA Iris against OLGA Rail | +38 points | +30 to +46 | yes |
 | 25 mm | OLGA Rail against OLGA Link | 0 points | 0 to 0 | no |
 | 35 mm | OLGA Iris against OLGA Link | +44 points | +39 to +49 | yes |
 | 35 mm | OLGA Iris against OLGA Rail | +44 points | +39 to +49 | yes |
@@ -110,7 +110,7 @@ A hand with two fingers can do it too, when it grips every tube twice from two s
 | **Settings** | CR3 arm at half of its top speed at most. Every hand gets the same tables, the same camera errors and the same program. Each tube is tried twice at most. Friction 0.4, in two controls 0.2 and 0.6 |
 | **Number of runs** | 720 tables, 4320 tubes |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2027-01-02, check number of the parts `0c31b6b1` |
+| **Result of** | 2027-01-02, check number of the parts `fce1fac1` |
 | **Program** | [`tubes.py`](../../dev/simulation/mujoco/tubes.py) in MuJoCo, tables from [`tubes_report.py`](../../dev/simulation/mujoco/tubes_report.py) |
 | **Raw data** | [summary.json](../../dev/simulation/mujoco/results/tubes/summary.json), [table.csv](../../dev/simulation/mujoco/results/tubes/table.csv) |
 | **Make it again** | `python dev/simulation/mujoco/tubes.py table --jobs 4`<br>`python dev/simulation/mujoco/tubes_report.py` |
@@ -119,32 +119,32 @@ A hand with two fingers can do it too, when it grips every tube twice from two s
 
 More: [the plan, the limits and all tables](../../dev/simulation/mujoco/TUBES.md).
 
-<!-- made from round_centre=f30aaf9ca1a6:final -->
+<!-- made from round_centre=d0343955b64e:final -->
 ## Does the grip pull a round part to the middle of the hand?
 
 State: **final.**
 
-**For a builder:** OLGA Iris centres a 40 mm tube from every side as long as it stands at most 4 mm off the middle. Further off it can jam between two fingers. The hand notices that, because its fingers stop too early or too late for the width of the tube, and can try again.
+**For a builder:** OLGA Iris centers a 40 mm tube from every side as long as it stands at most 6 mm off the middle. Further off it can jam between two fingers. The hand notices that, because its fingers stop too early or too late for the width of the tube, and can try again. Of the 24 tubes that stood 8 mm off, none fell out of the hand.
 
-The size of the tube and the friction change this limit: it is 2 to 10 mm for tubes from 20 to 100 mm at friction 0.4, 6 to 12 mm at 0.2 and 0 to 2 mm at 0.6. There 0 mm means that even 2 mm off was too much from one of the 24 sides. OLGA Link and OLGA Rail centre only in the direction in which they close. Across it the tube stays where it was, up to 12 mm off in this test. Nothing jams there.
+The size of the tube and the friction change this limit: it is 2 to 10 mm for tubes from 20 to 100 mm at friction 0.4, 6 to 12 mm at 0.2 and 0 to 2 mm at 0.6. There 0 mm means that even 2 mm off was too much from one of the 24 sides. OLGA Link and OLGA Rail center only in the direction in which they close. Across it the tube stays where it was, up to 12 mm off in this test. Nothing jams there.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/round_centre_dark.svg">
-  <img src="img/round_centre_light.svg" width="520" alt="Two rows of three squares, seen from above. Tube 4 mm off the middle before the grip, worst place after it: OLGA Link 4.0 mm, OLGA Rail 4.0 mm, OLGA Iris 0.1 mm. Tube 8 mm off the middle before the grip, worst place after it: OLGA Link 8.0 mm, OLGA Rail 8.0 mm, OLGA Iris 7.3 mm.">
+  <img src="img/round_centre_light.svg" width="520" alt="Two rows of three squares, seen from above. Tube 4 mm off the middle before the grip, worst place after it: OLGA Link 4.0 mm, OLGA Rail 4.0 mm, OLGA Iris 0.1 mm. Tube 8 mm off the middle before the grip, worst place after it: OLGA Link 8.0 mm, OLGA Rail 8.0 mm, OLGA Iris 7.4 mm.">
 </picture>
 </p>
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/round_centre_far_dark.svg">
-  <img src="img/round_centre_far_light.svg" width="520" alt="Lines: how far off the tube is after the grip, over how far off it was before. OLGA Link and OLGA Rail: the same as before. OLGA Iris: close to 0 up to 4 mm, then up to 11.3 mm.">
+  <img src="img/round_centre_far_light.svg" width="520" alt="Lines: how far off the tube is after the grip, over how far off it was before. OLGA Link and OLGA Rail: the same as before. OLGA Iris: close to 0 up to 6 mm, then up to 11.3 mm.">
 </picture>
 </p>
 
-**How far to trust it:** The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would centre a tube as well. We have not made such jaws, so they are not in this comparison.
+**How far to trust it:** The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would center a tube as well. We have not made such jaws, so they are not in this comparison.
 
-<details><summary>Every tube: mean and worst distance from the middle after the grip, in mm, friction 0.4</summary>
+<details><summary>Every tube: mean and worst distance from the middle after the grip, in mm, friction 0.4. "Lost": not held at the end, of 24</summary>
 
 | Hand | Grips | Tube | 4 mm off before | 6 mm | 8 mm | 12 mm | 1 mm or less from every side, up to |
 |---|---:|---|---|---|---|---|---|
@@ -168,27 +168,27 @@ The size of the tube and the friction change this limit: it is 2 to 10 mm for tu
 | OLGA Rail | 2 | 60 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
 | OLGA Rail | 2 | 80 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
 | OLGA Rail | 2 | 100 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 12 mm |
-| OLGA Iris | 1 | 20 mm | 0.5 / 3.6 | 1.8 / 5.7 | 3.6 / 7.7 | 6.4 / 11.8 | 2 mm |
-| OLGA Iris | 1 | 40 mm | 0.0 / 0.1 | 0.5 / 5.4 | 3.2 / 7.3 | 5.9 / 11.3 | 4 mm |
-| OLGA Iris | 1 | 60 mm | 0.0 / 0.1 | 0.0 / 0.1 | 0.0 / 0.1 | 5.0 / 11.7 | 8 mm |
-| OLGA Iris | 1 | 80 mm | 0.0 / 0.1 | 0.0 / 0.1 | 0.0 / 0.1 | 4.0 / 11.3 | 10 mm |
-| OLGA Iris | 1 | 100 mm | 0.1 / 0.1 | 0.1 / 0.2 | 0.1 / 0.2 | 3.2 / 22.4 | 10 mm |
-| OLGA Iris | 2 | 20 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.1 / 1.6 | 1.0 / 3.2 | 6 mm |
-| OLGA Iris | 2 | 40 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 12 mm |
-| OLGA Iris | 2 | 60 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 12 mm |
+| OLGA Iris | 1 | 20 mm | 0.5 / 3.6 | 1.8 / 5.7 | 3.6 / 7.7 | 6.4 / 11.8, 3 lost | 2 mm |
+| OLGA Iris | 1 | 40 mm | 0.0 / 0.1 | 0.0 / 0.1 | 3.2 / 7.4 | 5.9 / 11.3 | 6 mm |
+| OLGA Iris | 1 | 60 mm | 0.0 / 0.1 | 0.0 / 0.1 | 1.0 / 7.6 | 5.0 / 11.7 | 6 mm |
+| OLGA Iris | 1 | 80 mm | 0.0 / 0.1 | 0.0 / 0.1 | 0.0 / 0.1 | 3.9 / 11.3 | 8 mm |
+| OLGA Iris | 1 | 100 mm | 0.0 / 0.1 | 0.0 / 0.1 | 0.1 / 0.2 | 4.5 / 34.1, 2 lost | 10 mm |
+| OLGA Iris | 2 | 20 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.2 / 1.7 | 1.0 / 3.2, 1 lost | 6 mm |
+| OLGA Iris | 2 | 40 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.0 | 12 mm |
+| OLGA Iris | 2 | 60 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 12 mm |
 | OLGA Iris | 2 | 80 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 12 mm |
-| OLGA Iris | 2 | 100 mm | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
+| OLGA Iris | 2 | 100 mm | 0.0 / 0.1 | 0.0 / 0.0 | 0.0 / 0.1 | 0.0 / 0.1 | 12 mm |
 
 </details>
 
-<details><summary>Friction: how far off OLGA Iris still centres a tube from every side</summary>
+<details><summary>Friction: how far off OLGA Iris still centers a tube from every side</summary>
 
 | Tube | friction 0.2 | friction 0.3 | friction 0.4 | friction 0.6 |
 |---|---|---|---|---|
 | 20 mm | 6 mm | 4 mm | 2 mm | 0 mm |
-| 40 mm | 10 mm | 8 mm | 4 mm | 0 mm |
-| 60 mm | 12 mm | 10 mm | 8 mm | 0 mm |
-| 80 mm | 12 mm | 12 mm | 10 mm | 0 mm |
+| 40 mm | 10 mm | 8 mm | 6 mm | 0 mm |
+| 60 mm | 12 mm | 10 mm | 6 mm | 0 mm |
+| 80 mm | 12 mm | 12 mm | 8 mm | 0 mm |
 | 100 mm | 12 mm | 12 mm | 10 mm | 2 mm |
 
 </details>
@@ -201,7 +201,7 @@ The size of the tube and the friction change this limit: it is 2 to 10 mm for tu
 | **Settings** | Friction 0.2, 0.3, 0.4 and 0.6. One grip, or two with the hand turned in between |
 | **Number of runs** | 10,860 grips |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2027-01-02, check number of the parts `0c31b6b1` |
+| **Result of** | 2027-01-02, check number of the parts `fce1fac1` |
 | **Program** | [`tubes.py`](../../dev/simulation/mujoco/tubes.py) in MuJoCo, tables from [`tubes_report.py`](../../dev/simulation/mujoco/tubes_report.py) |
 | **Raw data** | [summary.json](../../dev/simulation/mujoco/results/tubes/summary.json), [off.csv](../../dev/simulation/mujoco/results/tubes/off.csv) |
 | **Make it again** | `python dev/simulation/mujoco/tubes.py off --jobs 4`<br>`python dev/simulation/mujoco/tubes_report.py` |
@@ -210,7 +210,7 @@ The size of the tube and the friction change this limit: it is 2 to 10 mm for tu
 
 More: [the plan, the limits and all tables](../../dev/simulation/mujoco/TUBES.md).
 
-<!-- made from round_pull=e373926b8256:final -->
+<!-- made from round_pull=153251b3bd19:final -->
 ## How hard can you pull before a round part slips?
 
 State: **final.**
@@ -235,7 +235,7 @@ Straight up and down the number of fingers makes little difference. There only t
 </picture>
 </p>
 
-**How far to trust it:** The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would centre a tube as well. We have not made such jaws, so they are not in this comparison.
+**How far to trust it:** The robot knows the width of every tube, and the friction is one number. Real friction changes from place to place. The soft pads, the bend of the printed fingers and the cables are not in the model. Two fingers with a V-shaped jaw would center a tube as well. We have not made such jaws, so they are not in this comparison.
 
 <details><summary>Every tube, friction 0.4: weakest and strongest direction</summary>
 
@@ -251,11 +251,11 @@ Straight up and down the number of fingers makes little difference. There only t
 | OLGA Rail | 60 mm | 24 N | 63 N | 6 N | 31 N |
 | OLGA Rail | 80 mm | 26 N | 64 N | 6 N | 33 N |
 | OLGA Rail | 100 mm | 26 N | 63 N | 6 N | 34 N |
-| OLGA Iris | 20 mm | 53 N | 67 N | 20 N | 22 N |
-| OLGA Iris | 40 mm | 54 N | 66 N | 22 N | 24 N |
-| OLGA Iris | 60 mm | 54 N | 68 N | 24 N | 26 N |
-| OLGA Iris | 80 mm | 55 N | 68 N | 26 N | 28 N |
-| OLGA Iris | 100 mm | 56 N | 69 N | 27 N | 30 N |
+| OLGA Iris | 20 mm | 53 N | 68 N | 20 N | 22 N |
+| OLGA Iris | 40 mm | 54 N | 67 N | 22 N | 24 N |
+| OLGA Iris | 60 mm | 55 N | 67 N | 24 N | 26 N |
+| OLGA Iris | 80 mm | 56 N | 70 N | 26 N | 28 N |
+| OLGA Iris | 100 mm | 56 N | 72 N | 27 N | 30 N |
 
 </details>
 
@@ -265,7 +265,7 @@ Straight up and down the number of fingers makes little difference. There only t
 |---|---|---|---|---|
 | OLGA Link | 11 N / 2 N | 16 N / 4 N | 22 N / 5 N | 28 N / 7 N |
 | OLGA Rail | 13 N / 3 N | 20 N / 4 N | 26 N / 6 N | 37 N / 9 N |
-| OLGA Iris | 45 N / 18 N | 50 N / 20 N | 54 N / 22 N | 60 N / 26 N |
+| OLGA Iris | 45 N / 18 N | 50 N / 20 N | 54 N / 22 N | 61 N / 26 N |
 
 </details>
 
@@ -287,7 +287,7 @@ Straight up and down the number of fingers makes little difference. There only t
 | **Settings** | Slip: 2 mm moved, 2 mm sunk or 5 degrees leaned. Tubes of 20 to 100 mm. Friction 0.4, for the 40 mm tube also 0.2, 0.3 and 0.6 |
 | **Number of runs** | 1,212 pulls |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2027-01-02, check number of the parts `0c31b6b1` |
+| **Result of** | 2027-01-02, check number of the parts `fce1fac1` |
 | **Program** | [`tubes.py`](../../dev/simulation/mujoco/tubes.py) in MuJoCo, tables from [`tubes_report.py`](../../dev/simulation/mujoco/tubes_report.py) |
 | **Raw data** | [summary.json](../../dev/simulation/mujoco/results/tubes/summary.json), [pull.csv](../../dev/simulation/mujoco/results/tubes/pull.csv) |
 | **Make it again** | `python dev/simulation/mujoco/tubes.py pull --jobs 4`<br>`python dev/simulation/mujoco/tubes_report.py` |
@@ -296,7 +296,7 @@ Straight up and down the number of fingers makes little difference. There only t
 
 More: [the plan, the limits and all tables](../../dev/simulation/mujoco/TUBES.md).
 
-<!-- made from round_room=debabb21201f:final -->
+<!-- made from round_room=782398067895:final -->
 ## How close together may round parts stand?
 
 State: **final.**
@@ -341,7 +341,7 @@ So a rack for OLGA Iris should have a honeycomb pattern.
 | **Settings** | The open hand stays 1.5 mm away from every other tube. It may turn to the side that has the most room |
 | **Number of runs** | 36 patterns |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2027-01-02, check number of the parts `0c31b6b1` |
+| **Result of** | 2027-01-02, check number of the parts `fce1fac1` |
 | **Program** | [`tubes.py`](../../dev/simulation/mujoco/tubes.py) in MuJoCo, tables from [`tubes_report.py`](../../dev/simulation/mujoco/tubes_report.py) |
 | **Raw data** | [summary.json](../../dev/simulation/mujoco/results/tubes/summary.json), [room.csv](../../dev/simulation/mujoco/results/tubes/room.csv) |
 | **Make it again** | `python dev/simulation/mujoco/tubes.py room --jobs 4`<br>`python dev/simulation/mujoco/tubes_report.py` |
@@ -350,4 +350,4 @@ So a rack for OLGA Iris should have a honeycomb pattern.
 
 More: [the plan, the limits and all tables](../../dev/simulation/mujoco/TUBES.md).
 
-<!-- text 47444788c816 -->
+<!-- text a7e406c79faf -->

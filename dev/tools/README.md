@@ -24,7 +24,7 @@ flowchart LR
 
 An arrow means: the right box reads files that the left box writes. One path makes the files for building, the other one updates the software, the simulation and the test values. Both meet in the texts.
 
-Run the commands in the main folder of the repository, from top to bottom. Where you see `link`, run the same command with `rail`, too.
+Run the commands in the main folder of the repository, from top to bottom. Where you see `link`, run the same command with `rail` and `iris`, too.
 
 | Step | Command | Time | What it does |
 | --- | --- | --- | --- |
@@ -42,12 +42,12 @@ Run the commands in the main folder of the repository, from top to bottom. Where
 | 12 | `python mechanical/cadkit/build_guide.py link` | not measured, plan 5 to 10 min | `BUILD.md`, its pictures, and the tables in the print and metal pages |
 | 13 | `python dev/tools/text_numbers.py` | 2 min | Puts the new numbers into all pages and into the website data |
 | 14 | `python dev/tools/pictures.py` | 15 s per picture | The pictures in `docs/img` |
-| 15 | `python dev/tools/results.py` | under 1 min | All pages and charts in [Results](../../docs/results/README.md), from the result files. Also run it after each new result. It starts no simulation. With `--check` it changes nothing and says which page is older than its data |
-| 16 | `python dev/site/tools/export_site_data.py` | not measured | 3D models, part lists and step texts of the website |
+| 15 | `python dev/tools/results.py` | about 1 min | All pages and charts in [Results](../../docs/results/README.md), from the result files. Also run it after each new result. It starts no simulation. With `--check` it changes nothing and says which page is older than its data |
+| 16 | `python dev/site/tools/export_site_data.py` | 10 s | 3D models, part lists and step texts of the website |
 | 17 | `python dev/tools/renders.py`<br>`python dev/tools/mechanism_film.py`<br>`python dev/tools/hero_film.py run`, then `frames`, `film` and `stills` | not measured, many pictures | Large pictures and the picking film of the website and the report. Only when the look of a hand or the picking runs changed |
-| 18 | `python docs/report/fig/report_figures.py`<br>`python docs/report/fig/paper_tables.py`<br>`python dev/tools/report.py` | not measured | The [paper](../../docs/report/OLGA_report.pdf) and the [data book](../../docs/report/OLGA_data_book.pdf), as PDF |
-| 19 | `python dev/site/build.py --check` | not measured | Puts the website together in `dev/site/_site` and looks for dead links. It goes online by hand, see the [website page](../site/README.md) |
-| 20 | `python dev/tools/check_repo.py` | 40 s | Says whether you can publish |
+| 18 | `python docs/report/fig/report_figures.py`<br>`python docs/report/fig/paper_tables.py`<br>`python dev/tools/report.py` | 2 min | The [paper](../../docs/report/OLGA_report.pdf) and the [data book](../../docs/report/OLGA_data_book.pdf), as PDF |
+| 19 | `python dev/site/build.py --check` | 10 s | Puts the website together in `dev/site/_site` and looks for dead links. It goes online by hand, see the [website page](../site/README.md) |
+| 20 | `python dev/tools/check_repo.py` | 1 min | Says whether you can publish |
 
 <!-- source: timed on one Windows PC in December 2026: steps 1 and 6 for OLGA Rail, step 2 without --json, step 4 for OLGA Link, steps 7, 8, 9, 11 and 13 with --check, step 20. Upper limit of step 4: mechanical/cadkit/DRAWINGS.md. Step 5: mechanical/cadkit/PRINTING.md. Step 10: dev/simulation/mujoco/README.md. Step 14: dev/tools/pictures.py. Step 12: about 15 s per picture, 13 and 24 pictures -->
 
@@ -99,7 +99,7 @@ You do not need all of it. Steps 1 to 4, 6 to 8 and 13 need only the first two l
 | Steps 12 and 14 | A second Python, version 3.13, with `bpy`, which is Blender as a Python package. Put its path into the environment variable `BPY_PYTHON`. See the top of [photo.py](../../mechanical/cadkit/photo.py) |
 | Step 15 | `pip install numpy matplotlib` |
 | Step 17 | The Python of the picking simulation, `imageio-ffmpeg`, and the second Python of steps 12 and 14 |
-| Step 18 | numpy, matplotlib and LaTeX with `pdflatex`, for example MiKTeX |
+| Step 18 | numpy, scipy, matplotlib and LaTeX with `pdflatex`, for example MiKTeX |
 | Step 20 | git |
 
 An environment variable is a setting that you give to a program before you start it.

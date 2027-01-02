@@ -4,9 +4,10 @@
     python dev/tools/renders.py render_link_exploded         only these
     python dev/tools/renders.py render_link_exploded quick=1 small and fast, into the work folder only, to look at the places of the parts
 
-render_link, render_rail                    three quarter view, half open (70 mm)
-render_link_exploded, render_rail_exploded  every part moved away along the axis it goes in, seen without perspective
-Written to dev/site/img/<name>.webp on a light background. The exploded views go to docs/report/fig/<name>.png on white, 2400 pixels wide:
+render_link, render_rail, render_iris     three quarter view, half open (70 mm)
+render_link_exploded and so on            every part moved away along the axis it goes in, seen without perspective, with the names of the parts (NAMES below).
+                                          Of the three equal arms of OLGA Iris only one is shown
+Written to dev/site/img/<name>.webp on a light background. The exploded views go to docs/report/fig/<name>.png and, smaller, to docs/img/<hand>_parts.jpg:
 the website shows them as a 3D view.
 The pictures with a robot, a bin or a tray come from the simulation: dev/tools/hero_film.py stills
 Needs the Python of the CAD kit, Pillow and BPY_PYTHON (see mechanical/cadkit/photo.py)."""
@@ -14,6 +15,7 @@ import fnmatch
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -70,16 +72,57 @@ RAIL = [
     ('spr??', '*', '', None, None, None), ('spr?', '*', '', 0, 0, JAW + 36), ('body', 'Stop*', '', None, None, None), ('body', 'Deck', '', 0, 0, DECK),
     ('fin?', 'Hard Finger*', '', 30, 0, DECK + 20), ('fin?', 'TPU Pad*', '', -2, 0, DECK + 20), ('fin?', 'm5_washer', '', 30, 0, DECK + 80), ('fin?', 'm5x16*', '', 30, 0, DECK + 84),
 ]
-PICTURES = {
-    'render_link': dict(g='link', open=70), 'render_rail': dict(g='rail', open=70),
-    'render_link_exploded': dict(g='link', open=40, rules=LINK, view=(-1.05, 1, .50)), 'render_rail_exploded': dict(g='rail', open=60, rules=RAIL, view=(1.05, -1, .50)),
+UP = 118                                                                # how far the three arms stand away from the middle
+IRIS = [                                                                # here: x = out from the middle axis, y = to the left and right side
+    ('body', 'Body', '', 0, 0, 0), ('body', 'insert_m3', '', 0, 0, 20), ('body', 'insert_m4_long', '', 0, 0, 24), ('body', 'Crown', '', 0, 0, 96), ('body', 'm4x35_csk', '', 0, 0, 136), ('body', 'Stop Pad', '', 26, 0, 96),
+    # motor unit and foot, down
+    ('pinion', 'pinion*', '', 0, 0, -100), ('pinion', 'Hub', '', 0, 0, -118), ('pinion', 'm2.5x8_csk', '', 0, 0, -128), ('body', 'm2.5x8_csk', '', 0, 0, -124), ('body', 'Motor Plate', '', 0, 0, -136), ('body', 'm3x6_cap', '', 0, 0, -150),
+    ('body', 'ak45_10', '', 0, 0, -150), ('body', 'plug_iris', '', 34, 0, -150), ('body', 'Board', '', 0, 0, -184), ('body', 'm2x6*', '', 0, 0, -202), ('body', 'm6x10_low', '', 0, 0, -192), ('body', 'Robot Plate', '', 0, 0, -216),
+    ('body', 'dowel_6x12', '', 0, 0, -240), ('body', 'Centring Ring', '', 0, 0, -240), ('body', 'USB Flap', '', 0, 46, 0), ('body', 'Foot Strip', '', 0, 42, 0), ('body', 'm4x10_csk', '', 0, 68, 0),
+    ('body', 'olga_robot_cable', '', None, None, None), ('body', 'Cable Grommet', '', None, None, None), ('body', 'olga_cable_tie', '', None, None, None),
+    # one arm from below to above, three times
+    ('arm?', 'm6x12_csk', 'z<80', UP, 0, -76), ('body', 'wave_washer_24', '', UP, 0, -52), ('body', 'b6802', '', UP, 0, -38), ('*', 'spring_*', '', UP, 0, -6), ('arm?', 'Sector', '', UP, 0, 46), ('arm?', 'standoff*', 'z<100', UP, 0, 72), ('body', 'b6805', '', UP, 0, 78),
+    ('arm?', 'Arm', '', UP, 0, 104), ('arm?', 'm6x12_csk', 'z>113', UP, 0, 130), ('arm?', 'm6x12_csk', '', UP, 0, 84), ('arm?', 'standoff*', '', UP, 0, 128), ('arm?', 'Finger Sleeve', '', UP, 0, 176),
+]
+# ---- names in the exploded views: (group, part, words) and, where the line would cross other parts, the side on which the name has to stand.
+# The line below a name, how many and where they come from, is made from table.py
+NAMES = {
+    'link': [('fin?', 'm5x16*', 'Finger screw M5 x 16'), ('fin?', 'Hard Finger*', 'Finger'), ('fin?', 'TPU Pad*', 'Pad'), ('fin?', 'Knuckle Seat', 'Knuckle'), ('fin?', 'dowel_5x36', 'Pin 5 x 36'), ('out?', 'Outer Arm*', 'Outer arm'), ('in?', 'Inner Arm*', 'Inner arm'),
+             ('spr?', 'spring*', 'Closing spring'), ('sprA?', '*', 'Spring post'), ('*', 'dowel_8x24', 'Pin 8 x 24'), ('in?', 'Lever Plate*', 'Lever plate'), ('in?', 'Lever Cover*', 'Lever cover'), ('in?', 'b695zz', 'Roller'), ('cam', 'Cam Disc', 'Cam disc'),
+             ('body', 'Motor Plate', 'Motor plate'), ('body', 'ak45_10', 'Motor'), ('body', 'Front Shell', 'Front shell'), ('body', 'Back Shell', 'Back shell'), ('body', 'Rear Door', 'Rear door'), ('body', 'Rim Guard', 'Rim guard'), ('body', 'Board', 'OLGA board'),
+             ('body', 'Foot Strip', 'Foot strip'), ('body', 'Robot Plate', 'Robot plate'), ('body', 'Centring Ring', 'Centering ring'), ('body', 'olga_robot_cable', 'Robot cable')],
+    'rail': [('fin?', 'm5x16*', 'Finger screw M5 x 16'), ('fin?', 'Hard Finger*', 'Finger'), ('fin?', 'TPU Pad*', 'Pad'), ('body', 'Deck', 'Deck'), ('spr?', 'spring_k44', 'Closing springs, thin in thick'), ('body', 'Spring Plug', 'Spring plug'), ('body', 'mgn9_rail*', 'Rail'),
+             ('jaw?', 'mgn9c', 'Ball bearing block'), ('jaw?', 'Jaw', 'Jaw'), ('jaw?', 'rack*', 'Toothed rack'), ('jaw?', 'Nose', 'Nose'), ('pinion', 'pinion*', 'Gear, 24 teeth'), ('pinion', 'Hub', 'Hub'), ('body', 'Motor Plate', 'Motor plate'), ('body', 'ak45_10', 'Motor'),
+             ('body', 'Front Shell', 'Front shell'), ('body', 'Back Shell', 'Back shell'), ('body', 'm3x40*', 'Screw M3 x 40'), ('body', 'olga_robot_cable', 'Robot cable'), ('body', 'USB Flap', 'USB flap'), ('body', 'Board', 'OLGA board'), ('body', 'Foot Strip', 'Foot strip'),
+             ('body', 'Robot Plate', 'Robot plate'), ('body', 'Centring Ring', 'Centering ring')],
+    'iris': [('arm?', 'Finger Sleeve', 'Finger, a soft sleeve'), ('arm?', 'standoff*', 'Steel core'), ('arm?', 'm6x12_csk', 'Screw M6 x 12'), ('arm?', 'Arm', 'Arm'), ('body', 'b6805', 'Ball bearing 6805'), ('arm?', 'Sector', 'Toothed sector'), ('*', 'spring_low', 'Closing spring'),
+             ('body', 'b6802', 'Ball bearing 6802'), ('body', 'wave_washer_24', 'Wave washer'), ('body', 'm4x35_csk', 'Screw M4 x 35'), ('body', 'Crown', 'Crown', 'right'), ('body', 'Stop Pad', 'Soft stop'), ('body', 'Body', 'Body'), ('body', 'USB Flap', 'USB flap'),
+             ('body', 'Foot Strip', 'Foot strip'), ('pinion', 'pinion*', 'Gear, 18 teeth'), ('pinion', 'Hub', 'Hub'), ('body', 'Motor Plate', 'Motor plate'), ('body', 'ak45_10', 'Motor'), ('body', 'Board', 'OLGA board'), ('body', 'Robot Plate', 'Robot plate'), ('body', 'Centring Ring', 'Centering ring')],
 }
+KIND = {'bought': 'bought', 'printed': 'printed'}                      # everything else is a metal part that a shop makes
+PICTURES = {
+    'render_link': dict(g='link', open=70), 'render_rail': dict(g='rail', open=70), 'render_iris': dict(g='iris', open=100),
+    'render_link_exploded': dict(g='link', open=40, rules=LINK, view=(-1.05, 1, .50)), 'render_rail_exploded': dict(g='rail', open=60, rules=RAIL, view=(1.05, -1, .50)),
+    'render_iris_exploded': dict(g='iris', open=70, rules=IRIS, view=(.93, -.37, .45), w=1300),
+}
+
+
+def outward(g, c):
+    """everything on one pivot of OLGA Iris goes out the same way, so that it stays in one line. The pivots stand at 90, 210 and 330 degrees"""
+    a = math.degrees(math.atan2(c[1], c[0]))
+    near = 120 * round((a + 30) / 120) - 30
+    return math.radians(120 * int(g[3:]) - 30 if g.startswith('arm') else near if abs(a - near) < 10 else a)
 
 
 def rule(rules, g, part, c):
     for G, p, where, x, y, z in rules:
         if fnmatch.fnmatchcase(g, G) and fnmatch.fnmatchcase(part, p) and all(eval(q, {}, dict(x=c[0], y=c[1], z=c[2])) for q in where.split()):
-            return None if x is None else (x * (1 if c[0] > 0 else -1), y, z)
+            if x is None:
+                return None
+            if rules is IRIS:
+                a = outward(g, c)
+                return x * math.cos(a) + y * (1 if c[0] > 0 else -1), x * math.sin(a), z
+            return x * (1 if c[0] > 0 else -1), y, z
     raise SystemExit(f'no line for {g} {part}')
 
 
@@ -89,6 +132,8 @@ def collect(A, folder, name, p):
     arr, items = {}, []
     for i, g, part, f, step in A.place(float(p['open'])):
         v, t = A.world_mesh(part, f)
+        if p.get('rules') is IRIS and (g in ('arm1', 'arm3') or g == 'body' and re.match('b68|spring|wave', part) and not (f[0][0] < -20)):      # the two other arms
+            continue
         if 'rules' in p:
             s = rule(p['rules'], g, part, (v.min(0) + v.max(0)) / 2)
             if s is None:
@@ -96,10 +141,112 @@ def collect(A, folder, name, p):
             v = v + np.array(s, float)
         q = A.T.PARTS[part]
         arr[f'v{len(items)}'], arr[f't{len(items)}'] = v.astype(np.float32), t.astype(np.int32)
-        items.append(dict(name=part, mat=q.get('mat') or '', col=A.colour(part), own='col' in q))
+        items.append(dict(name=part, mat=q.get('mat') or '', col=A.colour(part), own='col' in q, group=g, kind=q.get('kind')))
     npz = os.path.join(folder, name + '.npz')
     np.savez(npz, **arr)
     return dict(npz=npz, items=items, path=os.path.join(folder, name + '.png'), view=p.get('view'), ortho='rules' in p)
+
+
+def look(job):
+    """for every part the place in the picture, 0 to 1 from the left and from the top, where a name can point at it: the middle of its largest visible spot"""
+    import numpy as np
+    from scipy import ndimage
+    z, W = np.load(job['npz']), 700
+    d = np.array(job['view'], float); d /= np.linalg.norm(d)
+    x = np.cross((0, 0, 1), d); x /= np.linalg.norm(x)
+    r = np.column_stack([x, np.cross(d, x), d])                        # right, up, to the camera
+    V = [z[f'v{i}'] for i in range(len(job['items']))]
+    p = np.vstack([v[::max(1, len(v) // 300)] for v in V]) @ r         # the same frame as in draw()
+    lo, hi = p.min(0), p.max(0)
+    w, h = (hi - lo)[:2] * 1.06
+    H, mid = round(W * h / w), (lo + hi) / 2
+    who, deep, rng = np.full((H, W), -1), np.full((H, W), -1e9), np.random.default_rng(0)
+    for i, v in enumerate(V):
+        t = v[z[f't{i}']] @ r
+        a = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 2
+        n = int(min(4e5, 2000 + 6 * a.sum() * (W / w) ** 2))           # dots that cover every pixel of the part several times
+        k, q = rng.choice(len(t), n, p=a / a.sum()), rng.random((n, 2))
+        q = np.where(q.sum(1, keepdims=True) > 1, 1 - q, q)
+        s = t[k, 0] + q[:, :1] * (t[k, 1] - t[k, 0]) + q[:, 1:] * (t[k, 2] - t[k, 0])
+        X, Y = ((s[:, 0] - mid[0]) / w * W + W / 2).astype(int).clip(0, W - 1), (H / 2 - (s[:, 1] - mid[1]) / w * W).astype(int).clip(0, H - 1)
+        o = np.argsort(s[:, 2])
+        X, Y, Z = X[o], Y[o], s[o, 2]
+        m = Z > deep[Y, X]
+        deep[Y[m], X[m]], who[Y[m], X[m]] = Z[m], i
+    out = []
+    for i in range(len(V)):
+        m = ndimage.binary_closing(who == i)
+        if m.sum() < 12:
+            out.append(None)
+            continue
+        e = ndimage.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]
+        y, x_ = np.unravel_index(e.argmax(), e.shape)
+        out.append((x_ / W, y / H, int(m.sum())))
+    return out
+
+
+def apart(y, step, height):
+    """the same order, pushed apart until no name touches another"""
+    for _ in range(4000):
+        for i in range(1, len(y)):
+            gap = step - (y[i] - y[i - 1])
+            if gap > 0:
+                y[i - 1] -= gap / 2; y[i] += gap / 2
+        y = [min(max(v, 70 + i * step), height - 70 - (len(y) - 1 - i) * step) for i, v in enumerate(y)]
+    return y
+
+
+def crosses(a, b, c, d):
+    side = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0
+
+
+def name_it(A, g, job, im):
+    """the picture with a margin on both sides and the names of the parts in it"""
+    from matplotlib import font_manager
+    from PIL import Image, ImageDraw, ImageFont
+    font = lambda size, bold=False: ImageFont.truetype(font_manager.findfont(font_manager.FontProperties(family=['Arial', 'DejaVu Sans'], weight='bold' if bold else 'normal')), size)
+    spots, side, big, small, step = look(job), 860, font(62), font(50), 138
+    count = {}
+    for _, _, part, _, _ in A.place(float(PICTURES[job['name']]['open'])):
+        count[part] = count.get(part, 0) + 1
+    L = []
+    for G, pattern, words, *wish in NAMES[g]:
+        hit = [(spots[i], q) for i, q in enumerate(job['items']) if spots[i] and fnmatch.fnmatchcase(q['group'], G) and fnmatch.fnmatchcase(q['name'], pattern)]
+        if not hit:
+            print(f'NOT VISIBLE in {job["name"]}: {words}')
+            continue
+        (x, y, _), q = max(hit, key=lambda k: abs(k[0][0] - .5) + k[0][2] / 2e4)      # the one that stands nearest to a margin, and not a hidden one
+        n = count[q['name']] if '?' not in G else sum(v for k, v in count.items() if fnmatch.fnmatchcase(k, pattern) and pattern != '*') or count[q['name']]
+        made = 'ordered or soldered by hand' if q['name'] == 'Board' else 'printed, soft' if q['kind'] == 'printed' and q['mat'].startswith('tpu') else KIND.get(q['kind'], 'metal, made to order')
+        L.append([words, f'{n} x, ' * (n > 1) + made, x * im.width + side, y * im.height, *wish])
+    half = len(L) / 2
+    L.sort(key=lambda q: q[2])
+    left, right = L[:math.ceil(half)], L[math.ceil(half):]
+    for col, other, word in ((left, right, 'right'), (right, left, 'left')):
+        for q in [q for q in col if q[4:] == [word]]:
+            col.remove(q)
+            other.append(q)
+    out = Image.new('RGB', (im.width + 2 * side, im.height), (255, 255, 255))
+    out.paste(im, (side, 0))
+    d = ImageDraw.Draw(out)
+    for col, lhs in ((left, True), (right, False)):
+        col.sort(key=lambda q: q[3])
+        edge = side - 78 if lhs else out.width - side + 78
+        for _ in range(60):                                            # two lines that cross: the two names change places
+            y = apart([q[3] for q in col], step, im.height)
+            cross = [(i, k) for i in range(len(col)) for k in range(i + 1, len(col)) if crosses((edge, y[i]), col[i][2:4], (edge, y[k]), col[k][2:4])]
+            if not cross:
+                break
+            i, k = cross[0]
+            col[i], col[k] = col[k], col[i]
+        for (words, line, px, py, *_), v in zip(col, y):
+            x = side - 60 if lhs else out.width - side + 60
+            d.text((x, v - 2), words, font=big, fill=(25, 27, 30), anchor='rs' if lhs else 'ls')
+            d.text((x, v + 54), line, font=small, fill=(105, 110, 118), anchor='rs' if lhs else 'ls')
+            d.line([(x + (18 if lhs else -18), v - 6), (px, py)], fill=(120, 125, 133), width=5)
+            d.ellipse([px - 13, py - 13, px + 13, py + 13], fill=(25, 27, 30), outline=(255, 255, 255), width=4)
+    return out
 
 
 def main(argv):
@@ -111,11 +258,11 @@ def main(argv):
     os.makedirs(work, exist_ok=True)
     bpy = os.environ.get('BPY_PYTHON') or sys.exit('Set BPY_PYTHON to the Python that has bpy (see mechanical/cadkit/photo.py).')
     if '--one' not in argv and len({PICTURES[n]['g'] for n in names}) > 1:      # table.py of two hands have the same name: one process each
-        return max(subprocess.call([sys.executable, os.path.abspath(__file__), *[n for n in names if PICTURES[n]['g'] == g], *[q for q in argv if '=' in q]]) for g in ('link', 'rail'))
+        return max(subprocess.call([sys.executable, os.path.abspath(__file__), *[n for n in names if PICTURES[n]['g'] == g], *[q for q in argv if '=' in q]]) for g in ('link', 'rail', 'iris'))
     sys.path.insert(0, KIT)
     import asm
     A = asm.Asm(PICTURES[names[0]]['g'])
-    jobs = [collect(A, work, n, PICTURES[n]) | dict(w=900 if quick else 2400 if 'rules' in PICTURES[n] else 1600, samples=24 if quick else 160) for n in names]
+    jobs = [collect(A, work, n, PICTURES[n]) | dict(w=900 if quick else PICTURES[n].get('w', 2400) if 'rules' in PICTURES[n] else 1600, samples=24 if quick else 160) for n in names]
     f = os.path.join(work, 'jobs.json')
     json.dump(jobs, open(f, 'w', encoding='utf8'))
     r = subprocess.run([bpy, os.path.abspath(__file__), '--blender', f], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding='utf8', errors='replace')
@@ -130,7 +277,9 @@ def main(argv):
             continue
         if 'rules' in PICTURES[n]:
             os.makedirs(FIG, exist_ok=True)
-            Image.alpha_composite(Image.new('RGBA', im.size, (255, 255, 255, 255)), im).convert('RGB').save(os.path.join(FIG, n + '.png'), optimize=True)
+            im = name_it(A, PICTURES[n]['g'], dict(j, name=n), Image.alpha_composite(Image.new('RGBA', im.size, (255, 255, 255, 255)), im).convert('RGB'))
+            im.save(os.path.join(FIG, n + '.png'), optimize=True)
+            im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS).save(os.path.join(ROOT, 'docs', 'img', PICTURES[n]['g'] + '_parts.jpg'), quality=88, optimize=True)
             continue
         webp(Image.alpha_composite(Image.new('RGBA', im.size, (*LIGHT, 255)), im).convert('RGB'), n)
     return 0

@@ -5,7 +5,7 @@
 
 [All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 
-Both hands use the same fingers. The hard finger is stiff, for exact work. The soft finger bends around the part. We searched the sizes of both in the computer and calculated the winners again with a finer model.
+OLGA Link and OLGA Rail use the same fingers. The hard finger is stiff, for exact work. The soft finger bends around the part. We searched the sizes of both in the computer and calculated the winners again with a finer model. OLGA Iris has its own round fingers, they are on the page about [strength](strength.md).
 
 | Question | State |
 |---|---|
@@ -23,7 +23,7 @@ Both hands use the same fingers. The hard finger is stiff, for exact work. The s
 
 State: **final.**
 
-**For a builder:** The hard fingers carry a grip of 100 N with a margin of 2.0 and give way 0.22 mm at the point of the load. For a grip that lasts for hours, take 80 N or less: the margin is then only 1.6, because printed plastic gives way slowly.
+**For a builder:** With a grip of 100 N the hard fingers use 49 % of our limit and give way 0.22 mm at the point of the load. For a grip that lasts for hours, take 80 N or less. Printed plastic gives way slowly, so the limit for hours is lower, and 80 N already use 62 % of it.
 
 **Do not use the 80 mm finger at 100 N: its foot lifts.** The screw pulls with 550 N, and 694 N are needed. By proportion the foot starts to lift at about 79 N. Stay below that with this finger, also for hours.
 
@@ -32,7 +32,7 @@ Tighten the screw with 0.55 N m, not more: the plastic under the washer is near 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/fingers_hard_dark.svg">
-  <img src="img/fingers_hard_light.svg" width="520" alt="Hard finger: every load is inside our limit. Grip 80 N for hours, 80 mm: margin 1.6; Grip 80 N for hours, 62 mm: margin 1.6; Grip 100 N, 80 mm: margin 2.0; Grip 100 N, 62 mm: margin 2.0; 60 N from behind, shell: margin 2.2; 50 N from the side, 62 mm: margin 2.3; 50 N from the side, 80 mm: margin 3.4; 20 N from the side, shell: margin 7.1.">
+  <img src="img/fingers_hard_light.svg" width="520" alt="Hard finger: every load is inside our limit. Used share of the limit: Grip 80 N for hours, 80 mm: 62%; Grip 80 N for hours, 62 mm: 62%; Grip 100 N, 80 mm: 49%; Grip 100 N, 62 mm: 49%; 60 N from behind, shell: 45%; 50 N from the side, 62 mm: 43%; 50 N from the side, 80 mm: 29%; 20 N from the side, shell: 15%.">
 </picture>
 </p>
 
@@ -547,4 +547,4 @@ These checks failed:
 
 More: [the study](../../dev/simulation/finray/README.md).
 
-<!-- text 7b5b9549e5e3 -->
+<!-- text e0f5da10fe54 -->

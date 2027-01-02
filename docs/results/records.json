@@ -14,23 +14,23 @@
      "states": {
       "rail": "final"
      },
-     "answer": "smallest margin at work: 1.0. Too much: 7 loads from stops, mounting and accidents",
+     "answer": "at work the weakest part, the front shell, uses 103 % of our limit, and 2 loads are over it. Too much: 7 loads from stops, mounting and accidents",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/strength_rail_daily_light.svg",
        "dark": "docs/results/img/strength_rail_daily_dark.svg",
-       "alt": "OLGA Rail. Work: no part is over our limit. Smallest margins: Only the springs, always: thick spring 1.0, 50 N side, long finger: rail inserts 1.1, Grip 70 N for hours: front shell 1.2, 50 N from the side: back shell 1.3, 100 N onto the table: rail inserts 1.5, Grip 100 N, long finger: jaw 1.6, Grip 100 N: jaw 1.8, 100 N on one finger: jaw 1.8."
+       "alt": "OLGA Rail. Work: 2 of 31 parts are over our limit. Used share of the limit: front shell 103% (only the springs, always), back shell 101% (only the springs, always), thick spring 100% (only the springs, always), inserts behind the rails 92% (50 N side, long finger), thin spring 87% (only the springs, always), jaw 63% (grip 100 N, long finger), 80 mm finger 54% (grip 70 N for hours), 62 mm finger 51% (grip 70 N for hours)."
       },
       {
        "light": "docs/results/img/strength_rail_special_light.svg",
        "dark": "docs/results/img/strength_rail_special_dark.svg",
-       "alt": "OLGA Rail. Stops, screws and handling: 5 of 7 loads are over our limit. Smallest margins: Side screw, after weeks: front shell 0.6, Side screw, first day: front shell 0.7, Deck clicks in: deck 0.8, Slow stop, motor pushes on: front shell 0.8, One finger, full force: jaw 0.8, Thumb on the lip: front shell 1.0, Spring seats, always: nose 2.4."
+       "alt": "OLGA Rail. Stops, screws and handling: 5 of 7 loads are over our limit. Used share of the limit: back shell 160% (side screw, after weeks), back shell 142% (side screw, first day), back shell 126% (slow stop, motor pushes on), deck 123% (deck clicks in), jaw 117% (one finger, full force), front shell 98% (thumb on the lip), nose 42% (spring seats, always)."
       },
       {
        "light": "docs/results/img/strength_rail_accident_light.svg",
        "dark": "docs/results/img/strength_rail_accident_dark.svg",
-       "alt": "OLGA Rail. Accidents: 2 of 5 are too much for a part. Smallest margins: Motor 7 N m, one finger: jaw 0.5, Stop at full speed: front shell 0.6, Motor 7 N m, both fingers: jaw 1.1, 100 N from the side: rail inserts 1.3, Motor 7 N m, stop: front shell 1.9."
+       "alt": "OLGA Rail. Accidents: 2 of 5 loads are too much. Used share of the limit: jaw 174% (motor 7 N m, one finger), front shell 139% (stop at full speed), jaw 86% (motor 7 N m on a part), inserts behind the rails 73% (100 N from the side), back shell 55% (motor 7 N m, stop)."
       },
       {
        "light": "docs/results/img/strength_rail_body_light.svg",
@@ -54,23 +54,63 @@
      "states": {
       "link": "final"
      },
-     "answer": "smallest margin at work: 0.7, 6 loads are over our limit. Too much: 4 loads from stops, mounting and accidents",
+     "answer": "at work the weakest part, the outer arm at its pins, uses 129 % of our limit, and 6 loads are over it. Too much: 4 loads from stops, mounting and accidents",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/strength_link_daily_light.svg",
        "dark": "docs/results/img/strength_link_daily_dark.svg",
-       "alt": "OLGA Link. Work: 6 of 11 loads are over our limit. Smallest margins: 70 N for hours, long finger: outer arm 0.7, Grip 70 N for hours: outer arm 0.8, Grip 100 N, long finger: front bearing 0.8, 100 N on one long finger: front bearing 0.8, Grip 100 N: front bearing 0.9, 100 N on one finger: front bearing 0.9, Grip 70 N + 50 N side: front bearing 1.0, Only the springs, always: outer arm 1.1, 50 N side, long finger: inner arm 1.1, 50 N from the side: inner arm 1.2, 100 N onto the table: back shell 1.7."
+       "alt": "OLGA Link. Work: 2 of 25 parts are over our limit. Used share of the limit: outer arm at its pins 129% (70 N for hours, long finger), front bearing 116% (grip 100 N, long finger), outer arm 99% (70 N for hours, long finger), inner arm 99% (70 N for hours, long finger), front shell 93% (100 N on one long finger), inner arm at its pins 90% (70 N for hours, long finger), spring 88% (only the springs, always), side screws of the foot 81% (100 N on one long finger)."
       },
       {
        "light": "docs/results/img/strength_link_special_light.svg",
        "dark": "docs/results/img/strength_link_special_dark.svg",
-       "alt": "OLGA Link. Stops, screws and handling: 1 of 6 loads are over our limit. Smallest margins: Screws tightened: M3 insert with 0.4 N m 0.3, Slow stop, motor pushes on: motor plate slips 1.0, Finger screw, always: knuckle seat 1.0, Thumb on the rear door: rear door 1.0, Spring locked, assembly: spring tube 1.2, Spring at work, always: spring post 1.2."
+       "alt": "OLGA Link. Stops, screws and handling: 1 of 6 loads is over our limit. Used share of the limit: M3 inserts, 0.4 N m 267% (screws tightened), motor plate slips 96% (slow stop, motor pushes on), knuckle seat 95% (finger screw, always), rear door 93% (thumb on the rear door), spring tube 83% (spring locked, assembly), spring post 81% (spring at work, always)."
       },
       {
        "light": "docs/results/img/strength_link_accident_light.svg",
        "dark": "docs/results/img/strength_link_accident_dark.svg",
-       "alt": "OLGA Link. Accidents: 3 of 5 are too much for a part. Smallest margins: Stop at full speed: motor plate slips 0.1, Motor 7 N m, stop: motor plate slips 0.7, One finger, full force: front bearing 0.7, 100 N side, long: knuckle seat 1.6, 100 N from the side: front bearing 1.7."
+       "alt": "OLGA Link. Accidents: 3 of 5 loads are too much. Used share of the limit: motor plate slips 591% (stop at full speed), motor plate slips 144% (motor 7 N m, stop), front bearing 140% (one finger, full force), knuckle seat 61% (100 N side, long), front bearing 59% (100 N from the side)."
+      }
+     ]
+    },
+    {
+     "key": "strength_iris",
+     "group": "strength",
+     "page": "docs/results/strength.md",
+     "anchor": "do-the-parts-of-olga-iris-hold",
+     "question": "Do the parts of OLGA Iris hold?",
+     "state": "final",
+     "states": {
+      "iris": "final"
+     },
+     "answer": "at work the weakest part, the arm, uses 172 % of our limit, and 3 loads are over it. Too much: 11 loads from stops, mounting and accidents",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/strength_iris_daily_light.svg",
+       "dark": "docs/results/img/strength_iris_daily_dark.svg",
+       "alt": "OLGA Iris. Work: 4 of 31 parts are over our limit. Used share of the limit: arm 172% (100 N on one finger), teeth of a sector 130% (100 N on one finger), finger sleeve 124% (grip for hours), crown 101% (100 N on one finger), ribs under an arm 93% (100 N on one finger), glue of a steel core 88% (100 N on one finger), spring 85% (only the springs, always), body 84% (100 N on one finger)."
+      },
+      {
+       "light": "docs/results/img/strength_iris_special_light.svg",
+       "dark": "docs/results/img/strength_iris_special_dark.svg",
+       "alt": "OLGA Iris. Stops, screws and handling: all 7 loads are over our limit. Used share of the limit: arm 242% (one finger, full force), inserts of the motor plate 200% (screws tightened), body 165% (side screw, after weeks), body 150% (side screw, first day), crown 119% (slow stop, motor pushes on), body 115% (crown screws + 50 N side), arm 104% (grip, full motor limit)."
+      },
+      {
+       "light": "docs/results/img/strength_iris_accident_light.svg",
+       "dark": "docs/results/img/strength_iris_accident_dark.svg",
+       "alt": "OLGA Iris. Accidents: 4 of 9 loads are too much. Used share of the limit: arm 603% (motor 7 N m, one finger), arm 198% (motor 7 N m on a part), crown 189% (stop at full speed), arm 132% (one finger, motor limit), crown 94% (stop at the speed limit), arm 84% (driver dies, hand snaps shut), arm 77% (100 N from the side), crown 66% (motor 7 N m, stop), body 62% (crown screws + 100 N side)."
+      },
+      {
+       "light": "docs/results/img/strength_iris_arm_light.svg",
+       "dark": "docs/results/img/strength_iris_arm_dark.svg",
+       "alt": "Head of the arm of a finger that takes all the force alone. The stress is highest at the rim of the hexagon socket, where a flat of the steel core of the finger presses."
+      },
+      {
+       "light": "docs/results/img/strength_iris_crown_light.svg",
+       "dark": "docs/results/img/strength_iris_crown_dark.svg",
+       "alt": "Crown of OLGA Iris from below while all three arms push on their open stops. The stress is highest where the block of a stop meets the ring of a big bearing."
       }
      ]
     },
@@ -83,15 +123,16 @@
      "state": "final",
      "states": {
       "rail": "final",
-      "link": "final"
+      "link": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Rail 0.21 mm in the grip and 1.1 mm from the side, at 50 N, OLGA Link 2.2 mm in the grip and 1.7 mm from the side, at 50 N",
+     "answer": "OLGA Rail 0.21 mm in the grip and 1.1 mm from the side, at 50 N, OLGA Link 2.2 mm in the grip and 1.7 mm from the side, at 50 N, OLGA Iris 0.95 mm in the grip and 1.6 mm from the side, at 50 N",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/fingertip_give_light.svg",
        "dark": "docs/results/img/fingertip_give_dark.svg",
-       "alt": "Grip, 50 N on each finger: OLGA Rail 0.21 mm, OLGA Link 2.2 mm; 50 N from the side, one finger: OLGA Rail 1.1 mm, OLGA Link 1.7 mm."
+       "alt": "Grip, 50 N on every finger: OLGA Rail 0.21 mm, OLGA Link 2.2 mm, OLGA Iris 0.95 mm; 50 N from the side, one finger: OLGA Rail 1.1 mm, OLGA Link 1.7 mm, OLGA Iris 1.6 mm."
       }
      ]
     },
@@ -290,13 +331,78 @@
      "states": {
       "rail": "final"
      },
-     "answer": "116 N at most with our firmware, the wall takes about 235 N",
+     "answer": "116 N at most with our firmware, the wall takes about 224 N",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/rail_closed_stop_light.svg",
        "dark": "docs/results/img/rail_closed_stop_dark.svg",
-       "alt": "Our firmware stays far below the limit. Our firmware, worst of 48 runs: 116 N, No torque, only the springs: 116 N, Another program, 1 N m: 176 N, Another program, 1.5 N m: 211 N, Another program, 1.8 N m: 233 N, Another program, 2.4 N m: 280 N. The wall behind the stop takes about 235 N inside our limit."
+       "alt": "Our firmware stays far below the limit. Our firmware, worst of 48 runs: 116 N, No torque, only the springs: 116 N, Another program, 1 N m: 176 N, Another program, 1.5 N m: 211 N, Another program, 1.8 N m: 233 N, Another program, 2.4 N m: 280 N. The wall behind the stop takes about 225 N inside our limit."
+      }
+     ]
+    },
+    {
+     "key": "iris_sizes",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "which-size-decides-what-on-olga-iris",
+     "question": "Which size decides what on OLGA Iris?",
+     "state": "older parts",
+     "states": {
+      "iris": "older parts"
+     },
+     "answer": "grip: the width of the teeth and the module of the teeth; grip without power: how far the springs are wound; largest opening: the distance of the pivots from the middle; width of the hand: the distance of the pivots from the middle; stress in the arms: the height of the arms and the thickness of the fingers",
+     "older": true,
+     "charts": [
+      {
+       "light": "docs/results/img/iris_sizes_light.svg",
+       "dark": "docs/results/img/iris_sizes_dark.svg",
+       "alt": "Wider teeth bring the most grip. Grip: the width of the teeth and the module of the teeth matter most. Grip without power: how far the springs are wound decides. Largest opening: the distance of the pivots from the middle decides. Width of the hand: the distance of the pivots from the middle decides. Stress in the arms: the height of the arms and the thickness of the fingers matter most."
+      }
+     ]
+    },
+    {
+     "key": "iris_best",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "was-olga-iris-drawn-with-good-sizes",
+     "question": "Was OLGA Iris drawn with good sizes?",
+     "state": "final",
+     "states": {
+      "iris": "final"
+     },
+     "answer": "teeth 18 mm wide would give each finger 5 N more. In the same width no other gears hold more than 25 N for hours, the chosen ones hold 24 N",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/iris_better_light.svg",
+       "dark": "docs/results/img/iris_better_dark.svg",
+       "alt": "Teeth 18 mm wide would give each finger 5 N more. Most that each finger presses on a part of 80 mm. As designed: 31 N, Teeth 18 mm wide and arms 4 mm shorter: 39 N, Coarser teeth, module 2 (weaker for hours): 38 N, Teeth 18 mm wide, not 15 (hand 3 mm longer): 36 N, Arms 4 mm shorter (hand 4 mm wider): 33 N, Fingers 20 mm thick, not 17 (hand 1 mm wider): 31 N, Pivots 3 mm further out (hand 6 mm wider): 31 N, Arms 19 mm high, not 17 (hand 2 mm longer): 31 N."
+      },
+      {
+       "light": "docs/results/img/iris_every_hand_light.svg",
+       "dark": "docs/results/img/iris_every_hand_dark.svg",
+       "alt": "A hand of this width cannot grip much harder. The chosen hand is 147 mm wide and holds 24.4 N with each finger for hours. The best hand that is not wider holds 24.9 N."
+      }
+     ]
+    },
+    {
+     "key": "iris_springs",
+     "group": "design_experiments",
+     "page": "docs/results/design_experiments.md",
+     "anchor": "which-springs-should-olga-iris-have",
+     "question": "Which springs should OLGA Iris have?",
+     "state": "final",
+     "states": {
+      "iris": "final"
+     },
+     "answer": "as designed 4.9 N on each finger without power, wound further 6.3 N, a softer and longer one 9.0 N",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/iris_springs_light.svg",
+       "dark": "docs/results/img/iris_springs_dark.svg",
+       "alt": "A softer and longer spring would press 4 N more. Force of each finger without power, hand closed. As designed: 4.9 N, waits wide open, The same spring, wound 16° further: 6.3 N, waits wide open, no reserve, Softer spring, 4 mm longer: 9.0 N, waits wide open, no reserve, Stronger spring of 2.2 mm wire, 5 mm longer: 10.3 N, waits up to 89 mm, Stronger spring of 2.4 mm wire, 8 mm longer: 11.9 N, waits up to 45 mm, Stronger spring of 2.3 mm wire, 16 mm longer: 16.4 N, waits up to 11 mm."
       }
      ]
     }
@@ -306,6 +412,38 @@
    "title": "Grip and motion",
    "records": [
     {
+     "key": "three_hands",
+     "group": "grip_and_motion",
+     "page": "docs/results/grip_and_motion.md",
+     "anchor": "which-hand-grips-how-hard-and-which-one-is-gentle-to-a-thin-tube",
+     "question": "Which hand grips how hard, and which one is gentle to a thin tube?",
+     "state": "final",
+     "states": {
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
+     },
+     "answer": "all fingers together, for hours on a part of 80 mm: OLGA Link 97 N, OLGA Rail 160 N, OLGA Iris 81 N. Three fingers bend a thin tube 2.5 times less than two",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/three_hands_hours_light.svg",
+       "dark": "docs/results/img/three_hands_hours_dark.svg",
+       "alt": "All fingers together, for hours: OLGA Link 117 N at 10 mm, 97 N at 80 mm, 70 N at 134 mm; OLGA Rail 128 N at 10 mm, 160 N at 80 mm, 160 N at 140 mm; OLGA Iris 66 N at 10 mm, 81 N at 80 mm, 138 N at 150 mm."
+      },
+      {
+       "light": "docs/results/img/three_hands_80_light.svg",
+       "dark": "docs/results/img/three_hands_80_dark.svg",
+       "alt": "Part of 80 mm. For hours: OLGA Link 2 times 48 N, OLGA Rail 2 times 80 N, OLGA Iris 3 times 27 N. Short grip: OLGA Link 2 times 96 N, OLGA Rail 2 times 96 N, OLGA Iris 3 times 27 N. Without power, springs only: OLGA Link 2 times 37 N, OLGA Rail 2 times 35 N, OLGA Iris 3 times 11 N."
+      },
+      {
+       "light": "docs/results/img/thin_tube_light.svg",
+       "dark": "docs/results/img/thin_tube_dark.svg",
+       "alt": "The same total force on a thin tube. Three fingers bend its wall 2.5 times less than two and push it in 7 times less."
+      }
+     ]
+    },
+    {
      "key": "grip_over_opening",
      "group": "grip_and_motion",
      "page": "docs/results/grip_and_motion.md",
@@ -314,20 +452,26 @@
      "state": "final",
      "states": {
       "link": "final",
-      "rail": "final"
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "the motor holds for hours: OLGA Link 65 to 70 N, OLGA Rail 62 to 80 N on each finger",
+     "answer": "each finger for hours on a part of 80 mm: OLGA Link 48 N, OLGA Rail 80 N, OLGA Iris 27 N",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/grip_over_opening_link_light.svg",
        "dark": "docs/results/img/grip_over_opening_link_dark.svg",
-       "alt": "OLGA Link, force of each finger over the opening. For hours 65 to 70 N, for a short time 83 to 99 N (parts up to 134 mm). Without power the springs push with 29 N closed and 49 N open, and friction takes about 4 N of it."
+       "alt": "OLGA Link, force of each finger over the opening. For hours 35 to 60 N, for a short time 83 to 99 N (parts up to 134 mm). Without power the springs push with 29 N closed and 49 N open, and friction takes about 4 N of it."
       },
       {
        "light": "docs/results/img/grip_over_opening_rail_light.svg",
        "dark": "docs/results/img/grip_over_opening_rail_dark.svg",
        "alt": "OLGA Rail, force of each finger over the opening. For hours 62 to 80 N, for a short time 96 to 97 N. Without power the springs push with 22 N closed and 55 N open, and friction takes about 6 N of it."
+      },
+      {
+       "light": "docs/results/img/grip_over_opening_iris_light.svg",
+       "dark": "docs/results/img/grip_over_opening_iris_dark.svg",
+       "alt": "OLGA Iris, force of each finger over the opening. For hours 22 to 46 N, for a short time 22 to 53 N. Without power the springs push with 7 N closed and 47 N open, and friction takes about 6 N of it."
       }
      ]
     },
@@ -340,15 +484,16 @@
      "state": "final",
      "states": {
       "link": "final",
-      "rail": "final"
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link up to about 60 mm, or parked at 140 mm, OLGA Rail up to about 90 mm",
+     "answer": "OLGA Link up to about 60 mm, or parked at 140 mm, OLGA Rail up to about 90 mm, OLGA Iris at 12 mm or less, because it can snap shut and not because of the heat",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/wait_open_light.svg",
        "dark": "docs/results/img/wait_open_dark.svg",
-       "alt": "OLGA Link: the springs ask for 68 percent of the torque for ever when it is closed and 123 percent at most. It may wait up to 60 mm. OLGA Rail: the springs ask for 50 percent of the torque for ever when it is closed and 126 percent at most. It may wait up to 90 mm."
+       "alt": "OLGA Link: the springs ask for 68 percent of the torque for ever when it is closed and 123 percent at most. It may wait up to 60 mm. OLGA Rail: the springs ask for 50 percent of the torque for ever when it is closed and 126 percent at most. It may wait up to 90 mm. OLGA Iris: the springs ask for 36 percent of the torque for ever when it is closed and 92 percent at most."
       }
      ]
     },
@@ -362,13 +507,13 @@
      "states": {
       "both": "final"
      },
-     "answer": "full stroke, open and close: OLGA Link 0.6 s and 1.1 s, OLGA Rail 0.7 s and 1.4 s",
+     "answer": "full stroke, open and close: OLGA Link 0.6 s and 1.1 s, OLGA Rail 0.7 s and 1.4 s, OLGA Iris 1.1 s and 1.1 s",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/speed_light.svg",
        "dark": "docs/results/img/speed_dark.svg",
-       "alt": "Opening at 100 % speed: OLGA Link 0.63 s, OLGA Rail 0.68 s; Closing at 100 % speed: OLGA Link 1.08 s, OLGA Rail 1.35 s; Opening at 50 % speed: OLGA Link 1.18 s, OLGA Rail 1.18 s; Closing at 50 % speed: OLGA Link 1.25 s, OLGA Rail 1.35 s; Opening at 25 % speed: OLGA Link 2.32 s, OLGA Rail 2.27 s; Closing at 25 % speed: OLGA Link 2.44 s, OLGA Rail 2.24 s."
+       "alt": "Opening at 100 % speed: OLGA Link 0.63 s, OLGA Rail 0.68 s, OLGA Iris 1.08 s; Closing at 100 % speed: OLGA Link 1.08 s, OLGA Rail 1.35 s, OLGA Iris 1.13 s; Opening at 50 % speed: OLGA Link 1.18 s, OLGA Rail 1.18 s, OLGA Iris 1.37 s; Closing at 50 % speed: OLGA Link 1.25 s, OLGA Rail 1.35 s, OLGA Iris 1.35 s; Opening at 25 % speed: OLGA Link 2.32 s, OLGA Rail 2.27 s, OLGA Iris 2.66 s; Closing at 25 % speed: OLGA Link 2.44 s, OLGA Rail 2.24 s, OLGA Iris 2.66 s."
       }
      ]
     },
@@ -421,6 +566,26 @@
        "alt": "Time at 100 N until the hand warns: OLGA Link 3.6 minutes, OLGA Rail 1.1 minutes."
       }
      ]
+    },
+    {
+     "key": "iris_motion",
+     "group": "grip_and_motion",
+     "page": "docs/results/grip_and_motion.md",
+     "anchor": "how-long-can-olga-iris-hold-and-what-does-it-do-without-power",
+     "question": "How long can OLGA Iris hold, and what does it do without power?",
+     "state": "final",
+     "states": {
+      "iris": "final"
+     },
+     "answer": "for hours, the motor stays cool enough. Without power an open hand shuts in 1.0 to 1.4 s",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/iris_shuts_light.svg",
+       "dark": "docs/results/img/iris_shuts_dark.svg",
+       "alt": "Without power an open OLGA Iris shuts in 1.0 to 1.4 s, with a fault in 0.15 s. Time from wide open to closed. Plug pulled, brake works: 1.0 to 1.4 s; 24 V on, motor driver dead: 0.24 s; Lead to the motor broken, no brake: 0.15 s."
+      }
+     ]
     }
    ]
   },
@@ -433,23 +598,79 @@
      "page": "docs/results/play_and_tolerances.md",
      "anchor": "how-much-play-does-a-fingertip-have",
      "question": "How much play does a fingertip have?",
-     "state": "Link: older parts, Rail: final",
+     "state": "final",
      "states": {
-      "link": "older parts",
-      "rail": "final"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "with the springs OLGA Link 0.05 mm, OLGA Rail 0.02 mm. Without them 0.53 mm, 0.27 mm",
-     "older": true,
+     "answer": "with the springs OLGA Link 0.05 mm, OLGA Rail 0.02 mm, OLGA Iris 0.32 mm. Without them 0.53 mm, 0.27 mm, 0.74 mm",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/play_light.svg",
        "dark": "docs/results/img/play_dark.svg",
-       "alt": "While the springs press: OLGA Link 0.05 mm, OLGA Rail 0.02 mm; Springs do not press: OLGA Link 0.53 mm, OLGA Rail 0.27 mm."
+       "alt": "While the springs press: OLGA Link 0.05 mm, OLGA Rail 0.02 mm, OLGA Iris 0.32 mm; Springs do not press: OLGA Link 0.53 mm, OLGA Rail 0.27 mm, OLGA Iris 0.74 mm."
       },
       {
        "light": "docs/results/img/play_range_light.svg",
        "dark": "docs/results/img/play_range_dark.svg",
-       "alt": "Play without the springs in random hands. OLGA Link, closed: 0.21 to 0.52 mm, middle 0.36, goal 0.6 or less, <0.01 % outside; OLGA Link, 70 mm open: 0.20 to 0.49 mm, middle 0.34, goal 0.6 or less, <0.01 % outside; OLGA Link, 130 mm open: 0.23 to 0.57 mm, middle 0.40, goal 0.6 or less, 0.014 % outside; OLGA Rail, one shim: 0.08 to 0.51 mm, middle 0.29, goal 0.3 or less, 43 % outside."
+       "alt": "Play without the springs in random hands. OLGA Link, closed: 0.21 to 0.52 mm, middle 0.36, goal 0.6 or less, <0.01 % outside; OLGA Link, 70 mm open: 0.20 to 0.49 mm, middle 0.34, goal 0.6 or less, <0.01 % outside; OLGA Link, 130 mm open: 0.23 to 0.57 mm, middle 0.40, goal 0.6 or less, 0.014 % outside; OLGA Rail, one shim: 0.08 to 0.51 mm, middle 0.29, goal 0.3 or less, 43 % outside; OLGA Iris, 80 mm open: 0.36 to 1.28 mm, middle 0.80, goal 0.6 or less, 91 % outside."
+      }
+     ]
+    },
+    {
+     "key": "iris_teeth",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "can-the-teeth-of-olga-iris-jam-and-how-much-play-is-left",
+     "question": "Can the teeth of OLGA Iris jam, and how much play is left?",
+     "state": "final",
+     "states": {
+      "iris": "final"
+     },
+     "answer": "the teeth jam in fewer than 1 of 1000 hands. A fingertip has 0.31 mm of play while its spring presses",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/iris_teeth_light.svg",
+       "dark": "docs/results/img/iris_teeth_dark.svg",
+       "alt": "The teeth jam in fewer than 1 of 1000 hands, before it was 10 of 100. Hands in which the teeth press on each other at one place: First drawings, teeth with 0.20 mm of play: 10%; Motor unit put in the middle before it is tight: 5.2%; Teeth with 0.30 mm of play: 0.62%; Both, as OLGA Iris is now: 0.057%; The same, but without the test coupon: 14%."
+      },
+      {
+       "light": "docs/results/img/iris_play_light.svg",
+       "dark": "docs/results/img/iris_play_dark.svg",
+       "alt": "While its spring presses, a fingertip has less play than our goal. 95 of 100 hands have less than: Spring presses, first drawings: 0.67 mm; Spring presses, as OLGA Iris is now: 0.51 mm; A pull that is stronger than the spring: 1.07 mm. Our goal is 0.6 mm."
+      }
+     ]
+    },
+    {
+     "key": "iris_together",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "do-the-three-fingers-of-olga-iris-close-together",
+     "question": "Do the three fingers of OLGA Iris close together?",
+     "state": "final",
+     "states": {
+      "iris": "final"
+     },
+     "answer": "the last finger touches 0.4 mm after the first. A held part lies 0.3 mm beside the axis of the hand",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/iris_last_light.svg",
+       "dark": "docs/results/img/iris_last_dark.svg",
+       "alt": "The last finger touches up to 0.95 mm after the first one. From the first to the last finger that touches. 95 of 100 hands stay below the bar. Gray: with a gauge, a proposal. Closed: 0.95 mm, with a gauge 0.35 mm; 80 mm open: 0.88 mm, with a gauge 0.38 mm; 150 mm open: 0.75 mm, with a gauge 0.66 mm. Our goal is 0.8 mm."
+      },
+      {
+       "light": "docs/results/img/iris_middle_light.svg",
+       "dark": "docs/results/img/iris_middle_dark.svg",
+       "alt": "A held round part lies up to 0.59 mm beside the axis. Distance from the axis of the hand. 95 of 100 hands stay below the bar. Gray: with a gauge, a proposal. Closed: 0.59 mm, with a gauge 0.32 mm; 80 mm open: 0.57 mm, with a gauge 0.34 mm; 150 mm open: 0.49 mm, with a gauge 0.45 mm. Our goal is 1 mm."
+      },
+      {
+       "light": "docs/results/img/iris_forces_light.svg",
+       "dark": "docs/results/img/iris_forces_dark.svg",
+       "alt": "A part that cannot move feels 40 N from one finger and 19 N from another. A part that can move gets 30 N from each of the three."
       }
      ]
     },
@@ -494,6 +715,31 @@
      ]
     },
     {
+     "key": "iris_fits",
+     "group": "play_and_tolerances",
+     "page": "docs/results/play_and_tolerances.md",
+     "anchor": "does-olga-iris-go-together-when-no-size-is-exact",
+     "question": "Does OLGA Iris go together when no size is exact?",
+     "state": "final",
+     "states": {
+      "iris": "final"
+     },
+     "answer": "work by hand in a typical hand: 14 places straight from the printer, 1 place after the test coupon",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/iris_work_light.svg",
+       "dark": "docs/results/img/iris_work_dark.svg",
+       "alt": "The test coupon takes the work by hand from 14 places to 1. A typical hand: Straight from the printer: 14 places; After the coupon, before five sizes were changed: 4 places; After the coupon, as OLGA Iris is now: 1 place."
+      },
+      {
+       "light": "docs/results/img/iris_fits_light.svg",
+       "dark": "docs/results/img/iris_fits_dark.svg",
+       "alt": "After the coupon five kinds of places still need work in many hands. Hands that need work there: Lower end of a sector too thick for its bearing: straight from the printer 93%, after the coupon 35%; Seat in the body too small for its bearing: straight from the printer 100%, after the coupon 16%; Seat in the crown too small for its bearing: straight from the printer 100%, after the coupon 15%; Neck of an arm too thick for its bearing: straight from the printer 85%, after the coupon 13%; Ribs of an arm too thick for the grooves: straight from the printer 97%, after the coupon 9.3%; Soft sleeve sits loose: straight from the printer 3.6%, after the coupon 3.6%; Crown does not go on its three noses: straight from the printer 77%, after the coupon 3%; Pocket of a pivot too small for its steel core: straight from the printer 81%, after the coupon 0.27%; Socket of an arm too small for the steel core of its finger: straight from the printer 56%, after the coupon 0.12%; The teeth jam at one place: straight from the printer 14%, after the coupon 0.057%."
+      }
+     ]
+    },
+    {
      "key": "both_fits",
      "group": "play_and_tolerances",
      "page": "docs/results/play_and_tolerances.md",
@@ -523,13 +769,13 @@
      "states": {
       "both": "final"
      },
-     "answer": "65 of 75 sizes come out right in 95 of 100 parts or more",
+     "answer": "81 of 95 sizes come out right in 95 of 100 parts or more",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/made_parts_light.svg",
        "dark": "docs/results/img/made_parts_dark.svg",
-       "alt": "65 of 75 sizes come out right, 10 need work by hand. The worst ones: Rack gauge, a tool: thickness: before 71%, now 71%; Shells: flat seat of the rail: before 94%, now 59%; Shells: seat of bearing 688: before 99%, now 18%; Arms: seat of bearing 695: before 35%, now 16%; Knuckle: slot for the finger: before 79%, now 16%; Arms: hole for the 8 mm pins: before 54%, now 12%; Arm: depth of the sleeve pocket: before 5.9%, now 11%; Knuckle: holes for 5 mm pins: before 100%, now 7.8%; Foot strip does not stand out: before 34%, now 7.1%; Finger: key in the jaw: before 20%, now 6.9%; Pin gauge, a tool: notch: before 42%, now 4.5%; Rear door: hole for the insert: before 20%, now 3.9%."
+       "alt": "81 of 95 sizes come out right, 14 need work by hand. The worst ones, share of parts that miss: Rail: thickness of the rack gauge, a tool: 71%; Rail: flat seat of a rail: 59%; Link: seat of bearing 688 in a shell: 18%; Link: seat of bearing 695 in an arm: 16%; Iris: lower end of a sector in its bearing: 16%; Link: slot for the key of the finger: 16%; Iris: neck of an arm in its bearing: 14%; Iris: seat of the big bearing in the crown: 12%; Link: hole for the 8 mm pins: 12%; Link: depth of the sleeve pocket: 11%; Link: holes for the 5 mm pins: 7.8%; Shared: foot strip does not stand out: 7.1%; Shared: key of the finger in the jaw: 6.9%; Iris: seat of the small bearing in the body: 5.6%."
       }
      ]
     },
@@ -564,18 +810,19 @@
      "page": "docs/results/picking.md",
      "anchor": "how-many-parts-do-the-hands-take-out-of-a-bin",
      "question": "How many parts do the hands take out of a bin?",
-     "state": "earlier parts and program",
+     "state": "final",
      "states": {
-      "link": "earlier parts and program",
-      "rail": "earlier parts and program"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link 78 % (low bin) and 25 % (deep bin), OLGA Rail 79 % (low bin) and 5 % (deep bin)",
-     "older": true,
+     "answer": "OLGA Link 80 % (low bin) and 24 % (deep bin), OLGA Rail 76 % (low bin) and 3 % (deep bin), OLGA Iris 17 % (low bin) and 0 % (deep bin)",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_moved_light.svg",
        "dark": "docs/results/img/picking_moved_dark.svg",
-       "alt": "Parts moved: OLGA Link 25 to 78%, OLGA Rail 5 to 79%. Low bin, 55 mm high: OLGA Link 78 percent, OLGA Rail 79 percent; Deep bin, 120 mm high: OLGA Link 25 percent, OLGA Rail 5 percent."
+       "alt": "Parts moved: OLGA Link 24 to 80%, OLGA Rail 3 to 76%, OLGA Iris 0 to 17%. Low bin, 55 mm high: OLGA Link 80 percent, OLGA Rail 76 percent, OLGA Iris 17 percent; Deep bin, 120 mm high: OLGA Link 24 percent, OLGA Rail 3 percent, OLGA Iris 0 percent."
       }
      ]
     },
@@ -606,18 +853,19 @@
      "page": "docs/results/picking.md",
      "anchor": "which-parts-come-out-of-the-low-bin",
      "question": "Which parts come out of the low bin?",
-     "state": "earlier parts and program",
+     "state": "final",
      "states": {
-      "link": "earlier parts and program",
-      "rail": "earlier parts and program"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link 78 % of the parts, OLGA Rail 79 % of the parts",
-     "older": true,
+     "answer": "OLGA Link 80 % of the parts, OLGA Rail 76 % of the parts, OLGA Iris 17 % of the parts",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_shallow_light.svg",
        "dark": "docs/results/img/picking_shallow_dark.svg",
-       "alt": "Low bin, 55 mm high. OLGA Link moves 78%, OLGA Rail moves 79% of the parts. bar: OLGA Link 62 percent, OLGA Rail 65 percent; cube: OLGA Link 65 percent, OLGA Rail 65 percent; roller: OLGA Link 70 percent, OLGA Rail 65 percent; block: OLGA Link 68 percent, OLGA Rail 75 percent; bottle: OLGA Link 70 percent, OLGA Rail 78 percent; printed: OLGA Link 75 percent, OLGA Rail 82 percent; rod: OLGA Link 82 percent, OLGA Rail 80 percent; carton: OLGA Link 85 percent, OLGA Rail 78 percent; pin: OLGA Link 82 percent, OLGA Rail 88 percent; ring: OLGA Link 90 percent, OLGA Rail 88 percent; tube: OLGA Link 90 percent, OLGA Rail 90 percent; slug: OLGA Link 100 percent, OLGA Rail 98 percent."
+       "alt": "Low bin, 55 mm high. OLGA Link moves 80%, OLGA Rail moves 76%, OLGA Iris moves 17% of the parts. cube: OLGA Link 60 percent, OLGA Rail 58 percent, OLGA Iris 18 percent; roller: OLGA Link 68 percent, OLGA Rail 68 percent, OLGA Iris 12 percent; rod: OLGA Link 72 percent, OLGA Rail 68 percent, OLGA Iris 8 percent; bottle: OLGA Link 70 percent, OLGA Rail 70 percent, OLGA Iris 12 percent; bar: OLGA Link 75 percent, OLGA Rail 70 percent, OLGA Iris 5 percent; block: OLGA Link 78 percent, OLGA Rail 72 percent, OLGA Iris 10 percent; tube: OLGA Link 85 percent, OLGA Rail 75 percent, OLGA Iris 28 percent; printed: OLGA Link 85 percent, OLGA Rail 82 percent, OLGA Iris 18 percent; ring: OLGA Link 82 percent, OLGA Rail 85 percent, OLGA Iris 8 percent; pin: OLGA Link 90 percent, OLGA Rail 80 percent, OLGA Iris 15 percent; carton: OLGA Link 90 percent, OLGA Rail 88 percent, OLGA Iris 42 percent; slug: OLGA Link 100 percent, OLGA Rail 95 percent, OLGA Iris 32 percent."
       }
      ]
     },
@@ -627,18 +875,19 @@
      "page": "docs/results/picking.md",
      "anchor": "which-parts-come-out-of-the-deep-bin",
      "question": "Which parts come out of the deep bin?",
-     "state": "earlier parts and program",
+     "state": "final",
      "states": {
-      "link": "earlier parts and program",
-      "rail": "earlier parts and program"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link 25 % of the parts, OLGA Rail 5 % of the parts",
-     "older": true,
+     "answer": "OLGA Link 24 % of the parts, OLGA Rail 3 % of the parts, OLGA Iris 0 % of the parts",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_deep_light.svg",
        "dark": "docs/results/img/picking_deep_dark.svg",
-       "alt": "Deep bin, 120 mm high. OLGA Link moves 25%, OLGA Rail moves 5% of the parts. rod: OLGA Link 18 percent, OLGA Rail 0 percent; block: OLGA Link 20 percent, OLGA Rail 0 percent; roller: OLGA Link 20 percent, OLGA Rail 0 percent; ring: OLGA Link 18 percent, OLGA Rail 2 percent; cube: OLGA Link 18 percent, OLGA Rail 5 percent; bar: OLGA Link 22 percent, OLGA Rail 2 percent; pin: OLGA Link 25 percent, OLGA Rail 2 percent; tube: OLGA Link 20 percent, OLGA Rail 10 percent; printed: OLGA Link 20 percent, OLGA Rail 12 percent; bottle: OLGA Link 35 percent, OLGA Rail 5 percent; carton: OLGA Link 35 percent, OLGA Rail 10 percent; slug: OLGA Link 45 percent, OLGA Rail 8 percent."
+       "alt": "Deep bin, 120 mm high. OLGA Link moves 24%, OLGA Rail moves 3%, OLGA Iris moves 0% of the parts. roller: OLGA Link 12 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; bar: OLGA Link 12 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; rod: OLGA Link 15 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; cube: OLGA Link 15 percent, OLGA Rail 2 percent, OLGA Iris 2 percent; tube: OLGA Link 18 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; ring: OLGA Link 15 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; pin: OLGA Link 22 percent, OLGA Rail 0 percent, OLGA Iris 0 percent; bottle: OLGA Link 20 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; block: OLGA Link 30 percent, OLGA Rail 2 percent, OLGA Iris 0 percent; printed: OLGA Link 30 percent, OLGA Rail 12 percent, OLGA Iris 2 percent; slug: OLGA Link 48 percent, OLGA Rail 8 percent, OLGA Iris 0 percent; carton: OLGA Link 52 percent, OLGA Rail 8 percent, OLGA Iris 0 percent."
       }
      ]
     },
@@ -648,18 +897,19 @@
      "page": "docs/results/picking.md",
      "anchor": "why-do-parts-stay-behind",
      "question": "Why do parts stay behind?",
-     "state": "earlier parts and program",
+     "state": "final",
      "states": {
-      "link": "earlier parts and program",
-      "rail": "earlier parts and program"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
      "answer": "most often: the wall is in the way",
-     "older": true,
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_left_over_light.svg",
        "dark": "docs/results/img/picking_left_over_dark.svg",
-       "alt": "The wall is in the way: 57% of the parts that stay. The wall is in the way: 117 parts; A wall on one side, a part on the other: 53 parts; Other parts are in the way: 19 parts; A wall and also other parts: 12 parts; Moved, but together with another part: 2 parts; A grip fits, but no way in, or given up: 1 parts."
+       "alt": "Two fingers: a wall is in the way of 91% of the parts that stay. Three fingers: other parts, 84%. The wall is in the way: 215 parts; A wall and also other parts: 177 parts; Other parts are in the way: 162 parts; A wall on one side, a part on the other: 50 parts; A grip fits, but no way in, or given up: 4 parts; Moved, but together with another part: 3 parts."
       }
      ]
     },
@@ -669,23 +919,24 @@
      "page": "docs/results/picking.md",
      "anchor": "how-many-grips-fail-and-why",
      "question": "How many grips fail, and why?",
-     "state": "earlier parts and program",
+     "state": "final",
      "states": {
-      "link": "earlier parts and program",
-      "rail": "earlier parts and program"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link 494 of 500 grips worked, OLGA Rail 403 of 407 grips worked",
-     "older": true,
+     "answer": "OLGA Link 498 of 499 grips worked, OLGA Rail 380 of 380 grips worked, OLGA Iris 85 of 108 grips worked",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_grips_light.svg",
        "dark": "docs/results/img/picking_grips_dark.svg",
-       "alt": "10 of 907 grips failed. Low bin, 55 mm high, OLGA Link: 376 of 376 worked; Low bin, 55 mm high, OLGA Rail: 380 of 383 worked; Deep bin, 120 mm high, OLGA Link: 118 of 124 worked; Deep bin, 120 mm high, OLGA Rail: 23 of 24 worked."
+       "alt": "With two flat fingers 1 of 879 grips failed, with three round ones 23 of 108. Low bin, 55 mm high, OLGA Link: 382 of 382 worked; Low bin, 55 mm high, OLGA Rail: 364 of 364 worked; Low bin, 55 mm high, OLGA Iris: 83 of 106 worked; Deep bin, 120 mm high, OLGA Link: 116 of 117 worked; Deep bin, 120 mm high, OLGA Rail: 16 of 16 worked; Deep bin, 120 mm high, OLGA Iris: 2 of 2 worked."
       },
       {
        "light": "docs/results/img/picking_failed_grips_light.svg",
        "dark": "docs/results/img/picking_failed_grips_dark.svg",
-       "alt": "Most frequent fault: arm stopped, hit something. arm stopped, hit something: 3; stuck on the way up: 2; slipped out: 2; wrong width: 1; blocked on the way down: 1; slipped out, fell into the second bin: 1."
+       "alt": "Most frequent fault: wrong width. wrong width: 13; stuck on the way up: 3; blocked on the way down: 2; arm stopped, hit something: 2; slipped out: 2; slipped out, fell outside: 1; slipped out, fell into the second bin: 1."
       }
      ]
     },
@@ -695,18 +946,19 @@
      "page": "docs/results/picking.md",
      "anchor": "how-long-does-one-pick-take",
      "question": "How long does one pick take?",
-     "state": "earlier parts and program",
+     "state": "final",
      "states": {
-      "link": "earlier parts and program",
-      "rail": "earlier parts and program"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "5.3 to 6.1 s for one pick, middle value",
-     "older": true,
+     "answer": "5.0 to 6.1 s for one pick, middle value",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_time_light.svg",
        "dark": "docs/results/img/picking_time_dark.svg",
-       "alt": "One pick takes 5.3 to 6.1 s, middle value. Low bin, 55 mm high, OLGA Link: 6.1 s; Low bin, 55 mm high, OLGA Rail: 6.0 s; Deep bin, 120 mm high, OLGA Link: 6.0 s; Deep bin, 120 mm high, OLGA Rail: 5.3 s."
+       "alt": "One pick takes 5.0 to 6.1 s, middle value. Low bin, 55 mm high, OLGA Link: 6.1 s; Low bin, 55 mm high, OLGA Rail: 6.1 s; Low bin, 55 mm high, OLGA Iris: 5.6 s; Deep bin, 120 mm high, OLGA Link: 6.0 s; Deep bin, 120 mm high, OLGA Rail: 5.0 s; Deep bin, 120 mm high, OLGA Iris: 5.4 s."
       }
      ]
     },
@@ -716,23 +968,24 @@
      "page": "docs/results/picking.md",
      "anchor": "does-the-hand-overload-the-robot-flange",
      "question": "Does the hand overload the robot flange?",
-     "state": "earlier parts and program",
+     "state": "final",
      "states": {
-      "link": "earlier parts and program",
-      "rail": "earlier parts and program"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link 2.83 of 2.35 N m with the heaviest part, OLGA Rail 2.27 of 2.35 N m with the heaviest part",
-     "older": true,
+     "answer": "OLGA Link 2.93 of 2.35 N m with the heaviest part, OLGA Rail 2.30 of 2.35 N m with the heaviest part, OLGA Iris 2.36 of 2.35 N m with the heaviest part",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_flange_still_light.svg",
        "dark": "docs/results/img/picking_flange_still_dark.svg",
-       "alt": "OLGA Link with the heaviest part: over the limit. Limit 2.35 N m. OLGA Link alone 1.04 N m, with the heaviest part 2.83 N m; OLGA Rail alone 0.97 N m, with the heaviest part 2.27 N m."
+       "alt": "OLGA Link and OLGA Iris with the heaviest part: over the limit. Limit 2.35 N m. OLGA Link alone 1.06 N m, with the heaviest part 2.93 N m; OLGA Rail alone 0.97 N m, with the heaviest part 2.30 N m; OLGA Iris alone 1.10 N m, with the heaviest part 2.36 N m."
       },
       {
        "light": "docs/results/img/picking_flange_knocks_light.svg",
        "dark": "docs/results/img/picking_flange_knocks_dark.svg",
-       "alt": "78 of 907 picks go over the limit for a moment. The worst pick has 24.2 N m. Low bin, 55 mm high, OLGA Link: 30 of 376 over, highest 6.3 N m; Low bin, 55 mm high, OLGA Rail: 31 of 383 over, highest 8.3 N m; Deep bin, 120 mm high, OLGA Link: 16 of 124 over, highest 24.2 N m; Deep bin, 120 mm high, OLGA Rail: 1 of 24 over, highest 4.7 N m."
+       "alt": "111 of 987 picks go over the limit for a moment. The worst pick has 12.7 N m. Low bin, 55 mm high, OLGA Link: 32 of 382 over, highest 5.4 N m; Low bin, 55 mm high, OLGA Rail: 25 of 364 over, highest 4.6 N m; Low bin, 55 mm high, OLGA Iris: 37 of 106 over, highest 11.4 N m; Deep bin, 120 mm high, OLGA Link: 15 of 117 over, highest 12.7 N m; Deep bin, 120 mm high, OLGA Rail: 1 of 16 over, highest 3.5 N m; Deep bin, 120 mm high, OLGA Iris: 1 of 2 over, highest 7.4 N m."
       }
      ]
     },
@@ -740,19 +993,20 @@
      "key": "tray",
      "group": "picking",
      "page": "docs/results/picking.md",
-     "anchor": "how-well-does-olga-rail-pick-small-parts-from-a-tray",
-     "question": "How well does OLGA Rail pick small parts from a tray?",
-     "state": "earlier parts and program",
+     "anchor": "how-well-do-the-hands-pick-small-parts-from-a-tray",
+     "question": "How well do the hands pick small parts from a tray?",
+     "state": "final",
      "states": {
-      "rail": "earlier parts and program"
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "480 of 480 parts moved",
-     "older": true,
+     "answer": "OLGA Rail 480 of 480 parts moved, OLGA Iris 356 of 480 parts moved",
+     "older": false,
      "charts": [
       {
        "light": "docs/results/img/picking_tray_light.svg",
        "dark": "docs/results/img/picking_tray_dark.svg",
-       "alt": "480 of 480 small parts were moved. nut 100 percent, pin3 100 percent, dowel 100 percent, spacer 100 percent, key 100 percent, chip 100 percent, cube8 100 percent, bushing 100 percent, led 100 percent, clip 100 percent, magnet 100 percent, plate 100 percent."
+       "alt": "OLGA Rail moves 100%, OLGA Iris moves 74% of the small parts. clip: OLGA Rail 100 percent, OLGA Iris 38 percent; chip: OLGA Rail 100 percent, OLGA Iris 40 percent; plate: OLGA Rail 100 percent, OLGA Iris 48 percent; nut: OLGA Rail 100 percent, OLGA Iris 78 percent; key: OLGA Rail 100 percent, OLGA Iris 80 percent; pin3: OLGA Rail 100 percent, OLGA Iris 82 percent; dowel: OLGA Rail 100 percent, OLGA Iris 82 percent; spacer: OLGA Rail 100 percent, OLGA Iris 82 percent; led: OLGA Rail 100 percent, OLGA Iris 82 percent; magnet: OLGA Rail 100 percent, OLGA Iris 88 percent; cube8: OLGA Rail 100 percent, OLGA Iris 90 percent; bushing: OLGA Rail 100 percent, OLGA Iris 100 percent."
       }
      ]
     },
@@ -783,13 +1037,14 @@
      "page": "docs/results/picking.md",
      "anchor": "does-the-simulated-hand-behave-like-the-calculated-one",
      "question": "Does the simulated hand behave like the calculated one?",
-     "state": "older parts",
+     "state": "final",
      "states": {
-      "link": "older parts",
-      "rail": "older parts"
+      "link": "final",
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link 11 of 13 checks and OLGA Rail 13 of 13 checks",
-     "older": true,
+     "answer": "OLGA Link 11 of 13 checks, OLGA Rail 13 of 13 checks and OLGA Iris 13 of 13 checks",
+     "older": false,
      "charts": []
     },
     {
@@ -815,6 +1070,106 @@
     }
    ]
   },
+  "round_parts": {
+   "title": "Round parts",
+   "records": [
+    {
+     "key": "round_table",
+     "group": "round_parts",
+     "page": "docs/results/round_parts.md",
+     "anchor": "does-the-robot-put-round-parts-on-their-marks",
+     "question": "Does the robot put round parts on their marks?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "With 25 mm between the tubes: Iris 179, Link 111, Rail 111 of 180 within 3 mm of the mark",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/round_marks_light.svg",
+       "dark": "docs/results/img/round_marks_dark.svg",
+       "alt": "Three squares seen from above, one for each hand, with the mark in the middle. OLGA Link: 111 of 180 tubes inside the ring of 3 mm, the furthest 5.9 mm off. OLGA Rail: 111 of 180 tubes inside the ring of 3 mm, the furthest 5.9 mm off. OLGA Iris: 179 of 180 tubes inside the ring of 3 mm, the furthest 0.4 mm off."
+      },
+      {
+       "light": "docs/results/img/round_gaps_light.svg",
+       "dark": "docs/results/img/round_gaps_dark.svg",
+       "alt": "Bars for 35, 25, 15 and 10 mm between the tubes. 35 mm: Link 98 near, 0 not on a mark, Rail 98 near, 0 not on a mark, Iris 178 near, 2 not on a mark. 25 mm: Link 111 near, 0 not on a mark, Rail 111 near, 0 not on a mark, Iris 179 near, 1 not on a mark. 15 mm: Link 105 near, 0 not on a mark, Rail 106 near, 0 not on a mark, Iris 113 near, 67 not on a mark. 10 mm: Link 98 near, 9 not on a mark, Rail 99 near, 9 not on a mark, Iris 27 near, 153 not on a mark."
+      }
+     ]
+    },
+    {
+     "key": "round_centre",
+     "group": "round_parts",
+     "page": "docs/results/round_parts.md",
+     "anchor": "does-the-grip-pull-a-round-part-to-the-middle-of-the-hand",
+     "question": "Does the grip pull a round part to the middle of the hand?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "Iris yes, up to 6 mm off (40 mm tube). Link and Rail only in one direction",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/round_centre_light.svg",
+       "dark": "docs/results/img/round_centre_dark.svg",
+       "alt": "Two rows of three squares, seen from above. Tube 4 mm off the middle before the grip, worst place after it: OLGA Link 4.0 mm, OLGA Rail 4.0 mm, OLGA Iris 0.1 mm. Tube 8 mm off the middle before the grip, worst place after it: OLGA Link 8.0 mm, OLGA Rail 8.0 mm, OLGA Iris 7.4 mm."
+      },
+      {
+       "light": "docs/results/img/round_centre_far_light.svg",
+       "dark": "docs/results/img/round_centre_far_dark.svg",
+       "alt": "Lines: how far off the tube is after the grip, over how far off it was before. OLGA Link and OLGA Rail: the same as before. OLGA Iris: close to 0 up to 6 mm, then up to 11.3 mm."
+      }
+     ]
+    },
+    {
+     "key": "round_pull",
+     "group": "round_parts",
+     "page": "docs/results/round_parts.md",
+     "anchor": "how-hard-can-you-pull-before-a-round-part-slips",
+     "question": "How hard can you pull before a round part slips?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "Weakest direction, 40 mm tube: Link 22 N, Rail 26 N, Iris 54 N",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/round_pull_light.svg",
+       "dark": "docs/results/img/round_pull_dark.svg",
+       "alt": "Six shapes seen from above: the force until a 40 mm tube slips, in every direction. Weakest direction at the height of the fingers: OLGA Link 22 N, OLGA Rail 26 N, OLGA Iris 54 N. At the lower end: OLGA Link 5 N, OLGA Rail 6 N, OLGA Iris 22 N."
+      },
+      {
+       "light": "docs/results/img/round_pull_sizes_light.svg",
+       "dark": "docs/results/img/round_pull_sizes_dark.svg",
+       "alt": "Lines over the diameter of the tube, weakest direction. OLGA Link: 14 to 26 N. OLGA Rail: 24 to 28 N. OLGA Iris: 53 to 56 N."
+      }
+     ]
+    },
+    {
+     "key": "round_room",
+     "group": "round_parts",
+     "page": "docs/results/round_parts.md",
+     "anchor": "how-close-together-may-round-parts-stand",
+     "question": "How close together may round parts stand?",
+     "state": "final",
+     "states": {
+      "both": "final"
+     },
+     "answer": "40 mm tubes in a square pattern: Iris 24 mm, Link and Rail 15 mm. In a honeycomb Iris needs less",
+     "older": false,
+     "charts": [
+      {
+       "light": "docs/results/img/round_room_light.svg",
+       "dark": "docs/results/img/round_room_dark.svg",
+       "alt": "Bars: smallest gap between 40 mm tubes. In a row: Link 0 mm, Rail 0 mm, Iris 17 mm. In a square pattern: Link 15 mm, Rail 15 mm, Iris 24 mm. In a honeycomb pattern: Link 29 mm, Rail 29 mm, Iris 17 mm."
+      }
+     ]
+    }
+   ]
+  },
   "fingers": {
    "title": "Fingers",
    "records": [
@@ -834,7 +1189,7 @@
       {
        "light": "docs/results/img/fingers_hard_light.svg",
        "dark": "docs/results/img/fingers_hard_dark.svg",
-       "alt": "Hard finger: every load is inside our limit. Grip 80 N for hours, 80 mm: margin 1.6; Grip 80 N for hours, 62 mm: margin 1.6; Grip 100 N, 80 mm: margin 2.0; Grip 100 N, 62 mm: margin 2.0; 60 N from behind, shell: margin 2.2; 50 N from the side, 62 mm: margin 2.3; 50 N from the side, 80 mm: margin 3.4; 20 N from the side, shell: margin 7.1."
+       "alt": "Hard finger: every load is inside our limit. Used share of the limit: Grip 80 N for hours, 80 mm: 62%; Grip 80 N for hours, 62 mm: 62%; Grip 100 N, 80 mm: 49%; Grip 100 N, 62 mm: 49%; 60 N from behind, shell: 45%; 50 N from the side, 62 mm: 43%; 50 N from the side, 80 mm: 29%; 20 N from the side, shell: 15%."
       },
       {
        "light": "docs/results/img/fingers_hard_bend_light.svg",
@@ -1013,13 +1368,13 @@
      "states": {
       "both": "final"
      },
-     "answer": "10 N asked, closing with 100 mm/s: OLGA Link 21 N, OLGA Rail 24 N",
+     "answer": "10 N asked, closing with 100 mm/s: OLGA Link 21 N, OLGA Rail 24 N, OLGA Iris 24 N",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/contact_peak_light.svg",
        "dark": "docs/results/img/contact_peak_dark.svg",
-       "alt": "Highest force at the first touch when 10 N are asked. Fingers close with 25 mm/s: OLGA Link 10.3 N, OLGA Rail 10.4 N; Fingers close with 50 mm/s: OLGA Link 12.4 N, OLGA Rail 14.0 N; Fingers close with 100 mm/s: OLGA Link 20.9 N, OLGA Rail 24.4 N."
+       "alt": "Highest force at the first touch when 10 N are asked. Fingers close with 25 mm/s: OLGA Link 10.3 N, OLGA Rail 10.4 N, OLGA Iris 10.2 N; Fingers close with 50 mm/s: OLGA Link 12.4 N, OLGA Rail 14.0 N, OLGA Iris 12.8 N; Fingers close with 100 mm/s: OLGA Link 20.9 N, OLGA Rail 24.4 N, OLGA Iris 24.5 N."
       }
      ]
     },
@@ -1033,13 +1388,13 @@
      "states": {
       "both": "final"
      },
-     "answer": "10 N asked: OLGA Link 10.4 N, OLGA Rail 10.5 N",
+     "answer": "10 N asked: OLGA Link 10.4 N, OLGA Rail 10.5 N, OLGA Iris 10.3 N",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/force_asked_light.svg",
        "dark": "docs/results/img/force_asked_dark.svg",
-       "alt": "10 N asked: OLGA Link gives 10.4 N, OLGA Rail gives 10.5 N."
+       "alt": "10 N asked: OLGA Link gives 10.4 N, OLGA Rail gives 10.5 N, OLGA Iris gives 10.3 N."
       }
      ]
     },
@@ -1092,13 +1447,13 @@
      "states": {
       "both": "final"
      },
-     "answer": "395 of 395 tests passed",
+     "answer": "776 of 776 tests passed",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/software_tests_light.svg",
        "dark": "docs/results/img/software_tests_dark.svg",
-       "alt": "All 395 tests passed. registers: 26; PC: geometry, frames, gripper: 153; UR: 88; Dobot: 79; firmware: homing: 17; firmware: parking: 9; firmware: parts: 15; firmware: registers: 8."
+       "alt": "All 776 tests passed. registers: 26; Python and command line: 260; Universal Robots: 128; Dobot: 102; ROS 2 driver: 83; firmware: 177."
       }
      ]
     },
@@ -1112,7 +1467,7 @@
      "states": {
       "both": "final"
      },
-     "answer": "yes, both programs agree",
+     "answer": "yes, 11,649 comparisons and no difference",
      "older": false,
      "charts": []
     },
@@ -1125,20 +1480,26 @@
      "state": "final",
      "states": {
       "link": "final",
-      "rail": "final"
+      "rail": "final",
+      "iris": "final"
      },
-     "answer": "OLGA Link: 31 of 31 checks passed, OLGA Rail: 30 of 30 checks passed",
+     "answer": "OLGA Link: 32 of 32 checks passed, OLGA Rail: 31 of 31 checks passed, OLGA Iris: 32 of 32 checks passed",
      "older": false,
      "charts": [
       {
        "light": "docs/results/img/robot_models_link_light.svg",
        "dark": "docs/results/img/robot_models_link_dark.svg",
-       "alt": "Model of OLGA Link: all 31 checks passed. Largest difference between asked and simulated force: part of 10 mm 1.2 N; part of 50 mm 0.4 N; part of 100 mm 0.3 N; part of 130 mm 0.3 N. Limit 5 N."
+       "alt": "Model of OLGA Link: all 32 checks passed. Largest difference between asked and simulated force: part of 10 mm 1.2 N; part of 50 mm 0.4 N; part of 100 mm 0.3 N; part of 130 mm 0.3 N. Limit 5 N."
       },
       {
        "light": "docs/results/img/robot_models_rail_light.svg",
        "dark": "docs/results/img/robot_models_rail_dark.svg",
-       "alt": "Model of OLGA Rail: all 30 checks passed. Largest difference between asked and simulated force: part of 10 mm 0.0 N; part of 50 mm 0.0 N; part of 100 mm 0.0 N; part of 130 mm 0.0 N. Limit 5 N."
+       "alt": "Model of OLGA Rail: all 31 checks passed. Largest difference between asked and simulated force: part of 10 mm 0.0 N; part of 50 mm 0.0 N; part of 100 mm 0.0 N; part of 130 mm 0.0 N. Limit 5 N."
+      },
+      {
+       "light": "docs/results/img/robot_models_iris_light.svg",
+       "dark": "docs/results/img/robot_models_iris_dark.svg",
+       "alt": "Model of OLGA Iris: all 32 checks passed. Largest difference between asked and simulated force: part of 10 mm 0.0 N; part of 50 mm 0.0 N; part of 100 mm 0.0 N; part of 130 mm 0.0 N. Limit 5 N."
       }
      ]
     }

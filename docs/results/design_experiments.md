@@ -9,7 +9,7 @@ Which size matters? We changed the sizes of a hand in the computer, many at the 
 
 The first experiments of OLGA Link led to stronger arms. A record that says "older parts" was calculated before such a change. It explains the decision, it does not describe the hand of today.
 
-Before you run an experiment again, delete its folder `data`. A finished row is not calculated twice.
+Before you run an experiment again, delete its folder `data`. A finished row is not calculated twice. For OLGA Iris keep the file `shop_springs.csv`, it is the list of the springs that we found in shops.
 
 | Question | State |
 |---|---|
@@ -21,6 +21,9 @@ Before you run an experiment again, delete its folder `data`. A finished row is 
 | [What makes OLGA Rail stiffer and stronger?](#what-makes-olga-rail-stiffer-and-stronger) | final |
 | [Did we choose the best gear and springs for OLGA Rail?](#did-we-choose-the-best-gear-and-springs-for-olga-rail) | final |
 | [How hard does OLGA Rail hit its closed stop?](#how-hard-does-olga-rail-hit-its-closed-stop) | final |
+| [Which size decides what on OLGA Iris?](#which-size-decides-what-on-olga-iris) | older parts |
+| [Was OLGA Iris drawn with good sizes?](#was-olga-iris-drawn-with-good-sizes) | final |
+| [Which springs should OLGA Iris have?](#which-springs-should-olga-iris-have) | final |
 
 <!-- made from link_sizes=e00d15b68674:older_parts -->
 ## Which size decides what on OLGA Link?
@@ -37,6 +40,8 @@ State: **made with older parts.**
 - **Give from the side:** the finger length
 
 With 100 N near the fingertips the arms saw 20.8 MPa, and our limit is 16 MPa. That is too much, so the arms were made stronger after this. A stiffer spring also loads its seat in the arm all the time: 14.3 MPa, with a limit of 10 MPa for such a load.
+
+The grip for hours counts only the heat of the motor in this study. The plastic of the arms allows less, see [how hard the hands grip](grip_and_motion.md#how-hard-do-the-hands-grip).
 
 In 14 of the 16 runs the wall between the two cam grooves gets thinner than 1.25 mm. Such a cam cannot be made. These runs only show the direction.
 
@@ -105,7 +110,7 @@ State: **made with older parts.**
 
 > **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
 
-**For a builder:** Keep the cam and the spring: of all cams that can be made, none holds more than the 68 N for hours of the chosen one. A flatter cam would grip more, but then the wall between its two grooves gets thinner than 1.25 mm.
+**For a builder:** Keep the cam and the spring: of all cams that can be made, none holds more than the 68 N for hours of the chosen one. A flatter cam would grip more, but then the wall between its two grooves gets thinner than 1.25 mm. These newtons count only the heat of the motor. The plastic of the arms allows less, see [how hard the hands grip](grip_and_motion.md#how-hard-do-the-hands-grip).
 
 You already have the cam? Another spring works too. A spring that is 30 % softer still holds 59 N for hours, but only 17 instead of 25 N without power. In return the motor needs less torque to keep the hand open: 1.07 instead of 1.53 N m.
 
@@ -578,12 +583,12 @@ More: [the whole study](../../dev/simulation/experiments/rail/README.md).
 
 State: **final.**
 
-**For a builder:** With our firmware the hit stays small in the simulation: 24 to 116 N, then the motor lets go and about 16 N stay. If you write your own program, use 1.8 N m at most near the closed stop. With 2.4 N m the hit is 280 N, and the wall behind the stop takes only about 235 N inside our limit. At full speed the hit would be 680 N. With fingers the pads meet first, so this concerns only a hand without fingers.
+**For a builder:** With our firmware the hit stays small in the simulation: 24 to 116 N, then the motor lets go and about 16 N stay. If you write your own program, use 1.5 N m at most near the closed stop. With 2.4 N m the hit is 280 N, and the wall behind the stop takes only about 225 N inside our limit. At full speed the hit would be 680 N. With fingers the pads meet first, so this concerns only a hand without fingers.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/rail_closed_stop_dark.svg">
-  <img src="img/rail_closed_stop_light.svg" width="520" alt="Our firmware stays far below the limit. Our firmware, worst of 48 runs: 116 N, No torque, only the springs: 116 N, Another program, 1 N m: 176 N, Another program, 1.5 N m: 211 N, Another program, 1.8 N m: 233 N, Another program, 2.4 N m: 280 N. The wall behind the stop takes about 235 N inside our limit.">
+  <img src="img/rail_closed_stop_light.svg" width="520" alt="Our firmware stays far below the limit. Our firmware, worst of 48 runs: 116 N, No torque, only the springs: 116 N, Another program, 1 N m: 176 N, Another program, 1.5 N m: 211 N, Another program, 1.8 N m: 233 N, Another program, 2.4 N m: 280 N. The wall behind the stop takes about 225 N inside our limit.">
 </picture>
 </p>
 
@@ -604,7 +609,7 @@ State: **final.**
 | 1.4 mm | 150 rpm | 2.43 N m | 799 N | not checked |
 | 2 mm, as designed | 30 rpm | 2.4 N m | 280 N | no |
 | 2 mm, as designed | 30 rpm | 2.07 N m | 253 N | no |
-| 2 mm, as designed | 30 rpm | 1.8 N m | 233 N | yes |
+| 2 mm, as designed | 30 rpm | 1.8 N m | 233 N | no |
 | 2 mm, as designed | 30 rpm | 1.5 N m | 211 N | yes |
 | 2 mm, as designed | 30 rpm | 1.2 N m | 190 N | yes |
 | 2 mm, as designed | 30 rpm | 1 N m | 176 N | yes |
@@ -704,4 +709,261 @@ State: **final.**
 
 More: [the whole study](../../dev/simulation/experiments/rail/README.md).
 
-<!-- text 562c693ff208 -->
+<!-- made from iris_sizes=d22b8024dff5:older_parts -->
+## Which size decides what on OLGA Iris?
+
+State: **made with older parts.**
+
+> **Made with older parts.** A part has changed since this run, so the numbers do not describe the hand of today exactly.
+
+**For a builder:** Change the right size. This decides:
+
+- **Grip:** the width of the teeth and the module of the teeth
+- **Grip without power:** how far the springs are wound
+- **Largest opening:** the distance of the pivots from the middle
+- **Width of the hand:** the distance of the pivots from the middle
+- **Stress in the arms:** the height of the arms and the thickness of the fingers
+
+The teeth decide how hard this hand may press. When one finger is blocked alone and the motor pushes with the 1.1 N m that it can give for hours, the root of a printed tooth sees 18 MPa. We allow 16. The program cannot see whether one finger touches or three, so it always stops at the limit of one. That is why teeth of 18 instead of 12 mm bring 10 N, and higher arms only 1.7 N. The stress right at the corners of the steel core in the arm was not part of this study. It is on the page about [strength](strength.md#do-the-parts-of-olga-iris-hold). Coarser teeth and a higher gear ratio help too. The price of the higher ratio is time, the hand closes 0.3 s later.
+
+6 of the 16 runs cannot be built. In 4 of them the gear has 12 teeth, and its teeth would be cut away at the root. In the other 2 no key reaches the three screws under the gear. These runs only show the direction.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/iris_sizes_dark.svg">
+  <img src="img/iris_sizes_light.svg" width="520" alt="Wider teeth bring the most grip. Grip: the width of the teeth and the module of the teeth matter most. Grip without power: how far the springs are wound decides. Largest opening: the distance of the pivots from the middle decides. Width of the hand: the distance of the pivots from the middle decides. Stress in the arms: the height of the arms and the thickness of the fingers matter most.">
+</picture>
+</p>
+
+**How far to trust it:** Good for comparing, weaker for exact values. Each effect is a straight line between the low and the high value of a size. Two sizes together can do more or less than their sum: for the grip the largest such extra is 17 % of the largest single effect. Everything except the arms and the mass comes from formulas and was calculated for all 256 combinations. The arms come from 17 models of an arm. There an effect below 1.6 MPa can be chance. Wear, hits and bad prints are not in it.
+
+<details><summary>What we changed</summary>
+
+| Size | Low | As designed | High | Unit |
+|---|---:|---:|---:|---|
+| Pivots, distance from the middle | 42 | 45 | 48 | mm |
+| Arms, shorter than this distance | 0 | 0 | 4 | mm |
+| Teeth, module | 1.5 | 1.5 | 2 | mm |
+| Gear ratio, sector to gear | 2 | 2.333 | 2.75 |  |
+| Teeth, width | 12 | 15 | 18 | mm |
+| Arms, height | 15 | 17 | 19 | mm |
+| Springs, wound in the closed hand | 65 | 80 | 95 | degrees |
+| Fingers, radius | 7.5 | 8.5 | 10 | mm |
+
+</details>
+
+<details><summary>All effects, in units</summary>
+
+| Answer | As designed | Pivots 48 mm from the middle, not 42 | Arms 4 mm shorter | Teeth of module 2, not 1.5 | Gear ratio 2.75, not 2 | Teeth 18 mm wide, not 12 | Arms 19 mm high, not 15 | Springs wound 30° more | Fingers 20 mm thick, not 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Grip, short, weakest opening, each finger, N | 24.4 | −0.2 | +2.7 | +6.6 | +2.4 | +9.9 | +1.7 | +0.8 | +0.5 |
+| Grip without power, weakest opening, each finger, N | 4.9 | −0.7 | +0.7 | 0 | −0.6 | 0 | 0 | +2.8 | −0.1 |
+| Largest opening, mm | 150 | +22 | −7 | 0 | 0 | 0 | 0 | 0 | −5 |
+| Width of the hand, mm | 147.2 | +18.7 | +0.1 | +1.3 | +5.5 | 0 | 0 | 0 | −0.7 |
+| Stress in an arm, 100 N at the finger, MPa | 9.2 | +0.7 | −1.3 | −0.9 | −0.4 | −1.5 | −3.5 | 0 | −3.0 |
+| Grip for hours, weakest opening, each finger, N | 24.4 | −2.3 | +2.8 | +2.4 | +4.9 | +2.8 | 0 | +2.1 | −0.1 |
+| What the motor could press, weakest opening, each finger, N | 46.8 | −7.1 | +5.2 | −0.4 | +13.6 | 0 | 0 | +2.7 | −0.1 |
+| Root of a tooth, one finger blocked alone, 1.1 N m, MPa | 18.4 | −2.9 | +0.1 | −5.0 | +2.1 | −6.8 | 0 | +1.1 | 0 |
+| Stress in an arm across the layers, 100 N, MPa | 4.7 | +0.6 | −0.5 | 0 | −0.1 | −0.2 | −2.0 | 0 | −0.8 |
+| Give of a fingertip, 50 N of grip, mm | 0.34 | +0.06 | −0.04 | 0 | 0 | −0.02 | −0.08 | 0 | −0.02 |
+| Give of a fingertip, 50 N from the side, mm | 0.29 | +0.03 | −0.02 | 0 | 0 | −0.01 | −0.08 | 0 | −0.01 |
+| Play of a fingertip, springs not pressing, mm | 0.67 | +0.02 | −0.03 | 0 | −0.06 | −0.04 | 0 | 0 | 0 |
+| Time to close, s | 1.03 | +0.01 | +0.01 | 0 | +0.33 | 0 | 0 | 0 | −0.03 |
+| Torque to wait wide open, N m | 1.02 | 0 | 0 | +0.02 | −0.32 | 0 | 0 | +0.15 | −0.02 |
+| Mass, g | 1495 | +107 | −7 | +6 | +3 | +74 | +25 | +1 | +27 |
+
+</details>
+
+<details><summary>Runs that cannot be built</summary>
+
+| Run | Pivots, distance from the middle | Arms, shorter than this distance | Teeth, module | Gear ratio, sector to gear | Teeth, width | Arms, height | Springs, wound in the closed hand | Fingers, radius | Teeth | Why not |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2 | 48 | 0 | 1.5 | 2 | 12 | 19 | 95 | 10 | 21 and 43 | no way for the key to the screws under the gear |
+| 7 | 42 | 0 | 2 | 2.75 | 12 | 19 | 65 | 10 | 12 and 30 | gear with 12 teeth: cut away at the root |
+| 8 | 48 | 0 | 2 | 2.75 | 12 | 15 | 95 | 7.5 | 12 and 36 | gear with 12 teeth: cut away at the root; motor turns 389 degrees |
+| 10 | 48 | 4 | 1.5 | 2 | 18 | 15 | 95 | 7.5 | 21 and 43 | no way for the key to the screws under the gear |
+| 15 | 42 | 4 | 2 | 2.75 | 18 | 15 | 65 | 7.5 | 12 and 30 | gear with 12 teeth: cut away at the root |
+| 16 | 48 | 4 | 2 | 2.75 | 18 | 19 | 95 | 10 | 12 and 36 | gear with 12 teeth: cut away at the root; motor turns 380 degrees |
+
+</details>
+
+<details><summary>Settings, data and command</summary>
+
+| | |
+|---|---|
+| **What we loaded or changed** | 8 sizes, each at a low and a high value: distance of the pivots from the middle, length of the arms, module of the teeth, gear ratio, width of the teeth, height of the arms, how far the springs are wound, thickness of the fingers |
+| **Settings** | The arms and the mass: 16 of the 256 combinations, chosen so that the effect of one size is never mixed with another size or with a pair of sizes (a plan of the type 2^(8-4), resolution IV). Everything else: all 256 combinations |
+| **Number of runs** | 16 planned runs and the hand as designed. Where no arm has to be calculated, all 256 combinations |
+| **State** | Made with older parts. Changed after the run: parts of OLGA Iris. |
+| **Result of** | 2027-01-02 |
+| **Program** | [experiments.py](../../dev/simulation/experiments/iris/experiments.py) |
+| **Raw data** | [effects.csv](../../dev/simulation/experiments/iris/data/effects.csv), [all_runs.csv](../../dev/simulation/experiments/iris/data/all_runs.csv) |
+| **Make it again** | `python dev/simulation/experiments/iris/experiments.py teeth`<br>`python dev/simulation/experiments/iris/experiments.py arm`<br>`python dev/simulation/experiments/iris/experiments.py parts`<br>`python dev/simulation/experiments/iris/experiments.py drive`<br>`python dev/simulation/experiments/iris/experiments.py report` |
+
+</details>
+
+More: [the whole study](../../dev/simulation/experiments/iris/README.md).
+
+<!-- made from iris_best=f57b8db99f73:final -->
+## Was OLGA Iris drawn with good sizes?
+
+State: **final.**
+
+**For a builder:** Keep the gears and the arms as they are. In a new version wider teeth would bring the most: 36 instead of 31 N with each finger on a part of 80 mm. Before that the arm has to get stronger around its steel core, see [strength](strength.md#do-the-parts-of-olga-iris-hold).
+
+For its width the hand is a good choice. Of all hands with teeth 15 mm wide that could be built, the best one that is not wider holds 24.9 N for hours, the chosen one 24.4 N. And that best one is the same hand, with its springs wound further. A hand of 154 instead of 147 mm would hold 28 N.
+
+With wider teeth the hand gets 3 mm longer and about 37 g heavier. Our shop sells the gear 15 mm wide, so a wider one has to be found or made. With arms 4 mm shorter the hand gets 4 mm wider, the motor turns 327 instead of 289 degrees, and holding the hand wide open takes 1.10 N m, all that the motor can give for hours.
+
+What was given up is force. The motor could press with 47 N on each finger, and the program allows 24 N, because it cannot see whether one finger touches alone. This reserve is larger than anything that other sizes bring. The wide opening has its price too: a hand that opens 120 mm would be 133 mm wide and close in 0.7 s instead of 1.0 s.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/iris_better_dark.svg">
+  <img src="img/iris_better_light.svg" width="520" alt="Teeth 18 mm wide would give each finger 5 N more. Most that each finger presses on a part of 80 mm. As designed: 31 N, Teeth 18 mm wide and arms 4 mm shorter: 39 N, Coarser teeth, module 2 (weaker for hours): 38 N, Teeth 18 mm wide, not 15 (hand 3 mm longer): 36 N, Arms 4 mm shorter (hand 4 mm wider): 33 N, Fingers 20 mm thick, not 17 (hand 1 mm wider): 31 N, Pivots 3 mm further out (hand 6 mm wider): 31 N, Arms 19 mm high, not 17 (hand 2 mm longer): 31 N.">
+</picture>
+</p>
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/iris_every_hand_dark.svg">
+  <img src="img/iris_every_hand_light.svg" width="520" alt="A hand of this width cannot grip much harder. The chosen hand is 147 mm wide and holds 24.4 N with each finger for hours. The best hand that is not wider holds 24.9 N.">
+</picture>
+</p>
+
+**How far to trust it:** The forces follow from the shape of the hand, the spring and the stress at the root of a tooth. That stress was calculated for ten pairs of gears, and a pair in between gets the value of its neighbor. The stress in the arms of these hands is an estimate from 17 calculated arms. Not one of these other hands was drawn, so more may stand in the way than we checked. The control program rounds its torque down, and friction in the motor takes some force too. So the hand presses 2 to 4 N less than these numbers say: 27 N, not 31, on a part of 80 mm.
+
+<details><summary>One change at a time</summary>
+
+| Hand | For hours, weakest opening, N | Short, part of 80 mm, N | Without power, closed, N | Width, mm | Closes in, s | Motor turns, degrees | To wait wide open, N m |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| As designed | 24.4 | 30.6 | 4.9 | 147 | 1.03 | 289 | 1.02 |
+| Teeth 18 mm wide, not 15 (hand 3 mm longer) | 24.8 | 36.0 | 4.9 | 147 | 1.03 | 289 | 1.02 |
+| Arms 4 mm shorter (hand 4 mm wider) | 27.0 | 32.9 | 5.6 | 151 | 1.16 | 327 | 1.10 |
+| Teeth 18 mm wide and arms 4 mm shorter | 27.8 | 38.7 | 5.6 | 151 | 1.16 | 327 | 1.10 |
+| Pivots 3 mm further out (hand 6 mm wider) | 24.8 | 30.9 | 4.4 | 153 | 0.99 | 279 | 0.86 |
+| Coarser teeth, module 2 (weaker for hours) | 20.9 | 37.6 | 3.8 | 146 | 0.88 | 247 | 1.10 |
+| Springs wound 16 degrees more (no new part) | 24.9 | 31.2 | 6.3 | 147 | 1.03 | 289 | 1.10 |
+| Softer, longer spring (hand 4 mm longer) | 25.8 | 31.7 | 9.0 | 147 | 1.03 | 289 | 1.08 |
+| Arms 19 mm high, not 17 (hand 2 mm longer) | 24.4 | 30.6 | 4.9 | 147 | 1.03 | 289 | 1.02 |
+| Fingers 20 mm thick, not 17 (hand 1 mm wider) | 24.5 | 31.0 | 4.9 | 149 | 1.05 | 296 | 1.03 |
+| Opens 120 mm, not 150 (hand 14 mm narrower) | 24.4 | 30.6 | 4.9 | 133 | 0.73 | 202 | 0.83 |
+
+</details>
+
+<details><summary>The best hands for every width, springs wound as far as the motor can hold</summary>
+
+| Width | Module | Teeth | Pivots from the middle, mm | Arms, mm | Width, mm | For hours, N | The same at 80 mm, N | Without power, N | Closes in, s | Motor turns, degrees |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| up to 150 mm | 1.5 | 18 and 41 | 44.25 | 41.25 | 149 | 25.9 | 32.2 | 4.7 | 1.15 | 325 |
+| up to 150 mm | 1.5 | 18 and 42 | 45 | 43 | 149 | 25.8 | 32.0 | 5.9 | 1.08 | 305 |
+| up to 150 mm | 1.5 | 18 and 44 | 46.5 | 46.5 | 150 | 25.4 | 31.3 | 6.9 | 1.01 | 283 |
+| up to 155 mm | 1.5 | 18 and 44 | 46.5 | 41.5 | 155 | 28.3 | 33.6 | 6.8 | 1.15 | 323 |
+| up to 155 mm | 1.5 | 18 and 43 | 45.75 | 40.75 | 154 | 28.0 | 33.6 | 6.3 | 1.18 | 331 |
+| up to 155 mm | 1.5 | 18 and 45 | 47.25 | 44.25 | 154 | 27.8 | 33.3 | 7.0 | 1.07 | 300 |
+| up to 160 mm | 1.5 | 18 and 45 | 47.25 | 40.25 | 159 | 30.5 | 35.4 | 7.1 | 1.21 | 340 |
+| up to 160 mm | 1.5 | 18 and 46 | 48 | 42 | 159 | 30.0 | 34.8 | 7.5 | 1.15 | 322 |
+| up to 160 mm | 1.5 | 18 and 45 | 47.25 | 41.25 | 159 | 29.8 | 34.9 | 7.2 | 1.17 | 328 |
+| up to 165 mm | 1.5 | 18 and 48 | 49.5 | 41.5 | 164 | 31.8 | 35.8 | 8.1 | 1.20 | 335 |
+| up to 165 mm | 1.5 | 18 and 47 | 48.75 | 40.75 | 163 | 31.7 | 35.9 | 7.9 | 1.22 | 340 |
+| up to 165 mm | 1.5 | 18 and 49 | 50.25 | 43.25 | 164 | 31.2 | 35.2 | 8.1 | 1.15 | 321 |
+
+</details>
+
+<details><summary>Settings, data and command</summary>
+
+| | |
+|---|---|
+| **What we loaded or changed** | The chosen hand with one change at a time. Then every pair of gears with every arm length that could be built |
+| **Settings** | All hands open 150 mm. Gears with 15 to 30 teeth of module 1.5 and 2, arms up to 9 mm shorter than the distance of the pivots from the middle, teeth 15 mm wide. The springs are the chosen ones, wound as far as the motor can hold |
+| **Number of runs** | 10 single changes and 161 hands that could be built |
+| **State** | Final. All numbers were calculated again on 2 January 2027 with the sizes of today and came out the same. |
+| **Result of** | 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/iris/experiments.py) |
+| **Raw data** | [variants.csv](../../dev/simulation/experiments/iris/data/variants.csv), [search.csv](../../dev/simulation/experiments/iris/data/search.csv) |
+| **Make it again** | `python dev/simulation/experiments/iris/experiments.py teeth`<br>`python dev/simulation/experiments/iris/experiments.py arm`<br>`python dev/simulation/experiments/iris/experiments.py search`<br>`python dev/simulation/experiments/iris/experiments.py variants` |
+
+</details>
+
+More: [the whole study](../../dev/simulation/experiments/iris/README.md).
+
+<!-- made from iris_springs=825ae2b87cbb:final -->
+## Which springs should OLGA Iris have?
+
+State: **final.**
+
+**For a builder:** Buy the spring of the parts list and wind it as the guide says. A proposal for the drawings: 88 instead of 80 degrees would give 5.6 instead of 4.9 N on each finger without power, with no new part.
+
+The springs close the hand, and the motor has to push against them to keep it open. It can do that with 1.1 N m for hours. With the spring as drawn it needs 1.02 N m at 150 mm, so a little is left. What the closed hand wins, the open hand loses, and no two springs are alike. In [200,000 random hands](../../mechanical/tolerances/iris_drive.md#springs) 1 of 100 cannot wait wide open for hours with 80 degrees, 12 with 88 and 46 with 96. So 88 degrees suit a hand that waits at 140 mm or less.
+
+A softer spring with more coils does better, because its force changes less over the stroke. It can give 9.0 N closed, or 7.9 N when the motor keeps as much in reserve as now. Its part number is PT075-985-10500-MW-RH-1750-N-IN, about US$3.05. It is 4 mm too long for the room in the hand, so the lower bearings would have to move down. A stronger spring helps only a hand that never waits open: the strongest one that fits beside the shaft presses with 16 N, and the motor cannot hold the hand open for hours.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/iris_springs_dark.svg">
+  <img src="img/iris_springs_light.svg" width="520" alt="A softer and longer spring would press 4 N more. Force of each finger without power, hand closed. As designed: 4.9 N, waits wide open, The same spring, wound 16° further: 6.3 N, waits wide open, no reserve, Softer spring, 4 mm longer: 9.0 N, waits wide open, no reserve, Stronger spring of 2.2 mm wire, 5 mm longer: 10.3 N, waits up to 89 mm, Stronger spring of 2.4 mm wire, 8 mm longer: 11.9 N, waits up to 45 mm, Stronger spring of 2.3 mm wire, 16 mm longer: 16.4 N, waits up to 11 mm.">
+</picture>
+</p>
+
+**How far to trust it:** Stiffness and limits are the numbers of the shop. Its stiffness agrees with the formula of the textbook. How far a spring can be wound many thousand times is an estimate from the strength of its wire. The friction in the motor is a guess, and it takes off a good part of such a small force.
+
+<details><summary>All springs with more than 4 N</summary>
+
+| Part number | Wire, mm | Outside, mm | Wound in the closed hand, degrees | Closed, N | At 80 mm, N | The motor can wait up to, mm | Stress, part of the strength of the wire | Room in the hand | Price, US$ | The same size in other shops |
+|---|---:|---:|---:|---:|---:|---|---:|---|---:|---|
+| PT096-943-14625-MW-RH-3000-N-IN | 2.44 | 24.0 | 166 | 19.0 | 30.4 | never | 65 % | 20.3 mm too long | 5.41 | McMaster-Carr 9271K799; MW Components TO-5210RCS |
+| PT092-938-13625-MW-RH-3000-N-IN | 2.34 | 23.8 | 161 | 16.4 | 26.5 | 11 | 65 % | 16.2 mm too long | 5.08 | MW Components TO-5208RCS |
+| PT095-937-11750-MW-RH-3000-N-IN | 2.41 | 23.8 | 113 | 15.0 | 27.0 | 24 | 65 % | 12.6 mm too long | 5.01 | McMaster-Carr 9271K474; MW Components TO-5207RCS |
+| PT085-927-12625-MW-RH-2500-N-IN | 2.16 | 23.5 | 165 | 13.0 | 21.0 | 69 | 65 % | 11.4 mm too long | 4.58 | McMaster-Carr 9271K787; MW Components TO-5205RCS |
+| PT096-944-9875-MW-RH-3000-N-IN | 2.44 | 24.0 | 76 | 11.9 | 25.5 | 45 | 65 % | 8.1 mm too long | 4.76 | MW Components TO-5211RCS |
+| PT092-936-9875-MW-RH-3000-N-IN | 2.34 | 23.8 | 86 | 11.3 | 23.0 | 58 | 65 % | 7.0 mm too long | 4.60 | McMaster-Carr 9271K226; MW Components TO-5206RCS |
+| PT095-937-11750-SST-RH-3000-N-IN | 2.41 | 23.8 | 91 | 10.8 | 21.4 | 69 | 65 % | 12.4 mm too long | 6.29 |  |
+| PT085-953-9750-MW-RH-2500-N-IN | 2.16 | 24.2 | 109 | 10.3 | 19.1 | 89 | 65 % | 4.8 mm too long | 4.20 | McMaster-Carr 9271K478; MW Components TO-5213RCS |
+| PT078-1015-10500-MW-RH-1750-N-IN | 1.98 | 25.8 | 173 | 10.2 | 16.4 | 130 | 65 % | 4.6 mm too long; 0.3 mm too wide | 3.59 | McMaster-Carr 9271K964 |
+| PT085-805-11750-MW-RH-2500-N-IN | 2.16 | 20.4 | 105 | 9.8 | 18.6 | 94 | 65 % | 9.1 mm too long; 2.1 mm too narrow on the shaft | 4.21 | McMaster-Carr 9271K448 |
+| PT075-985-10500-MW-RH-1750-N-IN | 1.91 | 25.0 | 178 | 9.0 | 14.5 | 150 | 65 % | 3.7 mm too long | 3.05 | McMaster-Carr 9271K954 (pack of 6); MW Components TO-5216RCS |
+| PT075-868-11875-MW-RH-1300-N-IN | 1.91 | 22.0 | 168 | 8.6 | 14.1 | 150 | 65 % | 6.3 mm too long; 0.4 mm too narrow on the shaft | 2.97 |  |
+| PT085-927-8875-MW-RH-2500-N-IN | 2.16 | 23.5 | 83 | 8.5 | 17.9 | 98 | 65 % | 2.8 mm too long | 4.16 | MW Components TO-5204RCS |
+| PT078-1015-10500-MW-RH-1750-N-IN | 1.98 | 25.8 | 147 | 8.3 | 14.2 | 150 | 60 % | 4.5 mm too long; 0.3 mm too wide | 3.59 | McMaster-Carr 9271K964 |
+| PT078-1015-10500-SST-RH-1750-N-IN | 1.98 | 25.8 | 152 | 8.0 | 13.5 | 150 | 67 % | 4.5 mm too long; 0.3 mm too wide | 3.88 |  |
+| PT085-1040-8750-SST-RH-2500-N-IN | 2.16 | 26.4 | 92 | 7.8 | 15.8 | 120 | 67 % | 2.6 mm too long; 0.9 mm too wide | 5.51 |  |
+| PT085-953-9750-SST-RH-2500-N-IN | 2.16 | 24.2 | 93 | 7.8 | 15.7 | 121 | 67 % | 4.7 mm too long | 5.54 |  |
+| PT085-805-11750-SST-RH-2500-N-IN | 2.16 | 20.4 | 89 | 7.3 | 15.2 | 125 | 67 % | 9.0 mm too long; 2.1 mm too narrow on the shaft | 5.55 |  |
+| PT070-843-11500-MW-RH-1750-N-IN | 1.78 | 21.4 | 180 | 7.0 | 11.4 | 150 | 66 % | 3.9 mm too long; 0.8 mm too narrow on the shaft | 2.38 | McMaster-Carr 9271K133; MW Components TO-5196RCS |
+| PT075-985-10500-SST-RH-1750-N-IN | 1.91 | 25.0 | 156 | 7.0 | 11.8 | 150 | 67 % | 3.6 mm too long | 3.69 |  |
+| PT078-835-9750-MW-RH-1750-N-IN | 1.98 | 21.2 | 97 | 7.0 | 14.0 | 139 | 65 % | 2.7 mm too long; 1.2 mm too narrow on the shaft | 3.12 | MW Components TO-5195RCS |
+| PT095-1038-7000-MW-RH-3000-N-IN | 2.41 | 26.4 | 40 | 6.7 | 21.5 | 72 | 65 % | 0.6 mm too long; 0.9 mm too wide | 4.44 | McMaster-Carr 9271K692; MW Components TO-5220RCS |
+| PT076-970-8200-MW-RH-0750-N-IN | 1.93 | 24.6 | 99 | 6.5 | 13.1 | 148 | 65 % | fits | 2.87 |  |
+| PT095-920-8000-MW-RH-3000-N-IN | 2.41 | 23.4 | 38 | 6.3 | 21.0 | 75 | 65 % | 3.0 mm too long | 4.44 | McMaster-Carr 9271K689; MW Components TO-5202RCS |
+| PT076-970-8200-MW-RH-0750-N-IN | 1.93 | 24.6 | 96 | 6.3 | 12.8 | 150 | 64 % | fits | 2.87 |  |
+| PT075-810-9750-MW-RH-1750-N-IN | 1.91 | 20.6 | 101 | 6.2 | 12.4 | 150 | 65 % | 1.9 mm too long; 1.7 mm too narrow on the shaft | 2.72 | MW Components TO-5193RCS |
+| PT085-927-12625-MW-RH-2500-N-IN | 2.16 | 23.5 | 86 | 5.8 | 12.5 | 150 | 47 % | 10.9 mm too long | 4.58 | McMaster-Carr 9271K787; MW Components TO-5205RCS |
+| PT105-982-9000-SST-RH-3000-N-IN | 2.67 | 24.9 | 29 | 5.5 | 22.5 | 69 | 65 % | 8.0 mm too long | 6.46 |  |
+| PT078-835-9750-MW-RH-1750-N-IN | 1.98 | 21.2 | 81 | 5.5 | 12.2 | 150 | 60 % | 2.6 mm too long; 1.1 mm too narrow on the shaft | 3.12 | MW Components TO-5195RCS |
+| PT070-843-11500-SST-RH-1750-N-IN | 1.78 | 21.4 | 158 | 5.4 | 9.3 | 150 | 67 % | 3.8 mm too long; 0.7 mm too narrow on the shaft | 3.05 |  |
+| PT078-835-9750-SST-RH-1750-N-IN | 1.98 | 21.2 | 82 | 5.1 | 11.4 | 150 | 67 % | 2.6 mm too long; 1.1 mm too narrow on the shaft | 3.34 |  |
+| PT070-826-8750-MW-RH-1750-N-IN | 1.78 | 21.0 | 104 | 4.9 | 9.9 | 150 | 65 % | 1.2 mm too narrow on the shaft | 2.17 | McMaster-Carr 9271K581 (pack of 6); MW Components TO-5194RCS |
+| PT076-970-8200-MW-RH-0750-N-IN, as designed | 1.93 | 24.6 | 80 | 4.9 | 11.1 | 150 | 59 % | fits | 2.87 |  |
+| PT075-810-9750-SST-RH-1750-N-IN | 1.91 | 20.6 | 85 | 4.4 | 10.0 | 150 | 67 % | 1.8 mm too long; 1.6 mm too narrow on the shaft | 3.24 |  |
+| PT079-924-6625-MW-RH-2600-N-IN | 2.01 | 23.5 | 50 | 4.1 | 12.5 | 136 | 65 % | fits | 17.89 |  |
+
+</details>
+
+<details><summary>Settings, data and command</summary>
+
+| | |
+|---|---|
+| **What we loaded or changed** | Springs that one can buy, each wound as far as its wire allows, or only so far that the motor can hold the hand open at 150 mm |
+| **Settings** | The motor holds 1.1 N m for hours. A spring is wound to 90 % of what its shop allows. The friction in the motor is taken off the force |
+| **Number of runs** | 49 springs of one shop, read on 2 January 2027 |
+| **State** | Final. All numbers were calculated again on 2 January 2027 with the sizes of today and came out the same. |
+| **Result of** | 2027-01-02, check number of the parts `af865f23` |
+| **Program** | [experiments.py](../../dev/simulation/experiments/iris/experiments.py) |
+| **Raw data** | [springs.csv](../../dev/simulation/experiments/iris/data/springs.csv), [iris_drive_springs.csv](../../mechanical/tolerances/results/iris_drive_springs.csv) |
+| **Make it again** | `python dev/simulation/experiments/iris/experiments.py springs` |
+
+</details>
+
+More: [the whole study](../../dev/simulation/experiments/iris/README.md).
+
+<!-- text 50dafafdff77 -->

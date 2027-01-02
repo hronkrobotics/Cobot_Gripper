@@ -1414,6 +1414,20 @@ Q 3834 3144 3618 2883
 Q 3403 2622 2981 2516 
 z
 " transform="scale(0.015625)"/>
+<path id="DejaVuSans-Bold-14" d="M 750 831 
+L 1813 831 
+L 1813 3847 
+L 722 3622 
+L 722 4441 
+L 1806 4666 
+L 2950 4666 
+L 2950 831 
+L 4013 831 
+L 4013 0 
+L 750 0 
+L 750 831 
+z
+" transform="scale(0.015625)"/>
 <path id="DejaVuSans-Bold-46" d="M 3366 3391 
 L 3366 2478 
 Q 3138 2634 2908 2709 
@@ -1554,7 +1568,7 @@ z
 <use xlink:href="#DejaVuSans-Bold-4f" transform="translate(1256.35 0)"/>
 <use xlink:href="#DejaVuSans-Bold-3" transform="translate(1290.64 0)"/>
 <use xlink:href="#DejaVuSans-Bold-16" transform="translate(1325.45 0)"/>
-<use xlink:href="#DejaVuSans-Bold-13" transform="translate(1395.03 0)"/>
+<use xlink:href="#DejaVuSans-Bold-14" transform="translate(1395.03 0)"/>
 <use xlink:href="#DejaVuSans-Bold-3" transform="translate(1464.60 0)"/>
 <use xlink:href="#DejaVuSans-Bold-46" transform="translate(1499.42 0)"/>
 <use xlink:href="#DejaVuSans-Bold-4b" transform="translate(1558.70 0)"/>

@@ -1,0 +1,10 @@
+[
+ {"name": "iris_hero", "g": "iris", "view": "iso", "args": "open=70", "alt": "OLGA Iris, the three-finger gripper: a dark printed body with three curved arms and three upright round fingers, half open"},
+ {"name": "three_hands", "pair": ["link_hero", "rail_hero", "iris_hero"], "alt": "OLGA Link on the left, OLGA Rail in the middle, OLGA Iris on the right"},
+ {"name": "iris_gears", "g": "iris", "view": "0.25,-0.7,1.25", "args": "open=40 hide=Crown,Arm,Finger?Sleeve,m4x35_csk,olga_robot_cable,standoff_m6_60,m6x12_csk,b6805", "alt": "OLGA Iris without its crown and arms: one small gear in the middle turns three toothed sectors"},
+ {"name": "iris_cut", "g": "iris", "view": "1,-0.12,0.12", "args": "open=70 cut=x<0 hide=olga_robot_cable", "alt": "OLGA Iris cut through the middle: the motor in the stem, one arm with its steel core, two bearings and the spring"},
+ {"name": "iris_top_closed", "g": "iris", "view": "0,-0.02,1", "args": "open=3 hide=olga_robot_cable zoom=0.77", "alt": "OLGA Iris from above, closed: the three fingers meet in the middle", "w": 900, "h": 900},
+ {"name": "iris_top_half", "g": "iris", "view": "0,-0.02,1", "args": "open=70 hide=olga_robot_cable zoom=0.77", "alt": "OLGA Iris from above, half open", "w": 900, "h": 900},
+ {"name": "iris_top_open", "g": "iris", "view": "0,-0.02,1", "args": "open=150 hide=olga_robot_cable", "alt": "OLGA Iris from above, wide open: the fingers stand at the rim of the body", "w": 900, "h": 900},
+ {"name": "iris_open_close", "pair": ["iris_top_closed", "iris_top_half", "iris_top_open"], "alt": "OLGA Iris from above: closed, half open and wide open"}
+]

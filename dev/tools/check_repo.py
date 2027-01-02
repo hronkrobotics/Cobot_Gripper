@@ -58,8 +58,8 @@ WORDS = [
      r'(?i)\bdesigned[,:]? (?:but )?n[o]t (?:yet )?(?:built|printed)|\bn[o]t built yet\b|\bn[o]body has (?:ever )?built|\bn[o] hand has been built|\bn[e]ver been built|\bn[o]thing (?:is|was|has been) built|\byou would be the f[i]rst\b', None, 'built printed first'),
     ('name of a helper program', 'REPAIR', r'\bC[l]aude\b|\bAnth[r]opic\b|\bcl[a]ude\.ai\b', None, 'ude anth'),
     ('name of a work group', 'LOOK', r'\b[Oo]wner[:,]? [A-Z]{4,}\b|\b(?:RAIL|LINK) (?:DRIVE|BODY)\b', None, 'owner drive body'),
-    ('name of another maker of grippers, OLGA does not compare itself with them by name', 'REPAIR',
-     r'(?i)\brob[o]tiq|\b2F-?(?:85|140)\b|\bonr[o]bot\b|\b3FG1[5]\b|\bsch[u]nk\b|\binsp[i]re[ -]?robots?\b|\bdh-?rob[o]tics\b|\bf[e]sto\b|\bufact[o]ry\b|\bknoxl[a]bs\b', None, 'rob' 'otiq 2f- 2f8 2f1 onr' 'obot 3fg sch' 'unk insp' 'ire dh-rob' 'otics dhrob' 'otics fes' 'to ufact' 'ory knoxl' 'abs'),
+    ('product name of another maker of grippers, a digit and a letter. Say: common two-finger grippers with Modbus RTU. The names themselves belong into the private list', 'REPAIR',
+     r'(?<![0-9A-Fa-f]{2} )\b2[F]\b(?! [0-9A-Fa-f]{2}\b)', None, '2f'),
     ('names the private folder, readers do not have it', 'LOOK', r'_media[_]in\b', r'^(?:dev/tools/|\.gitignore)', '_media'),
 ]
 NOTES = re.compile(r'(?:^|/)(?:T[A]LK|NOTES?|TODO|HANDOVER)(?:_\w+)?\.(?:md|txt)$', re.I)          # whole files, reported once
@@ -85,6 +85,7 @@ WRITERS = [
     ('electrical/olga_board/3d/*', 'electrical/olga_board/3d/make_3d.py'),
     ('electrical/stepper_board/3d/*', 'electrical/stepper_board/3d/make_3d.py'),
     ('dev/tests/rigs/stl/*', 'dev/tests/rigs/*.py'),
+    ('dev/tests/rigs/*.pdf', 'dev/tests/rigs/tube_cards.py'),
 ]
 WRITES = re.compile(r'export_step|write_step|(?<!np\.)\bsave\(')
 FASTENER = re.compile(r'(?:m[\d.]+x[\d.]+_(?:cap|csk|low|btn|set)|m[\d.]+_(?:nyloc|nut|washer)|(?:shim|dowel|tube)_[\dx.]+|standoff_m\d+_\d+|insert_m[\d.]+|disc_spring_\w+)$')
@@ -326,7 +327,7 @@ def patterns():
     return L
 
 
-PLACE = re.compile(rb'[A-Za-z]:[\\/]{1,2}[Uu]sers[\\/]+[^\\/\x00-\x1f]{1,40}')
+PLACE = re.compile(rb'[A-Za-z]:[\\/]{1,2}[Uu]sers[\\/]+(?!x+[\\/])[^\\/\x00-\x1f]{1,40}')      # mechanical/cadkit/clean_f3d.py writes x in place of a name
 
 
 def place(b):
@@ -339,10 +340,15 @@ def inside(b, e):
     try:
         if e == '.gz':
             yield '', gzip.decompress(b)
-        elif e in ('.zip', '.3mf', '.xlsx', '.docx'):
+        elif e in ('.zip', '.3mf', '.xlsx', '.docx', '.f3d', '.f3z'):
             z = zipfile.ZipFile(io.BytesIO(b))
             for n in z.namelist():
-                yield n, z.read(n)
+                d = z.read(n)
+                yield n, d
+                if e in ('.f3d', '.f3z'):
+                    yield n, d.replace(b'\0', b'')                     # Fusion writes some texts with two bytes for each letter
+    except NotImplementedError:                                        # Fusion packs with zstd, Python reads that from 3.14 on
+        yield 'OLD PYTHON', b''
     except (OSError, EOFError, zipfile.BadZipFile) as x:
         yield 'BROKEN', str(x).encode()
 
@@ -395,6 +401,8 @@ def check_private(F, P):
                 n += 1
                 if q == 'BROKEN':
                     say('REPAIR', 'private', f, 0, 'can not be unpacked: ' + d.decode())
+                elif q == 'OLD PYTHON':
+                    say('HINT', 'private', f, 0, 'this Python is too old to look inside, take 3.14 or newer')
                 elif place(d):
                     say('REPAIR', 'private', f, 0, f'folder of a private computer, inside {q or "the packed file"}')
                 if ext(q or f[:-3]) in ('.xml', '.json', '.csv', '.txt', '.config', '.rels', '.model'):
@@ -445,7 +453,7 @@ def products(f):
 
 
 def shared_from_fusion(f):
-    """The CAD that we share is saved by Fusion from a copy that holds our own model of the motor. A Fusion archive can not be read here, the STEP file beside it comes from the same copy"""
+    """The CAD that we share is saved by Fusion from a copy that holds our own model of the motor. The shapes in a Fusion archive can not be read here, the STEP file beside it comes from the same copy"""
     if ext(f) in ('.f3d', '.f3z'):
         near = [f'{posixpath.dirname(f)}/{q}' for q in os.listdir(os.path.join(ROOT, posixpath.dirname(f))) if q.endswith('.step')]
         if not near:

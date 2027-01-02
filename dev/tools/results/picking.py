@@ -1,13 +1,14 @@
 """Picking parts out of a bin with a simulated robot arm.
 
-Two sets of runs. The 40 runs of 25 December, seeds 360 to 399, in results/<hand>/<container>/: made before the last change of the hands and of the picking
-program, so their state is EARLIER. And the short trial of a program that may lean the hand, in results/trial_leaning/: state TRIAL. See its README.md.
-The full run with the final parts was planned and never made: not_run() lists it. When it is there, its seeds are PLANNED and its state is final by itself.
+Two sets of runs. The 40 runs of 2 January 2027, seeds 420 to 459, in results/<hand>/<container>/: all three hands with the parts of that day, straight from above.
+And the short trial of a program that may lean the hand, in results/trial_leaning/: state TRIAL, without OLGA Iris. See its README.md.
+The runs of 25 December 2026 (seeds 360 to 399) had earlier parts. They are in the history of the repository.
 """
 import collections
 import hashlib
 import math
 import os
+import re
 
 import numpy as np
 
@@ -15,8 +16,9 @@ from .core import EARLIER, OLDER, TRIAL, Campaign, Chart, HAND, listed, load, pa
 
 M = 'dev/simulation/mujoco/'
 R = M + 'results/'
-SEEDS, PLANNED, RUNS = '360 to 399', '420 to 459', 40                 # the runs that exist, the seeds of the run that was planned, runs for each hand and container
-HANDS = ('link', 'rail')
+SEEDS, RUNS = '420 to 459', 40                                         # the runs that count, runs for each hand and container
+OLD_SEEDS = '360 to 399'                                               # the runs of 25 December. Only the comparison with older fingers still uses them
+HANDS, TWO = ('link', 'rail', 'iris'), ('link', 'rail')                 # TWO: the trials that were made before OLGA Iris was there
 BINS = ('shallow', 'deep')
 TRY = ('shallow', 'deep', 'box300', 'box400')                          # containers of the short trial
 PLAN = {'box300': ((300, 200, 120), 1), 'box400': ((400, 300, 120), 2)}   # outside size and sets of 12 parts of the two boxes. Only the program of the short trial knows them
@@ -60,7 +62,7 @@ def fault(folder):
     if not os.path.exists(path(folder + 'summary.json')):
         return 'not there yet'
     s = load(folder + 'summary.json')
-    if s['seeds'] != PLANNED:
+    if s['seeds'] != SEEDS:
         return f'seeds {s["seeds"]}'
     if s['runs'] != RUNS:
         return f'only {s["runs"]} runs'
@@ -74,7 +76,7 @@ def fault(folder):
 
 def last_run(c, h):
     q = {fault(os.path.dirname(f) + '/') for f in c.data[h] if f.endswith('summary.json')} - {''}
-    return (EARLIER, f'Run of 25 December 2026, {listed(sorted(q))}. The hands and the picking program changed after it.', '2026-12-25') if q else ''
+    return (EARLIER, f'Older run, {listed(sorted(q))}. The hands changed after it.', '2026-12-25') if q else ''
 
 
 COMMON = 'Friction of the pads: 0.4 on metal, 0.3 on plastic, 0.2 on cardboard. Grip 50, 40 and 30 N. The arm moves at half of its top speed at most'
@@ -83,19 +85,22 @@ TITLE = 'Picking parts'
 INTRO = f"""
 Can the hand take parts out of a container? A simulated robot arm (CR3) with the hand picks mixed parts from one container and puts them into another one. Every run has a number, the seed. It decides how the parts fall.
 
+OLGA Iris was made for round parts that stand free. Its own tests are on the page about [round parts](docs/results/round_parts.md). Here it gets the same bins as the other two hands, and you can see where it does not fit.
+
 There are two sets of numbers, and they cannot be compared with each other, because the piles are not the same:
 
-| | Runs of 25 December | Short trial |
+| | Runs of 2 January 2027 | Short trial |
 |---|---|---|
-| Hands | earlier parts of both hands | the parts of 25 December, 13:34, also earlier ones |
+| Hands | all three, with the parts of today | OLGA Link and OLGA Rail with earlier parts |
 | Picking program | comes straight from above | may also lean the hand by up to 35° |
 | Runs | {RUNS} for each hand and bin, seeds {SEEDS} | 16 for each line, seeds 400 to 415. The program was tuned on the first eight |
 | Good for | how many parts to expect in the two bins, straight from above | whether leaning helps |
 
+The runs of 25 December had earlier parts and other piles. They gave nearly the same shares: OLGA Link 78 % in the low and 25 % in the deep bin, OLGA Rail 79 and 5 %.
+
 ## Not run yet
 
-- The full run with the final parts and the leaning hand: {RUNS} fresh piles for each hand and container, seeds {PLANNED}.
-- The tray with the final parts of OLGA Rail.
+- The full run with a hand that may lean.
 - Any run with the camera on the hand, or with a cable along the arm.
 
 Nothing was picked with a real hand.
@@ -251,18 +256,24 @@ def bins_charts(c):
     return [Chart('picking_moved', alt, draw)]
 
 
+percent = lambda v: f'{v:.1f}' if 0 < v < 1 else f'{v:.0f}'
+say_bin = lambda b: re.sub(r', (\d+ mm high)$', r' (\1)', low(name(b)))          # "low bin (55 mm high)", for the middle of a sentence
+two = lambda c: [h for h in c.hands() if h in TWO] or c.hands()          # the hands with two fingers. They fail for other reasons than OLGA Iris
+
+
 def bins_meaning(c):
     H, B, L = c.hands(), bins_of(c), []
-    for h in H:
-        q = sorted(B, key=lambda b: moved(c, h, b)[0]['pct'])
-        L.append(f'{HAND[h]} took {moved(c, h, q[-1])[0]["pct"]:.0f} % of the parts out of the best container ({low(name(q[-1]))}) and {moved(c, h, q[0])[0]["pct"]:.0f} % out of the worst one ({low(name(q[0]))}).')
+    for b in B:
+        L.append(f'Out of the {say_bin(b)} ' + listed([f'{HAND[h]} took {percent(moved(c, h, b)[0]["pct"])} % of the parts' if h == H[0] else f'{HAND[h]} {percent(moved(c, h, b)[0]["pct"])} %' for h in H]) + '.')
     e = {(b, h): get(c, h, b, 'summary.json')['bins_emptied'] for b, h in pairs(c)}
     (b, h), k = max(e.items(), key=lambda q: q[1]['pct'])
     if k['pct'] < 95:
-        L.append(f'No container was empty at the end of every run. The best was {HAND[h]} with the {low(name(b))}: empty in {k["good"]} of {k["of"]} runs. So plan for the parts that stay behind.')
-    if len(H) == 2:
-        apart = [(b, max(H, key=lambda h: moved(c, h, b)[0]['pct'])) for b in B if moved(c, 'link', b)[1][0] > moved(c, 'rail', b)[1][1] or moved(c, 'rail', b)[1][0] > moved(c, 'link', b)[1][1]]
-        L.append('The difference between the two hands is larger than chance here: ' + listed([f'{low(name(b))} ({HAND[h]} is better)' for b, h in apart]) + '.' if apart else 'Between the two hands there is no difference that is larger than chance.')
+        L.append(f'Plan for the parts that stay behind: even the best pair, {HAND[h]} and the {say_bin(b)}, ended with an empty bin in only {k["good"]} of {k["of"]} runs.')
+    if set(TWO) <= set(H):
+        apart = [(b, max(TWO, key=lambda h: moved(c, h, b)[0]['pct'])) for b in B if moved(c, 'link', b)[1][0] > moved(c, 'rail', b)[1][1] or moved(c, 'rail', b)[1][0] > moved(c, 'link', b)[1][1]]
+        L.append('Between OLGA Link and OLGA Rail the difference is larger than chance here: ' + listed([f'{low(name(b))} ({HAND[h]} is better)' for b, h in apart]) + '.' if apart else 'Between OLGA Link and OLGA Rail there is no difference that is larger than chance.')
+    if 'iris' in H and all(moved(c, 'iris', b)[1][1] < moved(c, h, b)[1][0] for b in B for h in H if h != 'iris'):
+        L.append('OLGA Iris needs room on three sides of a part. In a bin that room is rarely there, so it is the wrong hand for this work.')
     old = [(b, first_design(b)) for b in B if first_design(b)]
     better = [b for b, s in old if all(s['parts_moved']['pct'] > moved(c, h, b)[0]['pct'] for h in H)]
     if better:
@@ -285,19 +296,19 @@ def bins_table(c):
 
 
 SAME = f'Seeds {SEEDS}, the same runs as in the [first record](#how-many-parts-do-the-hands-take-out-of-a-bin), with the same settings'
-NO_CAMERA = 'Good for comparing hands, fingers and containers, weak for the exact share. The parts of the hands and the program are older than the hands of today. The program knows the place of every part exactly. A real camera makes errors, so a real robot will move fewer parts. '
+NO_CAMERA = 'Good for comparing hands and containers, weak for the exact share. The program knows the place of every part exactly. A real camera makes errors, so a real robot will move fewer parts. '
 MORE = [('the simulation, its rules and its limits', M + 'README.md')]
-SETTINGS = f'Seeds {SEEDS}, the same for both hands. The place, size, mass and friction of the parts change with the seed<br>{COMMON}'
+SETTINGS = f'Seeds {SEEDS}, the same for all hands. The place, size, mass and friction of the parts change with the seed<br>{COMMON}'
 
 
 def record(key, question, names, loaded, bins=BINS, hands=HANDS, runs=None, settings=SETTINGS, first=None, **k):
     """first = the files of one container in this order. The website reads the records bin_*: summary.json first, by_part.csv second"""
     return Campaign(key=key, question=question, data={h: [f + n for f in folders(h, bins) for n in first] if first else files(h, names, bins) for h in hands}, loaded=loaded, ready=last_run, settings=f'{settings}. {STRAIGHT}', runs=runs or f'{RUNS} for each hand and each container',
-                    command=[f'python {M}run_all.py --gripper {h}' for h in hands], program=f'[run_all.py]({M}run_all.py), physics by MuJoCo. The programs of today make new numbers, not these', more=MORE, **k)
+                    command=[f'python {M}run_all.py --gripper {h}' for h in hands], program=f'[run_all.py]({M}run_all.py), physics by MuJoCo', more=MORE, **k)
 
 
 # ================================================================ 2 one container, kind by kind
-PART = dict(print='printed')                                           # the simulation calls the printed part "print"
+PART = dict(print='printed', led='LED')                                           # the simulation calls the printed part "print"
 
 
 def wilson(k, n, z=1.96):
@@ -313,10 +324,10 @@ def part_share(c, h, b):
 
 
 def part_rows(c):
-    """({hand: {part: (moved, of)}}, [(part, mean percent)], hardest first)"""
+    """({hand: {part: (moved, of)}}, [(part, mean percent of the hands with two fingers)], hardest first)"""
     b = bins_of(c)[0]
     P = {h: part_share(c, h, b) for h in c.hands()}
-    mean = {p: np.mean([100 * q[p][0] / q[p][1] for q in P.values()]) for p in next(iter(P.values()))}
+    mean = {p: np.mean([100 * P[h][p][0] / P[h][p][1] for h in two(c)]) for p in next(iter(P.values()))}
     return P, sorted(mean.items(), key=lambda q: q[1])
 
 
@@ -330,11 +341,14 @@ def part_charts(c):
 
 
 def part_meaning(c):
-    _, rows = part_rows(c)
-    b = bins_of(c)[0]
-    p = [m for h in c.hands() for m in [moved(c, h, b)[0]['pct']]]
-    t = 'Nearly all parts come out of this container.' if min(p) >= 95 else 'This container does not work with these hands: most parts stay in it.' if max(p) < 50 else 'Many parts come out of this container, but not all of them.' if min(p) >= 50 else 'This container works with one hand much better than with the other.'
-    return t + f' The hardest parts are {listed([f"{PART.get(p, p)} ({v:.0f} %)" for p, v in rows[:3]])}, the easiest is {PART.get(rows[-1][0], rows[-1][0])} ({rows[-1][1]:.0f} %), as the mean of the hands shown.'
+    P, rows = part_rows(c)
+    b, H = bins_of(c)[0], two(c)
+    p = [moved(c, h, b)[0]['pct'] for h in H]
+    both = ' and '.join(HAND[h] for h in H)
+    t = f'With {both} nearly all parts come out of this container.' if min(p) >= 95 else 'This container does not work with these hands: most parts stay in it.' if max(p) < 50 else f'With {both} many parts come out of this container, but not all of them.' if min(p) >= 50 else f'This container works much better with one of the two hands {both}.'
+    t += f' The hardest parts are {listed([f"{PART.get(p, p)} ({v:.0f} %)" for p, v in rows[:3]])}, the easiest is {PART.get(rows[-1][0], rows[-1][0])} ({rows[-1][1]:.0f} %), the mean of these two hands.'
+    q = sorted(((100 * g / n, k) for k, (g, n) in P.get('iris', {}).items()), reverse=True)
+    return t + (f' OLGA Iris moved {listed([f"{PART.get(k, k)} ({v:.0f} %)" for v, k in q[:2]])} most often.' if q and q[1][0] >= 10 else ' OLGA Iris moved next to nothing.' if q else '')
 
 
 def part_table(c):
@@ -368,17 +382,32 @@ def reasons(c):
     return dict(sorted(out.items(), key=lambda q: -sum(q[1].values())))
 
 
+IN_SHORT = {'the bin wall': 'The wall is in the way', 'other parts': 'Other parts are in the way', 'a wall and other parts, both must go': 'Both a wall and other parts',
+            'a wall on one side, a part on the other. One of them gone would be enough': 'Both a wall and other parts'}
+
+
+def reasons_in_short(c):
+    """the same in four groups, for the charts. The table keeps them all"""
+    out = {n: collections.Counter() for n in dict.fromkeys(IN_SHORT.values())}
+    for k, v in reasons(c).items():
+        out.setdefault(IN_SHORT.get(k, 'Something else'), collections.Counter()).update(v)
+    return out
+
+
 def left_charts(c):
-    Q = reasons(c)
-    of = {(b, h): get(c, h, b, 'summary.json')['parts'] for b, h in pairs(c)}
-    rows = [(WHY.get(k, k), {p: 100 * v[p] / of[p] for p in of}) for k, v in Q.items()]
+    Q, G = reasons(c), reasons_in_short(c)
+    of = {p: sum(v[p] for v in Q.values()) or 1 for p in pairs(c)}
+    rows = [(k, {p: 100 * v[p] / of[p] for p in of}) for k, v in G.items()]
     n = sum(sum(v.values()) for v in Q.values())
     k = next(iter(Q), '')
+    share = lambda H, word: 100 * sum(x for k, v in Q.items() if word in k for (b, h), x in v.items() if h in H) / max(sum(x for v in Q.values() for (b, h), x in v.items() if h in H), 1)
     title = f'{WHY.get(k, k)}: {100 * sum(Q[k].values()) / n:.0f}% of the parts that stay' if n else 'No part stayed behind'
+    if n and len(two(c)) < len(c.hands()):
+        title = f'Two fingers: a wall is in the way of {share(two(c), "wall"):.0f}% of the parts that stay. Three fingers: other parts, {share(["iris"], "part"):.0f}%'
     if not n:
         return []
     top = max(max(v.values()) for _, v in rows)
-    draw = lambda T: grid_bars(T, title, 'Percent of all parts in the container.', [(b, SHORT[b]) for b in bins_of(c)], rows, c.hands(), top)
+    draw = lambda T: grid_bars(T, title, 'Percent of the parts that this hand left in the container.', [(b, SHORT[b]) for b in bins_of(c)], rows, c.hands(), top)
     return [Chart('picking_left_over', f'{title}. ' + '; '.join(f'{WHY.get(k, k)}: {sum(v.values())} parts' for k, v in Q.items()) + '.', draw)]
 
 
@@ -387,9 +416,14 @@ def left_meaning(c):
     n = sum(sum(v.values()) for v in Q.values())
     if not n:
         return 'No part stayed behind in any run.'
-    wall = sum(sum(v.values()) for k, v in Q.items() if 'wall' in k)
+    of = lambda H, *words: sum(x for k, v in Q.items() if all(w in k for w in words) for (b, h), x in v.items() if h in H)
+    T, wall = two(c), 0
+    wall = of(T, 'wall')
     stop = sum(r['cause'].startswith('arm stopped') for b, h in pairs(c) for r in get(c, h, b, 'failures.csv') if r['what'] == 'part not moved')
-    t = f'In {100 * wall / n:.0f} % of the cases a wall of the container is part of the problem. ' + ('So a wider container, or parts that do not lie at the wall, help more than another grip.' if wall > n / 2 else 'So the parts block each other more than the walls do. Fewer parts at a time help.')
+    m = of(T)
+    t = f'With {" and ".join(HAND[h] for h in T)} a wall of the container is part of the problem in {100 * wall / m:.0f} % of the cases. ' + ('So a wider container, or parts that do not lie at the wall, help more than another grip.' if wall > m / 2 else 'So the parts block each other more than the walls do. Fewer parts at a time help.')
+    if 'iris' in c.hands() and len(T) < len(c.hands()):
+        t += f' With OLGA Iris other parts are in the way in {100 * of(["iris"], "part") / of(["iris"]):.0f} % of the cases, often a wall as well. Its three fingers close from three sides.'
     return t + (f' {stop} of these parts stayed because the arm had hit something and the run ended there.' if stop else ' No run ended because the arm hit something.')
 
 
@@ -414,15 +448,19 @@ def causes(c):
 def grip_charts(c):
     n, bad = total(c, lambda c, h, b: tries(c, h, b)['of']), total(c, lambda c, h, b: tries(c, h, b)['of'] - tries(c, h, b)['good'])
     title = f'{bad} of {n} grips failed' if bad else f'All {n} grips worked'
+    T2, T3 = two(c), [h for h in c.hands() if h not in two(c)]
+    if T3 and bad:                                                     # two flat fingers and three round ones are two different stories
+        q = {k: (sum(tries(c, h, b)['of'] - tries(c, h, b)['good'] for b, h in pairs(c) if h in H), sum(tries(c, h, b)['of'] for b, h in pairs(c) if h in H)) for k, H in (('two', T2), ('three', T3))}
+        title = f'With two flat fingers {q["two"][0]} of {q["two"][1]} grips failed, with three round ones {q["three"][0]} of {q["three"][1]}'
 
     def draw(T):
         P = pairs(c)
         tall = sum(26 if h == c.hands()[0] else 0 for _, h in P) + 26 * len(P)
-        fig, ax = T.card(title, f'Color: the part landed in the second container. {"Dark" if T.mode == "light" else "White"} end: failed.', plot=tall, right=112, top=8)
+        fig, ax = T.card(title, f'Color: the part landed in the second container. {"Dark" if T.mode == "light" else "White"} end: failed.', plot=tall, right=142, top=8)
         ax.set_xlim(0, 100)
         ax.set_ylim(tall, 0)
         ax.axis('off')
-        per, y = 100 / (T.W - T.PAD - 112), 0
+        per, y = 100 / (T.W - T.PAD - 142), 0
         for b, h in P:
             if h == c.hands()[0]:
                 y += 26
@@ -434,7 +472,7 @@ def grip_charts(c):
                 T._bar(ax, 0, 100 - f - (2 * per if f else 0), y + 10, 16, per, T.hand[h])
                 if f:
                     T._bar(ax, 100 - f, 100, y + 10, 16, per, T.ink)
-            ax.annotate(f'{q["good"]:.0f} of {q["of"]:.0f}' if q['of'] else 'no grip', (100 if q['of'] else 0, y + 10), xytext=(7, 0), textcoords='offset points', va='center', fontsize=T.SMALL, color=T.ink, annotation_clip=False)
+            ax.annotate(HAND[h].replace('OLGA ', '') + (f' {q["good"]:.0f} of {q["of"]:.0f}' if q['of'] else ' no grip'), (100 if q['of'] else 0, y + 10), xytext=(7, 0), textcoords='offset points', va='center', fontsize=T.SMALL, color=T.ink, annotation_clip=False)
             y += 26
         return fig
     out = [Chart('picking_grips', f'{title}. ' + '; '.join(f'{name(b)}, {HAND[h]}: {tries(c, h, b)["good"]} of {tries(c, h, b)["of"]} worked' for b, h in pairs(c)) + '.', draw)]
@@ -442,7 +480,7 @@ def grip_charts(c):
     if q:
         k = next(iter(q))
         t = f'Most frequent fault: {k}'
-        rows = lambda T: [(a[0].upper() + a[1:] if i == 0 else '', v[h], T.hand[h], f'{HAND[h]} {v[h]}') for a, v in q.items() for i, h in enumerate(c.hands())]
+        rows = lambda T: [(a[0].upper() + a[1:] if i == 0 else '', v[h], T.hand[h], f'{HAND[h]} {v[h]}') for a, v in q.items() for i, h in enumerate([h for h in c.hands() if v[h]])]
         out.append(Chart('picking_failed_grips', f'{t}. ' + '; '.join(f'{a}: {sum(v.values())}' for a, v in q.items()) + '.', lambda T: T.bar_rows(t, 'Number of failed grips, all containers together.', rows(T))))
     return out
 
@@ -450,9 +488,10 @@ def grip_charts(c):
 def grip_meaning(c):
     H = c.hands()
     n = {h: (sum(tries(c, h, b)['good'] for b in bins_of(c)), sum(tries(c, h, b)['of'] for b in bins_of(c))) for h in H}
-    w = min(100 * g / max(o, 1) for g, o in n.values())
     q = causes(c)
-    t = ('When the hand can close on a part, it nearly always holds it: ' if w >= 95 else 'The grip itself fails too often: ') + listed([f'{HAND[h]} {n[h][0]} of {n[h][1]} grips' for h in H]) + '.'
+    good = [h for h in H if 100 * n[h][0] >= 95 * n[h][1]]
+    say = lambda H: listed([f'{HAND[h]} {n[h][0]} of {n[h][1]} grips' for h in H])
+    t = (f'When the hand can close on a part, it nearly always holds it: {say(good)}.' if good else '') + (f' {"Less sure is" if good else "The grip itself fails too often:"} {say([h for h in H if h not in good])}.' if len(good) < len(H) else '')
     slip = max(((get(c, h, b, 'summary.json').get('slip_mm') or {}).get('max', 0), h, b) for b, h in pairs(c))
     hit = sum(sum(v.values()) for k, v in q.items() if k.startswith('arm stopped'))
     return t + (f' In {hit} failed grips the arm hit something and stopped. Look at these runs before you let a real robot do it.' if hit else '') + f' A grip that worked is not always clean: the worst one let the part slide {slip[0]:.0f} mm in the hand ({HAND[slip[1]]}, {low(name(slip[2]))}).'
@@ -490,8 +529,8 @@ def time_meaning(c):
     v = [s['parts_per_minute'] for s in S.values() if s.get('parts_per_minute') is not None]
     if not v:
         return 'No part was moved, so there is no time.'
-    s = max((s for s in S.values() if s.get('seconds_per_run_by_state')), key=lambda s: s['seconds_per_run_by_state']['push'] / s['run_time_s']['median'])
-    return f'With pushing and failed tries the robot moves {min(v):g} to {max(v):g} parts per minute, without the time for the camera. Where pushing takes the largest share, it is {s["seconds_per_run_by_state"]["push"]:.0f} s of a run.'
+    b = bins_of(c)[0]
+    return f'In the {say_bin(b)} the robot moves ' + listed([f'{S[b, h]["parts_per_minute"]:g} parts per minute with {HAND[h]}' if h == c.hands()[0] else f'{S[b, h]["parts_per_minute"]:g} with {HAND[h]}' for h in c.hands()]) + '. Pushing and failed tries are counted, the time for the camera is not.'
 
 
 def time_table(c):
@@ -520,7 +559,7 @@ def flange_charts(c):
     S = {h: steady(c, h) for h in H}
     lim = S[H[0]][2]
     over = [h for h in H if S[h][1] > lim]
-    t1 = f'{listed([HAND[h] for h in over])} with the heaviest part: over the limit' if over else 'Held still, both hands stay inside the limit' if len(H) > 1 else 'Held still, the hand stays inside the limit'
+    t1 = f'{listed([HAND[h] for h in over])} with the heaviest part: over the limit' if over else 'Held still, every hand stays inside the limit' if len(H) > 1 else 'Held still, the hand stays inside the limit'
     rows = lambda T: [(n if i == 0 else '', S[h][k], T.hand[h], f'{HAND[h]} {S[h][k]:.2f}') for k, n in ((0, 'Hand alone'), (1, 'With the heaviest part')) for i, h in enumerate(H)]
     out = [Chart('picking_flange_still', f'{t1}. Limit {lim} N m. ' + '; '.join(f'{HAND[h]} alone {S[h][0]:.2f} N m, with the heaviest part {S[h][1]:.2f} N m' for h in H) + '.',
                  lambda T: T.bar_rows(t1, 'Bending moment at the robot flange in N m, hand held level, nothing moves.', rows(T), limit=lim, limit_name=f'limit of the CR3 {lim} N m'))]
@@ -540,7 +579,7 @@ def flange_meaning(c):
     H = c.hands()
     S = {h: steady(c, h) for h in H}
     lim = S[H[0]][2]
-    t = [f'Held level, {HAND[h]} may carry about {int(S[h][3] // 50 * 50)} g before the robot flange is at its limit of {lim} N m.' for h in H]
+    t = ['Held level, ' + listed([f'{HAND[h]} may carry about {int(S[h][3] // 50 * 50)} g' if h == H[0] else f'{HAND[h]} {int(S[h][3] // 50 * 50)} g' for h in H]) + f'. With more than that the robot flange is over its limit of {lim} N m.']
     sec = max((s['load_on_robot']['peak_bending_Nm']['longest_time_over_s'] for b, h in pairs(c) if (s := get(c, h, b, 'summary.json')).get('load_on_robot')), default=0)
     hit = [r['peak_bend_Nm'] for b, h in pairs(c) for r in get(c, h, b, 'picks.csv') if str(r['cause']).startswith('arm stopped') and r['peak_bend_Nm'] not in ('', None)]
     return ' '.join(t) + (f' In the good picks the load is over the limit for {sec:g} s at most. The limit is made for a steady load, and nobody told us if the robot takes such knocks.' if sec else '') + (f' In {len(hit)} grips the arm hit something and stopped. The highest load there was {max(hit):.0f} N m.' if hit else '')
@@ -557,19 +596,33 @@ def flange_table(c):
 
 # ================================================================ 7 tray
 def tray_charts(c):
-    m, _ = moved(c, 'rail', 'tray')
-    P = part_share(c, 'rail', 'tray')
-    rows = sorted(((p, {('tray', 'rail'): 100 * g / n}) for p, (g, n) in P.items()), key=lambda q: q[1]['tray', 'rail'])
-    title = f'{m["good"]} of {m["of"]} small parts were moved'
-    return [Chart('picking_tray', f'{title}. ' + ', '.join(f'{p} {v["tray", "rail"]:.0f} percent' for p, v in rows) + '.', lambda T: grid_bars(T, title, 'OLGA Rail, share of each kind of part that was moved.', [('tray', '')], rows, ['rail'], 100, left=90, track=True))]
+    H = c.hands()
+    P = {h: part_share(c, h, 'tray') for h in H}
+    rows = sorted(((p, {('tray', h): 100 * P[h][p][0] / P[h][p][1] for h in H}) for p in P[H[0]]), key=lambda q: sum(q[1].values()))
+    title = ', '.join(f'{HAND[h]} moves {moved(c, h, "tray")[0]["pct"]:.0f}%' for h in H) + ' of the small parts'
+    return [Chart('picking_tray', f'{title}. ' + '; '.join(f'{p}: ' + ', '.join(f'{HAND[h]} {v["tray", h]:.0f} percent' for h in H) for p, v in rows) + '.', lambda T: grid_bars(T, title, 'Share of each kind that was moved, hardest first. A full bar is 100%.', [('tray', '')], rows, H, 100, left=90, track=True))]
 
 
 def tray_meaning(c):
-    s = get(c, 'rail', 'tray', 'summary.json')
-    m = s['parts_moved']
-    P = {p: q for p, q in part_share(c, 'rail', 'tray').items() if q[0] < q[1]}
     a = [q['mass_g'] for q in load(M + 'config/tray.json')['parts']]
-    return (f'Small parts of {min(a):g} to {max(a):g} g that lie apart from each other are easy for OLGA Rail: {m["pct"]:.0f} % were moved.' if m['pct'] >= 95 else f'OLGA Rail moved only {m["pct"]:.0f} % of the small parts.') + (f' Not all of these came along: {listed(list(P))}.' if P else ' No kind of part was left behind.') + ' The robot must know the place of the parts exactly, for example from a tray with fixed places.'
+    L = [f'The parts weigh {min(a):g} to {max(a):g} g and lie apart from each other.']
+    for h in c.hands():
+        s = get(c, h, 'tray', 'summary.json')
+        P = sorted(((100 * g / n, p) for p, (g, n) in part_share(c, h, 'tray').items() if g < n))
+        m = s['parts_moved']['pct']
+        L.append(f'{HAND[h]} moved {m:.0f} % of them' + (' and left no kind of part behind.' if not P else ', and the worst were ' + listed([f'{p} ({v:.0f} %)' for v, p in P[:3]]) + '.'))
+    if 'iris' in c.hands():
+        s = get(c, 'iris', 'tray', 'summary.json')
+        bad = collections.Counter(r['part'] for r in get(c, 'iris', 'tray', 'picks.csv') if r['result'] != 'ok')
+        L.append(f'OLGA Iris found no free grip for {s["parts_not_moved"].get("no free grip", 0)} of {s["parts"]} parts. The parts lie about 45 mm apart, and three fingers often need more room than that.'
+                 + (f' The grips that failed were all on the {" and the ".join(PART.get(k, k) for k, _ in bad.most_common())}.' if 0 < len(bad) < 4 else '') + ' For such trays take two flat fingers.')
+    return ' '.join(L) + ' The robot must know the place of the parts exactly, for example from a tray with fixed places.'
+
+
+def tray_table(c):
+    H = c.hands()
+    P = {h: part_share(c, h, 'tray') for h in H}
+    return [('All numbers of the chart', ['Part', *(HAND[h] for h in H)], [(p, *(f'{P[h][p][0]} of {P[h][p][1]}' for h in H)) for p in P[H[0]]])]
 
 
 # ================================================================ 8 the short trial: a hand that leans, and longer fingers
@@ -663,13 +716,14 @@ CAMERA = (lambda q: f'In {q["touched"]} of {q["leaned_grips"]} leaned grips a ca
 
 
 def trial(key, question, **k):
-    return Campaign(key=key, question=question, data={h: [T_ + 'summary.json', T_ + 'runs.csv'] for h in HANDS}, ready=lambda c, h: (TRIAL, 'Seeds 400 to 415. The program was tuned on 400 to 407 and compared on 408 to 415 after that.', load(T_ + 'summary.json')['date']),
+    return Campaign(key=key, question=question, data={h: [T_ + 'summary.json', T_ + 'runs.csv'] for h in TWO}, ready=lambda c, h: (TRIAL, 'Seeds 400 to 415. The program was tuned on 400 to 407 and compared on 408 to 415 after that.', load(T_ + 'summary.json')['date']),
                     settings=f'Seeds 400 to 415, the same piles for both sides of the comparison<br>{COMMON}', runs='16 for each line', program='The picking program that may lean the hand. It is a patch, [improved](dev/simulation/mujoco/improved/README.md), and not part of the main program',
                     command='Put in the patch as [improved](dev/simulation/mujoco/improved/README.md) says. Nobody has repeated the trial with it yet', more=[('the trial and its limits', T_ + 'README.md')], **k)
 
 
 # ================================================================ 9 the simulated hand
 span = lambda q: f'{q[0]:g} to {q[1]:g}'
+three = lambda d: d['gripper'] == HAND['iris']                              # its springs are weaker, so nobody asks for more than the robot does
 CHECKS = {                                                             # check: (words, what came out)
     'stroke': ('Opens over the whole range', lambda d: f'{span(d["stroke"]["stroke_mm"])} mm'),
     'opening': ('Opening for each motor angle, with play and springs', lambda d: f'{d["stroke"]["opening_error_mm"]:g} mm off at most'),
@@ -681,7 +735,7 @@ CHECKS = {                                                             # check: 
     'force': ('Force that the controller reaches', lambda d: f'{span(d["force"]["controller_error_N"])} N off'),
     'force_per_torque': ('Force for a given motor torque', lambda d: f'{d["force"]["per_torque_error_pct"]:g} % off'),
     'found_part': ('Feels every part', lambda d: ''),
-    'holds_without_power': ('Holds 0.7 kg without power, shaken with 0.5 g', lambda d: f'part moves {max(q["part_moved_mm"] for q in d["motor_off"]):g} mm at most'),
+    'holds_without_power': ('Holds 0.7 kg without power while it is shaken', lambda d: f'part moves {max(q["part_moved_mm_robot" if three(d) else "part_moved_mm"] for q in d["motor_off"]):g} mm at most at {"0.25 g, as the robot does" if three(d) else "0.5 g"}'),
     'flange': ('Load on the robot with 0.7 kg, held level', lambda d: f'{d["flange"]["with_700_g"]["bending_Nm"]:g} of {d["flange"]["with_700_g"]["allowed_Nm"]:g} N m'),
     'shapes': ('Contact shapes follow the CAD', lambda d: f'{max(g[k]["extra_max_mm"] for g in d["contact_shapes"].values() for k in ("near_tip", "rest") if k in g):g} mm too big at most'),
 }
@@ -737,9 +791,9 @@ CAMPAIGNS = [
     record('flange_load', 'Does the hand overload the robot flange?', settings=SAME, names=('picks.csv',), loaded='Bending moment at the robot flange: held still with the heaviest part, and the highest value in every pick', charts=flange_charts, meaning=flange_meaning, tables=flange_table,
            answer=lambda c: ', '.join(f'{HAND[h]} {steady(c, h)[1]:.2f} of {steady(c, h)[2]} N m with the heaviest part' for h in c.hands()),
            trust='The load that is held still is only mass and distance, so it is quite sure. The knocks are less sure: the simulated arm is stiffer than a real one, so real knocks can be lower.'),
-    record('tray', 'How well does OLGA Rail pick small parts from a tray?', ('runs.csv', 'by_part.csv'), '12 small parts that lie apart from each other on a flat tray', bins=('tray',), hands=('rail',), runs=f'{RUNS}, with 12 parts each', charts=tray_charts, meaning=tray_meaning,
-           settings=f'Seeds {SEEDS}. Grip 10 or 15 N. The fingertips stay 0.8 mm above the tray', tables=lambda c: [('All numbers of the chart', ['Part', 'Moved'], [(p, f'{g} of {n}') for p, (g, n) in part_share(c, 'rail', 'tray').items()])],
-           answer=lambda c: f'{moved(c, "rail", "tray")[0]["good"]} of {moved(c, "rail", "tray")[0]["of"]} parts moved', trust='An easy test: the program knows the place of each part exactly, and nothing lies in the way. An error of 1 mm of a real robot matters much more for a part of 3 mm than for a large one.'),
+    record('tray', 'How well do the hands pick small parts from a tray?', ('runs.csv', 'by_part.csv', 'picks.csv'), '12 small parts that lie apart from each other on a flat tray', bins=('tray',), hands=('rail', 'iris'), runs=f'{RUNS} for each hand, with 12 parts each', charts=tray_charts, meaning=tray_meaning,
+           settings=f'Seeds {SEEDS}. Grip 10 or 15 N. The fingertips stay 0.8 mm above the tray. OLGA Link is not in this test, because its fingertips move down while they close', tables=tray_table,
+           answer=lambda c: ', '.join(f'{HAND[h]} {moved(c, h, "tray")[0]["good"]} of {moved(c, h, "tray")[0]["of"]} parts moved' for h in c.hands()), trust='An easy test: the program knows the place of each part exactly, and nothing lies in the way. An error of 1 mm of a real robot matters much more for a part of 3 mm than for a large one.'),
     trial('long_fingers', 'Do longer fingers pick more?', loaded='Hard fingers of 80 mm against hard fingers of 62 mm, on the same piles. The hand may lean', charts=long_charts, meaning=long_meaning, tables=long_table,
           answer=lambda c: ', '.join(f'{HAND[h]} {signed(gain(c, h, b, (80, "on"), (62, "on"))[0], 1)} parts per run ({SHORT[b]})' for b in FAR for h in c.hands()), trust='A small sample. That the longer finger bends more is in the model as a simple rule.'),
     Campaign(key='hand_model_checks', question='Does the simulated hand behave like the calculated one?', data={h: checks_of(h) for h in HANDS}, loaded='Stroke, force, tilt and springs of the simulated hand, compared with the calculation in motion.json', settings='Each check has its own limit, written down in the program', program=f'[olga_checks.py]({M}olga_checks.py)',
@@ -763,8 +817,8 @@ def older_charts(c):
 
 if os.path.exists(path(M + 'what_if.py')):
     CAMPAIGNS.append(Campaign(
-        key='other_fingers', question='Would other finger shapes pick more?', data={h: [f'{R}{h}/what_if_fingers_v{v}_shallow.json' for v in (1, 2)] for h in HANDS}, loaded='Two older shapes of the hard finger on the same seeds as the finger of that time', settings=f'Low bin. Seeds {SEEDS}. {STRAIGHT}', runs=lambda c: f'{older_fingers(c)[0][2]["runs"]} for each hand and finger',
-        ready=lambda c, h: (EARLIER, f'Seeds {SEEDS}, made with the finger and the hands of 25 December.', '2026-12-25'), program=f'[what_if.py]({M}what_if.py)', command=[f'python {M}what_if.py --gripper {h} --fingers fingers_v2' for h in HANDS], more=MORE,
+        key='other_fingers', question='Would other finger shapes pick more?', data={h: [f'{R}{h}/what_if_fingers_v{v}_shallow.json' for v in (1, 2)] for h in TWO}, loaded='Two older shapes of the hard finger on the same seeds as the finger of that time', settings=f'Low bin. Seeds {OLD_SEEDS}. {STRAIGHT}', runs=lambda c: f'{older_fingers(c)[0][2]["runs"]} for each hand and finger',
+        ready=lambda c, h: (EARLIER, f'Seeds {OLD_SEEDS}, made with the finger and the hands of 25 December.', '2026-12-25'), program=f'[what_if.py]({M}what_if.py)', command=[f'python {M}what_if.py --gripper {h} --fingers fingers_v2' for h in TWO], more=MORE,
         charts=older_charts, answer=lambda c: ', '.join(f'{HAND[h]} {signed(d["parts_per_run"], 1)} parts per run with {v}' for h, v, d in older_fingers(c)), trust='Same limits as for the other picking runs.',
         meaning=lambda c: (lambda q: f'{len(q)} of {len(older_fingers(c))} comparisons show more parts than chance alone can explain: ' + listed([f'{HAND[h]} with {v}' for h, v, _ in q]) + '.' if q else 'No older finger is clearly better.')([q for q in older_fingers(c) if q[2]['ci95'][0] > 0]),
         tables=lambda c: [('All numbers of the chart', ['Hand', 'Finger', 'Parts per run, difference', '95 % range'], [(HAND[h], v, f'{signed(d["parts_per_run"], 2)}', f'{signed(d["ci95"][0], 1)} to {signed(d["ci95"][1], 1)}') for h, v, d in older_fingers(c)])]))

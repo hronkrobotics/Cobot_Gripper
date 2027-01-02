@@ -7,12 +7,12 @@ campaign may show it. All others go to the list "waiting", with the reason and w
 A chart = one campaign. CHARTS names them in the order of the page, each with a function f(c) that gives a list of views:
     name    word on the button, only needed when there are several views
     text    ONE plain sentence for a builder
-    form    'dots'   rows = [dict(name, hand, value, show, note, others, more)]        a dot per row against a limit, gray dots for the others
+    form    'share'  rows = [dict(name, note, hand, value, show, more)]               a bar per row: how much of its limit is used. more = [[value, words]] for the box
             'bars'   rows = [dict(name, bars=[dict(hand, value, show, lo, hi, note, worse)])]    one or two bars per row, also below zero. worse = gray
             'lines'  lines = [dict(hand, points)], x, y = words at the axes
-    min, max, ticks, limit, limit_name, zone, unit, key    the frame, where the form needs it. zone = word on the bad side of the limit
+    min, max, limit, limit_name, zone, unit, key    the frame, where the form needs it. zone = word on the bad side of the limit
     head, table    the same numbers as a table
-show is the text for the reader: made here, so that a margin is rounded down here as on the other pages. hand is 'link', 'rail' or 'same' (both hands, or neither).
+show is the text for the reader, made here, so that it is rounded here as on the other pages. hand is 'link', 'rail', 'iris' or 'same' (all hands, or none).
 """
 import json
 import math
@@ -46,6 +46,11 @@ def small(v):
     return round(float(v), 4)
 
 
+def in_order(c):
+    """the hands of a campaign, in every chart in the same order"""
+    return sorted(c.hands(), key=list(HAND).index)
+
+
 def at(points, x):
     """value of a table between its points, as the control program reads it"""
     for (a, p), (b, q) in zip(points, points[1:]):
@@ -54,30 +59,38 @@ def at(points, x):
     return points[0][1] if x < points[0][0] else points[-1][1]
 
 
-# ================================================================ margins
+# ================================================================ how much of its limit a part uses
+FAR = 150                                                              # percent. A longer bar is cut here, its number stays true
+
+
+def share_view(**k):
+    return dict(form='share', max=FAR, limit=100, limit_name='100 % = our limit', zone='too much', unit='%') | k
+
+
 def margins(c):
     from . import strength as S
     h, out = c.hands()[0], []
-    # a run writes case after case, S.cases gives the weakest case first and in it the weakest part first
-    for key, names, word in (('Work', S.DAILY, 'our limit'), ('Stops and mounting', S.SPECIAL, 'our limit'), ('Accidents', S.ACCIDENT, 'limit in an accident')):
+    pct = lambda r: f'{S.used(r)} %'
+    for key, names, limit in (('Work', S.DAILY, 'our limit'), ('Stops, screws', S.SPECIAL, 'our limit'), ('Accidents', S.ACCIDENT, 'limit in an accident')):
         q = S.cases(c, h, names)
         if not q:
             continue
-        bad, low = [k for k in q if k[2][0]['margin'] < 1], q[0]
-        part, m = S.short(low[2][0]['part']), down(low[2][0]['margin'])
-        name = low[1][0].lower() + low[1][1:]
+        bad, (_, load, first) = [k for k in q if k[2][0]['margin'] < 1], q[0]
+        worst = f'the {S.short(first[0]["part"])} {S.uses(first[0]["part"])} {pct(first[0])} of it (load: {S.small(load)})'
+        many = f'{len(bad)} of these {len(q)} {"accidents" if names is S.ACCIDENT else "loads"} {"is" if len(bad) == 1 else "are"}'
         if names is S.DAILY:
-            text = (f'At work every part stays inside our limit, but the reserve is small: the lowest margin is {m}, {part}, load "{name}".' if not bad else
-                    f'At work {len(bad)} of {len(q)} loads go over our limit: the lowest margin is {m}, {part}, load "{name}".')
-        elif names is S.SPECIAL:
-            text = f'{len(bad)} of these {len(q)} loads are over our limit: the lowest margin is {m}, {part}, load "{name}".' if bad else f'None of these {len(q)} loads is over our limit. The lowest margin is {m}, {part}.'
+            parts = S.by_part(c, h, names)
+            over = sum(r['margin'] < 1 for r, _ in parts)
+            text = f'At work {"every part stays inside our limit" if not over else f"{over} of {len(parts)} parts {"goes" if over == 1 else "go"} over our limit"}. The highest: {worst}.'
+            rows = [dict(name=S.big(S.short(r['part'])), note=S.small(n), hand=h, value=S.used(r), show=pct(r), more=sorted(([pct(x), S.small(m)] for _, m, p in q for x in p if x['part'] == r['part']), key=lambda y: -int(y[0].split()[0]))[:4]) for r, n in parts[:S.SHOWN]]
+            words = 'One bar for each part, with the load that uses it most.'
         else:
-            text = f'{len(bad)} of these {len(q)} accidents are too much for a part: it bends for good, slips or breaks. The lowest margin is {m}, {part}, load "{name}".' if bad else f'None of these {len(q)} accidents is too much for a part. The lowest margin is {m}, {part}.'
-        rows = [dict(name=n, hand=h, value=small(p[0]['margin']), show=down(p[0]['margin']), note=S.short(p[0]['part']), others=[small(r['margin']) for r in p[1:5]],
-                     more=[[S.short(r['part']), down(r['margin'], 2)] for r in p[:5]]) for _, n, p in q]
-        out.append(dict(name=key, text=text, form='dots', rows=rows, min=0, max=4, ticks=[0, 1, 2, 3, 4], limit=1, limit_name=f'1 = {word}', zone='too much', unit='',
-                        key=('1 = metal or plastic bends for good. For screws and glue 1 is our own limit for accidents. ' if names is S.ACCIDENT else 'Margin: allowed stress divided by calculated stress. ') + 'Big dot: the weakest part. Gray: the next four, up to 4.',
-                        head=['Load', 'Part', 'Margin'], table=[[n, S.short(r['part']), down(r['margin'], 2)] for _, n, p in q for r in p[:5]]))
+            text = f'{many} {"too much for a part: it bends for good, slips or breaks" if names is S.ACCIDENT else "over our limit"}. The highest: {worst}.' if bad else f'None of these {len(q)} loads is over the limit. The highest: {worst}.'
+            rows = [dict(name=S.big(S.small(n)), note=S.short(p[0]['part']), hand=h, value=S.used(p[0]), show=pct(p[0]), more=[[pct(r), S.short(r['part'])] for r in p[:4]]) for _, n, p in q]
+            words = 'One bar for each load, with its weakest part.'
+        out.append(share_view(name=key, text=text, rows=rows, limit_name=f'100 % = {limit}',
+                              key=words + (' 100 % = metal or plastic bends for good. For screws and glue it is our own limit for accidents.' if names is S.ACCIDENT else ' Our limit lies well below the point where the part bends for good.'),
+                              head=['Load', 'Part', 'Share of the limit'], table=[[n, S.short(r['part']), pct(r)] for _, n, p in q for r in p[:5]]))
     return out
 
 
@@ -85,8 +98,9 @@ def finger(c):
     from . import fingers as F, strength as S
     q = F.hard_rows(c)                                                 # the same rows as on the page, also the grip for hours
     moves = {f'{F.LOAD[l]}, {F.PART[p]}': r['moves_at_load_mm'] for p, l, r in F.hard(c)}
+    use = F.share
     n, _, low = q[0]
-    text = f'Every load in this chart stays inside our limit. The lowest margin is {down(low)}, load "{n[0].lower() + n[1:]}".' if low >= 1 else f'{sum(m < 1 for _, _, m in q)} of {len(q)} loads on a finger are over our limit. The lowest margin is {down(low)}, load "{n[0].lower() + n[1:]}".'
+    text = f'Every load in this chart stays inside our limit. The highest: {use(low)} % with the load "{n[0].lower() + n[1:]}".' if low >= 1 else f'{sum(m < 1 for _, _, m in q)} of {len(q)} loads on a finger are over our limit. The highest: {use(low)} % with the load "{n[0].lower() + n[1:]}".'
     s = next((k for k in S.CAMPAIGNS if k.key == 'strength_rail'), None)
     one = {}
     for names in (S.SPECIAL, S.ACCIDENT) if s and s.ok('rail') else ():
@@ -95,48 +109,51 @@ def finger(c):
             if v and k in ('one_finger_limit', 'motor_7Nm_one_finger'):
                 one[k] = min(v)
     if len(one) == 2:
-        text += f' It gets worse when one finger takes the full force alone: then the margin is {down(one["one_finger_limit"])}. When the motor runs wild against one finger it is only {down(one["motor_7Nm_one_finger"])}, too much for the finger. Both loads stand in the strength chart.'
+        text += f' When one finger takes the full force alone it is {use(one["one_finger_limit"])} %. When the motor runs wild against one finger it is {use(one["motor_7Nm_one_finger"])} % of the limit in an accident. Both loads stand in the strength chart of OLGA Rail.'
     for r in c.get('', 1):
         if r['gap_starts_below_preload_N'] > r['preload_N']:
             text += f' Do not use the {F.part(r["part"])} mm finger at 100 N: its foot lifts from the seat.'
-    return [dict(text=text, form='dots', min=0, max=4, ticks=[0, 1, 2, 3, 4], limit=1, limit_name='1 = our limit', zone='too much', unit='',
-                 key='Margin: allowed stress divided by calculated stress. Both hands use the same fingers. The movement is at the point of the load, 5 mm below the tip.',
-                 rows=[dict(name=n, hand='same', value=small(m), show=down(m), note='', others=[], more=[['margin', down(m, 2)]] + ([['moves', f'{F.mm(moves[n])} mm']] if n in moves else [])) for n, _, m in q],
-                 head=['Load', 'Margin', 'Movement at the load'], table=[[n, down(m, 2), f'{F.mm(moves[n])} mm' if n in moves else ''] for n, _, m in q])]
+    return [share_view(text=text, key='OLGA Link and OLGA Rail use the same fingers. The movement is at the point of the load, 5 mm below the tip.',
+                       rows=[dict(name=n.rpartition(', ')[0], note=f'finger of {n.rpartition(", ")[2]}', hand='same', value=use(m), show=f'{use(m)} %', more=[[f'{use(m)} %', 'of our limit']] + ([[f'{F.mm(moves[n])} mm', 'movement at the load']] if n in moves else [])) for n, _, m in q],
+                       head=['Load', 'Share of the limit', 'Movement at the load'], table=[[n, f'{use(m)} %', f'{F.mm(moves[n])} mm' if n in moves else ''] for n, _, m in q])]
 
 
 # ================================================================ grip, waiting, give, play
 def grip(c):
-    from .grip_and_motion import Drive
-    H, D = c.hands(), {h: c.get(h) for h in c.hands()}
-    limit = {h: D[h]['grip']['max_N'] for h in H}
-    long_ = {h: D[h]['grip']['long_N'] for h in H}
-    V = {h: Drive(D[h]) for h in H}
-    left = {h: [[float(o), V[h].alone(o)] for o in V[h].openings()] for h in H}      # the friction of motor and gear is off
-    lo_hi = lambda h, q: (min(v for o, v in q[h] if o <= V[h].top), max(v for o, v in q[h] if o <= V[h].top))
-    a = '. '.join(f'{HAND[h]} {lo_hi(h, long_)[0]:.0f} to {lo_hi(h, long_)[1]:.0f} N' + (f' for parts up to {V[h].top:g} mm, wider only the springs hold with about {V[h].springs(D[h]["opening"][1]):.0f} N' if V[h].top < D[h]['opening'][1] else '') for h in H)
-    b = ', '.join(f'{HAND[h]} with {lo_hi(h, left)[0]:.0f} to {lo_hi(h, left)[1]:.0f} N' for h in H)
+    from .grip_and_motion import drives, first, lasts
+    H, V = in_order(c), drives(c)
+    way = lambda h: [float(q) for q in V[h].openings() if q >= first(V[h])] if V[h].n > 2 else [float(q) for q in V[h].openings()]      # OLGA Iris cannot close below 3 mm
+    hours = {h: [[o, lasts(h, V[h], o)] for o in way(h)] for h in H}
+    left = {h: [[o, V[h].alone(o)] for o in way(h)] for h in H}         # the friction of motor and gear is off
+    say = lambda q: listed([f'{at(q[h], 80):.0f} N with {HAND[h]}' for h in H])
+    more = [h for h in H if V[h].n > 2]
+    a = f'On a part of 80 mm each finger can press for hours: {say(hours)}.' + ''.join(f' {HAND[h]} has three fingers, so all of them together give {V[h].n * at(hours[h], 80):.0f} N, ' + ' and '.join(f'{HAND[k]} {2 * at(hours[k], 80):.0f} N' for k in H if k != h) + '.' for h in more)
+    b = f'When the power is gone only the springs press. On a part of 80 mm each finger still gives {say(left)}.'
 
-    def view(q, name, text, **k):
+    def view(q, name, text, wider, **k):
+        none = lambda h, x: f'closes to {V[h].d["opening"][0]:.0f} mm' if x < q[h][0][0] else wider
         top = max(v for h in H for _, v in q[h])
         xs = list(range(0, int(max(p[0] for h in H for p in q[h])) + 1, 20))
         return dict(name=name, text=text, form='lines', x='Opening in mm', y='Force on each finger in N', unit='N', x_unit='mm', digits=0, step=2, lines=[dict(hand=h, points=[[round(x, 2), round(v, 2)] for x, v in q[h]]) for h in H],
-                    max=20 * math.ceil(max(top, k.get('limit', 0)) * 1.02 / 20), head=['Opening', *(HAND[h] for h in H)], table=[[f'{x} mm', *(f'{at(q[h], x):.0f} N' if x <= q[h][-1][0] else 'not calculated' for h in H)] for x in xs], **k)
-    one = {f'{v:g}' for v in limit.values()}
-    return [view(long_, 'For hours', f'This is what each finger can press for hours: {a}.',
-                 **(dict(limit=max(limit.values()), limit_name=f'{one.pop()} N, most for a short grip') if len(one) == 1 else {})),
-            view(left, 'Without power', f'When the power is gone only the springs press: {b}.', key='The friction of motor and gear is taken off.' + ''.join(f' For {HAND[h]} it is calculated up to {V[h].top:g} mm.' for h in H if V[h].top < D[h]['opening'][1]))]
+                    max=20 * math.ceil(top * 1.02 / 20), head=['Opening', *(HAND[h] for h in H)], table=[[f'{x} mm', *(f'{at(q[h], x):.0f} N' if q[h][0][0] <= x <= q[h][-1][0] else none(h, x) for h in H)] for x in xs], **k)
+    return [view(hours, 'For hours', a, 'springs only', key='The smaller one of two limits: what the motor can hold without getting too hot, and what the plastic can carry without creeping.' + ''.join(f' {HAND[h]}: wider than {V[h].top:g} mm only the springs hold.' for h in H if V[h].top < V[h].d['opening'][1])),
+            view(left, 'Without power', b, 'not calculated', key='The friction of motor and gear is taken off.' + ''.join(f' For {HAND[h]} it is calculated up to {V[h].top:g} mm.' for h in H if V[h].top < V[h].d['opening'][1]))]
 
 
 def wait(c):
-    H, D = c.hands(), {h: c.get(h) for h in c.hands()}
-    q = {}
+    from .grip_and_motion import NEAR_CLOSED, drives, small_waiting
+    H, V = in_order(c), drives(c)
+    D, q = {h: V[h].d for h in H}, {}
     for h in H:                                                        # torque = force of a finger x change of the opening per turn of the motor
-        q[h] = from_closed([[r[1], r[3] * r[2] / 1000 / D[h]['heat']['for_ever_Nm'] * 100] for r in D[h]['curve']])
-    text = ', '.join(f'{HAND[h]} may wait up to {D[h]["wait_opening_mm"]:g} mm open' for h in H)
+        q[h] = from_closed([[r[1], V[h].waiting(r[1])] for r in sorted(D[h]['curve'], key=lambda r: r[1])])
+    hot = [h for h in H if not small_waiting(V[h])]
+    text = ' and '.join(f'{HAND[h]} may wait up to {D[h]["wait_opening_mm"]:g} mm open' for h in hot)
     if 'link' in H and (D['link'].get('park') or {}).get('stays_without_power'):
-        text += ', and parked fully open OLGA Link needs no motor force at all'
-    over = [(h, D[h]['wait_opening_mm'], at(q[h], D[h]['wait_opening_mm'])) for h in H]
+        text += '. Fully open OLGA Link can park without any motor force'
+    for h in H:
+        if h not in hot:
+            text += f'. The motor of {HAND[h]} never gets too warm, but let it wait at {NEAR_CLOSED} mm or less: if a part fails, the springs snap it shut'
+    over = [(h, D[h]['wait_opening_mm'], at(q[h], D[h]['wait_opening_mm'])) for h in hot]
     over = ''.join(f' At {x:g} mm {HAND[h]} is at {v:.0f} %, a little over the line.' for h, x, v in over if v > 100.5)
     top = max(v for h in H for _, v in q[h])
     return [dict(text=text + '.', form='lines', x='Opening in mm', y='Load of the motor in %', unit='%', x_unit='mm', digits=0, step=2, max=50 * math.ceil(top / 50), limit=100, limit_name='100% = limit', zone='too warm',
@@ -147,16 +164,16 @@ def wait(c):
 
 def give(c):
     from . import strength as S
-    H = c.hands()
+    H = in_order(c)
     g = {(h, w): S.give(c, h, w) for h in H for w, _ in S.WAYS}
     top = max(g.values())
-    return [dict(text=' '.join(f'With 50 N a fingertip of {HAND[h]} moves {g[h, "grip"]:.2g} mm in the grip and {g[h, "side"]:.2g} mm from the side.' for h in H), form='bars', min=0, max=top, unit='mm',
+    return [dict(text='Under 50 N a fingertip moves this far in the grip and from the side: ' + listed([f'{HAND[h]} {g[h, "grip"]:.2g} and {g[h, "side"]:.2g} mm' for h in H]).replace(' and OLGA', ', OLGA') + '.', form='bars', min=0, max=top, unit='mm',
                  rows=[dict(name=n, bars=[dict(hand=h, value=small(g[h, w]), show=f'{g[h, w]:.2g} mm') for h in H]) for w, n in S.WAYS], key='At the worst opening, without play.',
                  head=['Load', *(HAND[h] for h in H)], table=[[n, *(f'{g[h, w]:.2f} mm' for h in H)] for w, n in S.WAYS])]
 
 
 def play(c):
-    H, D = c.hands(), {h: c.get(h) for h in c.hands()}
+    H, D = in_order(c), {h: c.get(h) for h in c.hands()}
     pressed = {}
     for h in H:                                                        # the second value stands only in the note of motion.json
         m = re.search(r'springs pressing it is ([\d.]+)', D[h]['play_note'])
@@ -165,7 +182,8 @@ def play(c):
     rows = [('Springs press, the normal case', pressed), ('Springs do not press', {h: D[h]['play_mm'] for h in H})]
     if len(pressed) < len(H):
         rows = rows[1:]
-    text = 'While the springs press, a fingertip has ' + ' and '.join(f'{pressed[h]:.2f} mm of play on {HAND[h]}' for h in H) + '.' if len(rows) == 2 else 'Without the springs a fingertip has ' + ' and '.join(f'{D[h]["play_mm"]:.2f} mm of play on {HAND[h]}' for h in H) + '.'
+    free = pressed if len(rows) == 2 else {h: D[h]['play_mm'] for h in H}
+    text = ('While the springs press' if len(rows) == 2 else 'Without the springs') + ', the play of a fingertip is ' + listed([f'{free[h]:.2f} mm on {HAND[h]}' for h in H]) + '.'
     return [dict(text=text, form='bars', min=0, max=max(v for _, q in rows for v in q.values()), unit='mm', key='One fingertip, the usual hand, both ways added.',
                  rows=[dict(name=n, bars=[dict(hand=h, value=small(q[h]), show=f'{q[h]:.2f} mm') for h in H]) for n, q in rows], head=['', *(HAND[h] for h in H)], table=[[n, *(f'{q[h]:.2f} mm' for h in H)] for n, q in rows])]
 
@@ -192,7 +210,7 @@ def sizes(c):
     return out
 
 
-COLOR = {'link': 'Orange', 'rail': 'Blue'}
+COLOR = {'link': 'Orange', 'rail': 'Blue', 'iris': 'Purple'}
 
 
 # ================================================================ picking
@@ -202,30 +220,77 @@ def bins(c):
     m = {(b, h): P.moved(c, h, b) for b in B for h in H}               # (parts moved, range), the same numbers as on the page
     pct = lambda b, h: m[b, h][0]['pct']
     of = lambda b, h: f'{m[b, h][0]["good"]} of {m[b, h][0]["of"]} parts, 95 % range {m[b, h][1][0]:.0f} to {m[b, h][1][1]:.0f} %'
-    ends = lambda h: (min(pct(b, h) for b in B), max(pct(b, h) for b in B))
-    return [dict(text=listed([f'{HAND[h]} moved {ends(h)[0]:.0f} to {ends(h)[1]:.0f} % of the parts' for h in H]) + ', depending on the container. The others stayed in it.', form='bars', min=0, max=100, unit='%',
+    return [dict(text=' '.join(f'Out of the {P.say_bin(b).split(" (")[0]} ' + listed([f'{HAND[h]} took {P.percent(pct(b, h))} % of the parts' if h == H[0] else f'{HAND[h]} {P.percent(pct(b, h))} %' for h in H]) + '.' for b in B), form='bars', min=0, max=100, unit='%',
                  key='A full bar is all parts. Thin line: 95 % range. The program knows where every part lies, a real camera makes errors.',
-                 rows=[dict(name=P.name(b), bars=[dict(hand=h, value=small(pct(b, h)), show=f'{pct(b, h):.0f} %', lo=small(m[b, h][1][0]), hi=small(m[b, h][1][1]), note=of(b, h)) for h in H]) for b in B],
+                 rows=[dict(name=P.name(b), bars=[dict(hand=h, value=small(pct(b, h)), show=f'{P.percent(pct(b, h))} %', lo=small(m[b, h][1][0]), hi=small(m[b, h][1][1]), note=of(b, h)) for h in H]) for b in B],
                  head=['Container', *(HAND[h] for h in H)], table=[[P.name(b), *(f'{pct(b, h):.0f} %, {of(b, h)}' for h in H)] for b in B])]
 
 
 def left_over(c):
     from . import picking as P
-    H, Q, name = c.hands(), P.reasons(c), lambda k: P.WHY.get(k, k)
-    all_ = {h: sum(P.get(c, h, b, 'summary.json')['parts'] for b in P.bins_of(c)) for h in H}
+    H, Q, ALL = in_order(c), P.reasons_in_short(c), P.reasons(c)
     n = {(k, h): sum(v for (_, q), v in Q[k].items() if q == h) for k in Q for h in H}
-    left = sum(n.values())
-    if not left:
+    stay = {h: sum(n[k, h] for k in Q) or 1 for h in H}
+    if not sum(n.values()):
         return [dict(text='No part stayed behind in any run.', form='bars', min=0, max=100, unit='%', rows=[dict(name='Parts that stayed', bars=[dict(hand=h, value=0, show='0 %') for h in H])], head=['', *(HAND[h] for h in H)], table=[['Parts that stayed', *('0' for h in H)]])]
-    first = next(iter(Q))
-    share = lambda k, h: 100 * n[k, h] / all_[h]
-    return [dict(text=f'The most frequent reason: {name(first)[0].lower() + name(first)[1:]}, {100 * sum(n[first, h] for h in H) / left:.0f} % of the parts that stay.', form='bars', min=0, max=max(share(k, h) for k in Q for h in H), unit='%',
-                 key='Percent of all parts, all containers together.', rows=[dict(name=name(k), bars=[dict(hand=h, value=small(share(k, h)), show=f'{share(k, h):.0f} %' if share(k, h) >= .5 or not n[k, h] else '<1 %', note=f'{n[k, h]} of {all_[h]} parts') for h in H]) for k in Q],
-                 head=['Reason', *(HAND[h] for h in H)], table=[[name(k), *(f'{n[k, h]} of {all_[h]}' for h in H)] for k in Q])]
+    share = lambda k, h: 100 * n[k, h] / stay[h]
+    of = lambda h, word: sum(share(k, h) for k in Q if word in k)
+    two = [h for h in H if h != 'iris']
+    wall, parts = all(of(h, 'wall') > 75 for h in two), 'iris' in H and of('iris', 'parts') > 75
+    text = (f'With {" and ".join(HAND[h] for h in two)} a wall is nearly always in the way.' if wall else 'Walls and other parts are in the way.') + (f' With {HAND["iris"]} it is mostly other parts, because three fingers need free space on three sides.' if parts else '')
+    return [dict(text=text, form='bars', min=0, max=max(share(k, h) for k in Q for h in H), unit='%',
+                 key=f'{listed([P.name(b) for b in P.bins_of(c)])}. Of all parts that a hand left behind, how many stayed for this reason. The bars of one hand add up to 100 %.', rows=[dict(name=k, bars=[dict(hand=h, value=small(share(k, h)), show=f'{share(k, h):.0f} %' if share(k, h) >= .5 or not n[k, h] else '<1 %', note=f'{n[k, h]} of {stay[h]} parts that stayed') for h in H]) for k in Q],
+                 head=['Reason', *(HAND[h] for h in H)], table=[[P.WHY.get(k, k), *(str(sum(x for (_, q), x in v.items() if q == h)) for h in H)] for k, v in ALL.items()])]
+
+
+# ================================================================ tubes that stand upright
+def tubes_marks(c):
+    from . import round_parts as P
+    H, G = P.HANDS, sorted({t['gap'] for t in P.S(c)['table'] if (t['sees'], t['twice'], t['mu']) == (P.SEES, 0, .4)}, reverse=True)
+    t = {(g, h): P.tab(c, h, gap=g) for g in G for h in H}
+    main = [t[P.MAIN, h] for h in H]
+    pct = lambda q: f"{100 * q['share'][0]:.0f} %"
+    return [dict(text=f"With {P.MAIN} mm between the tubes {HAND['iris']} puts {pct(main[2])} of them within {P.NEAR} mm of their mark, {HAND['link']} {pct(main[0])} and {HAND['rail']} {pct(main[1])}.", form='bars', min=0, max=100, unit='%',
+                 key=f'Share of the tubes that stand {P.NEAR} mm or less beside their mark at the end. Thin line: 95 % range. The camera sees every tube up to {P.SEES} mm beside its true place. A tube that is left where it was or falls over counts as a miss.',
+                 rows=[dict(name=f'{g:g} mm between the tubes', bars=[dict(hand=h, value=small(100 * q['share'][0]), show=pct(q), lo=small(100 * q['share'][1]), hi=small(100 * q['share'][2]), note=f"{q['near']} of {q['tubes']} tubes, {q['left'] + q['fallen']} not on a mark at all") for h in H for q in [t[g, h]]]) for g in G],
+                 head=['Between the tubes', *(HAND[h] for h in H)], table=[[f'{g:g} mm', *(f"{t[g, h]['near']} of {t[g, h]['tubes']}" for h in H)] for g in G])]
+
+
+def tubes_centre(c):
+    from . import round_parts as P
+    H, E = P.HANDS, (4, 6, 8, 12)
+    q = {(e, h): P.at(P.off(c, h), e) for e in E for h in H}
+    good = P.off(c, 'iris')['always_centred_up_to']
+    return [dict(text=f"{HAND['iris']} pulls a 40 mm tube to the middle from every side when it stands up to {good:g} mm off. Further off the tube can jam between two fingers. The hand feels that, and the robot tries once more.", form='bars', min=0, max=max(max(E), *(q[e, h]['worst_held'] for e in E for h in H)), unit='mm',
+                 key='How far beside the middle of the hand the tube stands after one grip: the worst of 24 directions, friction 0.4. Two flat fingers pull it to the middle in one direction only.',
+                 rows=[dict(name=f'{e} mm off before the grip' + ''.join(f", {HAND[h]} dropped {q[e, h]['lost']} of {q[e, h]['of']}" for h in H if q[e, h]['lost']), bars=[dict(hand=h, value=small(q[e, h]['worst_held']), show=f"{q[e, h]['worst_held']:.1f} mm", note=f"{q[e, h]['centred']} of {q[e, h]['of']} directions end 1 mm or less off{P.fell(q[e, h])}") for h in H]) for e in E],
+                 head=['Before the grip', *(HAND[h] for h in H)], table=[[f'{e} mm off', *(f"{q[e, h]['worst_held']:.1f} mm{P.fell(q[e, h])}" for h in H)] for e in E])]
+
+
+def tubes_pull(c):
+    from . import round_parts as P
+    H, D = P.HANDS, (20, 40, 60, 80, 100)
+    out = []
+    for way, name, words in (('middle', 'At the fingers', 'at the height of the fingers'), ('end', 'At the lower end', 'at its lower end')):
+        q = {(d, h): P.pull(c, h, D=d, way=way) for d in D for h in H}
+        out.append(dict(name=name, text=f"Pulled sideways {words}, a 40 mm tube slips at {q[40, 'iris']['weakest']:.0f} N in {HAND['iris']}, at {q[40, 'link']['weakest']:.0f} N in {HAND['link']} and at {q[40, 'rail']['weakest']:.0f} N in {HAND['rail']}.", form='bars', min=0, max=max(v['weakest'] for v in q.values()), unit='N',
+                        key='Weakest of 24 directions. All fingers of a hand press with 60 N together, friction 0.4.', rows=[dict(name=f'{d} mm tube', bars=[dict(hand=h, value=small(q[d, h]['weakest']), show=f"{q[d, h]['weakest']:.0f} N", note=f"strongest direction {q[d, h]['strongest']:.0f} N") for h in H]) for d in D],
+                        head=['Tube', *(HAND[h] for h in H)], table=[[f'{d} mm', *(f"{q[d, h]['weakest']:.0f} N" for h in H)] for d in D]))
+    return out
+
+
+def tubes_room(c):
+    from . import round_parts as P
+    H = P.HANDS
+    q = {(f, h): P.room(c, h, field=f) for f, _ in P.FIELD for h in H}
+    return [dict(text=f"Between 40 mm tubes in a row {HAND['iris']} needs {q['row', 'iris']:g} mm of free space. The two other hands turn their fingers to the free side and need none.", form='bars', min=0, max=max(q.values()), unit='mm',
+                 key='Smallest gap between the tubes that still lets the open hand get down over the one in the middle and stay 1.5 mm away from all others.',
+                 rows=[dict(name=n, bars=[dict(hand=h, value=small(q[f, h]), show=f'{q[f, h]:g} mm') for h in H]) for f, n in P.FIELD], head=['Tubes', *(HAND[h] for h in H)], table=[[n, *(f'{q[f, h]:g} mm' for h in H)] for f, n in P.FIELD])]
 
 
 # ================================================================ the file
-CHARTS = {'strength_rail': margins, 'strength_link': margins, 'hard_finger': finger, 'grip_over_opening': grip, 'wait_open': wait, 'fingertip_give': give, 'play': play, 'rail_sizes': sizes, 'bins': bins, 'left_over': left_over}
+CHARTS = {'strength_rail': margins, 'strength_link': margins, 'strength_iris': margins, 'hard_finger': finger, 'grip_over_opening': grip, 'wait_open': wait, 'fingertip_give': give, 'play': play, 'rail_sizes': sizes, 'bins': bins, 'left_over': left_over,
+          'round_table': tubes_marks, 'round_centre': tubes_centre, 'round_pull': tubes_pull, 'round_room': tubes_room}
 
 
 def place(c, F):

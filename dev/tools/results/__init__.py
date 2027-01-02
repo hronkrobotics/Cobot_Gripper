@@ -23,4 +23,4 @@ dev/tools/report.py writes docs/report/ from the same campaigns.
     guide()   link to a step of a build guide. minus() and signed() write a true minus sign
 A card is 440 wide. card() and names() print a warning when a text is too long for a phone: make it shorter then.
 """
-GROUPS = ('strength', 'design_experiments', 'grip_and_motion', 'play_and_tolerances', 'picking', 'fingers', 'control_and_electronics')
+GROUPS = ('strength', 'design_experiments', 'grip_and_motion', 'play_and_tolerances', 'picking', 'round_parts', 'fingers', 'control_and_electronics')

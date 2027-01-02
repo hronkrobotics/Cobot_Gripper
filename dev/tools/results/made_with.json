@@ -1,9 +1,81 @@
 {
- "board_checks": {
-  "data": "e784e80ce5d3",
-  "date": "2026-12-26",
+ "bin_deep.iris": {
+  "data": "e6f07089e4ab",
+  "date": "2027-01-02",
   "parts": {
-   "board": "8310fd4ed684"
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "bin_deep.link": {
+  "data": "28e45f317128",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "bin_deep.rail": {
+  "data": "5affa9eace34",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
+ },
+ "bin_shallow.iris": {
+  "data": "a91e1d5d6e98",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "bin_shallow.link": {
+  "data": "870ba5a32432",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "bin_shallow.rail": {
+  "data": "8cce51343b90",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
+ },
+ "bins.iris": {
+  "data": "4dc49632d95f",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "bins.link": {
+  "data": "6b1b0d77e49f",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "bins.rail": {
+  "data": "3015f855e530",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
+ },
+ "board_checks": {
+  "data": "c2362b79e7f4",
+  "date": "2027-01-02",
+  "parts": {
+   "board": "b89f62f16af2"
   },
   "why": ""
  },
@@ -23,12 +95,13 @@
   "why": "The springs in this study are round numbers, 60 N open and 25 N closed, not the springs of today"
  },
  "contact_peak": {
-  "data": "cca65b6f3dcc",
-  "date": "2026-12-26",
+  "data": "d669cef67eab",
+  "date": "2027-01-02",
   "parts": {
-   "motion_link": "59fb4c3d79b4",
-   "motion_rail": "3364b1789d8f",
-   "firmware": "51c130ee3e42"
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "motion_iris": "fc505b4b4e25",
+   "firmware": "92f10df37e65"
   },
   "why": ""
  },
@@ -44,6 +117,14 @@
   "parts": {},
   "why": ""
  },
+ "fingertip_give.iris": {
+  "data": "38237f318225",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
  "fingertip_give.link": {
   "data": "43f5ee1e22d2",
   "date": "2026-12-26",
@@ -53,58 +134,127 @@
   "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
  },
  "fingertip_give.rail": {
-  "data": "c2fac232b873",
-  "date": "2026-12-25",
+  "data": "e1b16f88bc92",
+  "date": "2027-01-02",
   "parts": {
    "rail": "5f3a46840dd6"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
  },
  "firmware_tests": {
-  "data": "e784e80ce5d3",
-  "date": "2026-12-26",
+  "data": "c2362b79e7f4",
+  "date": "2027-01-02",
   "parts": {
-   "firmware": "51c130ee3e42"
+   "firmware": "92f10df37e65"
+  },
+  "why": ""
+ },
+ "flange_load.iris": {
+  "data": "53fb2631777d",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "flange_load.link": {
+  "data": "e1b6fcadb904",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "flange_load.rail": {
+  "data": "47e5903a5df5",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
   },
   "why": ""
  },
  "force_asked": {
-  "data": "cca65b6f3dcc",
-  "date": "2026-12-26",
+  "data": "d669cef67eab",
+  "date": "2027-01-02",
   "parts": {
-   "motion_link": "59fb4c3d79b4",
-   "motion_rail": "3364b1789d8f",
-   "firmware": "51c130ee3e42"
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "motion_iris": "fc505b4b4e25",
+   "firmware": "92f10df37e65"
+  },
+  "why": ""
+ },
+ "grip_over_opening.iris": {
+  "data": "fcc4de400ed0",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
   },
   "why": ""
  },
  "grip_over_opening.link": {
-  "data": "00955618188a",
-  "date": "2026-12-26",
+  "data": "bed098a5bfca",
+  "date": "2027-01-02",
   "parts": {
    "link": "9050e0db8f33"
   },
-  "why": "Calculated again on 26 December with the parts of today, the steel nut included: every number is the same"
+  "why": ""
  },
  "grip_over_opening.rail": {
-  "data": "2925e131f021",
-  "date": "2026-12-25",
+  "data": "70ec3ad0b490",
+  "date": "2027-01-02",
   "parts": {
    "rail": "5f3a46840dd6"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
+ },
+ "grips.iris": {
+  "data": "08fdfb1db56d",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "grips.link": {
+  "data": "fa1ae4a419e3",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "grips.rail": {
+  "data": "86c703289b30",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
+ },
+ "hand_model_checks.iris": {
+  "data": "2fccab2b0523",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
  },
  "hand_model_checks.link": {
-  "data": "07a4ffc5ed7c",
-  "date": "2026-12-25",
-  "parts": null,
-  "why": "The result is older than the last change of: parts of OLGA Link."
+  "data": "45aa1f21c967",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
  },
  "hand_model_checks.rail": {
-  "data": "beed6013fba5",
-  "date": "2026-12-25",
-  "parts": null,
-  "why": "The result is older than the last change of: parts of OLGA Rail."
+  "data": "2172e374f6e4",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
  },
  "hard_finger": {
   "data": "56df4c73beb9",
@@ -121,20 +271,100 @@
   "why": ""
  },
  "heat": {
-  "data": "cca65b6f3dcc",
-  "date": "2026-12-26",
+  "data": "d669cef67eab",
+  "date": "2027-01-02",
   "parts": {
-   "motion_link": "59fb4c3d79b4",
-   "motion_rail": "3364b1789d8f",
-   "firmware": "51c130ee3e42"
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "firmware": "92f10df37e65"
   },
   "why": ""
  },
+ "iris_best": {
+  "data": "f57b8db99f73",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": "All numbers were calculated again on 2 January 2027 with the sizes of today and came out the same."
+ },
+ "iris_fits": {
+  "data": "7e255a9c03d6",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": "After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation."
+ },
+ "iris_motion": {
+  "data": "fcc4de400ed0",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "iris_sizes": {
+  "data": "d22b8024dff5",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "2b158c34a1e0"
+  },
+  "why": "Five sizes of bearing seats, round ends and soft sleeves changed on 2 January 2027, and the hand as designed was calculated again with them. The 16 planned runs are older. In the hand as designed the change moved a stress by 0.2 MPa at most and the mass by 1 g."
+ },
+ "iris_springs": {
+  "data": "825ae2b87cbb",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": "All numbers were calculated again on 2 January 2027 with the sizes of today and came out the same."
+ },
+ "iris_teeth": {
+  "data": "400c46550e6a",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": "After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation."
+ },
+ "iris_together": {
+  "data": "fcd024687f2a",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": "After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation."
+ },
  "joint_fit": {
-  "data": "76567143b813",
-  "date": "2026-12-25",
+  "data": "17228f32a233",
+  "date": "2026-12-26",
   "parts": null,
   "why": "The result is older than the last change of: parts of OLGA Link, parts of OLGA Rail."
+ },
+ "left_over.iris": {
+  "data": "6bfaa656ddec",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "left_over.link": {
+  "data": "a473c00172ef",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "left_over.rail": {
+  "data": "ee5a84d80f0d",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
  },
  "link_arm_walls": {
   "data": "b354bc5f476b",
@@ -167,37 +397,70 @@
   "why": "The result is older than the last change of: parts of OLGA Link."
  },
  "made_parts": {
-  "data": "afb62eb3413b",
-  "date": "2026-12-26",
+  "data": "236064e9caa7",
+  "date": "2027-01-02",
   "parts": {
    "link": "9050e0db8f33",
+   "rail": "5f3a46840dd6",
+   "iris": "900296a8c386"
+  },
+  "why": "After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation."
+ },
+ "pick_time.iris": {
+  "data": "08fdfb1db56d",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "pick_time.link": {
+  "data": "fa1ae4a419e3",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "pick_time.rail": {
+  "data": "86c703289b30",
+  "date": "2027-01-02",
+  "parts": {
    "rail": "5f3a46840dd6"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
+ },
+ "play.iris": {
+  "data": "fcc4de400ed0",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
  },
  "play.link": {
-  "data": "00955618188a",
-  "date": "2026-12-26",
+  "data": "bed098a5bfca",
+  "date": "2027-01-02",
   "parts": {
-   "link": "dc03e3d24db7"
+   "link": "9050e0db8f33"
   },
   "why": ""
  },
  "play.rail": {
-  "data": "2925e131f021",
-  "date": "2026-12-25",
+  "data": "70ec3ad0b490",
+  "date": "2027-01-02",
   "parts": {
    "rail": "5f3a46840dd6"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
  },
  "power_cut": {
-  "data": "cca65b6f3dcc",
-  "date": "2026-12-26",
+  "data": "d669cef67eab",
+  "date": "2027-01-02",
   "parts": {
-   "motion_link": "59fb4c3d79b4",
-   "motion_rail": "3364b1789d8f",
-   "firmware": "51c130ee3e42"
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "firmware": "92f10df37e65"
   },
   "why": ""
  },
@@ -241,21 +504,81 @@
   },
   "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
  },
+ "robot_models.iris": {
+  "data": "579e068bdca4",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
  "robot_models.link": {
-  "data": "37ecc814cf55",
-  "date": "2026-12-26",
+  "data": "36e018b9aa82",
+  "date": "2027-01-02",
   "parts": {
    "link": "9050e0db8f33"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
  },
  "robot_models.rail": {
-  "data": "776203221806",
-  "date": "2026-12-26",
+  "data": "b27b85dd7c67",
+  "date": "2027-01-02",
   "parts": {
    "rail": "5f3a46840dd6"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
+ },
+ "round_centre": {
+  "data": "d0343955b64e",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33",
+   "rail": "5f3a46840dd6",
+   "iris": "900296a8c386",
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "motion_iris": "fc505b4b4e25"
+  },
+  "why": ""
+ },
+ "round_pull": {
+  "data": "153251b3bd19",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33",
+   "rail": "5f3a46840dd6",
+   "iris": "900296a8c386",
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "motion_iris": "fc505b4b4e25"
+  },
+  "why": ""
+ },
+ "round_room": {
+  "data": "782398067895",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33",
+   "rail": "5f3a46840dd6",
+   "iris": "900296a8c386",
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "motion_iris": "fc505b4b4e25"
+  },
+  "why": ""
+ },
+ "round_table": {
+  "data": "3d89504da80c",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33",
+   "rail": "5f3a46840dd6",
+   "iris": "900296a8c386",
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "motion_iris": "fc505b4b4e25"
+  },
+  "why": ""
  },
  "soft_finger_62": {
   "data": "43bc6c31776a",
@@ -290,12 +613,21 @@
   "why": ""
  },
  "speed": {
-  "data": "cca65b6f3dcc",
-  "date": "2026-12-26",
+  "data": "d669cef67eab",
+  "date": "2027-01-02",
   "parts": {
-   "motion_link": "59fb4c3d79b4",
-   "motion_rail": "3364b1789d8f",
-   "firmware": "51c130ee3e42"
+   "motion_link": "9690cf62a8e9",
+   "motion_rail": "c19a16ed48fc",
+   "motion_iris": "fc505b4b4e25",
+   "firmware": "92f10df37e65"
+  },
+  "why": ""
+ },
+ "strength_iris": {
+  "data": "ece6debcad28",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
   },
   "why": ""
  },
@@ -308,34 +640,82 @@
   "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
  },
  "strength_rail": {
-  "data": "8245c320afd2",
-  "date": "2026-12-25",
+  "data": "2c518a90fe2d",
+  "date": "2027-01-02",
   "parts": {
    "rail": "5f3a46840dd6"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
  },
- "wait_open.link": {
-  "data": "00955618188a",
-  "date": "2026-12-26",
+ "three_hands.iris": {
+  "data": "be5a4d7af86b",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": "After this run only the hexagon socket in the arm was turned by 30 degrees (2 January 2027). It does not enter this calculation."
+ },
+ "three_hands.link": {
+  "data": "bed098a5bfca",
+  "date": "2027-01-02",
   "parts": {
    "link": "9050e0db8f33"
   },
-  "why": "Calculated again on 26 December with the parts of today, the steel nut included: every number is the same"
+  "why": ""
  },
- "wait_open.rail": {
-  "data": "2925e131f021",
-  "date": "2026-12-25",
+ "three_hands.rail": {
+  "data": "70ec3ad0b490",
+  "date": "2027-01-02",
   "parts": {
    "rail": "5f3a46840dd6"
   },
-  "why": "After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same"
+  "why": ""
+ },
+ "tray.iris": {
+  "data": "612f6896647a",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "tray.rail": {
+  "data": "ac6226d1d011",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
+ },
+ "wait_open.iris": {
+  "data": "fcc4de400ed0",
+  "date": "2027-01-02",
+  "parts": {
+   "iris": "900296a8c386"
+  },
+  "why": ""
+ },
+ "wait_open.link": {
+  "data": "bed098a5bfca",
+  "date": "2027-01-02",
+  "parts": {
+   "link": "9050e0db8f33"
+  },
+  "why": ""
+ },
+ "wait_open.rail": {
+  "data": "70ec3ad0b490",
+  "date": "2027-01-02",
+  "parts": {
+   "rail": "5f3a46840dd6"
+  },
+  "why": ""
  },
  "working_day": {
-  "data": "e784e80ce5d3",
-  "date": "2026-12-26",
+  "data": "c2362b79e7f4",
+  "date": "2027-01-02",
   "parts": {
-   "firmware": "51c130ee3e42"
+   "firmware": "92f10df37e65"
   },
   "why": ""
  }

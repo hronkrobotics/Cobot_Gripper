@@ -8,6 +8,7 @@ The lists are docs/img/pictures*.json, one for every part of the documents. Ever
     "g": "link", "view": "iso", "args": "open=60 hide=Front?Shell cut=y<0 zoom=1.2"    a render of the CAD, words as in mechanical/cadkit/photo.py
     "pair": ["link_hero", "rail_hero"]                                                  two pictures side by side
     "from": "dev/simulation/mujoco/results/link/bin.png"                                    a picture that another tool has written, made smaller
+    "drawing": "setup"                                                                      no render: the function drawing_setup of mechanical/cadkit/build_guide.py
 Optional: "w", "h" in pixels (1500 x 1125).
 Needs the Python of the CAD kit, Pillow, and BPY_PYTHON for the renders (see mechanical/cadkit/photo.py)."""
 import fnmatch
@@ -55,7 +56,7 @@ def main(argv):
             why = [] if os.path.exists(path(n)) else ['missing']
             if not why and 'g' in x and os.path.getmtime(path(n)) < cad_time(x['g']):
                 why.append('older than the CAD')
-            if n + '.jpg' not in text:
+            if n + '.jpg' not in text and not any(n in q.get('pair', []) for q in L):
                 why.append('not used in any page')
             if not x.get('alt'):
                 why.append('no alt text')
@@ -63,7 +64,7 @@ def main(argv):
             if why:
                 print(f"{n}: {', '.join(why)}")
         for f in sorted(os.listdir(OUT)):
-            if f.endswith('.jpg') and f[:-4] not in names:
+            if f.endswith('.jpg') and f[:-4] not in names and not f.endswith('_parts.jpg'):      # <hand>_parts.jpg comes from renders.py
                 print(f'{f}: not in any pictures*.json'); bad += 1
         print(f'{len(L)} pictures, {bad} to look at')
         return 1 if bad else 0
@@ -85,6 +86,10 @@ def main(argv):
                     save(Image.open(f), x['name'], x.get('w', W), x.get('h', H)); print('made', x['name'])
                 else:
                     print('NOT MADE', x['name'], (r.stdout + r.stderr)[-600:])
+        for x in want:
+            if 'drawing' in x:
+                r = subprocess.run([sys.executable, os.path.join(ROOT, 'mechanical', 'cadkit', 'build_guide.py'), 'drawing', x['drawing'], x.get('hand', 'link'), path(x['name'])], capture_output=True, text=True, encoding='utf8', errors='replace')
+                print('NOT MADE' if r.returncode else 'made', x['name'], r.stderr[-400:])
         for x in want:
             if 'from' in x:
                 f = os.path.join(ROOT, x['from'])

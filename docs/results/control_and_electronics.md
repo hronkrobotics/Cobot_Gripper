@@ -17,17 +17,17 @@ The real control program ran against a calculated hand in the computer. So we co
 | [Does the software get through a whole day?](#does-the-software-get-through-a-whole-day) | final |
 | [Do the models for robot programs move like the hands?](#do-the-models-for-robot-programs-move-like-the-hands) | final |
 
-<!-- made from contact_peak=cca65b6f3dcc:final -->
+<!-- made from contact_peak=d669cef67eab:final -->
 ## How hard is the first touch?
 
 State: **final.**
 
-**For a builder:** Close with 25 mm/s or slower when a part breaks easily: then the first touch is not much harder than the force that you ask for. At 100 mm/s it reaches 21 N (OLGA Link) and 24 N (OLGA Rail) instead of 10 N, because the turning motor cannot stop at once. The program sees the touch and lets the force down again.
+**For a builder:** Close with 25 mm/s or slower when a part breaks easily: then the first touch is not much harder than the force that you ask for. At 100 mm/s it reaches 21 N (OLGA Link), 24 N (OLGA Rail) and 24 N (OLGA Iris) instead of 10 N, because the turning motor cannot stop at once. The program sees the touch and lets the force down again.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/contact_peak_dark.svg">
-  <img src="img/contact_peak_light.svg" width="520" alt="Highest force at the first touch when 10 N are asked. Fingers close with 25 mm/s: OLGA Link 10.3 N, OLGA Rail 10.4 N; Fingers close with 50 mm/s: OLGA Link 12.4 N, OLGA Rail 14.0 N; Fingers close with 100 mm/s: OLGA Link 20.9 N, OLGA Rail 24.4 N.">
+  <img src="img/contact_peak_light.svg" width="520" alt="Highest force at the first touch when 10 N are asked. Fingers close with 25 mm/s: OLGA Link 10.3 N, OLGA Rail 10.4 N, OLGA Iris 10.2 N; Fingers close with 50 mm/s: OLGA Link 12.4 N, OLGA Rail 14.0 N, OLGA Iris 12.8 N; Fingers close with 100 mm/s: OLGA Link 20.9 N, OLGA Rail 24.4 N, OLGA Iris 24.5 N.">
 </picture>
 </p>
 
@@ -35,11 +35,11 @@ State: **final.**
 
 <details><summary>All numbers of the chart</summary>
 
-| Speed of a finger | OLGA Link, middle | OLGA Rail, middle | OLGA Link, worst | OLGA Rail, worst |
-|---|---|---|---|---|
-| 25 mm/s | 10.3 N | 10.4 N | 10.4 N | 10.5 N |
-| 50 mm/s | 12.4 N | 14.0 N | 12.9 N | 14.7 N |
-| 100 mm/s | 20.9 N | 24.4 N | 21.9 N | 25.3 N |
+| Speed of a finger | OLGA Link, middle | OLGA Rail, middle | OLGA Iris, middle | OLGA Link, worst | OLGA Rail, worst | OLGA Iris, worst |
+|---|---|---|---|---|---|---|
+| 25 mm/s | 10.3 N | 10.4 N | 10.2 N | 10.4 N | 10.5 N | 10.3 N |
+| 50 mm/s | 12.4 N | 14.0 N | 12.8 N | 12.9 N | 14.7 N | 13.5 N |
+| 100 mm/s | 20.9 N | 24.4 N | 24.5 N | 21.9 N | 25.3 N | 25.3 N |
 
 </details>
 
@@ -51,7 +51,7 @@ State: **final.**
 | **Settings** | The rule that slows the fingers for a small force is switched off here, to see the bare peak. Fingers of 20 N/mm, no noise on the signals |
 | **Number of runs** | 6 touches for each speed and hand |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `bd9df3fa` |
+| **Result of** | 2027-01-02, check number of the parts `01f00e5d` |
 | **Program** | [update_expected.py](../../dev/tests/update_expected.py): the real control program runs on a calculated hand |
 | **Raw data** | [expected.json](../../dev/tests/expected.json) |
 | **Make it again** | `python dev/tests/update_expected.py` |
@@ -60,17 +60,17 @@ State: **final.**
 
 More: [the control program](../../software/firmware_ak/CONTROL.md), [test: force](../../dev/tests/protocols/4_force.md).
 
-<!-- made from force_asked=cca65b6f3dcc:final -->
+<!-- made from force_asked=d669cef67eab:final -->
 ## Does the hand grip as hard as we ask?
 
 State: **final.**
 
-**For a builder:** In the simulation you get the force that you ask for: 10.4 N on OLGA Link and 10.5 N on OLGA Rail for 10 N. On a real hand expect every grip to be up to 3.9 N (OLGA Link) or 4.9 N (OLGA Rail) higher or lower, because friction holds back a part of the force. We measure no force: the hand works it out from the current of the motor.
+**For a builder:** In the simulation you get the force that you ask for: 10.4 N on OLGA Link, 10.5 N on OLGA Rail and 10.3 N on OLGA Iris for 10 N. On a real hand expect every grip to be up to 3.9 N (OLGA Link), 4.9 N (OLGA Rail) or 2.8 N (OLGA Iris) higher or lower, because friction holds back a part of the force. We measure no force: the hand works it out from the current of the motor.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/force_asked_dark.svg">
-  <img src="img/force_asked_light.svg" width="520" alt="10 N asked: OLGA Link gives 10.4 N, OLGA Rail gives 10.5 N.">
+  <img src="img/force_asked_light.svg" width="520" alt="10 N asked: OLGA Link gives 10.4 N, OLGA Rail gives 10.5 N, OLGA Iris gives 10.3 N.">
 </picture>
 </p>
 
@@ -78,12 +78,12 @@ State: **final.**
 
 <details><summary>All numbers, and where each one comes from</summary>
 
-|  | OLGA Link | OLGA Rail | Kind |
-|---|---|---|---|
-| Force that comes out when 10 N are asked for | 10.4 N | 10.5 N | simulated |
-| Measured force divided by asked force, slope of the line | 1.00 | 1.00 | written in the description of the control program |
-| Scatter of the force, 2 x standard deviation | 3.9 N | 4.9 N | our guess |
-| Largest difference of the force between the openings | 10 % | 10 % | our guess |
+|  | OLGA Link | OLGA Rail | OLGA Iris | Kind |
+|---|---|---|---|---|
+| Force that comes out when 10 N are asked for | 10.4 N | 10.5 N | 10.3 N | simulated |
+| Measured force divided by asked force, slope of the line | 1.00 | 1.00 | 1.00 | written in the description of the control program |
+| Scatter of the force, 2 x standard deviation | 3.9 N | 4.9 N | 2.8 N | our guess |
+| Largest difference of the force between the openings | 10 % | 10 % | 10 % | our guess |
 
 </details>
 
@@ -95,7 +95,7 @@ State: **final.**
 | **Settings** | No noise on the signals. The torque for each ampere is the value from the motor maker |
 | **Number of runs** | 6 touches for each hand |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `bd9df3fa` |
+| **Result of** | 2027-01-02, check number of the parts `01f00e5d` |
 | **Program** | [update_expected.py](../../dev/tests/update_expected.py): the real control program runs on a calculated hand |
 | **Raw data** | [expected.json](../../dev/tests/expected.json) |
 | **Make it again** | `python dev/tests/update_expected.py` |
@@ -171,7 +171,7 @@ This study uses springs of 60 N open and 25 N closed. The springs of today push 
 
 More: [the circuit](../../electrical/olga_board/README.md), [test: brake](../../dev/tests/protocols/2_brake_and_size.md).
 
-<!-- made from board_checks=e784e80ce5d3:final -->
+<!-- made from board_checks=c2362b79e7f4:final -->
 ## Is the board drawn without a mistake?
 
 State: **final.**
@@ -218,8 +218,8 @@ State: **final.**
 | parts | the plugs have different pin counts, so none fits a wrong header | J1 4 pins, J2 6 pins | passed |
 | parts | every lead fits a 1.1 mm hole | thickest 1.01 mm (J2) | passed |
 | parts | wires are straight, cross nothing and run under no part body | 8 wires of 1.6 mm, 1 pass between the socket rows of a module. To pass a part, push: W1 0.05 mm to column A | passed |
-| room | 0.8 mm air above every part, with its plug, in both hands | least air: U1 1.3, R1 2.2, U3 2.9, J1 3.0, J2 3.3 | passed |
-| room | 0.2 mm air beside every part, to all that is lower than its top | least: Q1 0.24, J2 0.44, F1 0.65, U1 1.11, counted to the edge of a 1 mm cell | passed |
+| room | 0.8 mm air above every part, with its plug, in all three hands | least air: U1 1.5, J1 2.0, R1 2.2, U3 2.9, J2 3.3 | passed |
+| room | 0.2 mm air beside every part, to all that is lower than its top | least: Q1 0.24, J2 0.44, D1 0.60, R10 0.60, counted to the edge of a 1 mm cell | passed |
 | room | the board slides in: nothing low outside x 32.6, nothing at all outside 34.0 | widest low part: J2 at x 31.56 | passed |
 | room | corners free for the rails and posts, 4.0 mm around each screw | closest: D1 4.98 mm | passed |
 | room | nothing over the edges, no solder joint on the ledges below | joints reach x 30.2 and y 22.6 | passed |
@@ -243,10 +243,10 @@ State: **final.**
 
 | | |
 |---|---|
-| **What we loaded or changed** | Distances, connections, heat, room in both hands and the rules of the board maker |
+| **What we loaded or changed** | Distances, connections, heat, room in all three hands and the rules of the board maker |
 | **Number of runs** | 52 checks |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `11c7efdc` |
+| **Result of** | 2027-01-02, check number of the parts `131d054d` |
 | **Program** | [check.py](../../electrical/olga_board/design/check.py) |
 | **Raw data** | [software_tests.json](../../dev/tests/software_tests.json) |
 | **Make it again** | `python electrical/olga_board/design/check.py` |
@@ -255,17 +255,17 @@ State: **final.**
 
 More: [the board](../../electrical/olga_board/README.md).
 
-<!-- made from firmware_tests=e784e80ce5d3:final -->
+<!-- made from firmware_tests=c2362b79e7f4:final -->
 ## Do the programs do what they should?
 
 State: **final.**
 
-**For a builder:** 395 tests passed and 0 failed: 346 for the PC and robot programs and 49 for the firmware. These are the quick tests. The code of the control program has 149 tests in all, and the long ones were not run. Run them before you load the program into a board.
+**For a builder:** 776 tests passed and 0 failed: 599 for the PC and robot programs and 177 for the firmware. That is every test there is. Run them again when you have changed something, before you load the program into a board.
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/software_tests_dark.svg">
-  <img src="img/software_tests_light.svg" width="520" alt="All 395 tests passed. registers: 26; PC: geometry, frames, gripper: 153; UR: 88; Dobot: 79; firmware: homing: 17; firmware: parking: 9; firmware: parts: 15; firmware: registers: 8.">
+  <img src="img/software_tests_light.svg" width="520" alt="All 776 tests passed. registers: 26; Python and command line: 260; Universal Robots: 128; Dobot: 102; ROS 2 driver: 83; firmware: 177.">
 </picture>
 </p>
 
@@ -275,14 +275,12 @@ State: **final.**
 
 | Group | Programs | Passed | Failed | Time |
 |---|---|---:|---:|---|
-| registers | PC and robot programs | 26 | 0 | 3 s |
-| PC: geometry, frames, gripper | PC and robot programs | 153 | 0 | 27 s |
-| UR | PC and robot programs | 88 | 0 | 9 s |
-| Dobot | PC and robot programs | 79 | 0 | 65 s |
-| firmware: homing | firmware | 17 | 0 | 15 s |
-| firmware: parking | firmware | 9 | 0 | 11 s |
-| firmware: parts | firmware | 15 | 0 | 23 s |
-| firmware: registers | firmware | 8 | 0 | 36 s |
+| registers | PC and robot programs | 26 | 0 | 6 s |
+| Python and command line | PC and robot programs | 260 | 0 | 140 s |
+| Universal Robots | PC and robot programs | 128 | 0 | 14 s |
+| Dobot | PC and robot programs | 102 | 0 | 95 s |
+| ROS 2 driver | PC and robot programs | 83 | 0 | 84 s |
+| firmware | firmware | 177 | 0 | 258 s |
 
 </details>
 
@@ -290,24 +288,24 @@ State: **final.**
 
 | | |
 |---|---|
-| **What we loaded or changed** | The control program of the hand, the register table, the PC program and the programs for Universal Robots and Dobot, also with random messages and lost messages |
-| **Number of runs** | 395 tests in 8 groups |
+| **What we loaded or changed** | The control program of the hand, the register table, the PC program, the programs for Universal Robots and Dobot and the ROS 2 node, also with random messages and lost messages |
+| **Number of runs** | 776 tests in 6 groups |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `2be12205` |
-| **Program** | [run_tests.py](../../software/firmware_ak/tools/run_tests.py) and pytest |
+| **Result of** | 2027-01-02, check number of the parts `1928d788` |
+| **Program** | [test.py](../../software/test.py) |
 | **Raw data** | [software_tests.json](../../dev/tests/software_tests.json) |
-| **Make it again** | `python software/update_from_cad.py` |
+| **Make it again** | `python software/test.py --all` |
 
 </details>
 
 More: [the tests](../../software/firmware_ak/README.md).
 
-<!-- made from working_day=e784e80ce5d3:final -->
+<!-- made from working_day=c2362b79e7f4:final -->
 ## Does the software get through a whole day?
 
 State: **final.**
 
-**For a builder:** The program ended with "Everything agrees." The longer version of this day, with every robot program, was not run.
+**For a builder:** The day was played 21 times, each of the three hands with every program that can drive it: Python over three kinds of connection, both Dobot programs, Universal Robots and ROS 2. After each step we compared what the program believes with what the simulated fingers do, 11,649 times in all. The two always agreed.
 
 **How far to trust it:** The day is made up, and the motor in it is calculated. A real day has dust, heat and people.
 
@@ -315,19 +313,19 @@ State: **final.**
 
 | | |
 |---|---|
-| **What we loaded or changed** | One simulated working day with faults: the control program of the hand and the PC program run together and must agree |
-| **Number of runs** | one day |
+| **What we loaded or changed** | A simulated working day with 50 picks and many faults: power cuts, a part that slips away, a cut data line, a hot board, a broken brake, two programs at once |
+| **Number of runs** | 21 days |
 | **State** | Final. Made with the parts of today. |
-| **Result of** | 2026-12-26, check number of the parts `2be12205` |
+| **Result of** | 2027-01-02, check number of the parts `1928d788` |
 | **Program** | [day.py](../../software/day/day.py) |
 | **Raw data** | [software_tests.json](../../dev/tests/software_tests.json) |
 | **Make it again** | `python software/day/day.py` |
 
 </details>
 
-More: [what has only been simulated](../../software/README.md#what-has-only-been-simulated).
+More: [what was tested, and how](../../software/day/README.md).
 
-<!-- made from robot_models.link=37ecc814cf55:final robot_models.rail=776203221806:final -->
+<!-- made from robot_models.link=36e018b9aa82:final robot_models.rail=b27b85dd7c67:final robot_models.iris=579e068bdca4:final -->
 ## Do the models for robot programs move like the hands?
 
 State: **final.**
@@ -337,17 +335,27 @@ State: **final.**
 
 The model of OLGA Rail passed all checks, so you can plan movements and grip forces with it.
 
+
+The model of OLGA Iris passed all checks, so you can plan movements and grip forces with it.
+
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/robot_models_link_dark.svg">
-  <img src="img/robot_models_link_light.svg" width="520" alt="Model of OLGA Link: all 31 checks passed. Largest difference between asked and simulated force: part of 10 mm 1.2 N; part of 50 mm 0.4 N; part of 100 mm 0.3 N; part of 130 mm 0.3 N. Limit 5 N.">
+  <img src="img/robot_models_link_light.svg" width="520" alt="Model of OLGA Link: all 32 checks passed. Largest difference between asked and simulated force: part of 10 mm 1.2 N; part of 50 mm 0.4 N; part of 100 mm 0.3 N; part of 130 mm 0.3 N. Limit 5 N.">
 </picture>
 </p>
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/robot_models_rail_dark.svg">
-  <img src="img/robot_models_rail_light.svg" width="520" alt="Model of OLGA Rail: all 30 checks passed. Largest difference between asked and simulated force: part of 10 mm 0.0 N; part of 50 mm 0.0 N; part of 100 mm 0.0 N; part of 130 mm 0.0 N. Limit 5 N.">
+  <img src="img/robot_models_rail_light.svg" width="520" alt="Model of OLGA Rail: all 31 checks passed. Largest difference between asked and simulated force: part of 10 mm 0.0 N; part of 50 mm 0.0 N; part of 100 mm 0.0 N; part of 130 mm 0.0 N. Limit 5 N.">
+</picture>
+</p>
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/robot_models_iris_dark.svg">
+  <img src="img/robot_models_iris_light.svg" width="520" alt="Model of OLGA Iris: all 32 checks passed. Largest difference between asked and simulated force: part of 10 mm 0.0 N; part of 50 mm 0.0 N; part of 100 mm 0.0 N; part of 130 mm 0.0 N. Limit 5 N.">
 </picture>
 </p>
 
@@ -367,14 +375,15 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 | mass of the MuJoCo model | 1.29e+03 | g | 1286.0 in the table | ok |
 | mass of the URDF | 1.29e+03 | g | 1286.0 in the table | ok |
 | meshes missing for the ROS paths | 0 |  | 0.0 | ok |
-| biggest mesh file | 287 | kB | 300.0 | ok |
-| at rest, open 70 mm, step 1 ms: finger moves | 5.83e-09 | um | 1.0 | ok |
+| biggest mesh file | 253 | kB | 300.0 | ok |
+| all mesh files of this hand, they are in the repository | 1.69e+03 | kB | 2000.0 | ok |
+| at rest, open 70 mm, step 1 ms: finger moves | 3.84e-09 | um | 1.0 | ok |
 | holds a block with 60 N, step 1 ms: finger moves | 0.000325 | um | 2.0 | ok |
 | force changes by | 1.18e-06 | N | 0.5 | ok |
-| at rest, open 70 mm, step 2 ms: finger moves | 4.89e-09 | um | 1.0 | ok |
+| at rest, open 70 mm, step 2 ms: finger moves | 4.92e-09 | um | 1.0 | ok |
 | holds a block with 60 N, step 2 ms: finger moves | 0.000961 | um | 2.0 | ok |
 | force changes by | 4.54e-06 | N | 0.5 | ok |
-| run time, holding a block, 1 ms step: times faster than real | 33.4 | x | over 1 | ok |
+| run time, holding a block, 1 ms step: times faster than real | 57 | x | over 1 | ok |
 | pad force on a 50 mm block, 15 N commanded | 15.1 | N | 15.0 +/- 10 % or 2 N | ok |
 | pad force on a 50 mm block, 30 N commanded | 30 | N | 30.0 +/- 10 % or 2 N | ok |
 | pad force on a 50 mm block, 60 N commanded | 59.8 | N | 60.0 +/- 10 % or 2 N | ok |
@@ -393,10 +402,12 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 | power cut with 1 kg at 60 N: force left after 2 s | 34.2 | N | 35.0 from the spring, friction left out | ok |
 | the block moved | 0.0772 | mm | 1.0 | ok |
 | power cut when parked at 140 mm: opening after 4 s | 140 | mm | stays over 139 | ok |
-| power cut at 138 mm, empty, brake resistor on: closed after | 0.796 | s | 4.0 | ok |
-| top speed of one finger | 122 | mm/s |  | no limit |
-| power cut at 138 mm, empty, nothing brakes: closed after | 0.164 | s | 4.0 | ok |
-| top speed of one finger | 913 | mm/s |  | no limit |
+| power cut at 130 mm, empty, brake works: closed after 0.73 s in the full calculation, this model differs by | 0.029 | s | 0.05 | ok |
+| top speed of one finger | 110 | mm/s |  | no limit |
+| power cut at 130 mm, empty, 24 V stay on, only the motor driver is dead: closed after 0.18 s in the full calculation, this model differs by | 0.017 | s | 0.05 | ok |
+| top speed of one finger | 463 | mm/s |  | no limit |
+| power cut at 130 mm, empty, no brake at all, the dead motor does not feed its plug: closed after | 0.14 | s |  | no limit |
+| top speed of one finger | 876 | mm/s |  | no limit |
 
 </details>
 
@@ -415,13 +426,14 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 | mass of the URDF | 1.4e+03 | g | 1399.2 in the table | ok |
 | meshes missing for the ROS paths | 0 |  | 0.0 | ok |
 | biggest mesh file | 288 | kB | 300.0 | ok |
+| all mesh files of this hand, they are in the repository | 1.64e+03 | kB | 2000.0 | ok |
 | at rest, open 70 mm, step 1 ms: finger moves | 4.21e-09 | um | 1.0 | ok |
-| holds a block with 60 N, step 1 ms: finger moves | 1.07e-11 | um | 2.0 | ok |
-| force changes by | 1.52e-11 | N | 0.5 | ok |
+| holds a block with 60 N, step 1 ms: finger moves | 7.11e-12 | um | 2.0 | ok |
+| force changes by | 1.89e-11 | N | 0.5 | ok |
 | at rest, open 70 mm, step 2 ms: finger moves | 1.69e-08 | um | 1.0 | ok |
 | holds a block with 60 N, step 2 ms: finger moves | 3.91e-11 | um | 2.0 | ok |
 | force changes by | 7.95e-12 | N | 0.5 | ok |
-| run time, holding a block, 1 ms step: times faster than real | 91 | x | over 1 | ok |
+| run time, holding a block, 1 ms step: times faster than real | 113 | x | over 1 | ok |
 | pad force on a 50 mm block, 15 N commanded | 15 | N | 15.0 +/- 10 % or 2 N | ok |
 | pad force on a 50 mm block, 30 N commanded | 30 | N | 30.0 +/- 10 % or 2 N | ok |
 | pad force on a 50 mm block, 60 N commanded | 60 | N | 60.0 +/- 10 % or 2 N | ok |
@@ -439,10 +451,62 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 | 1 kg block hangs still at 12 N, simple friction asks for 14.0 N: slides in 1 s | 10.7 | mm | over 2 | ok |
 | power cut with 1 kg at 60 N: force left after 2 s | 33.7 | N | 33.8 from the spring, friction left out | ok |
 | the block moved | 0.0431 | mm | 1.0 | ok |
-| power cut at 140 mm, empty, brake resistor on: closed after | 1.48 | s | 4.0 | ok |
-| top speed of one finger | 66.8 | mm/s |  | no limit |
-| power cut at 140 mm, empty, nothing brakes: closed after | 0.137 | s | 4.0 | ok |
+| power cut at 140 mm, empty, brake works: closed after 1.22 s in the full calculation, this model differs by | 0.029 | s | 0.05 | ok |
+| top speed of one finger | 67.6 | mm/s |  | no limit |
+| power cut at 140 mm, empty, 24 V stay on, only the motor driver is dead: closed after 0.26 s in the full calculation, this model differs by | 0.002 | s | 0.05 | ok |
+| top speed of one finger | 292 | mm/s |  | no limit |
+| power cut at 140 mm, empty, no brake at all, the dead motor does not feed its plug: closed after | 0.14 | s |  | no limit |
 | top speed of one finger | 872 | mm/s |  | no limit |
+
+</details>
+
+<details><summary>All checks of OLGA Iris</summary>
+
+| Check | Value | Unit | Limit | Result |
+|---|---|---|---|---|
+| MuJoCo frames, joints on their curves, 21 openings | 2.97e-08 | mm | 0.02 | ok |
+| same, angle | 2.85e-06 | deg | 0.02 | ok |
+| MuJoCo frames, driven by the motor alone, tips down, springs on | 2.97e-08 | mm | 0.2 | ok |
+| same, angle | 0.000179 | deg | 0.2 | ok |
+| URDF frames, 21 openings | 2.97e-08 | mm | 0.02 | ok |
+| same, angle | 6.32e-06 | deg | 0.02 | ok |
+| URDF joints besides the leading one: with mimic / published by the driver | 3 / 0 |  |  | no limit |
+| mass of the MuJoCo model | 1.5e+03 | g | 1495.0 in the table | ok |
+| mass of the URDF | 1.5e+03 | g | 1495.0 in the table | ok |
+| meshes missing for the ROS paths | 0 |  | 0.0 | ok |
+| biggest mesh file | 287 | kB | 300.0 | ok |
+| all mesh files of this hand, they are in the repository | 1.88e+03 | kB | 2000.0 | ok |
+| at rest, open 76 mm, step 1 ms: finger moves | 8.88e-10 | um | 1.0 | ok |
+| holds a round part with 28 N, step 1 ms: finger moves | 0.00072 | um | 2.0 | ok |
+| force changes by | 0.0177 | N | 0.5 | ok |
+| at rest, open 76 mm, step 2 ms: finger moves | 3.29e-09 | um | 1.0 | ok |
+| holds a round part with 28 N, step 2 ms: finger moves | 0.000747 | um | 2.0 | ok |
+| force changes by | 0.0154 | N | 0.5 | ok |
+| run time, holding a round part, 1 ms step: times faster than real | 86.6 | x | over 1 | ok |
+| pad force on a 50 mm round part, 10 N commanded | 10 | N | 10.0 +/- 10 % or 2 N | ok |
+| pad force on a 50 mm round part, 15 N commanded | 15 | N | 15.0 +/- 10 % or 2 N | ok |
+| pad force on a 50 mm round part, 20 N commanded | 20 | N | 20.0 +/- 10 % or 2 N | ok |
+| pad force on a 50 mm round part, 25 N commanded | 25 | N | 25.0 +/- 10 % or 2 N | ok |
+| largest difference to the command, round parts 10 to 130 mm | 0.00823 | N | 5.0 | ok |
+| largest difference between the three fingers | 0.0312 | N | 5.0 | ok |
+| part seen in the jaws (flag 2) | 16 of 16 |  | all | ok |
+| dry friction could shift the real force by, at 50 mm | 1.86 | N | + or - | no limit |
+| pad force on a 50 mm round part, 45 N commanded, more than the torque limit allows | 27.5 | N | 27.6 +/- 10 % | ok |
+| strongest grip of the model at 50 mm, motor torque 0.925 N m | 27.6 | N |  | no limit |
+| same with 5 % lost between motor and pads | 26.7 | N |  | no limit |
+| 1 kg round part, 28 N on every pad, shaken with 1 g for 6 s: moved | 0.244 | mm | 1.0 | ok |
+| 1 kg round part, 24 N on every pad, shaken with 1 g for 6 s: moved | 0.251 | mm |  | no limit |
+| 1 kg round part, 20 N on every pad, shaken with 1 g for 6 s: moved | 0.262 | mm |  | no limit |
+| grip that simple friction asks for at 1 g up and down (0.35) | 18.7 | N |  | no limit |
+| 1 kg round part hangs still at 8 N, simple friction asks for 9.3 N: slides in 1 s | 2.67e+03 | mm | over 2 | ok |
+| power cut with 1 kg at 28 N: force left after 2 s | 10.3 | N | 10.3 from the spring, friction left out | ok |
+| the round part moved | 0.0907 | mm | 1.0 | ok |
+| power cut at 150 mm, empty, brake works: closed after 1.13 s in the full calculation, this model differs by | 0.021 | s | 0.05 | ok |
+| top speed of one finger | 77.7 | mm/s |  | no limit |
+| power cut at 150 mm, empty, 24 V stay on, only the motor driver is dead: closed after 0.24 s in the full calculation, this model differs by | 0.003 | s | 0.05 | ok |
+| top speed of one finger | 438 | mm/s |  | no limit |
+| power cut at 150 mm, empty, no brake at all, the dead motor does not feed its plug: closed after | 0.14 | s |  | no limit |
+| top speed of one finger | 1.13e+03 | mm/s |  | no limit |
 
 </details>
 
@@ -452,15 +516,15 @@ The model of OLGA Rail passed all checks, so you can plan movements and grip for
 |---|---|
 | **What we loaded or changed** | Mass, stroke, grip force and tool point of the model files |
 | **Settings** | Parts of 10, 50, 100 and 130 mm, four grip forces for each |
-| **Number of runs** | OLGA Link: 31 checks with a limit<br>OLGA Rail: 30 checks with a limit |
-| **State** | OLGA Link: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same<br>OLGA Rail: Final. After the run only comments, names of files and sizes that no part uses were taken out of the part files. Compared line by line on 26 December: every size of the parts is the same |
-| **Result of** | OLGA Link: 2026-12-26, check number of the parts `c4ac09be`<br>OLGA Rail: 2026-12-26, check number of the parts `457e2ebc` |
+| **Number of runs** | OLGA Link: 32 checks with a limit<br>OLGA Rail: 31 checks with a limit<br>OLGA Iris: 32 checks with a limit |
+| **State** | OLGA Link: Final. Made with the parts of today.<br>OLGA Rail: Final. Made with the parts of today.<br>OLGA Iris: Final. Made with the parts of today. |
+| **Result of** | OLGA Link: 2027-01-02, check number of the parts `c4ac09be`<br>OLGA Rail: 2027-01-02, check number of the parts `457e2ebc`<br>OLGA Iris: 2027-01-02, check number of the parts `af865f23` |
 | **Program** | [export_robot.py](../../mechanical/cadkit/export_robot.py) |
-| **Raw data** | [link_tests.csv](../../dev/simulation/robots/results/link_tests.csv), [link_force.csv](../../dev/simulation/robots/results/link_force.csv), [link_frames.csv](../../dev/simulation/robots/results/link_frames.csv), [rail_tests.csv](../../dev/simulation/robots/results/rail_tests.csv), [rail_force.csv](../../dev/simulation/robots/results/rail_force.csv), [rail_frames.csv](../../dev/simulation/robots/results/rail_frames.csv) |
-| **Make it again** | `python mechanical/cadkit/export_robot.py link`<br>`python mechanical/cadkit/export_robot.py rail` |
+| **Raw data** | in [robots/results](../../dev/simulation/robots/results) |
+| **Make it again** | `python mechanical/cadkit/export_robot.py link`<br>`python mechanical/cadkit/export_robot.py rail`<br>`python mechanical/cadkit/export_robot.py iris` |
 
 </details>
 
 More: [the models](../../dev/simulation/robots/README.md).
 
-<!-- text dd89abf50b49 -->
+<!-- text 5e7e3e189fde -->

@@ -238,8 +238,8 @@ def numbers(Ms):
     for q in json.load(open(core.path('dev/simulation/mujoco/results/trial_leaning/summary.json'), encoding='utf8'))['lines']:
         k = f'trial.{q["hand"]}_{q["container"]}_{q["finger_mm"]}_{q["lean"]}'
         L |= {k + '_percent': f'{q["pct"]:.0f}', k + '_moved': q['moved'], k + '_of': q['of'], k + '_runs': q['runs']}
-    for h in ('link', 'rail'):
-        for b in ('shallow', 'deep') + (('tray',) if h == 'rail' else ()):
+    for h in ('link', 'rail', 'iris'):
+        for b in ('shallow', 'deep') + (('tray',) if h != 'link' else ()):
             q = json.load(open(core.path(f'dev/simulation/mujoco/results/{h}/{b}/summary.json'), encoding='utf8'))
             L |= {f'pick.{h}_{b}_moved': q['parts_moved']['good'], f'pick.{h}_{b}_of': q['parts_moved']['of'], f'pick.{h}_{b}_grips_good': q['pick_attempts']['good'], f'pick.{h}_{b}_grips': q['pick_attempts']['of']}
     state = {}
@@ -277,7 +277,7 @@ def state_of(c):
 
 
 ALL = 'The data file has all of them.'
-MOST = {('strength_rail', 1): (8, ALL), ('strength_link', 1): (10, ALL), ('joint_fit', 1): (18, 'All joints: the files in bom/fit.'), ('made_parts', 0): (24, ALL), ('link_spring_and_cam', 0): (10, ALL), ('rail_gear_and_springs', 0): (10, ALL),
+MOST = {('strength_rail', 1): (8, ALL), ('strength_link', 1): (10, ALL), ('strength_iris', 1): (10, ALL), ('joint_fit', 1): (18, 'All joints: the files in bom/fit.'), ('made_parts', 0): (24, ALL), ('link_spring_and_cam', 0): (10, ALL), ('rail_gear_and_springs', 0): (10, ALL),
         ('rail_closed_stop', 0): (24, ALL), ('rail_closed_stop', 1): (10, ALL), ('finger_model_check', 0): (22, 'The failed ones come first. ' + ALL)}
 
 
@@ -301,12 +301,16 @@ def order(c, i, rows):
 
 
 def merged(T):
-    """two tables with the same checks, one for each hand, become one"""
-    if len(T) != 2 or T[0][1] != T[1][1] or not all(core.HAND[h] in t[0] for h, t in zip(('link', 'rail'), T)) or T[0][1][:2] != ['Check', 'Value']:
+    """tables with the same checks, one for each hand, become one"""
+    H = [next((h for h in ('link', 'rail', 'iris') if core.HAND[h] in t[0]), '') for t in T]
+    if len(T) < 2 or len(set(H)) != len(T) or '' in H or any(t[1] != T[0][1] for t in T) or T[0][1][:2] != ['Check', 'Value']:
         return T
-    a, b = ({r[0]: r for r in t[2]} for t in T)
-    rows = [(k, a[k][1] if k in a else '', b[k][1] if k in b else '', *(a.get(k) or b[k])[2:4], ', '.join(dict.fromkeys(str(q[k][4]) for q in (a, b) if k in q))) for k in dict.fromkeys([*a, *b])]
-    return [('All checks of both hands', ['Check', 'OLGA Link', 'OLGA Rail', 'Unit', 'Limit', 'Result'], rows)]
+    Q = [{r[0]: r for r in t[2]} for t in T]
+    rows = []
+    for k in dict.fromkeys(k for q in Q for k in q):
+        have = [q[k] for q in Q if k in q]
+        rows.append((k, *(q[k][1] if k in q else '' for q in Q), *have[0][2:4], ', '.join(dict.fromkeys(str(r[4]) for r in have))))
+    return [('All checks of the hands', ['Check', *(core.HAND[h] for h in H), 'Unit', 'Limit', 'Result'], rows)]
 
 
 def first(alt):
@@ -454,28 +458,33 @@ def bench():
     t = t[t.index('## All tests, in this order'):]
     rows = [[re.sub(r'\*\*', '', x.strip()) for x in q.strip('|').split('|')] for q in t.split('\n') if re.match(r'\| \**T\d\d', q)]
     rows.sort(key=lambda r: r[0])
-    put('fig/data_tab_tests.tex', table('The bench tests T01 to T24. The times are guesses', ['Test', 'What', 'Time'], [r[:3] for r in rows], 'tab:tests', r'\stateplanned'))
+    put('fig/data_tab_tests.tex', table(f'The bench tests {rows[0][0]} to {rows[-1][0]}. The times are guesses', ['Test', 'What', 'Time'], [r[:3] for r in rows], 'tab:tests', r'\stateplanned'))
 
     def cell(q):
         if q.get('value') is None:
-            return 'not known'
+            return 'not measured' if q.get('source') == 'not measured with this hand' else 'not known'
         return f'{q["value"]:g}' + (f' \u00b1 {q["accept"]:g}' if q.get('accept') is not None else '')
 
     def stop(q, w):
         s = q.get('stop')
         return '' if s is None else f'outside {s[0]:g} to {s[1]:g}' if isinstance(s, list) else f'{w} {s:g}'
     unit = lambda u: {'C': '\u00b0C'}.get(u, u)
-    rows = []
+    hands, rows = ('link', 'rail', 'iris'), []
     for v in sorted(E['values'].values(), key=lambda v: v['test']):
-        a, b = stop(v['link'], v.get('stop_if', '')), stop(v['rail'], v.get('stop_if', ''))
-        rows.append((v['test'], v['text'], unit(v['unit']), cell(v['link']), cell(v['rail']), a if a == b else f'Link {a}, Rail {b}', KIND.get(v['link'].get('kind'), v['link'].get('kind') or '')))
-    put('fig/data_tab_expected.tex', table('Expected values of the bench tests, with the distance that still counts as the same, and the limit where the test stops', ['Test', 'What is measured', 'Unit', 'OLGA Link', 'OLGA Rail', 'Stop', 'Value is'], rows, 'tab:expected', r'\stateplanned'))
+        have = {h: v[h] for h in hands if isinstance(v.get(h), dict)}
+        by = {}                                                        # the limits at which the test stops, hands with the same one together
+        for h, q in have.items():
+            by.setdefault(stop(q, v.get('stop_if', '')), []).append(core.HAND[h].replace('OLGA ', ''))
+        say_ = next(iter(by), '') if len(by) < 2 else ', '.join(f'{" and ".join(H)} {s or "no limit"}' for s, H in by.items())
+        kind = next((q.get('kind') for q in have.values() if q.get('kind')), '')
+        rows.append((v['test'], v['text'], unit(v['unit']), *(cell(have[h]) if h in have else '' for h in hands), say_, KIND.get(kind, kind)))
+    put('fig/data_tab_expected.tex', table('Expected values of the bench tests, with the distance that still counts as the same, and the limit where the test stops', ['Test', 'What is measured', 'Unit', *(core.HAND[h] for h in hands), 'Stop', 'Value is'], rows, 'tab:expected', r'\stateplanned'))
     rows = []
     for k, q in E['checks'].items():
         for x in q:
             lo, hi = x['low'], x['high']
             want = 'yes' if x['unit'] == '1 = yes' else f'{lo:g}' if lo == hi and lo is not None else f'{lo:g} to {hi:g}' if None not in (lo, hi) else f'at least {lo:g}' if lo is not None else f'at most {hi:g}' if hi is not None else 'write it down'
-            rows.append((k, x['item'], want, '' if x['unit'] == '1 = yes' else unit(x['unit']), core.HAND[x.get('only', '')].replace('OLGA ', '') or 'both'))
+            rows.append((k, x['item'], want, '' if x['unit'] == '1 = yes' else unit(x['unit']), ', '.join(core.HAND[h].replace('OLGA ', '') for h in hands if h in x.get('only', hands) and h not in x.get('not_for', ())) if x.get('only') or x.get('not_for') else 'all'))
     put('fig/data_tab_checks.tex', table('Checks with a fixed good range: before the build, motor alone, board and first run', ['Test', 'Check', 'Good', 'Unit', 'Hand'], rows, 'tab:checks', r'\stateplanned'))
 
 
@@ -484,7 +493,7 @@ CHAR = dict(flatness='flatness', perpendicularity='perpendicularity', parallelis
 
 def gdt():
     rows, base = [], []
-    for h in ('link', 'rail'):
+    for h in ('link', 'rail', 'iris'):
         s = importlib.util.spec_from_file_location(f'gdt_{h}', core.path(f'mechanical/{h}/gdt_metal.py'))
         m = importlib.util.module_from_spec(s)
         s.loader.exec_module(m)
@@ -508,13 +517,13 @@ def gdt():
 def key_numbers():
     N = json.load(open(os.path.join(HERE, 'numbers.json'), encoding='utf8'))
     f = lambda k: shown(N[k]['value'], N[k]['digits']) if k in N else ''
-    ROW = [('Opening', '0 to {opening_mm} mm'), ('Grip on each finger, without a time limit', '{grip_always_low_N} to {grip_always_high_N} N'), ('Short grip on each finger', '{grip_short_low_N} to {grip_short_high_N} N'), ('Widest part that the motor grips', '{grip_wide_mm} mm'),
+    ROW = [('Opening', '0 to {opening_mm} mm'), ('Grip on each finger that may last for hours', '{hours_low_N} to {hours_high_N} N'), ('Short grip on each finger', '{grip_short_low_N} to {grip_short_high_N} N'), ('Widest part that the motor grips', '{grip_wide_mm} mm'),
            ('Springs alone, closed and open', '{springs_closed_N} and {springs_open_N} N'), ('Mass with motor, board and fingers', '{mass_kg} kg'), ('Width closed, at 60 mm, open', '{width_closed_mm}, {width_60_mm}, {width_open_mm} mm'),
            ('Flange to fingertip, closed and open', '{tip_closed_mm} and {tip_open_mm} mm'), ('Turn of the motor, closed to open', '{motor_turn_deg}\u00b0'), ('Play at a fingertip while the springs press', '{play_mm} to {play_high_mm} mm'), ('Play without the springs', '{play_no_springs_mm} mm'),
            ('Full stroke, open and close', '{open_time_s} and {close_time_s} s'), ('Closing after a power cut, with the brake', '{shut_time_s} s'), ('Printed, metal and bought pieces', '{printed_pieces}, {metal_pieces}, {bought_pieces}'), ('Print time and PET-CF', '{print_h} h, {print_petcf_g} g'),
            ('Parts, everything bought', 'C${cost_all_cad}'), ('Parts, with motor, XIAO and filament at hand', 'C${cost_owner_cad}')]
     fill = lambda t, h: re.sub(r'\{(\w+)\}', lambda m: f(f'{h}.{m[1]}'), t)
-    put('fig/data_tab_key.tex', table('Main numbers of the two hands', ['', 'OLGA Link', 'OLGA Rail'], [(n, fill(t, 'link'), fill(t, 'rail')) for n, t in ROW], 'tab:key', 'All calculated.'))
+    put('fig/data_tab_key.tex', table('Main numbers of the three hands', ['', 'OLGA Link', 'OLGA Rail', 'OLGA Iris'], [(n, *(fill(t, h) for h in ('link', 'rail', 'iris'))) for n, t in ROW], 'tab:key', 'All calculated.'))
 
 
 # ================================================================ PDF

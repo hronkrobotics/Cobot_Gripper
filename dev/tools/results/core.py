@@ -22,7 +22,9 @@ OUT = os.path.join(ROOT, 'docs', 'results')
 IMG = os.path.join(OUT, 'img')
 LEDGER = os.path.join(HERE, 'made_with.json')
 RECORDS = os.path.join(OUT, 'records.json')                            # the same facts for the website
-HAND = {'link': 'OLGA Link', 'rail': 'OLGA Rail', '': ''}
+HAND = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'iris': 'OLGA Iris', '': ''}
+IRIS = {'light': '#842375', 'dark': '#a840a2'}                         # the color of OLGA Iris, purple: T.iris and T.hand['iris'] in every chart. The colors of the other two stand in style.py.
+#   Checked against orange and blue on both cards: for normal sight, for red, green and blue blindness, and in gray. No green: green already means "both hands" in the charts of the fingers
 FINAL, OLDER, TODO = 'final', 'older parts', 'not run yet'
 EARLIER, TRIAL = 'earlier parts and program', 'short trial'            # picking runs before the last change of the hands and of the picking program, and small samples
 SHOW = (FINAL, OLDER, EARLIER, TRIAL)                                  # these have data to show. All but FINAL carry a clear mark
@@ -38,14 +40,16 @@ SHARED = ['mechanical/common/olga_shared*.py', 'mechanical/common/fingers.py', '
 SETS = {                                                               # what a result can depend on. A campaign names the sets
     'link': ['mechanical/link/par*.py'] + SHARED,
     'rail': ['mechanical/rail/par*.py'] + SHARED,
+    'iris': ['mechanical/iris/par*.py'] + SHARED,
     'fingers': ['mechanical/common/fingers.py', 'mechanical/common/core_dims.py'],
     'motion_link': ['mechanical/link/motion.json'],
     'motion_rail': ['mechanical/rail/motion.json'],
+    'motion_iris': ['mechanical/iris/motion.json'],
     'firmware': ['software/firmware_ak/lib/**/*.h', 'software/firmware_ak/lib/**/*.cpp'],
     'board': ['electrical/olga_board/design/board.py'],
     'scene': ['dev/simulation/mujoco/config/scene.json', 'dev/simulation/mujoco/config/parts.json', 'dev/simulation/mujoco/config/tray.json'],
 }
-SET_NAME = dict(link='parts of OLGA Link', rail='parts of OLGA Rail', fingers='fingers', motion_link='motion.json of OLGA Link', motion_rail='motion.json of OLGA Rail', firmware='firmware', board='board', scene='bin and parts of the scene')
+SET_NAME = dict(link='parts of OLGA Link', rail='parts of OLGA Rail', iris='parts of OLGA Iris', fingers='fingers', motion_link='motion.json of OLGA Link', motion_rail='motion.json of OLGA Rail', motion_iris='motion.json of OLGA Iris', firmware='firmware', board='board', scene='bin and parts of the scene')
 
 
 # ================================================================ files
@@ -93,8 +97,15 @@ def sha(t):
     return hashlib.sha256(t.encode('utf8')).hexdigest()[:12]
 
 
+def numbers_only(d):
+    """without the keys that end in "why" or "note": they hold sentences"""
+    return {k: numbers_only(v) for k, v in d.items() if not k.endswith(('why', 'note'))} if isinstance(d, dict) else d
+
+
 def code(rel):
-    """what counts in a part file: no comments, no texts of functions, no notes for the drawings"""
+    """what counts in a part file: no comments, no texts of functions, no notes for the drawings. In a motion.json the sentences that explain a number do not count"""
+    if os.path.basename(rel) == 'motion.json':
+        return json.dumps(numbers_only(json.loads(text(rel))), sort_keys=True)
     if not rel.endswith('.py'):
         return text(rel)
     tree = ast.parse(text(rel))
@@ -137,6 +148,14 @@ class State:
     date: str = ''
 
 
+def with_iris(draw):
+    """gives every chart the color of the third hand, no matter which program makes the Theme"""
+    def go(T):
+        T.iris = T.hand['iris'] = IRIS[T.mode]
+        return draw(T)
+    return go
+
+
 @dataclass
 class Chart:
     """name = file name without ending. alt = the result in words, for people who cannot see the chart. draw(T) gives a figure, T is a style.Theme"""
@@ -144,13 +163,16 @@ class Chart:
     alt: str
     draw: Callable
 
+    def __post_init__(self):
+        self.draw = self.draw and with_iris(self.draw)
+
 
 @dataclass
 class Campaign:
     """One test campaign. Texts can be a string or a function f(c). A function is only called when there is data to show."""
     key: str                                   # file name of the record, never change it later
     question: str                              # the ONE question, also the heading
-    data: dict                                 # {hand: [files]}, hand is 'link', 'rail' or '' for both or neither
+    data: dict                                 # {hand: [files]}, hand is 'link', 'rail', 'iris' or '' for all or none of them
     loaded: object                             # what was loaded or varied
     program: str                               # program, with a link that starts at the main folder of the repository
     command: object                            # makes the data again. A list when it takes more than one command: ['python a.py x', 'python a.py y']
@@ -227,10 +249,10 @@ class Campaign:
         return next((self.states[h].word for h in self.hands() if self.states[h].word != FINAL), '')
 
     def tag(self):
-        """words over the title of a chart. Names the hand when only one of two is old"""
+        """words over the title of a chart. Names the hands when not all of them are old"""
         w = self.mark()
         q = [h for h in self.hands() if self.states[h].word == w]
-        return (f'{HAND[q[0]]}: '.upper() if len(q) == 1 and len(self.hands()) > 1 else '') + TAG[w] if w else ''
+        return (f'{" and ".join(HAND[h] for h in q)}: '.upper() if len(q) < len(self.hands()) else '') + TAG[w] if w else ''
 
     def get(self, h='', i=0):
         """file number i of this hand. Refuses old data, so no page can show it by accident"""
@@ -431,7 +453,7 @@ def facts(name, M):
     return dict(title=M.TITLE, records=out)
 
 
-INTRO = """Every calculation and every simulation of the two hands has a record here. A record begins with the answer for a builder and a chart. Then it says how far to trust it. The settings, the raw data and the command are folded in below. OLGA Link is always orange, OLGA Rail always blue."""
+INTRO = """Every calculation and every simulation of the three hands has a record here. A record begins with the answer for a builder and a chart. Then it says how far to trust it. The settings, the raw data and the command are folded in below. OLGA Link is always orange, OLGA Rail always blue, OLGA Iris always purple."""
 
 WORDS = """## Words
 
@@ -451,21 +473,24 @@ WORDS = """## Words
 | finite elements | the computer cuts a part into small blocks and calculates how they bend |
 | random hands | the computer builds a hand many times, each time with other small errors in its parts |"""
 
-KEY_CHARTS = ('strength_rail_daily', 'grip_over_opening_link', 'grip_over_opening_rail', 'play', 'picking_moved', 'picking_lean')      # shown at the top of the overview, as long as their records have a result
+KEY_CHARTS = ('round_marks', 'round_centre', 'strength_rail_daily', 'three_hands_hours', 'three_hands_80', 'thin_tube', 'play', 'picking_moved', 'picking_lean')      # shown at the top of the overview, as long as their records have a result
 
 
 def overview(F):
     every = [r for g in F.values() for r in g['records']]
     n = [r['state'] for r in every]
+    todo = n.count(TODO_WORDS)
     img = {q['light'].split('/')[-1].removesuffix('_light.svg'): (q, g, r) for g, d in F.items() for r in d['records'] for q in r['charts']}
     L = ['<!-- written by python dev/tools/results.py, do not edit by hand -->', '# Results: what we calculated, and what came out', '', STATUS, '', '[Front page](../../README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)', '', INTRO, '',
-         f'**{len(n)} records: {n.count(FINAL)} final, {len(n) - n.count(FINAL)} with older parts, earlier parts or a short trial.** The state is beside every answer. What was never run is one short list on the page about [picking](picking.md#not-run-yet).', '', 'All data and tests in one document, with every table: [data book, PDF](../report/OLGA_data_book.pdf).', '']
+         f'**{len(n)} records: {n.count(FINAL)} final, {len(n) - n.count(FINAL) - todo} with older parts, earlier parts or a short trial{f', {todo} not run yet' if todo else ''}.** The state is beside every answer. What was never run is one short list on the page about [picking](picking.md#not-run-yet).', '', 'All data and tests in one document, with every table: [data book, PDF](../report/OLGA_data_book.pdf).', '']
     if any(k in img for k in KEY_CHARTS):
         L += ['## The most important charts', '']
+        last = None
         for k in KEY_CHARTS:
             if k in img:
                 q, g, r = img[k]
-                L += [f'[{r["question"]}]({g}.md#{r["anchor"]})', '', picture(Chart(k, q['alt'], None)), '']
+                L += ([] if r is last else [f'[{r["question"]}]({g}.md#{r["anchor"]})', '']) + [picture(Chart(k, q['alt'], None)), '']
+                last = r
     for g, d in F.items():
         there = sorted((r for r in d['records'] if r['charts'] or r['answer'] != TODO_WORDS), key=lambda r: (r['older'], r['state'] != FINAL))
         open_ = [r for r in d['records'] if r not in there]
