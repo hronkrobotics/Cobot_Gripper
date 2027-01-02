@@ -1,7 +1,7 @@
 <!-- made by make_bom.py, do not edit -->
 # Parts for OLGA Rail
 
-Everything for one OLGA Rail. **Designed, not built.** You can order the bought parts and print now.
+Everything for one OLGA Rail. **CAD and design complete, initial prototyping underway.** You can order the bought parts and print now.
 
 [OLGA Link](OLGA_LINK.md) · [Board](BOARD.md) · [Tools](TOOLS.md) · [Details](details.md)
 

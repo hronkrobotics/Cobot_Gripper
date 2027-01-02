@@ -2,7 +2,7 @@ Study from December 2026. The final design differs, see [decisions](../decisions
 
 # Arm geometry: which parallelogram
 
-Calculated for rigid parts, nothing measured, not built. Maths: [`scripts/geometry.py`](scripts/geometry.py), it agrees with `mechanical/design/arm_study/arms.py` within 0.4 %.
+Calculated for rigid parts. Maths: [`scripts/geometry.py`](scripts/geometry.py), it agrees with `mechanical/design/arm_study/arms.py` within 0.4 %.
 
 **What is different in OLGA Link now.** This study is for arms that a crosshead moves up and down with levers and bars. The final hand has a cam disc, so the crosshead, its rail, the nut and the bars are gone, and each arm has its own short lever with a roller. The final sizes are in `mechanical/link/params.py`. What stayed: two arms of equal length per finger, and the lessons in "What drives the result". The final fingertip is at <!--=link.tip_closed_mm-->230.8<!--/--> mm closed and falls to <!--=link.tip_open_mm-->211.1<!--/--> mm when the hand opens, so the rise and fall is larger than here. The hand is <!--=link.width_closed_mm-->119<!--/--> mm wide closed.
 

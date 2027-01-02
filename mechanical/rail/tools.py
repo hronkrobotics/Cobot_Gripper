@@ -1,4 +1,4 @@
-"""Printed bench tools for OLGA Rail. They are NOT parts of the hand. Designed, not built. All PET-CF, own frames, bed at the bottom.
+"""Printed bench tools for OLGA Rail. They are NOT parts of the hand. All PET-CF, own frames, bed at the bottom.
 Print plates: python ../cadkit/printing.py <this folder>/bench        (bench/table.py lists them)
 
     Rack Gauge         packing of 2.95 under the far end of the jaw while the rack is screwed on. The print comes out 3.0: rub it on sandpaper until a caliper says 2.95

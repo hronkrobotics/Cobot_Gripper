@@ -1,5 +1,5 @@
 <mujoco model="link">
-  <!-- Design: Haroon Khalid. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
+  <!-- Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
        link. Metres, kilograms, rad. Origin at the middle of the robot flange, +Z to the fingertips, X opens. All joints are 0 at opening 0 mm.
        The actuator holds an angle; its forcerange is the torque limit and so the grip force, see gripper_sim.py and the README one folder up. -->
   <compiler angle="radian" meshdir="meshes" autolimits="true"/>

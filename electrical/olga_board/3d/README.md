@@ -3,7 +3,7 @@
 The finished board, **revision B**, with everything on it, for the gripper CAD and the web page.
 The places come from `../design/board.py`, the shapes from the makers' drawings and models. The method and half of the shapes come from the stepper board, [`../../stepper_board/3d`](../../stepper_board/3d).
 
-**Designed, not built.** All numbers on this page are calculated from the model or come from datasheets, unless it says estimated.
+All numbers on this page are calculated from the model or come from datasheets, unless it says estimated.
 
 ![Board seen from the front right](img/front_right.jpg)
 

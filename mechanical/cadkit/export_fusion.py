@@ -28,7 +28,7 @@ def parts(folder, names=None, mesh=True):
             continue
         c = f.comp_named(n)
         if c is None:
-            raise RuntimeError('not built: ' + n)
+            raise RuntimeError('no body: ' + n)
         q = os.path.join(folder, 'step', _name(n) + '.step')
         if not em.execute(em.createSTEPExportOptions(q, c)):
             raise RuntimeError('STEP export failed: ' + n)

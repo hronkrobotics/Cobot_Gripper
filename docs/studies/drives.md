@@ -2,7 +2,7 @@ Study from December 2026. The final design differs, see [decisions](../decisions
 
 # Which drive for which hand
 
-Nothing is built. Every number here is calculated, or taken from a page of the maker. Prices are in US$ from December 2026, before shipping and tax, and machining prices are guesses.
+Every number here is calculated, or taken from a page of the maker. Prices are in US$ from December 2026, before shipping and tax, and machining prices are guesses.
 
 **In short:** 25 drives (13 for rails, 12 for arms) were compared for two kinds of hand. For jaws on rails, one gear between two racks won, and it is in the final OLGA Rail. For swinging arms, a rack with long levers won. It was dropped later, when everything had to fit into one body, and a cam disc took its place in OLGA Link. The motor stayed the same in both: CubeMars AK45-10.
 
@@ -95,6 +95,6 @@ The AK45-10 won. If you start from nothing it costs about US$190 more. For that 
 |---|---|
 | Machining prices are guesses, by up to a factor of two | still true, no shop has given a quote |
 | When the power fails, the springs close an open hand fast | the board brakes the motor with a transistor instead of the relay and resistor planned here. Simulated, not tested |
-| Preloaded pivots were never built | the final arms use bonded bearings without a preload. Also not built yet |
+| Preloaded pivots were only calculated | the final arms use bonded bearings without a preload |
 | The current limit of the tool plug of the CR3 is not published | still not known, start with a low limit |
 | How the motor behaves when its data cable breaks | still a bench test, see the [test plan](../../dev/tests/README.md) |

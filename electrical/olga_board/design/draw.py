@@ -152,7 +152,7 @@ def schematic(sch, folder):
     xs = [p[0] for v in lines.values() for l_ in v for p in l_]
     ys = [p[1] for v in lines.values() for l_ in v for p in l_]
     x0, x1, y0, y1 = min(xs) - 3, max(xs) + 3, min(ys) - 3, max(ys) + 3
-    title = "%s, rev %s, %s. Designed, not built." % (B.TITLE, B.REV, B.DATE)
+    title = "%s, rev %s, %s." % (B.TITLE, B.REV, B.DATE)
     fig = plt.figure(figsize=((x1 - x0) / 25.4, (y1 - y0) / 25.4), facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(x0, x1)
@@ -215,7 +215,7 @@ def bare_board(gerbers, folder):
         _poly(ax, cu.intersection(opening), facecolor="#d9d9d2", edgecolor="none")
         _poly(ax, silk, facecolor="white", edgecolor="none")
         _poly(ax, holes, facecolor="white", edgecolor="#777777", lw=0.05 * k)
-        ax.text(L / 2, H + 1.2, ("Component side" if side == "top" else "Solder side, mirrored as seen from below") + ". Drawn from the Gerber files. Designed, not built.",
+        ax.text(L / 2, H + 1.2, ("Component side" if side == "top" else "Solder side, mirrored as seen from below") + ". Drawn from the Gerber files.",
                 ha="center", va="bottom", fontsize=1.45 * k, color="#222222")
         fig.savefig(os.path.join(folder, name))
         plt.close(fig)

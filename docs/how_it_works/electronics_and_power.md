@@ -2,7 +2,7 @@
 
 One small board sits in the foot of both hands. It takes 24 V and commands from the robot plug, drives the motor, and brakes the fingers when the power goes away.
 
-> **Status: designed, not built, not tested. Every number on this page is calculated or taken from a datasheet.**
+> **Status: CAD and design complete, initial prototyping underway. Every number on this page is calculated or taken from a datasheet.**
 
 | | |
 |---|---|

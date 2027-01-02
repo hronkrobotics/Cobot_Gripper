@@ -1,6 +1,6 @@
 # Body and foot
 
-> **Status: designed, not built, not tested.** Every stress and temperature on this page is calculated.
+> **Status: CAD and design complete, initial prototyping underway.** Every stress and temperature on this page is calculated.
 
 The printed body is the frame of the hand. There is no metal frame inside. Two printed halves hold the motor, the bearings or rails, and the board. The foot at the bottom sits on a metal plate that stays on the robot.
 

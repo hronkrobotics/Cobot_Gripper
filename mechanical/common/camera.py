@@ -1,4 +1,4 @@
-"""Heads of the camera mount: the parts that hold a camera on the tilt axis. Designed, not built. Text version: CAMERA.md
+"""Heads of the camera mount: the parts that hold a camera on the tilt axis. Text version: CAMERA.md
 The bracket, the slide and the table of the mount are in olga_camera.py.
 
 heads    uvc_holder      DFRobot FIT0892 and other 38 x 38 or 32 x 32 mm USB camera boards with holes on 28 x 28 mm

@@ -2,7 +2,7 @@
 
 MuJoCo and URDF models of the rail gripper and the link gripper, made from the same tables as the CAD (`mechanical/<gripper>/table.py`).
 
-The grippers are designed, not built. Every number here is calculated or simulated until somebody has measured it.
+CAD and design complete, initial prototyping underway. Every number here is calculated or simulated.
 
 Design: Haroon Khalid
 

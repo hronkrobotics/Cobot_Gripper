@@ -1,4 +1,4 @@
-"""The two printed housings of OLGA Iris and its rubber stop. World frame, heights as in the finished hand. Designed, not built.
+"""The two printed housings of OLGA Iris and its rubber stop. World frame, heights as in the finished hand.
 
     Body        PET-CF, its flat top (z = 78.0) on the bed: foot, board, cable, three pockets for springs and lower bearings. The motor unit goes in from below
     Crown       PET-CF, its flat top (z = 100.7) on the bed: three upper bearings, the stops, the name

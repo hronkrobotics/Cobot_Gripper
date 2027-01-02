@@ -2,7 +2,7 @@ Study from December 2026. The final design differs, see [decisions](../decisions
 
 # Pivots and links of the arms
 
-Designed, not built. Every figure is a calculation unless a page is linked. Machining prices are estimates, no quote was made. "Recipe" means a full parts list for one way to build the arms.
+Every figure is a calculation unless a page is linked. Machining prices are estimates, no quote was made. "Recipe" means a full parts list for one way to build the arms.
 Numbers: `python docs/studies/scripts/pivots_calc.py`. Geometry used: the first design (84 mm arms, pin distance 23, lever 25, bar 20), see [geometry](geometry.md).
 
 **What is different in OLGA Link now**

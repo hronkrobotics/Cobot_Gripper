@@ -2,7 +2,7 @@
 
 The numbers and the rarer dangers behind [SAFETY.md](../SAFETY.md), for the person who builds the hand or puts it on a robot. Read the short page first.
 
-> **Status: designed, not built, not tested.** All forces, speeds and times here are calculated. OLGA is not a safety device.
+> **Status: CAD and design complete, initial prototyping underway.** All forces, speeds and times here are calculated. OLGA is not a safety device.
 
 ## What can hurt you
 

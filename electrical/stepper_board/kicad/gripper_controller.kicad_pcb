@@ -11,7 +11,7 @@
 		(title "Two-finger gripper controller")
 		(date "2026-12-25")
 		(rev "A")
-		(comment 1 "Designed, not built. Written by electrical/stepper_board/design/make.py from board.py")
+		(comment 1 "Written by electrical/stepper_board/design/make.py from board.py")
 	)
 	(layers
 		(0 "F.Cu" signal)

@@ -1,4 +1,4 @@
-"""Printed bench tools for OLGA Link. They are NOT parts of the hand. Designed, not built. All PET-CF, own frames, bed at the bottom.
+"""Printed bench tools for OLGA Link. They are NOT parts of the hand. All PET-CF, own frames, bed at the bottom.
 Print plates: python ../cadkit/printing.py <this folder>/bench        (bench/table.py lists them)
 
     Cam Trial      the cam as a print, groove 13.3 instead of 13.1. Only without springs and with 0.3 N m at most. Printed with supports under the disc

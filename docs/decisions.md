@@ -1,6 +1,6 @@
 # Why OLGA is made the way it is
 
-> **Status: designed, not built, not tested.** Every number on this page is calculated or comes from a maker page. "In the study" marks a number from an early comparison. It was good enough to choose with, but it is not the final design.
+> **Status: CAD and design complete, initial prototyping underway.** Every number on this page is calculated or comes from a maker page. "In the study" marks a number from an early comparison. It was good enough to choose with, but it is not the final design.
 
 This page is for you if you look at OLGA and ask "why not simply...". Each section gives the question, the numbers that decided, the price we pay, and what would change our mind.
 

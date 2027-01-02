@@ -43,7 +43,7 @@ def build():
             dict(arc=dict(start=[0, s.zc], through=[s.scoop, r3((s.zc + s.ze) / 2)], end=[0, s.ze], centre=[r3(s.arc[0]), r3(s.arc[1])], radius=r3(s.R))),
             dict(line=[[0, s.ze], [0, s.L]])] if s.R else [dict(line=[[0, 0], [0, s.L]])]
     g = dict(
-        units='mm', status='designed, not built. Stiffness and stress values are simulated',
+        units='mm', status='Stiffness and stress values are simulated',
         frame='x = distance behind the pad plane, z = height above the seat, y = width, 0 at the finger centre line',
         same_part_left_and_right='yes. The left finger is the right one turned 180 deg about z',
         pre_touch='gripper position 0 for both types: soft front face and hard pad face lie on x = 0. The soft fingers meet on the '

@@ -1,6 +1,6 @@
 """GD&T of the printed parts of OLGA Link (ASME Y14.5-2018), for the inspection sheets. link/table.py and link/bench/table.py put it into DRAW.
     python cadkit/drawing.py link inspect          python cadkit/drawing.py link/bench "Arm Jig" out=<folder of link/drawings>
-Fields: cadkit/DRAWINGS.md. Coordinates: axes of the part script. Values are checked against tolerances/process.json. Nothing is built or measured yet.
+Fields: cadkit/DRAWINGS.md. Coordinates: axes of the part script. Values are checked against tolerances/process.json. Nothing is measured yet.
 Printed parts that both hands use (fingers, pad, ring, flap, grommet) are not here."""
 P, Q, T, R = 'profile', 'perpendicularity', 'position', 'circular_runout'
 

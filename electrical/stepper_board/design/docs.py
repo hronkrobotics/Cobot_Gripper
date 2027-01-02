@@ -146,7 +146,7 @@ def fill(path, blocks):
 
 ORDER = """# How to order this board at JLCPCB
 
-Designed, not built. Prices are in USD and were read on 2026-12-25 without signing in. They can change, and tax and duty are not shown.
+Prices are in USD and were read on 2026-12-25 without signing in. They can change, and tax and duty are not shown.
 
 ## Steps
 

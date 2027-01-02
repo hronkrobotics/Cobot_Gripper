@@ -1,6 +1,6 @@
 # Build OLGA Rail
 
-**Designed, not built yet: you would be the first.** All forces and times are calculated or guessed.
+**This is the guide for the first prototype.** All forces and times are calculated or estimated, so test every step, and [tell us](https://github.com/hronkrobotics/Cobot_Gripper/issues) where a step does not fit.
 
 ![OLGA Rail, the parallel gripper: a black printed body with two fingers that slide on steel rails, half open](../../docs/img/rail_hero.jpg)
 

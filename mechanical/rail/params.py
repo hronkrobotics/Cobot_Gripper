@@ -1,7 +1,7 @@
 """OLGA Rail: every number of the layout that both halves need. Outline and shell-only sizes: params_body.py.
 World frame, CLOSED gripper, mm: robot flange face z = 0, +Z to the fingertips, X opening, +Y front (camera), -Y rear (robot cable).
 The gripper is its own twin. Everything here is the front half (y > 0) with the RIGHT jaw; the rear half with the left jaw is the same thing turned half a turn about Z.
-Designed, not built."""
+"""
 import math
 
 STROKE, OVER = 140.0, 0.5               # work range of the opening; reserve at both ends (soft pads, rubber)

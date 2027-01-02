@@ -407,7 +407,7 @@ def made_from(c):
 
 STAMP = re.compile(r'<!-- made from (.*?) -->')
 BODY = re.compile(r'<!-- text (\w+) -->\n?$')
-STATUS = '> **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.'
+STATUS = '> **Status: CAD and design complete, initial prototyping underway.** Everything here is calculated or simulated. Measurements on a real hand come next.'
 
 
 def page(name, M, draw):

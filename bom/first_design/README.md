@@ -1,6 +1,6 @@
 # Bill of materials
 
-**Designed, not built.** This list is for one gripper. Every price, pack size and stock text was read on the product page on 25 December 2026, with delivery to Canada. C$ is Canadian dollars, US$ is US dollars.
+**Kept to read, replaced by [OLGA](../README.md).** This list is for one gripper of the first design. Every price, pack size and stock text was read on the product page on 25 December 2026, with delivery to Canada. C$ is Canadian dollars, US$ is US dollars.
 
 `bom.json` has every part with both suppliers for use in scripts. `bom.csv` is the same list for a spreadsheet.
 
@@ -285,7 +285,7 @@ Prices seen on shop pages on 25 December 2026, without tax and delivery.
 
 | Gripper | Stroke | Force | Price seen | In C$ | Delivery seen |
 |---|---|---|---|---|---|
-| **This design** | 140 mm | about 35 N (calculated) | C$304.37 for parts | C$304.37 | not built yet |
+| **This design** | 140 mm | about 35 N (calculated) | C$304.37 for parts | C$304.37 | replaced by OLGA |
 | Two fingers, 140 mm | 140 mm | 10 to 125 N | US$5,995.00 | C$8,596.23 | backorder |
 | Two fingers, 160 mm | 160 mm | 25 to 120 N | C$9,895.60 | C$9,895.60 | ships in 18 days |
 | Two fingers, 145 mm | 145 mm | not stated on the shop page | C$4,600.00 | C$4,600.00 | special order, 2 to 6 weeks |

@@ -2,7 +2,7 @@
 
 You do not need this page to order. The lists are here: [OLGA Link](OLGA_LINK.md) · [OLGA Rail](OLGA_RAIL.md) · [Board](BOARD.md) · [Tools](TOOLS.md).
 
-**Designed, not built.** Prices are in Canadian dollars, for delivery to Canada. The numbers in brackets, like CU04, are the line numbers in the spreadsheet files and in the build guides.
+**CAD and design complete, initial prototyping underway.** Prices come from shop pages and are in Canadian dollars, for delivery to Canada. The numbers in brackets, like CU04, are the line numbers in the spreadsheet files and in the build guides.
 
 [Before you order](#check-these-before-you-order) · [What to pick](#what-to-pick-on-the-page) · [Where the money goes](#where-the-money-goes) · [Cheapest way](#the-cheapest-way) · [Options](#options) · [Tools and tests](#more-tools) · [Notes on single parts](#notes-on-single-parts) · [Left over](#what-is-left-over) · [Bought grippers](#compared-with-bought-grippers) · [How sure is this](#how-sure-is-this) · [Files](#files)
 

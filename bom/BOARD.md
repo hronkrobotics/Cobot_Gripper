@@ -1,7 +1,7 @@
 <!-- made by make_bom.py, do not edit -->
 # Parts for the board
 
-Everything for one controller board. OLGA Link and OLGA Rail use the same one, and it is already counted in both lists. **Designed, not built.**
+Everything for one controller board. OLGA Link and OLGA Rail use the same one, and it is already counted in both lists. **CAD and design complete, initial prototyping underway.**
 
 [OLGA Link](OLGA_LINK.md) · [OLGA Rail](OLGA_RAIL.md) · [Tools](TOOLS.md) · [Details](details.md)
 

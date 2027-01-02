@@ -122,7 +122,7 @@ def cell(step):
         T = np.concatenate(g)
         tot += len(T)
         write_stl(d / f'{k}.stl', T.reshape(-1, 3), np.arange(3 * len(T)).reshape(-1, 3))
-    (d / 'README.txt').write_text('Meshes of the rolling robot cell (designed, not built yet), made from its STEP file by make_assets.py.\n'
+    (d / 'README.txt').write_text('Meshes of the rolling robot cell (from its CAD), made from its STEP file by make_assets.py.\n'
                                   'Millimetres, cell frame. One file per material. The arm and gripper in the STEP file are left out.\n', encoding='utf-8')
     print(f'cell: {used} parts, {tot} triangles, {len(groups)} materials')
 

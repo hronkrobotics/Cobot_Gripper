@@ -2,7 +2,7 @@
 
 **[Build a hand](#build-a-hand)** · **[My hand is built, connect it](#my-hand-is-built-connect-it)**
 
-> **Status: designed, not built, not tested.** Nobody has built a hand yet, so you would be the first. Read [SAFETY.md](SAFETY.md) before you touch a motor or a spring: the springs close the hand even without power.
+> **Status: CAD and design complete, initial prototyping underway.** Forces and times are calculated, so test every step on your own hand. Read [SAFETY.md](SAFETY.md) before you touch a motor or a spring: the springs close the hand even without power.
 
 ## Build a hand
 

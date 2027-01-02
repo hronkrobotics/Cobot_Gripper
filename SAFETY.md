@@ -2,7 +2,7 @@
 
 **The springs always pull the hand closed, with and without power. Never put a hand between the fingers.**
 
-> **Status: designed, not built, not tested.** All forces, times and weights here are calculated. OLGA is not a safety device.
+> **Status: CAD and design complete, initial prototyping underway.** All forces, times and weights here are calculated. OLGA is not a safety device.
 
 ## Always
 

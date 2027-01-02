@@ -180,7 +180,7 @@ def fill(path, blocks):
 
 ORDER = """# How to order this board at JLCPCB
 
-Designed, not built. The prices are in USD. They were read on 2026-12-25 without signing in, for the first gripper board, which has the same size and options.
+The prices are in USD. They were read on 2026-12-25 without signing in, for the first gripper board, which has the same size and options.
 They can change, and tax and duty are not shown.
 
 ## Steps

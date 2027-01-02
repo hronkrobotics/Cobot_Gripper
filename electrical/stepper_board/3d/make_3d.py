@@ -1,4 +1,4 @@
-"""Makes the 3D model of the finished controller board from the data in ../design. Designed, not built.
+"""Makes the 3D model of the finished controller board from the data in ../design.
 
     python make_3d.py                 writes controller_board.step, controller_board.glb and controller_board.json (about a minute)
     python make_3d.py check           overlaps and gaps between all parts, seats of the modules, plugs, and reads the written files back
@@ -192,7 +192,7 @@ def numbers(parts, big):
     env = {ref: size(parts, ref) for ref in parts if ref != "Solder"}
     env_big = {ref: size(big, ref) for ref in big if ref != "Solder"}
     tall = sorted(((env[r][5], env_big[r][5], r) for r in env if r != "PCB"), reverse=True)
-    out = dict(about="Written by make_3d.py, do not edit. Calculated from the 3D model, designed, not built. mm, origin at the lower left corner of the board on the component side, x right, y up, z out of the component side.",
+    out = dict(about="Written by make_3d.py, do not edit. Calculated from the 3D model. mm, origin at the lower left corner of the board on the component side, x right, y up, z out of the component side.",
                board=dict(rev=B.REV, size=[L, W, T], holes=[list(h) for h in B.HOLES], hole_d=B.HOLE_D, pads=len({h for _, _, h, _, _ in geom.all_pads()})),
                tallest=[dict(ref=r, top=a, top_largest=b) for a, b, r in tall[:6]],
                below_board=dict(deepest=r2(-T - min(e[2] for e in env.values())), ref=min(env, key=lambda r: env[r][2]),
@@ -319,7 +319,7 @@ def cones(n=10):
 
 
 def write_glb(path, parts):
-    g = cadio.Glb(TITLE, "Designed, not built. XIAO model by Seeed Studio, driver model by Pololu, the rest drawn from datasheets.")
+    g = cadio.Glb(TITLE, "XIAO model by Seeed Studio, driver model by Pololu, the rest drawn from datasheets.")
     names = {}
     flat = prims({r: v for r, v in parts.items() if r != "Solder"})
     flat["Solder"] = {K.SOLDER: cones()}

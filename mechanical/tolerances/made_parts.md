@@ -1,6 +1,6 @@
 # Every made part on its own
 
-> **Status: calculated.** OLGA Link and OLGA Rail are designed, not built. Nothing here is measured on our parts.
+> **Status: calculated.** Nothing here is measured on our parts yet.
 
 This page looks at each part that we print or order, feature by feature. Can the way it is made give the size that the fit needs? The limits come from [process.json](process.json), the dimensions from the CAD scripts. The page is written by [made_parts.py](made_parts.py), so every number in it comes from that calculation. The table with all sizes is [made_parts.csv](made_parts.csv). What we decided from all pages: [README.md](README.md).
 

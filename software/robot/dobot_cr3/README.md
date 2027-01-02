@@ -2,7 +2,7 @@
 
 For controller firmware V3, V3.5.7 or newer.
 
-> **Springs close the fingers without power: hands out, nobody under the hand. Red is GND, gray is +24 V.** Designed, not built: this code ran only against a fake controller, never on a robot. Not a safety device.
+> **Springs close the fingers without power: hands out, nobody under the hand. Red is GND, gray is +24 V.** This code ran only against a fake controller, not on a robot yet. Not a safety device.
 
 **Before you start:** the hand is tested and homed on a PC ([how to see that](../../host/README.md#with-a-hand)).
 

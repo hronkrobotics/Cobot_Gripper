@@ -85,7 +85,7 @@ def pcb(path, project):
               (41, "Cmts.User", "user", "User.Comments"), (42, "Eco1.User", "user", "User.Eco1"), (43, "Eco2.User", "user", "User.Eco2"), (44, "Edge.Cuts", "user"), (45, "Margin", "user"),
               (46, "B.CrtYd", "user", "B.Courtyard"), (47, "F.CrtYd", "user", "F.Courtyard"), (48, "B.Fab", "user"), (49, "F.Fab", "user")]
     out = ["kicad_pcb", ["version", 20240108], ["generator", Q("pcbnew")], ["generator_version", Q("8.0")], ["general", ["thickness", B.THICK], ["legacy_teardrops", "no"]], ["paper", Q("A4")],
-           ["title_block", ["title", Q(B.TITLE)], ["date", Q(B.DATE)], ["rev", Q(B.REV)], ["comment", 1, Q("Designed, not built. Written by electrical/stepper_board/design/make.py from board.py")]],
+           ["title_block", ["title", Q(B.TITLE)], ["date", Q(B.DATE)], ["rev", Q(B.REV)], ["comment", 1, Q("Written by electrical/stepper_board/design/make.py from board.py")]],
            ["layers"] + [[l[0], Q(l[1]), l[2]] + ([Q(l[3])] if len(l) > 3 else []) for l in layers],
            ["setup", ["pad_to_mask_clearance", B.MASK], ["allow_soldermask_bridges_in_footprints", "no"],
             ["pcbplotparams", ["layerselection", "0x00010fc_ffffffff"], ["plot_on_all_layers_selection", "0x0000000_00000000"], ["disableapertmacros", "no"], ["usegerberextensions", "yes"],

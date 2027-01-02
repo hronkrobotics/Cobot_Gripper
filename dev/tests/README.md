@@ -2,7 +2,7 @@
 
 What to measure on the first hand, what to expect, and when to stop. You need tests T01 and T02 before you build, the rest when the hand is built. For the tests of the software see [CONTRIBUTING.md](../../CONTRIBUTING.md#test-it).
 
-> **Status: designed, not built, not tested.** Every number here is calculated or simulated, until somebody has filled in a sheet.
+> **Status: CAD and design complete, initial prototyping underway.** Every number here is calculated or simulated, until somebody has filled in a sheet.
 
 **The day before (10 minutes, please do not skip):** T02 line A1. Motor in your hand, nothing plugged in, multimeter on its plug, turn it. It tells you if the brake of the whole design can work at all.
 
@@ -130,7 +130,7 @@ Prices are rough. Check a scale with a known weight before the first use. A scal
 
 **Bench stand:** plywood 18 mm, 300 x 150, with four 6.5 mm holes on a 50 mm circle (the holes of the robot flange), on two side boards 320 mm high. Bolt the robot plate of the gripper under it, with the foot of the Indicator Post in between: 4 x M6 x 40 with a low head (DIN 7984), washers and nuts on top. Then slide the gripper over the plate and put its four side screws in. Fingers point down. Put boards under the Force Block until the pads touch it 20 mm above the fingertips.
 
-## Printed helpers (`rigs/`, designed, not printed yet)
+## Printed helpers (`rigs/`)
 
 | ![Indicator holder on OLGA Link](rigs/indicator_on_link.png) | ![Force block](rigs/force_block.png) |
 |---|---|

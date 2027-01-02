@@ -1,5 +1,5 @@
 """Everything that OLGA Rail and OLGA Link have in common: numbers of the foot, helpers for the scripts of the two bodies, and the table of the shared parts.
-Designed, not built. Text version: OLGA_SHARED.md. The part scripts are in olga_shared_parts.py, the camera bracket in olga_camera.py.
+ Text version: OLGA_SHARED.md. The part scripts are in olga_shared_parts.py, the camera bracket in olga_camera.py.
 
     import olga_shared as S
     # in a part script of the body, AFTER the outside shape and the hollow are made:

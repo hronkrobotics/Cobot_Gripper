@@ -2,7 +2,7 @@
 
 You can put a camera on the foot of either hand. Start with the DFRobot FIT0892: it is cheap and light, and its wide lens sees both fingertips from very near.
 
-> **Status: designed, not built, not tested. What the camera sees is calculated. No picking software uses it yet.**
+> **Status: CAD and design complete, initial prototyping underway. What the camera sees is calculated. No picking software uses it yet.**
 
 | | |
 |---|---|

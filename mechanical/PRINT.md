@@ -1,6 +1,6 @@
 # Print the parts
 
-**Designed, not built yet.** You can print everything now. Times and grams come from the slicer, nobody has printed and measured the parts yet.
+**CAD and design complete, initial prototyping underway.** You can print everything now. Times and grams come from the slicer.
 
 **Printer:** any printer with a bed of 220 x 220 mm, a hardened nozzle of 0.4 mm and 280 °C. **Plastic:** PET-CF for the hard parts, TPU 95A for the soft ones.
 

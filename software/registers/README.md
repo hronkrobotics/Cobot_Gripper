@@ -2,7 +2,7 @@
 
 Every number that a robot, a PC or the firmware needs to talk to the two OLGA grippers: OLGA Rail (jaws on rails) and OLGA Link (arms). It works with any Modbus RTU tool.
 
-**Designed, not built.** The registers are fixed here, nothing on this page was tried on a real gripper. Forces, speeds and times are calculated or simulated. The force is calculated from the motor current, there is no force sensor. **This is not a safety device, and the fingers can pinch.**
+The registers are fixed here. Nothing on this page was tried on a real gripper. Forces, speeds and times are calculated or simulated. The force is calculated from the motor current, there is no force sensor. **This is not a safety device, and the fingers can pinch.**
 
 The first registers have the same places and meanings as on a common kind of two-finger gripper, so many drivers that already exist should work.
 

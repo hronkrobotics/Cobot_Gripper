@@ -12,4 +12,4 @@ All parts for one hand cost about C$1,121 for OLGA Link and C$1,261 for OLGA Rai
 - [Excel file](OLGA_bill_of_materials.xlsx) with the same four lists, to tick off
 - [Details](details.md): warnings, cheapest way, options, what is left over
 
-**Designed, not built.** You can order the bought parts and print now. The metal parts come after the printed trial fits.
+**CAD and design complete, initial prototyping underway.** You can order the bought parts and print now. The metal parts come after the printed trial fits.

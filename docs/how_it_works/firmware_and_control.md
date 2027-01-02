@@ -2,7 +2,7 @@
 
 The firmware is the program on the board. It finds the part, sets the force, watches the heat of the motor, and never starts a move by itself after power on. Both hands use the same firmware.
 
-> **Status: designed, not built, not tested. The firmware ran only on a PC with a simulated motor. Every number here is calculated.**
+> **Status: CAD and design complete, initial prototyping underway. The firmware ran only on a PC with a simulated motor. Every number here is calculated.**
 
 | | OLGA Link | OLGA Rail |
 |---|---|---|

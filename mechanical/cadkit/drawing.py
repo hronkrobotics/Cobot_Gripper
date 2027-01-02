@@ -36,7 +36,7 @@ import gdt                                                                # noqa
 from frames import inverse, matrix4, mul                                  # noqa: E402
 
 CREDIT = 'Design: Haroon Khalid'
-STATUS = 'CALCULATED DESIGN, NOT BUILT YET'
+STATUS = 'PROTOTYPE DESIGN, CALCULATED'
 # drawing notes for parts with these names. DRAW in table.py goes over this
 DRAW = {
     'Robot Plate': dict(notes=['The edges with the threaded holes: flat, and square to the back face, within 0.05.']),

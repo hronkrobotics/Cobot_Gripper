@@ -6,7 +6,7 @@ One small board that runs the gripper: 70 x 50 mm, through-hole parts only, one 
 The controller (XIAO ESP32) and the stepper driver plug into sockets.
 You can order it as a PCB or build the same layout on a 5 x 7 cm perfboard. Parts sit in the same holes and the wires run the same way.
 
-**Designed, not built.** All voltages and currents on this page are calculated or come from datasheets.
+All voltages and currents on this page are calculated or come from datasheets.
 
 ![Component side](docs/board_top.png)
 

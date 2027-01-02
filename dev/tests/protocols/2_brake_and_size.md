@@ -43,7 +43,7 @@
 <!-- values T06 -->
 **Repeats:** 5 for each setting. If single readings scatter by 0.05 and a difference of 0.1 s matters, 5 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Weak springs, no power, from 100 mm: time to close | s | 1.13 +/-0.31 | 0.7 +/-0.19 | Rail below 0.5, Link below 0.3 | Calculated. expected_calc.py, brake Q1 starts at 2 to 4 V. Stop: half way to a hand without brake |
 | All springs, plug pulled: time to close | s | 1.22 +/-0.27 | 0.73 +/-0.17 | Rail below 0.5, Link below 0.32 | Calculated. Rail: from 140 mm. expected_calc.py, brake Q1 starts at 2 to 4 V. Stop: half way to a hand without brake. Link: from 130 mm. expected_calc.py, brake Q1 starts at 2 to 4 V. Stop: half way to a hand without brake |

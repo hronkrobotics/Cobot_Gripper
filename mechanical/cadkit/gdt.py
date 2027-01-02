@@ -1688,7 +1688,7 @@ SCALES = (10, 5, 4, 3, 2, 1.5, 1, 1 / 1.5, .5, .4, 1 / 3, .25, .2, .1)
 
 class Inspect:
     """inspection sheet: two or three views with datums and callouts, then a page with the table"""
-    STATUS = 'DESIGNED, NOT BUILT'
+    STATUS = 'PROTOTYPE DESIGN'
 
     def __init__(self, A, part, opt, qty):
         self.A, self.part, self.opt, self.qty = A, part, opt, qty
@@ -1899,7 +1899,7 @@ class Inspect:
             y += hh
             S.line([(x0, y), (x1, y)], .25)
         S.text(x0 + 2, y + 5.4, 'INSPECTION SHEET', 2.8, bold=True)
-        S.text(x0 + 2, y + 1.8, 'Designed, not built', 2.4, bold=True)
+        S.text(x0 + 2, y + 1.8, 'Prototype design', 2.4, bold=True)
         y += 10
         S.line([(x0, y), (x1, y)], .25)
         n = self.notes(file)

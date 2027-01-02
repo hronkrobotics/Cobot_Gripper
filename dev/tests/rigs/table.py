@@ -1,4 +1,4 @@
-"""Printed test helpers, as a table for mechanical/cadkit/asm.py. Designed, not printed yet.
+"""Printed test helpers, as a table for mechanical/cadkit/asm.py.
 
     python mechanical/cadkit/asm.py C:/full/path/to/tests/rigs check
     python mechanical/cadkit/asm.py C:/full/path/to/tests/rigs part "Force Base"

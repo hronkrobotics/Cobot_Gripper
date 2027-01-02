@@ -6,7 +6,7 @@ For a XIAO ESP32-S3 or ESP32-C3. It finds both ends of the travel by itself, fol
 
 This is for the first design: a NEMA 17 stepper, a Tr8x2 screw and a rack that turns two sector gears. The grippers with an AK45-10 motor use [firmware_ak](../firmware_ak).
 
-**Designed, not built.** The code compiles for both boards and passes its tests against a simulated motor, screw and fingers. It has never run on a real board. All speeds, forces and times on this page are simulated or calculated. [CHARACTERIZATION.md](CHARACTERIZATION.md) is the plan to measure them.
+The code compiles for both boards and passes its tests against a simulated motor, screw and fingers. It has never run on a real board. All speeds, forces and times on this page are simulated or calculated. [CHARACTERIZATION.md](CHARACTERIZATION.md) is the plan to measure them.
 
 **Not a safety device.** The fingers can pinch. The force is an estimate from the motor load, nothing measures it.
 

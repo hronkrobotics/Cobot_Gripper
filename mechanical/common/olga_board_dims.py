@@ -1,5 +1,5 @@
 """Numbers of the OLGA board, revision B, that the bodies need. olga_shared.py reads this file by itself.
-Written by electrical/olga_board/3d/make_3d.py from the 3D model: do not edit, run the script again. Calculated, designed, not built.
+Written by electrical/olga_board/3d/make_3d.py from the 3D model: do not edit, run the script again. Calculated.
 
 Millimetres. Origin: middle of the board outline, upper face = 0, component side up (+z), +x = the edge with the USB socket, +y = row 18, the edge under the cam of OLGA Link.
 Same frame as common/step/olga_board.step. Boxes are (x0, y0, z0, x1, y1, z1).

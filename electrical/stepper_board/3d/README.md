@@ -3,7 +3,7 @@
 The finished board (rev A) with everything on it, for the mechanical assembly and the web page.
 The places come from `../design/board.py`, the shapes from the makers' drawings and models.
 
-**Designed, not built.** All numbers on this page are calculated from the model or come from datasheets.
+All numbers on this page are calculated from the model or come from datasheets.
 
 ![Board seen from the front right](img/front_right.jpg)
 

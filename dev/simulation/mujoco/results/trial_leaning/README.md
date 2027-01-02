@@ -1,6 +1,6 @@
 # Short trial: the hand may lean
 
-> **Simulated, and only a short trial.** 16 runs for each line, with parts of both hands from 25 December 2026, 13:34. The hands are designed, not built.
+> **Simulated, and only a short trial.** 16 runs for each line, with parts of both hands from 25 December 2026, 13:34.
 
 In the runs of the main folders the hand always comes straight from above. In this trial the picking program may also lean the hand by up to 35 degrees when no straight grip is left. The table compares both on the same piles of parts.
 

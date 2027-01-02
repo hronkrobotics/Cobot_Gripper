@@ -1,6 +1,6 @@
 # Fingers
 
-> **Status: designed, not built, not tested.** Every force and stress on this page is calculated.
+> **Status: CAD and design complete, initial prototyping underway.** Every force and stress on this page is calculated.
 
 Start with the hard finger, 62 mm long. It fits most parts. Take the soft finger for round, odd or delicate parts. One screw holds each finger, and all of them fit both hands and both sides.
 

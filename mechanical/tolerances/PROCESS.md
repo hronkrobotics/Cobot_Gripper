@@ -1,6 +1,6 @@
 # What a printer, a mill, a laser and a rail can hold
 
-> **Status: published figures and our estimates.** OLGA is designed, not built. We have measured nothing yet. When you have printed the coupon, your own numbers are better than this page.
+> **Status: published figures and our estimates.** We have measured nothing yet. When you have printed the coupon, your own numbers are better than this page.
 
 No part comes out exactly as drawn. This page says how far off it can be. All calculations in this folder use these values. They stand in [process.json](process.json), one row for each kind of feature. The name in the last column is the row.
 

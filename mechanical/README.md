@@ -2,7 +2,7 @@
 
 Everything you can touch: print files, drawings of the metal parts and the build guides of both hands. You need this folder to build a hand.
 
-> **Status: designed, not built, not tested.** All sizes and strengths come from the CAD and from calculations.
+> **Status: CAD and design complete, initial prototyping underway.** All sizes and strengths come from the CAD and from calculations.
 
 | I want to | OLGA Link | OLGA Rail |
 |---|---|---|

@@ -20,7 +20,7 @@
 <!-- values T15 -->
 **Repeats:** 16 for each side of the comparison. If single readings scatter by 0.1 and a difference of 0.11 on a log scale, that is 11 % matters, 15 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Friction of the plain TPU pad on dry steel |  | 0.4 +/-0.1 | 0.4 +/-0.1 | below 0.1 | From the maker or published tests. dev/simulation/mujoco/config/parts.json: published tests, not our pads |
 | Friction of the plain TPU pad on hard plastic |  | 0.3 +/-0.1 | 0.3 +/-0.1 | below 0.1 | From the maker or published tests. dev/simulation/mujoco/config/parts.json: published tests, not our pads |
@@ -47,7 +47,7 @@
 <!-- values T19 -->
 **Repeats:** 5 for each setting. If single readings scatter by 0.02 and a difference of 0.04 mm matters, 5 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Lasting shift of the fingertip after 5 bumps of 50 N, worst direction | mm | 0 +/-0.05 | 0 +/-0.05 | above 0.1 | Our guess. goal of the design: everything comes back, 0.1 mm at most |
 
@@ -80,7 +80,7 @@
 <!-- values T20 -->
 **Repeats:** 12 for each side of the comparison. If single readings scatter by 0.08 and a difference of 0.1 of the parts matters, 12 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Parts picked at the first try | % | 99 +/-10 | 100 +/-10 | below 75 | Simulated. Rail: dev/simulation/mujoco, share of grips that worked, other parts, design in mechanical/rail as it was on 2026-12-25 17:21. A rough hint only. Link: dev/simulation/mujoco, share of grips that worked, other parts, design in mechanical/link as it was on 2026-12-25 16:20. A rough hint only |
 

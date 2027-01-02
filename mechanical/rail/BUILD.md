@@ -1,6 +1,6 @@
 # Build OLGA Rail
 
-**Designed, not built yet: you would be the first.** All forces and times are calculated or guessed.
+**CAD and design complete, initial prototyping underway.** All forces and times are calculated or guessed.
 
 ![OLGA Rail, the parallel gripper: a black printed body with two fingers that slide on steel rails, half open](../../docs/img/rail_hero.jpg)
 

@@ -1,6 +1,6 @@
 # OLGA Link, arms and fingertips: do the pads meet?
 
-> **Status: calculated.** Nothing is built and nothing is measured yet. Written by [link_arms.py](link_arms.py), do not edit by hand.
+> **Status: calculated.** Nothing is measured yet. Written by [link_arms.py](link_arms.py), do not edit by hand.
 
 This page adds up the errors of all parts from the shell to the pads: shells, bearings, pins, arms, knuckles, fingers, pads, left and right. The drive (motor, cam, rollers) has its own page, [link_drive.md](link_drive.md). How it works: [README.md](README.md#how-the-calculation-works). Limits and sources: [PROCESS.md](PROCESS.md).
 

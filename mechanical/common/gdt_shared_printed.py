@@ -4,7 +4,7 @@ ASME Y14.5-2018. How an entry is written: cadkit/DRAWINGS.md, chapter GD&T. Wher
     python cadkit/drawing.py link inspect "Hard Finger 62"      -> common/drawings/inspect_hard_finger_62.pdf
     python cadkit/drawing.py options inspect                     -> options/drawings/inspect_*.pdf
 
-cadkit/drawing.py merges GDT with DRAW of every table. area = folder that gets the sheet. Nothing is built or measured yet.
+cadkit/drawing.py merges GDT with DRAW of every table. area = folder that gets the sheet. Nothing is measured yet.
 The words after # say why a zone has its size."""
 
 ABC = ['A', 'B', 'C']

@@ -1,4 +1,4 @@
-"""Printed helpers for the tests. Drawn with the CAD kit, millimetres. Designed, not printed yet.
+"""Printed helpers for the tests. Drawn with the CAD kit, millimetres.
 
 Indicator holder    Indicator Post, Indicator Arm: hold a dial indicator beside a fingertip. Drawn in the world frame of the gripper. The foot of the post lies between
                     the robot plate and the bench stand, on the four M6 screws of the robot flange (ISO 9409-1-50-4-M6). It uses nothing else of the gripper,

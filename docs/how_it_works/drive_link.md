@@ -1,6 +1,6 @@
 # The drive of OLGA Link
 
-> **Status: designed, not built, not tested.** Every force, time and play on this page is calculated.
+> **Status: CAD and design complete, initial prototyping underway.** Every force, time and play on this page is calculated.
 
 The motor turns a disc with two spiral grooves. The grooves swing the arms, and the arms carry the fingers. One full stroke takes <!--=link.motor_turn_deg-->262<!--/--> degrees of the motor, less than one turn.
 

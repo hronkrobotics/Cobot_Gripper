@@ -2,7 +2,7 @@
 
 For everybody who wants to understand a hand. These pages explain, the files are in [mechanical](../../mechanical/README.md), [electrical](../../electrical/README.md) and [software](../../software/README.md).
 
-> **Status: designed, not built, not tested.** Every number on these pages is calculated or simulated.
+> **Status: CAD and design complete, initial prototyping underway.** Every number on these pages is calculated or simulated.
 
 ```mermaid
 flowchart LR

@@ -1,6 +1,6 @@
 """GD&T of the printed parts of OLGA Rail (ASME Y14.5-2018), for the inspection sheets. rail/table.py and rail/bench/table.py put it into DRAW.
     python cadkit/drawing.py rail inspect          python cadkit/drawing.py rail/bench "Rack Gauge" "Spring Stretcher" "Length Bar" out=<absolute path of rail/drawings>
-Fields: cadkit/DRAWINGS.md. Coordinates: axes of the part script. Values are checked against tolerances/process.json. Nothing is built or measured yet.
+Fields: cadkit/DRAWINGS.md. Coordinates: axes of the part script. Values are checked against tolerances/process.json. Nothing is measured yet.
 Printed parts that both hands use (finger, pad, ring, flap, grommet) and the two rubber stops are in common/gdt_shared_printed.py."""
 
 P = 'profile'

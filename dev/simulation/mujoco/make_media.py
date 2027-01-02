@@ -236,7 +236,7 @@ def card(im, S):
         y = round((400 + 88 * i) * s)
         d.text((x, y), a, font=font(round(46 * s), True), fill='white')
         d.text((x + round(420 * s), y + round(8 * s)), b, font=font(round(36 * s)), fill=(215, 219, 224, 255))
-    d.text((x, round(800 * s)), 'The gripper and the robot cell are designed, not built. Friction values are from tables, nothing was measured.', font=font(round(27 * s)), fill=(185, 190, 197, 255))
+    d.text((x, round(800 * s)), 'Simulation with the CAD of the gripper and the robot cell. Friction values are from tables.', font=font(round(27 * s)), fill=(185, 190, 197, 255))
     return im
 
 

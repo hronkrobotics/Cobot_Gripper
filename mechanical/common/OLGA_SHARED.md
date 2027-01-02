@@ -1,6 +1,6 @@
 # What OLGA Rail and OLGA Link share
 
-Designed, not built, not tested. Every number is calculated, or it comes from a maker page that is named here.
+Every number is calculated, or it comes from a maker page that is named here.
 Units: mm, N, g. Flange face of the robot: z = 0, fingertips: +Z, front (camera): +Y, rear (cable): -Y.
 
 | File | What is in it |

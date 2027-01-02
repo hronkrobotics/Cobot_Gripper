@@ -1,6 +1,6 @@
 # Build the OLGA board on a perfboard
 
-> **Designed, not built, not tested.** You would be the first. The numbers on this page are calculated or come from datasheets.
+> **Design complete, initial prototyping underway.** The numbers on this page are calculated or come from datasheets.
 
 You solder the same 31 parts and 8 wires as on the PCB into a board full of holes, then you make the copper tracks yourself from wire. 14 steps. No board to order and wait for, but more time and care. Never soldered before, or more than one board? Take the [PCB](BUILD_PCB.md).
 

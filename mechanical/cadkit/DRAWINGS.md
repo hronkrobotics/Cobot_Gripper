@@ -1,6 +1,6 @@
 # Workshop drawings
 
-`drawing.py` makes everything a machine shop needs, straight from the table of a gripper. Designed, not built yet: all sizes are calculated until someone has measured a real part.
+`drawing.py` makes everything a machine shop needs, straight from the table of a gripper. All sizes are calculated until someone has measured a real part.
 
 ```
 python drawing.py rail                     all machined parts

@@ -1,6 +1,6 @@
 # Fingers
 
-Designed, not built. All numbers are calculated, not measured. The CAD is `fingers.py`. The version before it is kept in `fingers_v1.py`, only for the comparison runs.
+All numbers are calculated, not measured. The CAD is `fingers.py`. The version before it is kept in `fingers_v1.py`, only for the comparison runs.
 
 | Finger | Use it for | Force limit, per finger |
 |---|---|---|

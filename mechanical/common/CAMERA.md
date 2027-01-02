@@ -1,6 +1,6 @@
 # Cameras: the facts behind the choice
 
-Designed, not built, not tested. How to choose, print and mount: [Optional parts](../options/README.md#camera-bracket). What the camera is for and what it sees: [Camera](../../docs/how_it_works/camera.md). This page keeps the numbers behind both.
+How to choose, print and mount: [Optional parts](../options/README.md#camera-bracket). What the camera is for and what it sees: [Camera](../../docs/how_it_works/camera.md). This page keeps the numbers behind both.
 
 | File | What is in it |
 |---|---|

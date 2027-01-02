@@ -1,6 +1,6 @@
 # Fit check of OLGA Rail
 
-Calculated and measured in the CAD. Nothing is built yet, no real part was measured.
+Calculated and measured in the CAD. No real part was measured yet.
 
 **Result: 182 joints checked. 127 fit, 52 are tight, 3 are wrong.** No metal part has to be thrown away. One wrong joint is a soldering iron with a thick barrel at the two rail inserts beside the closed end wall. One is only there if you take a ready motor cable instead of the bare plug of the list. The third one is only there on a UR5 of the older CB3 series. All three have a way out. Some points need a look before you order or print, they come right after the wrong ones.
 

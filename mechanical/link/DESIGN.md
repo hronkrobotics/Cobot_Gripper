@@ -2,7 +2,7 @@
 
 The arm gripper of the OLGA family (Open Low-cost Gripper for Arms). Two parallel arms on each side, one motor, one cam. It picks parts from bins on small robot arms.
 
-**Designed, not built, not tested.** Every number here is calculated, or it comes from a maker page. Build one slowly and tell us what was wrong.
+**CAD and design complete, initial prototyping underway.** Every number here is calculated, or it comes from a maker page. When you build one, tell us what did not fit.
 
 ![OLGA Link, the arm gripper with its printed body, half open](../../docs/img/link_hero.jpg)
 
@@ -271,7 +271,7 @@ One calm shape from the 80 mm foot to the 119 mm shoulders. These numbers are th
 
 ## Open points
 
-- Nothing is built. **Measure the motor before you order the Motor Plate:** in the maker drawing the threaded holes of the front ring are plain for the first 3 mm, so the M2.5 x 8 get only about 1.6 mm of thread. Tighten them with 0.25 N m only (`calc.py`).
+- **Measure the motor before you order the Motor Plate:** in the maker drawing the threaded holes of the front ring are plain for the first 3 mm, so the M2.5 x 8 get only about 1.6 mm of thread. Tighten them with 0.25 N m only (`calc.py`).
 - **Side load on the motor.** The rollers push the cam sideways with 37 to 84 N and tilt it with 0.4 to 1.0 N m. CubeMars does not say what its output bearing takes. Ask them, or run the trial for a day and look for play.
 - One finger alone: about 85 N are inside our limit, the 180 to 280 N of the full motor torque are not. The rules above are part of the design.
 - Things to test first: do the bearing seats fit, does the spring lock work by hand, is the parting line even, does the glue of the foot strips hold.

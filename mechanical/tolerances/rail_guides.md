@@ -1,6 +1,6 @@
 # Tolerances of OLGA Rail: rails, jaws and fingertips
 
-> **Status: calculated.** Nothing is built and nothing is measured. The limits come from [process.json](process.json), the method is on the page [How the calculation works](README.md#how-the-calculation-works).
+> **Status: calculated.** Nothing is measured. The limits come from [process.json](process.json), the method is on the page [How the calculation works](README.md#how-the-calculation-works).
 
 No part is exactly as drawn. This page adds up the small errors of rails, blocks, jaws and fingers and shows what is left of every gap. "Usual" holds 99.7 of 100 hands. "Outside" is the share of hands that miss the need.
 

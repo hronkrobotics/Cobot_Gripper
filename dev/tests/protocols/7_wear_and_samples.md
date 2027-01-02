@@ -20,7 +20,7 @@
 <!-- values T21 -->
 **Repeats:** 5 for each side of the comparison. If single readings scatter by 0.012 and a difference of 0.03 mm matters, 4 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Play gained from the first to the last check | mm | not known | not known | above 0.1 | Our guess. not calculated |
 | Change of the force at 50 N from the first to the last check | % | 0 +/-10 | 0 +/-10 | outside -20 to 20 | Calculated. Rail: the springs stay below their endless-life limit (mechanical/rail/calc.py). Link: the springs stay below their endless-life limit (mechanical/link/calc.py) |
@@ -48,7 +48,7 @@ The script also says what 19 of 20 parts will stand. Compare **that** number wit
 <!-- values T22 -->
 **Repeats:** 10 for each setting. If single readings scatter by 4 and a difference of 5 MPa matters, 8 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Bending strength, bar printed flat | MPa | 50 +/-8 | 50 +/-8 | below 32 | Our guess. dev/simulation/fea/materials.py allows 16 MPa, about a third of the breaking value |
 | Bending strength, bar printed upright (layers carry the pull) | MPa | 25 +/-4 | 25 +/-4 | below 16 | Our guess. dev/simulation/fea/materials.py allows 8 MPa, about a third of the breaking value |
@@ -78,7 +78,7 @@ The script also says what 19 of 20 parts will stand. Compare **that** number wit
 <!-- values T23 -->
 **Repeats:** 8 for each setting. If single readings scatter by 80 and a difference of 100 N matters, 8 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | M3 insert pulls out at | N | 630 +/-200 | 630 +/-200 | below 300 | Our guess. the plastic round an insert of 4.7 x 4.3 mm shears at 10 MPa (careful guess) |
 <!-- end -->
@@ -103,7 +103,7 @@ The script also says what 19 of 20 parts will stand. Compare **that** number wit
 <!-- values T24 -->
 **Repeats:** 5 for each setting. If single readings scatter by 0.01 and a difference of 0.02 mm matters, 5 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Bearing 16 x 5 sinks into its printed seat, 100 N for 24 h | mm | 0.03 +/-0.02 | 0.03 +/-0.02 | above 0.1 | Our guess. Rail: docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage. The Rail has no such seat. Link: docs/studies/pivots.md: 0.14 mm at the fingertip, divided by 4 for the leverage |
 <!-- end -->

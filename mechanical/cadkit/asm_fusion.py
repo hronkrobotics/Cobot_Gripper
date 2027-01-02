@@ -272,7 +272,7 @@ def build():
             continue
         c = bring(part) if 'step' in T.PARTS[part] else comp_named(part)
         if c is None:
-            raise RuntimeError('not built yet: ' + part)
+            raise RuntimeError('no body yet: ' + part)
         w = mul(gf[grp], _local(part, f))
         o = gocc[grp].component.occurrences.addExistingComponent(c, fx.matrix(*w))
         if _off(o.transform2, w) > 1e-3:

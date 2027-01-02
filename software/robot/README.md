@@ -7,7 +7,7 @@
 | an arm with ROS 2 | [ROS 2](../ros2/README.md) |
 | another robot or PLC with Modbus RTU | [registers](../registers/README.md): id 9, 115200 baud, 8N1 |
 
-> Designed, not built: tested only against simulators on a PC, never on a robot. Not a safety device. [All warnings](../README.md)
+> Tested against simulators on a PC, not on a robot yet. Not a safety device. [All warnings](../README.md)
 
 Try both programs without a robot and without a hand, in the main folder:
 

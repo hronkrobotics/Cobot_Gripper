@@ -2,7 +2,7 @@
 
 The rail gripper of the OLGA family (Open Low-cost Gripper for Arms). Two jaws slide on steel rails, one motor drives both with a small gear and two toothed racks. The fingers move in a straight line, always the same amount.
 
-**Designed, not built, not tested.** Every number here is calculated, or it comes from a maker page. Build one slowly and tell us what was wrong.
+**CAD and design complete, initial prototyping underway.** Every number here is calculated, or it comes from a maker page. When you build one, tell us what did not fit.
 
 ![OLGA Rail, half open](../../docs/img/rail_hero.jpg)
 
@@ -286,7 +286,7 @@ One calm shape from the 80 mm foot to the 160 mm head. Keep these numbers when y
 
 ## Open points
 
-- Nothing is built. First unknowns to test: how flat the rail seats come off the printer, how the teeth run with one shim, whether the deck clicks and does not rattle.
+- First unknowns to test: how flat the rail seats come off the printer, how the teeth run with one shim, whether the deck clicks and does not rattle.
 - Mass is above the first goal of 1.25 kg. Motor 262 g, two racks 125 g, two rails 114 g and four blocks 64 g are fixed. Shells are 306 g together. The repair after the review added 20 g: metal strips, stronger jaws, more plastic behind the open stop and under the lip. Lighter ones make the hand softer sideways, we tried it.
 - Thread depth in the ring of the motor, see above.
 - In an empty hand the pads touch first and the rubber stops a little later. The stops then take a part of the closing force, so the pads press with less than the springs give. How much less, nobody has measured. A part in the hand gets the full force, also a thin sheet.

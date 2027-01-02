@@ -1,6 +1,6 @@
 # Order the metal parts
 
-**Designed, not built yet, and nobody has sent these files to a shop.** A shop cuts these parts from aluminum, from our files.
+**CAD and design complete, initial prototyping underway.** A shop cuts these parts from aluminum, from our files.
 
 **When to order:** you can order the bought parts and print now. The metal parts wait:
 

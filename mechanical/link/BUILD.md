@@ -1,6 +1,6 @@
 # Build OLGA Link
 
-**Designed, not built yet: you would be the first.** All forces and times are calculated or guessed.
+**CAD and design complete, initial prototyping underway.** All forces and times are calculated or guessed.
 
 ![OLGA Link, the arm gripper: a black printed body with two slim fingers on parallel arms, half open](../../docs/img/link_hero.jpg)
 

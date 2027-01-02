@@ -58,7 +58,7 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 
 **The question:** when the power is gone, the springs turn the motor, and the motor works like a bicycle dynamo. The brake on the board can only work if this power comes out of the motor's own 24 V plug. Nobody has tested that.
 
-**You need for part A:** the motor and a multimeter. Hold the motor in your hand. The printed [Torque Lever](../README.md#printed-helpers-rigs-designed-not-printed-yet) makes it easier to turn, and line A4 needs it. **Do part A on the day the motor arrives, before you order any metal.**
+**You need for part A:** the motor and a multimeter. Hold the motor in your hand. The printed [Torque Lever](../README.md#printed-helpers-rigs) makes it easier to turn, and line A4 needs it. **Do part A on the day the motor arrives, before you order any metal.**
 
 **You need for part B:** also the motor plate with the motor screwed on, a vise that holds the plate, a kitchen scale, the setup adapter of the motor (RUBIK LINK) with the maker's PC tool, and a 24 V supply with the limit at 1 A. Lines B1 to B4 also work with the motor lying on the table.
 
@@ -118,7 +118,7 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 <!-- values T03 -->
 **Repeats:** 5 for each setting. If single readings scatter by 0.15 and a difference of 0.3 of the value matters, 5 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Noise of the motor current signal, standard deviation | A | not known | not known | above 0.05 | From a text. not known. software/firmware_ak/CONTROL.md: works up to 0.05 A, false stops at twice that |
 | Noise of the motor speed signal, standard deviation | rad/s | not known | not known | above 0.02 | From a text. not known. software/firmware_ak/CONTROL.md: works up to 0.02 rad/s, false stops at twice that |
@@ -141,7 +141,7 @@ Read the safety part of the [README](../README.md) first. Do part A of T01, then
 <!-- values T04 -->
 **Repeats:** 4 for each setting. If single readings scatter by 0.02 and a difference of 0.05 N m matters, 4 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Torque of the motor for each ampere of motor current | N m/A | 1.1286 +/-0.15 | 1.1286 +/-0.15 | outside 0.8 to 1.5 | From the maker or published tests. the CAN table of the maker says 1.1286, his product page 1.27 |
 | Friction inside the motor | N m | 0.1 +/-0.05 | 0.1 +/-0.05 | above 0.25 | From the maker or published tests. back-drive torque on the product page |

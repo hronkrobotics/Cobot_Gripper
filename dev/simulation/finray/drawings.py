@@ -52,7 +52,7 @@ def plane(ax, z0, z1):
 def soft_drawing(s, soft):
     L = s.L
     fig, ax = sheet([(-17, 58, -9, L + 9, 0.112), (-3, 41, -9, 27, 0.17)],
-                    'Soft finger, PEBA 90A or TPU 95A. Section x-z, 27 mm wide. All sizes in mm. Designed, not built.')
+                    'Soft finger, PEBA 90A or TPU 95A. Section x-z, 27 mm wide. All sizes in mm.')
     a = ax[0]
     patch(a, soft, SOFT_FILL)
     plane(a, -4, L + 6)
@@ -103,7 +103,7 @@ def shell_drawing(s, shell, pocket):
     top = shell.bounds[3]
     w = P.W / 2
     fig, ax = sheet([(-14, 57, -18, top + 7, 0.13), (-w - 19, w + 17, -18, top + 7, 0.11)],
-                    'Hard shell, PET-CF or PETG. All sizes in mm. Designed, not built.')
+                    'Hard shell, PET-CF or PETG. All sizes in mm.')
     a = ax[0]
     patch(a, shell, HARD_FILL)
     patch(a, pocket, 'white', lw=0.8)
@@ -160,7 +160,7 @@ def shell_drawing(s, shell, pocket):
 def hard_drawing(hard, pad):
     p, dv = H.PICK, H.DOVE
     fig, ax = sheet([(-17, 60, -13, H.L + 8, 0.125), (-8, 36, -21, 24, 0.15)],
-                    'Hard finger, PET-CF, with a 3 mm TPU pad. All sizes in mm. Designed, not built.')
+                    'Hard finger, PET-CF, with a 3 mm TPU pad. All sizes in mm.')
     a = ax[0]
     patch(a, hard, HARD_FILL)
     patch(a, box(0, H.PAD_Z0, H.PAD, H.L), PAD_FILL)
@@ -216,7 +216,7 @@ def assembly(s, soft, shell, pocket, hard, pad):
     st = P.screw_stack()
     L, w, x = s.L, P.W / 2, P.SCREW_X
     fig, ax = sheet([(-4, 66, -13, L + 6, 0.105), (-34, 60, -w - 6, 50, 0.075), (-40, 122, -11, L + 10, 0.05, 'under')],
-                    'Fit of both fingers: screw, hex key and pad plane. Designed, not built.')
+                    'Fit of both fingers: screw, hex key and pad plane.')
     arm = P.KEY['af'] / 2
     knuckle = box(0.6, -10, 38, 0).difference(box(P.RIDGE['x'] - 3.1, -2.2, P.RIDGE['x'] + 3.1, 1))
     a = ax[0]

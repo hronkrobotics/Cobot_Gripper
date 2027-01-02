@@ -47,7 +47,7 @@ def sheet(w, L, key, last):
     """one list on one sheet, returns the row of its total"""
     G = L[key]['groups']
     w['B1'], w['B1'].font = L[key]['title'], Font(size=16, bold=True, color=DARK)
-    w['B2'], w['B2'].font = 'Designed, not built. ' + UNDER[key], Font(color=GRAY)
+    w['B2'], w['B2'].font = 'CAD and design complete, initial prototyping underway. ' + UNDER[key], Font(color=GRAY)
     for c, (name, wide) in enumerate(HEAD, 1):
         q = w.cell(TOP, c, name)
         q.font, q.fill, q.border = Font(bold=True, color='FFFFFF'), PatternFill('solid', fgColor='4A4A4A'), Border(bottom=LINE)

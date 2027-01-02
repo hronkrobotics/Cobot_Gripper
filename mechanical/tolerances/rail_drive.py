@@ -1,4 +1,4 @@
-"""Tolerance stacks of OLGA Rail, the drive: motor, motor plate, hub, gear, two racks, shims, springs. Calculated, nothing is built or measured.
+"""Tolerance stacks of OLGA Rail, the drive: motor, motor plate, hub, gear, two racks, shims, springs. Calculated, nothing is measured.
 
     python rail_drive.py        writes results/rail_drive.csv (all stacks), results/rail_drive_sizes.csv (every size), results/rail_drive_*.png and rail_drive.md
 
@@ -543,7 +543,7 @@ def page(F):
     tr = '\n'.join(f"| {st:.2f} | {dict([(-.1, '0.1 lower'), (0, 'as our table'), (.1, '0.1 higher')])[dz]} | {share(v['one'])} | {share(v['jam'])} | {share(v['loose'])} |" for (st, dz), v in T.items())
     text = f"""# OLGA Rail, the drive: how the errors add up
 
-> **Status: calculated.** Nothing is built and nothing is measured. The limits come from [process.json](process.json), most limits of printed parts are our estimate.
+> **Status: calculated.** Nothing is measured. The limits come from [process.json](process.json), most limits of printed parts are our estimate.
 
 This page follows the drive of the Rail: motor, motor plate, hub, gear, two racks, shims and springs. It says which gaps stay open when every part is a little off, and what you must do by hand. All numbers come from [rail_drive.py](rail_drive.py), the way of counting is on the [first page](README.md#how-the-calculation-works). Sizes in mm, forces in N.
 

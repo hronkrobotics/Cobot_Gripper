@@ -496,7 +496,7 @@ def make_json(cad, board, cat, qty, printed, shop, res, left, addon, lists):
              for w in SETS for k, n, *_ in CASES]
     f = json.load(open(os.path.join(HERE, 'first_design', 'bom.json'), encoding='utf8'))
     bought = dict(name='Two fingers, 140 mm', stroke='140 mm', force='10 to 125 N', price=8680.10, currency='CAD', price_cad=8680.10, delivery='ships in 4 weeks', link=None, source_note='price read on a shop page on 2026-12-25. The makers are not named here')
-    return dict(title='Bill of materials, OLGA Link and OLGA Rail', status='designed, not built', date=DATE, scope='parts for one OLGA Link, one OLGA Rail, and one of each',
+    return dict(title='Bill of materials, OLGA Link and OLGA Rail', status='CAD and design complete, initial prototyping underway', date=DATE, scope='parts for one OLGA Link, one OLGA Rail, and one of each',
                 exchange_rate=dict(usd_cad=USD, meaning='1 USD in CAD', date='2026-12-24', source='Bank of Canada, daily exchange rates', link=RATE_LINK),
                 status_meaning=dict(required='needed, counted in the totals', optional='not needed for a basic build, not counted', filament='printed parts, whole spools', tool='tool, not counted, one does both hands'),
                 delivery={'DigiKey.ca': 'free from US$100, else C$15 (charge from the first list)', 'McMaster-Carr': 'shown only at checkout', 'AliExpress': 'Choice items ship together, free from C$10. Other sellers as listed',
@@ -650,8 +650,8 @@ def pages(L, cat):
     F = {'link': 'OLGA_LINK.md', 'rail': 'OLGA_RAIL.md', 'board': 'BOARD.md', 'tools': 'TOOLS.md'}
     short = {'link': 'OLGA Link', 'rail': 'OLGA Rail', 'board': 'Board', 'tools': 'Tools'}
     perf = cat['E04']['first']
-    top = {'link': 'Everything for one OLGA Link. **Designed, not built.** You can order the bought parts and print now.', 'rail': 'Everything for one OLGA Rail. **Designed, not built.** You can order the bought parts and print now.',
-           'board': 'Everything for one controller board. OLGA Link and OLGA Rail use the same one, and it is already counted in both lists. **Designed, not built.**', 'tools': 'You need these once. They do both hands and are not counted in the lists of the hands.'}
+    top = {'link': 'Everything for one OLGA Link. **CAD and design complete, initial prototyping underway.** You can order the bought parts and print now.', 'rail': 'Everything for one OLGA Rail. **CAD and design complete, initial prototyping underway.** You can order the bought parts and print now.',
+           'board': 'Everything for one controller board. OLGA Link and OLGA Rail use the same one, and it is already counted in both lists. **CAD and design complete, initial prototyping underway.**', 'tools': 'You need these once. They do both hands and are not counted in the lists of the hands.'}
     end = {'link': 'Metal prices are estimates, tax and some delivery come on top.', 'rail': 'Metal prices are estimates, tax and some delivery come on top.',
            'board': f"Tax comes on top. You solder on [perfboard](../electrical/olga_board/BUILD_PERFBOARD.md)? Then buy [this one]({perf['link']}) and not the bare board.",
            'tools': 'Tax and some delivery come on top. Not counted: the 3D printer with a hardened nozzle, a drill, and a filament dryer or a small oven for PET-CF, see [details](details.md#drill-and-dryer).'}

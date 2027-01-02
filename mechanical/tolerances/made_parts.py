@@ -2,7 +2,7 @@
 
     python made_parts.py            writes made_parts.csv, results/made_parts*.csv, three pictures and made_parts.md
 Dimensions are read from the CAD scripts when the program runs, with file and line. Limits: process.json. No CAD program is needed.
-Everything is calculated, nothing is built or measured. An error is real size minus drawn size."""
+Everything is calculated, nothing is measured yet. An error is real size minus drawn size."""
 import os
 import re
 import sys
@@ -433,7 +433,7 @@ def page(A, table):
     T = []
     w = T.append
     w('# Every made part on its own\n')
-    w('> **Status: calculated.** OLGA Link and OLGA Rail are designed, not built. Nothing here is measured on our parts.\n')
+    w('> **Status: calculated.** Nothing here is measured on our parts yet.\n')
     w('This page looks at each part that we print or order, feature by feature. Can the way it is made give the size that the fit needs? The limits come from [process.json](process.json), the dimensions from the CAD scripts. '
       'The page is written by [made_parts.py](made_parts.py), so every number in it comes from that calculation. The table with all sizes is [made_parts.csv](made_parts.csv). What we decided from all pages: [README.md](README.md).\n')
     n = {v: sum(x['verdict'] == v for x in table) for v in ('fine', 'fine with a check while building', 'mark on the drawing', 'change needed')}

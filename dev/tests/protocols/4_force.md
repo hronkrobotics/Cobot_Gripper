@@ -27,7 +27,7 @@
 <!-- values T11 -->
 **Repeats:** 4 for each setting. If single readings scatter by 2 and a difference of 5 N matters, 4 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Measured force divided by commanded force, slope of the line |  | 1 +/-0.15 | 1 +/-0.15 | outside 0.6 to 1.4 | From a text. software/firmware_ak/CONTROL.md: 9 to 13 % off if the torque constant is 11 % off |
 | Scatter of the force, 2 x standard deviation | N | 4.9 +/-3.7 | 3.9 +/-2.9 | above 15 | Our guess. Rail: a good half of the friction between motor and pad, 8.2 N (expected_calc.py). Link: a good half of the friction between motor and pad, 6.5 N (expected_calc.py) |
@@ -53,7 +53,7 @@
 <!-- values T12 -->
 **Repeats:** 6 for each side of the comparison. If single readings scatter by 2 and a difference of 4 N matters, 6 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Largest difference of the force between the openings | % | 10 +/-8 | 10 +/-8 | above 40 | Our guess. the firmware takes springs and leverage out by a table, 10 % tolerance of the springs is left |
 <!-- end -->
@@ -74,7 +74,7 @@
 <!-- values T14 -->
 **Repeats:** 6 for each setting. If single readings scatter by 2.5 and a difference of 4 N matters, 6 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Contact peak, 10 N asked, 25 mm/s | N | 10.4 +/-4 | 10.3 +/-4 | above 40 | Simulated. expected_sim.cpp, hard block, mean of six touches |
 | Contact peak, 10 N asked, 50 mm/s | N | 14 +/-5 | 12.4 +/-4 | above 40 | Simulated. expected_sim.cpp, hard block, mean of six touches |
@@ -98,7 +98,7 @@
 <!-- values T16 -->
 **Repeats:** 5 for each setting. If single readings scatter by 2.5 and a difference of 5 N matters, 5 are needed (80 % chance to see it). For the 1 kg part 30 tries: with no drop in 30 the true rate is below 10 % (95 % sure).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Force left on the part after a power cut, 15 N asked before, 40 mm part | N | 31 +/-10 | 34 +/-9 | Rail below 15, Link below 16 | Calculated. Rail: the springs give 31 N at 40 mm, friction can hold 7 N more or less, and springs may be 10 % off. Link: the springs give 34 N at 40 mm, friction can hold 5 N more or less, and springs may be 10 % off |
 | Force left on the part after a power cut, 70 N asked before, 40 mm part | N | 31 +/-10 | 34 +/-9 | Rail below 15, Link below 16 | Calculated. Rail: the springs give 31 N at 40 mm, friction can hold 7 N more or less, and springs may be 10 % off. Link: the springs give 34 N at 40 mm, friction can hold 5 N more or less, and springs may be 10 % off |

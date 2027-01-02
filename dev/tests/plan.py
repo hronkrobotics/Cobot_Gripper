@@ -182,7 +182,7 @@ def block(test):
         out += [f'**Repeats:** {repeats_line(test)}', '']
     vals = [v for v in EXPECTED['values'].values() if v['test'] == test]
     if vals:
-        out += ['| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |', '|---|---|---|---|---|---|']
+        out += ['| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |', '|---|---|---|---|---|---|']
         for d in vals:
             f = lambda k: 'not known' if d[k]['value'] is None else f"{num(d[k]['value'])} +/-{num(d[k]['accept'])}"
             a, b = side(d, 'rail'), side(d, 'link')

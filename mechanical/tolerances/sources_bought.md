@@ -1,6 +1,6 @@
 # Tolerances of the bought parts
 
-> **Status: calculated.** Nothing is built and nothing is measured. Every limit below was read on the page or drawing that is linked, unless the line says "our estimate" or "page not opened".
+> **Status: calculated.** Nothing is measured yet. Every limit below was read on the page or drawing that is linked, unless the line says "our estimate" or "page not opened".
 
 **What the limits mean.** Standards and data sheets give limits for ALL good parts. For the calculation we read them as a normal curve with the limits at 3 standard deviations. That is our choice, no maker states it. Play (bearings, blocks, gears) counts as uniform between its limits. "Not stated" means: the maker promises nothing.
 

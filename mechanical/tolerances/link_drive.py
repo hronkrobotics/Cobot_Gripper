@@ -1,7 +1,7 @@
 """link_drive.py: tolerance stacks of the drive of OLGA Link (motor, motor plate, cam, rollers, levers, stops, springs).
 
     python link_drive.py            writes results/link_drive.csv, two pictures and link_drive.md
-Dimensions: ../link/params.py by import. Limits: process.json. Everything is calculated, nothing is built or measured.
+Dimensions: ../link/params.py by import. Limits: process.json. Everything is calculated, nothing is measured.
 World frame like params.py: x = opening, y = front, z = to the fingertips. An error is real minus drawn."""
 import math
 import os
@@ -517,7 +517,7 @@ def page(data, path):
     tip = [t(f'Play of one fingertip without spring force, {o} mm').result for o in (0, 70, 130)]
     dist = groove_at(0, 1)
     L = ['# OLGA Link, the drive: do the parts fit together?', '',
-         '> **Status: calculated.** Nothing is built and nothing is measured yet. Written by [link_drive.py](link_drive.py), do not edit by hand.', '',
+         '> **Status: calculated.** Nothing is measured yet. Written by [link_drive.py](link_drive.py), do not edit by hand.', '',
          'This page adds up the errors of all parts between the motor and the fingertips: motor, motor plate, cam, rollers, lever plates, arms, stops and springs. How it works: [README.md](README.md#how-the-calculation-works). Limits and sources: [PROCESS.md](PROCESS.md).', '',
          f'**Result:** the drive works, but three things should change before the metal cam is ordered. The cam gets a little more room behind the rollers, the seats of the big bearings end on a full print layer, and the roller pin is set by its rear end. As drawn the rear end of the pin can touch the cam at {out(pin + old)} of the arms when the arm is pushed to the rear.', '',
          '## All gaps', '',

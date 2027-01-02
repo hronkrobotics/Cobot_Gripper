@@ -8,7 +8,7 @@ The scripts were renamed since: `gripper_model.py` is now `first_model.py`, `dri
 
 A CR3 arm on the rolling cell takes 12 mixed parts out of one small bin and puts them into a second one, with this gripper. The physics engine is [MuJoCo](https://mujoco.org).
 
-The gripper and the cell are designed, not built. Every number on this page is simulated or calculated. Nothing was measured on hardware.
+Every number on this page is simulated or calculated. Nothing was measured on hardware.
 
 The gripper here is the first design, from [mechanical/design/params.py](../../../../../mechanical/design/params.py): a NEMA 17 motor, a Tr8x2 screw, one rack, two gear sectors and two parallel linkages, with the hard fingers. 
 

@@ -2,7 +2,7 @@
 
 For e-Series arms and later ones. An older arm without the "e" in its name? Read [CB3 arms](#cb3-arms-ur3-ur5-ur10) first.
 
-> **Springs close the fingers without power: hands out, nobody under the hand. Red is GND, gray is +24 V.** Designed, not built: this script ran only in a small emulator, never in PolyScope or on an arm. Not a safety device.
+> **Springs close the fingers without power: hands out, nobody under the hand. Red is GND, gray is +24 V.** This script ran only in a small emulator, not in PolyScope or on an arm yet. Not a safety device.
 
 **Before you start:** the hand is tested and homed on a PC ([how to see that](../../host/README.md#with-a-hand)). **UR3e and all CB3 arms give only 600 mA at the tool.** For them set the limit of the hand on the PC. It then moves slower:
 

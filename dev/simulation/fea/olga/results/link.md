@@ -1,6 +1,6 @@
 # Strength of OLGA Link
 
-> **Status: not built, not tested.** Everything here is calculated with finite elements on the final CAD.
+> **Status: CAD and design complete, initial prototyping underway.** Everything here is calculated with finite elements on the final CAD.
 
 The number to look at is the margin: allowed stress divided by the highest stress. Above 1 is inside our limit. We judge the stress **2 mm away** from sharp inside corners, joints and supports, because right at such an edge the calculation has no true value. The tables also give the value 1 mm away. Accidents are compared with the yield point, where the part bends for good. Allowed for printed PET-CF: 16 MPa along the layers and 8 across for a short load, 10 and 5 for a load that stays for hours, yield about 40 and 20. All 579 rows are in [link.csv](link.csv), the largest value of every part in every case.
 

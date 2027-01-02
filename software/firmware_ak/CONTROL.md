@@ -1,6 +1,6 @@
 # Motor control for both grippers
 
-One controller runs OLGA Rail and OLGA Link, with the same motor, board and firmware. **Designed, not built.** Every result below comes from a simulation on a PC. No motor has run this code yet.
+One controller runs OLGA Rail and OLGA Link, with the same motor, board and firmware. Every result below comes from a simulation on a PC. No motor has run this code yet.
 
 How to flash and use it: [README.md](README.md).
 

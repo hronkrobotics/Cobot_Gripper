@@ -1,5 +1,6 @@
 // Opens the finished website in a real browser and does what a reader does. Build first: python dev/site/build.py --check
 //   node dev/site/tools/check.mjs              every page at three widths, then the films, the 3D views, the build steps and the charts
+//   node dev/site/tools/check.mjs only=index   the same, but only pages with this word in their name. For a second look at one message
 //   node dev/site/tools/check.mjs look         the pages against the pictures in dev/site/look, dot by dot
 //   node dev/site/tools/check.mjs look --accept     only for a person, in a terminal: these pictures are right from now on
 // Needs Node 22 and Edge or Chrome. Every message says what is wrong, where, and what to do about it.
@@ -12,13 +13,17 @@ import { launch, serve } from "./browser.mjs";
 const here = join(dirname(fileURLToPath(import.meta.url)), ".."), out = join(here, "_site"), keep = join(here, "look"), shots = join(here, ".wrangler/look");
 if (!existsSync(join(out, "index.html"))) throw new Error("Build the site first: python dev/site/build.py --check");
 const docs = readdirSync(join(out, "docs")).filter((f) => f.endsWith(".html")).map((f) => "docs/" + f), PAGES = ["index.html", "build.html", "results.html", "404.html", ...docs];
-const found = new Set(), bad = (where, what, fix) => found.add(`${where}: ${what}\n    ${fix}`), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const only = process.argv.find((a) => a.startsWith("only="))?.slice(5) ?? "", found = new Set(), bad = (where, what, fix) => found.add(`${where}: ${what}\n    ${fix}`), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const web = await serve(out), b = await launch();
 
 async function open(page, options, then) {
+  if (!page.includes(only)) return;
   const p = await b.page(options), at = `${page} at ${options.width} px`;
   try { await p.go(web.url + page); await wait(300); await then(p, at); }
-  catch (e) { bad(at, e.message.split("\n")[0], "Open the page in a browser and read its console."); }
+  catch (e) { // with what the page was doing, because a message that comes only now and then is hard to find again
+    const now = await p.run(`[document.readyState, document.hidden ? "hidden" : "visible", "scrolled to " + Math.round(scrollY), ...[...document.querySelectorAll(".x3d, #build")].map((q) => q.className + " at " + Math.round(q.getBoundingClientRect().top)), performance.getEntriesByType("resource").slice(-3).map((q) => q.name.split("/").pop()).join(" ")].join(", ")`).catch(() => "the page no longer answers");
+    bad(at, `${e.message.split("\n")[0]} (${now})`, "Open the page in a browser and read its console.");
+  }
   for (const line of p.log.filter((l) => /^(ERROR|HTTP|error|warning) /.test(l) && !/GPU stall|GL Driver/.test(l))) bad(at, `the browser says: ${line.slice(0, 200)}`, "Correct the script or the file it names.");
   await p.close();
 }
@@ -39,7 +44,8 @@ async function differs(p, one, two) { // share of the dots that are not the same
 }
 
 async function pages() {
-  for (const page of PAGES) for (const width of [390, 768, 1280]) await open(page, { width, height: 900 }, async (p, at) => {
+  const todo = PAGES.flatMap((page) => [390, 768, 1280].map((width) => [page, width]));
+  const one = (page, width) => open(page, { width, height: 900 }, async (p, at) => {
     const seen = await p.run(`(async () => {
       for (let y = 0; y < document.documentElement.scrollHeight; y += 800) { scrollTo({ top: y, behavior: "instant" }); await new Promise((ok) => setTimeout(ok, 50)); }
       const name = (e) => e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(" ")[0] : ""), all = [...document.querySelectorAll("body *")];
@@ -50,6 +56,7 @@ async function pages() {
     if (seen.small.length) bad(at, `too small to hit: ${seen.small.join(", ")}`, "Make it at least 24 px high.");
     if (seen.blind.length) bad(at, `does not show: ${seen.blind.join(", ")}`, "Make the picture again.");
   });
+  await Promise.all([1, 2, 3].map(async () => { for (let job; (job = todo.shift()); ) await one(...job); }));      // three pages at a time
 }
 
 async function reader() {

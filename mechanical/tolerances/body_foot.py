@@ -3,7 +3,7 @@
     python body_foot.py          about half a minute, no CAD program. Writes body_foot.md, results/body_foot.csv and results/body_foot_*.png
 
 Drawn sizes are read from the CAD files (common/olga_shared.py, link/params*.py, rail/params*.py, common/fingers.py, common/olga_camera.py), so a change there
-comes through here. Limits come from process.json. How the adding up works: stack.py and README.md. Nothing is built, all results are calculations.
+comes through here. Limits come from process.json. How the adding up works: stack.py and README.md. All results are calculations.
 raw = first print, no coupon.  tuned = after the coupon.  "new" in a name = with the proposed change.
 """
 import importlib
@@ -818,7 +818,7 @@ def page():
     L = []
     w = L.append
     w('# Body, foot, robot side, board and options: does it all fit?\n')
-    w('> **Status: calculated.** Nothing is built and nothing is measured. The page is written by [body_foot.py](body_foot.py): change a size in the CAD, run it, and all numbers follow. Sizes that this work changed always show both values, before and after ([changed_sizes.py](changed_sizes.py)).\n')
+    w('> **Status: calculated.** Nothing is measured. The page is written by [body_foot.py](body_foot.py): change a size in the CAD, run it, and all numbers follow. Sizes that this work changed always show both values, before and after ([changed_sizes.py](changed_sizes.py)).\n')
     n_ok = sum(verdict(k) == 'fine' for k in INFO)
     n_ch = sum(verdict(k) == 'change needed' for k in INFO)
     w(f'We checked {len(INFO)} gaps and lengths between parts. {n_ok} are fine, {len(INFO) - n_ok - n_ch} need a look while building, and {n_ch} need a small change of a drawn size or of a build step.\n')

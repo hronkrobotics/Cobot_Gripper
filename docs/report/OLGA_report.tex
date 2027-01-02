@@ -64,7 +64,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{10pt}
 
-\fcolorbox{black!45}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Draft manuscript, 27 December 2026.} Written in the format of HardwareX. Not submitted and not reviewed. Both hands are designed and tested in simulation. None has been built yet, so every force, play, strength, time and picking figure is calculated or simulated, and the table of measurements is still empty. Text in \todo{red brackets} is what the author has to add before submission.}}
+\fcolorbox{black!45}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Draft manuscript, 27 December 2026.} Written in the format of HardwareX. Not submitted and not reviewed. CAD and design are complete and initial prototyping is underway. Every force, play, strength, time and picking figure is calculated or simulated, and the table of measurements is still empty. Text in \todo{red brackets} is what the author has to add before submission.}}
 
 \textbf{Article title}\\
 OLGA: two open-source robot grippers with the same motor, controller and fingers but different mechanisms
@@ -79,7 +79,7 @@ Haroon Khalid*
 \todo{email address, and a handle if there is one}
 
 \textbf{Abstract}\\
-Ready-made two-finger grippers with a wide stroke cost several thousand dollars. OLGA is a pair of open-source grippers for small robot arms, made of printed parts, a few machined aluminum parts and bought hardware. Both open \val{link.opening_mm}\mm{}, use the same geared motor, control board, firmware and fingers, and keep their grip with springs when the power goes away. \Link{} moves its fingers on parallel arms, driven by a disc with two spiral grooves. \Rail{} moves two jaws on steel rails with a gear and two racks. Since only the mechanism differs, the pair can show what the mechanism does for a grasp. The paper describes the design, parts for about \cad\val{link.cost_all_cad} and \cad\val{rail.cost_all_cad}, the assembly, and tests in simulation: finite elements, 200,000 random hands for the tolerances, bin picking, and the firmware on a simulated motor. By calculation the motor holds \val{link.grip_always_low_N} to \val{link.grip_always_high_N}\N{} per finger for hours, but the printed arms of \Link{} should carry less. Both hands leave about a fifth of the parts in a shallow bin. Nothing has been built yet, so the paper fixes an expected value and a limit for each planned test.
+Ready-made two-finger grippers with a wide stroke cost several thousand dollars. OLGA is a pair of open-source grippers for small robot arms, made of printed parts, a few machined aluminum parts and bought hardware. Both open \val{link.opening_mm}\mm{}, use the same geared motor, control board, firmware and fingers, and keep their grip with springs when the power goes away. \Link{} moves its fingers on parallel arms, driven by a disc with two spiral grooves. \Rail{} moves two jaws on steel rails with a gear and two racks. Since only the mechanism differs, the pair can show what the mechanism does for a grasp. The paper describes the design, parts for about \cad\val{link.cost_all_cad} and \cad\val{rail.cost_all_cad}, the assembly, and tests in simulation: finite elements, 200,000 random hands for the tolerances, bin picking, and the firmware on a simulated motor. By calculation the motor holds \val{link.grip_always_low_N} to \val{link.grip_always_high_N}\N{} per finger for hours, but the printed arms of \Link{} should carry less. Both hands leave about a fifth of the parts in a shallow bin. Measurements are still to come, so the paper fixes an expected value and a limit for each planned test.
 
 \textbf{Keywords}\\
 end effector; bin picking; cam drive; fused filament fabrication; finite element analysis; tolerance analysis
@@ -434,7 +434,7 @@ with Gripper('COM5') as g:
 \section{Validation and characterization}
 \label{sec:validation}
 \subsection{Status and strategy}
-No hand has been built yet. This section therefore has two parts that must not be mixed up. The first part, Sections~\ref{sec:methods} and \ref{sec:results}, holds calculated and simulated results and the checks of the tools. The second part, Section~\ref{sec:plan}, is the plan for the measurements. Its expected values and limits were written down before anything was measured, and its column for measured values is empty.
+The first prototype is underway. This section therefore has two parts that must not be mixed up. The first part, Sections~\ref{sec:methods} and \ref{sec:results}, holds calculated and simulated results and the checks of the tools. The second part, Section~\ref{sec:plan}, is the plan for the measurements. Its expected values and limits were written down before anything was measured, and its column for measured values is empty.
 
 The repository keeps a record for every calculation, with its settings, data and command. There are \val{records.all} records. \val{records.final} of them were made with the parts of today. The other \val{records.open} are open: they used earlier parts or an earlier picking program, or were only a short trial. One case matters for the reader: the picking runs were made with the CAD of 25 December 2026, before the last revision of both hands. Nearly all other results in this paper come from the revised CAD.
 
@@ -606,7 +606,7 @@ All values are calculated or simulated.
 \item Play of \val{link.play_mm} to \val{link.play_high_mm}\mm{} (\Link) and \val{rail.play_mm} to \val{rail.play_high_mm}\mm{} (\Rail) while the springs press.
 \item Keeps \val{link.springs_closed_N} to \val{link.springs_open_N}\N{} (\Link) and \val{rail.springs_closed_N} to \val{rail.springs_open_N}\N{} (\Rail) without power.
 \item Mass \val{link.mass_kg} and \val{rail.mass_kg}~kg, for robots with the flange ISO 9409-1-50-4-M6 and 24~V at the wrist.
-\item \textbf{Not built yet.} The most important open question is the brake. A motor without power must feed its own plug when the springs turn it. If it does not, an open hand snaps shut at every power cut. A switch in the 24~V line that opens when the processor or the motor goes silent is a possible next step.
+\item \textbf{The brake.} The most important open question is the brake. A motor without power must feed its own plug when the springs turn it. If it does not, an open hand snaps shut at every power cut. A switch in the 24~V line that opens when the processor or the motor goes silent is a possible next step.
 \item \textbf{The long-time grip of \Link{} is not met.} The motor can hold 70\N, the plastic around the pins of the outer arms should not. At wide openings our limit for hours is about \val{fea.link_grip_held_max_134_N}\N, half of what was asked.
 \item \textbf{Both hands leave parts beside the walls of a bin,} and the last picking run is still missing.
 \item \textbf{Some of our own models disagree.} The two heat models give \val{link.torque_always_Nm} and \val{rail.torque_always_Nm}~N\,m for one motor. The two numbers for the give of \Link{} are a factor of three apart. For its play, the formula gives \val{link.play_no_springs_mm}\mm{} without springs and the random hands 0.34 to 0.40\mm.

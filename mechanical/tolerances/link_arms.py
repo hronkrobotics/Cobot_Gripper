@@ -1,7 +1,7 @@
 """link_arms.py: tolerance stacks of the arms and fingertips of OLGA Link (loop body, pins 8, arms, bearings 695, knuckle, finger, pad, both sides).
 
     python link_arms.py             writes results/link_arms.csv, results/link_arms_sizes.csv, two pictures and link_arms.md
-Dimensions: ../link/params.py, ../link/params_body.py by import (another copy: set OLGA_LINK). Limits: process.json. Everything is calculated, nothing is built or measured.
+Dimensions: ../link/params.py, ../link/params_body.py by import (another copy: set OLGA_LINK). Limits: process.json. Everything is calculated, nothing is measured.
 The drive (cam, motor, lever plates) has its own page, link_drive.md. Here it is one common shift and one angle for each arm.
 World frame like params.py: x = opening, y = front, z = to the fingertips. An error is real minus drawn."""
 import math
@@ -721,7 +721,7 @@ def page(data, path):
     W, LEAN, SET, SET140 = 'Pads parallel, closed: tips against lower ends', 'Lean of one pad over its length', 'Pads parallel, closed, set with foil', 'Pads parallel, 140 mm open, set with foil while closed'
     E, K = 'End play of an outer arm, ', 'Tightest of the four knuckle places of a hand, '
     top = grouped(r(W))
-    L = ['# OLGA Link, arms and fingertips: do the pads meet?', '', '> **Status: calculated.** Nothing is built and nothing is measured yet. Written by [link_arms.py](link_arms.py), do not edit by hand.', '',
+    L = ['# OLGA Link, arms and fingertips: do the pads meet?', '', '> **Status: calculated.** Nothing is measured yet. Written by [link_arms.py](link_arms.py), do not edit by hand.', '',
          'This page adds up the errors of all parts from the shell to the pads: shells, bearings, pins, arms, knuckles, fingers, pads, left and right. The drive (motor, cam, rollers) has its own page, [link_drive.md](link_drive.md). How it works: [README.md](README.md#how-the-calculation-works). Limits and sources: [PROCESS.md](PROCESS.md).', '',
          f'**Result:** the arms swing freely between the shells. Four things need care:', '',
          f'1. **The pads do not come out parallel by themselves.** Closed, one end can stand {pm(W)} mm apart while the other end touches. {pc(r(W).outside)} of the hands miss the 0.5 mm. Foil under a finger foot repairs it: then {pm(SET)} mm.',

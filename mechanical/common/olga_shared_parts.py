@@ -1,4 +1,4 @@
-"""Own parts that OLGA Rail and OLGA Link share. Numbers and table: olga_shared.py. Designed, not built.
+"""Own parts that OLGA Rail and OLGA Link share. Numbers and table: olga_shared.py.
 
 Frames  Robot Plate, Centring Ring, UR Adapter   world frame, z = 0 on the robot flange (the adapter is drawn with z = 0 on the UR20 flange)
         Board              middle of the board, z = 0 on its upper face

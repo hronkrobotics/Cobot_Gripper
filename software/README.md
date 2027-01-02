@@ -6,7 +6,7 @@ You have a built OLGA Link or OLGA Rail. This page takes you to its first grip. 
 > - **Springs close the fingers, also without power.** Hands out, and nobody under the hand.
 > - **Red is GND, gray is +24 V.** Never 24 V together with a normal USB cable, it can burn the board.
 > - **No answer for 4 s, or `BRAKE BROKEN`:** switch the 24 V off at once.
-> - **Not a safety device.** Designed, not built: this software has only driven simulated hands.
+> - **Not a safety device.** This software has only driven simulated hands so far.
 
 ## The first 10 minutes
 

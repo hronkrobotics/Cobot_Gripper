@@ -2,7 +2,7 @@
 
 How a hand is fixed to a robot, which cable it needs, and what the robot has to carry. Both hands use the same plate, cable and commands.
 
-> **Designed, not built, not tested.** Masses, loads and forces are calculated. No robot has run this software yet.
+> **Status: CAD and design complete, initial prototyping underway.** Masses, loads and forces are calculated. No robot has run this software yet.
 
 **Hand is built and you want to use it?** Go to [software](../../software/README.md). Wiring by pin number and the first grip are on the page of your robot: [Dobot CR3](../../software/robot/dobot_cr3/README.md) · [Universal Robots](../../software/robot/ur/README.md) · [ROS 2](../../software/ros2/README.md) · [any other robot with Modbus RTU](../../software/registers/README.md)
 

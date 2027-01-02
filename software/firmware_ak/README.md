@@ -2,7 +2,7 @@
 
 The program on the [OLGA board](../../electrical/olga_board/README.md). It is the same for OLGA Link and OLGA Rail.
 
-> **Designed, not built.** It compiles and passes its tests against a simulated hand. It has never run on a real board or moved a real motor. All forces, times and speeds here are calculated or simulated. Not a safety device.
+> **Ready for the first prototype.** It compiles and passes its tests against a simulated hand. It has not run on a real board or moved a real motor yet. All forces, times and speeds here are calculated or simulated. Not a safety device.
 
 - [1. Flash it](#1-flash-it)
 - [2. First start](#2-first-start-step-by-step), only for the builder of a new hand

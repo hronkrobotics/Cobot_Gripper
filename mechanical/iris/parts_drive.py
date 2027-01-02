@@ -1,5 +1,5 @@
 """Moving parts of OLGA Iris, and the two metal parts of the motor unit. Arm, Sector and Finger Sleeve are drawn in the arm frame: pivot = Z axis, finger at x = +45, heights = world.
-Sizes: params.py. Designed, not built.
+Sizes: params.py.
 
     Arm             PET-CF, flat top on the bed, three equal ones
     Sector          PET-CF, its top face on the bed, sleeve upward, three equal ones

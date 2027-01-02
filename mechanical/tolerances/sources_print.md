@@ -1,6 +1,6 @@
 # Sources: how exact are the printed parts?
 
-> **Status: published figures and calculations.** OLGA is not built. We have measured nothing yet. The test coupon and the first shell decide.
+> **Status: published figures and calculations.** We have measured nothing yet. The test coupon and the first shell decide.
 
 This page covers the printed parts: PET-CF, 0.4 mm nozzle, mostly 0.2 mm layers, printed on a Flashforge Adventurer 5M or a Bambu Lab A1, and the soft parts in TPU 95A. An error is always **real size minus drawn size**, in mm.
 

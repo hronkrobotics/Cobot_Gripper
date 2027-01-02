@@ -18,7 +18,7 @@
 <!-- values T13 -->
 **Repeats:** 4 for each setting. If single readings scatter by 0.03 and a difference of 0.1 s matters, 3 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Full stroke, opening | s | 0.68 +/-0.19 | 0.63 +/-0.18 | Rail above 1.7, Link above 1.6 | Simulated. expected_sim.cpp, 1 A limit, BRAKE_WATTS 0 |
 | Full stroke, closing | s | 1.4 +/-0.32 | 1.1 +/-0.27 | Rail above 3.4, Link above 2.7 | Simulated. expected_sim.cpp, 1 A limit, BRAKE_WATTS 0 |
@@ -46,7 +46,7 @@
 **Sheet:** `T17_heat.csv`. Here the order is not random, because time is what you look at.
 
 <!-- values T17 -->
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Supply current while holding 50 N | A | 0.15 +/-0.05 | 0.15 +/-0.05 | above 0.6 | Simulated. expected_sim.cpp, 3 W for all electronics (assumed) |
 | Motor warmer than the room in the end, 50 N, on the bench | K | 14 +/-7 | 13 +/-6 | above 35 | Calculated. Rail: heat model of the gripper: 1.05 N m end at 60 C, 50 N on 40 mm take 0.47 N m. Stop: 60 C at the plastic in a room of 25 C. Link: heat model of the gripper: 1.25 N m end at 60 C, 50 N on 40 mm take 0.58 N m. Stop: 60 C at the plastic in a room of 25 C |
@@ -75,7 +75,7 @@
 <!-- values T18 -->
 **Repeats:** 300 strokes in all. With no failure in 300 the true rate is below 1 % (95 % sure). With 50 it would only be below 6 %.
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Strokes that stop although nothing is there | % | 0 +/-1 | 0 +/-1 | above 2 | From a text. software/firmware_ak/CONTROL.md: none in the simulation as long as the noise stays below the limits of T03 |
 <!-- end -->

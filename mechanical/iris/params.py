@@ -1,8 +1,7 @@
 """OLGA Iris: every number of the drive and the arms. Outline of body and crown: params_body.py. Pure Python (math only), Fusion reads it too.
 World frame, mm: robot flange face z = 0, +Z to the fingertips, +Y front, -Y rear (robot cable).
 Three equal arms turn on three pivots. A steel gear on the motor turns three printed toothed sectors, all arms move together, one motor.
-Arm frame: the pivot is the Z axis, the finger stands at x = +45, heights are world heights. Opening turns an arm counter-clockwise seen from above.
-Designed, not built."""
+Arm frame: the pivot is the Z axis, the finger stands at x = +45, heights are world heights. Opening turns an arm counter-clockwise seen from above."""
 import math
 
 # ================================================================ the three arms

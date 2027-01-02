@@ -2,7 +2,7 @@
 
 Nothing here is needed for a first hand. All parts fit OLGA Link and OLGA Rail alike.
 
-> **Status: designed, not built, not tested.** Print times come from the slicer, strengths and views are calculated, prices are from December 2026.
+> **Status: CAD and design complete, initial prototyping underway.** Print times come from the slicer, strengths and views are calculated, prices are from December 2026.
 
 ![Optional parts laid out: long and soft fingers, the camera bracket with its heads, and the round adapter for UR20 and UR30](../../docs/img/build_options.jpg)
 

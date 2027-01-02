@@ -1,4 +1,4 @@
-"""Camera bracket of OLGA Rail and OLGA Link: one U that goes round the front of the foot. Designed, not built. Text: OLGA_SHARED.md
+"""Camera bracket of OLGA Rail and OLGA Link: one U that goes round the front of the foot. Text: OLGA_SHARED.md
 
     from olga_camera import olga_camera_parts
     PARTS, CH, FITS = olga_camera_parts('uvc', grip='link', finger=62)         everything in group 'body'

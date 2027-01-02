@@ -42,7 +42,7 @@ from frames import inverse, matrix4, mul                               # noqa: E
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'dev', 'simulation', 'robots')
 PACKAGE = 'cobot_gripper_robots'
-CREDIT = 'Design: Haroon Khalid. Designed, not built. Written by mechanical/cadkit/export_robot.py, do not edit by hand.'
+CREDIT = 'Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.'
 # AK45-10 V3.0 KV75, numbers of mechanical/common/hand_calc.py (maker page and calculation). Torque in N m at the output, kt_out in V s/rad.
 # hold: for ever from 0.6 A at 24 V, the 10 % loss of the motor's own gearbox is already taken off. efficiency: what rack, pins and bearings behind the motor leave (guess of the study)
 MOTOR = dict(name='AK45-10 V3.0 KV75', hold=2.43, rated=2.5, peak=7.0, inertia=157.33e-7 * 100, friction=0.1, noload_rpm=150.0, kt_out=10 / (75 * 2 * math.pi / 60),

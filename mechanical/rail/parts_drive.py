@@ -1,5 +1,5 @@
 """Own parts of the moving half of OLGA Rail. World frame, closed hand, RIGHT jaw and front half; the left side is the same part turned half a turn about Z.
-Sizes: params.py. Designed, not built.
+Sizes: params.py.
 
     Jaw           6061, milled, black anodised. One part number for both sides
     Hub           6061, turned

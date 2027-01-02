@@ -1,6 +1,6 @@
 # Design spec (locked interfaces)
 
-Everything here is designed, not built. Numbers come from `params.py`, maker drawings, or are marked as calculated.
+This is the first design. OLGA replaced it, and the page is kept to read. Numbers come from `params.py`, maker drawings, or are marked as calculated.
 
 ## What it is
 A low-cost two-finger parallel gripper for the Dobot CR3 and UR arms with the ISO 9409-1-50-4-M6 flange.

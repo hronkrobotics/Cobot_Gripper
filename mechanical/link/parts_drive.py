@@ -1,4 +1,4 @@
-"""Machined parts of the drive of OLGA Link. Designed, not built. Cam Disc and Motor Plate: world frame, closed hand. Lever Plate: frame of the right inner arm.
+"""Machined parts of the drive of OLGA Link. Cam Disc and Motor Plate: world frame, closed hand. Lever Plate: frame of the right inner arm.
 
     Cam Disc       7075-T6, milled from both sides, hard anodised black 0.05. The printed trial cam is in tools.py: groove 13.3, without springs, at most 0.3 N m
     Motor Plate    6061 sheet 3, laser cut, countersunk and one thread by hand

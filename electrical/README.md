@@ -2,7 +2,7 @@
 
 The controller board that sits inside the hand. You need this folder to build a hand.
 
-> **Status: designed, not built, not tested.** Voltages, currents and times are calculated or come from datasheets.
+> **Status: CAD and design complete, initial prototyping underway.** Voltages, currents and times are calculated or come from datasheets.
 
 ![The OLGA board from above](olga_board/docs/board_top.png)
 

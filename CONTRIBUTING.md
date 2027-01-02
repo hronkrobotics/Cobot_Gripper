@@ -1,6 +1,6 @@
 # Contributing
 
-For everybody who wants to report, fix or change something. Nobody has built a hand yet, so the most useful thing is a report from your bench.
+For everybody who wants to report, fix or change something. The most useful thing at the moment is a report from your bench: what fitted, what did not, and what you measured.
 
 **Built one, or a part of one? Send a photo.** Open an [issue](https://github.com/hronkrobotics/Cobot_Gripper/issues) and write what fitted, what did not, and what you measured. Questions go there, too.
 

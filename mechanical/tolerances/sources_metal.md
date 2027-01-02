@@ -1,6 +1,6 @@
 # Published tolerances: metal parts and coatings
 
-> **Status: figures from web pages and standards, read on 2026-12-25. Nothing is built and nothing is measured.** All results on this page are calculations.
+> **Status: figures from web pages and standards, read on 2026-12-25. Nothing is measured yet.** All results on this page are calculations.
 
 **In short**
 

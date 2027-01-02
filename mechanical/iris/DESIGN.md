@@ -2,7 +2,7 @@
 
 The three-finger gripper of the OLGA family (Open Low-cost Gripper for Arms). Three curved arms close round the middle like the iris of a camera, so a round part always ends up in the centre. Good for shafts, cans, rings, jars and bottles.
 
-**Designed, not built, not tested.** Every number here is calculated or comes from a maker page. The CAD, the print files and the drawings are ready. The build guide with pictures, the firmware settings and the simulation still have to be made.
+**CAD and design complete, initial prototyping underway.** Every number here is calculated or comes from a maker page. The CAD, the print files and the drawings are ready. The build guide with pictures, the firmware settings and the simulation still have to be made.
 
 ![OLGA Iris, half open: a dark body with three curved arms and three orange fingers](../../docs/img/iris_hero.jpg)
 
@@ -41,6 +41,7 @@ All numbers of the drive: `calc.py` and `motion.json`. Strength: `fem_arm.py`, `
 
 ## Safety
 
+- **You can print and order now, but do not put the springs in yet.** The build guide and the firmware of this hand are still being written.
 - **Keep fingers and hands out.** The springs pull all the time, also without power.
 - **Set the speed limit of the motor to 60 rpm** in the tool of its maker. At full speed against the open stops the printed teeth can break.
 - **Slow near the ends:** 30 rpm and 1.2 N m at most in the last 6 mm, homing with 10 rpm.

@@ -2,7 +2,7 @@
 
 A driver with the usual `GripperCommand` action, for OLGA Link and OLGA Rail.
 
-> Designed, not built, and **not run in ROS yet**: [what was checked](#what-was-checked). Springs close the fingers without power, so hands out. Not a safety device. [All warnings](../README.md)
+> **Not run in ROS yet**: [what was checked](#what-was-checked). Springs close the fingers without power, so hands out. Not a safety device. [All warnings](../README.md)
 
 **On a Dobot V3 controller** the wrist port is not a serial device for the PC, so this node cannot use it. Take a USB to RS485 adapter there.
 

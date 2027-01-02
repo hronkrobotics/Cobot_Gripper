@@ -1,6 +1,6 @@
 # Body, foot, robot side, board and options: does it all fit?
 
-> **Status: calculated.** Nothing is built and nothing is measured. The page is written by [body_foot.py](body_foot.py): change a size in the CAD, run it, and all numbers follow. Sizes that this work changed always show both values, before and after ([changed_sizes.py](changed_sizes.py)).
+> **Status: calculated.** Nothing is measured. The page is written by [body_foot.py](body_foot.py): change a size in the CAD, run it, and all numbers follow. Sizes that this work changed always show both values, before and after ([changed_sizes.py](changed_sizes.py)).
 
 We checked 62 gaps and lengths between parts. 22 are fine, 31 need a look while building, and 9 need a small change of a drawn size or of a build step.
 

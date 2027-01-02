@@ -1,6 +1,6 @@
 # Soft and hard finger: calculation and design study
 
-Status: **designed, not built.** Every number here is calculated or simulated. Nothing was tested on hardware.
+Every number here is calculated or simulated.
 
 > **This is the study, not the final finger.** The fingers in the CAD came out of it and are different: a soft finger 62 mm high with three fins, and slimmer hard fingers of 62 and 80 mm. Their numbers are in [Fingers](../../../mechanical/common/FINGERS.md). The script for the final hard finger is `hard_final.py`.
 

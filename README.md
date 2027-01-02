@@ -4,7 +4,7 @@ Two robot grippers that you can print and build at home, with one motor, one boa
 
 ![OLGA Link on the left, OLGA Rail on the right](docs/img/both_hero.jpg)
 
-> **Status: designed, not built, not tested.** The pictures come from the CAD, and every force and result is calculated or simulated. You would be the first to build one.
+> **Status: CAD and design complete, initial prototyping underway.** The pictures come from the CAD, and every force and result is calculated or simulated. Measurements on the first prototype come next.
 
 **[Build OLGA Link](mechanical/link/BUILD.md)** · **[Build OLGA Rail](mechanical/rail/BUILD.md)** · [Parts and prices](bom/README.md) · [olga.hronk.ca](https://olga.hronk.ca) · [Safety](SAFETY.md)
 

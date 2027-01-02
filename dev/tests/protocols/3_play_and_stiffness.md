@@ -29,7 +29,7 @@ The springs press the gears to one side with more than 5 N, so play between the 
 <!-- values T08 -->
 **Repeats:** 6 for each setting. If single readings scatter by 0.012 and a difference of 0.02 mm matters, 6 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Play of one fingertip, worst place | mm | 0.04 +/-0.03 | 0.07 +/-0.04 | above 0.3 | Calculated. Rail: mechanical/rail/calc.py, 95 of 100 hands are better. The springs press the gears to one side. Link: mechanical/link/calc.py, 95 of 100 hands are better. The springs press the rollers against one side of the groove |
 
@@ -60,7 +60,7 @@ The springs press the gears to one side with more than 5 N, so play between the 
 <!-- values T09 -->
 **Repeats:** 4 for each setting. If single readings scatter by 0.02 and a difference of 0.05 mm matters, 4 are needed (80 % chance to see it).
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Bend of one fingertip from 0 to 50 N, hard 62 mm finger included, motor taken out | mm | 0.21 +/-0.07 | 1.46 +/-0.71 | Rail above 0.42, Link above 4.3 | Calculated. Rail: mechanical/rail/calc.py, jaw, rails, body, teeth and finger. Link: from 0.75 (mechanical/link/calc.py 0.67 + hard finger 0.08) to 2.17 (whole hand with bearings that tilt, dev/simulation/fea/olga/results/link.md) |
 
@@ -85,7 +85,7 @@ The springs press the gears to one side with more than 5 N, so play between the 
 <!-- values T10 -->
 **Repeats:** 10 for each target and direction, 60 in all. A spread needs many readings: from 60 it is known to about 20 %, from 3 the true one could be six times as large.
 
-| Expected, nothing is measured yet | Unit | Rail | Link | Stop, something is wrong | Where from |
+| Expected (calculated) | Unit | Rail | Link | Stop, something is wrong | Where from |
 |---|---|---|---|---|---|
 | Repeatability of the opening, 3 x standard deviation | mm | 0.04 +/-0.03 | 0.06 +/-0.04 | above 0.3 | Our guess. as much as 0.1 degree of the motor |
 | Difference between closing and opening to the same target | mm | 0.11 +/-0.06 | 0.17 +/-0.08 | Rail above 0.3, Link above 0.5 | Simulated. expected_sim.cpp: friction keeps the motor a little short of its target |

@@ -2,7 +2,7 @@
 
 The controller board inside both hands. It feeds the motor, talks to the robot, and brakes the motor when the power goes away. 70 x 50 mm, and you can solder it yourself: all parts have legs.
 
-> **Designed, not built, not tested.** Voltages, currents and times are calculated or come from datasheets. The board is not a safety device.
+> **Design complete, initial prototyping underway.** Voltages, currents and times are calculated or come from datasheets. The board is not a safety device.
 
 **Build it:** [on a PCB](BUILD_PCB.md) (easier) or [on perfboard](BUILD_PERFBOARD.md) (no board to order). You can order the parts now.
 

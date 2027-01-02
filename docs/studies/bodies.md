@@ -4,7 +4,7 @@ Study from December 2026. The final design differs, see [decisions](../decisions
 
 First the motor and the electronics box stood behind the hand, see [drives](drives.md). Then the rule changed: motor, drive, springs and board go into one closed body. Seven complete hands were drawn, four with swinging arms (L1 to L4) and three with jaws on rails (R1 to R3). All use the AK45-10 motor, the same fingers and a plate that stays on the robot.
 
-Nothing was built. All numbers are calculated. Prices of metal parts are guesses, no quote was asked.
+All numbers are calculated. Prices of metal parts are guesses, no quote was asked.
 
 ## Hands with arms
 

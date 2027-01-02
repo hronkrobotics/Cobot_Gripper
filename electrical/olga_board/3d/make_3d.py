@@ -1,4 +1,4 @@
-"""Makes the 3D model of the finished OLGA board from the data in ../design. Designed, not built.
+"""Makes the 3D model of the finished OLGA board from the data in ../design.
 
     python make_3d.py            writes olga_board_light.step and olga_board_light.glb (own simple shapes), olga_board.step and olga_board.glb
                                  (with the model of the maker of the XIAO, so git ignores these two), and for the gripper CAD
@@ -225,7 +225,7 @@ def dims_text(d):
     sw = next((r for r, p in B.PARTS.items() if p["package"].startswith("SW_")), None)
     mid = lambda r: r2([(d["parts"][r][0] + d["parts"][r][3]) / 2, (d["parts"][r][1] + d["parts"][r][4]) / 2])
     t = ['"""Numbers of the OLGA board, revision %s, that the bodies need. olga_shared.py reads this file by itself.' % B.REV,
-         "Written by electrical/olga_board/3d/make_3d.py from the 3D model: do not edit, run the script again. Calculated, designed, not built.",
+         "Written by electrical/olga_board/3d/make_3d.py from the 3D model: do not edit, run the script again. Calculated.",
          "",
          "Millimetres. Origin: middle of the board outline, upper face = 0, component side up (+z), +x = the edge with the USB socket, +y = row 18, the edge under the cam of OLGA Link.",
          "Same frame as common/step/olga_board.step. Boxes are (x0, y0, z0, x1, y1, z1)."]
@@ -274,7 +274,7 @@ def for_cad():
 
 # --------------------------------------------------------------------------- files
 def write_glb(path, parts, light=False):
-    g = cadio.Glb(TITLE + ("_light" if light else ""), "Designed, not built. " + ("Simple shapes, sizes from datasheets." if light else "XIAO model by Seeed Studio, the rest drawn from datasheets."))
+    g = cadio.Glb(TITLE + ("_light" if light else ""), ("Simple shapes, sizes from datasheets." if light else "XIAO model by Seeed Studio, the rest drawn from datasheets."))
     g.j["asset"]["generator"] = "electrical/olga_board/3d/make_3d.py"
     names = {}
     flat = M.prims({r: v for r, v in parts.items() if r != "Solder"})

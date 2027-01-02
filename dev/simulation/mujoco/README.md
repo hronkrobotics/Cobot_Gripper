@@ -8,7 +8,7 @@ A CR3 arm on the rolling cell takes mixed parts out of one small bin and puts th
 - **OLGA Rail**: two jaws on linear rails, moved by a pinion and two racks.
 - **First design**: the older gripper with a NEMA 17 motor, kept only to compare with. Its own page is [results/first_design/README.md](results/first_design/README.md).
 
-The grippers and the cell are designed, not built. Every number here is simulated or calculated. Nothing was measured on hardware.
+Every number here is simulated or calculated. Nothing was measured on hardware.
 
 **Final CAD.** The numbers of the two OLGA grippers were made on 25 December 2026 from `mechanical/link` and `mechanical/rail`, after the final check of both designs. The small changes of OLGA Link after that day, stronger arms and shells and a steel nut for each finger, are not in these runs. Every part of the results names its CAD folder.
 

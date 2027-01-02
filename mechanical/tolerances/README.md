@@ -1,6 +1,6 @@
 # Tolerances: do the parts fit when nothing is exact?
 
-> **Status: calculated.** Nothing is built and nothing is measured yet. Print the [test coupon](../print_coupon/README.md) and measure the first parts. Your own numbers are better than this page.
+> **Status: calculated.** Nothing is measured yet. Print the [test coupon](../print_coupon/README.md) and measure the first parts. Your own numbers are better than this page.
 
 No printer, mill or laser hits a size exactly. A printed hole comes out too small, a wall is made of whole 0.2 mm layers, a bought pin is a little long. This folder adds up these errors for both hands: every moving part, every assembly, and each part that we print or order. The limits are published figures where we found one. For printed PET-CF there are few, so many of its limits are our estimate, and [they are marked](PROCESS.md).
 
@@ -138,7 +138,7 @@ Each script writes its page, its pictures and its tables in `results/`. `overvie
 
 ## How the calculation works
 
-> **Status: calculated.** Nothing is built and nothing is measured yet. The figures are only as good as the limits that go in.
+> **Status: calculated.** Nothing is measured yet. The figures are only as good as the limits that go in.
 
 A gap in the hand depends on many sizes: a pocket, a bearing, a screw plate, the height of a printed wall. Each one is a little off. This calculation adds these errors up. The tool is [stack.py](stack.py), the limits come from [process.json](process.json).
 

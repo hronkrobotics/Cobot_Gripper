@@ -404,7 +404,7 @@ def write(path, project):
     mx = lambda v: round((v + 2) * U, 3)  # 2 to the right: the left and right edge then sit inside the page border
     used = sorted(set(l for _, l, _, _ in s.syms) | set(k for k, _, _ in s.power))
     out = ["kicad_sch", ["version", 20231120], ["generator", Q("eeschema")], ["generator_version", Q("8.0")], ["uuid", ROOT], ["paper", Q(PAPER)],
-           ["title_block", ["title", Q(B.TITLE)], ["date", Q(B.DATE)], ["rev", Q(B.REV)], ["comment", 1, Q("Designed, not built. Written by electrical/stepper_board/design/make.py from board.py")]],
+           ["title_block", ["title", Q(B.TITLE)], ["date", Q(B.DATE)], ["rev", Q(B.REV)], ["comment", 1, Q("Written by electrical/stepper_board/design/make.py from board.py")]],
            ["lib_symbols"] + [lib_symbol(n) for n in used]]
     for i, (x, y) in enumerate(junctions(s)):
         out.append(["junction", ["at", mx(x), m(y)], ["diameter", 0], ["color", 0, 0, 0, 0], ["uuid", uid("junction", i)]])

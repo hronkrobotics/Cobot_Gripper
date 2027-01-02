@@ -12,4 +12,4 @@ Background reading: why the hands look like this and what was calculated. You do
 | read about motors, guides and springs that we compared | [Early studies](studies/README.md) |
 | know all dangers, with their numbers | [Safety, the details](safety_details.md) |
 
-All of it is calculated or simulated, no hand has been built yet. The folder `img` holds the pictures of all pages.
+All of it is calculated or simulated. The folder `img` holds the pictures of all pages.

@@ -2,7 +2,7 @@
 
 What the computer says about both hands: how strong they are, how the soft finger bends, and how well they pick parts out of a bin. You do not need this folder to build a hand. It is for people who check our numbers or want a model for their own simulation.
 
-> **Status: designed, not built, not tested.** Everything on this page is calculated or simulated. Nothing was measured on a real hand.
+> **Status: CAD and design complete, initial prototyping underway.** Everything on this page is calculated or simulated. Measurements on a real hand come next.
 
 **[All results in charts](../../docs/results/README.md)** · [Robot models, MuJoCo and URDF](robots/README.md) · [Measure a real hand](../tests/README.md)
 

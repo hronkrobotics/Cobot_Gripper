@@ -1,6 +1,6 @@
 # OLGA Link, the drive: do the parts fit together?
 
-> **Status: calculated.** Nothing is built and nothing is measured yet. Written by [link_drive.py](link_drive.py), do not edit by hand.
+> **Status: calculated.** Nothing is measured yet. Written by [link_drive.py](link_drive.py), do not edit by hand.
 
 This page adds up the errors of all parts between the motor and the fingertips: motor, motor plate, cam, rollers, lever plates, arms, stops and springs. How it works: [README.md](README.md#how-the-calculation-works). Limits and sources: [PROCESS.md](PROCESS.md).
 

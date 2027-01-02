@@ -2,7 +2,7 @@
 
 One Python class and one command, `cobot-gripper`, for OLGA Link and OLGA Rail. The board says which hand it is.
 
-> Designed, not built: this ran only against simulated hands. **Springs close the fingers without power, so hands out. Never 24 V together with a normal USB cable.** [All warnings](../README.md)
+> So far this ran only against simulated hands. **Springs close the fingers without power, so hands out. Never 24 V together with a normal USB cable.** [All warnings](../README.md)
 
 ## First grip
 

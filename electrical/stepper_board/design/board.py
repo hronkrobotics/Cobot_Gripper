@@ -1,7 +1,7 @@
 """Gripper controller board: the single source of truth.
 
 Everything in kicad, jlcpcb and docs of this folder is written from this file by make.py.
-Designed, not built.
+
 
 Holes are named like the print on an Adafruit 4786 perfboard: letter = column A to X from left to right,
 number = row 1 to 18 from the bottom, seen from the component side.

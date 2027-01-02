@@ -2,7 +2,7 @@ Study from December 2026. The final design differs, see [decisions](../decisions
 
 # Keeping the grip when the power fails
 
-**Answer: closing springs in both grippers, plus three small parts on the shared board (section 6).** All numbers are calculated ([`scripts/hold_calc.py`](scripts/hold_calc.py)); nothing was built or measured.
+**Answer: closing springs in both grippers, plus three small parts on the shared board (section 6).** All numbers are calculated ([`scripts/hold_calc.py`](scripts/hold_calc.py)).
 
 **What is different in the final hands**
 

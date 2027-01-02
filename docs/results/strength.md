@@ -1,7 +1,7 @@
 <!-- written by python dev/tools/results.py, do not edit by hand -->
 # Strength
 
-> **Status: designed, not built, not tested.** Everything here is calculated or simulated. Nothing was measured on a real hand.
+> **Status: CAD and design complete, initial prototyping underway.** Everything here is calculated or simulated. Measurements on a real hand come next.
 
 [All results](README.md) · [Simulation](../../dev/simulation/README.md) · [Test plan](../../dev/tests/README.md)
 

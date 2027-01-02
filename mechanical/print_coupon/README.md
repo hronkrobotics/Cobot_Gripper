@@ -2,7 +2,7 @@
 
 One small print that shows how the holes, seats, grooves, inserts and glue joints of the hand really come out on your printer. Print it before anything else, once for every printer, nozzle and plastic.
 
-> **Status: designed, not printed yet.** Times and grams come from the slicer. Loads are calculated.
+> **Status: ready to print.** Times and grams come from the slicer. Loads are calculated.
 
 | Print this | When you build | Black PET-CF | Orange TPU, extra plate |
 |---|---|---|---|

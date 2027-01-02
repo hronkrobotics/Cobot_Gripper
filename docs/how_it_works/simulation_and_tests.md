@@ -2,7 +2,7 @@
 
 Every number of OLGA starts as a calculation. This page shows how it becomes a test, and what you should measure first.
 
-> **Status: designed, not built, not tested. Nothing on this page was measured.**
+> **Status: CAD and design complete, initial prototyping underway. Everything on this page is calculated or simulated.**
 
 | | |
 |---|---|

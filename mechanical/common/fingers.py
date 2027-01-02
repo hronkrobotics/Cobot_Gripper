@@ -1,4 +1,4 @@
-"""Fingers for both grippers. Designed, not built. Text version: FINGERS.md
+"""Fingers for both grippers. Text version: FINGERS.md
 
     from fingers import finger_parts
     PARTS, CH, FITS = finger_parts('hard', 62)            'hard' 62 or 80, 'soft' 62

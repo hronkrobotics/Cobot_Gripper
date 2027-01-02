@@ -1,6 +1,6 @@
 # Test plan for the real gripper
 
-**Nothing on this page has been done yet.** The gripper is designed, not built. Every "expected" value is simulated or calculated for the standard settings: DRV8825 at 1.2 A peak, motor 1.7 A and 0.35 N m, 24 V, stiff fingers. Do the tests in this order, write the results into the [table at the end](#results) and keep the log files.
+**This page is a plan for the first design, which OLGA replaced.** Every "expected" value is simulated or calculated for the standard settings: DRV8825 at 1.2 A peak, motor 1.7 A and 0.35 N m, 24 V, stiff fingers. Do the tests in this order, write the results into the [table at the end](#results) and keep the log files.
 
 ## You need
 

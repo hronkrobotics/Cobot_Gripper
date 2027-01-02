@@ -1,6 +1,6 @@
 # Build the OLGA board as a PCB
 
-> **Designed, not built, not tested.** You would be the first. The numbers on this page are calculated or come from datasheets.
+> **Design complete, initial prototyping underway.** The numbers on this page are calculated or come from datasheets.
 
 You order the bare board, then you solder 31 parts and 8 wires by hand in 7 steps, and test the board without the motor. All parts have legs. No PCB service? Build the [same board on a perfboard](BUILD_PERFBOARD.md).
 

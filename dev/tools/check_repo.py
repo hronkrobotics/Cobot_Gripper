@@ -54,6 +54,8 @@ WORDS = [
     ('work notes', 'REPAIR', r'\bT[A]LK\.md\b', None, '.md'),
     ('word from the work behind the scenes', 'REPAIR', r'(?i)\bsub[a]gents?\b|\b[a]gents?\b|\bco-auth[o]red-by\b', r'(?i)<?/?cc:agent|user-agent|(?:mechanical|gripping|cleaning|release|bonding) [a]gent', 'gent co-auth'),
     ('word from the work behind the scenes', 'REPAIR', r'#+ LE[A]D\b|\bLE[A]D (?!if\b|else\b|for\b|in\b|and\b|or\b|is\b|mm\b)[a-z]{3,}|\b(?:by|from|of|the|ask) LE[A]D\b', None, 'lead'),
+    ('old words for the state of the work. Say: CAD and design complete, initial prototyping underway', 'REPAIR',
+     r'(?i)\bdesigned[,:]? (?:but )?n[o]t (?:yet )?(?:built|printed)|\bn[o]t built yet\b|\bn[o]body has (?:ever )?built|\bn[o] hand has been built|\bn[e]ver been built|\bn[o]thing (?:is|was|has been) built|\byou would be the f[i]rst\b', None, 'built printed first'),
     ('name of a helper program', 'REPAIR', r'\bC[l]aude\b|\bAnth[r]opic\b|\bcl[a]ude\.ai\b', None, 'ude anth'),
     ('name of a work group', 'LOOK', r'\b[Oo]wner[:,]? [A-Z]{4,}\b|\b(?:RAIL|LINK) (?:DRIVE|BODY)\b', None, 'owner drive body'),
     ('name of another maker of grippers, OLGA does not compare itself with them by name', 'REPAIR',

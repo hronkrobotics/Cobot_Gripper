@@ -1429,7 +1429,7 @@ def report():
 
 TEXT = """# Strength of OLGA Rail
 
-> **Status: not built, not tested.** Everything here is calculated with finite elements on the final CAD.
+> **Status: CAD and design complete, initial prototyping underway.** Everything here is calculated with finite elements on the final CAD.
 
 The number to look at is the margin: allowed stress divided by the highest stress more than 1 mm away from sharp edges. Above 1 is inside our limit. Accidents are compared with the yield point, where the part bends for good. All rows are in [rail.csv](rail.csv). A push such as 0/50/0 N there means: outward, toward the shell of this finger, up. Make them again with `python dev/simulation/fea/olga/rail.py`.
 

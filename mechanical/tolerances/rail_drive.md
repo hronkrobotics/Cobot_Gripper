@@ -1,6 +1,6 @@
 # OLGA Rail, the drive: how the errors add up
 
-> **Status: calculated.** Nothing is built and nothing is measured. The limits come from [process.json](process.json), most limits of printed parts are our estimate.
+> **Status: calculated.** Nothing is measured. The limits come from [process.json](process.json), most limits of printed parts are our estimate.
 
 This page follows the drive of the Rail: motor, motor plate, hub, gear, two racks, shims and springs. It says which gaps stay open when every part is a little off, and what you must do by hand. All numbers come from [rail_drive.py](rail_drive.py), the way of counting is on the [first page](README.md#how-the-calculation-works). Sizes in mm, forces in N.
 

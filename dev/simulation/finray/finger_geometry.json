@@ -1,6 +1,6 @@
 {
  "units": "mm",
- "status": "designed, not built. Stiffness and stress values are simulated",
+ "status": "Stiffness and stress values are simulated",
  "frame": "x = distance behind the pad plane, z = height above the seat, y = width, 0 at the finger centre line",
  "same_part_left_and_right": "yes. The left finger is the right one turned 180 deg about z",
  "pre_touch": "gripper position 0 for both types: soft front face and hard pad face lie on x = 0. The soft fingers meet on the flat lower part and on the last 4 mm of the tip, the hollow between them stays open until something fills it",

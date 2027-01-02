@@ -1,7 +1,7 @@
 <!-- made by mechanical/iris/buy_list.py, do not edit -->
 # Parts for OLGA Iris
 
-Everything for one OLGA Iris, the three-finger hand. **Designed, not built.** What each part is: [the page of OLGA Iris](../mechanical/iris/DESIGN.md).
+Everything for one OLGA Iris, the three-finger hand. **CAD and design complete, initial prototyping underway.** What each part is: [the page of OLGA Iris](../mechanical/iris/DESIGN.md).
 
 [OLGA Link](OLGA_LINK.md) · [OLGA Rail](OLGA_RAIL.md) · [Board](BOARD.md) · [Tools](TOOLS.md) · [Details](details.md)
 

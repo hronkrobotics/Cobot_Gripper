@@ -1,6 +1,6 @@
 # The drive of OLGA Rail
 
-> **Status: designed, not built, not tested.** Every force, time and play on this page is calculated.
+> **Status: CAD and design complete, initial prototyping underway.** Every force, time and play on this page is calculated.
 
 One small gear on the motor stands between two toothed bars. It pushes one to the left and one to the right. Each bar carries a finger, and each finger slides on its own steel rail.
 
