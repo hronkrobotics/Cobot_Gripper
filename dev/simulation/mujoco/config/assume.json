@@ -1,5 +1,5 @@
 {
-  "_about": "Numbers of the two OLGA grippers that no drawing gives. ASSUMED or taken from the calculations of the studies, nothing is measured. from_cad.py uses them only where motion.json, params.py or calc.py say nothing.",
+  "_about": "Numbers of the OLGA grippers that no drawing gives. ASSUMED or taken from the calculations of the studies, nothing is measured. from_cad.py uses them only where motion.json, params.py or calc.py say nothing.",
   "link": {
     "efficiency": 0.93, "drag_Nm": 0.1,
     "play_mm": 0.5, "_play": "free play of one fingertip when the springs do not press, mm. Study L4: 0.46 to 0.77. The springs take it up as long as nobody pulls harder than they do",
@@ -11,5 +11,10 @@
     "play_mm": 0.27, "_play": "mechanical/rail/calc.py, springs not pressing: 0.16 usual, 0.27 for 95 of 100 hands, 0.34 at most",
     "stiffness_N_mm": [[0, 238], [140, 238]], "_stiffness": "study R2: 0.21 mm at 50 N, without the finger",
     "spring": [[0, 25.5], [70, 37], [140, 49]], "torque_limit": [[0, 1.5], [140, 1.5]], "overtravel_mm": 1.0
+  },
+  "iris": {
+    "_about": "mechanical/iris/motion.json gives all of these, they are only here in case it is missing",
+    "efficiency": 0.95, "drag_Nm": 0.119, "play_mm": 0.42, "stiffness_N_mm": [[4, 137], [150, 169]],
+    "spring": [[4, 7.0], [80, 13.6], [150, 47.1]], "torque_limit": [[4, 1.15], [80, 0.95], [150, 0.3]], "overtravel_mm": 0.4
   }
 }

@@ -30,7 +30,7 @@ def comparison(rows):
     out.append(table(['Bin', 'Gripper', 'Parts moved', 'Bins emptied', 'Grips that worked', 'Median time per pick', 'Pushes', 'Arm stops'], [
         (WHERE[r['bin']], say(r), f"{r['parts_moved']['good']} of {r['parts_moved']['of']}, {r['parts_moved']['pct']:.1f} % ({r['parts_moved_ci95_runs_resampled'][0]:.0f} to {r['parts_moved_ci95_runs_resampled'][1]:.0f})", pc(r['bins_emptied']),
          f"{r['grips']['good']} of {r['grips']['of']}", f"{r['cycle_s']} s" if r['cycle_s'] else '', r['pushes'], r['arm_stops']) for r in rows]))
-    D = [(WHERE[r['bin']], f'{say(r)} against {t}', r[k]) for r in rows for k, t in (('against_first_design', 'the first design'), ('against_rail', 'OLGA Rail')) if k in r]
+    D = [(WHERE[r['bin']], f'{say(r)} against {t}', r[k]) for r in rows for k, t in (('against_first_design', 'the first design'), ('against_link', 'OLGA Link'), ('against_rail', 'OLGA Rail')) if k in r]
     if D:
         out.append('The same runs compared one by one. If the interval does not contain 0, the difference is probably more than chance. An interval that ends close to 0 is a weak sign, because several pairs are compared:')
         out.append(table(['Bin', 'Compared', 'Parts per run, more or fewer', '95 % interval', 'Bins emptied only by the first named, only by the second'], [(b, n, f"{d['parts_per_run']:+.2f}", f"{d['ci95'][0]:+.1f} to {d['ci95'][1]:+.1f}", f"{d['empty_only_here']}, {d['empty_only_there']}") for b, n, d in D]))
@@ -97,7 +97,7 @@ def block(g):
         T = {b: pd.read_csv(top / b / 'by_part.csv').set_index('part') for b in B}
         t, num = T[B[0]], lambda v, u='': '' if pd.isna(v) else f'{v:g}{u}'
         out.append('**By part**')
-        out.append(table(['Part', 'Mass, g', *(f'Moved, {WHERE[b]}' for b in B), 'Force per pad, N', 'Movement in the hand, median, highest, mm'],
+        out.append(table(['Part', 'Mass, g', *(f'Moved, {WHERE[b]}' for b in B), 'Force of each finger, N', 'Movement in the hand, median, highest, mm'],
                          [(k, num(t.mass_g[k]) if 'mass_g' in t else '', *(f'{int(T[b].good[k])} of {S[b]["runs"]}' for b in B), num(t.pad_N[k]) if 'pad_N' in t else '', f'{num(t.slip_mm_median[k])}, {num(t.slip_mm_max[k])}' if 'slip_mm_max' in t else '') for k in t.index]))
         l = L[B[0]]
         out.append('**Load on the robot**')
@@ -110,7 +110,7 @@ def block(g):
         s = S['tray']
         T = pd.read_csv(top / 'tray' / 'by_part.csv')
         out.append('**Table test: small parts lying free on a tray**')
-        out.append(f"{s['runs']} runs with 12 parts each, 0.4 to 5 g, 3 to 10 mm high, 10 to 15 N per pad, fingertips 0.8 mm over the tray. Moved: {pc(s['parts_moved'])}. Grips that worked: {pc(s['pick_attempts'])}. "
+        out.append(f"{s['runs']} runs with 12 parts each, 0.4 to 5 g, 3 to 10 mm high, 10 to 15 N at each finger, fingertips 0.8 mm over the tray. Moved: {pc(s['parts_moved'])}. Grips that worked: {pc(s['pick_attempts'])}. "
                    f"Median {s['cycle_s']['median']} s per pick, {s['parts_per_minute']} parts per minute. Movement in the hand: median {s['slip_mm']['median']} mm, highest {s['slip_mm']['max']} mm.")
         bad = T[T.good < s['runs']]
         out.append('Not always moved: ' + ', '.join(f'{r.part} {int(r.good)} of {s["runs"]}' for r in bad.itertuples()) + '.' if len(bad) else 'Every kind of part was moved in every run.')
@@ -155,7 +155,7 @@ def main():
     c = ROOT / 'results' / 'comparison.json'
     if c.exists():
         put('comparison', comparison(json.loads(c.read_text(encoding='utf-8'))))
-    for g in ('link', 'rail'):
+    for g in ('link', 'rail', 'iris'):
         if (common.CONFIG / f'{g}.json').exists():
             put(g, block(g))
     f.write_text(s, encoding='utf-8', newline='\n')

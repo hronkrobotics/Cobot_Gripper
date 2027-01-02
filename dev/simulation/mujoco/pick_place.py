@@ -24,10 +24,17 @@ from common import MM, RAD, quat, rot, rotvec
 from scene_model import compile_scene
 
 HOME = ((.36, .285, 1.150), 0.0)                       # flange position and tool turn of the ready pose
-LOG = (['t_s', 'state', 'pick', 'part'] + [f'q{i}_deg' for i in range(1, 7)] + [f'dq{i}_deg_s' for i in range(1, 7)] + [f'tau{i}_Nm' for i in range(1, 7)] +
-       ['opening_mm', 'motor_Nm', 'drive_N', 'pad_r_N', 'pad_l_N', 'shear_r_N', 'shear_l_N', 'part_x_mm', 'part_y_mm', 'part_z_mm', 'part_qw', 'part_qx', 'part_qy', 'part_qz',
-        'flange_fx_N', 'flange_fy_N', 'flange_fz_N', 'flange_tx_Nm', 'flange_ty_Nm', 'flange_tz_Nm', 'base_fx_N', 'base_fy_N', 'base_fz_N', 'base_mx_Nm', 'base_my_Nm', 'base_mz_Nm'])
-DEC = [3, None, None, None] + [2] * 6 + [1] * 6 + [2] * 6 + [2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1]
+
+
+def columns(keys):
+    """names and decimals of the log. Every finger has its own normal and shear force: r and l, or 1 2 3"""
+    joints = lambda a, b, n: [(f'{a}{i}_{b}', n) for i in range(1, 7)]
+    C = [('t_s', 3), ('state', None), ('pick', None), ('part', None), *joints('q', 'deg', 2), *joints('dq', 'deg_s', 1), *joints('tau', 'Nm', 2),
+         ('opening_mm', 2), ('motor_Nm', 3), ('drive_N', 1), *((f'pad_{k}_N', 1) for k in keys), *((f'shear_{k}_N', 1) for k in keys),
+         ('part_x_mm', 1), ('part_y_mm', 1), ('part_z_mm', 1), ('part_qw', 3), ('part_qx', 3), ('part_qy', 3), ('part_qz', 3),
+         ('flange_fx_N', 1), ('flange_fy_N', 1), ('flange_fz_N', 1), ('flange_tx_Nm', 2), ('flange_ty_Nm', 2), ('flange_tz_Nm', 2),
+         *((f'base_f{k}_N', 1) for k in 'xyz'), *((f'base_m{k}_Nm', 1) for k in 'xyz')]
+    return [n for n, _ in C], [d for _, d in C]
 
 
 class Cell:
@@ -57,10 +64,10 @@ class Cell:
         mujoco.mj_forward(m, d)
         self.drive, self.fw = self.hand.drive(m, d)
         self.kp, self.kv = m.actuator_gainprm[:6, 0].copy(), -m.actuator_biasprm[:6, 2]
-        side = lambda n: next((k for k, s in enumerate('rl') if n.startswith((f'pad_{s}', f'line_{s}'))), -1)      # 0 right, 1 left, -1 other
+        side = lambda n: next((k for k, s in enumerate(self.hand.KEYS) if n.startswith((f'pad_{s}', f'line_{s}', f'end_{s}'))), -1)      # number of the finger, -1 other
         self.pad_of = np.array([side(m.geom(i).name) for i in range(m.ngeom)])
         self.sens = {n: m.sensor(n).adr[0] for n in ('flange_f', 'flange_t', 'base_f', 'base_t')}
-        self.grip_body, self.fence = m.body('grip_base').id, [m.geom(f'fence_{i}').id for i in range(4)]
+        self.grip_body, self.fence = m.body('grip_base').id, [i for i in range(m.ngeom) if m.geom(i).name.startswith('fence_')]
         self.every, self.rec_every = round(1000 / log_hz), round(1000 / record_hz) if record_hz else 0
         self.rows, self.rec, self.rec_t, self.n = [], [], [], 0
         self.state, self.pick, self.part, self.logging = 'FILL', 0, -1, False
@@ -92,8 +99,8 @@ class Cell:
             time.sleep(max(0, d.time - (time.time() - self.t_real)))
 
     def pad_forces(self):
-        """normal and shear force at the right and left pad (N)"""
-        F, d = np.zeros((2, 2)), self.d
+        """normal and shear force at every finger (N): right and left, or 1 2 3"""
+        F, d = np.zeros((self.hand.COUNT, 2)), self.d
         side = self.pad_of[d.contact.geom[:d.ncon]].reshape(-1, 2).max(1)
         for i in np.flatnonzero(side >= 0):
             mujoco.mj_contactForce(self.m, d, i, self.f6)
@@ -129,7 +136,7 @@ class Cell:
         f, t = self.wrench()
         s, k = d.sensordata, self.sens
         self.rows.append([d.time - self.t0, self.state, self.pick, self.parts[self.part]['name'] if self.part >= 0 else '', *np.degrees(d.qpos[:6]), *np.degrees(d.qvel[:6]),
-                          *d.actuator_force[:6], self.fw.opening() / MM, self.drive.motor_torque(), self.drive.thrust, F[0, 0], F[1, 0], F[0, 1], F[1, 1],
+                          *d.actuator_force[:6], self.fw.opening() / MM, self.drive.motor_torque(), self.drive.thrust, *F[:, 0], *F[:, 1],
                           *(o[:3] / MM), *o[3:], *f, *t, *s[k['base_f']:k['base_f'] + 3], *s[k['base_t']:k['base_t'] + 3]])
 
     # ---- arm and gripper commands ----
@@ -658,9 +665,10 @@ def run(seed, verbose=False, save=None, record_hz=0, log_hz=25, viewer=False):
         save.mkdir(parents=True, exist_ok=True)
         with gzip.open(save / f'log_seed{seed:03d}.csv.gz', 'wt', newline='', compresslevel=9) as f:
             w = csv.writer(f)
-            w.writerow(LOG)
+            names, digits = columns(cell.hand.KEYS)
+            w.writerow(names)
             for r in cell.rows:
-                w.writerow([v if k is None else (f'{v:.{k}f}'.rstrip('0').rstrip('.') if k else int(v)) for v, k in zip(r, DEC)])
+                w.writerow([v if k is None else f'{v:.{k}f}'.rstrip('0').rstrip('.') for v, k in zip(r, digits)])
         if record_hz:
             np.savez_compressed(save / f'replay_seed{seed:03d}.npz', qpos=np.array(cell.rec), t=np.array(cell.rec_t), start=start,
                                 picks=json.dumps(p.picks), seed=seed)

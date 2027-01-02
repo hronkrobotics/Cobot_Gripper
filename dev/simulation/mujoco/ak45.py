@@ -1,7 +1,9 @@
-"""Motor, transmission, springs and controller of the two OLGA grippers.
+"""Motor, transmission, springs and controller of the OLGA grippers.
 
-Drive       the AK45-10 turns the cam disc (Link) or the pinion (Rail). What it turns moves both fingers through play and a
+Drive       the AK45-10 turns the cam disc (Link) or the pinion (Rail, Iris). What it turns moves all fingers through play and a
             stiffness, both ways: a finger that is pushed also pushes back on the motor. Closing springs act on every finger.
+Opening     two fingers: the way between the pads. Three fingers: the diameter of the round part that fits between them. A finger moves half of
+            it, so n fingers that press with F each need the motor torque F * n/2 * slope. n/2 is called self.pairs here: 1 or 1.5.
 Controller  the same thinking as software/firmware_ak (lib/grip_control, described in CONTROL.md there), ready state only: planned
             move, contact seen from the motor torque, force ramp, hold, part lost. It only knows angle, speed and torque of the motor.
             Homing, faults and temperature are left out. The gripper is taken as homed.
@@ -67,7 +69,8 @@ class Drive:
         self.q, self.v = m.jnt_qposadr[j], m.jnt_dofadr[j]
         self.half = Table(self.g.table.a + np.linspace(0, 1, 400) * self.g.table.n / self.g.table.k, [self.g.table(a) / 2 * MM for a in self.g.table.a + np.linspace(0, 1, 400) * self.g.table.n / self.g.table.k])
         self.side = []
-        for s in 'rl':
+        self.keys = list(J['finger'])                                  # 'r', 'l' or '1', '2', '3'
+        for s in self.keys:
             b = J['drive_joint'][s]
             c = J['bodies'][b]['joint']
             k = m.joint(f'drive_{s}').id
@@ -76,11 +79,11 @@ class Drive:
         self.play = (M['play_mm'] if play is None else play) * MM / 2
         o, k = np.array(M['stiffness'], float).T
         self.k = Table(o, k * 1000)
-        mass = sum(b['mass_g'] for b in J['bodies'].values() if b['side'] == 'r') / 1000
+        mass = sum(b['mass_g'] for b in J['bodies'].values() if b['side'] == self.keys[0]) / 1000
         self.c = 2 * .15 * math.sqrt(float(np.max(k)) * 1000 * mass)   # 15 % of critical, assumed
         self.drag, self.eta = M['drag_Nm'], M['efficiency']
         self.a = m.actuator('motor').id
-        self.push, self.load, self.thrust = [0.0, 0.0], 0.0, 0.0       # N that the motor puts on each finger (+ = closing), N m that comes back to it
+        self.push, self.load, self.thrust = [0.0] * len(self.keys), 0.0, 0.0       # N that the motor puts on each finger (+ = closing), N m that comes back to it
         self.torque = 0.0
         self.springs_on = True
 
@@ -103,7 +106,7 @@ class Drive:
             F = f - (self.g.springs(2000 * x) if self.springs_on else 0.0)
             d.qfrc_applied[v] = F * r
         self.load = back * slope
-        self.thrust = (self.push[0] + self.push[1]) / 2 + self.g.springs(o)          # force on one pad when the fingers stand still, N
+        self.thrust = sum(self.push) / len(self.push) + self.g.springs(o)          # force on one pad when the fingers stand still, N
         d.qfrc_applied[self.v] = self.load
         self.m.dof_frictionloss[self.v] = self.drag + (1 - self.eta) * abs(self.load)
 
@@ -124,7 +127,7 @@ clamp = lambda x, lo, hi: lo if x < lo else hi if x > hi else x
 
 class Controller:
     """see lib/grip_control/src/controller.cpp. Names and numbers are those of 25 December 2026, 11:13. from_cad.py puts newer numbers in.
-    Not here: slowly near the stops (below 5 mm and at the open end), homing, parking, heat"""
+    Not here: slowly near the stops of OLGA Link and OLGA Rail (below 5 mm and at the open end), homing, parking, heat"""
     DT = .001
     BAND, PRESS_DAMP, OBSERVER, LATENCY = 100.0, 1.3, 250.0, .002
     CONTACT_N, CONTACT_MS, MOVE_N, PEAK_PER_SPEED = 4.0, 2, 15.0, .30
@@ -142,10 +145,14 @@ class Controller:
         for k, v in J.get('controller', {}).items():                         # numbers that from_cad.py read from the firmware. Studies without them keep the ones above
             if getattr(Controller, k) == FIRST[k]:                          # a test may have changed one on purpose
                 setattr(self, k, v)
-        self.mass = sum(b['mass_g'] for b in J['bodies'].values() if b['side'] == 'r') / 1000
+        self.pairs = len(drive.keys) / 2
+        self.mass = sum(b['mass_g'] for b in J['bodies'].values() if b['side'] == drive.keys[0]) / 1000
         self.rotor = ROTOR + J['bodies'][J['motor']].get('about_axis', 0.0)
         self.friction = drive.drag
         self.K = Table(*np.array(J['motion']['stiffness'], float).T)       # the calculated one of this hand, only the robot program uses it: see width()
+        q = J['motion'].get('speed_limit')                                 # only OLGA Iris has one: dict(rpm, near_mm, near_rpm). Its printed teeth must not hit the stops fast
+        self.fast = (lambda o: 1e3) if not q else lambda o: (q['rpm'] if q['near_mm'] < o < self.g.top - q['near_mm'] else q['near_rpm']) * math.pi / 30
+        self.open_max = J['motion'].get('open_limit', TORQUE_MAX)          # N m, the most it may open with. Only OLGA Iris has a lower one
         self.steepest = max(self.g.table.both(a)[1] for a in np.linspace(self.g.back(0.0), self.g.back(self.g.top), 60))
         self.motion, self.contact, self.reason = STANDING, 3, ''
         self.goal = dict(opening=0.0, speed=50.0, force=30.0, expected=None)
@@ -169,15 +176,15 @@ class Controller:
         self.calm += .05 * (self.closing - self.calm)
         self.push = -dr.torque
         arm = self.slope * .0005
-        self.J = self.rotor + 2 * self.mass * arm * arm
-        self.spring = self.g.springs(self.o) * self.slope * .001           # N m
+        self.J = self.rotor + 2 * self.pairs * self.mass * arm * arm
+        self.spring = self.g.springs(self.o) * self.pairs * self.slope * .001      # N m
 
     def torque_for(self, F):
         """N m for F on each pad, with the losses of the way"""
-        return F * self.slope * .001 / self.g.eff
+        return F * self.pairs * self.slope * .001 / self.g.eff
 
     def force_of(self, T):
-        return T * 1000 * self.g.eff / self.slope
+        return T * 1000 * self.g.eff / (self.pairs * self.slope)
 
     def observe(self):
         """force that somebody puts against closing, from the torque balance of the rotor"""
@@ -209,7 +216,7 @@ class Controller:
 
     def plan(self, target, speed):
         rate, way = 2 * self.ACC, target - self.plan_at
-        top = min(2 * speed, math.sqrt(1.8 * rate * abs(way)))
+        top = min(2 * speed, math.sqrt(1.8 * rate * abs(way)), self.fast(self.plan_at) * self.slope)
         before = self.plan_v
         self.plan_v = clamp(top if way >= 0 else -top, before - rate * self.DT, before + rate * self.DT)
         self.plan_a = (self.plan_v - before) / self.DT
@@ -247,7 +254,7 @@ class Controller:
             self.plan(target, speed)
             self.moved += 1
             against = self.outside if closes else -self.outside
-            need = self.CONTACT_N * max(self.slope, .5 * self.steepest) * .001 / self.g.eff + .35 * self.friction + .3 * self.J * abs(self.plan_a) / self.slope
+            need = self.CONTACT_N * self.pairs * max(self.slope, .5 * self.steepest) * .001 / self.g.eff + .35 * self.friction + .3 * self.J * abs(self.plan_a) / self.slope
             self.ms = self.ms + 1 if against > need else 0
             slow = abs(self.calm * self.slope) < .1 * abs(self.plan_v) or abs(self.plan_at - self.o) > 4.9
             self.stall = self.stall + 1 if slow and self.moved > 50 else 0
@@ -316,8 +323,8 @@ class Controller:
         spring, S = self.spring, self.slope
         if self.motion in (PRESSING, GRIPPING):
             F, loss = self.force_now, 1 + (1 / self.g.eff - 1) * self.sign
-            T = spring - (F * S * .001 * loss + self.sign * self.friction)
-            K = self.PAD_K * S * S / 2000
+            T = spring - (F * self.pairs * S * .001 * loss + self.sign * self.friction)
+            K = self.PAD_K * self.pairs * S * S / 2000
             kd = clamp(self.PRESS_DAMP * 2 * math.sqrt(K * self.J), 2 * self.J * self.BAND, 4.5)
             c, lo, hi = [0.0, 0.0, 0.0, kd, T], -TORQUE_MAX, TORQUE_MAX
             lim = self.g.limit(self.o)
@@ -328,8 +335,8 @@ class Controller:
             kp, kd = self.J * self.BAND ** 2, 2 * self.J * self.BAND
             T = spring + .8 * self.friction * clamp(self.plan_v / 5, -1, 1) + self.J * self.plan_a / S
             allowed = max(2 * self.CONTACT_N, min(self.goal['force'], self.MOVE_N)) if self.motion == MOVING else 2 * self.MOVE_N
-            room = allowed * S * .001 / self.g.eff + self.friction + .0015 * abs(self.closing) * kp
-            c, lo, hi = [self.g.back(self.plan_at), self.plan_v / S, kp, kd, T], T - room, T + room
+            room = allowed * self.pairs * S * .001 / self.g.eff + self.friction + .0015 * abs(self.closing) * kp
+            c, lo, hi = [self.g.back(self.plan_at), self.plan_v / S, kp, kd, T], T - room, min(T + room, self.open_max)
         along, brake = min(TORQUE_MAX, self.torque_limit(self.closing)), min(TORQUE_MAX, self.torque_limit(0.0))
         cap_close, cap_open = (along, brake) if self.closing > 0 else (brake, along)
         total = c[2] * (c[0] - (self.angle - self.closing * self.LATENCY)) + c[3] * (c[1] + self.closing) + c[4]
@@ -381,7 +388,8 @@ class Controller:
 
     def time_for(self, width):
         way = abs(width / MM - self.o) / 2
-        v = self.MAX_V if width / MM > self.o else min(self.MAX_V, self.brake_speed())
+        v = min(self.MAX_V, self.fast((width / MM + self.o) / 2) * self.slope / 2)
+        v = v if width / MM > self.o else min(v, self.brake_speed())
         return way / v + v / self.ACC + .05
 
     def time_left(self):

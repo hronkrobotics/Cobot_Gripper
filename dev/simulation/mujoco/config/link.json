@@ -5,9 +5,9 @@
  "title": "OLGA Link",
  "folder": "mechanical/link",
  "study": false,
- "status": "design in mechanical/link as it was on 2026-12-25 16:20",
+ "status": "design in mechanical/link as it was on 2027-01-02 07:34",
  "fingers": "fingers",
- "source_sha1": "a37d52e96202",
+ "source_sha1": "6af570f97006",
  "joints_from": "found in table.py by cadkit/joints.py",
  "fixed": "body",
  "motor": "cam",
@@ -28,19 +28,19 @@
     0.0,
     0.0
    ],
-   "mass_g": 648.851,
+   "mass_g": 655.657,
    "com": [
-    -0.0614625,
-    -4.88184,
-    48.5142
+    -0.0608444,
+    -4.74148,
+    48.6708
    ],
    "inertia": [
-    827217.0,
-    953641.0,
-    725732.0,
-    -11396.2,
-    -381.214,
-    22677.1
+    829826.0,
+    968463.0,
+    742355.0,
+    -11401.8,
+    -433.395,
+    20983.7
    ],
    "joint": null,
    "visual": [
@@ -221,19 +221,19 @@
     0.0,
     58.8
    ],
-   "mass_g": 73.4507,
+   "mass_g": 69.5441,
    "com": [
-    -0.104069,
-    17.7349,
-    58.554
+    -0.136243,
+    17.651,
+    58.5792
    ],
    "inertia": [
-    36673.6,
-    71656.3,
-    35850.9,
-    52.8746,
-    -907.821,
-    -23.6632
+    34961.8,
+    68040.1,
+    33890.4,
+    50.0212,
+    -716.915,
+    -21.7918
    ],
    "joint": {
     "kind": "turn",
@@ -425,7 +425,7 @@
     }
    ],
    "contact": [],
-   "about_axis": 7.16616e-05
+   "about_axis": 6.80448e-05
   },
   "inR": {
    "parent": "body",
@@ -435,19 +435,19 @@
     0.0,
     81.7
    ],
-   "mass_g": 110.38,
+   "mass_g": 116.71,
    "com": [
-    20.9992,
-    3.71929,
-    114.513
+    21.1716,
+    3.20043,
+    114.718
    ],
    "inertia": [
-    122515.0,
-    93597.9,
-    44230.0,
-    -1278.62,
-    15814.5,
-    5299.7
+    126155.0,
+    96106.8,
+    46070.2,
+    -1031.56,
+    16216.8,
+    5089.23
    ],
    "joint": {
     "kind": "turn",
@@ -700,19 +700,19 @@
     0.0,
     78.5
    ],
-   "mass_g": 87.7498,
+   "mass_g": 88.6524,
    "com": [
-    40.1972,
-    -0.284657,
-    103.546
+    40.1785,
+    -0.281745,
+    104.006
    ],
    "inertia": [
-    90304.5,
-    68575.7,
-    32419.9,
-    54.1511,
-    10655.8,
-    -711.781
+    92169.1,
+    70375.9,
+    32484.6,
+    54.9004,
+    10758.9,
+    -723.189
    ],
    "joint": {
     "kind": "turn",
@@ -939,19 +939,19 @@
     0.0,
     81.7
    ],
-   "mass_g": 110.38,
+   "mass_g": 116.71,
    "com": [
-    -20.9875,
-    3.71929,
-    114.51
+    -21.1606,
+    3.20043,
+    114.716
    ],
    "inertia": [
-    122479.0,
-    93573.3,
-    44241.6,
-    1277.82,
-    -15891.2,
-    5299.88
+    126119.0,
+    96082.7,
+    46082.3,
+    1030.05,
+    -16293.1,
+    5089.58
    ],
    "joint": {
     "kind": "turn",
@@ -1204,19 +1204,19 @@
     0.0,
     78.5
    ],
-   "mass_g": 87.7498,
+   "mass_g": 88.6524,
    "com": [
-    -40.1825,
-    -0.284657,
-    103.543
+    -40.164,
+    -0.281745,
+    104.003
    ],
    "inertia": [
-    90279.1,
-    68593.8,
-    32463.4,
-    -67.3298,
-    -10705.2,
-    -708.716
+    92144.0,
+    70394.3,
+    32528.0,
+    -67.5127,
+    -10807.7,
+    -720.255
    ],
    "joint": {
     "kind": "turn",
@@ -1443,19 +1443,19 @@
     0.0,
     157.978
    ],
-   "mass_g": 74.566,
+   "mass_g": 75.0299,
    "com": [
-    15.8687,
-    0.00427254,
-    177.152
+    15.8878,
+    -0.0556002,
+    177.032
    ],
    "inertia": [
-    32453.2,
-    35015.4,
-    12332.9,
-    -3.15318,
-    6645.43,
-    1.70068
+    32585.8,
+    35193.2,
+    12295.9,
+    -17.0125,
+    6671.79,
+    -51.9346
    ],
    "joint": {
     "kind": "turn",
@@ -1648,15 +1648,6 @@
     {
      "file": "v_finR_3.stl",
      "rgb": [
-      0.8,
-      0.65,
-      0.3
-     ],
-     "look": "metal"
-    },
-    {
-     "file": "v_finR_4.stl",
-     "rgb": [
       0.94,
       0.5,
       0.16
@@ -1691,7 +1682,7 @@
     },
     {
      "file": "c_finR_hard_6.stl",
-     "cls": "knuckle"
+     "cls": "finger"
     },
     {
      "file": "c_finR_hard_7.stl",
@@ -1707,7 +1698,7 @@
     },
     {
      "file": "c_finR_hard_10.stl",
-     "cls": "knuckle"
+     "cls": "finger"
     },
     {
      "file": "c_finR_hard_11.stl",
@@ -1715,7 +1706,7 @@
     },
     {
      "file": "c_finR_hard_12.stl",
-     "cls": "finger"
+     "cls": "knuckle"
     },
     {
      "file": "c_finR_hard_13.stl",
@@ -1727,7 +1718,7 @@
     },
     {
      "file": "c_finR_hard_15.stl",
-     "cls": "knuckle"
+     "cls": "finger"
     },
     {
      "file": "c_finR_hard_16.stl",
@@ -1735,6 +1726,62 @@
     },
     {
      "file": "c_finR_hard_17.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_18.stl",
+     "cls": "knuckle"
+    },
+    {
+     "file": "c_finR_hard_19.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_20.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_21.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_22.stl",
+     "cls": "knuckle"
+    },
+    {
+     "file": "c_finR_hard_23.stl",
+     "cls": "knuckle"
+    },
+    {
+     "file": "c_finR_hard_24.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_25.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_26.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_27.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_28.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_29.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_30.stl",
+     "cls": "finger"
+    },
+    {
+     "file": "c_finR_hard_31.stl",
      "cls": "finger"
     },
     {
@@ -1763,19 +1810,19 @@
     0.0,
     157.978
    ],
-   "mass_g": 74.566,
+   "mass_g": 75.0299,
    "com": [
-    -15.8687,
-    -0.00427254,
-    177.152
+    -15.8878,
+    0.0556002,
+    177.032
    ],
    "inertia": [
-    32453.2,
-    35015.4,
-    12332.9,
-    -3.15318,
-    -6645.43,
-    -1.70068
+    32585.8,
+    35193.2,
+    12295.9,
+    -17.0125,
+    -6671.79,
+    51.9346
    ],
    "joint": {
     "kind": "turn",
@@ -1968,15 +2015,6 @@
     {
      "file": "v_finL_3.stl",
      "rgb": [
-      0.8,
-      0.65,
-      0.3
-     ],
-     "look": "metal"
-    },
-    {
-     "file": "v_finL_4.stl",
-     "rgb": [
       0.94,
       0.5,
       0.16
@@ -2007,11 +2045,11 @@
     },
     {
      "file": "c_finL_hard_5.stl",
-     "cls": "knuckle"
+     "cls": "finger"
     },
     {
      "file": "c_finL_hard_6.stl",
-     "cls": "finger"
+     "cls": "knuckle"
     },
     {
      "file": "c_finL_hard_7.stl",
@@ -2019,11 +2057,11 @@
     },
     {
      "file": "c_finL_hard_8.stl",
-     "cls": "knuckle"
+     "cls": "finger"
     },
     {
      "file": "c_finL_hard_9.stl",
-     "cls": "finger"
+     "cls": "knuckle"
     },
     {
      "file": "c_finL_hard_10.stl",
@@ -2032,6 +2070,14 @@
     {
      "file": "c_finL_hard_11.stl",
      "cls": "finger"
+    },
+    {
+     "file": "c_finL_hard_12.stl",
+     "cls": "knuckle"
+    },
+    {
+     "file": "c_finL_hard_13.stl",
+     "cls": "knuckle"
     },
     {
      "file": "c_finL_pad_0.stl",
@@ -2107,17 +2153,17 @@
     [
      "inR",
      [
-      23.5364,
-      -4.32994e-18,
-      145.038
+      23.5423,
+      -4.94807e-18,
+      145.039
      ]
     ],
     [
      "inR",
      [
-      32.7122,
-      -4.32994e-18,
-      105.591
+      33.0579,
+      -4.94807e-18,
+      104.132
      ]
     ]
    ],
@@ -2127,7 +2173,7 @@
     0.19
    ],
    "radius": 7.0,
-   "grams": 5.50359
+   "grams": 7.59129
   },
   {
    "name": "sprBR",
@@ -2135,17 +2181,17 @@
     [
      "outR",
      [
-      38.5194,
-      -0.00141075,
-      80.7412
+      38.5085,
+      -0.00141981,
+      80.7386
      ]
     ],
     [
      "outR",
      [
-      29.5475,
-      -0.00141075,
-      119.311
+      29.5366,
+      -0.00141981,
+      119.309
      ]
     ]
    ],
@@ -2155,7 +2201,7 @@
     0.19
    ],
    "radius": 7.0,
-   "grams": 5.99426
+   "grams": 6.19857
   },
   {
    "name": "sprL",
@@ -2191,17 +2237,17 @@
     [
      "inL",
      [
-      -23.454,
-      -4.32994e-18,
-      145.019
+      -23.4481,
+      -4.94807e-18,
+      145.018
      ]
     ],
     [
      "inL",
      [
-      -32.6298,
-      -4.32994e-18,
-      105.572
+      -32.9638,
+      -4.94807e-18,
+      104.11
      ]
     ]
    ],
@@ -2211,7 +2257,7 @@
     0.19
    ],
    "radius": 7.0,
-   "grams": 5.50359
+   "grams": 7.59129
   },
   {
    "name": "sprBL",
@@ -2219,17 +2265,17 @@
     [
      "outL",
      [
-      -38.3862,
-      -0.00141075,
-      80.7102
+      -38.3971,
+      -0.00141981,
+      80.7127
      ]
     ],
     [
      "outL",
      [
-      -29.4143,
-      -0.00141075,
-      119.28
+      -29.4252,
+      -0.00141981,
+      119.283
      ]
     ]
    ],
@@ -2239,7 +2285,7 @@
     0.19
    ],
    "radius": 7.0,
-   "grams": 5.99426
+   "grams": 6.19857
   }
  ],
  "pad": {
@@ -2783,15 +2829,19 @@
  "motion": {
   "efficiency": 0.93,
   "drag_Nm": 0.1,
-  "play_mm": 0.529,
+  "play_mm": 0.53,
   "stiffness": [
    [
-    0,
-    80.1
+    0.0,
+    74.0
    ],
    [
-    140,
-    80.1
+    70.0,
+    76.0
+   ],
+   [
+    134.0,
+    77.0
    ]
   ],
   "torque_limit": [
@@ -3081,8 +3131,8 @@
    "spring": "motion.json",
    "loss": "motion.json",
    "torque_limit": "motion.json",
-   "play": "calc.py",
-   "stiffness": "calc.py"
+   "play": "motion.json",
+   "stiffness": "motion.json"
   },
   "expect": {
    "curve": [
@@ -3411,17 +3461,17 @@
    "from_": "motion.json"
   }
  },
- "mass_g": 1267.69,
+ "mass_g": 1285.98,
  "com": [
-  -0.0354556,
-  -0.862858,
-  83.3403
+  -0.0363859,
+  -0.920831,
+  83.8021
  ],
- "cad_mass_g": 1267.69,
+ "cad_mass_g": 1285.98,
  "cad_com": [
   -0.0,
   -0.9,
-  83.3
+  83.8
  ],
  "controller": {
   "BAND": 100.0,
@@ -3454,8 +3504,8 @@
     "pieces": 12,
     "sticks_out_max_mm": 0.0,
     "rest": {
-     "extra_max_mm": 1.32,
-     "extra_99_mm": 0.73,
+     "extra_max_mm": 1.26,
+     "extra_99_mm": 0.7,
      "extra_mean_mm": 0.07
     }
    },
@@ -3463,9 +3513,9 @@
     "pieces": 6,
     "sticks_out_max_mm": 0.0,
     "rest": {
-     "extra_max_mm": 1.67,
-     "extra_99_mm": 1.07,
-     "extra_mean_mm": 0.11
+     "extra_max_mm": 1.86,
+     "extra_99_mm": 1.3,
+     "extra_mean_mm": 0.15
     }
    },
    "outR": {
@@ -3473,7 +3523,7 @@
     "sticks_out_max_mm": 0.0,
     "rest": {
      "extra_max_mm": 0.74,
-     "extra_99_mm": 0.49,
+     "extra_99_mm": 0.5,
      "extra_mean_mm": 0.07
     }
    },
@@ -3481,9 +3531,9 @@
     "pieces": 6,
     "sticks_out_max_mm": 0.0,
     "rest": {
-     "extra_max_mm": 1.56,
-     "extra_99_mm": 0.88,
-     "extra_mean_mm": 0.09
+     "extra_max_mm": 1.53,
+     "extra_99_mm": 0.98,
+     "extra_mean_mm": 0.1
     }
    },
    "outL": {
@@ -3491,21 +3541,21 @@
     "sticks_out_max_mm": 0.0,
     "rest": {
      "extra_max_mm": 0.74,
-     "extra_99_mm": 0.58,
+     "extra_99_mm": 0.57,
      "extra_mean_mm": 0.1
     }
    },
    "finR": {
-    "pieces": 18,
+    "pieces": 32,
     "sticks_out_max_mm": 0.0,
     "near_tip": {
      "extra_max_mm": 0.55,
      "extra_99_mm": 0.24,
-     "extra_mean_mm": 0.03
+     "extra_mean_mm": 0.02
     },
     "rest": {
-     "extra_max_mm": 1.4,
-     "extra_99_mm": 0.61,
+     "extra_max_mm": 2.58,
+     "extra_99_mm": 0.74,
      "extra_mean_mm": 0.04
     }
    },
@@ -3513,7 +3563,7 @@
     "pieces": 4,
     "sticks_out_max_mm": 0.0,
     "near_tip": {
-     "extra_max_mm": 0.23,
+     "extra_max_mm": 0.21,
      "extra_99_mm": 0.13,
      "extra_mean_mm": 0.01
     },
@@ -3524,16 +3574,16 @@
     }
    },
    "finL": {
-    "pieces": 12,
+    "pieces": 14,
     "sticks_out_max_mm": 0.0,
     "near_tip": {
      "extra_max_mm": 0.35,
-     "extra_99_mm": 0.12,
+     "extra_99_mm": 0.11,
      "extra_mean_mm": 0.01
     },
     "rest": {
-     "extra_max_mm": 1.65,
-     "extra_99_mm": 0.95,
+     "extra_max_mm": 1.69,
+     "extra_99_mm": 0.87,
      "extra_mean_mm": 0.05
     }
    },
@@ -3541,13 +3591,13 @@
     "pieces": 4,
     "sticks_out_max_mm": 0.0,
     "near_tip": {
-     "extra_max_mm": 0.4,
+     "extra_max_mm": 0.39,
      "extra_99_mm": 0.33,
      "extra_mean_mm": 0.04
     },
     "rest": {
      "extra_max_mm": 0.4,
-     "extra_99_mm": 0.35,
+     "extra_99_mm": 0.34,
      "extra_mean_mm": 0.05
     }
    }

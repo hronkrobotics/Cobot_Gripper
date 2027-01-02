@@ -1,6 +1,6 @@
 """Reads a gripper folder of the CAD (table.py, params.py, motion.json or calc.py) and writes what the simulation needs.
 
-  python from_cad.py link                                     the hand in mechanical/link
+  python from_cad.py link                                     the hand in mechanical/link (or rail, iris)
   python from_cad.py rail --folder D:/x/R2                    any folder with a table.py
   python from_cad.py link --fingers fingers_v2                other finger file from mechanical/common
 
@@ -28,6 +28,8 @@ FINE, FINE_LEN, LOW, COARSE = 0.5, 30.0, 1.0, 2.0       # mm: allowed extra size
 FINE_OK = 0.55                                               # still accepted near the fingertip, the measuring grid is that coarse
 MAX_TRI = 5000                                          # triangles of one picture mesh
 SKIP_CONTACT = ('spring_*', 'insert_*', 'shim_*')       # inside or flexible
+SKIP_ROUND = ('standoff_*', 'm6x12_csk', 'wave_washer_*')      # OLGA Iris: the steel cores are inside of arm, sector and finger
+SOFT_FINGER = 'Finger Sleeve'                           # the round finger of OLGA Iris
 eye4 = lambda: np.eye(4)
 
 
@@ -37,7 +39,7 @@ def ready(folder):
     import subprocess
     if not (folder / 'table.py').exists():
         return 'no table.py'
-    code = f"import sys; sys.path.insert(0, r'{MECH / 'cadkit'}'); import asm; A = asm.Asm(r'{folder}'); [A.mesh(c[1]) for c in A.T.CH]; g = A.T.groups(0); assert 'finR' in g and 'finL' in g and 'body' in g, 'groups missing'"
+    code = f"import sys; sys.path.insert(0, r'{MECH / 'cadkit'}'); import asm; A = asm.Asm(r'{folder}'); [A.mesh(c[1]) for c in A.T.CH]; g = A.T.groups(A.T.OPENINGS[0]); assert all(k in g for k in (*A.T.ROBOT['fingers'], 'body')), 'groups missing'"
     r = subprocess.run([sys.executable, '-B', '-c', code], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     return '' if r.returncode == 0 else (r.stderr.strip().splitlines() or ['does not load'])[-1]
 
@@ -325,9 +327,10 @@ def motion_tables(name, folder, A, openings, motor_deg, asm):
     as_ = json.loads((ROOT / 'config' / 'assume.json').read_text(encoding='utf-8'))[name]
     out = dict(efficiency=as_['efficiency'], drag_Nm=as_['drag_Nm'], play_mm=as_['play_mm'], stiffness=as_['stiffness_N_mm'], torque_limit=as_['torque_limit'],
                spring=as_['spring'], stops=[-as_['overtravel_mm'], 0.0], park=None, source={k: 'assume.json' for k in ('spring', 'loss', 'torque_limit', 'play', 'stiffness')}, expect={})
-    for k, v in play_and_stiffness(folder).items():
-        out[k], out['source'][k.split('_')[0]] = v, 'calc.py'
     mj = folder / 'motion.json'
+    if name != 'iris':                                                     # its motion.json says both
+        for k, v in play_and_stiffness(folder).items():
+            out[k], out['source'][k.split('_')[0]] = v, 'calc.py'
     if mj.exists():
         J = json.loads(mj.read_text(encoding='utf-8'))
         col = {k: i for i, k in enumerate(J.get('curve_columns', ['motor_deg', 'opening_mm', 'opening_mm_per_rad', 'spring_N', 'tip_drop_mm']))}
@@ -343,6 +346,12 @@ def motion_tables(name, folder, A, openings, motor_deg, asm):
             if J.get(k) is not None:
                 out[key if key == 'stiffness' else 'play_mm'], out['source'][key] = J[k], 'motion.json'
         out['park'] = J.get('park')
+        if J.get('torque_limit_one_printed_finger'):                       # the controller cannot know whether all three fingers touch, so the lower limit holds
+            out['torque_limit'], out['source']['torque_limit'] = J['torque_limit_one_printed_finger'], 'motion.json, limit for one finger alone'
+        if J.get('speed_limit'):
+            q = J['near_the_stops']
+            out['speed_limit'] = dict(rpm=J['speed_limit']['plan_rpm'], near_mm=q['mm'], near_rpm=q['rpm'])
+            out['open_limit'] = max(t for _, t in J['torque_limit_opening'])   # N m, the motor must not drive the hand hard against its open stop
         out['expect'] = dict(curve=[[float(r[col['motor_deg']]), float(r[col['opening_mm']]), float(r[col['opening_mm_per_rad']]), float(r[col['tip_drop_mm']])] for r in C],
                              tip_height_closed=J.get('tip_height_closed'), mass_g=J.get('mass_g'), centre_of_mass=J.get('centre_of_mass'), from_='motion.json')
         return out
@@ -457,8 +466,9 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
             items[into[g]].append((part, F0[g] @ m4(f)))
     J = {j.child: j for j in tree if j.kind != 'fixed'}
     grid_o = np.r_[np.linspace(o0, o1, 141)[:-1], o1 - np.array([.8, .6, .4, .25, .15, .08, .04, .015, .004, 0])]      # finer at the open end, where the cam of OLGA Link runs out flat
-    side = {}
-    for s, g in (('r', 'finR'), ('l', 'finL')):
+    side, FIN = {}, getattr(T, 'ROBOT', {}).get('fingers') or ('finR', 'finL')
+    FIN = dict(zip('rl' if len(FIN) == 2 else '123', FIN))              # names of the fingers here: r and l, or 1 2 3
+    for s, g in FIN.items():
         q = into[g]
         while q != fixed:
             side[q] = s
@@ -467,7 +477,9 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
     for g in items:
         if g not in side and g not in (fixed, into[motor.child]):
             side[g] = 'r' if F0[g][0, 3] > 0 or g.endswith('R') else 'l'
-    fin = {s: into[g] for s, g in (('r', 'finR'), ('l', 'finL'))}
+    fin = {s: into[g] for s, g in FIN.items()}
+    three = len(fin) == 3
+    is_pad = lambda p: p == SOFT_FINGER if three else fnmatch.fnmatch(p, '*Pad*')
 
     # drawn springs: the two ends sit on different groups. Half the mass goes to each end, in the pictures they become a cord
     cords = []
@@ -496,6 +508,12 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
     # pads
     tip, pad = 0.0, {}
     for s, g in fin.items():
+        if three:                                                          # a round upright finger: where its middle stands, and its radius
+            v = np.vstack([(f[:3, :3] @ A.mesh(p)[0].T).T + f[:3, 3] for p, f in items[g] if is_pad(p)])
+            lo, hi = v.min(0), v.max(0)
+            pad[s] = dict(post=((lo + hi) / 2)[:2].tolist(), r=float(hi[0] - lo[0]) / 2, z=[float(lo[2]), float(hi[2])])
+            tip = max(tip, float(hi[2]))
+            continue
         sg = 1 if s == 'r' else -1
         hit = [np.vstack([(f[:3, :3] @ A.mesh(p)[0].T).T + f[:3, 3]]) for p, f in items[g] if fnmatch.fnmatch(p, '*Pad*')]
         v = np.vstack(hit)
@@ -510,7 +528,7 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
             lines.append([float(y), max(q[1] for q in z) + .2, min(q[3] for q in z) - .3])
         pad[s]['lines'] = lines
         tip = max(tip, max(float(((f[:3, :3] @ A.mesh(p)[0].T).T + f[:3, 3])[:, 2].max()) for p, f in items[g]))
-    seat = {s: float(m4(T.groups(o0)['fin' + s.upper()])[2, 3]) for s in 'rl'}
+    seat = {s: pad[s]['z'][0] if three else float(m4(T.groups(o0)[FIN[s]])[2, 3]) for s in fin}
 
     # contact pieces and pictures
     d = ROOT / 'assets' / name
@@ -526,8 +544,8 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
         w, c, I = add_mass([S.mass(items[g])] + extra[g])
         pcs = []
         finger = g in fin.values()
-        pads = [(p, f) for p, f in items[g] if finger and fnmatch.fnmatch(p, '*Pad*')]
-        hard = [(p, f) for p, f in items[g] if (p, f) not in pads and not any(fnmatch.fnmatch(p, k) for k in SKIP_CONTACT)]
+        pads = [(p, f) for p, f in items[g] if finger and is_pad(p)]
+        hard = [(p, f) for p, f in items[g] if not (finger and is_pad(p)) and not any(fnmatch.fnmatch(p, k) for k in SKIP_CONTACT + (SKIP_ROUND if three else ()))]
         if g != into[motor.child]:                                     # the disc or pinion on the motor is always inside the body
             one = lambda L: join([(lambda m: m.simplify(.02) if m.num_tri() > 800 else m)(S.solid(p)).transform(f[:3]) for p, f in L])
             for kind, L, L2 in (('hard', hard, pads), ('pad', pads, hard)):
@@ -596,8 +614,13 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
     f0 = fr(o0)
     for o in grid_o:
         q = fr(o)
-        rise.append(float(q['finR'][2, 3] - f0['finR'][2, 3]))
-        gap.append(float((q['finR'][0, 3] - f0['finR'][0, 3]) - (q['finL'][0, 3] - f0['finL'][0, 3])) + pad['r']['face'] - pad['l']['face'])
+        if three:                                                          # the round part that touches all three fingers
+            at = [(q[g] @ np.linalg.inv(f0[g]) @ np.array([*pad[s]['post'], 0, 1]))[:2] for s, g in FIN.items()]
+            rise.append(0.0)
+            gap.append(float(2 * (np.mean([math.hypot(*x) for x in at]) - pad['1']['r'])))
+            continue
+        rise.append(float(q[FIN['r']][2, 3] - f0[FIN['r']][2, 3]))
+        gap.append(float((q[FIN['r']][0, 3] - f0[FIN['r']][0, 3]) - (q[FIN['l']][0, 3] - f0[FIN['l']][0, 3])) + pad['r']['face'] - pad['l']['face'])
     mg = into[motor.child]
     deg = np.array(bodies[mg]['joint']['curve'])
     if deg[-1] < 0:                                                    # motor angle grows when the hand opens
@@ -616,9 +639,9 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
         _about='Written by from_cad.py, do not edit by hand. mm, g, g mm2, N, N m, degrees, in the frame of the robot flange with the hand closed. Everything is calculated, nothing was measured.',
         gripper=which, name=name, title=json.loads((folder / 'motion.json').read_text(encoding='utf-8')).get('name', T.NAME) if (folder / 'motion.json').exists() else re.sub('--+', '-', T.NAME), folder=folder.relative_to(REPO).as_posix() if folder.is_relative_to(REPO) else str(folder), study=study,
         status='study version, not the final design' if study else f"design in {folder.relative_to(REPO).as_posix()} as it was on {time.strftime('%Y-%m-%d %H:%M')}", fingers=fingers or 'fingers', source_sha1=src.hexdigest()[:12], joints_from=how,
-        fixed=fixed, motor=mg, drive_joint={s: side[s] for s in 'rl'}, finger={s: fin[s] for s in 'rl'}, bodies=bodies,
+        fixed=fixed, motor=mg, drive_joint={s: side[s] for s in fin}, finger={s: fin[s] for s in fin}, bodies=bodies,
         loops=[dict(a=into[l.child], b=into[l.parent], point=list(l.point)) for l in loops if l.kind == 'turn'],
-        cords=cords, pad=pad, tip_z=tip, seat_z=seat['r'], opening=grid_o, rise=rise, gap=gap, motion=mt, mass_g=W, com=cm, cad_mass_g=A.mass(o0)['TOTAL'][0], cad_com=list(A.mass(o0)['TOTAL'][1]),
+        cords=cords, pad=pad, tip_z=tip, seat_z=next(iter(seat.values())), opening=grid_o, rise=rise, gap=gap, motion=mt, mass_g=W, com=cm, cad_mass_g=A.mass(o0)['TOTAL'][0], cad_com=list(A.mass(o0)['TOTAL'][1]),
         controller=firmware_numbers(),
         contact_check=dict(allowed_mm=dict(near_tip=FINE, finger=LOW, rest=COARSE), groups=test), hull_only=sorted(S.hulls),
         size=dict(closed=None, open=None))
@@ -652,10 +675,13 @@ def picture(name, shapes, bodies, fin, tip, test, out):
     def outline(m, view):
         R = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0]], float) if view == 'front' else np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]], float)
         return [np.asarray(p)[:, :2] for p in m.transform(R).project().to_polygons()]
-    g = fin['r']
+    g = next(iter(fin.values()))
     near = (tip - 45, tip + 2)
-    for a, view, who, lim in ((ax[0], 'front', list(shapes), None), (ax[1], 'front', [k for k in shapes if k[0] == g], near), (ax[2], 'side', [k for k in shapes if k[0] == g], near)):
-        for k in who:
+    who = 'One fingertip' if len(fin) == 3 else 'Right fingertip'
+    V = np.vstack([np.array(m.to_mesh().vert_properties[:, :3]) for m in shapes[g, 'pad'][1]])
+    lim = ((-2, 26), (-18, 18)) if len(fin) == 2 else tuple((V[:, k].min() - 9, V[:, k].max() + 9) for k in (0, 1))
+    for a, view, which, zs in ((ax[0], 'front', list(shapes), None), (ax[1], 'front', [k for k in shapes if k[0] == g], near), (ax[2], 'side', [k for k in shapes if k[0] == g], near)):
+        for k in which:
             cad, keep = shapes[k]
             c = '#257de0' if k[1] == 'pad' else '#f47230'
             for m in keep:
@@ -666,13 +692,13 @@ def picture(name, shapes, bodies, fin, tip, test, out):
                 a.plot(*np.vstack([p, p[:1]]).T, color='#191919', lw=1.1)
         a.set_aspect('equal')
         a.grid(alpha=.25)
-        if lim:
-            a.set_ylim(*lim)
+        if zs:
+            a.set_ylim(*zs)
     ax[0].set(title=f'{out["title"]}, outline from the front, closed', xlabel='x, mm', ylabel='height above the robot flange, mm')
-    ax[1].set(title='Right fingertip from the front', xlabel='x, mm')
-    ax[1].set_xlim(-2, 26)
-    ax[2].set(title='Right fingertip from the side', xlabel='y, mm')
-    ax[2].set_xlim(-18, 18)
+    ax[1].set(title=f'{who} from the front', xlabel='x, mm')
+    ax[1].set_xlim(*lim[0])
+    ax[2].set(title=f'{who} from the side', xlabel='y, mm')
+    ax[2].set_xlim(*lim[1])
     n = sum(len(b['contact']) for b in bodies.values())
     fig.text(.01, .01, f'Black: CAD. Orange and blue: the {n} convex contact pieces of the simulation. Allowed extra size 0.5 mm near the tip, 1 mm on the finger, 2 mm elsewhere.', fontsize=9)
     fig.tight_layout(rect=(0, .03, 1, 1))
@@ -698,7 +724,7 @@ def report(o, sec):
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
-    a.add_argument('gripper', choices=('link', 'rail'))
+    a.add_argument('gripper', choices=('link', 'rail', 'iris'))
     a.add_argument('--folder')
     a.add_argument('--fingers', help='file in mechanical/common that replaces fingers.py, for example fingers_v2')
     a.add_argument('--save-as', help='another name for the files, to keep two versions side by side')

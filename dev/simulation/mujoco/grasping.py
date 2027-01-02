@@ -12,6 +12,7 @@ from scipy.ndimage import maximum_filter
 import arm_model
 import common
 import motion
+import three_fingers
 from common import MM, RAD, rot
 
 DOWN = np.array([0, 0, -1.0])
@@ -44,12 +45,12 @@ class World:
         self.tip_z = self.hand.tip_z
         self.Binv = np.linalg.inv(info['base'])
         name = [m.geom(i).name for i in range(m.ngeom)]
-        pick = lambda *k: np.array([i for i, n in enumerate(name) if n.startswith(k)])
+        pick = lambda *k: np.array([i for i, n in enumerate(name) if n.startswith(k)], int)
         self.grip = pick(*self.hand.ALL)
         self.pads = pick(*self.hand.PADS)
         self.wide = pick(*[k for k in self.hand.ALL if k in ('knuckle_', 'link_', 'flink_', 'body_')])
         self.finger = set(map(int, pick(*self.hand.LOW)))
-        self.side = [np.array([i for i in self.grip if name[i].endswith(e)]) for e in ('_r', '_l')]
+        self.side = [np.array([i for i in self.grip if name[i].endswith('_' + e)]) for e in self.hand.KEYS]
         self.arm = np.array([i for i in pick('arm_') if not name[i].startswith('arm_mount') and m.geom_bodyid[i] != m.body('arm_mount').id])
         self.bins = pick('source_', 'target_')
         self.fixed = np.array([m.geom(n).id for n in ('bed', 'robot_plate', 'cable_deck', 'board', 'mast', 'boom', 'cell_camera', 'laptop')])
@@ -157,6 +158,8 @@ class World:
     # ---- grips ----
     def grips(self, i, near):
         """possible grips of part i: closing direction u, approach a, width w, contact point, all in the world"""
+        if self.hand.COUNT == 3:
+            return self.grips3(i)
         q = self.info['parts'][i]
         R, p = self.pose(i)
         q['axis'] = R[:, 2]
@@ -216,6 +219,153 @@ class World:
                 add(c, 2 * q['z1'], [], ring, .3)
         return out
 
+    def grips3(self, i):
+        """grips of part i with three round fingers, u = direction from the middle of the hand to the first finger, c = point on the axis of the hand, w = opening.
+        A round part that stands sits in the middle of the three. Boxes, and round parts that lie, are rectangles when the hand looks at them: three_fingers.py
+        finds the turns where all three fingers touch at the same moment. A part that leans too much for that goes with two parallel faces between one finger and the two others"""
+        q, H = self.info['parts'][i], self.hand
+        R, p = self.pose(i)
+        q['axis'] = c = R[:, 2]
+        out, two, r = [], 2 * H.r, q.get('r', 0)
+
+        def add(u, a, w, c, S, extra=0.0):
+            """c: point on the axis of the hand, seen from the middle of the part. S: for every finger the heights (from, to) at which it can touch the part, counted along a from there"""
+            far, t = w / 2 + H.r, np.cross(a, u)
+            lowest_ = min((c + far * (math.cos(k) * u + math.sin(k) * t))[2] for k in (0, three_fingers.THIRD, -three_fingers.THIRD))      # the finger that is lowest when the hand is tilted
+            s = math.sqrt(max(0, 1 - a[2] ** 2))
+            e_floor = (p[2] + lowest_ - self.floor - self.tip_gap - H.r * s) / -a[2]
+            lo, hi = max(s[0] for s in S), min(s[1] for s in S)
+            flat = hi - lo > 1e-6                                            # a line or a face, not the single point of a lying round part
+            want = {round(min(e, e_floor), 4) for e in (.020, min(hi + .002, .034), .011, .005, lo + .012)}
+            for e in sorted(want):
+                a0, a1 = max(lo, e - H.PAD_H), min(hi, e - self.pad_end)
+                if (a1 - a0 < self.min_face) if flat else not a0 <= lo <= a1:
+                    continue
+                over, mid = (a1 - a0, (a0 + a1) / 2) if flat else (.024, lo)
+                o = math.sqrt(max(0, c @ c - (c @ a) ** 2))                  # the middle of the part beside the axis of the hand
+                off = math.hypot(o, max(0, mid + .01))
+                cost = extra + .05 * math.degrees(math.acos(min(1, -a[2]))) + off / MM * (.04 + .35 * q['mass']) + .04 * max(0, 24 - over / MM) + .02 * abs(e - .02) / MM
+                out.append(dict(part=i, u=u, a=a, w=w, c=p + c, e=e, cost=cost, off=o, over=over))
+
+        def around(a, e1, h, mid, heights, free=None):
+            """a rectangle seen along a. e1: direction of its first side, h: half sizes, mid: its middle seen from the middle of the part,
+            heights(Q): where a finger that touches at Q = (along e1, along e2) finds the part. free: direction of an end that must not be touched"""
+            e2 = np.cross(a, e1)
+            for g in three_fingers.grips(*(round(2 * x / MM, 1) for x in h), H.r / MM):
+                w = g['w'] * MM
+                if not H.o[0] + .0005 < w < H.W_MAX or g['mu'] * 1.5 > q['mu_plan'] or free is not None and (g['n'] @ [e1 @ free, e2 @ free]).max() > .3:
+                    continue
+                S = [heights(*Q * MM) for Q in g['Q']]
+                if all(S):
+                    add(math.cos(g['th']) * e1 + math.sin(g['th']) * e2, a, w, mid + (e1 * g['x'][0] + e2 * g['x'][1]) * MM, S, 3 * g['mu'] / q['mu_plan'])
+
+        def between(u, D, half, line):
+            """one finger on side u of a part of width D, two on the other side. half: half length of the part, line(x, a, t): heights of the part at x along it"""
+            far = (D + two) / 1.5                                            # middle of the hand to the middle of a finger
+            w, y = 2 * (far - H.r), far * math.sqrt(.75)
+            if w > H.W_MAX or w < H.o[0] + .0005 or y + .004 > half:
+                return
+            a = unit(DOWN - (DOWN @ u) * u)
+            for s in (1, -1):
+                t = np.cross(a, s * u)
+                for o in (0.0, .007, -.007, .014, -.014, .021, -.021):
+                    if y + .004 + abs(o) <= half:
+                        S = [line(o + x, a, t) for x in (0.0, y, -y)]
+                        if all(S):
+                            add(s * u, a, w, t * o - s * u * far / 4, S)
+
+        near = math.cos(28 * RAD)                                            # the hand may lean this far
+        if q['shape'] == 'box':
+            k = int(np.argmax(np.abs(R[2])))
+            if abs(R[2, k]) > near:                                          # one side looks up
+                j, l = [n for n in range(3) if n != k]
+                z = q['half'][k] - min(.003, q['half'][k] / 3)
+                around(-R[:, k] * np.sign(R[2, k]), R[:, j], (q['half'][j], q['half'][l]), np.zeros(3), lambda x, y: (-z, z))
+                return out
+            for k in range(3):
+                u, D = R[:, k], 2 * q['half'][k]
+                if abs(u[2]) < math.sin(25 * RAD):
+                    j, l = [n for n in range(3) if n != k]
+
+                    def line(x, a, t, j=j, l=l):
+                        """where the upright line at x along t crosses the face, 3 mm away from its edges"""
+                        lo, hi = -1.0, 1.0
+                        for n in (j, l):
+                            m, b, h = a @ R[:, n], x * (t @ R[:, n]), q['half'][n] - min(.003, q['half'][n] / 3)
+                            if abs(m) < 1e-6:
+                                if abs(b) > h:
+                                    return None
+                                continue
+                            s = sorted(((-h - b) / m, (h - b) / m))
+                            lo, hi = max(lo, s[0]), min(hi, s[1])
+                        return (lo, hi) if hi > lo else None
+                    a = unit(DOWN - (DOWN @ u) * u)
+                    t = np.cross(a, u)
+                    between(u, D, abs(t @ R[:, j]) * q['half'][j] + abs(t @ R[:, l]) * q['half'][l], line)
+        elif abs(c[2]) < math.sin(28 * RAD):                                 # lying round part, seen from the side. Of a bottle only the body, and not the end with the neck
+            a = unit(DOWN - (DOWN @ c) * c)
+            L = (q['z1'] - q['z0']) / 2
+
+            def heights(x, y):
+                s = math.sqrt(max(0, r * r - y * y)) if abs(x) > L - 1e-5 and abs(y) < r - 1e-5 else 0.0      # the flat end is a disc, the long side is touched in one point
+                return -s, s
+            around(a, c, (L, r), c * (q['z0'] + q['z1']) / 2, heights, free=c if q['shape'] == 'bottle' else None)
+        elif abs(c[2]) < .77:                                                # leaning: across the axis
+            u = unit(np.cross([0, 0, 1.0], c))
+
+            def line(x, a, t):
+                s = x / (t @ c) if abs(t @ c) > .3 else 9.0
+                return ((s * (a @ c),) * 2) if q['z0'] + .002 < s < q['z1'] - .002 else None
+            a = unit(DOWN - (DOWN @ u) * u)
+            between(u, 2 * r, (q['z1'] - q['z0']) / 2 * abs(np.cross(a, u) @ c) + abs(q['z0'] + q['z1']) / 2, line)
+        elif H.o[0] < 2 * r < H.W_MAX:                                       # standing: any direction
+            v = c if c[2] < 0 else -c
+            for a in [v] + ([DOWN] if 1e-3 < 1 - v @ DOWN else []):
+                S = [tuple(sorted((q['z0'] * (c @ a), q['z1'] * (c @ a))))] * 3
+                x0 = unit(np.cross([0, 1.0, 0], a))
+                for n in range(8):
+                    y = n * math.pi / 12
+                    add(x0 * math.cos(y) + np.cross(a, x0) * math.sin(y), a, 2 * r, np.zeros(3), S)
+        return out
+
+    def with_room(self, cand, deep=.0025):
+        """three fingers: leaves out the grips where a finger would stand in a wall, or deeper than this in another part. The fingers stand in the same places
+        for all three ways round, so this looks at every grip at once. It only saves time, check() decides"""
+        if not cand:
+            return cand
+        H, r = self.hand, self.hand.r
+        u, a, c, e, w = (np.array([g[k] for g in cand]) for k in ('u', 'a', 'c', 'e', 'w'))
+        w = np.minimum(w + .006, H.MAX)                                      # the smallest opening that check() tries
+        t, turn = np.cross(a, u), np.interp(w, H.o, H.turn) - np.interp(w - .006, H.o, H.turn)
+        k = turn[:, None] + np.arange(3) * three_fingers.THIRD
+        D = np.cos(k)[..., None] * u[:, None] + np.sin(k)[..., None] * t[:, None]
+        up = np.array([.0, .008, .016, .026, .036]) + r * .5                 # points on the middle line of each finger, from just above the tip
+        X = (c[:, None] + D * (w / 2 + r)[:, None, None])[:, :, None] + (e[:, None] - up)[:, None, :, None] * a[:, None, None]
+        ok = np.ones(len(cand), bool)
+        b, half = self.info['bins']['source'], np.array(self.box['outer']) / 2 * MM - self.box['wall'] * MM
+        low = np.maximum(0, self.rims['source'] - X[..., 2])
+        for i in (0, 1):                                                     # straight walls of the bin
+            ok &= ((half[i] - low * self.lean - np.abs(X[..., i] - b[i]) > r - deep) | (low <= 0)).all((1, 2))
+        part = np.array([g['part'] for g in cand])
+        for j, q in enumerate(self.info['parts']):
+            R, p = self.pose(j)
+            Y = (X - p) @ R
+            if q['shape'] == 'box':
+                v, give = np.abs(Y) - q['half'], deep
+                d = np.sqrt((np.maximum(v, 0) ** 2).sum(-1)) + np.minimum(v.max(-1), 0)
+            else:
+                v = np.stack([np.hypot(Y[..., 0], Y[..., 1]) - q['r'], np.abs(Y[..., 2] - (q['z0'] + q['z1']) / 2) - (q['z1'] - q['z0']) / 2], -1)
+                d, give = np.sqrt((np.maximum(v, 0) ** 2).sum(-1)) + np.minimum(v.max(-1), 0), deep + (.5 * q['r'] if abs(R[2, 2]) < .5 else 0)      # a lying round part may be pushed aside
+            ok &= (d > r - give).all((1, 2)) | (part == j)
+        return [g for g, o in zip(cand, ok) if o]
+
+    def ways(self, g):
+        """the tool rotations that give the same grip: two fingers the other way round, three fingers a third of a turn further"""
+        if self.hand.COUNT == 2:
+            return [frame(g['u'], g['a']), frame(-g['u'], g['a'])]
+        R = frame(g['u'], g['a']) @ self.hand.grip_frame(g['w']).T
+        return [R @ rot('z', k * 2 * math.pi / 3) for k in (0, 1, -1)]
+
     def flange(self, g, lift=0.0):
         """flange pose for a grip: the tips sit e below the contact point"""
         return g['R'], g['c'] + g['a'] * (g['e'] - self.tip_z(g['w']) - lift)
@@ -223,14 +373,15 @@ class World:
     def come_in(self, g, lift=0.0):
         """the same, moved sideways so both fingers have room. Closing then pulls the part to the middle"""
         R, p = self.flange(g, lift)
-        return R, p + R[:, 0] * g.get('shift', 0.0)
+        s = g.get('shift', 0.0)
+        return R, p + (R[:, 0] * s if np.ndim(s) == 0 else R[:, :2] @ s)
 
     def check(self, g, q_near, room=.0015):
         """clearance (m) of a grip over the approach and the closing move, None if it does not work.
         room: smallest gap (m) allowed between the gripper and the other parts"""
         i = g['part']
         others, q_i = self.others(i), self.info['parts'][i]
-        lying = q_i['shape'] != 'box' and abs(q_i['axis'][2]) < .5 and abs(q_i['axis'] @ g['u']) < .5
+        lying = q_i['shape'] != 'box' and abs(q_i['axis'][2]) < .5 and (self.hand.COUNT == 3 or abs(q_i['axis'] @ g['u']) < .5)
         # clearance per finger, push neighbours aside, roll the part itself off a wall (shares of the radius)
         ways = ((.008, 0, 0), (.005, 0, 0), (.003, 0, 0), (.005, .3, 0), (.003, .3, 0)) if room > .001 else ((.003, 0, 0), (.002, 0, 0), (.003, .5, 0)) + (((.007, .3, .4),) if lying else ())
         deep = max(c - .0012 + r * q_i.get('r', 0) for c, _, r in ways) + ways[0][0]
@@ -250,9 +401,13 @@ class World:
                     self.update()
                     if self.whole_push and clear == ways[0][0] and self.gap(self.wide, self.env, -deep, .001) < -deep:
                         return None                                        # so far in a wall that no smaller opening and no shift can help. Saves time only
-                    a, b = (self.gap(k, others, -.02, .010) for k in self.side)
-                    if min(a, b) < .0015:
-                        g['shift'] = float(np.clip((a - b) / 2, -most, most))
+                    room_ = [self.gap(k, others, -.02, .010) for k in self.side]
+                    if min(room_) < .0015:
+                        if self.hand.COUNT == 2:
+                            g['shift'] = float(np.clip((room_[0] - room_[1]) / 2, -most, most))
+                        else:
+                            s = np.array(room_) @ self.hand.dirs(wo) * 2 / self.hand.COUNT
+                            g['shift'] = s * min(1.0, most / max(np.hypot(*s), 1e-9))
                         q = self.reach(*self.come_in(g), q)
                         if q is None:
                             return None
@@ -275,9 +430,12 @@ class World:
                         break
                 w = g['w'] + .016                                          # nothing but the part may be between the pads
                 x, m = g['c'], g['u']
-                for k in (-1, 1):
-                    y = x + k * m * w / 2
-                    ok = ok and self.inside(y)
+                if self.hand.COUNT == 2:
+                    for k in (-1, 1):
+                        y = x + k * m * w / 2
+                        ok = ok and self.inside(y)
+                else:
+                    ok = ok and all(self.inside(x + g['R'][:, :2] @ v * w / 2) for v in self.hand.dirs(w))
             if ok:                                                         # a closer look at the way in
                 for lift in (.005, .018, .032, .041):
                     q = self.reach(*self.come_in(g, lift), g['q'])
@@ -348,6 +506,8 @@ class World:
                     continue
                 g['cost'] += base
                 cand.append(g)
+        if self.hand.COUNT == 3:
+            cand = self.with_room(cand)
         cand.sort(key=lambda g: g['cost'])
         good, now = [], np.concatenate([np.r_[self.pose(i)[1], self.pose(i)[0].ravel() * .02] for i in range(len(self.part))])
         if self.seen is None or np.abs(now - self.seen).max() > 1e-4:         # parts have moved: forget what was tried
@@ -357,8 +517,9 @@ class World:
             if key in self.bad:
                 continue
             best = None
-            for s in (1, -1):                                              # both ways round, take the shorter turn of joint 6
-                R = frame(s * g['u'], g['a'])
+            ways = self.ways(g)
+            for s in range(len(ways)):                                     # all ways round, take the shorter turn of joint 6
+                R = ways[s]
                 g['R'] = R
                 q = self.reach(*self.flange(g), near)
                 self.hit = -1
@@ -368,8 +529,8 @@ class World:
                         best = (turn, R, s)
             if best is None:
                 continue
-            for s in (best[2], -best[2]):
-                h = dict(g, R=frame(s * g['u'], g['a']))
+            for s in range(len(ways)):
+                h = dict(g, R=ways[(best[2] + s) % len(ways)])
                 if self.check(h, near, room) is not None:
                     h['cost'] += .12 * max(0, 6 - h['gap'] / MM) + .15 * abs(h['q'][5] - near[5])
                     good.append(h)
@@ -411,16 +572,22 @@ class World:
         R, p = self.pose(i)
         Rf, pf = self.flange(g)
         Rh, ph = held or (Rf.T @ R, Rf.T @ (p - pf))
-        q = self.info['parts'][i]
+        q, full = self.info['parts'][i], Rh
+        if self.hand.COUNT == 2:
+            Rg = np.eye(3)                                                 # x is the closing direction, the part may hang turned about it
+        else:                                                              # three fingers: x is the side of the part that is level in the hand
+            e = Rh[:, int(np.argmin(np.abs(Rh[2])))] if q['shape'] == 'box' else np.array([-Rh[1, 2], Rh[0, 2], 0])
+            Rg = rot('z', math.atan2(e[1], e[0])).T
+        Rh = Rg @ Rh                                                       # seen from the grip
         if q['shape'] == 'box':
             v = Rh[:, int(np.argmin(np.abs(Rh[0])))]
         else:
             v = Rh[:, 2]
             if abs(v[0]) > .7:
-                return Rh, ph, 0.0
+                return full, ph, 0.0, Rg
         b = math.atan2(v[2], v[1])
         b = (b + math.pi / 4) % (math.pi / 2) - math.pi / 4
-        return Rh, ph, (b if abs(b) < 30 * RAD else 0.0)
+        return full, ph, (b if abs(b) < 30 * RAD else 0.0), Rg
 
     def plan_place(self, g, near, bad=(), bin_='target', tries=120, held=None):
         """free, low spot in the bin for the held part, not next to a spot in `bad`. held: how the part sits in the hand,
@@ -428,20 +595,20 @@ class World:
         i = g['part']
         q = self.info['parts'][i]
         keep = self.d.qpos.copy()
-        Rh, ph, tilt = self.level(i, g, held)
+        Rh, ph, tilt, Rg = self.level(i, g, held)
         X, Y, H = self.height_map(bin_, i)
         step = X[1] - X[0]
         c = self.info['bins'][bin_]
         spots, edge, rim = [], np.array(self.info['box'][bin_]['outer']) / 2 * MM - .004, self.rims[bin_]
         for yaw in np.arange(-180, 180, 30) * RAD:
-            Rt = rot('z', yaw) @ np.diag([1., -1, -1]) @ rot('x', -tilt)
+            Rt = rot('z', yaw) @ np.diag([1., -1, -1]) @ rot('x', -tilt) @ Rg
             Rp = Rt @ Rh
             ex, ey = (max(lowest(q, Rp, s * v) for s in (1, -1)) for v in (np.array([1., 0, 0]), np.array([0, 1., 0])))
             nx, ny = (2 * int(math.ceil((e + .003) / step)) + 1 for e in (ex, ey))
             Z = maximum_filter(H, size=(nx, ny), mode='constant', cval=9.0)
             low, tall = lowest(q, Rp), lowest(q, Rp, -DOWN)
-            fx = abs(Rt[0, 0]) * (g['w'] / 2 + .02)                       # fingers need room along the closing direction
-            fy = abs(Rt[1, 0]) * (g['w'] / 2 + .02)
+            # fingers need room along the closing direction, three fingers all round
+            fx, fy = (abs(Rt[k, 0]) * (g['w'] / 2 + .02) if self.hand.COUNT == 2 else g['w'] / 2 + .02 for k in (0, 1))
             for a, x in enumerate(X):
                 for b, y in enumerate(Y):
                     if Z[a, b] > rim - .001 or any(math.hypot(x - v[0], y - v[1]) < .02 for v in bad):
@@ -462,7 +629,7 @@ class World:
             n += 1
             if n > tries or (best and cost > best['cost'] + 6):
                 break
-            Rt = rot('z', yaw) @ np.diag([1., -1, -1]) @ rot('x', -tilt)
+            Rt = rot('z', yaw) @ np.diag([1., -1, -1]) @ rot('x', -tilt) @ Rg
             Rp = Rt @ Rh
             for up in (.0015, .005, .010, .016, .024, .034):
                 if best and cost + up / MM * .8 >= best['cost']:
@@ -549,7 +716,7 @@ class World:
                     half = self.depth(i, p + w * slip, v)
                     if half is None:
                         continue
-                    for side, off0 in ((0, .012), (1, .0165)):             # fingers one behind the other, or side by side
+                    for side, off0 in self.hand.PUSH:                      # fingers one behind the other, or side by side. Three fingers: one ahead, or two
                         for more in (0, .010, .022):
                             off = off0 + more
                             s = p - v * (half + off) + w * slip
@@ -564,8 +731,7 @@ class World:
         out.sort(key=lambda o: -o[0])
         for _, i, f, s, v, run, z, side in out:
             w = np.array([-v[1], v[0], 0])
-            for u in ((v, -v) if side == 0 else (w, -w)):
-                R = frame(u, DOWN)
+            for R in ([frame(u, DOWN) for u in ((v, -v) if side == 0 else (w, -w))] if self.hand.COUNT == 2 else self.ways(dict(u=v if side == 0 else -v, a=DOWN, w=0.0))):
                 p0 = np.array([s[0], s[1], z + self.tip_z(0)])
                 if self.reach(R, p0, near) is None:
                     continue

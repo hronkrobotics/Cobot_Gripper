@@ -2,10 +2,11 @@
 
 ![The simulated cell](results/link/media/overview.jpg)
 
-A CR3 arm on the rolling cell takes mixed parts out of one small bin and puts them into a second one, with the two OLGA grippers. The physics engine is [MuJoCo](https://mujoco.org).
+A CR3 arm on the rolling cell takes mixed parts out of one small bin and puts them into a second one, with an OLGA hand. The physics engine is [MuJoCo](https://mujoco.org).
 
 - **OLGA Link**: two swinging arms per finger, moved by one cam disc.
 - **OLGA Rail**: two jaws on linear rails, moved by a pinion and two racks.
+- **OLGA Iris**: three round fingers on swinging arms, all three geared to one pinion. Its runs in the two bins are still to come. Its own tests, tubes that stand upright, are in [TUBES.md](TUBES.md).
 - **First design**: the older gripper with a NEMA 17 motor, kept only to compare with. Its own page is [results/first_design/README.md](results/first_design/README.md).
 
 Every number here is simulated or calculated. Nothing was measured on hardware.
@@ -35,6 +36,7 @@ Each command reads the CAD tables, builds the model, checks it, does 40 runs per
 | `python pick_place.py --gripper rail --bin tray --seed 3 --view` | one run in the live viewer |
 | `python from_cad.py link` | only read the CAD, then look at `results/link/contact_shapes.png` |
 | `python olga_checks.py link` | only the checks of the gripper |
+| `python tubes.py table --quick` | tubes that stand upright, a few trial runs. The plan and the full runs are in [TUBES.md](TUBES.md) |
 
 ### When the CAD changes
 

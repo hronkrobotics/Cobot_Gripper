@@ -5,9 +5,9 @@
  "title": "OLGA Rail",
  "folder": "mechanical/rail",
  "study": false,
- "status": "design in mechanical/rail as it was on 2026-12-25 17:21",
+ "status": "design in mechanical/rail as it was on 2027-01-02 07:36",
  "fingers": "fingers",
- "source_sha1": "3ff425f4b700",
+ "source_sha1": "42bba6a85e1d",
  "joints_from": "found in table.py by cadkit/joints.py",
  "fixed": "body",
  "motor": "pinion",
@@ -28,19 +28,19 @@
     0.0,
     0.0
    ],
-   "mass_g": 928.814,
+   "mass_g": 928.524,
    "com": [
-    -0.120837,
-    -0.535144,
-    58.3152
+    -0.123152,
+    -0.534564,
+    58.3527
    ],
    "inertia": [
-    1399470.0,
-    2126300.0,
-    1642580.0,
-    6257.96,
-    -3995.52,
-    -19061.6
+    1397720.0,
+    2125740.0,
+    1643090.0,
+    6916.15,
+    -4132.83,
+    -19056.3
    ],
    "joint": null,
    "visual": [
@@ -1762,29 +1762,49 @@
  "motion": {
   "efficiency": 0.95,
   "drag_Nm": 0.136,
-  "play_mm": 0.124,
+  "play_mm": 0.27,
   "stiffness": [
    [
-    0,
-    234.8
+    0.0,
+    235.0
    ],
    [
-    140,
-    234.8
+    140.0,
+    235.0
    ]
   ],
   "torque_limit": [
    [
     0.0,
-    2.43
+    2.07
    ],
    [
-    70.0,
-    2.43
+    20.0,
+    1.95
+   ],
+   [
+    40.0,
+    1.83
+   ],
+   [
+    60.0,
+    1.71
+   ],
+   [
+    80.0,
+    1.59
+   ],
+   [
+    100.0,
+    1.47
+   ],
+   [
+    120.0,
+    1.35
    ],
    [
     140.0,
-    2.43
+    1.23
    ]
   ],
   "spring": [
@@ -2025,9 +2045,9 @@
   "source": {
    "spring": "motion.json",
    "loss": "motion.json",
-   "torque_limit": "motion.json",
-   "play": "calc.py",
-   "stiffness": "calc.py"
+   "torque_limit": "motion.json, limit for one finger alone",
+   "play": "motion.json",
+   "stiffness": "motion.json"
   },
   "expect": {
    "curve": [
@@ -2384,13 +2404,13 @@
    "from_": "motion.json"
   }
  },
- "mass_g": 1399.49,
+ "mass_g": 1399.2,
  "com": [
-  -0.0801974,
-  -0.355165,
-  70.8822
+  -0.0817252,
+  -0.354743,
+  70.9097
  ],
- "cad_mass_g": 1399.49,
+ "cad_mass_g": 1399.2,
  "cad_com": [
   -0.1,
   -0.4,
@@ -2427,9 +2447,9 @@
     "pieces": 9,
     "sticks_out_max_mm": 0.0,
     "rest": {
-     "extra_max_mm": 1.92,
-     "extra_99_mm": 0.81,
-     "extra_mean_mm": 0.11
+     "extra_max_mm": 1.89,
+     "extra_99_mm": 0.78,
+     "extra_mean_mm": 0.1
     }
    },
    "jawR": {
@@ -2450,7 +2470,7 @@
     "pieces": 4,
     "sticks_out_max_mm": 0.0,
     "near_tip": {
-     "extra_max_mm": 0.23,
+     "extra_max_mm": 0.21,
      "extra_99_mm": 0.13,
      "extra_mean_mm": 0.01
     },
@@ -2478,13 +2498,13 @@
     "pieces": 4,
     "sticks_out_max_mm": 0.0,
     "near_tip": {
-     "extra_max_mm": 0.4,
+     "extra_max_mm": 0.39,
      "extra_99_mm": 0.33,
      "extra_mean_mm": 0.04
     },
     "rest": {
      "extra_max_mm": 0.4,
-     "extra_99_mm": 0.35,
+     "extra_99_mm": 0.34,
      "extra_mean_mm": 0.05
     }
    }

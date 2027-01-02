@@ -96,7 +96,7 @@ def label(im, r, t, speed, note=''):
     x0, y0, w, h = round(40 * s), im.height - round(150 * s), round(790 * s), round(110 * s)
     d.rounded_rectangle((x0, y0, x0 + w, y0 + h), round(14 * s), fill=DARK)
     row = r.row(t)
-    for k, v, x in (('opening', f'{row.opening_mm:.0f} mm', 28), ('force per pad', f'{(row.pad_r_N + row.pad_l_N) / 2:.0f} N', 220), ('step', STATE.get(row.state, ''), 440)):
+    for k, v, x in (('opening', f'{row.opening_mm:.0f} mm', 28), ('force of a finger', f"{row.filter(regex=r'^pad_._N$').mean():.0f} N", 220), ('step', STATE.get(row.state, ''), 440)):
         d.text((x0 + round(x * s), y0 + round(18 * s)), k, font=n, fill=(178, 183, 190, 255))
         d.text((x0 + round(x * s), y0 + round(52 * s)), v, font=b, fill='white')
     plate(d, x0 + w + round(20 * s), y0 + h - round(54 * s), 'Simulation, part positions are known', n, s)

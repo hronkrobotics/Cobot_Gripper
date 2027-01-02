@@ -1,0 +1,282 @@
+{
+ "gripper": "OLGA Iris",
+ "status": "design in mechanical/iris as it was on 2027-01-02 07:30",
+ "cad": "936e25815d9d",
+ "stroke": {
+  "stroke_mm": [
+   2.86,
+   146.83
+  ],
+  "opening_error_mm": 1.191,
+  "left_right_mm": 0.007,
+  "pad_tilt_deg": 0.0,
+  "loop_gap_mm": 0.0,
+  "tip_height_error_mm": 0.0,
+  "tip_goes_mm": [
+   -0.0,
+   0.0
+  ],
+  "motor_turn_deg": 288.0,
+  "open_s": 1.04,
+  "close_s": 1.34,
+  "motion_json_opening_error_mm": 0.004,
+  "motion_json_tip_error_mm": 0.0,
+  "play_and_spring_bend_mm": [
+   0.77,
+   1.07
+  ]
+ },
+ "force": {
+  "controller_error_N": [
+   -0.83,
+   2.3
+  ],
+  "left_right_N": 1.38,
+  "width_error_mm": 0.93,
+  "per_torque_error_pct": 1.14,
+  "compared_with": "motion.json",
+  "per_Nm_N": [
+   [
+    5,
+    17.4
+   ],
+   [
+    40,
+    18.2
+   ],
+   [
+    80,
+    20.4
+   ],
+   [
+    120,
+    26.4
+   ]
+  ]
+ },
+ "first_hit": [
+  {
+   "asked_N": 8,
+   "finger_speed_mm_s": 25,
+   "peak_N": 9.7,
+   "settled_N": 8.6
+  },
+  {
+   "asked_N": 8,
+   "finger_speed_mm_s": 50,
+   "peak_N": 10.1,
+   "settled_N": 8.6
+  },
+  {
+   "asked_N": 20,
+   "finger_speed_mm_s": 50,
+   "peak_N": 22.8,
+   "settled_N": 21.6
+  },
+  {
+   "asked_N": 20,
+   "finger_speed_mm_s": 100,
+   "peak_N": 21.9,
+   "settled_N": 20.9
+  }
+ ],
+ "motor_off": [
+  {
+   "width_mm": 5,
+   "force_before_N": 24.3,
+   "force_after_N": 7.1,
+   "spring_N": 7.1,
+   "lowest_while_shaking_N_robot": 6.9,
+   "part_moved_mm_robot": 0.02,
+   "lowest_while_shaking_N": 0.0,
+   "part_moved_mm": 8.39,
+   "lowest_while_shaking_N_1g": 0.0,
+   "part_moved_mm_1g": 22057.95
+  },
+  {
+   "width_mm": 45,
+   "force_before_N": 27.2,
+   "force_after_N": 9.9,
+   "spring_N": 9.9,
+   "lowest_while_shaking_N_robot": 9.6,
+   "part_moved_mm_robot": 0.0,
+   "lowest_while_shaking_N": 9.3,
+   "part_moved_mm": 0.0,
+   "lowest_while_shaking_N_1g": 0.0,
+   "part_moved_mm_1g": 10.81
+  },
+  {
+   "width_mm": 60,
+   "force_before_N": 29.2,
+   "force_after_N": 11.3,
+   "spring_N": 11.3,
+   "lowest_while_shaking_N_robot": 10.9,
+   "part_moved_mm_robot": 0.0,
+   "lowest_while_shaking_N": 10.5,
+   "part_moved_mm": 0.0,
+   "lowest_while_shaking_N_1g": 0.0,
+   "part_moved_mm_1g": 4.11
+  },
+  {
+   "width_mm": 130,
+   "force_before_N": 32.5,
+   "force_after_N": 27.8,
+   "spring_N": 26.4,
+   "lowest_while_shaking_N_robot": 25.7,
+   "part_moved_mm_robot": 0.0,
+   "lowest_while_shaking_N": 24.7,
+   "part_moved_mm": 0.0,
+   "lowest_while_shaking_N_1g": 22.8,
+   "part_moved_mm_1g": 0.0
+  }
+ ],
+ "flange": {
+  "empty": {
+   "kg": 1.494,
+   "ahead_mm": 74.6,
+   "beside_mm": 0.3,
+   "bending_Nm": 1.09,
+   "allowed_Nm": 2.35
+  },
+  "with_700_g": {
+   "kg": 2.194,
+   "ahead_mm": 98.1,
+   "beside_mm": 0.2,
+   "bending_Nm": 2.11,
+   "allowed_Nm": 2.35
+  },
+  "heaviest_part_at_the_fingertip_kg": 0.87
+ },
+ "room_beside_a_40_mm_part": [
+  [
+   "height over the fingertips",
+   "beside the part",
+   "to each side"
+  ],
+  [
+   10,
+   19.6,
+   41.7
+  ],
+  [
+   25,
+   19.6,
+   41.7
+  ],
+  [
+   50,
+   37.6,
+   63.0
+  ],
+  [
+   75,
+   53.6,
+   77.6
+  ],
+  [
+   100,
+   53.6,
+   77.6
+  ],
+  [
+   125,
+   53.6,
+   77.6
+  ]
+ ],
+ "contact_shapes": {
+  "body": {
+   "pieces": 13,
+   "sticks_out_max_mm": 0.0,
+   "rest": {
+    "extra_max_mm": 1.92,
+    "extra_99_mm": 0.88,
+    "extra_mean_mm": 0.11
+   }
+  },
+  "arm1": {
+   "pieces": 4,
+   "sticks_out_max_mm": 0.0,
+   "rest": {
+    "extra_max_mm": 1.0,
+    "extra_99_mm": 0.73,
+    "extra_mean_mm": 0.06
+   }
+  },
+  "arm1 pad": {
+   "pieces": 1,
+   "sticks_out_max_mm": 0.0,
+   "near_tip": {
+    "extra_max_mm": 0.23,
+    "extra_99_mm": 0.18,
+    "extra_mean_mm": 0.03
+   },
+   "rest": {
+    "extra_max_mm": 0.24,
+    "extra_99_mm": 0.18,
+    "extra_mean_mm": 0.03
+   }
+  },
+  "arm2": {
+   "pieces": 5,
+   "sticks_out_max_mm": 0.0,
+   "rest": {
+    "extra_max_mm": 1.01,
+    "extra_99_mm": 0.73,
+    "extra_mean_mm": 0.05
+   }
+  },
+  "arm2 pad": {
+   "pieces": 1,
+   "sticks_out_max_mm": 0.0,
+   "near_tip": {
+    "extra_max_mm": 0.23,
+    "extra_99_mm": 0.17,
+    "extra_mean_mm": 0.03
+   },
+   "rest": {
+    "extra_max_mm": 0.23,
+    "extra_99_mm": 0.18,
+    "extra_mean_mm": 0.04
+   }
+  },
+  "arm3": {
+   "pieces": 6,
+   "sticks_out_max_mm": 0.0,
+   "rest": {
+    "extra_max_mm": 0.97,
+    "extra_99_mm": 0.58,
+    "extra_mean_mm": 0.05
+   }
+  },
+  "arm3 pad": {
+   "pieces": 1,
+   "sticks_out_max_mm": 0.0,
+   "near_tip": {
+    "extra_max_mm": 0.23,
+    "extra_99_mm": 0.17,
+    "extra_mean_mm": 0.03
+   },
+   "rest": {
+    "extra_max_mm": 0.23,
+    "extra_99_mm": 0.18,
+    "extra_mean_mm": 0.04
+   }
+  }
+ },
+ "pass": {
+  "stroke": true,
+  "opening": true,
+  "tip_height": true,
+  "loop": true,
+  "tilt": true,
+  "motion_json": true,
+  "one_turn": true,
+  "force": true,
+  "force_per_torque": true,
+  "found_part": true,
+  "holds_without_power": true,
+  "flange": true,
+  "shapes": true
+ }
+}

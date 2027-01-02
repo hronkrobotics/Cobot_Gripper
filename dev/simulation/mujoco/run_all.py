@@ -20,7 +20,7 @@ import common
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('--gripper', choices=('link', 'rail', 'first_design'))
+    a.add_argument('--gripper', choices=('link', 'rail', 'iris', 'first_design'))
     a.add_argument('--folder', help='folder of the CAD tables')
     a.add_argument('--fingers', help='file in mechanical/common that replaces fingers.py, for example fingers_v2')
     a.add_argument('--quick', action='store_true')
@@ -42,7 +42,7 @@ def main():
         return
     g, top = a.gripper, 'results_quick' if a.quick else 'results'
     olga = g != 'first_design'
-    bins = a.bins.split(',') if a.bins else ['shallow', 'deep'] + (['tray'] if g == 'rail' else [])
+    bins = a.bins.split(',') if a.bins else ['shallow', 'deep'] + (['tray'] if g in ('rail', 'iris') else [])                # the fingertips of OLGA Link go up and down while it closes, so it does not pick from a flat tray
     seeds = a.seeds or ('0-3' if a.quick else batch.RESULT_SEEDS)
     name = f'{g}_quick' if a.quick and olga else g                       # a quick test must not replace the model that belongs to the results
     common.select(name, bins[0], top)

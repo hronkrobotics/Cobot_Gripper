@@ -1,11 +1,27 @@
-"""The gripper that this process works with: first design, OLGA Link or OLGA Rail (common.GRIPPER, set by common.select)"""
+"""The gripper that this process works with: first design, OLGA Link, OLGA Rail or OLGA Iris (common.GRIPPER, set by common.select)"""
+import numpy as np
+
 import common
 from common import MM
 
 _made = {}
 
 
-class First:
+class Two:
+    """two fingers that close along x of the tool: what the planner asks every hand"""
+    KEYS, COUNT = 'rl', 2                                                # right at +x, left at -x
+    PUSH = ((0, .012), (1, .0165))                                       # closed hand: (fingers one behind the other or side by side, way from its middle to the front of the fingers)
+
+    def dirs(self, w):
+        """where the fingers stand, seen from the middle of the hand: one unit vector (x, y of the tool) for each finger at opening w"""
+        return np.array([[1.0, 0], [-1.0, 0]])
+
+    def grip_frame(self, w):
+        """rotation from the tool to the frame of the grip, whose x axis points to the first finger"""
+        return np.eye(3)
+
+
+class First(Two):
     """the first design, see first_kin.py, first_model.py and first_drive.py"""
     PAD_W, W_MAX, MAX, WIDTH_TOL = .0265, .132, .140, .0015
     LOW, PADS = ('foot_', 'blade_', 'tip_', 'pad_', 'knuckle_'), ('pad_',)

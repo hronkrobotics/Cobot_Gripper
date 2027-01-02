@@ -53,7 +53,7 @@ def make_parts(seed):
         size = np.array(p['size'], float) * MM
         size = size * (k[:len(size)] if p['shape'] != 'tube' else [k[0], k[0], k[1]])
         q = dict(p, size=size, mass=p['mass_g'] / 1000 * (1 + rng.uniform(-1, 1) * s['mass']), mu=mat['mu'] * (1 + rng.uniform(-1, 1) * s['mu']),
-                 thrust=mat['thrust_N'], pad_N=mat['pad_N'], lying=p['name'] in c.get('lying', ()))
+                 mu_plan=mat['mu'], thrust=mat['thrust_N'], pad_N=mat['pad_N'], lying=p['name'] in c.get('lying', ()))
         if p['shape'] == 'box':
             q['half'] = size / 2
         elif p['shape'] == 'bottle':                       # body, then neck and cap along +z
@@ -141,13 +141,13 @@ def bins_of(sc):
     return {'source': (source, sc[source]), 'target': ('bin', sc['bin'])}
 
 
-def scene(seed=0, parts=None, look='', extra='', gripper_cfg=None):
-    """returns the MJCF text and a dict with what the run needs to know"""
+def scene(seed=0, parts=None, look='', extra='', gripper_cfg=None, table=None):
+    """returns the MJCF text and a dict with what the run needs to know. table: no bins, the parts stand on the board. dict(source=(x, y), target=(x, y), box=measures of the two fields, mm)"""
     sc = load('scene')
     parts = make_parts(seed) if parts is None else parts
     px = [part_xml(q) for q in parts]
-    pairs = [(g, q['mu'], q['shape'] == 'box') for q, x in zip(parts, px) for g in x[2]]
-    hand, box = hands.hand(), bins_of(sc)
+    pairs = [(g, q['mu'], 'stand' if q.get('stand') else q['shape'] == 'box') for q, x in zip(parts, px) for g in x[2]]
+    hand, box = hands.hand(), bins_of(sc) if table is None else {k: (None, table['box']) for k in ('source', 'target')}
     if gripper_cfg:
         hand.cfg = gripper_cfg
     grip = hand.mjcf(pairs)
@@ -156,15 +156,15 @@ def scene(seed=0, parts=None, look='', extra='', gripper_cfg=None):
     Rb = rot('z', r['yaw_deg'] * RAD)
     arm = arm_model.arm(base, Rb, grip['body'], r['scale_link_mass_to_16.5kg'])
     top = sc['task_board']['top_z'] * MM
-    bins = {k: np.array([*np.array(sc[k + '_bin']['center']) * MM, top]) for k in ('source', 'target')}
+    bins = {k: np.array([*np.array(sc[k + '_bin']['center'] if table is None else table[k]) * MM, top]) for k in ('source', 'target')}
     mats = sorted(p.stem for p in (ASSETS / 'cell').glob('*.stl'))
     asset = '\n'.join(f'<mesh name="cell_{k}" file="cell/{k}.stl" scale=".001 .001 .001" inertia="shell"/>' for k in mats)
-    asset += ''.join(f'<mesh name="{k}" file="parts/{k}.stl" scale=".001 .001 .001" inertia="shell"/>' for k in sorted({b[0] for b in box.values()})) + ''.join(x[1] for x in px)
+    asset += ''.join(f'<mesh name="{k}" file="parts/{k}.stl" scale=".001 .001 .001" inertia="shell"/>' for k in sorted({b[0] for b in box.values() if b[0]})) + ''.join(x[1] for x in px)
     c = box['source'][1]
     fz = c['height'] * MM + .150                                     # a wall in the air above the rim, only while the bin is filled
     a, b = np.array(c['outer']) / 2 * MM
     fence = ''.join(f'<geom name="fence_{i}" class="fix" contype="0" conaffinity="2" type="box" group="4" size="{fmt(s)}" pos="{fmt(bins["source"] + p)}" rgba="1 0 0 .2"/>' for i, (s, p) in enumerate((
-        ((.01, b + .02, .15), (a + .0076, 0, fz)), ((.01, b + .02, .15), (-a - .0076, 0, fz)), ((a + .02, .01, .15), (0, b + .0076, fz)), ((a + .02, .01, .15), (0, -b - .0076, fz)))))
+        ((.01, b + .02, .15), (a + .0076, 0, fz)), ((.01, b + .02, .15), (-a - .0076, 0, fz)), ((a + .02, .01, .15), (0, b + .0076, fz)), ((a + .02, .01, .15), (0, -b - .0076, fz)))) if table is None)
     xml = f'''<mujoco model="cobot gripper picking">
   <compiler angle="radian" meshdir="../assets" autolimits="true"/>
   {OPTION}
@@ -181,8 +181,7 @@ def scene(seed=0, parts=None, look='', extra='', gripper_cfg=None):
     <geom name="ground" type="plane" size="6 6 .1" material="floor" contype="1" conaffinity="2" group="1"/>
     {''.join(f'<geom class="cvis" type="mesh" mesh="cell_{k}" material="{k}"/>' for k in mats)}
     {cell_boxes(sc['task_board'])}{fence}
-    {bin_xml('source', c, bins['source'], 'bin_a', box['source'][0])}
-    {bin_xml('target', box['target'][1], bins['target'], 'bin_b', 'bin')}
+    {''.join(bin_xml(k, box[k][1], bins[k], mat, box[k][0]) for k, mat in (('source', 'bin_a'), ('target', 'bin_b')) if box[k][0])}
     {arm['body']}
     {''.join(x[0] for x in px)}
   </worldbody>

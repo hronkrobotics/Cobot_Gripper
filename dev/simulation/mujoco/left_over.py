@@ -32,10 +32,9 @@ def grip_found(w, i, near, gone=''):
         w.bins = np.array([g for g in w.bins if 'floor' in w.m.geom(int(g)).name])
         w.env, w.inside = np.r_[w.bins, w.fixed], lambda x: True
     try:
-        from grasping import frame
         for room in w.box.get('finger_gap_mm', w.info['limits']['finger_gap_mm']):
             for g in sorted(w.grips(i, near), key=lambda g: g['cost']):
-                if w.check({**g, 'R': frame(g['u'], g['a'])}, near, room * common.MM) is not None:
+                if w.check({**g, 'R': w.ways(g)[0]}, near, room * common.MM) is not None:
                     return True
         return False
     finally:

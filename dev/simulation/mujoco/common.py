@@ -17,8 +17,9 @@ ASSETS, MODEL = ROOT / 'assets', ROOT / 'model'
 CONFIG = Path(os.environ.get('PICK_CONFIG', ROOT / 'config'))         # another config folder, for side studies
 GRIPPER = os.environ.get('PICK_GRIPPER', 'link')                      # first_design, link, rail, or another name that from_cad.py wrote
 BIN = os.environ.get('PICK_BIN', 'shallow')                           # what the parts lie in: shallow, deep or tray
-TITLE = dict(first_design='First design', link='OLGA Link', rail='OLGA Rail')
-RESULTS = ROOT / 'results' / GRIPPER / BIN                              # changed by select()
+TITLE = dict(first_design='First design', link='OLGA Link', rail='OLGA Rail', iris='OLGA Iris')
+TOP = 'results'                                                         # or results_quick. Changed by select(), like the next one
+RESULTS = ROOT / TOP / GRIPPER / BIN
 
 MM = 1e-3
 G = 9.81
@@ -29,12 +30,12 @@ OPTION = '''<option timestep=".001" integrator="implicitfast" cone="elliptic" im
   <size memory="96M"/>'''
 
 
-def select(gripper=None, bin_=None, top='results'):
-    """choose gripper and bin for this process and for the ones it starts"""
-    global GRIPPER, BIN, RESULTS
-    GRIPPER, BIN = gripper or GRIPPER, bin_ or BIN
+def select(gripper=None, bin_=None, top=None):
+    """choose gripper, bin and the folder of the results for this process, gripper and bin also for the ones it starts"""
+    global GRIPPER, BIN, TOP, RESULTS
+    GRIPPER, BIN, TOP = gripper or GRIPPER, bin_ or BIN, top or TOP
     os.environ['PICK_GRIPPER'], os.environ['PICK_BIN'] = GRIPPER, BIN
-    RESULTS = folder(GRIPPER, BIN, top)
+    RESULTS = folder(GRIPPER, BIN, TOP)
     return RESULTS
 
 

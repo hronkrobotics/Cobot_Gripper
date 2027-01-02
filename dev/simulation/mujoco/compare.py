@@ -12,7 +12,8 @@ import common
 import design
 from analyze import rate
 
-HANDS, BINS = ('first_design', 'link', 'rail'), ('shallow', 'deep')
+HANDS, BINS = ('first_design', 'link', 'rail', 'iris'), ('shallow', 'deep')
+PAIRS = (('against_first_design', 'first_design', HANDS), ('against_link', 'link', ('iris',)), ('against_rail', 'rail', ('link', 'iris')))      # name, the other hand, and who is compared with it
 
 
 def resampled(x, n=4000):
@@ -38,11 +39,11 @@ def main(top='results'):
                      bins_emptied=rate((R.left == 0).sum(), len(R)), grips=rate(len(ok), len(P)), cycle_s=round(float(ok.cycle_s.median()), 2) if len(ok) else None, pushes=int(R.pushes.sum()), arm_stops=int(R.stop.str.startswith('arm stopped').sum()),
                      slip_mm=[round(float(ok.slip_mm.median()), 2), round(float(ok.slip_mm.quantile(.95)), 2)] if len(ok) else None)
             rows.append(r)
-    for r in rows:                                                       # paired: the same seeds, this gripper minus the first design, and Link minus Rail
+    for r in rows:                                                       # paired: the same seeds, this gripper minus the other one
         R = data[r['gripper'], r['bin']]
-        for key, other in (('against_first_design', 'first_design'), ('against_rail', 'rail')):
+        for key, other, who in PAIRS:
             Q = data.get((other, r['bin']))
-            if Q is None or other == r['gripper'] or (other == 'rail' and r['gripper'] != 'link'):
+            if Q is None or other == r['gripper'] or r['gripper'] not in who:
                 continue
             s = R.index.intersection(Q.index)
             d = (R.own_grip[s] - Q.own_grip[s]).to_numpy(float)
@@ -58,13 +59,12 @@ def main(top='results'):
 
 
 def plot(rows, path):
-    from plotstyle import AQUA, BLUE, INK, ORANGE, SOFT, dots, plt
-    col = dict(first_design=SOFT, link=BLUE, rail=ORANGE)
-    fig, ax = plt.subplots(1, 2, figsize=(11, 3.9), sharey=True, gridspec_kw=dict(wspace=.36))
+    from plotstyle import HAND, INK, SOFT, dots, plt
+    fig, ax = plt.subplots(1, 2, figsize=(11, .9 + .5 * len(rows)), sharey=True, gridspec_kw=dict(wspace=.36))
     lab = [f"{common.TITLE[r['gripper']]}, {r['bin']} bin" for r in rows]
     for a, k, t in ((ax[0], 'parts_moved', 'Parts moved, %'), (ax[1], 'bins_emptied', 'Bins emptied, %')):
         for i, r in enumerate(rows):
-            v, c = r[k], col[r['gripper']]
+            v, c = r[k], HAND[r['gripper']]
             lo, hi = r['parts_moved_ci95_runs_resampled'] if k == 'parts_moved' else v['ci95']
             a.plot([lo, hi], [i, i], color=c, lw=2.6, alpha=.45, solid_capstyle='round')
             dots(a, v['pct'], i, c)

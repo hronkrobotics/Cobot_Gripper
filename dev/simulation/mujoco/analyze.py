@@ -68,13 +68,18 @@ def from_logs(logs, picks):
         c, safe = g[(g.state == 'CARRY') & (g.part_z_mm > top)], float('nan')
         if len(c) > 5:
             a = np.diff(c[['part_x_mm', 'part_y_mm', 'part_z_mm']].to_numpy() * MM, 2, axis=0) / dt ** 2
-            safe = float((((c.pad_r_N + c.pad_l_N) * q.mu.iloc[0]).to_numpy()[1:-1] / (np.linalg.norm(a + [0, 0, G], axis=1) * q.mass_g.iloc[0] / 1000)).min())
+            safe = float(((pads(c).sum(axis=1) * q.mu.iloc[0]).to_numpy()[1:-1] / (np.linalg.norm(a + [0, 0, G], axis=1) * q.mass_g.iloc[0] / 1000)).min())
         c = g[g.state == 'CARRY']
-        n, z = ((c.pad_r_N + c.pad_l_N) / 2).to_numpy(), c.part_z_mm.to_numpy()
+        n, z = pads(c).mean(axis=1).to_numpy(), c.part_z_mm.to_numpy()
         k = int(np.argmax(z > z[0] + 37)) if len(z) and z.max() > z[0] + 37 else 0      # the second squeeze comes 40 mm up
         left = float(n[:k].min() / q.pad_N.iloc[0]) if k else float('nan')
         rows.append(dict(seed=seed, pick=pick, grip_safety=safe, force_left=left, over_s=float((np.hypot(g.flange_tx_Nm, g.flange_ty_Nm) > limit).sum() * dt)))
     return pd.DataFrame(rows, columns=['seed', 'pick', 'grip_safety', 'force_left', 'over_s'])
+
+
+def pads(log):
+    """the normal force of every finger, one column each: two fingers are called r and l, three fingers 1 2 3"""
+    return log.filter(regex=r'^pad_._N$')
 
 
 def gripper_mass(opening_mm):
@@ -321,7 +326,7 @@ def plots(runs, picks, ok, logs, T, L, out, phase, rest):
     top(0, g.part_z_mm - 750, 'Height of the part above the worktop, mm')
     top(1, g.opening_mm, 'Opening, mm')
     top(2, g.drive_N if first else g.motor_Nm, 'Load on the screw, N' if first else 'Torque of the motor, N m (minus = closing). The springs close too')
-    top(3, (g.pad_r_N + g.pad_l_N) / 2, 'Force per pad, N')
+    top(3, pads(g).mean(axis=1), 'Force of each finger, N')
     top(4, np.hypot(np.hypot(g.flange_fx_N, g.flange_fy_N), g.flange_fz_N), 'Force at the robot flange, N')
     for s, name in (('APPROACH', 'move to the part'), ('CLOSE', 'grip'), ('CARRY', 'carry'), ('RELEASE', 'let go')):
         q = t[g.state == s]

@@ -7,6 +7,7 @@ import common
 
 BLUE, ORANGE, AQUA = '#257de0', '#f47230', '#00b894'
 INK, SOFT, GRID, RULE = '#191919', '#666666', '#e8e8e8', '#b8b8b8'
+HAND = dict(first_design='#767676', link='#B8410F', rail='#1C62B8', iris='#842375')      # one color for each hand, the same as in docs/results
 plt.rcParams.update({
     'font.family': 'DejaVu Sans', 'font.size': 10, 'text.color': INK, 'axes.labelcolor': SOFT, 'axes.edgecolor': RULE, 'axes.titlecolor': INK, 'axes.titlesize': 11,
     'axes.titlelocation': 'left', 'axes.titlepad': 10, 'xtick.color': SOFT, 'ytick.color': SOFT, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True,
