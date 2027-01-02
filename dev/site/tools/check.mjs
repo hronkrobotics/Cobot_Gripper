@@ -81,7 +81,7 @@ async function reader() {
     R.forEach((a, i) => R.forEach((b, j) => { if (j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 4 && b.top < a.bottom - 4) out.push(name(i) + " lies on " + name(j)); })); return out; })()`;
   for (const width of [390, 768, 1280]) await open("index.html", { width, height: 900 }, async (p, at) => {
     await p.run(`document.querySelector("#exploded").scrollIntoView({ behavior: "instant" })`); await p.until(`document.querySelector(".x3d.is-live")`, 90000);
-    for (const n of [1, 2]) {
+    for (const n of [1, 2, 3]) {
       await hit(p, `#exploded .tab-list button:nth-child(${n})`); await wait(1500); await p.run(`(() => { const i = document.querySelector("#exploded input"); i.value = 100; i.dispatchEvent(new Event("input")); })()`); await wait(1000);
       for (const q of await p.run(CROSSED)) bad(at, `3D view, hand ${n}: ${q}`, "Give one of them another place in NAMES, js/exploded.js.");
     }
@@ -91,7 +91,7 @@ async function reader() {
     await p.until(`document.querySelector("#build.is-live")`, 90000); await hit(p, ".b3d-dots li:nth-child(3) button"); const third = await title(); if (!(await p.run(`document.querySelector(".b3d-panel p").textContent.startsWith("Step 3 of ${steps}")`))) bad(at, "the button 3 does not open step 3", "See js/viewer.js, go().");
     await hit(p, ".b3d-go .button"); if ((await title()) === third) bad(at, "\"Done, next step\" does not lead to the next step", "See js/viewer.js, write()."); if (!(await p.run(`document.querySelector(".b3d-dots li:nth-child(3) button").classList.contains("is-done")`))) bad(at, "a finished step has no tick", "See js/viewer.js, write().");
     await p.go(web.url + "build.html"); await wait(600); if (!(await p.run(`document.querySelector(".b3d-dots li:nth-child(3) button").classList.contains("is-done")`))) bad(at, "the ticks are gone after a reload", "See keep() in js/viewer.js.");
-    await hit(p, "button[data-hand=rail]"); await wait(500); if (!(await p.run(`document.querySelector(".panel[data-hand=link]").hidden && !document.querySelector(".panel[data-hand=rail]").hidden`))) bad(at, "the tab OLGA Rail does not show its own table", "See js/viewer.js, write()."); await p.run("localStorage.clear()");
+    for (const hand of ["rail", "iris"]) { await hit(p, `button[data-hand=${hand}]`); await wait(500); if (!(await p.run(`document.querySelector(".panel[data-hand=link]").hidden && !document.querySelector(".panel[data-hand=${hand}]").hidden`))) bad(at, `the tab of ${hand} does not show its own table`, "See js/viewer.js, write()."); } await p.run("localStorage.clear()");
   });
   await open("results.html", { width: 1280, height: 900 }, async (p, at) => {
     await p.until(`document.querySelectorAll(".chart").length`, 20000); const wanted = await p.run(`[...document.querySelectorAll("[data-charts]")].reduce((n, e) => n + e.dataset.charts.split(",").length, 0)`), there = await p.run(`document.querySelectorAll(".chart").length`); if (there !== wanted) bad(at, `${there} of ${wanted} charts are drawn`, "Run python dev/tools/results.py, or correct data-charts.");

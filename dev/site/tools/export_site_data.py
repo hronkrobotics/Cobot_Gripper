@@ -1,6 +1,6 @@
 """Writes the 3D model and the data file of each gripper for the project page.
 
-    python dev/site/tools/export_site_data.py                       both: mechanical/rail and mechanical/link
+    python dev/site/tools/export_site_data.py                       all: mechanical/link, mechanical/rail and mechanical/iris
     python dev/site/tools/export_site_data.py rail                  only one
     python dev/site/tools/export_site_data.py rail=C:/some/folder   the table.py in that folder, shown on the page as "rail" and marked as a sample
 Options: --frames 21   --max-mb 3   --steps (only the texts, no new model)
@@ -26,7 +26,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(SITE))
 MECH = os.path.join(ROOT, 'mechanical')
-sys.path.insert(0, os.path.join(MECH, 'cadkit'))
+sys.path[:0] = [os.path.join(MECH, 'cadkit'), SITE]
+import build as site                                                 # the list of the pages with text
+from asm import Asm
+from build_guide import Guide, match, parts_of
 MAT = {'petcf': 'PET-CF, printed', 'asagf': 'ASA-GF, printed', 'tpu': 'TPU, printed, soft', 'peba': 'PEBA, printed, soft', '6061': 'Aluminum 6061', 'steel': 'Steel', 'stainless': 'Stainless steel',
        'brass': 'Brass', 'pom': 'POM plastic', 'copper': 'Copper', 'pcb': 'Circuit board', 'rubber': 'Rubber'}
 METAL = ('6061', 'steel', 'stainless', 'brass', 'copper')
@@ -95,7 +98,7 @@ def info(gid, order, note):
     for i in B['items']:
         if i['status'] != 'required' or not i.get('qty_' + gid):
             continue
-        for n in re.split(r', ?', re.sub(r' [(](Link|Rail)[)]$', '', i['cad'])):
+        for n in re.split(r', ?', re.sub(r' [(](Link|Rail|Iris)[)]$', '', i['cad'])):
             p = i['primary']
             shop.setdefault(n, {'cad': r(p['price'] * (rate if p['currency'] == 'USD' else 1) / (p['pack'] or 1), 2), 'pack': p['pack'], 'shop': p['supplier'], 'buy': p['link']}
                             | ({'mat': 'Aluminum ' + m[0]} if (m := re.match(r'\d{4}( or \d{4})?(?=,)', i['spec'])) and i['id'].startswith('CU') else {}))
@@ -244,11 +247,30 @@ def explode(T, place, meshes, vol, rules):
     return S
 
 
-# small things come last in the list of a step, as in mechanical/cadkit/build_guide.py: the numbers in the pictures follow this order
-SMALL = re.compile(r'^(m\d[\d.]*x|insert_|dowel_|b\d{3}(_2rs|zz)?$|standoff|shim|m\d.*washer|m\d.*nut)')
-
-
 # ---- steps -------------------------------------------------------------------
+def address(link, folder, gid):
+    """a link of steps.json as the page needs it: the page of this site with that text, or the file on GitHub"""
+    path, _, place = link.partition('#')
+    f = os.path.relpath(os.path.join(folder, path), ROOT).replace(os.sep, '/') if path else f'mechanical/{gid}/BUILD.md'
+    if not os.path.exists(os.path.join(ROOT, f)):
+        raise SystemExit(f'{gid}/steps.json: {link} leads to no file')
+    page = next((n for _, n, _, q in site.DOCS if q == f), None)
+    return (f'docs/{page}.html' if page else f'{site.GITHUB}/blob/main/{f}') + ('#' + place if place else '')
+
+
+def rows(G, s, order):
+    """what one step needs, with the numbers of the guide and its pictures: [number or letter, name or '', pieces, from or '', place in "parts" or None, link or '']"""
+    out = []
+    for k, (part, count) in enumerate(G.new(s['step'])):
+        say = next((v for q, v in s.get('say', {}).items() if match(part, '', [q])), {})
+        other = G.stand[s['step']].get(part) or {}                      # a printed trial part that stands in for the metal one
+        out.append([str(k + 1), say.get('part') or other.get('name', ''), say.get('pieces', count), say.get('from') or ('printed' if other else ''), None if other else order.index(part), ''])
+    for q in s.get('also', []):
+        shop = (G.shop.get(q.get('id')) or {}).get('primary') or {}
+        out.append([q.get('no', ''), q['part'], q.get('pieces', 1), q.get('from', 'bought'), None, shop.get('link', '')])
+    return out
+
+
 def read_steps(T, folder, gid, place, label, grams, middle):
     """(steps for the page, step number of every item, rules for the exploded view, notes)"""
     note = []
@@ -280,13 +302,14 @@ def read_steps(T, folder, gid, place, label, grams, middle):
             s = {'title': 'Add: ' + (got[0] if got else 'parts'), 'text': 'Text comes later. New parts: ' + ', '.join(got) + '.'}
         elif not got:
             note.append(f'step {n} "{s["title"]}" has no parts in the table')
-        d = {'n': n, 'title': s['title'], 'do': re.split(r'(?<=[.!?:])\s+(?=[A-Z])', s.get('text', '').strip())}      # one line per sentence, as in BUILD.md
-        d['notes'] = [q.get('text', '') for q in s.get('more', [])]      # words for the second and the next pictures
+        d = {'n': n, 'title': s['title'], 'do': parts_of(s.get('text', ''))}      # [letter, title, actions], the same as in BUILD.md
+        first = d['do'][0][0]
+        d['notes'] = [(s.get('caption', ''), s.get('part', first)), *((q.get('text', ''), q.get('part', first)) for q in s.get('more', []))]      # words and letter for the pictures, the first one too
+        if s.get('links'):
+            d['links'] = [[w, address(q, folder, gid)] for w, q in s['links'].items()]
         for k in ('tools', 'torque', 'warn', 'check', 'minutes', 'view', 'open', 'from'):
             if s.get(k) not in (None, '', []):
                 d[k] = s[k]
-        new_parts = dict.fromkeys(place[i][2] for i in range(len(place)) if num[i] == n)
-        d['list'] = sorted(new_parts, key=lambda p: (bool(SMALL.match(p)), -grams[p]))
         w = sum(grams[place[i][2]] for i in new)
         if new and 'view' not in d and w and sum(grams[place[i][2]] * middle[i] for i in new) / w < -20:
             d['back'] = True                                            # the new parts sit on the rear side: the page turns the gripper
@@ -298,7 +321,6 @@ def read_steps(T, folder, gid, place, label, grams, middle):
 # ---- one gripper ---------------------------------------------------------------
 def one(gid, folder, frames, max_mb, texts_only):
     import numpy as np
-    from asm import Asm
     from frames import matrix4
     A = Asm(folder)
     T = A.T
@@ -318,10 +340,15 @@ def one(gid, folder, frames, max_mb, texts_only):
     label = {n: plain_name(n, T.PARTS[n], names) for n in order}
     steps, num, rules, note = read_steps(T, folder, gid, place, label, {n: A.grams(n) for n in order}, [float(A.world_mesh(p[2], p[3])[0][:, 1].mean()) for p in place])
     about = info(gid, order, note)
+    same = (load(os.path.join(folder, 'steps.json')) or {}).get('same', {})      # one bought thing that the model shows in two pieces, because its ends move apart
     pics = step_pictures(gid, folder)
     for s in steps:
-        words = [''] + s.pop('notes')
-        s['pics'] = [q + [words[i] if i < len(words) else ''] for i, q in enumerate(pics.get(s['n'], []))]
+        words = s.pop('notes')
+        s['pics'] = [q + list(words[i] if i < len(words) else ('', s['do'][0][0])) for i, q in enumerate(pics.get(s['n'], []))]      # file, width, height, words, letter of the part
+    if os.path.exists(os.path.join(folder, 'steps.json')):
+        G = Guide(A)
+        for s, q in zip(steps, G.steps, strict=True):
+            s['rows'] = rows(G, q, order)
     G0 = T.groups(ops[0])
     gi = {g: k for k, g in enumerate(G0)}
     parts = []
@@ -335,7 +362,10 @@ def one(gid, folder, frames, max_mb, texts_only):
         mat = '' if d['kind'] == 'bought' and MIXED.search(label[n]) else MAT.get(d.get('mat'), d.get('mat', ''))
         if d['kind'] == 'bought' and 'printed' in mat:                   # a bought part is never printed: rubber strips, cables with a soft jacket
             mat = 'Rubber' if 'Strip' in label[n] else ''
-        parts.append({'id': n, 'name': label[n], 'made': d['kind'], 'mat': mat, 'g': r(A.grams(n), 2 if A.grams(n) < 10 else 1), 'n': sum(p[2] == n for p in place), 'sig': sig} | about[n])
+        parts.append({'id': n, 'name': label[n], 'made': d['kind'], 'mat': mat, 'g': r(A.grams(n), 2 if A.grams(n) < 10 else 1), 'n': 0 if n in same else sum(p[2] == n for p in place), 'sig': sig} | about[n])
+    at = {p['id']: p for p in parts}
+    for n, other in same.items():                                       # the page counts and names both pieces as one part
+        at[n].update(sig=at[other]['sig'], of=other)
     shift = explode(T, place, meshes, A.vol, rules)
     items = []
     for i, p in enumerate(place):
@@ -393,25 +423,6 @@ def pack(A, T, place, meshes, order, label, G0, gi, glb, max_mb):
             raise SystemExit('pack_glb.mjs stopped:\n' + q.stderr)
 
 
-def compare():
-    """marks the parts that are the same in both grippers (same size, volume, surface and way of making)"""
-    F = [os.path.join(SITE, 'data', f'{g}.json') for g in ('rail', 'link')]
-    if not all(map(os.path.exists, F)):
-        return
-    D = [load(f) for f in F]
-    S = [{p['sig'] for p in d['parts']} for d in D]
-    known = not any(d.get('sample') for d in D)                          # a sample model says nothing about the real grippers
-    for k, d in enumerate(D):
-        for p in d['parts']:
-            p['both'] = p['sig'] in S[1 - k] if known else None
-        save(F[k], d)
-    if not known:
-        print('same in both: not shown on the page while one of the two is a sample model')
-        return
-    print(f'same in both: {len(S[0] & S[1])} different parts, {sum(p["n"] for p in D[0]["parts"] if p["both"])} of {len(D[0]["items"])} placed in {D[0]["id"]}, '
-          f'{sum(p["n"] for p in D[1]["parts"] if p["both"])} of {len(D[1]["items"])} in {D[1]["id"]}')
-
-
 def main(a):
     opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
     frames, mb = opt('--frames', 21), opt('--max-mb', 3.0)
@@ -419,7 +430,7 @@ def main(a):
         k = a.index('--one')
         return one(a[k + 1], a[k + 2], frames, mb, '--steps' in a)
     skip = {a[a.index(k) + 1] for k in ('--frames', '--max-mb') if k in a}
-    todo = [q for q in a if not q.startswith('--') and q not in skip] or ['rail', 'link']
+    todo = [q for q in a if not q.startswith('--') and q not in skip] or ['link', 'rail', 'iris']
     fail = 0
     for q in todo:
         gid, _, folder = q.partition('=')
@@ -428,7 +439,6 @@ def main(a):
             print(f'{gid}: no table.py in {folder}'); fail = 1; continue
         # an own process for every gripper, because both have a module called "table"
         fail |= subprocess.run([sys.executable, os.path.abspath(__file__), '--one', gid, folder] + [x for x in a if x == '--steps'] + ['--frames', str(frames), '--max-mb', str(mb)], stdin=subprocess.DEVNULL).returncode
-    compare()
     return fail
 
 

@@ -8,16 +8,18 @@
       "link": 140.0,
       "rail": 140.0,
       "text": "Between the pads, fully open",
-      "digits": 0
+      "digits": 0,
+      "iris": 150.0
     },
     "grip": {
       "label": "Grip force without a time limit",
       "unit": "N",
       "from": "grip_always_low_N",
-      "link": 65.0,
+      "link": 35.0,
       "rail": 62.0,
       "text": "Per finger, at the weakest opening. Wider than 134 mm only the springs of {link.short} grip",
-      "digits": 0
+      "digits": 0,
+      "iris": 22.0
     },
     "grip_max": {
       "label": "Short grip, one to five minutes",
@@ -26,7 +28,8 @@
       "rail": 97.0,
       "text": "Per finger, at the strongest opening. After that the firmware slowly lowers it, so that the motor stays cool enough",
       "from": "grip_short_high_N",
-      "digits": 0
+      "digits": 0,
+      "iris": 53.0
     },
     "hold": {
       "label": "Grip left without power",
@@ -35,7 +38,8 @@
       "link": 29.0,
       "rail": 22.0,
       "text": "Per finger, hand closed. Springs do this, and they pull harder when the hand is further open",
-      "digits": 0
+      "digits": 0,
+      "iris": 7.0
     },
     "hold_half": {
       "label": "Half open, 70 mm",
@@ -43,7 +47,8 @@
       "from": "springs_half_N",
       "link": 38.0,
       "rail": 38.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 12.0
     },
     "hold_open": {
       "label": "Fully open, 140 mm",
@@ -51,7 +56,8 @@
       "from": "springs_open_N",
       "link": 49.0,
       "rail": 55.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 47.0
     },
     "play": {
       "label": "Play at one fingertip",
@@ -60,16 +66,8 @@
       "link": 0.05,
       "rail": 0.02,
       "digits": 2,
-      "text": "In the grip direction, while the springs pull. Play is the free movement you feel by hand"
-    },
-    "give": {
-      "label": "Fingertip gives at 50 N",
-      "unit": "mm",
-      "from": "give_grip_50N_mm",
-      "link": 0.67,
-      "rail": 0.21,
-      "digits": 2,
-      "text": "In the grip direction. Less is stiffer"
+      "text": "In the grip direction, while the springs pull. Play is the free movement you feel by hand",
+      "iris": 0.32
     },
     "close": {
       "label": "Time to close all the way",
@@ -78,7 +76,8 @@
       "link": 1.1,
       "rail": 1.4,
       "digits": 1,
-      "text": "From 140 mm to 0, simulated with the real firmware. Opening is faster, 0.6 to 0.7 s"
+      "text": "From 140 mm to 0, simulated with the real firmware. Opening is faster, 0.6 to 0.7 s",
+      "iris": 1.1
     },
     "mass": {
       "label": "Mass",
@@ -87,7 +86,8 @@
       "link": 1.29,
       "rail": 1.4,
       "digits": 2,
-      "text": "With motor, board, fingers, robot plate and cable"
+      "text": "With motor, board, fingers, robot plate and cable",
+      "iris": 1.5
     },
     "width": {
       "label": "Width, hand closed",
@@ -96,7 +96,8 @@
       "link": 119.0,
       "rail": 160.0,
       "text": "Fully open: {link.short} {width_open.link}, {rail.short} {width_open.rail}",
-      "digits": 0
+      "digits": 0,
+      "iris": 147.0
     },
     "width_open": {
       "label": "Width, hand open",
@@ -104,7 +105,8 @@
       "from": "width_open_mm",
       "link": 219.0,
       "rail": 212.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 167.0
     },
     "reach": {
       "label": "Robot flange to fingertip",
@@ -113,7 +115,8 @@
       "link": 230.8,
       "rail": 168.5,
       "digits": 1,
-      "text": "Hand closed, with the 62 mm finger. An 80 mm finger is an option"
+      "text": "Hand closed, with the 62 mm finger. An 80 mm finger is an option",
+      "iris": 170.1
     },
     "turn": {
       "label": "Motor turn, closed to open",
@@ -121,7 +124,8 @@
       "from": "motor_turn_deg",
       "link": 262.0,
       "rail": 334.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 289.0
     },
     "wait": {
       "label": "Widest opening it may wait at without parking",
@@ -129,15 +133,17 @@
       "from": "wait_opening_mm",
       "link": 60.0,
       "rail": 90.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 150.0
     },
     "cost_all": {
       "label": "Buy everything",
       "unit": "C$",
       "from": "cost_all_cad",
-      "link": 1121.0,
+      "link": 1122.0,
       "rail": 1261.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 1037.0
     },
     "cost_have": {
       "label": "You have motor, XIAO and filament",
@@ -145,7 +151,8 @@
       "from": "cost_owner_cad",
       "link": 729.0,
       "rail": 869.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 644.0
     },
     "cost_cheap": {
       "label": "Buy everything, the cheapest way",
@@ -153,7 +160,8 @@
       "from": "cost_cheap_cad",
       "link": 1012.0,
       "rail": 1082.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 916.0
     },
     "cost_low": {
       "label": "Buy everything, lowest guess for the metal",
@@ -161,7 +169,8 @@
       "from": "cost_all_low_cad",
       "link": 963.0,
       "rail": 1093.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 957.0
     },
     "cost_high": {
       "label": "Buy everything, highest guess for the metal",
@@ -169,7 +178,8 @@
       "from": "cost_all_high_cad",
       "link": 1465.0,
       "rail": 1613.0,
-      "digits": 0
+      "digits": 0,
+      "iris": 1242.0
     }
   }
 }

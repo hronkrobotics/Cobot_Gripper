@@ -34,6 +34,7 @@ SITE = Path(__file__).resolve().parent
 REPO = SITE.parents[1]
 OUT = SITE / "_site"
 ADDRESS = "https://olga.hronk.ca/"
+HANDS = ("link", "rail", "iris")
 GITHUB = "https://github.com/hronkrobotics/Cobot_Gripper"
 PAGES = ("index.html", "build.html", "docs.html", "results.html", "404.html")
 FOLDERS = ("css", "js", "fonts", "img", "video", "models", "data", "vendor")
@@ -50,9 +51,11 @@ DOCS = (
     ("Start", "how-it-works", "How the hands work", "docs/how_it_works/README.md"),
     ("Build", "build-link", "Build OLGA Link", "mechanical/link/BUILD.md"),
     ("Build", "build-rail", "Build OLGA Rail", "mechanical/rail/BUILD.md"),
+    ("Build", "build-iris", "Build OLGA Iris", "mechanical/iris/BUILD.md"),
     ("Parts", "parts", "Parts and prices", "bom/README.md"),
     ("Parts", "parts-link", "Parts for OLGA Link", "bom/OLGA_LINK.md"),
     ("Parts", "parts-rail", "Parts for OLGA Rail", "bom/OLGA_RAIL.md"),
+    ("Parts", "parts-iris", "Parts for OLGA Iris", "bom/OLGA_IRIS.md"),
     ("Parts", "parts-board", "Parts for the board", "bom/BOARD.md"),
     ("Parts", "tools", "Tools", "bom/TOOLS.md"),
     ("Parts", "print", "Print the parts", "mechanical/PRINT.md"),
@@ -63,7 +66,6 @@ DOCS = (
     ("Electronics", "board-perfboard", "Build it on perfboard", "electrical/olga_board/BUILD_PERFBOARD.md"),
     ("Software and robot", "software", "Software overview", "software/README.md"),
     ("Software and robot", "firmware", "Firmware and first start", "software/firmware_ak/README.md"),
-    ("Software and robot", "motor", "First day with the motor", "software/firmware_ak/FIRST_MOTOR_DAY.md"),
     ("Software and robot", "pc", "Use it from a PC", "software/host/README.md"),
     ("Software and robot", "dobot-cr3", "Dobot CR3", "software/robot/dobot_cr3/README.md"),
     ("Software and robot", "universal-robots", "Universal Robots", "software/robot/ur/README.md"),
@@ -127,14 +129,14 @@ def numbers() -> dict[str, str]:
         if not isinstance(entry.get("value"), list):
             found[name] = entry.get("words") or text(entry["value"], entry.get("digits"))
     for key, entry in json.loads(read(SITE / "data/facts.json"))["numbers"].items():
-        for hand in ("link", "rail"):
+        for hand in HANDS:
             if hand in entry:
                 value = text(entry[hand], entry.get("digits"))
                 found[f"{hand}.{key}"] = value
                 if entry.get("from"):
                     found[f"{hand}.{entry['from']}"] = value
     lists = json.loads(read(REPO / "bom/olga.json"))["lists"]
-    for hand in ("link", "rail"):       # the price on a page is the total of the parts list
+    for hand in HANDS:                  # the price on a page is the total of the parts list
         total = text(lists[hand]["total"], 0)
         if found[f"{hand}.cost_all_cad"] != total:
             missing.append(f"the price of {hand} is {found[f'{hand}.cost_all_cad']}, the parts list says {total}. Run dev/tools/text_numbers.py")
@@ -332,6 +334,13 @@ def check_github() -> None:
         text, where = read(page), page.relative_to(OUT).as_posix()
         found = {unquote(m) for m in re.findall(rf"{re.escape(GITHUB)}/(?:blob|tree)/main/?([^\"'#?<>\s]*)", text)}
         if page.suffix == ".json":                      # the scripts make links of these
+            for name, place in set(re.findall(r'"(docs/[\w-]+\.html)(?:#([^"]*))?"', text)):
+                target = OUT / name
+                if not target.is_file():
+                    problems.append(f"{where}: {name} does not exist")
+                elif place and f'id="{place}"' not in read(target):
+                    missing.append(f"{where}: no place called #{place} in {name}")
+            text = re.sub(r'"docs/[\w-]+\.html[^"]*"', '""', text)
             found |= set(re.findall(r'"((?:mechanical|electrical|software|simulation|docs|tests|bom)/[\w./-]+\.\w+)"', text))
             found |= set(re.findall(r"(?<![\w./-])((?:[\w-]+/)+[\w.-]+\.md)\b", text))
         for path in sorted(found):

@@ -54,17 +54,17 @@ function rowList(plot, rows, label, tell) {
   box.append(...items); plot.prepend(box);
 }
 
-function dots(plot, v, label) {
-  const pos = (x) => ((x - v.min) / (v.max - v.min)) * 100 + "%", L = pos(v.limit);
+// how much of its limit each part uses. What is over the limit goes on in the color of the text
+function share(plot, v, label) {
+  const pos = (x) => (Math.min(x, v.max) / v.max) * 100, L = pos(v.limit), frame = { class: "track", style: `--limit:${L}%` };
   rowList(plot, v.rows.map((r) => ({
     parts: [
-      el("div", { class: "line-1" }, el("span", {}, r.name), el("span", { class: "right" }, el("span", {}, r.note), " ", el("b", {}, r.show))),
-      el("div", { class: `track g-${r.hand}`, "aria-hidden": "true", style: `--limit:${L}` }, el("span", { class: "zone" }), ...v.ticks.map((t) => el("span", { class: "tick", style: `left:${pos(t)}` })), el("span", { class: "limit" }),
-        ...r.others.filter((x) => x <= v.max).map((x) => el("i", { class: "other", style: `left:${pos(x)}` })), r.value > v.max ? el("span", { class: "beyond" }, "\u25b8") : el("i", { style: `left:${pos(r.value)}` })),
+      el("div", { class: "line-1" }, el("span", {}, r.name), el("span", { class: "right" }, r.note)),
+      el("div", { class: `bar alone share g-${r.hand}`, "aria-hidden": "true" },
+        el("div", frame, el("i", { style: `width:${pos(Math.min(r.value, v.limit))}%` }), r.value > v.limit ? el("i", { class: "worse", style: `left:${L}%;width:${pos(r.value) - L}%` }) : null, el("span", { class: "limit" })), el("b", {}, nb(r.show))),
     ],
-  })), label, (i) => [v.rows[i].name, v.rows[i].more.map(([part, m]) => (part === "margin" ? ["", m, "margin"] : part === "moves" ? ["", m, "movement at the load"] : ["", m, part]))]);
-  plot.prepend(el("div", { class: "over", "aria-hidden": "true", style: `--limit:${L}` }, el("span", {}, v.zone), el("span", {}, v.limit_name)));
-  plot.append(el("div", { class: "scale", "aria-hidden": "true" }, ...v.ticks.map((t) => el("span", { style: `left:${pos(t)}` }, String(t)))));
+  })), label, (i) => [v.rows[i].name, v.rows[i].more.map(([n, words]) => ["", nb(n), words])]);
+  plot.prepend(el("div", { class: "bar alone", "aria-hidden": "true" }, el("div", { class: "over", style: `--limit:${L}%` }, el("span", {}, nb(v.limit_name)), el("span", {}, v.zone))));
 }
 
 function bars(plot, v, label) {
@@ -111,8 +111,9 @@ function lines(plot, v, label) {
       search: for (const dy of [-7, 18]) for (let x = L + 6; x <= W - R - w - 6; x += 10) if (free(x, Y(v.limit) + dy)) { best = [x, Y(v.limit) + dy]; break search; }
       t.setAttribute("x", best[0]); t.setAttribute("y", best[1]);
     }
-    const ends = v.lines.map((l) => Y(l.points.at(-1)[1])), gap = ends.length > 1 ? 20 - Math.abs(ends[0] - ends[1]) : 0; // the names at the right end never touch
-    v.lines.forEach((l, i) => { add("circle", { class: "dot g-" + l.hand, r: 5, cx: X(last(l)), cy: ends[i] }); add("text", { class: "name", x: X(x1) + 11, y: ends[i] + 5 + (gap > 0 ? ((ends[i] > ends[1 - i] ? 1 : -1) * gap) / 2 : 0) }, names[i]); });
+    const ends = v.lines.map((l) => Y(l.points.at(-1)[1])), put = [...ends], down = ends.map((_, i) => i).sort((a, b) => ends[a] - ends[b]); // the names at the right end never touch
+    for (let n = 0; n < 30; n++) for (let i = 1; i < down.length; i++) { const near = 20 - (put[down[i]] - put[down[i - 1]]); if (near > 0) { put[down[i - 1]] -= near / 2; put[down[i]] += near / 2; } }
+    v.lines.forEach((l, i) => { add("circle", { class: "dot g-" + l.hand, r: 5, cx: X(last(l)), cy: ends[i] }); add("text", { class: "name", x: X(x1) + 11, y: put[i] + 5 }, names[i]); });
     cross = add("line", { class: "cross", y1: T, y2: H - B, visibility: "hidden" });
     marks = v.lines.map((l) => add("circle", { class: "dot g-" + l.hand, r: 5, visibility: "hidden" }));
   }
@@ -134,12 +135,12 @@ function lines(plot, v, label) {
 }
 
 // ---- one campaign
-const FORM = { dots, bars, lines };
+const FORM = { share, bars, lines };
 function table(v, key) {
   const words = new Set(v.table.flatMap((r) => r.map((q, i) => (/^[-+\u2212]?[\d.,]+( |$)/.test(q) ? -1 : i))));
   return el("details", {}, el("summary", {}, "How to read it, and the numbers"), key ? el("p", { class: "read" }, nb(key)) : null, el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ...v.head.map((h, i) => el("th", { scope: "col", class: words.has(i) ? null : "num" }, h)))), el("tbody", {}, ...v.table.map((r) => el("tr", {}, ...r.map((q, i) => el(i ? "td" : "th", { scope: i ? null : "row", class: words.has(i) ? null : "num" }, q))))))));
 }
-const reasons = (c) => { // both hands wait for the same reason: say it once
+const reasons = (c) => { // several hands wait for the same reason: say it once
   const by = new Map(); for (const m of c.missing) by.set(m.why, [...(by.get(m.why) || []), long(m.hand)]);
   return [...by].map(([why, hands]) => [list(hands.filter(Boolean)), why]);
 };

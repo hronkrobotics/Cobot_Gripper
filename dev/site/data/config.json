@@ -3,6 +3,7 @@
   "long": "Open Low-cost Gripper for Arms",
   "link": {"name": "OLGA Link", "short": "Link"},
   "rail": {"name": "OLGA Rail", "short": "Rail"},
+  "iris": {"name": "OLGA Iris", "short": "Iris"},
   "repo": "https://github.com/hronkrobotics/Cobot_Gripper",
   "branch": "main",
   "page": "https://olga.hronk.ca/",

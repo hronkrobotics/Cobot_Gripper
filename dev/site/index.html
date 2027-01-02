@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>OLGA: Open Low-cost Gripper for Arms</title>
-    <meta name="description" content="OLGA is an open source robot gripper you can print and build. Two hands share one motor, one board and one set of fingers." />
+    <meta name="description" content="OLGA is an open source robot gripper you can print and build. Three hands share one motor, one control board and one robot plate." />
     <meta property="og:title" content="OLGA: Open Low-cost Gripper for Arms" />
-    <meta property="og:description" content="OLGA is an open source robot gripper you can print and build. Two hands share one motor, one board and one set of fingers." />
+    <meta property="og:description" content="OLGA is an open source robot gripper you can print and build. Three hands share one motor, one control board and one robot plate." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://olga.hronk.ca/" />
     <meta property="og:image" content="https://olga.hronk.ca/img/og.jpg" />
@@ -38,6 +38,8 @@
         <div class="strip" tabindex="0" role="group" aria-label="Short films of the grippers">
           <video muted loop playsinline preload="none" poster="img/clip_table.webp" width="600" height="400" aria-label="Simulation: a robot arm with OLGA Link takes a part out of a bin"><source src="video/clip_table.mp4" type="video/mp4" /></video>
           <video muted loop playsinline preload="none" poster="img/clip_link.webp" width="600" height="400" aria-label="OLGA Link without its front shell opens and closes"><source src="video/clip_link.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="img/clip_tubes.webp" width="600" height="400" aria-label="Simulation: OLGA Iris takes a standing tube and sets it on its mark"><source src="video/clip_tubes.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="none" poster="img/clip_iris.webp" width="600" height="400" aria-label="OLGA Iris without its crown opens and closes"><source src="video/clip_iris.mp4" type="video/mp4" /></video>
           <video muted loop playsinline preload="none" poster="img/clip_grip.webp" width="600" height="400" aria-label="Simulation: OLGA Link lets go of a part and reaches for the next one"><source src="video/clip_grip.mp4" type="video/mp4" /></video>
           <video muted loop playsinline preload="none" poster="img/clip_rail.webp" width="600" height="400" aria-label="OLGA Rail without its front shell opens and closes"><source src="video/clip_rail.mp4" type="video/mp4" /></video>
           <video muted loop playsinline preload="none" poster="img/clip_bin.webp" width="600" height="400" aria-label="Simulation: OLGA Rail takes a part out of a bin"><source src="video/clip_bin.mp4" type="video/mp4" /></video>
@@ -48,7 +50,7 @@
       <section class="abstract">
         <div class="column">
           <h2>Abstract</h2>
-          <p>OLGA is a robot gripper that you can print and build yourself. There are two hands with two fingers each. OLGA Link moves its fingers on slim swinging arms and is made for bins. OLGA Rail slides them along steel rails and is made for trays and tables. Both open {{link.opening_mm}} mm and share the motor, the control board, the fingers and the robot plate. Springs always push the fingers together, so a hand keeps some grip when the power is gone. OLGA is made for small robot arms such as the Dobot CR3 and the Universal Robots e-Series. The CAD, the drawings, the board, the firmware and every calculation are free to use. All forces, times and picking results on this site are calculated or simulated.</p>
+          <p>OLGA is a robot gripper that you can print and build yourself. There are three hands. OLGA Link has two fingers on slim swinging arms and is made for bins. OLGA Rail slides two fingers along steel rails and is made for trays and tables. OLGA Iris closes three fingers around tubes and other round parts. They open {{link.opening_mm}} to {{iris.opening_mm}} mm and share the motor, the control board and the robot plate. Springs always push the fingers together, so a hand keeps some grip when the power is gone. OLGA is made for small robot arms such as the Dobot CR3 and the Universal Robots e-Series. In a simulated test a robot moved tubes that stood upright, with a camera that was up to {{tubes.camera_mm}} mm wrong. OLGA Iris set {{tubes.iris_near}} of {{tubes.per_hand}} tubes within {{tubes.near_mm}} mm of their marks, the two-finger hands {{tubes.link_near}} each. The CAD, the drawings, the board, the firmware and every calculation are free to use. All forces, times and test results on this site are calculated or simulated.</p>
         </div>
       </section>
 
@@ -59,8 +61,9 @@
             <span><img src="img/render_on_robot.webp" alt="Render of an OLGA hand on the wrist of a small robot arm" loading="lazy" /><b>A</b></span>
             <span><img src="img/render_link.webp" alt="Render of OLGA Link: a compact black body with two swinging arms on each side, each pair carrying an upright finger" loading="lazy" /><b>B</b></span>
             <span><img src="img/render_rail.webp" alt="Render of OLGA Rail: a compact black body with two jaws that slide on steel rails, each with an upright finger" loading="lazy" /><b>C</b></span>
+            <span><img src="img/render_iris.webp" alt="Render of OLGA Iris: a compact black body with three short arms on top, each with an upright round finger" loading="lazy" /><b>D</b></span>
           </div>
-          <figcaption><strong>A</strong> On the wrist of a small robot arm. <strong>B</strong> OLGA Link. <strong>C</strong> OLGA Rail.</figcaption>
+          <figcaption><strong>A</strong> On the wrist of a small robot arm. <strong>B</strong> OLGA Link. <strong>C</strong> OLGA Rail. <strong>D</strong> OLGA Iris.</figcaption>
         </figure>
         <p>Only the way the fingers move is different, so you pick the hand that suits your job. The motor, its driver and the board sit inside the body. One cable goes to the robot.</p>
       </section>
@@ -87,7 +90,17 @@
             <figcaption>Front shell off. The front rail, the front spring and the long arm of the front jaw are left out, so that you see the gear.</figcaption>
           </figure>
         </div>
-        <p>The black springs always push the fingers together, with or without power. <a href="docs/how-it-works.html">How the whole system works</a></p>
+        <div class="beside">
+          <div class="words">
+            <h3>OLGA Iris</h3>
+            <p>The motor turns a small gear in the middle of the hand. The gear moves three toothed sectors at once, and each sector swings one arm. So the three fingers always stay equally far from the middle.</p>
+          </div>
+          <figure>
+            <video controls muted loop playsinline preload="none" poster="img/mechanism_iris.webp" width="1200" height="1080" aria-label="OLGA Iris without its crown opens and closes: a small gear in the middle turns three toothed sectors, and each sector swings an arm with a finger"><source src="video/mechanism_iris.mp4" type="video/mp4" /></video>
+            <figcaption>Crown off, arms see-through. The motor turns the orange gear, the gear moves the blue sectors.</figcaption>
+          </figure>
+        </div>
+        <p>In all three hands springs push the fingers together, with or without power. <a href="docs/how-it-works.html">How the whole system works</a></p>
       </section>
 
       <section class="column">
@@ -106,8 +119,15 @@
           </div>
           <img src="img/render_rail_tray.webp" alt="Render of OLGA Rail picking a small part from a flat tray" loading="lazy" />
         </div>
-        <p>Both hands can also load a machine: take a blank, hand it to a fixture, take the finished part back. Keep the parts light, because the springs alone must hold them when the robot stops. See <a href="docs/safety.html#how-heavy-a-part-may-be">how heavy a part may be</a>.</p>
-        <p>Would both do the job? Build OLGA Rail first. Nearly everything in it is screwed, while OLGA Link has many glued pins and bearings.</p>
+        <div class="beside">
+          <div class="words">
+            <h3>Hold tubes and other round parts</h3>
+            <p>Take OLGA Iris. Three fingers close on a tube from three sides and push it to the middle of the hand, so the robot knows where the tube is. It needs free space around each part, and it is not made for bins. <a href="#tubes">See the tube test</a></p>
+          </div>
+          <img src="img/render_iris_tubes.webp" alt="Render of OLGA Iris gripping one of several standing tubes on a table" loading="lazy" />
+        </div>
+        <p>All three can also load a machine: take a blank, hand it to a fixture, take the finished part back. When the robot stops, only the springs hold the part. A smooth part under 40 mm may then weigh 0.5 kg in OLGA Link, 0.3 kg in OLGA Rail and 0.1 kg in OLGA Iris. Plan with half of that, and see <a href="docs/safety.html#how-heavy-a-part-may-be">how heavy a part may be</a>.</p>
+        <p>Would more than one do the job? Build OLGA Rail first. Nearly everything in it is screwed, while OLGA Link has many glued pins and bearings. OLGA Iris has the fewest parts, but you wind up three strong springs while you build it.</p>
       </section>
 
       <section class="column" id="parts">
@@ -119,36 +139,42 @@
 
       <section class="column">
         <h2>Build your own OLGA</h2>
-        <p>One person can build a hand with a 3D printer, hand tools and a soldering iron. Most of the time you wait for parcels.</p>
+        <p>One person can build a hand with a 3D printer, hand tools and a soldering iron.</p>
         <ol>
           <li><strong><a href="docs/parts.html">Order.</a></strong> The motor, bearings, screws and electronics come from normal shops, the metal parts from a CNC service. The list has every part with shop and price.</li>
           <li><strong><a href="docs/print.html">Print.</a></strong> A test coupon first, to see how your printer comes out. Then the body, arms and fingers in PET with carbon fiber.</li>
-          <li><strong><a href="build.html">Build.</a></strong> {{link.steps}} steps for each hand, with every part in 3D.</li>
+          <li><strong><a href="build.html">Build.</a></strong> {{iris.steps}} to {{link.steps}} steps, with every part in 3D.</li>
           <li><strong><a href="docs/tests.html">Test on the bench.</a></strong> First without springs, then the brake with weak springs. Only a hand that passes goes on the robot.</li>
           <li><strong>Mount it.</strong> The robot plate stays on the flange. The hand goes on with four screws and one cable, for <a href="docs/dobot-cr3.html">Dobot</a> or <a href="docs/universal-robots.html">Universal Robots</a>.</li>
           <li><strong><a href="docs/software.html">Program it.</a></strong> Tell it an opening, a speed and a force. From the robot program, from <a href="docs/pc.html">Python on a PC</a>, or from <a href="docs/ros2.html">ROS 2</a>.</li>
         </ol>
         <div class="scroll">
           <table>
-            <thead><tr><td></td><th scope="col">OLGA Link</th><th scope="col">OLGA Rail</th></tr></thead>
+            <thead><tr><td></td><th scope="col">OLGA Link</th><th scope="col">OLGA Rail</th><th scope="col">OLGA Iris</th></tr></thead>
             <tbody>
-              <tr><th scope="row">All parts, bought new, before tax</th><td>C${{link.cost_all_cad}}</td><td>C${{rail.cost_all_cad}}</td></tr>
-              <tr><th scope="row">Printing</th><td>{{link.print_h}} hours</td><td>{{rail.print_h}} hours</td></tr>
-              <tr><th scope="row">Building, without the board</th><td>{{link.build_h}} hours</td><td>{{rail.build_h}} hours</td></tr>
-              <tr><th scope="row">Weight</th><td>{{link.mass_kg}} kg</td><td>{{rail.mass_kg}} kg</td></tr>
-              <tr><th scope="row">Grip of each finger, about</th><td>{{link.grip_always_low_N}} N</td><td>{{rail.grip_always_low_N}} N</td></tr>
+              <tr><th scope="row">All parts, bought new, before tax</th><td>C${{link.cost_all_cad}}</td><td>C${{rail.cost_all_cad}}</td><td>C${{iris.cost_all_cad}}</td></tr>
+              <tr><th scope="row"><a href="docs/tools.html">Tools</a>, once for all hands</th><td colspan="3">C${{tools.cost_cad}}</td></tr>
+              <tr><th scope="row">Printing</th><td>{{link.print_h}} hours, bench tools {{link.bench_print_h}} more</td><td>{{rail.print_h}} hours</td><td>{{iris.print_h}} hours</td></tr>
+              <tr><th scope="row">Building, without the board</th><td>{{link.build_h}} hours</td><td>{{rail.build_h}} hours</td><td>{{iris.build_h}} hours</td></tr>
+              <tr><th scope="row">From the first order to the robot</th><td>3 months</td><td>2 months</td><td>2 months</td></tr>
+              <tr><th scope="row">Weight</th><td>{{link.mass_kg}} kg</td><td>{{rail.mass_kg}} kg</td><td>{{iris.mass_kg}} kg</td></tr>
+              <tr><th scope="row">Fingers</th><td>2</td><td>2</td><td>3</td></tr>
+              <tr><th scope="row">Widest opening</th><td>{{link.opening_mm}} mm</td><td>{{rail.opening_mm}} mm</td><td>{{iris.opening_mm}} mm</td></tr>
+              <tr><th scope="row">Grip that each finger may hold for hours</th><td>45 N, parts over 100 mm: 35 N</td><td>60 N</td><td>20 N</td></tr>
             </tbody>
           </table>
         </div>
         <h3>Try it before you buy anything</h3>
         <p>The Python package has a simulated hand inside. Start it, then open and close it from a second window with the same commands the real hand uses.</p>
         <pre tabindex="0"><code># window 1
+git clone https://github.com/hronkrobotics/Cobot_Gripper
+cd Cobot_Gripper
 pip install -e software/host
-cobot-gripper sim link --part 60
+cobot-gripper sim iris --part 60
 
 # window 2
 cobot-gripper -p socket://127.0.0.1:5020 activate
-cobot-gripper -p socket://127.0.0.1:5020 open
+cobot-gripper -p socket://127.0.0.1:5020 move 70
 cobot-gripper -p socket://127.0.0.1:5020 close --force 20</code></pre>
       </section>
 
@@ -168,30 +194,53 @@ cobot-gripper -p socket://127.0.0.1:5020 close --force 20</code></pre>
           <tbody>
             <tr class="g-link"><th scope="row">OLGA Link, low bin</th><td class="bar"><span style="--share:{{pick.link_bin55_percent}}%"></span></td><td>{{pick.link_bin55_percent}} %</td></tr>
             <tr class="g-rail"><th scope="row">OLGA Rail, low bin</th><td class="bar"><span style="--share:{{pick.rail_bin55_percent}}%"></span></td><td>{{pick.rail_bin55_percent}} %</td></tr>
+            <tr class="g-iris"><th scope="row">OLGA Iris, low bin</th><td class="bar"><span style="--share:{{pick.iris_bin55_percent}}%"></span></td><td>{{pick.iris_bin55_percent}} %</td></tr>
             <tr class="g-link"><th scope="row">OLGA Link, deep bin</th><td class="bar"><span style="--share:{{pick.link_bin120_percent}}%"></span></td><td>{{pick.link_bin120_percent}} %</td></tr>
             <tr class="g-rail"><th scope="row">OLGA Rail, deep bin</th><td class="bar"><span style="--share:{{pick.rail_bin120_percent}}%"></span></td><td>{{pick.rail_bin120_percent}} %</td></tr>
+            <tr class="g-iris"><th scope="row">OLGA Iris, deep bin</th><td class="bar"><span style="--share:{{pick.iris_bin120_percent}}%"></span></td><td>{{pick.iris_bin120_percent}} %</td></tr>
           </tbody>
         </table>
-        <p>In a deep bin the walls get in the way of both hands. These runs used an earlier version of the hands, the run with the final parts is still to do. The <a href="results.html">results</a> show every test, also the ones that went badly.</p>
+        <p>In a deep bin the walls get in the way. OLGA Iris is the wrong hand for bins, because its three fingers need free space all around a part. The <a href="results.html">results</a> show every test, also the ones that went badly.</p>
+      </section>
+
+      <section class="column" id="tubes">
+        <h2>Tube test</h2>
+        <p>Six empty aluminum tubes, 25, 40 and 55 mm wide, stand on a table with {{tubes.gap_mm}} mm between them. Nothing thinner than 20 mm was tried. The simulated robot grips them one by one and sets each on a mark. Its camera is up to {{tubes.camera_mm}} mm wrong, so the hand does not come down exactly over the tube.</p>
+        <figure>
+          <video controls muted loop playsinline preload="none" poster="img/tubes.webp" width="1280" height="720" aria-label="Simulation: a robot arm with OLGA Iris takes standing tubes and sets them on marks"><source src="video/tubes.mp4" type="video/mp4" /></video>
+          <figcaption>A physics simulation, not a real robot: OLGA Iris on the first of the {{tubes.tables}} tables, each tube goes on a cross.</figcaption>
+        </figure>
+        <h3>Results</h3>
+        <table class="bars">
+          <thead><tr><th scope="col">Tubes that stand within 3 mm of their mark</th><td class="bar"></td><th scope="col">Share</th></tr></thead>
+          <tbody>
+            <tr class="g-link"><th scope="row">OLGA Link</th><td class="bar"><span style="--share:{{tubes.link_near_percent}}%"></span></td><td>{{tubes.link_near_percent}} %</td></tr>
+            <tr class="g-rail"><th scope="row">OLGA Rail</th><td class="bar"><span style="--share:{{tubes.rail_near_percent}}%"></span></td><td>{{tubes.rail_near_percent}} %</td></tr>
+            <tr class="g-iris"><th scope="row">OLGA Iris</th><td class="bar"><span style="--share:{{tubes.iris_near_percent}}%"></span></td><td>{{tubes.iris_near_percent}} %</td></tr>
+          </tbody>
+        </table>
+        <p>Two flat fingers push a tube to the middle in one direction. In the other direction it stays where it was, with the whole error of the camera. Three fingers push it to the middle from every side.</p>
+        <p>OLGA Link and OLGA Rail can grip each tube twice, with a quarter turn in between. Then {{tubes.link_twice_percent}} % of the tubes stand near their mark, and the job takes about half as long again.</p>
+        <p>OLGA Iris pays for that with room. Tubes in a row need {{tubes.iris_row_from_mm}} to {{tubes.iris_row_to_mm}} mm between them before its fingers fit, and tubes in a square rack {{tubes.iris_square_from_mm}} to {{tubes.iris_square_to_mm}} mm. The two other hands need no gap in a row. A tube can also jam between two fingers, on a rough surface or when it stands too far off the middle: more than {{tubes.iris_centres_20_mm}} mm for a tube of 20 mm, more than {{tubes.iris_centres_80_mm}} mm for one of 80 mm. The hand feels that, and the robot tries once more. The <a href="results.html#tubes">results</a> show when.</p>
       </section>
 
       <section class="column">
         <h2>What was checked on the computer</h2>
         <ul>
-          <li><strong>Strength.</strong> The loaded parts of both hands went through finite element analysis, for grips, side loads and long holds.</li>
+          <li><strong>Strength.</strong> The loaded parts of all three hands went through finite element analysis, for grips, side loads and long holds.</li>
           <li><strong>Fit.</strong> The tolerances on the drawings were tried in thousands of random hands, to see if they still go together.</li>
-          <li><strong>Picking.</strong> A simulated arm emptied low and deep bins, see above.</li>
+          <li><strong>Picking.</strong> A simulated arm emptied low and deep bins and moved standing tubes, see above.</li>
           <li><strong>Software.</strong> The firmware and the robot programs ran against a simulated motor and simulated fingers.</li>
         </ul>
         <p>Every result has its script, its settings and its raw data in the repository. The <a href="OLGA_data_book.pdf">data book</a> lists them all, and the <a href="docs/decisions.html">design decisions</a> say why each part looks the way it does.</p>
         <h2>What is not proven yet</h2>
         <ul>
           <li>Forces, temperatures and lifetimes are calculated. The first prototype will show how close they are.</li>
-          <li>At full force some parts of OLGA Link go over our own strength limit. The <a href="results.html">results</a> show which ones.</li>
+          <li>Some loads go over our own strength limit. The worst one is a single finger of OLGA Iris that gets all the force. The <a href="results.html#strength">results</a> list them all.</li>
           <li>The brake that slows the fingers after a power cut has never run.</li>
           <li>Nobody knows yet how well the printed seats fit on your printer. That is what the test coupon is for.</li>
           <li>The price of the metal parts is an estimate, not a quote.</li>
-          <li>It is not rated for work beside people. The springs can pinch, read the <a href="docs/safety.html">safety page</a>.</li>
+          <li>It is not rated for work beside people, and it is not sealed against liquids. The springs can pinch, read the <a href="docs/safety.html">safety page</a>.</li>
         </ul>
         <p>The first hand shows how good the calculations are. If you build it, the <a href="docs/tests.html">test plan</a> says what to measure, and you can <a href="https://github.com/hronkrobotics/Cobot_Gripper/issues">ask on GitHub</a>.</p>
       </section>
@@ -206,7 +255,7 @@ cobot-gripper -p socket://127.0.0.1:5020 close --force 20</code></pre>
   note         = {Design and simulation}
 }</code></pre>
         <h2>Built on</h2>
-        <p><a href="https://build123d.readthedocs.io/">build123d</a> for the CAD, <a href="https://mujoco.org/">MuJoCo</a> for the picking simulation, <a href="https://threejs.org/">three.js</a> for the 3D model, a CubeMars AK45-10 motor and a Seeed XIAO ESP32-S3. <a href="https://northprint3d.ca">NorthPrint3D</a> sponsored the filament. This project is not affiliated with any of these companies.</p>
+        <p><a href="https://build123d.readthedocs.io/">build123d</a> for the CAD, <a href="https://mujoco.org/">MuJoCo</a> for the robot simulation, <a href="https://threejs.org/">three.js</a> for the 3D model, a CubeMars AK45-10 motor and a Seeed XIAO ESP32-S3. <a href="https://northprint3d.ca">NorthPrint3D</a> sponsored the filament. This project is not affiliated with any of these companies.</p>
       </section>
     </main>
     {{footer}}

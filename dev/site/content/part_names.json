@@ -1,5 +1,6 @@
 {
  "_": "Plain names for the page. Left: name in table.py, * and ? allowed. Right: what people read. Names that are missing here are made from the table name.",
+ "pinion_m15*": "Gear, 18 teeth",
  "ak45_10": "Motor AK45-10",
  "Centring Ring": "Centering Ring",
  "shim_3x6x0.1": "Shim 3 x 6 x 0.1",
@@ -12,6 +13,8 @@
  "rack_m1_*": "Steel rack",
  "spring_k44": "Closing spring, thick",
  "spring_k17": "Closing spring, thin",
+ "spring_low": "Closing spring",
+ "spring_up": "Closing spring",
  "spring_*": "Closing spring",
  "tie_saddle": "Cable tie, holds the cable on the shell",
  "tie_stop": "Cable tie, stops a pull on the cable",
@@ -25,7 +28,15 @@
  "b688*": "Ball bearing 688, 8 x 16 x 5",
  "b695*": "Ball bearing 695, 5 x 13 x 4",
  "insert_m3": "M3 heat-set insert",
- "nut_m5_flange": "M5 flange nut, steel",
  "m5_washer": "M5 washer",
- "m3_washer": "M3 washer"
+ "m3_washer": "M3 washer",
+ "plug_iris": "Motor plug with its wires",
+ "b6805": "Ball bearing 6805, 25 x 37 x 7",
+ "b6802": "Ball bearing 6802, 15 x 24 x 5",
+ "wave_washer_24": "Wave washer, 24 mm",
+ "standoff_m6_60": "Steel core, M6 x 60",
+ "insert_m4_long": "M4 heat-set insert, long",
+ "Finger Sleeve": "Finger, soft sleeve",
+ "Stop Pad": "Soft stop",
+ "Sector": "Toothed sector"
 }

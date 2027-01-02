@@ -17,7 +17,7 @@ Then open http://127.0.0.1:8010. You need Python 3.11 or newer, no packages. A d
 | To change | Edit |
 |---|---|
 | Front page | `index.html`, `js/page.js`. The clips in the row on top come from `tools/clips.py` |
-| Build guide in 3D | `build.html` and its scripts in `js/`. The texts of the steps are in `mechanical/link/steps.json` and `mechanical/rail/steps.json` |
+| Build guide in 3D | `build.html` and its scripts in `js/`. The texts of the steps are in `steps.json` in the folder of each hand, for example `mechanical/link/steps.json` |
 | Charts | `results.html`. The data come from `python dev/tools/results.py` |
 | A document | the `.md` file itself. `build.py` makes a page from it |
 | Which documents are shown, and their order | the list `DOCS` in `build.py` |

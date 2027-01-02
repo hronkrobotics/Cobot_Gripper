@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Build guide · OLGA</title>
-    <meta name="description" content="Build OLGA Link or OLGA Rail step by step, with every part in 3D." />
+    <meta name="description" content="Build OLGA Link, OLGA Rail or OLGA Iris step by step, with every part in 3D." />
     <meta property="og:title" content="Build guide · OLGA" />
-    <meta property="og:description" content="Build OLGA Link or OLGA Rail step by step, with every part in 3D." />
+    <meta property="og:description" content="Build OLGA Link, OLGA Rail or OLGA Iris step by step, with every part in 3D." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://olga.hronk.ca/build.html" />
     <meta property="og:image" content="https://olga.hronk.ca/img/og.jpg" />
@@ -29,12 +29,13 @@
         <div class="tab-list" role="group" aria-label="Which hand">
           <button type="button" data-hand="link" aria-pressed="true">OLGA Link</button>
           <button type="button" data-hand="rail" aria-pressed="false">OLGA Rail</button>
+          <button type="button" data-hand="iris" aria-pressed="false">OLGA Iris</button>
         </div>
         <div class="panel" data-hand="link">
           <table>
             <tbody>
               <tr><th scope="row">All parts</th><td>C${{link.cost_all_cad}} before tax and some delivery</td></tr>
-              <tr><th scope="row">Printing</th><td>{{link.print_h}} hours, {{link.print_petcf_g}} g of PET-CF and {{link.print_tpu_g}} g of soft TPU</td></tr>
+              <tr><th scope="row">Printing</th><td>{{link.print_h}} hours, {{link.print_petcf_g}} g of PET-CF and {{link.print_tpu_g}} g of soft TPU. Bench tools: {{link.bench_print_h}} hours more</td></tr>
               <tr><th scope="row">Building</th><td>{{link.build_h}} hours in {{link.steps}} steps, without the board and the waiting for glue</td></tr>
               <tr><th scope="row">Pieces</th><td>{{link.all_pieces}}: {{link.printed_pieces}} printed, {{link.metal_pieces}} metal, {{link.bought_pieces}} bought</td></tr>
             </tbody>
@@ -62,6 +63,22 @@
             <li><a href="docs/build-rail.html">The full build guide as one text</a></li>
           </ul>
         </div>
+        <div class="panel" data-hand="iris" hidden>
+          <table>
+            <tbody>
+              <tr><th scope="row">All parts</th><td>C${{iris.cost_all_cad}} before tax and some delivery</td></tr>
+              <tr><th scope="row">Printing</th><td>{{iris.print_h}} hours, {{iris.print_petcf_g}} g of PET-CF and {{iris.print_tpu_g}} g of soft TPU</td></tr>
+              <tr><th scope="row">Building</th><td>{{iris.build_h}} hours in {{iris.steps}} steps, without the board and the waiting for glue</td></tr>
+              <tr><th scope="row">Pieces</th><td>{{iris.all_pieces}}: {{iris.printed_pieces}} printed, {{iris.metal_pieces}} metal, {{iris.bought_pieces}} bought</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/mechanical/iris/print/stl">Print files (STL)</a></li>
+            <li><a href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/mechanical/iris/print/PLATES.md">What goes on which print plate</a></li>
+            <li><a href="docs/parts-iris.html">Parts list with shops</a></li>
+            <li><a href="docs/build-iris.html">The full build guide as one text</a></li>
+          </ul>
+        </div>
       </section>
 
       <section>
@@ -73,6 +90,7 @@
 
       <section class="b3d" id="steps">
         <h2>Step by step</h2>
+        <p>Right is always the side of the USB window. In pictures from the front it is on the left.</p>
         <ol class="b3d-dots" aria-label="All steps"></ol>
         <div class="b3d-two">
           <div class="b3d-left">
@@ -82,7 +100,7 @@
               <button class="small" type="button" data-do="turn">Turn around</button><button class="small" type="button" data-do="home">Reset view</button>
             </div>
           </div>
-          <div class="b3d-panel" aria-live="polite"><noscript><p>This page needs JavaScript. The same steps are in the full guides: <a href="docs/build-link.html">OLGA Link</a> and <a href="docs/build-rail.html">OLGA Rail</a>.</p></noscript></div>
+          <div class="b3d-panel" aria-live="polite"><noscript><p>This page needs JavaScript. The same steps are in the full guides: <a href="docs/build-link.html">OLGA Link</a>, <a href="docs/build-rail.html">OLGA Rail</a> and <a href="docs/build-iris.html">OLGA Iris</a>.</p></noscript></div>
         </div>
       </section>
 

@@ -36,18 +36,20 @@
 .b3d-left { position: sticky; top: var(--gap); }
 .b3d-left > * + * { margin-top: var(--near); }
 .is-still .b3d-tools { display: none; }
-.b3d-panel > * + *, .b3d-pics > * + * { margin-top: var(--size-text); }
+.b3d-panel > * + * { margin-top: var(--size-text); }
 .b3d-panel h2 { font-size: var(--size-sub); line-height: 1.2; }
 .b3d-panel h2:focus { outline: 0; }
-.b3d-warn strong { color: var(--careful); }
+.b3d-panel h3 { margin-top: var(--gap); font-size: 1em; }
+.b3d-warn strong, .b3d-do strong { color: var(--careful); }
 .b3d-parts ul { padding: 0; list-style: none; }
 .b3d-parts .is-plain { padding-left: var(--gap); list-style: disc; }
 .b3d-parts button { justify-content: flex-start; }
+.b3d-row { display: flex; gap: var(--near); padding: calc(var(--near) / 2) 0; }
+.b3d-parts small { color: var(--text); font-size: 1em; }
 .b3d-parts b { margin-left: auto; color: var(--text); font-weight: 400; }
 .b3d-parts i { flex: none; width: 1.5em; color: var(--text); font-style: normal; text-align: right; }
 .b3d-parts li p { padding-left: 2em; }
 .b3d-do li + li { margin-top: var(--near); }
-.b3d-do .is-part { margin-left: calc(-1 * var(--gap)); color: var(--ink); font-weight: 600; list-style: none; counter-increment: list-item 0; }
 .b3d-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--near); }
 .b3d-index { padding: 0; list-style: none; counter-reset: s; }
 .b3d-index li { display: flex; align-items: baseline; gap: var(--near); border-bottom: var(--thin) solid var(--line); counter-increment: s; }

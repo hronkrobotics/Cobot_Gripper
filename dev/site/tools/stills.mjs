@@ -1,11 +1,11 @@
 // Takes the pictures that stand in for the 3D view where a browser has no WebGL: dev/site/img/exploded_<hand>.webp.
-// Run it after export_site_data.py:   node dev/site/tools/stills.mjs [link] [rail]      needs Node 22 and Edge or Chrome
+// Run it after export_site_data.py:   node dev/site/tools/stills.mjs [link] [rail] [iris]      needs Node 22 and Edge or Chrome
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch, serve } from "./browser.mjs";
 
-const site = join(dirname(fileURLToPath(import.meta.url)), ".."), hands = process.argv.slice(2).length ? process.argv.slice(2) : ["link", "rail"];
+const site = join(dirname(fileURLToPath(import.meta.url)), ".."), hands = process.argv.slice(2).length ? process.argv.slice(2) : ["link", "rail", "iris"];
 const web = await serve(site), b = await launch({ gpu: true });
 try {
   const p = await b.page({ width: 1160, height: 900, scale: 1.4, calm: true, clear: true });

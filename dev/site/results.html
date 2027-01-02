@@ -25,24 +25,25 @@
     </header>
     <main class="column" id="main">
       <section>
-        <p>Can you trust this design? Here is what we checked, with the weak points left in. Everything on this page is calculated or simulated. Measurements on the first prototype come next.</p>
+        <p>Everything on this page is calculated or simulated. Measurements on the first prototype come next.</p>
         <ul>
           <li><a href="#strength">Do the parts hold?</a></li>
           <li><a href="#grip">How hard is the grip?</a></li>
           <li><a href="#play">How exact are the fingertips?</a></li>
           <li><a href="#picking">Does it pick parts out of a bin?</a></li>
+          <li><a href="#tubes">Does it hold round parts?</a></li>
           <li><a href="#control">Does the control work?</a></li>
           <li><a href="#data">Check it yourself</a></li>
         </ul>
-        <p class="key" aria-hidden="true"><span class="g-link"><i></i>OLGA Link</span><span class="g-rail"><i></i>OLGA Rail</span></p>
+        <p class="key" aria-hidden="true"><span class="g-link"><i></i>OLGA Link</span><span class="g-rail"><i></i>OLGA Rail</span><span class="g-iris"><i></i>OLGA Iris</span></p>
         <p id="results-off" hidden>The charts could not be loaded. All results are also <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">on GitHub</a>.</p>
         <noscript><p>The charts need JavaScript. All results are also <a href="https://github.com/hronkrobotics/Cobot_Gripper/tree/main/docs/results">on GitHub</a>.</p></noscript>
       </section>
 
       <section id="strength">
         <h2>Do the parts hold?</h2>
-        <p>A margin of 1 is exactly our limit, and the limit itself already keeps a distance to the point where a part breaks. Dots in the shaded zone are over the limit.</p>
-        <div class="charts" data-charts="strength_link,strength_rail"></div>
+        <p>A bar of 100 % is exactly our limit, and the limit itself already keeps a distance to the point where a part breaks. The dark end of a bar is over the limit.</p>
+        <div class="charts" data-charts="strength_link,strength_rail,strength_iris"></div>
         <details class="more">
           <summary>Two more charts: the hard finger, and the sizes of OLGA Rail</summary>
           <div class="charts" data-charts="hard_finger,rail_sizes"></div>
@@ -66,9 +67,16 @@
 
       <section id="picking">
         <h2>Does it pick parts out of a bin?</h2>
-        <p>A simulated robot empties bins with both hands. The program knows where every part lies. A real camera does not, so a real cell will do worse.</p>
+        <p>A simulated robot picks parts out of bins with all three hands. The program knows where every part lies. A real camera does not, so a real cell will do worse. Our first design took {{pick.first_design_bin55_percent}} % out of the low bin, more than these three. Its fingers need less room.</p>
         <div class="charts" data-charts="bins,left_over"></div>
         <div data-more="Picking parts" data-title="All answers about picking"></div>
+      </section>
+
+      <section id="tubes">
+        <h2>Does it hold round parts?</h2>
+        <p>OLGA Iris has a third finger for tubes, cans and shafts. We let all three hands grip tubes that stand on a table. What to count and what would speak against OLGA Iris was <a href="https://github.com/hronkrobotics/Cobot_Gripper/blob/main/dev/simulation/mujoco/TUBES.md">written down before the runs</a>. With a second grip after a quarter turn, the two other hands put {{tubes.link_twice_percent}} % of the tubes on their marks, too.</p>
+        <div class="charts" data-charts="round_table,round_centre,round_pull,round_room"></div>
+        <div data-more="Round parts" data-title="All answers about round parts"></div>
       </section>
 
       <section id="control">

@@ -1,6 +1,6 @@
 // What the exploded view (exploded.js) and the build guide (viewer.js) share: data, words about a part, the 3D model and its motion.
 // CAD axes: x along the way of the fingers, y to the front, z up, in mm. The scene has y up.
-export const HANDS = ["link", "rail"];
+export const HANDS = ["link", "rail", "iris"];
 export const at = (f) => new URL("../" + f, import.meta.url).href;
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const mix = (a, b, k) => a + (b - a) * k;

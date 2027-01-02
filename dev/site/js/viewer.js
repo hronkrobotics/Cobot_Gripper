@@ -17,38 +17,54 @@ export async function mountBuild(root) {
   // ---- words
   const button = (text, on, a = {}) => el("button", { type: "button", class: "small", ...a, onclick: on }, text);
   const stage = $(".b3d-stage"), wait = $(".wait"), panel = $(".b3d-panel"), dots = $(".b3d-dots"), open = $("#b3d-open"), out = $(".b3d-mm");
-  function stepParts(n) { const by = new Map(), order = D.steps[n - 1].list; for (const [p, , s] of D.items) if (s === n) by.set(p, (by.get(p) || 0) + 1); return [...by].sort(([a], [b]) => order.indexOf(D.parts[a].id) - order.indexOf(D.parts[b].id)); }      // the order of the numbers in the pictures
-  // "dev/tests/protocols/1.md" in a text becomes a link to the file
-  const words = (t) => t.split(/((?:[\w-]+\/)+[\w.-]+\.md)/).map((q, i) => (i % 2 ? el("a", { href: `${conf.repo}/blob/${conf.branch}/${q}`, target: "_blank", rel: "noopener" }, q) : q));
-  function parts(n) {
-    const got = stepParts(n); if (!got.length) return "";
-    return el("details", { class: "b3d-parts", open: got.length < 7 }, el("summary", {}, `Parts for this step (${got.length} ${got.length === 1 ? "kind" : "kinds"})`), el("ul", {}, ...got.map(([i, c], k) => {
-      const p = D.parts[i], b = button("", () => pick(S.part === i ? null : i), { "aria-pressed": "false", "data-i": i }); b.append(el("i", { "aria-hidden": "true" }, String(k + 1)), el("span", {}, p.name), el("b", {}, `${c}\u00a0\u00d7`)); return el("li", {}, b, el("p", { hidden: true }, `${p.does} ${how(p)}, ${grams(p)}${c > 1 ? " each" : ""}.${price(p) ? " " + price(p) + "." : ""} `, ...links(conf, p).flatMap((a) => [a, " "])));
-    })));
+  const units = (t) => t.replace(/(\d) (?=(?:mm|cm|m|N|V|A|s|kg|g)\b)/g, "$1\u00a0").replace(/\u00a0N m\b/g, "\u00a0N\u00a0m").replace(/(M[\d.]+) x (?=\d)/g, "$1\u00a0x\u00a0");      // a number and its unit stay on one line, a screw size too
+  const coded = (t) => t.split("`").map((q, i) => (i % 2 ? el("code", {}, q) : units(q)));                       // `listen` in steps.json is a command to type
+  const ref = (a, t) => el("a", { href: a, ...(a.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }, ...coded(t));
+  let toLink = [];                                          // [phrase, address] of this step, each phrase becomes a link where it stands first
+  function words(t) {
+    const hit = toLink.filter(([w]) => t.includes(w)).sort(([a], [b]) => b.length - a.length)[0]; if (!hit) return coded(t);
+    toLink = toLink.filter((q) => q !== hit); const i = t.indexOf(hit[0]); return [...words(t.slice(0, i)), ref(hit[1], hit[0]), ...words(t.slice(i + hit[0].length))];
   }
-  function pictures(s) {
-    return el("div", { class: "b3d-pics" }, stepParts(s.n).length ? el("p", {}, "The numbers in the pictures are the numbers in the list of parts above.") : "", ...s.pics.map(([f, w, h, t], i) => el("figure", {}, el("a", { href: at(`img/steps/${f}`) }, el("img", { src: at(`img/steps/${f}`), width: w, height: h, loading: "lazy", alt: t || `Step ${s.n}: ${s.title}, picture ${i + 1}` })), t ? el("figcaption", {}, t) : "")));
+  // what the step needs. The numbers are the ones in the pictures
+  function parts(s) {
+    if (!s.rows.length) return "";
+    return el("details", { class: "b3d-parts", open: s.rows.length < 9 }, el("summary", {}, "Parts for this step"), el("ul", {}, ...s.rows.map(([no, name, c, from, i, link]) => {
+      const p = D.parts[i], line = [el("i", {}, no), el("span", {}, link ? ref(link, name) : name || p.name, from ? el("small", {}, ` ${/^(step|tools)/.test(from) ? "from " + from.replace("tools", "the tools") : from}`) : ""), el("b", {}, /^\d+$/.test(c) ? `${c}\u00a0\u00d7` : String(c))];
+      if (!p) return el("li", { class: "b3d-row" }, ...line);
+      const b = button("", () => pick(S.part === i ? null : i), { "aria-pressed": "false", "data-i": i }); b.append(...line); return el("li", {}, b, el("p", { hidden: true }, `${p.does} ${how(p)}, ${grams(p)}${c > 1 ? " each" : ""}.${price(p) ? " " + price(p) + "." : ""} `, ...links(conf, p).flatMap((a) => [a, " "])));
+    })), s.pics.length && s.rows.some(([no]) => no) ? el("p", {}, "The pictures use the same numbers.") : "");
+  }
+  const picture = (s, [f, w, h, t]) => el("figure", {}, el("a", { href: at(`img/steps/${f}`) }, el("img", { src: at(`img/steps/${f}`), width: w, height: h, loading: "lazy", alt: t || `Step ${s.n}: ${s.title}` })), t ? el("figcaption", {}, t) : "");
+  // the parts of a step, each with its pictures and its actions. A line that begins with "Careful, " belongs to the action before it
+  function actions(s) {
+    return s.do.flatMap(([letter, title, list]) => {
+      const ol = el("ol", { class: "b3d-do" }), before = [];
+      for (const t of list) {
+        if (!t.startsWith("Careful, ")) ol.append(el("li", {}, ...words(t)));
+        else { const note = el("p", {}, el("strong", {}, "Careful: "), ...words(t[9].toUpperCase() + t.slice(10))); ol.lastChild ? ol.lastChild.append(note) : before.push(note); }
+      }
+      return [title ? el("h3", {}, `${s.n}${letter}. ${title[0].toUpperCase()}${title.slice(1)}`) : "", ...s.pics.filter((q) => q[4] === letter).map((q) => picture(s, q)), ...before, ol];
+    });
   }
   function write() {
     const n = D.steps.length, s = D.steps[S.step - 1], me = ofHand(), name = conf[S.hand].name;
     root.dataset.hand = S.hand; for (const e of root.querySelectorAll("[data-hand]")) e.tagName === "BUTTON" ? e.setAttribute("aria-pressed", String(e.dataset.hand === S.hand)) : (e.hidden = e.dataset.hand !== S.hand);
     dots.replaceChildren(...D.steps.map((q, i) => el("li", {}, button(me.done.includes(i + 1) ? "\u2713" : String(i + 1), () => go(i + 1), { "aria-current": i + 1 === S.step ? "step" : null, class: me.done.includes(i + 1) ? "small is-done" : "small", title: q.title, "aria-label": `Step ${i + 1}: ${q.title}${me.done.includes(i + 1) ? ", done" : ""}` }))));
-    const next = me.done.length ? Math.min(n, Math.max(...me.done) + 1) : 1, left = D.steps.reduce((t, q, i) => t + (me.done.includes(i + 1) ? 0 : q.minutes || 0), 0);
+    const next = me.done.length ? Math.min(n, Math.max(...me.done) + 1) : 1;
     if (!s) panel.replaceChildren(
       el("p", {}, me.done.length ? `${me.done.length} of ${n} steps done` : `${n} steps`), el("h2", {}, `Build ${name}`),
       el("p", {}, "Go through the steps one by one. The model shows where every new part goes, new parts are colored. Your progress stays in this browser."),
       el("ol", { class: "b3d-index" }, ...D.steps.map((q, i) => el("li", { class: me.done.includes(i + 1) ? "is-done" : null }, button(q.title, () => go(i + 1)), el("small", {}, q.minutes ? `${q.minutes} min` : "")))),
       el("p", { class: "b3d-go" }, button(me.done.length ? `Go on with step ${next}` : "Start with step 1", () => go(next), { class: "button" }), me.done.length ? button("Start over", () => { done[S.hand] = { done: [], at: 0 }; keep(); write(); }) : ""));
     else {
-      const ok = me.done.includes(S.step);
+      const ok = me.done.includes(S.step); toLink = s.links || [];
       panel.replaceChildren(
         el("p", {}, `Step ${S.step} of ${n}${s.minutes ? `, about ${s.minutes} minutes` : ""}`), el("h2", { tabindex: "-1" }, s.title),
-        s.warn ? el("div", { class: "b3d-warn" }, el("strong", {}, "Careful"), el("p", {}, ...words(s.warn))) : "", parts(S.step),
+        s.warn ? el("div", { class: "b3d-warn" }, el("strong", {}, "Careful"), el("p", {}, ...words(s.warn))) : "", parts(s),
         s.tools?.length ? el("details", { class: "b3d-parts" }, el("summary", {}, `Tools for this step (${s.tools.length})`), el("ul", { class: "is-plain" }, ...s.tools.map((t) => el("li", {}, t)))) : "",
-        s.torque ? el("p", {}, el("strong", {}, "How tight: "), dot(s.torque)) : "",
-        el("ol", { class: "b3d-do" }, ...s.do.map((t) => /^Part [a-z], .*:$/.test(t) ? el("li", { class: "is-part" }, t.slice(0, -1)) : el("li", {}, ...words(t)))), s.check ? el("p", {}, el("strong", {}, "Good when: "), ...words(dot(s.check))) : "",
-        el("p", { class: "b3d-go" }, button(ok ? (S.step === n ? "Done" : "Next step") : S.step === n ? "Finish" : "Done, next step", () => { if (!ok) { me.done.push(S.step); keep(); } go(S.step === n ? 0 : S.step + 1, true); }, { class: "button" }), button("Back", () => go(S.step - 1, true)), ok ? button("Not done yet", () => { me.done = me.done.filter((q) => q !== S.step); keep(); write(); }) : ""),
-        s.pics.length ? pictures(s) : "");
+        s.torque ? el("p", {}, el("strong", {}, "How tight: "), units(dot(s.torque))) : "",
+        ...actions(s), s.check ? el("p", {}, el("strong", {}, "Good when: "), ...words(dot(s.check))) : "",
+        el("p", { class: "b3d-go" }, button(ok ? (S.step === n ? "Done" : "Next step") : S.step === n ? "Finish" : "Done, next step", () => { if (!ok) { me.done.push(S.step); keep(); } go(S.step === n ? 0 : S.step + 1, true); }, { class: "button" }), button("Back", () => go(S.step - 1, true)), ok ? button("Not done yet", () => { me.done = me.done.filter((q) => q !== S.step); keep(); write(); }) : ""));
     }
     wait.textContent = T3 ? "" : wait.textContent; mm();
     if (!T3 && root.classList.contains("is-still")) flat();

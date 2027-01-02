@@ -1,4 +1,4 @@
-/* The charts of results.html (js/results.js). Colors and sizes come from site.css: OLGA Link is always orange and OLGA Rail always blue. */
+/* The charts of results.html (js/results.js). Colors and sizes come from site.css: OLGA Link is always orange, OLGA Rail blue and OLGA Iris purple. */
 .key { display: flex; flex-wrap: wrap; gap: 0 var(--gap); }
 .key i { display: inline-block; width: 0.75em; height: 0.75em; margin-right: var(--near); background: var(--own); }
 .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--far) var(--gap); align-items: start; }
@@ -12,38 +12,30 @@
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .plot { position: relative; }
 
-/* rows of dots and bars */
+/* rows of bars */
 .rows { padding: 0; list-style: none; }
 .rows li { position: relative; z-index: 0; padding: calc(var(--near) / 2) 0; }
 .rows .on { background: var(--pale); }
 .line-1 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--near); line-height: 1.35; }
-.line-1 .right { margin-left: auto; text-align: right; }
-.line-1 b, .bar b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.track { position: relative; height: 18px; }
-.track i { position: absolute; print-color-adjust: exact; }
-.line-1 + .track { height: 21px; }
-.line-1 + .track::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: var(--thin) solid var(--line); }
-.line-1 + .track i { z-index: 2; top: 50%; width: 15px; height: 15px; border: var(--thick) solid var(--white); border-radius: 100vw; background: var(--own); transform: translate(-50%, -50%); }
-.line-1 + .track .other { z-index: 1; width: 10px; height: 10px; border-width: var(--thin); background: var(--text); }
-.track .tick { position: absolute; top: 30%; height: 40%; border-left: var(--thin) solid var(--line); }
-.track .zone { position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--limit); background: var(--careful); opacity: 0.13; }
-.track .limit { position: absolute; top: 0; bottom: 0; left: var(--limit); border-left: var(--thick) dashed var(--text); }
-.track .beyond { position: absolute; top: 50%; right: -3px; color: var(--own); transform: translateY(-52%); }
-.over { display: flex; line-height: 1.3; }
-.over span:first-child { flex: none; width: var(--limit); padding-right: var(--near); color: var(--careful); text-align: right; white-space: nowrap; }
-.over span + span { padding-left: var(--near); }
-.scale { position: relative; height: 1.5rem; }
-.scale span { position: absolute; transform: translateX(-50%); }
-.scale span:first-child { transform: none; }
-.scale span:last-child { transform: translateX(-100%); }
+.line-1 > :first-child { color: var(--ink); }
+.line-1 .right { margin-left: auto; color: var(--text); text-align: right; }
 .bar { display: grid; grid-template-columns: 2.75rem 1fr 4.75rem; gap: var(--near); align-items: center; }
 .bar.alone { grid-template-columns: 1fr 5rem; }
-.bar b { text-align: right; }
-.bar .track i { inset-block: 0; min-width: 2px; background: var(--own); }
-.bar .track i.worse { background: var(--text); }
+.bar b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { position: relative; height: 18px; }
+.track i { position: absolute; inset-block: 0; min-width: 2px; background: var(--own); print-color-adjust: exact; }
+.track i.worse { background: var(--ink); }
 .bar .zero { position: absolute; inset-block: -6px; border-left: var(--thick) solid var(--ink); }
 .bar .range { position: absolute; top: 50%; height: 7px; border-inline: var(--thin) solid var(--ink); transform: translateY(-50%); }
 .bar .range::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: var(--thin) solid var(--ink); }
+
+/* how much of its limit a part uses */
+.share .track::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--limit); background: var(--line); }
+.share .limit { position: absolute; inset-block: -3px; left: var(--limit); border-left: var(--thick) solid var(--ink); }
+.over { display: flex; line-height: 1.3; }
+.over span { white-space: nowrap; }
+.over span:first-child { flex: none; width: var(--limit); padding-right: var(--near); text-align: right; }
+.over span + span { padding-left: var(--near); color: var(--careful); }
 
 /* lines */
 .lines { height: 270px; cursor: crosshair; touch-action: pan-y; }

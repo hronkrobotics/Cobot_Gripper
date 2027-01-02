@@ -1,7 +1,7 @@
 // The exploded view of a whole hand: every real part, slowly taken apart and put together again.
 //
 //   import { mountExploded } from "./js/exploded.js";
-//   const view = await mountExploded(document.querySelector("#parts"), { hand: "link" });     // or "rail"
+//   const view = await mountExploded(document.querySelector("#parts"), { hand: "link" });     // or "rail", "iris"
 //
 // It fills the element itself (switch, stage, slider, card, list of parts). Style: css/three.css.
 // Data: data/<hand>.json and models/<hand>.glb from dev/site/tools/export_site_data.py. three.js is loaded only when the view comes near the screen.
@@ -9,11 +9,12 @@
 import { HANDS, at, clamp, el, grams, how, links, load, mix, model as loadModel, plain, pose, price, style, three, tint } from "./model3d.js";
 
 const MADE = [["printed", "3D printed"], ["machined", "Machined by a shop"], ["bought", "Bought"]];
-const VIEW = { link: [30, 21], rail: [31, 21] }, PHONE = { link: [39, 25], rail: [42, 23] };       // first look: degrees round the hand (0 is the right side, 90 the front) and above the ground
+const VIEW = { link: [30, 21], rail: [31, 21], iris: [68, 24] }, PHONE = { link: [39, 25], rail: [42, 23], iris: [68, 26] };       // first look: degrees round the hand (0 is the right side, 90 the front) and above the ground
 const OPEN = 70;                                           // mm between the fingers in the exploded view
 
 // Where the parts go. First fitting line counts: [part@group, to, from].
 // to: shift in mm when fully exploded. from: shift of the place it sits in, the thin line starts there. x, y are signs of the side the part is on.
+// u, v is the way out from the middle of the hand, length 1: OLGA Iris has the same parts three times round its middle. z is the height of the part in the hand.
 const PLACE = {
   link: (x, y) => {
     const door = [0, -322, 0], back = [0, -226, 0], front = [0, 296, 0], motor = [0, -96, 0], plate = [0, -14, 0], cam = [0, 58, 0], lever = [0, 130, 0], foot = [0, 0, -128];
@@ -57,13 +58,35 @@ const PLACE = {
       ["Hard Finger*", tip], ["TPU Pad*", add(tip, x * -22, 0, 0), tip], ["m5*", add(tip, 0, 0, 46), tip], ["*", [0, 0, 0]],
     ];
   },
+  iris: (x, y, u, v, z) => { // body and crown stay in the middle, motor and foot go down, every arm with its sector, spring and bearings goes outward
+    const foot = [0, 0, -216], board = [0, 0, -184], motor = [0, 0, -150], plate = [0, 0, -136], hub = [0, 0, -118], gear = [0, 0, -100], crown = [0, 0, 96];
+    const add = (a, ...b) => a.map((q, i) => q + b[i]), out = (r, h) => [r * u, r * v, h], up = (h) => out(118, h);
+    return [
+      ["Body", [0, 0, 0]], ["insert_m3", [0, 0, 20]], ["insert_m4_long", [0, 0, 24]], ["Crown", crown], ["m4x35_csk", add(crown, 0, 0, 40), crown], ["Stop Pad", add(out(26, 0), 0, 0, 96), crown],
+      ["Motor Plate", plate], ["m2.5x8_csk@body", add(plate, 0, 0, 12), plate], ["m3x6_cap", add(plate, 0, 0, -14), plate], ["ak45_10", motor], ["plug_iris", out(34, -150), motor],
+      ["Hub", hub], ["m2.5x8_csk@pinion", add(hub, 0, 0, -10), hub], ["pinion*", gear],
+      ["Board", board], ["m2x6*", add(board, 0, 0, -18), board], ["USB Flap", [x * 46, 0, 0]], ["Foot Strip", [x * 42, 0, 0]], ["m4x10_csk", [x * 68, 0, 0]],
+      ["Robot Plate", foot], ["Centring Ring", add(foot, 0, 0, -24), foot], ["m6x10_low", add(foot, 0, 0, 24), foot], ["dowel_6x12", add(foot, 0, 0, -24), foot],
+      ["olga_robot_cable", out(70, -60), out(70, -60)], ["Cable Grommet", out(46, 0)], ["olga_cable_tie", out(58, 0)],
+      ["m6x12_csk#5", up(-76), up(0)], ["wave_washer_24", up(-52), up(0)], ["b6802", up(-38), up(0)], ["spring_*", up(-6), up(0)], ["Sector", up(46)], ["standoff*#5", up(72), up(46)], ["b6805", up(78), up(46)],
+      ["Arm", up(104)], ["m6x12_csk#6", up(z > 113 ? 130 : 84), up(104)], ["standoff*", up(128), up(104)], ["Finger Sleeve", up(176), up(104)], ["*", [0, 0, 0]],
+    ];
+  },
 };
-// names that stay visible: [part, side, text, place of the text from the part in px at full size, not on a phone, place on a phone]
+// everything on one pivot of OLGA Iris goes out the same way, so that it stays in one line. The pivots stand at 90, 210 and 330 degrees
+function outward(hand, group, c) {
+  const way = Math.atan2(c[1], c[0]), axis = (n) => (Math.PI / 6) * (4 * n - 1), near = axis(Math.round(((way * 6) / Math.PI + 1) / 4)), arm = /^arm(\d)$/.exec(group);
+  return arm ? axis(arm[1]) : hand === "iris" && Math.abs(way - near) < 0.18 ? near : way;
+}
+
+// names that stay visible: [part, or part#3 for the third one in the model, side, text, place of the text from the part in px at full size, not on a phone, place on a phone]
 const NAMES = {
   link: [["Hard Finger 62", -1, "Finger with soft pad", 96, -34, 0, [0, -92]], ["Knuckle Seat", 1, "Knuckle", -110, 6, 1], ["Outer Arm Left", 0, "Outer arm", 92, 20, 0, [10, -124]], ["spring_9657k517", 1, "Closing spring", -120, -52, 0, [-20, -110]], ["ak45_10", 0, "Motor with gearbox", -40, 104],
     ["Cam Disc", 0, "Cam disc", 10, 96], ["Lever Plate Right", 0, "Lever with roller", 62, -118, 1], ["Front Shell", 0, "Front shell", 40, -104, 0, [-90, 110]], ["Back Shell", 0, "Back shell", -84, -96, 1], ["Board", 0, "Controller board", -84, 46], ["Robot Plate", 0, "Robot plate", 122, 22, 0, [-90, 52]]],
   rail: [["Hard Finger 62", -1, "Finger with soft pad", 96, -30, 0, [0, -92]], ["Deck", 0, "Deck", -110, -34, 1], ["mgn9_rail_150", 1, "Steel rail", 104, -34, 0, [30, -96]], ["Jaw", 1, "Jaw", 144, 26, 1], ["pinion_m1_24_b12", 0, "Gear", 96, 8], ["ak45_10", 0, "Motor with gearbox", -76, 34],
     ["Front Shell", 0, "Front shell", 66, -96, 0, [0, 120]], ["Back Shell", 0, "Back shell", -84, -96, 1], ["Board", 0, "Controller board", -128, 34], ["Robot Plate", 0, "Robot plate", 116, 22]],
+  iris: [["Finger Sleeve#3", 0, "Soft finger", -70, -60, 0, [-20, -50]], ["Arm#3", 0, "Arm", -70, -20, 0, [-10, -60]], ["b6805#3", 0, "Ball bearing", -70, -6, 1], ["Sector#3", 0, "Sector", -70, 14, 0, [-32, 10]], ["spring_low#3", 0, "Closing spring", -70, 16, 1], ["Crown", 0, "Crown", -62, -66, 1],
+    ["Body", 0, "Body", -100, 2, 1], ["pinion_m15_18_b12", 0, "Gear", -84, 34], ["ak45_10", 0, "Motor with gearbox", 84, 14, 0, [-26, 4]], ["Board", 0, "Controller board", -96, 10, 1], ["Robot Plate", 0, "Robot plate", 90, 14, 0, [-50, 30]]],
 };
 const LOOP = [["shut", 1300], ["grip", 2600], ["shut", 500], ["apart", 4200], ["held", 7000], ["together", 3400]];       // ms
 
@@ -74,7 +97,7 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
   if (typeof host === "string") host = document.querySelector(host);
   style();
   const S = { hand: HANDS.includes(hand) ? hand : "link", k: 0, open: OPEN, hot: null, pin: null, touched: false, play: true, az: 0, el: 0, zoom: 1 };
-  const calm = matchMedia("(prefers-reduced-motion: reduce)"), conf = await load("data/config.json").catch(() => ({ link: { name: "OLGA Link" }, rail: { name: "OLGA Rail" }, repo: "", branch: "main" }));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), conf = await load("data/config.json").catch(() => ({ link: { name: "OLGA Link" }, rail: { name: "OLGA Rail" }, iris: { name: "OLGA Iris" }, repo: "", branch: "main" }));
   let D, T3 = null;                                         // data of the hand, the 3D scene
   if (calm.matches) { S.play = false; S.k = 1; }
 
@@ -86,7 +109,7 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
   const stage = el("div", { class: "stage" }, still, lines, names, wait), playB = b("Pause", () => { S.touched = true; S.play ? stop() : start(); }), slider = el("input", { type: "range", min: 0, max: 100, value: S.k * 100, step: 1, "aria-label": "From assembled to exploded" });
   const go = el("a"), list = el("div", { class: "x3d-list" }), sum = el("summary");
   const tools = el("div", { class: "x3d-tools" }, el("label", {}, el("span", {}, "Assembled"), slider, el("span", {}, "Exploded")), playB, b("Reset view", home), go);
-  host.classList.add("x3d"); host.replaceChildren(el("div", { class: "tab-list", role: "group", "aria-label": "Which hand" }, pick.link, pick.rail), el("div", { class: "x3d-wrap" }, stage, card), tools, el("details", {}, sum, list));
+  host.classList.add("x3d"); host.replaceChildren(el("div", { class: "tab-list", role: "group", "aria-label": "Which hand" }, ...Object.values(pick)), el("div", { class: "x3d-wrap" }, stage, card), tools, el("details", {}, sum, list));
   slider.addEventListener("input", () => { stop(); S.k = slider.value / 100; S.open = OPEN; T3?.wake(); });
 
   // ---- card and list
@@ -175,7 +198,7 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
       const box = new T.Box3(), N = Math.max(...d.items.map((q) => q[2]));
       for (const p of m.items) { // size of the part and its place in the exploded view
         box.setFromObject(p.o); p.mid = box.getCenter(V()); p.size = box.getSize(V()); const c = [p.mid.x, -p.mid.z, p.mid.y], id = d.parts[p.part].id, sx = Math.sign(Math.round(c[0])) || 1, sy = Math.sign(Math.round(c[1])) || 1;
-        const line = PLACE[h](sx, sy).find(([q]) => matches(q, id, p.group, p.step));
+        const way = outward(h, p.group, c), line = PLACE[h](sx, sy, Math.cos(way), Math.sin(way), c[2]).find(([q]) => matches(q, id, p.group, p.step));
         p.side = sx; p.to = V(...line[1]); p.seat = V(...(line[2] || [0, 0, 0])); p.late = ((N - (h === "link" && /^spr/.test(p.group) ? 5 : p.step)) / (N - 1)) * 0.5;       // the springs of OLGA Link leave with the arms
       }
       const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(new Float32Array(m.items.length * 12), 3)); m.trail = new T.LineSegments(g, new T.LineBasicMaterial({ transparent: true })); m.trail.frustumCulled = false; sc.add(m.trail);
@@ -213,7 +236,7 @@ export async function mountExploded(host, { hand = "link", build = "build.html" 
     let tags = [];
     function nameTags() {
       lines.replaceChildren(); names.replaceChildren();
-      tags = NAMES[S.hand].filter((q) => !small() || !q[5]).map(([id, sd, text, dx, dy, , phone]) => { const p = M.items.find((q) => M.d.parts[q.part].id === id && (!sd || q.side === sd)); if (!p) return null; const e = el("span", {}, text), l = document.createElementNS(NSV, "path"); names.append(e); lines.append(l); return { p, e, l, at: small() && phone || [dx, dy], w: 0 }; }).filter(Boolean);
+      tags = NAMES[S.hand].filter((q) => !small() || !q[5]).map(([id, sd, text, dx, dy, , phone]) => { const [n, k = 1] = id.split("#"), p = M.items.filter((q) => M.d.parts[q.part].id === n && (!sd || q.side === sd))[k - 1]; if (!p) return null; const e = el("span", {}, text), l = document.createElementNS(NSV, "path"); names.append(e); lines.append(l); return { p, e, l, at: small() && phone || [dx, dy], w: 0 }; }).filter(Boolean);
       for (const t of tags) t.w = t.e.offsetWidth;
     }
     function drawTags() {

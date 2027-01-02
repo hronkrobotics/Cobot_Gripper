@@ -70,7 +70,7 @@ def style(css: Path) -> list[str]:
         parts = [int(code[i : i + 2], 16) / 255 for i in (0, 2, 4)]
         return sum(k * (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4) for k, c in zip((0.2126, 0.7152, 0.0722), parts))
 
-    for front in ("--ink", "--text", "--link", "--good", "--careful", "--hand-link", "--hand-rail"):
+    for front in ("--ink", "--text", "--link", "--good", "--careful", "--hand-link", "--hand-rail", "--hand-iris"):
         for back in ("--white", "--pale"):
             contrast = (light(back) + 0.05) / (light(front) + 0.05)
             if contrast < 4.5:
@@ -103,14 +103,14 @@ def pages(out: Path) -> list[str]:
         for rule, fix in WORDS.items():
             for m in re.finditer(rule, words, flags=re.I):
                 found.append(f'{where}: "{" ".join(words[max(0, m.start() - 30) : m.end() + 30].split())}". {fix}')
-    for name in sorted(styled - used):                                # "g-" + hand in a script stands for g-link, g-rail and g-same
+    for name in sorted(styled - used):                                # "g-" + hand in a script stands for g-link, g-rail, g-iris and g-same
         start = re.escape(name.rpartition("-")[0] + "-")
         if not re.search(rf"(?<![\w-])(?:{re.escape(name)}(?![\w-])|{start}(?:\$\{{|\" ?\+))", scripts):
             found.append(f"css: nothing uses .{name}. Delete the rule.")
     everything = "".join(text.values()) + scripts + css + "".join(p.read_text(encoding="utf-8") for p in (out / "data").glob("*.json"))
     for folder in ("img", "video", "fonts", "css", "js"):
         for path in sorted((out / folder).rglob("*")):
-            stem = re.sub(r"(?<=_)(?:link|rail)$", "", path.stem)      # the scripts put the name of the hand in
+            stem = re.sub(r"(?<=_)(?:link|rail|iris)$", "", path.stem)      # the scripts put the name of the hand in
             if path.is_file() and path.name not in everything and not (stem != path.stem and f"{stem}${{" in scripts) and path.name != "OFL.txt":
                 found.append(f"{folder}/{path.name}: no page uses it. Delete it.")
     return found
