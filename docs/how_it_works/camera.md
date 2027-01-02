@@ -1,6 +1,6 @@
 # Camera
 
-You can put a camera on the foot of either hand. Start with the DFRobot FIT0892: it is cheap and light, and its wide lens sees both fingertips from very near.
+You can put a camera on the foot of OLGA Link and OLGA Rail. Start with the DFRobot FIT0892: it is cheap and light, and its wide lens sees both fingertips from very near.
 
 > **Status: CAD and design complete, initial prototyping underway. What the camera sees is calculated. No picking software uses it yet.**
 
@@ -10,7 +10,7 @@ You can put a camera on the foot of either hand. Start with the DFRobot FIT0892:
 | Camera and screws | about C$<!--=option.camera_cad-->39<!--/-->, without the printed parts |
 | Bracket | two PET-CF prints and a small holder, no change to the hand |
 | Mass with camera | about 0.09 kg |
-| Fits | OLGA Link and OLGA Rail |
+| Fits | OLGA Link and OLGA Rail. Not OLGA Iris: its body gets wider right above the foot, where the bracket stands. There, put the camera on the robot arm or on a stand |
 
 <!-- source: bom/README.md E42, mechanical/common/OLGA_SHARED.md camera table (87 g) -->
 
@@ -18,7 +18,7 @@ You can put a camera on the foot of either hand. Start with the DFRobot FIT0892:
 
 ![The camera sits in front of the foot and looks past the body to the fingertips](../img/system_camera_on_foot.jpg)
 
-The picture shows the bracket on a test body with the foot of both hands.
+The picture shows the bracket on a test body with the foot of OLGA Link and OLGA Rail.
 
 ## Why this camera
 

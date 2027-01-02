@@ -7,7 +7,7 @@ One small gear on the motor stands between two toothed bars. It pushes one to th
 | | |
 |---|---|
 | Opening | 0 to <!--=rail.opening_mm-->140<!--/--> mm, straight, always the same height |
-| Grip force without a time limit, per finger | <!--=rail.grip_always_low_N-->62<!--/--> N closed to <!--=rail.grip_always_high_N-->80<!--/--> N open |
+| Grip force for hours, per finger | <!--=rail.hours_low_N-->62<!--/--> N closed to <!--=rail.hours_high_N-->80<!--/--> N open |
 | Springs alone, per finger | <!--=rail.springs_closed_N-->22<!--/--> N closed, <!--=rail.springs_open_N-->55<!--/--> N open |
 | Play at a fingertip | <!--=rail.play_mm-->0.02<!--/--> mm |
 | Open hand | needs motor power to stay open |
@@ -85,13 +85,13 @@ This holds as long as nobody pulls a finger outward harder than the springs: <!-
 
 Force per finger in N, motor and springs together:
 
-| Opening | No time limit | For a short time |
+| Opening | For hours | For a short time |
 |---|---|---|
-| closed | <!--=rail.grip_always_0_N-->62<!--/--> | <!--=rail.grip_short_0_N-->97<!--/--> |
-| 40 mm | <!--=rail.grip_always_40_N-->71<!--/--> | <!--=rail.grip_short_40_N-->97<!--/--> |
-| 70 mm | <!--=rail.grip_always_70_N-->78<!--/--> | <!--=rail.grip_short_70_N-->97<!--/--> |
-| 100 mm | <!--=rail.grip_always_100_N-->80<!--/--> | <!--=rail.grip_short_100_N-->96<!--/--> |
-| 140 mm | <!--=rail.grip_always_140_N-->80<!--/--> | <!--=rail.grip_short_140_N-->96<!--/--> |
+| closed | <!--=rail.hours_0_N-->62<!--/--> | <!--=rail.grip_short_0_N-->97<!--/--> |
+| 40 mm | <!--=rail.hours_40_N-->71<!--/--> | <!--=rail.grip_short_40_N-->97<!--/--> |
+| 70 mm | <!--=rail.hours_70_N-->78<!--/--> | <!--=rail.grip_short_70_N-->97<!--/--> |
+| 100 mm | <!--=rail.hours_100_N-->80<!--/--> | <!--=rail.grip_short_100_N-->96<!--/--> |
+| 140 mm | <!--=rail.hours_140_N-->80<!--/--> | <!--=rail.grip_short_140_N-->96<!--/--> |
 
 "For a short time" means about one minute. Then the firmware lowers the force slowly. The full motor torque of 2.43 N m is allowed for <!--=rail.torque_short_s-->45<!--/--> seconds on a warm motor. The firmware stops at 100 N, because the hard finger is made for that. The drive alone could press <!--=rail.grip_motor_low_N-->116<!--/--> to <!--=rail.grip_motor_high_N-->150<!--/--> N.
 
@@ -129,8 +129,8 @@ The goal was a straight movement without the feeling of a loose drawer. Ball bea
 - **First: the jaw and the printed finger.** When one finger alone takes the whole motor, the jaw reaches our limit at about 175 N. The finger reaches it at about 208 N, and nothing bends for good yet. 208 N is what the firmware allows. That is about <!--=rail.one_finger_low_Nm-->1.23<!--/--> N m when open. So touch a part with 30 N or less, and press harder only when both fingers touch.
 - **Stress in the jaw.** 100 N from the side give 93 MPa, one finger alone with 208 N gives 151. We allow 130, and the metal starts to bend for good at 276. That would take about 370 N on one finger. The motor can do that without the torque limit in the firmware, so test the limit.
 - **From the side:** at most 50 N at a fingertip in normal work. The plastic at the side window bends for good at about <!--=fea.rail_yield_side_N-->165<!--/--> N, and the inserts behind the rails may give way at about 135 N. So set the collision limit of the robot to the lowest force that it offers.
-- **The ends of the stroke** have rubber stops. Move slowly in the last 5 mm: 30 rpm and 2.4 N m at most. A hand without fingers hits the closed stop harder, because the springs push too: 280 N with 2.4 N m. The wall behind it is inside our limit up to about 235 N, that is 1.8 N m at 30 rpm. Our firmware lets go when the hand closes on nothing, then the stop gets 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.8 N m at most, better 1.5.
-- **It cannot park.** At 140 mm the motor has to work against the springs and gets warm. Wait at <!--=rail.wait_opening_mm-->90<!--/--> mm or less. The end walls are inside our limit for hours at every opening, with about 20 % to spare. Warm plastic creeps faster, so look at them now and then.
+- **The ends of the stroke** have rubber stops. Move slowly in the last 5 mm: 30 rpm and 2.4 N m at most. A hand without fingers hits the closed stop harder, because the springs push too: 280 N with 2.4 N m. The wall behind it is inside our limit up to about 225 N. Our firmware lets go when the hand closes on nothing, then the stop gets 24 to 116 N in the simulation. Your own program for a hand without fingers: 1.5 N m at most.
+- **It cannot park.** At 140 mm the motor has to work against the springs and gets warm. Wait at <!--=rail.wait_opening_mm-->90<!--/--> mm or less. The springs also pull on the two closed end walls of the body all the time. Up to about 135 mm these walls hold that for hours, wide open they are 3 % over our limit. Warm plastic creeps faster, so look at them now and then.
 - **An empty hand closes softly.** The pads meet first, then the rubber stops take a part of the force. So the pads press with less than the springs give.
 - **Dirt.** A thin plate, the deck, closes the channel between the jaws. Chips can still get in at the ends. Work with the fingers down, wipe, and blow outward.
 - **A powered open hand is a trap.** If 24 V is on and the motor driver dies, an open hand snaps shut in about <!--=rail.snap_time_s-->0.26<!--/--> s. Nothing stops that. Keep your hands out. When the robot switches 24 V off, the board brakes the motor and the hand closes slowly, in <!--=rail.shut_off_s-->0.82<!--/--> to <!--=rail.shut_time_s-->1.22<!--/--> s.

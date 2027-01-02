@@ -1,6 +1,6 @@
 # Electronics and power
 
-One small board sits in the foot of both hands. It takes 24 V and commands from the robot plug, drives the motor, and brakes the fingers when the power goes away.
+One small board sits in the foot of every hand. It takes 24 V and commands from the robot plug, drives the motor, and brakes the fingers when the power goes away.
 
 > **Status: CAD and design complete, initial prototyping underway. Every number on this page is calculated or taken from a datasheet.**
 
@@ -22,8 +22,8 @@ One small board sits in the foot of both hands. It takes 24 V and commands from 
 ## Three rules before you plug anything in
 
 1. **Wire by pin number, never by color.** Red is GND in the robot cable. Gray is +24 V.
-2. **Never use 24 V and a normal USB cable at the same time.** The board pushes about 4.6 V into the cable, and that can damage the board or your computer. Unplug the 24 V, or use a USB cable with its 5 V wire cut.
-3. **Measure plus and minus at the motor plug first.** The maker does not publish them. Swapped wires kill the motor.
+2. **Never use 24 V and a normal USB cable at the same time.** The board pushes about 4.6 V into the cable, and that can damage the board or your computer. Unplug the 24 V, or use a USB cable with its 5 V wire cut. The ground wire still joins robot and computer, so run a laptop from its battery, or put a USB isolator between them.
+3. **Measure plus and minus at the motor plug first.** On the cable of the maker red is plus, but check it on your motor. Swapped wires kill it.
 
 ## The way of the power
 
@@ -64,14 +64,14 @@ The robot says what it wants, for example "close with 20 N". The processor works
 
 <!-- source: software/robot/dobot_cr3/README.md, software/robot/ur/README.md -->
 
-| What the hand does | OLGA Link | OLGA Rail |
-|---|---|---|
-| Holds 25 N on each finger | 0.14 A | 0.13 A |
-| Holds 50 N | 0.15 A | 0.15 A |
-| Holds 100 N | 0.56 A | 0.36 A |
-| Highest current in a full stroke | 0.94 A | 0.89 A |
+| What the hand does | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---|---|
+| Holds 25 N on each finger | 0.14 A | 0.13 A | 0.17 A |
+| Holds 50 N | 0.15 A | 0.15 A | cannot, only on its widest part |
+| Holds 100 N | 0.56 A | 0.36 A | cannot |
+| Highest current in a full stroke | <!--=link.stroke_A-->0.94<!--/--> A | <!--=rail.stroke_A-->0.88<!--/--> A | <!--=iris.stroke_A-->0.45<!--/--> A |
 
-<!-- source: dev/tests/expected.json hold_current and peak_supply, software/firmware_ak/CONTROL.md. Simulated, with 3 W for the electronics -->
+<!-- source: dev/tests/expected.json hold_current and peak_supply, software/firmware_ak/CONTROL.md. Simulated on a 60 mm part, with 3 W for the electronics -->
 
 Holding is cheap because the springs do a part of the work. Fast moves need the most current. With a limit of 0.6 A the hand gets slower. The limit is the setting `peak_current`, and it lives in the firmware.
 
@@ -100,11 +100,11 @@ You know the effect from a bicycle dynamo: turn it and it makes voltage, connect
 
 So Q1 works like a damper on a door: the faster the door, the harder it brakes. It needs no program, no processor and no robot power.
 
-| From wide open to closed | OLGA Link | OLGA Rail |
-|---|---|---|
-| Plug pulled, brake works | <!--=link.shut_time_s-->0.73<!--/--> s | <!--=rail.shut_time_s-->1.22<!--/--> s |
-| Robot switches off, plug stays in | <!--=link.shut_off_s-->0.49<!--/--> s | <!--=rail.shut_off_s-->0.82<!--/--> s |
-| **24 V on, motor driver dead** | **<!--=link.snap_time_s-->0.18<!--/--> s** | **<!--=rail.snap_time_s-->0.26<!--/--> s** |
+| From wide open to closed | OLGA Link | OLGA Rail | OLGA Iris |
+|---|---|---|---|
+| Plug pulled, brake works | <!--=link.shut_time_s-->0.73<!--/--> s | <!--=rail.shut_time_s-->1.22<!--/--> s | <!--=iris.shut_time_s-->1.13<!--/--> s |
+| Robot switches off, plug stays in | <!--=link.shut_off_s-->0.49<!--/--> s | <!--=rail.shut_off_s-->0.82<!--/--> s | <!--=iris.shut_off_s-->0.75<!--/--> s |
+| **24 V on, motor driver dead** | **<!--=link.snap_time_s-->0.18<!--/--> s** | **<!--=rail.snap_time_s-->0.26<!--/--> s** | **<!--=iris.snap_time_s-->0.24<!--/--> s** |
 
 <!-- source: dev/tests/expected.json shut_time and shut_off, dev/tests/protocols/2_brake_and_size.md -->
 
@@ -118,7 +118,7 @@ The whole brake rests on one thing that nobody has measured: a dead motor must f
 
 | Fault | What the hand does | What you do |
 |---|---|---|
-| 24 V gone, hand holds a part | the springs keep the part with <!--=link.springs_closed_N-->29<!--/--> to <!--=link.springs_open_N-->49<!--/--> N (Link) or <!--=rail.springs_closed_N-->22<!--/--> to <!--=rail.springs_open_N-->55<!--/--> N (Rail) on each finger, more for wide parts | support a heavy part |
+| 24 V gone, hand holds a part | the springs keep the part with <!--=link.springs_closed_N-->29<!--/--> to <!--=link.springs_open_N-->49<!--/--> N (Link) or <!--=rail.springs_closed_N-->22<!--/--> to <!--=rail.springs_open_N-->55<!--/--> N (Rail) or <!--=iris.springs_closed_N-->7<!--/--> to <!--=iris.springs_open_N-->47<!--/--> N (Iris) on each finger, more for wide parts | support a heavy part |
 | 24 V gone, hand is open | it closes slowly. A parked OLGA Link stays open | keep hands out |
 | 24 V come back | nothing moves | activate again. A held part stays held |
 | Supply below 18 V | the motor stops pushing, the springs hold | check supply, fuse and plug |

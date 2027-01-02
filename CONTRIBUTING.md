@@ -32,11 +32,11 @@ Scripts write these files, and your change would be gone after the next run. Cha
 
 | Generated | Change this | Then run |
 | --- | --- | --- |
-| `mechanical/link/BUILD.md`, `mechanical/rail/BUILD.md` | `steps.json`, `guide_start.md`, `guide_end.md` beside them | `python mechanical/cadkit/build_guide.py link` |
+| `mechanical/link/BUILD.md`, `mechanical/rail/BUILD.md`, `mechanical/iris/BUILD.md` | `steps.json`, `guide_start.md`, `guide_end.md` beside them | `python mechanical/cadkit/build_guide.py link` |
 | drawings, print files, CAD files | the part scripts in `mechanical` | [tools, in this order](dev/tools/README.md#the-order) |
 | the lists in `bom`, the Excel file | `bom/catalogue` | `python bom/make_bom.py`, then `python bom/make_sheet.py` |
 | number tables in firmware, PC and robot programs | the CAD | `python software/update_from_cad.py` |
-| the register list | `software/registers/gen.py` | the same file |
+| the register list | `software/registers/registers.json` | `python software/registers/gen.py` |
 | `docs/results` | the calculations | `python dev/tools/results.py` |
 | `dev/tests/expected.json`, the test sheets | the CAD or the firmware | `python dev/tests/update_expected.py` |
 | numbers between `<!--=` and `<!--/-->` on any page | the CAD | `python dev/tools/text_numbers.py` |

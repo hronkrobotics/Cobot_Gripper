@@ -7,7 +7,7 @@ The motor turns a disc with two spiral grooves. The grooves swing the arms, and 
 | | |
 |---|---|
 | Opening | 0 to <!--=link.opening_mm-->140<!--/--> mm |
-| Grip force without a time limit, per finger | <!--=link.grip_always_low_N-->65<!--/--> to <!--=link.grip_always_high_N-->70<!--/--> N, up to <!--=link.grip_wide_mm-->134<!--/--> mm open |
+| Grip force for hours, per finger | <!--=link.hours_0_N-->60<!--/--> N closed, <!--=link.hours_80_N-->48<!--/--> N at 80 mm, <!--=link.hours_wide_N-->35<!--/--> N at <!--=link.grip_wide_mm-->134<!--/--> mm |
 | Springs alone, per finger | <!--=link.springs_closed_N-->29<!--/--> N closed, <!--=link.springs_open_N-->49<!--/--> N open |
 | Play at a fingertip | <!--=link.play_mm-->0.05<!--/--> mm |
 | Open hand | parks without power |
@@ -81,7 +81,7 @@ Example, 70 mm open, with the torque that the motor may hold without a time limi
 
 - T is <!--=link.torque_always_Nm-->1.25<!--/--> N m, r is 36.0 mm per radian, S is 37.8 N.
 - The motor gives 1250 x 0.93 / 36.0 = 32.3 N.
-- With the springs that makes 32.3 + 37.8 = 70 N. The program says <!--=link.grip_always_70_N-->70<!--/--> N.
+- With the springs that makes 32.3 + 37.8 = 70 N. The plastic round the glued pins allows less for hours, <!--=link.hours_70_N-->50<!--/--> N, so that is the limit.
 
 <!-- source: mechanical/link/calc.py, table CAM AND GRIP -->
 
@@ -101,16 +101,18 @@ There is one catch. When the grip gets stronger than the spring force, the rolle
 
 Force per finger in N, motor and springs together:
 
-| Opening | No time limit | For a short time |
-|---|---|---|
-| closed | <!--=link.grip_always_0_N-->68<!--/--> | <!--=link.grip_short_0_N-->83<!--/--> |
-| 40 mm | <!--=link.grip_always_40_N-->69<!--/--> | <!--=link.grip_short_40_N-->91<!--/--> |
-| 70 mm | <!--=link.grip_always_70_N-->70<!--/--> | <!--=link.grip_short_70_N-->95<!--/--> |
-| 100 mm | <!--=link.grip_always_100_N-->70<!--/--> | <!--=link.grip_short_100_N-->99<!--/--> |
-| <!--=link.grip_wide_mm-->134<!--/--> mm | <!--=link.grip_always_wide_N-->65<!--/--> | <!--=link.grip_short_wide_N-->84<!--/--> |
-| 140 mm, springs only | <!--=link.grip_always_140_N-->49<!--/--> | <!--=link.grip_short_140_N-->49<!--/--> |
+| Opening | For hours | For a short time | Springs alone |
+|---|---|---|---|
+| closed | <!--=link.hours_0_N-->60<!--/--> | <!--=link.grip_short_0_N-->83<!--/--> | <!--=link.springs_0_N-->29<!--/--> |
+| 40 mm | <!--=link.hours_40_N-->54<!--/--> | <!--=link.grip_short_40_N-->91<!--/--> | <!--=link.springs_40_N-->34<!--/--> |
+| 70 mm | <!--=link.hours_70_N-->50<!--/--> | <!--=link.grip_short_70_N-->95<!--/--> | <!--=link.springs_70_N-->38<!--/--> |
+| 100 mm | <!--=link.hours_100_N-->45<!--/--> | <!--=link.grip_short_100_N-->99<!--/--> | <!--=link.springs_100_N-->43<!--/--> |
+| <!--=link.grip_wide_mm-->134<!--/--> mm | <!--=link.hours_wide_N-->35<!--/--> | <!--=link.grip_short_wide_N-->84<!--/--> | <!--=link.springs_wide_N-->48<!--/--> |
+| 140 mm | - | - | <!--=link.springs_140_N-->49<!--/--> |
 
-"No time limit" is what the motor can hold without getting hotter than 60 °C, the limit for the plastic. "For a short time" means about four minutes: the motor may give its full 2.43 N m for <!--=link.torque_short_s-->275<!--/--> seconds. Then the firmware lowers the force slowly. Between <!--=link.grip_wide_mm-->134<!--/--> and 140 mm the groove turns into the parking place, so only the springs grip there.
+"For hours" is what the plastic round the glued pins of the outer arms takes. The motor could hold 65 to 70 N without getting hotter than 60 °C. On parts wider than about 100 mm the springs alone press harder than the plastic should carry for hours. With the power on the motor holds them back when you ask for 35 N or less. So do not leave a wide part in the hand for many hours with the power off.
+
+"For a short time" means about four minutes: the motor may give its full 2.43 N m for <!--=link.torque_short_s-->275<!--/--> seconds. Then the firmware lowers the force slowly. Between <!--=link.grip_wide_mm-->134<!--/--> and 140 mm the groove turns into the parking place, so only the springs grip there.
 
 ## Key numbers
 
@@ -143,7 +145,7 @@ The two hard wishes were no play and an open hand that needs no power. A cam giv
 
 ## Limits, and what gives way first
 
-- **First: the glued pins of the outer arms, in a grip that lasts for hours.** The first millimeter of plastic round these pins sees 5.9 MPa across the layers at 70 N. We allow 5 for a long load, the plastic bends for good at about 20. If the glue lets go at one side, the stress falls to 4.2 MPa, so a small crack should stop. To stay inside our limit in a grip of many hours, ask for 50 N at most, and 35 N for parts wider than 70 mm. A grip of some minutes may have 100 N. Look at these eight holes after the first long grips.
+- **First: the glued pins of the outer arms, in a grip that lasts for hours.** The first millimeter of plastic round these pins sees 5.9 MPa across the layers at 70 N. We allow 5 for a long load, the plastic bends for good at about 20. If the glue lets go at one side, the stress falls to 4.2 MPa, so a small crack should stop. To stay inside our limit in a grip of many hours, ask for 45 N or less on parts up to 100 mm and for 35 N or less on wider ones. A grip of some minutes may have 100 N. Look at these eight holes after the first long grips.
 - **One finger alone is the bad case.** If only one finger touches, it takes the whole torque. Up to about 85 N it stays inside our limit. Then the plastic round the three brass inserts of the motor plate is at 16 MPa. With all that the motor can give, a side screw of the foot and the front bearing of the arm are over their limits, too. So touch with 30 N or less, and press harder only when the part stands free between both fingers.
 - **Do not press against one finger for a long time.** The same glued pins reach our limit for a long load at about 60 N with the hand closed and at about 35 N wide open.
 - **From the side:** at most 50 N at a fingertip, at every opening. The first place reaches our limit at about 75 N. Right beside the glued rings of the motor plate the stress is higher, there 50 N are 15 % over the limit. At about <!--=fea.link_yield_side_N-->125<!--/--> N the back shell begins to bend for good in this small place. Set the lowest force limit that the robot offers, see [SAFETY.md](../../SAFETY.md#on-the-robot). At 150 N a shell can crack.

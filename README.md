@@ -1,42 +1,42 @@
 # OLGA: Open Low-cost Gripper for Arms
 
-Two robot grippers that you can print and build at home, with one motor, one board and one program for both.
+Three robot grippers that you can print and build at home, with one motor, one board and one program for all of them.
 
-![OLGA Link on the left, OLGA Rail on the right](docs/img/both_hero.jpg)
+![OLGA Link on the left, OLGA Rail in the middle, OLGA Iris on the right](docs/img/three_hands.jpg)
 
 > **Status: CAD and design complete, initial prototyping underway.** The pictures come from the CAD, and every force and result is calculated or simulated. Measurements on the first prototype come next.
 
-**[Build OLGA Link](mechanical/link/BUILD.md)** · **[Build OLGA Rail](mechanical/rail/BUILD.md)** · [Parts and prices](bom/README.md) · [olga.hronk.ca](https://olga.hronk.ca) · [Safety](SAFETY.md)
+**[Build OLGA Link](mechanical/link/BUILD.md)** · **[Build OLGA Rail](mechanical/rail/BUILD.md)** · **[Build OLGA Iris](mechanical/iris/BUILD.md)** · [Parts and prices](bom/README.md) · [olga.hronk.ca](https://olga.hronk.ca) · [Safety](SAFETY.md)
 
 ## How it works
 
-![Both hands without their front cover, opening and closing](docs/img/olga_moving.gif)
+![All three hands without their cover, opening and closing](docs/img/olga_moving.gif)
 
-The robot sends power and a command, like "close gently". The board inside the hand passes it on to the motor. The motor turns one part, and that part moves both fingers by the same amount. Springs always pull the fingers closed, so the hand should keep its grip when the power is gone.
+The robot sends power and a command, like "close gently". The board inside the hand passes it on to the motor. The motor turns one part, and that part moves all fingers by the same amount. Springs always pull the fingers closed, so the hand should keep its grip when the power is gone.
 
-| OLGA Link, for bins | OLGA Rail, for work on a table |
-| --- | --- |
-| A flat disc with two spiral grooves swings the arms. Two arms per finger keep it upright. | A small gear pushes two toothed bars apart. The fingers slide straight on steel rails. |
-| [More about this drive](docs/how_it_works/drive_link.md) | [More about this drive](docs/how_it_works/drive_rail.md) |
+| OLGA Link, for bins | OLGA Rail, for work on a table | OLGA Iris, for tubes and other round parts |
+| --- | --- | --- |
+| A flat disc with two spiral grooves swings the arms. Two arms per finger keep it upright. | A small gear pushes two toothed bars apart. The fingers slide straight on steel rails. | A small gear turns three toothed sectors. Each one swings an arm, and three fingers meet in the middle. |
+| [More about this drive](docs/how_it_works/drive_link.md) | [More about this drive](docs/how_it_works/drive_rail.md) | [More about this drive](docs/how_it_works/drive_iris.md) |
 
 ```mermaid
 flowchart LR
   R[Robot] -- power and commands --> B[OLGA board]
   B --> M[Motor]
   M --> D[Grooved disc or gear]
-  D --> F[Two fingers]
+  D --> F[Two or three fingers]
   S[Springs] -- always pull closed --> F
 ```
 
-Both hands open to <!--=link.opening_mm-->140<!--/--> mm and use the same motor, board, fingers and robot plate. [Every part explained](docs/how_it_works/README.md) · [Which hand for what](docs/how_it_works/README.md#which-hand-for-what)
+OLGA Link and OLGA Rail open to <!--=link.opening_mm-->140<!--/--> mm, OLGA Iris to <!--=iris.opening_mm-->150<!--/--> mm. All three use the same motor, board and robot plate. OLGA Link and OLGA Rail also share their flat fingers. [Every part explained](docs/how_it_works/README.md) · [Which hand for what](docs/how_it_works/README.md#which-hand-for-what)
 
 ## Build it
 
-1. **Buy** the parts: [OLGA Link](bom/OLGA_LINK.md) or [OLGA Rail](bom/OLGA_RAIL.md).
+1. **Buy** the parts: [OLGA Link](bom/OLGA_LINK.md), [OLGA Rail](bom/OLGA_RAIL.md) or [OLGA Iris](bom/OLGA_IRIS.md).
 2. **Print** the plastic parts: [print files and settings](mechanical/PRINT.md).
 3. **Order** the metal parts: [drawings and how to order](mechanical/ORDER_METAL.md).
 4. **Solder** the board: [on a PCB](electrical/olga_board/BUILD_PCB.md) or [on perfboard](electrical/olga_board/BUILD_PERFBOARD.md).
-5. **Assemble** it, with a picture for every step: [OLGA Link](mechanical/link/BUILD.md) or [OLGA Rail](mechanical/rail/BUILD.md).
+5. **Assemble** it, with a picture for every step: [OLGA Link](mechanical/link/BUILD.md), [OLGA Rail](mechanical/rail/BUILD.md) or [OLGA Iris](mechanical/iris/BUILD.md).
 
 You can buy and print now. The metal parts wait until your printed test parts fit, and the metal disc of OLGA Link comes last. [START_HERE.md](START_HERE.md) shows the whole way on one page.
 
@@ -62,7 +62,7 @@ With a real hand: [Dobot CR3](software/robot/dobot_cr3/README.md) · [Universal 
 
 ## What it costs
 
-All parts for one hand cost about C$<!--=link.cost_all_cad-->1,121<!--/--> for OLGA Link or C$<!--=rail.cost_all_cad-->1,261<!--/--> for OLGA Rail, before tax and some delivery, and with estimated prices for the metal: [parts and prices](bom/README.md).
+All parts for one hand cost about C$<!--=link.cost_all_cad-->1,122<!--/--> for OLGA Link, C$<!--=rail.cost_all_cad-->1,261<!--/--> for OLGA Rail and C$<!--=iris.cost_all_cad-->1,037<!--/--> for OLGA Iris, before tax and some delivery, and with estimated prices for the metal. [Tools](bom/TOOLS.md) are C$<!--=tools.cost_cad-->791<!--/--> more, once: [parts and prices](bom/README.md).
 
 ## What is in the folders
 

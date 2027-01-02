@@ -2,7 +2,7 @@
 
 > **Status: CAD and design complete, initial prototyping underway.** Every force and stress on this page is calculated.
 
-Start with the hard finger, 62 mm long. It fits most parts. Take the soft finger for round, odd or delicate parts. One screw holds each finger, and all of them fit both hands and both sides.
+Start with the hard finger, 62 mm long. It fits most parts. Take the soft finger for round, odd or delicate parts. One screw holds each finger, and all of them fit OLGA Link and OLGA Rail, on both sides. OLGA Iris has its own round fingers: a soft printed sleeve on a steel core, see [its drive](drive_iris.md).
 
 | Finger | For what | Most force per finger |
 |---|---|---|
@@ -120,4 +120,4 @@ All fingers are in one file: [mechanical/common/fingers.py](../../mechanical/com
 | other back of the hard finger | `BACK` |
 | walls, fins and height of the soft finger | `S` |
 
-Your own finger only needs the foot: copy it from the file and draw above it what you like. Then make everything new in [the order of the tools page](../../dev/tools/README.md#the-order), for both hands and for `options`. Calculate the finger again, too: `python dev/simulation/finray/hard_final.py 62` for a hard finger, or `python dev/simulation/finray/compare_final.py whole` for a soft one.
+Your own finger only needs the foot: copy it from the file and draw above it what you like. Then make everything new in [the order of the tools page](../../dev/tools/README.md#the-order), for OLGA Link, OLGA Rail and `options`. Calculate the finger again, too: `python dev/simulation/finray/hard_final.py 62` for a hard finger, or `python dev/simulation/finray/compare_final.py whole` for a soft one.

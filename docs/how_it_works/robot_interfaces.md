@@ -1,6 +1,6 @@
 # Robot interfaces
 
-How a hand is fixed to a robot, which cable it needs, and what the robot has to carry. Both hands use the same plate, cable and commands.
+How a hand is fixed to a robot, which cable it needs, and what the robot has to carry. All three hands use the same plate, cable and commands.
 
 > **Status: CAD and design complete, initial prototyping underway.** Masses, loads and forces are calculated. No robot has run this software yet.
 
@@ -52,13 +52,13 @@ The two cable types and their order numbers are in the [parts list](../../bom/RE
 
 **On a CR3 the hand uses up a large part of the load, and OLGA Link more than OLGA Rail.** The CR3 carries 3 kg, but only if the center of mass is at most 80 mm in front of the flange.
 
-| Hand with 62 mm fingers | OLGA Link | OLGA Rail |
-|---|---|---|
-| Mass | <!--=link.mass_kg-->1.29<!--/--> kg | <!--=rail.mass_kg-->1.40<!--/--> kg |
-| Its center of mass, from the flange | <!--=link.centre_mm-->84<!--/--> mm | <!--=rail.centre_mm-->71<!--/--> mm |
-| Fingertips, from the flange | <!--=link.tip_closed_mm-->230.8<!--/--> mm | <!--=rail.tip_closed_mm-->168.5<!--/--> mm |
-| Heaviest part by bending moment | <!--=link.part_moment_kg-->0.55<!--/--> kg | <!--=rail.part_moment_kg-->0.80<!--/--> kg |
-| Heaviest part by the strict reading | <!--=link.part_strict_kg-->none<!--/--> | <!--=rail.part_strict_kg-->0.10<!--/--> kg |
+| | OLGA Link, 62 mm fingers | OLGA Rail, 62 mm fingers | OLGA Iris |
+|---|---|---|---|
+| Mass | <!--=link.mass_kg-->1.29<!--/--> kg | <!--=rail.mass_kg-->1.40<!--/--> kg | <!--=iris.mass_kg-->1.50<!--/--> kg |
+| Its center of mass, from the flange | <!--=link.centre_mm-->84<!--/--> mm | <!--=rail.centre_mm-->71<!--/--> mm | <!--=iris.centre_mm-->75<!--/--> mm |
+| Fingertips, from the flange | <!--=link.tip_closed_mm-->230.8<!--/--> mm | <!--=rail.tip_closed_mm-->168.5<!--/--> mm | <!--=iris.tip_closed_mm-->170.1<!--/--> mm |
+| Heaviest part by bending moment | <!--=link.part_moment_kg-->0.55<!--/--> kg | <!--=rail.part_moment_kg-->0.80<!--/--> kg | <!--=iris.part_moment_kg-->0.75<!--/--> kg |
+| Heaviest part by the strict reading | <!--=link.part_strict_kg-->none<!--/--> | <!--=rail.part_strict_kg-->0.10<!--/--> kg | <!--=iris.part_strict_kg-->0.05<!--/--> kg |
 
 <!-- source of the last two lines: software/host/cobot_gripper/geometry.py heaviest_part, table in software/robot/dobot_cr3/README.md -->
 
@@ -73,4 +73,4 @@ Both count for a hand that is held level, the worst case. Ask Dobot before you g
 
 **On a UR arm** open the payload diagram in the manual of your arm. It shows the allowed mass for each distance of the center of mass. Enter hand plus part.
 
-**The tips of OLGA Link move.** Fully open they are about 20 mm closer to the robot than closed. So take the tool center for the width of your part, the tables on the robot pages have it: [CR3](../../software/robot/dobot_cr3/README.md#load-and-tool-center), [UR](../../software/robot/ur/README.md#load-and-tool-center). The tips of OLGA Rail stay at one height.
+**The tips of OLGA Link move.** Fully open they are about 20 mm closer to the robot than closed. So take the tool center for the width of your part, the tables on the robot pages have it: [CR3](../../software/robot/dobot_cr3/README.md#load-and-tool-center), [UR](../../software/robot/ur/README.md#load-and-tool-center). The tips of OLGA Rail and OLGA Iris stay at one height.
