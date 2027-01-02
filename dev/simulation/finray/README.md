@@ -304,4 +304,4 @@ python check_parts.py foot       # also: shell, hard
 python plots.py
 ```
 
-Needs numpy, scipy, pandas, shapely, matplotlib, gmsh, and build123d for `check_solid.py`. `print_time.py` needs trimesh and Bambu Studio.
+Needs numpy, scipy, pandas, shapely, matplotlib, gmsh, and build123d for `check_solid.py` and `compare_final.py`. `print_time.py` also needs trimesh and Bambu Studio.

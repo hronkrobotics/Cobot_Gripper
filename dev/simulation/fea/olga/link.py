@@ -534,7 +534,7 @@ THIRD = {'body_side_third': [((45.8, 23.5, 68.6), 4.0, .6)], 'body_foot_third': 
 VERSION = dict.fromkeys(('body', 'inner', 'outer', 'cam'), 5) | {'knuckle': 6}          # raise the number when a model above is changed
 _f = lambda k, d: dict(refine=(FINE | THIRD)[k], **d)
 _cam = lambda h: [((c[0], D.ROLL_Y, c[1] + D.MZ), 3.5, h) for _, c, _, _ in cam_spots()]
-MODELS = {'body': (body, (dict(size=10.0, smallest=3.4, curvature=4, max_dof=255000), dict(size=7.6, smallest=2.5, curvature=4, max_dof=298000))),
+MODELS = {'body': (body, (dict(size=10.0, smallest=3.4, curvature=12, max_dof=255000), dict(size=7.6, smallest=2.5, curvature=12, max_dof=298000))),          # with a smaller curvature the thin bearing rings cut their own surface, and no mesh is found
           'inner': (inner, (dict(size=5.0, smallest=1.5, max_dof=190000), dict(size=3.8, smallest=1.1, max_dof=290000))),
           'outer': (outer, (dict(size=5.0, smallest=1.5, max_dof=150000), dict(size=3.6, smallest=1.1, max_dof=280000))),
           'screwed': (screwed, (dict(size=3.4, smallest=.8, max_dof=250000, refine=[((D.KN_NUT['x'], 0, -1.1), 6.5, 1.1)]), dict(size=2.6, smallest=.6, max_dof=300000, refine=[((D.KN_NUT['x'], 0, -1.1), 6.5, .8)]))),

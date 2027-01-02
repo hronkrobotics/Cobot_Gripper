@@ -189,12 +189,32 @@ def keep(model, mesh, sols, file):
     np.save(file + '_s.npy', np.concatenate(Sg))
 
 
-def mesh_of(model, size, smallest, refine=(), curvature=6, max_dof=290000):
-    """a mesh below max_dof unknowns. The mesh program fails at some sizes with thin rings, then the next size is tried"""
+@contextlib.contextmanager
+def only_there(places, outside):
+    """small elements only at the fine places (middle, radius, size). The mesh program has one lower limit for the whole part, here no element is smaller than 'outside' anywhere else"""
+    import gmsh
+    plain = gmsh.model.mesh.generate
+
+    def size(dim, tag, x, y, z, h):
+        return h if any(math.dist((x, y, z), p) < 1.3 * r for p, r, _ in places) else max(h, outside)
+
+    def generate(dim=3):
+        gmsh.model.mesh.setSizeCallback(size)
+        return plain(dim)
+    gmsh.model.mesh.generate = generate
+    try:
+        yield
+    finally:
+        gmsh.model.mesh.generate = plain
+
+
+def mesh_of(model, size, smallest, refine=(), curvature=6, max_dof=290000, outside=None):
+    """a mesh below max_dof unknowns. The mesh program fails at some sizes with thin rings, then the next size is tried. outside = smallest element away from the fine places"""
     from fea import make_mesh
     for k in range(14):
         try:
-            m = make_mesh(model.bodies, model.sels(), size, refine=refine, curvature=curvature, smallest=smallest, bonds=model.bonds)
+            with only_there(refine, outside) if outside else contextlib.nullcontext():
+                m = make_mesh(model.bodies, model.sels(), size, refine=refine, curvature=curvature, smallest=smallest, bonds=model.bonds)
         except Exception as e:
             say(f'   size {size:.2f}: no mesh ({str(e).splitlines()[0][:90]})')
             size, smallest = size * (0.96 if k % 2 else 1.07), smallest * 1.03
@@ -204,6 +224,9 @@ def mesh_of(model, size, smallest, refine=(), curvature=6, max_dof=290000):
         if n <= max_dof:
             return m
         q = min(max((n / max_dof) ** 0.5, 1.03), 1.4)
+        if outside:                                                    # the fine places stay as fine as they were asked for
+            size, outside = size * q, outside * q
+            continue
         size, smallest = size * q, smallest * q
         refine = [(*r[:-1], r[-1] * q) if not hasattr(r[0], 'mask') else (r[0], r[1] * q, *r[2:]) for r in refine]
     raise RuntimeError(f'{model.title}: no mesh found')
@@ -650,8 +673,8 @@ MODELS = {
 }
 _slot = [((-75.5, 15.5, 100.5), 7.0)]                                    # end of the slot for the deck
 MODELS['closed_end'] = (closed_end, (dict(size=2.6, smallest=.7, curvature=6, max_dof=180000, refine=[(*_slot[0], 1.1)]), dict(size=2.0, smallest=.45, curvature=8, max_dof=290000, refine=[(*_slot[0], .7)])))
-for _k, _v in FINE.items():
-    MODELS[_k] = ((lambda: body(True)) if _k == 'body_foot' else body, (None, dict(size=10.0, smallest=2.6, curvature=5, max_dof=290000, portion=40, refine=_v)))
+for _k, _v in FINE.items():                                              # two meshes: elements of 1.5 times this size in the fine places, and of this size
+    MODELS[_k] = ((lambda: body(True)) if _k == 'body_foot' else body, tuple(dict(size=14.0, smallest=round(min(r[2] for r in _v) * q_, 2), outside=3.8, curvature=5, max_dof=225000, portion=30, refine=[(p, r, round(h * q_, 2)) for p, r, h in _v]) for q_ in (1.5, 1.0)))
 
 # ================================================================ forces: springs, stops, and the whole hand as one system
 def quiet(f, *a, **k):
@@ -832,7 +855,7 @@ def name_of(B):
 
 
 def stress(B, load, kind='short', edge=EDGE, where=None):
-    """{(part, kind of stress): highest stress in the free material, the same beside edges, joints and supports, allowed stress}"""
+    """{(part, kind of stress): highest stress in the free material, highest stress at edges, joints and supports with the free stress within 3 mm of it, allowed stress}"""
     s = B.mix(B.s, load)
     free = (B.far[:, 0] > edge) & (B.far[:, 1] > edge)
     if name_of(B) in OUTSIDE:
@@ -851,6 +874,9 @@ def stress(B, load, kind='short', edge=EDGE, where=None):
                 if on.any():
                     j = np.flatnonzero(on)[np.argmax(v[0][on])]
                     z[zone] = (float(v[0][j]), [round(float(c), 1) for c in B.X[B.rn[k[j]]]])
+            if 'edge' in z:
+                near = free[k] & (np.linalg.norm(B.X[B.rn[k]] - B.X[B.rn[k[j]]], axis=1) < 3)
+                z['beside'] = float(v[0][near].max(initial=0))
             out[name, w] = z
     return out
 
@@ -908,10 +934,6 @@ def tell(q):
 # ================================================================ rows of the table
 HAND = ('body', *FINE, 'open_end', 'jaw', 'plate', 'hub', 'robot')
 BODYLIKE = ('body', *FINE)
-
-
-def coarser(n):
-    return ('body', 1) if n in FINE else (n, 0)
 
 
 def strip_forces(q, B):
@@ -994,17 +1016,13 @@ def hand_case(name, models=HAND):
                     for z in ('free', 'edge'):
                         if z in v and v[z][0] > e.get(z, (0,))[0]:
                             e[z] = (*v[z], q['o'], tell(q) + ('' if which == 'both' else f' ({which})'), n, load, part)
+                            if z == 'edge':
+                                e['beside'] = v['beside']
     rows = []
     for (part, w), e in best.items():
         n, load, body = (e.get('free') or e['edge'])[4:7]
-        cn, cm = coarser(n)
-        C = basis(cn, cm)
-        if n in FINE:                                                  # the same place in the coarser mesh
-            X = C.X[C.rn]
-            at = np.any([np.linalg.norm(X - np.asarray(p), axis=1) < .85 * r for p, r, _ in FINE[n]], axis=0)
-        else:
-            at = region(cn, C)
-        old = stress(C, load, kind, where=at).get((body, w), {}).get('free', (0,))[0]
+        C = basis(n, 0)                                                # the same place in the coarser mesh
+        old = stress(C, load, kind, where=region(n, C)).get((body, w), {}).get('free', (0,))[0]
         rows.append(row(name, CASES[name][0], part, w, e, kind, old))
     return rows
 
@@ -1017,7 +1035,7 @@ def row(case, text, part, what, e, kind, old=None, moves=None, model=None):
     v = f or g
     word = ''
     if g and f:
-        word = 'below the limit' if g[0] <= e['allowed'] else 'sharp corner or joint, grows with a finer mesh, no true value' if g[0] > 1.3 * f[0] else 'real, about the same as beside it'
+        word = 'below the limit' if g[0] <= e['allowed'] else 'sharp corner or joint, grows with a finer mesh, no true value' if g[0] > 1.3 * e['beside'] else 'real, about the same within 3 mm beside it'
     return dict(case=case, load=text, part=part, kind_of_stress=KIND.get(what, what), limits=kind, opening_mm=v[2], push=v[3], model=model or v[4], stress_MPa=round(v[0], 2), at=v[1], edge_MPa=round(g[0], 2) if g else None, edge_at=g[1] if g else None,
                 edge_word=word, allowed_MPa=e['allowed'], margin=round(e['allowed'] / max(v[0], 1e-6), 2), yield_MPa=e['yields'], margin_to_yield=round(e['yields'] / max(v[0], 1e-6), 2),
                 other_mesh_percent=round((v[0] / old - 1) * 100, 1) if old else None, fingertip_moves_mm=moves, unknowns=basis(v[4], 1).info['unknowns'] if model is None else None)
@@ -1030,7 +1048,7 @@ def part_case(name, model, load, kind, text, note='', where=None):
         if model.startswith('foot_') and part == 'Foot Strip':         # only the thin lip beside the countersink bends, squeezed under the screw head
             continue
         old = stress(basis(model, 0), load, kind, where=region(model, basis(model, 0))).get((part, w), {}).get('free', (0,))[0]
-        e = dict(allowed=v['allowed'], yields=v['yields'], **{z: (*v[z], None, note, model) for z in ('free', 'edge') if z in v})
+        e = dict(allowed=v['allowed'], yields=v['yields'], beside=v.get('beside'), **{z: (*v[z], None, note, model) for z in ('free', 'edge') if z in v})
         out.append(row(name, text, GROUP.get(part) or part, w, e, kind, old))
     return out
 
@@ -1056,6 +1074,8 @@ def finger_rows(name):
                     for z in ('free', 'edge'):
                         if z in v and v[z][0] > e.get(z, (0,))[0]:
                             e[z] = (*v[z], o, '/'.join(f'{x:g}' for x in F) + ' N on it', m, q)
+                            if z == 'edge':
+                                e['beside'] = v['beside']
         for w, e in best.items():
             v = e.get('free') or e['edge']
             old = stress(basis(v[4], 0), v[5], kind, 2.0).get(('Finger', w), {}).get('free', (0,))[0]
@@ -1366,13 +1386,45 @@ def thumb():
 
 
 # ================================================================ numbers and text
-def numbers(rows):
+def used(o, F):
+    """{(part, kind of stress): (percent of the limit for hours, row)} when both fingers press with F at the opening o. The springs pull, too"""
+    CASES['hours'], out = ('', 'held', [(o, *2 * (((F, 0, 0), GRIP_H),), {})]), {}
+    try:
+        for r in hand_case('hours') + finger_rows('hours') + by_hand('hours'):
+            out[r['part'], r['kind_of_stress']] = max(out.get((r['part'], r['kind_of_stress']), (0.0, r)), (100 * r['stress_MPa'] / r['allowed_MPa'], r), key=lambda q: q[0])
+    finally:
+        del CASES['hours']
+    return out
+
+
+def hours():
+    """for every opening a dict. springs, springs_part = percent of the limit that the springs alone use, and where. springs_with_grip = the same place while the hand grips. asks = N that the firmware holds for hours on each finger, used, used_part = percent with it, and where.
+    may, part = N that each finger may hold for hours, and the weakest of the places that the grip itself loads. A place where the springs do it all, and the grip less than one percent, does not count there"""
+    out, top = [], lambda q: max(q, key=lambda t: t[0])
+    for o in OPEN:
+        rest = used(o, 0.0)
+        (s, at), asks = top(rest.values()), float(np.interp(o, *np.array(MOTION['grip']['long_N']).T))
+        gripped = used(o, asks)
+        now, where = top(gripped.values())
+        grip = lambda F: top([q for k, q in used(o, F).items() if q[0] > 1.01 * rest.get(k, (0.0,))[0]])
+        lo, hi, r = 0.0, 300.0, None
+        for _ in range(9):
+            F = (lo + hi) / 2
+            u, q = grip(F)
+            lo, hi, r = (F, hi, r) if u <= 100 else (lo, F, q)
+        out.append(dict(o=o, may=lo, part=r['part'], model=r['model'], springs=s, springs_part=at['part'], springs_model=at['model'], springs_with_grip=gripped[at['part'], at['kind_of_stress']][0], asks=asks, used=now, used_part=where['part'], used_kind=where['kind_of_stress'], used_model=where['model']))
+        say('   for hours:', out[-1])
+    return out
+
+
+def numbers(rows, hold):
     m = lambda c: min(r['margin'] for r in rows if r['case'] == c)
     g = lambda F, b: max(sum(give(o, f, b).values()) for o in OPEN for f in F)
     y = 100 * min(r['margin_to_yield'] for r in rows if r['case'] == 'side_100N' and r['unknowns'])
     down = lambda v: math.floor(v * 10 + 1e-6) / 10                       # margins are rounded down
     d = {f'fea.rail_{c}_margin': [down(m(c)), 1] for c in ('grip_100N', 'side_50N', 'side_100N', 'one_finger_100N', 'grip_70N_held')}
     d |= {'fea.rail_give_grip_50N_mm': [round(g([(50.0, 0, 0)], True), 2), 2], 'fea.rail_give_side_50N_mm': [round(g([(0, 50.0, 0), (0, -50.0, 0)], False), 2), 2], 'fea.rail_yield_side_N': [float(5 * math.floor(y / 5)), 0]}
+    d |= {f'fea.rail_grip_held_max_{h["o"]:g}_N': [float(5 * math.floor(h['may'] / 5 + 1e-6)), 0] for h in hold}      # each finger, springs included, rounded down
     json.dump(d, open(os.path.join(OUT, 'numbers_fea_rail.json'), 'w', encoding='utf8', newline='\n'), indent=1)
     return d
 
@@ -1382,7 +1434,8 @@ def report():
     have = {r['case'] for r in rows}
     if not {*CASES, *PARTS} <= have:
         return say('not all cases are there yet, no text written:', *sorted({*CASES, *PARTS} - have))
-    d = numbers(rows)
+    hold = hours()
+    d = numbers(rows, hold)
     n = {k.replace('fea.rail_', ''): v[0] for k, v in d.items()}
     L = []
     for c in (*CASES, *PARTS):
@@ -1392,7 +1445,7 @@ def report():
                 seen[r['part']] = r
         for r in sorted(seen.values(), key=lambda r: r['margin'])[:5 if c in CASES else 9]:
             u = 'N' if 'N' in r['kind_of_stress'].split(', ')[-1:] else '%' if 'percent' in r['kind_of_stress'] else 'MPa'
-            L.append(f'| {c} | {r["part"]} | {r["kind_of_stress"].replace(", N", "")} | {r["stress_MPa"]:.3g} {u} | {r["allowed_MPa"]:.3g} {u} | {r["margin"]:.1f} |')
+            L.append(f'| {c} | {r["part"]} | {r["kind_of_stress"].replace(", N", "")} | {r["stress_MPa"]:.3g} {u} | {r["allowed_MPa"]:.3g} {u} | {r["margin"]:.2f} |')
     top = lambda c, p, w='': max(r['stress_MPa'] for r in rows if r['case'] == c and r['part'] in p and r['kind_of_stress'].startswith(w))
     shells = ('Front Shell', 'Back Shell')
 
@@ -1418,7 +1471,20 @@ def report():
                        jaw_limit=top('one_finger_limit', ('Jaw',)), one_ok=5 * (f1 * min(1, 130 / top('one_finger_limit', ('Jaw',))) // 5), jaw_7=top('motor_7Nm_grip', ('Jaw',)), one_7=max(q[1][0][0] for q in CASES['motor_7Nm_one_finger'][2]),
                        jaw_yield=10 * (276 / top('one_finger_limit', ('Jaw',)) * f1 // 10), tight=top('foot_tightened', shells, 'along'), tight_held=top('foot_tightened_held', shells, 'along'),
                        insert=top('side_100N', ('M3 inserts behind the rails',)), insert_side=5 * (100 * 500 / top('side_100N', ('M3 inserts behind the rails',)) // 5), window_ok=5 * (100 * 8 / top('side_100N', shells, 'across') // 5))
+    more |= {f'finger{n}': math.ceil(max(100 * r['stress_MPa'] / r['allowed_MPa'] for r in rows if r['case'] == 'one_finger_limit' and r['part'] == f'Hard Finger {n}')) for n in (62, 80)}
+    moved = [r['other_mesh_percent'] for r in rows if r['unknowns'] and r['other_mesh_percent'] is not None and r['margin'] < 1.3]
+    more |= dict(mesh_up=math.ceil(max(moved)), mesh_down=math.ceil(-min(moved)))
     say({k: round(float(v), 1) for k, v in more.items()})
+    up = lambda v: f'{math.ceil(v - 1e-6):.0f} %'
+    more |= dict(hours_table='\n'.join(f'| {h["o"]:g} mm | {F_spr(h["o"]):.0f} N | {up(h["springs"])}, {h["springs_part"]} | {h["asks"]:.0f} N | {up(h["used"])}, {h["used_part"]} | {5 * math.floor(h["may"] / 5 + 1e-6):.0f} N, {h["part"]} |' for h in hold))
+    low, wide = hold[0], hold[-1]
+    assert all(h['springs_part'] in shells and h['springs_with_grip'] < 1.01 * h['springs'] for h in hold), 'the text says that the springs load the end walls, and that a grip adds nothing there'
+    assert all(h['asks'] < h['may'] for h in hold) and low['springs'] == min(h['springs'] for h in hold) and wide['springs'] == max(h['springs'] for h in hold), 'the text says that the grip itself stays inside our limit, and that the wide hand is the worst'
+    assert round(held['held_across'], 2) == 5.11, 'the third mesh and the thicker wall were tried when this was 5.11 MPa: try them again or take both sentences out'
+    weak, plain = min(hold, key=lambda h: h['may']), {'Hard Finger 62': 'printed finger of 62 mm', 'Hard Finger 80': 'printed finger of 80 mm', 'Jaw': 'jaw'}
+    more['hours_words'] = (f'The springs alone use {up(low["springs"])} of the limit in the end walls that hold them when the hand is closed, and {up(wide["springs"])} when it is wide open. A grip adds less than 1 % there. '
+                           + (f'So with a part of more than about {more["hold_to"]:.0f} mm these walls are over our limit for hours, by up to {math.ceil(wide["springs"] - 100 - 1e-6)} %, with any force. They stay far from the yield point of 20 MPa. ' if wide['springs'] > 100 else '')
+                           + f'The places that carry the grip itself have more room. The weakest of them is the {plain[weak["part"]]}, and it may hold {5 * math.floor(weak["may"] / 5 + 1e-6):.0f} N for hours. The firmware asks for {max(h["asks"] for h in hold):.0f} N at most.')
     words = 'So it is inside our limit at every opening.' if more['hold_to'] >= 140 else f'It is inside this limit up to an opening of about {more["hold_to"]:.0f} mm.'
     t = TEXT.format(**n, **more, hold_words=words, thumb=thumb()) + '\n## Table\n\nThe five parts with the smallest margin of every load case. Margin = allowed divided by calculated, above 1 is inside our limit. All parts: [rail.csv](rail.csv).\n\n| Load case | Part | Stress | Calculated | Allowed | Margin |\n|---|---|---|---|---|---|\n' + '\n'.join(L)
     t += '\n\nAccident cases (side_100N, motor_7Nm, motor_7Nm_grip, motor_7Nm_one_finger, stop_fast) are compared with yield, all others with our own limits. Screws, inserts and glue get twice our normal limit there.\n\n## Checked by hand\n\n| What | By hand | Model |\n|---|---|---|\n' + '\n'.join(f'| {a} | {b} | {c} |' for a, b, c in checks()) + '\n'
@@ -1433,17 +1499,43 @@ TEXT = """# Strength of OLGA Rail
 
 The number to look at is the margin: allowed stress divided by the highest stress more than 1 mm away from sharp edges. Above 1 is inside our limit. Accidents are compared with the yield point, where the part bends for good. All rows are in [rail.csv](rail.csv). A push such as 0/50/0 N there means: outward, toward the shell of this finger, up. Make them again with `python dev/simulation/fea/olga/rail.py`.
 
-**Nothing breaks in normal use.** Smallest margins: grip 100 N {grip_100N_margin}, grip 70 N for hours {grip_70N_held_margin}, 50 N from the side {side_50N_margin}, 100 N on one finger alone {one_finger_100N_margin}, 100 N from the side against yield {side_100N_margin}. Five places need care:
+Nothing breaks in normal use. Smallest margins: grip 100 N {grip_100N_margin}, grip 70 N for hours {grip_70N_held_margin}, 50 N from the side {side_50N_margin}, 100 N on one finger alone {one_finger_100N_margin}, 100 N from the side against yield {side_100N_margin}. The next sections show the places that need care.
 
-- **The closed stop.** With {soon_rpm:.0f} rpm and {soon_Nm:.1f} N m a jaw without fingers hits it with {closed_slow:.0f} N, because the springs push too and the rubber is only {rubber:.1f} mm thick. That gives {stop_along:.0f} MPa along the layers (16 allowed, 40 is yield) and {stop_across:.1f} across (8 allowed, 20 is yield). Up to about {stop_ok:.0f} N the wall is inside our limit, that is {stop_ok_Nm:.1f} N m at {soon_rpm:.0f} rpm. With 1.0 N m it is {soft:.0f} N and {soft_along:.0f} MPa. The open stop gets {open_slow:.0f} N and is fine. Full speed gives {closed_fast:.0f} N at both ends and is above yield.
-- **The end walls that hold the springs.** The springs pull with 55 N on each wall when the hand is wide open. The wall then sees {held_across:.1f} MPa across the layers and {held_along:.1f} along. For hours we allow 5 and 10. {hold_words} The reserve is small, and warm plastic creeps faster: look at these walls now and then. The thick spring itself is at our limit for the wire when the hand is wide open.
-- **One finger alone.** With all that the torque limit allows (208 N) the jaw sees {jaw_limit:.0f} MPa beside a screw of the rack, 130 allowed, 276 is yield. Up to about {one_ok:.0f} N every part is inside its limit. The printed finger is exactly at its limit with 208 N. This counts for the 62 mm finger. With the 80 mm finger the jaw reaches its limit at about 160 N ([experiments](../../../experiments/rail/README.md)).
-- **The torque limit itself.** The motor can give 7 N m. On a part between both fingers nothing yields, but the jaw is close: {jaw_7:.0f} of 276 MPa. On one finger alone it would be {one_7:.0f} N: the jaw bends for good from about {jaw_yield:.0f} N, the printed finger from about 500 N. So the limit in the firmware protects the hand and must be tested.
-- **The side screws of the foot.** The wall has 0.2 mm of air to the robot plate. A tight screw closes it and bends the wall as long as the hand is mounted: {tight:.0f} MPa along the layers on the first day (16 allowed), and {tight_held:.0f} after the plastic has crept (10 allowed). It is far from yield, and most of the screw force goes straight into the robot plate.
+## The closed stop
 
-**What gives way first from the side:** the melted-in inserts behind the rails. 100 N from the side pull with {insert:.0f} N on one insert. We guess that it holds 500 N for a short time, that would be about {insert_side:.0f} N from the side. Close behind it: the lower round corner of the side window in the end wall. It is inside our limit up to about {window_ok:.0f} N and yields at about {yield_side_N:.0f} N, hand wide open.
+With {soon_rpm:.0f} rpm and {soon_Nm:.1f} N m a jaw without fingers hits the closed stop with {closed_slow:.0f} N, because the springs push too and the rubber is only {rubber:.1f} mm thick. That gives {stop_along:.0f} MPa along the layers (16 allowed, 40 is yield) and {stop_across:.1f} across (8 allowed, 20 is yield). Up to about {stop_ok:.0f} N the wall is inside our limit, that is {stop_ok_Nm:.1f} N m at {soon_rpm:.0f} rpm. With 1.0 N m it is {soft:.0f} N and {soft_along:.0f} MPa. The open stop gets {open_slow:.0f} N and is fine. Full speed gives {closed_fast:.0f} N at both ends and is above yield.
 
-**How far the fingertip gives way:** {give_grip_50N_mm} mm at 50 N of grip, {give_side_50N_mm} mm at 50 N from the side, at the worst opening, 5 mm below the tip. All parts together, without play.
+## The end walls that hold the springs
+
+The springs pull with 55 N on each wall when the hand is wide open. The wall then sees {held_across:.1f} MPa across the layers and {held_along:.1f} along. For hours we allow 5 and 10. {hold_words} Warm plastic creeps faster. So do not let the hand wait wide open, and look at these walls now and then. At the weakest place a third mesh with elements of 0.5 mm gives the same value. For a next version we tried a wall that is 0.5 mm thicker behind the springs, 5.0 instead of 4.5 mm. It gives 4.9 MPa, only 3 % less. The thick spring itself is at our limit for the wire when the hand is wide open.
+
+## Grip for hours
+
+Both fingers on a part, force of each finger. Our limits for hours are lower, because printed plastic creeps. The springs pull on the end walls all the time, so a part of the limit is used before the hand grips.
+
+| Open | Each spring pulls | The springs alone use | The firmware holds | With this grip | The grip itself may be |
+|---|---|---|---|---|---|
+{hours_table}
+
+{hours_words}
+
+## One finger alone
+
+With all that the torque limit allows (208 N) the jaw sees {jaw_limit:.0f} MPa beside a screw of the rack, 130 allowed, 276 is yield. Up to about {one_ok:.0f} N every part is inside its limit. This counts for the 62 mm finger, which uses {finger62:.0f} % of its own limit with 208 N. The 80 mm finger uses {finger80:.0f} %, and with it the jaw reaches its limit at about 160 N ([experiments](../../../experiments/rail/README.md)).
+
+The motor can give 7 N m. On a part between both fingers nothing yields, but the jaw is close: {jaw_7:.0f} of 276 MPa. On one finger alone it would be {one_7:.0f} N: the jaw bends for good from about {jaw_yield:.0f} N, the printed finger from about 500 N. So the torque limit in the firmware protects the hand and must be tested.
+
+## The side screws of the foot
+
+The wall has 0.2 mm of air to the robot plate. A tight screw closes it and bends the wall as long as the hand is mounted: {tight:.0f} MPa along the layers on the first day (16 allowed), and {tight_held:.0f} after the plastic has crept (10 allowed). It is far from yield, and most of the screw force goes straight into the robot plate.
+
+## What gives way first from the side
+
+The melted-in inserts behind the rails. 100 N from the side pull with {insert:.0f} N on one insert. We guess that it holds 500 N for a short time, that would be about {insert_side:.0f} N from the side. Close behind it is the lower round corner of the side window in the end wall. It is inside our limit up to about {window_ok:.0f} N and yields at about {yield_side_N:.0f} N, hand wide open.
+
+## How far a fingertip gives way
+
+{give_grip_50N_mm} mm at 50 N of grip, {give_side_50N_mm} mm at 50 N from the side, at the worst opening, 5 mm below the tip. All parts together, without play.
 
 ## What is not covered
 
@@ -1458,7 +1550,7 @@ The number to look at is the margin: allowed stress divided by the highest stres
 - Screws, inserts and glue are calculated by formula with forces from the model. The limits for inserts in plastic (250 N for hours, 500 N short) are not measured. A rail screw with 0.3 N m pulls with about 500 N on its insert. That is more than any load of the hand, and as much as we guess an insert can hold. Pull some in a test print, and tighten one until it gives way.
 - Sharp corners and edges have no true stress in such a model. The table has the value beside them, the csv file has both.
 - The thin edge of a foot strip under the screw head is not judged. It is squeezed there and may yield a little.
-- In some places the fine mesh gives 10 to 70 % more than the coarse one (column other_mesh_percent). The table uses the fine one. A still finer mesh was tried at the closed end wall and at the corner of the side window. The highest values there changed by less than 6 %.
+- Every part is calculated with two meshes, and the finer one counts. The weakest places of the two shells have models of their own, with elements of 0.7 to 1.4 mm. Where the margin is below 1.3, the finer mesh raised the stress by at most {mesh_up:.0f} % and lowered it by at most {mesh_down:.0f} %. Places with more reserve can differ more, see the column other_mesh_percent.
 - The foot strips are glued to their pockets over 0.2 mm. The model joins them stiffly over this gap.
 
 ## Pictures

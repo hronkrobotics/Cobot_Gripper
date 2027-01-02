@@ -4,17 +4,46 @@
 
 The number to look at is the margin: allowed stress divided by the highest stress more than 1 mm away from sharp edges. Above 1 is inside our limit. Accidents are compared with the yield point, where the part bends for good. All rows are in [rail.csv](rail.csv). A push such as 0/50/0 N there means: outward, toward the shell of this finger, up. Make them again with `python dev/simulation/fea/olga/rail.py`.
 
-**Nothing breaks in normal use.** Smallest margins: grip 100 N 1.8, grip 70 N for hours 1.2, 50 N from the side 1.3, 100 N on one finger alone 1.8, 100 N from the side against yield 1.3. Five places need care:
+Nothing breaks in normal use. Smallest margins: grip 100 N 1.5, grip 70 N for hours 0.9, 50 N from the side 1.3, 100 N on one finger alone 1.5, 100 N from the side against yield 1.3. The next sections show the places that need care.
 
-- **The closed stop.** With 30 rpm and 2.4 N m a jaw without fingers hits it with 280 N, because the springs push too and the rubber is only 2.0 mm thick. That gives 19 MPa along the layers (16 allowed, 40 is yield) and 9.5 across (8 allowed, 20 is yield). Up to about 235 N the wall is inside our limit, that is 1.8 N m at 30 rpm. With 1.0 N m it is 176 N and 11 MPa. The open stop gets 158 N and is fine. Full speed gives 680 N at both ends and is above yield.
-- **The end walls that hold the springs.** The springs pull with 55 N on each wall when the hand is wide open. The wall then sees 4.2 MPa across the layers and 8.2 along. For hours we allow 5 and 10. So it is inside our limit at every opening. The reserve is small, and warm plastic creeps faster: look at these walls now and then. The thick spring itself is at our limit for the wire when the hand is wide open.
-- **One finger alone.** With all that the torque limit allows (208 N) the jaw sees 151 MPa beside a screw of the rack, 130 allowed, 276 is yield. Up to about 175 N every part is inside its limit. The printed finger is exactly at its limit with 208 N. This counts for the 62 mm finger. With the 80 mm finger the jaw reaches its limit at about 160 N ([experiments](../../../experiments/rail/README.md)).
-- **The torque limit itself.** The motor can give 7 N m. On a part between both fingers nothing yields, but the jaw is close: 235 of 276 MPa. On one finger alone it would be 665 N: the jaw bends for good from about 370 N, the printed finger from about 500 N. So the limit in the firmware protects the hand and must be tested.
-- **The side screws of the foot.** The wall has 0.2 mm of air to the robot plate. A tight screw closes it and bends the wall as long as the hand is mounted: 23 MPa along the layers on the first day (16 allowed), and 16 after the plastic has crept (10 allowed). It is far from yield, and most of the screw force goes straight into the robot plate.
+## The closed stop
 
-**What gives way first from the side:** the melted-in inserts behind the rails. 100 N from the side pull with 362 N on one insert. We guess that it holds 500 N for a short time, that would be about 135 N from the side. Close behind it: the lower round corner of the side window in the end wall. It is inside our limit up to about 65 N and yields at about 165 N, hand wide open.
+With 30 rpm and 2.4 N m a jaw without fingers hits the closed stop with 280 N, because the springs push too and the rubber is only 2.0 mm thick. That gives 20 MPa along the layers (16 allowed, 40 is yield) and 9.2 across (8 allowed, 20 is yield). Up to about 225 N the wall is inside our limit, that is 1.7 N m at 30 rpm. With 1.0 N m it is 176 N and 12 MPa. The open stop gets 158 N and is fine. Full speed gives 680 N at both ends and is above yield.
 
-**How far the fingertip gives way:** 0.21 mm at 50 N of grip, 1.1 mm at 50 N from the side, at the worst opening, 5 mm below the tip. All parts together, without play.
+## The end walls that hold the springs
+
+The springs pull with 55 N on each wall when the hand is wide open. The wall then sees 5.1 MPa across the layers and 8.7 along. For hours we allow 5 and 10. It is inside this limit up to an opening of about 135 mm. Warm plastic creeps faster. So do not let the hand wait wide open, and look at these walls now and then. At the weakest place a third mesh with elements of 0.5 mm gives the same value. For a next version we tried a wall that is 0.5 mm thicker behind the springs, 5.0 instead of 4.5 mm. It gives 4.9 MPa, only 3 % less. The thick spring itself is at our limit for the wire when the hand is wide open.
+
+## Grip for hours
+
+Both fingers on a part, force of each finger. Our limits for hours are lower, because printed plastic creeps. The springs pull on the end walls all the time, so a part of the limit is used before the hand grips.
+
+| Open | Each spring pulls | The springs alone use | The firmware holds | With this grip | The grip itself may be |
+|---|---|---|---|---|---|
+| 0 mm | 22 N | 41 %, Front Shell | 62 N | 48 %, Hard Finger 80 | 130 N, Hard Finger 80 |
+| 70 mm | 39 N | 72 %, Front Shell | 78 N | 71 %, Front Shell | 130 N, Hard Finger 80 |
+| 100 mm | 46 N | 85 %, Front Shell | 80 N | 85 %, Front Shell | 130 N, Hard Finger 80 |
+| 140 mm | 55 N | 103 %, Front Shell | 80 N | 102 %, Front Shell | 130 N, Hard Finger 80 |
+
+The springs alone use 41 % of the limit in the end walls that hold them when the hand is closed, and 103 % when it is wide open. A grip adds less than 1 % there. So with a part of more than about 135 mm these walls are over our limit for hours, by up to 3 %, with any force. They stay far from the yield point of 20 MPa. The places that carry the grip itself have more room. The weakest of them is the printed finger of 80 mm, and it may hold 130 N for hours. The firmware asks for 80 N at most.
+
+## One finger alone
+
+With all that the torque limit allows (208 N) the jaw sees 151 MPa beside a screw of the rack, 130 allowed, 276 is yield. Up to about 175 N every part is inside its limit. This counts for the 62 mm finger, which uses 95 % of its own limit with 208 N. The 80 mm finger uses 100 %, and with it the jaw reaches its limit at about 160 N ([experiments](../../../experiments/rail/README.md)).
+
+The motor can give 7 N m. On a part between both fingers nothing yields, but the jaw is close: 235 of 276 MPa. On one finger alone it would be 665 N: the jaw bends for good from about 370 N, the printed finger from about 500 N. So the torque limit in the firmware protects the hand and must be tested.
+
+## The side screws of the foot
+
+The wall has 0.2 mm of air to the robot plate. A tight screw closes it and bends the wall as long as the hand is mounted: 23 MPa along the layers on the first day (16 allowed), and 16 after the plastic has crept (10 allowed). It is far from yield, and most of the screw force goes straight into the robot plate.
+
+## What gives way first from the side
+
+The melted-in inserts behind the rails. 100 N from the side pull with 362 N on one insert. We guess that it holds 500 N for a short time, that would be about 135 N from the side. Close behind it is the lower round corner of the side window in the end wall. It is inside our limit up to about 65 N and yields at about 165 N, hand wide open.
+
+## How far a fingertip gives way
+
+0.21 mm at 50 N of grip, 1.1 mm at 50 N from the side, at the worst opening, 5 mm below the tip. All parts together, without play.
 
 ## What is not covered
 
@@ -29,7 +58,7 @@ The number to look at is the margin: allowed stress divided by the highest stres
 - Screws, inserts and glue are calculated by formula with forces from the model. The limits for inserts in plastic (250 N for hours, 500 N short) are not measured. A rail screw with 0.3 N m pulls with about 500 N on its insert. That is more than any load of the hand, and as much as we guess an insert can hold. Pull some in a test print, and tighten one until it gives way.
 - Sharp corners and edges have no true stress in such a model. The table has the value beside them, the csv file has both.
 - The thin edge of a foot strip under the screw head is not judged. It is squeezed there and may yield a little.
-- In some places the fine mesh gives 10 to 70 % more than the coarse one (column other_mesh_percent). The table uses the fine one. A still finer mesh was tried at the closed end wall and at the corner of the side window. The highest values there changed by less than 6 %.
+- Every part is calculated with two meshes, and the finer one counts. The weakest places of the two shells have models of their own, with elements of 0.7 to 1.4 mm. Where the margin is below 1.3, the finer mesh raised the stress by at most 18 % and lowered it by at most 16 %. Places with more reserve can differ more, see the column other_mesh_percent.
 - The foot strips are glued to their pockets over 0.2 mm. The model joins them stiffly over this gap.
 
 ## Pictures
@@ -47,89 +76,89 @@ The five parts with the smallest margin of every load case. Margin = allowed div
 
 | Load case | Part | Stress | Calculated | Allowed | Margin |
 |---|---|---|---|---|---|
-| grip_100N | Jaw | von Mises | 70.9 MPa | 130 MPa | 1.8 |
-| grip_100N | Front Shell | across the layers | 4.15 MPa | 8 MPa | 1.9 |
-| grip_100N | Back Shell | across the layers | 4.13 MPa | 8 MPa | 1.9 |
-| grip_100N | Hard Finger 80 | along the layers | 7.67 MPa | 16 MPa | 2.1 |
-| grip_100N | Hard Finger 62 | along the layers | 7.26 MPa | 16 MPa | 2.2 |
-| grip_70N_held | Front Shell | across the layers | 4.15 MPa | 5 MPa | 1.2 |
-| grip_70N_held | Back Shell | across the layers | 4.14 MPa | 5 MPa | 1.2 |
-| grip_70N_held | Hard Finger 80 | along the layers | 5.37 MPa | 10 MPa | 1.9 |
-| grip_70N_held | Hard Finger 62 | along the layers | 5.08 MPa | 10 MPa | 2.0 |
-| grip_70N_held | Jaw | von Mises | 48.6 MPa | 130 MPa | 2.7 |
-| springs_held | Spring K44, the thick one | shear | 697 MPa | 700 MPa | 1.0 |
-| springs_held | Spring K17, the thin one | shear | 608 MPa | 700 MPa | 1.1 |
-| springs_held | Front Shell | across the layers | 4.18 MPa | 5 MPa | 1.2 |
-| springs_held | Back Shell | across the layers | 4.17 MPa | 5 MPa | 1.2 |
-| springs_held | M3 of the Motor Plate in the slots | shear | 25.7 N | 200 N | 7.8 |
-| one_finger_100N | Jaw | von Mises | 70.9 MPa | 130 MPa | 1.8 |
-| one_finger_100N | Front Shell | across the layers | 4.16 MPa | 8 MPa | 1.9 |
-| one_finger_100N | Back Shell | across the layers | 4.15 MPa | 8 MPa | 1.9 |
-| one_finger_100N | Hard Finger 80 | along the layers | 7.67 MPa | 16 MPa | 2.1 |
-| one_finger_100N | Hard Finger 62 | along the layers | 7.26 MPa | 16 MPa | 2.2 |
-| one_finger_limit | Jaw | von Mises | 151 MPa | 130 MPa | 0.9 |
-| one_finger_limit | Hard Finger 80 | along the layers | 15.9 MPa | 16 MPa | 1.0 |
-| one_finger_limit | Hard Finger 62 | along the layers | 15.1 MPa | 16 MPa | 1.1 |
-| one_finger_limit | Front Shell | across the layers | 5.96 MPa | 8 MPa | 1.3 |
-| one_finger_limit | M3 between rack and jaw | shear | 435 N | 600 N | 1.4 |
-| side_50N | Back Shell | across the layers | 5.98 MPa | 8 MPa | 1.3 |
-| side_50N | M3 inserts behind the rails | pull | 187 N | 250 N | 1.3 |
-| side_50N | Front Shell | across the layers | 5.9 MPa | 8 MPa | 1.4 |
-| side_50N | Motor Plate | von Mises | 36.7 MPa | 90 MPa | 2.5 |
-| side_50N | Jaw | von Mises | 48.3 MPa | 130 MPa | 2.7 |
-| side_100N | M3 inserts behind the rails | pull | 362 N | 500 N | 1.4 |
-| side_100N | Back Shell | across the layers | 12 MPa | 20 MPa | 1.7 |
-| side_100N | Front Shell | across the layers | 11.9 MPa | 20 MPa | 1.7 |
-| side_100N | Motor Plate | von Mises | 71.7 MPa | 193 MPa | 2.7 |
-| side_100N | Blocks MGN9C | percent of the static load | 36.2 % | 100 % | 2.8 |
-| side_50N_finger80 | M3 inserts behind the rails | pull | 228 N | 250 N | 1.1 |
-| side_50N_finger80 | Back Shell | across the layers | 7.05 MPa | 8 MPa | 1.1 |
-| side_50N_finger80 | Front Shell | across the layers | 6.96 MPa | 8 MPa | 1.1 |
-| side_50N_finger80 | Motor Plate | von Mises | 42.5 MPa | 90 MPa | 2.1 |
-| side_50N_finger80 | Blocks MGN9C | percent of the static load | 23 % | 50 % | 2.2 |
-| grip_100N_finger80 | Jaw | von Mises | 81.1 MPa | 130 MPa | 1.6 |
-| grip_100N_finger80 | Front Shell | across the layers | 4.16 MPa | 8 MPa | 1.9 |
-| grip_100N_finger80 | Back Shell | across the layers | 4.12 MPa | 8 MPa | 1.9 |
-| grip_100N_finger80 | Hard Finger 80 | along the layers | 7.67 MPa | 16 MPa | 2.1 |
-| grip_100N_finger80 | M3 between rack and jaw | shear | 282 N | 600 N | 2.1 |
-| table_100N | M3 inserts behind the rails | pull | 159 N | 250 N | 1.6 |
-| table_100N | Front Shell | across the layers | 4.31 MPa | 8 MPa | 1.9 |
-| table_100N | Back Shell | across the layers | 4.3 MPa | 8 MPa | 1.9 |
-| table_100N | Hard Finger 80 | along the layers | 6.55 MPa | 16 MPa | 2.4 |
-| table_100N | Hard Finger 62 | along the layers | 6.27 MPa | 16 MPa | 2.5 |
-| stop_slow | Front Shell | along the layers | 19.1 MPa | 16 MPa | 0.8 |
-| stop_slow | Back Shell | across the layers | 9.52 MPa | 8 MPa | 0.8 |
-| stop_slow | M3 of the Motor Plate in the slots | shear | 121 N | 200 N | 1.6 |
-| stop_slow | Glue between hub and gear | mean shear | 3 MPa | 5 MPa | 1.7 |
-| stop_slow | M2.5 in the hub | shear | 153 N | 300 N | 2.0 |
-| motor_7Nm | Front Shell | along the layers | 20.6 MPa | 40 MPa | 1.9 |
-| motor_7Nm | Back Shell | across the layers | 10.3 MPa | 20 MPa | 1.9 |
-| motor_7Nm | M3 of the Motor Plate in the slots | shear | 130 N | 400 N | 3.1 |
-| motor_7Nm | Glue between hub and gear | mean shear | 3.22 MPa | 10 MPa | 3.1 |
-| motor_7Nm | M2.5 in the hub | shear | 164 N | 600 N | 3.6 |
-| motor_7Nm_grip | Jaw | von Mises | 235 MPa | 276 MPa | 1.2 |
-| motor_7Nm_grip | Hard Finger 80 | along the layers | 25.5 MPa | 40 MPa | 1.6 |
-| motor_7Nm_grip | Hard Finger 62 | along the layers | 24.1 MPa | 40 MPa | 1.7 |
-| motor_7Nm_grip | M3 between rack and jaw | shear | 695 N | 1.2e+03 N | 1.7 |
-| motor_7Nm_grip | M3 of the Motor Plate in the slots | shear | 184 N | 400 N | 2.2 |
-| motor_7Nm_one_finger | Jaw | von Mises | 479 MPa | 276 MPa | 0.6 |
-| motor_7Nm_one_finger | Hard Finger 80 | along the layers | 51 MPa | 40 MPa | 0.8 |
-| motor_7Nm_one_finger | Hard Finger 62 | along the layers | 48.2 MPa | 40 MPa | 0.8 |
-| motor_7Nm_one_finger | M3 between rack and jaw | shear | 1.41e+03 N | 1.2e+03 N | 0.8 |
-| motor_7Nm_one_finger | Glue of a Foot Strip | shear | 11.1 MPa | 10 MPa | 0.9 |
-| stop_fast | Front Shell | across the layers | 28.9 MPa | 20 MPa | 0.7 |
-| stop_fast | Back Shell | across the layers | 28.2 MPa | 20 MPa | 0.7 |
-| stop_fast | Glue between hub and gear | mean shear | 8.51 MPa | 10 MPa | 1.2 |
-| stop_fast | M3 of the Motor Plate in the slots | shear | 306 N | 400 N | 1.3 |
-| stop_fast | M2.5 in the hub | shear | 434 N | 600 N | 1.4 |
-| deck | Deck | von Mises | 110 MPa | 90 MPa | 0.8 |
-| lip | Front Shell | across the layers | 7.81 MPa | 8 MPa | 1.0 |
-| foot_tightened | Front Shell | along the layers | 22.5 MPa | 16 MPa | 0.7 |
-| foot_tightened | Back Shell | along the layers | 22.7 MPa | 16 MPa | 0.7 |
-| foot_tightened_held | Front Shell | along the layers | 15.9 MPa | 10 MPa | 0.6 |
-| foot_tightened_held | Back Shell | along the layers | 15.9 MPa | 10 MPa | 0.6 |
-| spring_seats | Nose | across the layers | 2.06 MPa | 5 MPa | 2.4 |
-| spring_seats | Spring Plug | across the layers | 1.43 MPa | 5 MPa | 3.5 |
+| grip_100N | Front Shell | across the layers | 5.09 MPa | 8 MPa | 1.57 |
+| grip_100N | Back Shell | across the layers | 5 MPa | 8 MPa | 1.60 |
+| grip_100N | Jaw | von Mises | 70.9 MPa | 130 MPa | 1.83 |
+| grip_100N | Hard Finger 80 | along the layers | 7.67 MPa | 16 MPa | 2.09 |
+| grip_100N | Hard Finger 62 | along the layers | 7.26 MPa | 16 MPa | 2.20 |
+| grip_70N_held | Front Shell | across the layers | 5.09 MPa | 5 MPa | 0.98 |
+| grip_70N_held | Back Shell | across the layers | 5 MPa | 5 MPa | 1.00 |
+| grip_70N_held | Hard Finger 80 | along the layers | 5.37 MPa | 10 MPa | 1.86 |
+| grip_70N_held | Hard Finger 62 | along the layers | 5.08 MPa | 10 MPa | 1.97 |
+| grip_70N_held | Jaw | von Mises | 48.6 MPa | 130 MPa | 2.68 |
+| springs_held | Front Shell | across the layers | 5.11 MPa | 5 MPa | 0.98 |
+| springs_held | Back Shell | across the layers | 5.01 MPa | 5 MPa | 1.00 |
+| springs_held | Spring K44, the thick one | shear | 697 MPa | 700 MPa | 1.00 |
+| springs_held | Spring K17, the thin one | shear | 608 MPa | 700 MPa | 1.15 |
+| springs_held | M3 of the Motor Plate in the slots | shear | 25.7 N | 200 N | 7.79 |
+| one_finger_100N | Front Shell | across the layers | 5.11 MPa | 8 MPa | 1.57 |
+| one_finger_100N | Back Shell | across the layers | 5.01 MPa | 8 MPa | 1.60 |
+| one_finger_100N | Jaw | von Mises | 70.9 MPa | 130 MPa | 1.83 |
+| one_finger_100N | Hard Finger 80 | along the layers | 7.67 MPa | 16 MPa | 2.09 |
+| one_finger_100N | Hard Finger 62 | along the layers | 7.26 MPa | 16 MPa | 2.20 |
+| one_finger_limit | Jaw | von Mises | 151 MPa | 130 MPa | 0.86 |
+| one_finger_limit | Hard Finger 80 | along the layers | 15.9 MPa | 16 MPa | 1.00 |
+| one_finger_limit | Hard Finger 62 | along the layers | 15.1 MPa | 16 MPa | 1.06 |
+| one_finger_limit | Front Shell | across the layers | 5.96 MPa | 8 MPa | 1.34 |
+| one_finger_limit | M3 between rack and jaw | shear | 435 N | 600 N | 1.38 |
+| side_50N | Back Shell | across the layers | 6.08 MPa | 8 MPa | 1.32 |
+| side_50N | Front Shell | across the layers | 6.04 MPa | 8 MPa | 1.33 |
+| side_50N | M3 inserts behind the rails | pull | 187 N | 250 N | 1.34 |
+| side_50N | Motor Plate | von Mises | 36.7 MPa | 90 MPa | 2.45 |
+| side_50N | Jaw | von Mises | 48.3 MPa | 130 MPa | 2.69 |
+| side_100N | M3 inserts behind the rails | pull | 362 N | 500 N | 1.38 |
+| side_100N | Back Shell | across the layers | 12.1 MPa | 20 MPa | 1.65 |
+| side_100N | Front Shell | across the layers | 11.9 MPa | 20 MPa | 1.67 |
+| side_100N | Motor Plate | von Mises | 71.7 MPa | 193 MPa | 2.69 |
+| side_100N | Blocks MGN9C | percent of the static load | 36.2 % | 100 % | 2.76 |
+| side_50N_finger80 | M3 inserts behind the rails | pull | 228 N | 250 N | 1.10 |
+| side_50N_finger80 | Back Shell | across the layers | 7.09 MPa | 8 MPa | 1.13 |
+| side_50N_finger80 | Front Shell | across the layers | 7.04 MPa | 8 MPa | 1.14 |
+| side_50N_finger80 | Motor Plate | von Mises | 42.5 MPa | 90 MPa | 2.12 |
+| side_50N_finger80 | Blocks MGN9C | percent of the static load | 23 % | 50 % | 2.18 |
+| grip_100N_finger80 | Front Shell | across the layers | 5.08 MPa | 8 MPa | 1.57 |
+| grip_100N_finger80 | Back Shell | across the layers | 5 MPa | 8 MPa | 1.60 |
+| grip_100N_finger80 | Jaw | von Mises | 81.1 MPa | 130 MPa | 1.60 |
+| grip_100N_finger80 | Hard Finger 80 | along the layers | 7.67 MPa | 16 MPa | 2.09 |
+| grip_100N_finger80 | M3 between rack and jaw | shear | 282 N | 600 N | 2.13 |
+| table_100N | Front Shell | across the layers | 5.12 MPa | 8 MPa | 1.56 |
+| table_100N | M3 inserts behind the rails | pull | 159 N | 250 N | 1.57 |
+| table_100N | Back Shell | across the layers | 5.02 MPa | 8 MPa | 1.59 |
+| table_100N | Hard Finger 80 | along the layers | 6.55 MPa | 16 MPa | 2.44 |
+| table_100N | Hard Finger 62 | along the layers | 6.27 MPa | 16 MPa | 2.55 |
+| stop_slow | Front Shell | along the layers | 19.9 MPa | 16 MPa | 0.80 |
+| stop_slow | Back Shell | along the layers | 20.1 MPa | 16 MPa | 0.80 |
+| stop_slow | M3 of the Motor Plate in the slots | shear | 121 N | 200 N | 1.65 |
+| stop_slow | Glue between hub and gear | mean shear | 3 MPa | 5 MPa | 1.67 |
+| stop_slow | M2.5 in the hub | shear | 153 N | 300 N | 1.96 |
+| motor_7Nm | Back Shell | along the layers | 21.7 MPa | 40 MPa | 1.85 |
+| motor_7Nm | Front Shell | along the layers | 21.5 MPa | 40 MPa | 1.86 |
+| motor_7Nm | M3 of the Motor Plate in the slots | shear | 130 N | 400 N | 3.08 |
+| motor_7Nm | Glue between hub and gear | mean shear | 3.22 MPa | 10 MPa | 3.11 |
+| motor_7Nm | M2.5 in the hub | shear | 164 N | 600 N | 3.65 |
+| motor_7Nm_grip | Jaw | von Mises | 235 MPa | 276 MPa | 1.17 |
+| motor_7Nm_grip | Hard Finger 80 | along the layers | 25.5 MPa | 40 MPa | 1.57 |
+| motor_7Nm_grip | Hard Finger 62 | along the layers | 24.1 MPa | 40 MPa | 1.66 |
+| motor_7Nm_grip | M3 between rack and jaw | shear | 695 N | 1.2e+03 N | 1.73 |
+| motor_7Nm_grip | M3 of the Motor Plate in the slots | shear | 184 N | 400 N | 2.18 |
+| motor_7Nm_one_finger | Jaw | von Mises | 479 MPa | 276 MPa | 0.58 |
+| motor_7Nm_one_finger | Hard Finger 80 | along the layers | 51 MPa | 40 MPa | 0.78 |
+| motor_7Nm_one_finger | Hard Finger 62 | along the layers | 48.2 MPa | 40 MPa | 0.83 |
+| motor_7Nm_one_finger | M3 between rack and jaw | shear | 1.41e+03 N | 1.2e+03 N | 0.85 |
+| motor_7Nm_one_finger | Glue of a Foot Strip | shear | 11.1 MPa | 10 MPa | 0.90 |
+| stop_fast | Front Shell | across the layers | 27.8 MPa | 20 MPa | 0.72 |
+| stop_fast | Back Shell | across the layers | 27.4 MPa | 20 MPa | 0.73 |
+| stop_fast | Glue between hub and gear | mean shear | 8.51 MPa | 10 MPa | 1.18 |
+| stop_fast | M3 of the Motor Plate in the slots | shear | 306 N | 400 N | 1.31 |
+| stop_fast | M2.5 in the hub | shear | 434 N | 600 N | 1.38 |
+| deck | Deck | von Mises | 110 MPa | 90 MPa | 0.82 |
+| lip | Front Shell | across the layers | 7.81 MPa | 8 MPa | 1.02 |
+| foot_tightened | Front Shell | along the layers | 22.5 MPa | 16 MPa | 0.71 |
+| foot_tightened | Back Shell | along the layers | 22.7 MPa | 16 MPa | 0.71 |
+| foot_tightened_held | Front Shell | along the layers | 15.9 MPa | 10 MPa | 0.63 |
+| foot_tightened_held | Back Shell | along the layers | 15.9 MPa | 10 MPa | 0.63 |
+| spring_seats | Nose | across the layers | 2.06 MPa | 5 MPa | 2.42 |
+| spring_seats | Spring Plug | across the layers | 1.43 MPa | 5 MPa | 3.50 |
 
 Accident cases (side_100N, motor_7Nm, motor_7Nm_grip, motor_7Nm_one_finger, stop_fast) are compared with yield, all others with our own limits. Screws, inserts and glue get twice our normal limit there.
 

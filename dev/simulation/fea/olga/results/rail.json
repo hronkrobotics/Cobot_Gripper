@@ -3,6 +3,66 @@
   {
    "case": "grip_100N",
    "load": "grip 100 N at both fingertips",
+   "part": "Front Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 100/0/0, left 100/0/0 N",
+   "model": "body_stop",
+   "stress_MPa": 5.09,
+   "at": [
+    -79.6,
+    14.6,
+    96.9
+   ],
+   "edge_MPa": 13.82,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.57,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.93,
+   "other_mesh_percent": 17.0,
+   "fingertip_moves_mm": 0.42,
+   "unknowns": 206545
+  },
+  {
+   "case": "grip_100N",
+   "load": "grip 100 N at both fingertips",
+   "part": "Back Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 100/0/0, left 100/0/0 N",
+   "model": "body_stop",
+   "stress_MPa": 5.0,
+   "at": [
+    79.6,
+    -14.6,
+    96.9
+   ],
+   "edge_MPa": 13.98,
+   "edge_at": [
+    73.3,
+    -17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.6,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 4.0,
+   "other_mesh_percent": 15.9,
+   "fingertip_moves_mm": 0.42,
+   "unknowns": 206545
+  },
+  {
+   "case": "grip_100N",
+   "load": "grip 100 N at both fingertips",
    "part": "Jaw",
    "kind_of_stress": "von Mises",
    "limits": "short",
@@ -33,62 +93,32 @@
   {
    "case": "grip_100N",
    "load": "grip 100 N at both fingertips",
-   "part": "Front Shell",
-   "kind_of_stress": "across the layers",
+   "part": "Back Shell",
+   "kind_of_stress": "along the layers",
    "limits": "short",
    "opening_mm": 140.0,
    "push": "right 100/0/0, left 100/0/0 N",
    "model": "body_end",
-   "stress_MPa": 4.15,
+   "stress_MPa": 8.54,
    "at": [
-    -77.3,
-    11.0,
-    97.9
+    77.9,
+    -14.6,
+    101.5
    ],
-   "edge_MPa": 7.81,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 8.0,
-   "margin": 1.93,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.82,
-   "other_mesh_percent": -0.1,
-   "fingertip_moves_mm": 0.42,
-   "unknowns": 226310
-  },
-  {
-   "case": "grip_100N",
-   "load": "grip 100 N at both fingertips",
-   "part": "Back Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 100/0/0, left 100/0/0 N",
-   "model": "body_stop",
-   "stress_MPa": 4.13,
-   "at": [
-    79.9,
-    -13.5,
-    95.7
-   ],
-   "edge_MPa": 7.84,
+   "edge_MPa": 15.83,
    "edge_at": [
     73.3,
     -17.7,
     101.6
    ],
    "edge_word": "below the limit",
-   "allowed_MPa": 8.0,
-   "margin": 1.94,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.85,
-   "other_mesh_percent": 31.8,
+   "allowed_MPa": 16.0,
+   "margin": 1.87,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.68,
+   "other_mesh_percent": 2.8,
    "fingertip_moves_mm": 0.42,
-   "unknowns": 225707
+   "unknowns": 218455
   },
   {
    "case": "grip_100N",
@@ -99,13 +129,13 @@
    "opening_mm": 140.0,
    "push": "right 100/0/0, left 100/0/0 N",
    "model": "body_end",
-   "stress_MPa": 8.15,
+   "stress_MPa": 8.48,
    "at": [
-    -77.4,
+    -77.9,
     14.6,
-    102.2
+    101.5
    ],
-   "edge_MPa": 9.84,
+   "edge_MPa": 15.86,
    "edge_at": [
     -73.3,
     17.7,
@@ -113,42 +143,12 @@
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 16.0,
-   "margin": 1.96,
+   "margin": 1.89,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.91,
-   "other_mesh_percent": 10.6,
+   "margin_to_yield": 4.72,
+   "other_mesh_percent": 2.4,
    "fingertip_moves_mm": 0.42,
-   "unknowns": 226310
-  },
-  {
-   "case": "grip_100N",
-   "load": "grip 100 N at both fingertips",
-   "part": "Back Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 100/0/0, left 100/0/0 N",
-   "model": "body_end",
-   "stress_MPa": 8.08,
-   "at": [
-    77.4,
-    -14.6,
-    102.2
-   ],
-   "edge_MPa": 9.72,
-   "edge_at": [
-    78.0,
-    -14.6,
-    99.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 16.0,
-   "margin": 1.98,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 4.95,
-   "other_mesh_percent": 8.4,
-   "fingertip_moves_mm": 0.42,
-   "unknowns": 226310
+   "unknowns": 218455
   },
   {
    "case": "grip_100N",
@@ -361,6 +361,36 @@
   {
    "case": "grip_100N",
    "load": "grip 100 N at both fingertips",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 100/0/0, left 100/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 17.85,
+   "at": [
+    40.0,
+    17.2,
+    6.8
+   ],
+   "edge_MPa": 22.63,
+   "edge_at": [
+    40.0,
+    16.9,
+    6.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 5.04,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 10.81,
+   "other_mesh_percent": 5.8,
+   "fingertip_moves_mm": 0.42,
+   "unknowns": 209118
+  },
+  {
+   "case": "grip_100N",
+   "load": "grip 100 N at both fingertips",
    "part": "Long screws and plastic round them",
    "kind_of_stress": "shear, N",
    "limits": "short",
@@ -401,36 +431,6 @@
    "other_mesh_percent": null,
    "fingertip_moves_mm": 0.42,
    "unknowns": null
-  },
-  {
-   "case": "grip_100N",
-   "load": "grip 100 N at both fingertips",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 100/0/0, left 100/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 16.06,
-   "at": [
-    40.0,
-    16.3,
-    7.9
-   ],
-   "edge_MPa": 17.79,
-   "edge_at": [
-    40.0,
-    15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 5.6,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 12.02,
-   "other_mesh_percent": -7.5,
-   "fingertip_moves_mm": 0.42,
-   "unknowns": 229092
   },
   {
    "case": "grip_100N",
@@ -647,10 +647,10 @@
     -23.7,
     99.9
    ],
-   "edge_MPa": 22.7,
+   "edge_MPa": 29.74,
    "edge_at": [
-    -10.7,
-    30.2,
+    74.7,
+    -29.9,
     90.9
    ],
    "edge_word": "below the limit",
@@ -871,13 +871,13 @@
    "opening_mm": 140.0,
    "push": "right 70/0/0, left 70/0/0 N",
    "model": "body_stop",
-   "stress_MPa": 4.15,
+   "stress_MPa": 5.09,
    "at": [
-    -79.9,
-    13.5,
-    95.7
+    -79.6,
+    14.6,
+    96.9
    ],
-   "edge_MPa": 7.96,
+   "edge_MPa": 14.03,
    "edge_at": [
     -73.3,
     17.7,
@@ -885,12 +885,12 @@
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 5.0,
-   "margin": 1.21,
+   "margin": 0.98,
    "yield_MPa": 20.0,
-   "margin_to_yield": 4.82,
-   "other_mesh_percent": 33.4,
+   "margin_to_yield": 3.93,
+   "other_mesh_percent": 16.8,
    "fingertip_moves_mm": 0.29,
-   "unknowns": 225707
+   "unknowns": 206545
   },
   {
    "case": "grip_70N_held",
@@ -901,13 +901,13 @@
    "opening_mm": 140.0,
    "push": "right 70/0/0, left 70/0/0 N",
    "model": "body_stop",
-   "stress_MPa": 4.14,
+   "stress_MPa": 5.0,
    "at": [
-    79.9,
-    -13.5,
-    95.7
+    79.6,
+    -14.6,
+    96.9
    ],
-   "edge_MPa": 7.97,
+   "edge_MPa": 14.17,
    "edge_at": [
     73.3,
     -17.7,
@@ -915,42 +915,12 @@
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 5.0,
-   "margin": 1.21,
+   "margin": 1.0,
    "yield_MPa": 20.0,
-   "margin_to_yield": 4.83,
-   "other_mesh_percent": 31.8,
+   "margin_to_yield": 4.0,
+   "other_mesh_percent": 15.6,
    "fingertip_moves_mm": 0.29,
-   "unknowns": 225707
-  },
-  {
-   "case": "grip_70N_held",
-   "load": "grip 70 N at both fingertips for hours",
-   "part": "Front Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "held",
-   "opening_mm": 140.0,
-   "push": "right 70/0/0, left 70/0/0 N",
-   "model": "body_end",
-   "stress_MPa": 8.18,
-   "at": [
-    -77.4,
-    14.6,
-    102.2
-   ],
-   "edge_MPa": 9.71,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 10.0,
-   "margin": 1.22,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 4.89,
-   "other_mesh_percent": 10.5,
-   "fingertip_moves_mm": 0.29,
-   "unknowns": 226310
+   "unknowns": 206545
   },
   {
    "case": "grip_70N_held",
@@ -961,26 +931,56 @@
    "opening_mm": 140.0,
    "push": "right 70/0/0, left 70/0/0 N",
    "model": "body_end",
-   "stress_MPa": 8.1,
+   "stress_MPa": 8.59,
    "at": [
-    77.4,
+    77.9,
     -14.6,
-    102.2
+    101.5
    ],
-   "edge_MPa": 9.81,
+   "edge_MPa": 15.68,
    "edge_at": [
-    78.0,
-    -14.6,
-    99.6
+    73.3,
+    -17.7,
+    101.6
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 10.0,
-   "margin": 1.23,
+   "margin": 1.16,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.94,
-   "other_mesh_percent": 8.3,
+   "margin_to_yield": 4.66,
+   "other_mesh_percent": 2.7,
    "fingertip_moves_mm": 0.29,
-   "unknowns": 226310
+   "unknowns": 218455
+  },
+  {
+   "case": "grip_70N_held",
+   "load": "grip 70 N at both fingertips for hours",
+   "part": "Front Shell",
+   "kind_of_stress": "along the layers",
+   "limits": "held",
+   "opening_mm": 140.0,
+   "push": "right 70/0/0, left 70/0/0 N",
+   "model": "body_end",
+   "stress_MPa": 8.53,
+   "at": [
+    -78.3,
+    14.6,
+    100.6
+   ],
+   "edge_MPa": 15.71,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 10.0,
+   "margin": 1.17,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.69,
+   "other_mesh_percent": 2.4,
+   "fingertip_moves_mm": 0.29,
+   "unknowns": 218455
   },
   {
    "case": "grip_70N_held",
@@ -1251,26 +1251,26 @@
    "opening_mm": 140.0,
    "push": "right 70/0/0, left 70/0/0 N",
    "model": "body_foot",
-   "stress_MPa": 11.86,
+   "stress_MPa": 13.15,
    "at": [
     40.0,
-    16.3,
-    7.9
+    17.2,
+    6.8
    ],
-   "edge_MPa": 13.16,
+   "edge_MPa": 16.68,
    "edge_at": [
     40.0,
-    15.3,
-    8.0
+    16.9,
+    6.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 90.0,
-   "margin": 7.59,
+   "margin": 6.84,
    "yield_MPa": 193.0,
-   "margin_to_yield": 16.27,
-   "other_mesh_percent": -7.0,
+   "margin_to_yield": 14.67,
+   "other_mesh_percent": 5.6,
    "fingertip_moves_mm": 0.29,
-   "unknowns": 229092
+   "unknowns": 209118
   },
   {
    "case": "grip_70N_held",
@@ -1487,11 +1487,11 @@
     -23.7,
     99.9
    ],
-   "edge_MPa": 15.39,
+   "edge_MPa": 24.27,
    "edge_at": [
-    -10.7,
+    -75.0,
     30.2,
-    90.9
+    99.9
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 300.0,
@@ -1727,6 +1727,66 @@
   {
    "case": "springs_held",
    "load": "only the springs, all the time",
+   "part": "Front Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "held",
+   "opening_mm": 140.0,
+   "push": "springs only",
+   "model": "body_stop",
+   "stress_MPa": 5.11,
+   "at": [
+    -79.6,
+    14.6,
+    96.9
+   ],
+   "edge_MPa": 14.52,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 5.0,
+   "margin": 0.98,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.91,
+   "other_mesh_percent": 16.3,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
+  },
+  {
+   "case": "springs_held",
+   "load": "only the springs, all the time",
+   "part": "Back Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "held",
+   "opening_mm": 140.0,
+   "push": "springs only",
+   "model": "body_stop",
+   "stress_MPa": 5.01,
+   "at": [
+    79.6,
+    -14.6,
+    96.9
+   ],
+   "edge_MPa": 14.57,
+   "edge_at": [
+    73.3,
+    -17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 5.0,
+   "margin": 1.0,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.99,
+   "other_mesh_percent": 15.1,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
+  },
+  {
+   "case": "springs_held",
+   "load": "only the springs, all the time",
    "part": "Spring K44, the thick one",
    "kind_of_stress": "shear",
    "limits": "held",
@@ -1749,6 +1809,66 @@
   {
    "case": "springs_held",
    "load": "only the springs, all the time",
+   "part": "Front Shell",
+   "kind_of_stress": "along the layers",
+   "limits": "held",
+   "opening_mm": 140.0,
+   "push": "springs only",
+   "model": "body_end",
+   "stress_MPa": 8.7,
+   "at": [
+    -78.3,
+    14.6,
+    100.6
+   ],
+   "edge_MPa": 15.37,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 10.0,
+   "margin": 1.15,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.6,
+   "other_mesh_percent": 2.5,
+   "fingertip_moves_mm": null,
+   "unknowns": 218455
+  },
+  {
+   "case": "springs_held",
+   "load": "only the springs, all the time",
+   "part": "Back Shell",
+   "kind_of_stress": "along the layers",
+   "limits": "held",
+   "opening_mm": 140.0,
+   "push": "springs only",
+   "model": "body_end",
+   "stress_MPa": 8.68,
+   "at": [
+    77.9,
+    -14.6,
+    101.5
+   ],
+   "edge_MPa": 15.37,
+   "edge_at": [
+    73.3,
+    -17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 10.0,
+   "margin": 1.15,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.61,
+   "other_mesh_percent": 2.3,
+   "fingertip_moves_mm": null,
+   "unknowns": 218455
+  },
+  {
+   "case": "springs_held",
+   "load": "only the springs, all the time",
    "part": "Spring K17, the thin one",
    "kind_of_stress": "shear",
    "limits": "held",
@@ -1767,126 +1887,6 @@
    "other_mesh_percent": null,
    "fingertip_moves_mm": null,
    "unknowns": null
-  },
-  {
-   "case": "springs_held",
-   "load": "only the springs, all the time",
-   "part": "Front Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "held",
-   "opening_mm": 140.0,
-   "push": "springs only",
-   "model": "body_stop",
-   "stress_MPa": 4.18,
-   "at": [
-    -79.9,
-    13.5,
-    95.7
-   ],
-   "edge_MPa": 8.31,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 5.0,
-   "margin": 1.2,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.78,
-   "other_mesh_percent": 33.5,
-   "fingertip_moves_mm": null,
-   "unknowns": 225707
-  },
-  {
-   "case": "springs_held",
-   "load": "only the springs, all the time",
-   "part": "Back Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "held",
-   "opening_mm": 140.0,
-   "push": "springs only",
-   "model": "body_stop",
-   "stress_MPa": 4.17,
-   "at": [
-    79.9,
-    -13.5,
-    95.7
-   ],
-   "edge_MPa": 8.26,
-   "edge_at": [
-    73.3,
-    -17.7,
-    101.6
-   ],
-   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 5.0,
-   "margin": 1.2,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.8,
-   "other_mesh_percent": 31.8,
-   "fingertip_moves_mm": null,
-   "unknowns": 225707
-  },
-  {
-   "case": "springs_held",
-   "load": "only the springs, all the time",
-   "part": "Front Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "held",
-   "opening_mm": 140.0,
-   "push": "springs only",
-   "model": "body_end",
-   "stress_MPa": 8.25,
-   "at": [
-    -77.4,
-    14.6,
-    102.2
-   ],
-   "edge_MPa": 9.85,
-   "edge_at": [
-    -78.0,
-    14.6,
-    99.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 10.0,
-   "margin": 1.21,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 4.85,
-   "other_mesh_percent": 10.3,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "springs_held",
-   "load": "only the springs, all the time",
-   "part": "Back Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "held",
-   "opening_mm": 140.0,
-   "push": "springs only",
-   "model": "body_end",
-   "stress_MPa": 8.14,
-   "at": [
-    77.4,
-    -14.6,
-    102.2
-   ],
-   "edge_MPa": 10.02,
-   "edge_at": [
-    78.0,
-    -14.6,
-    99.6
-   ],
-   "edge_word": "real, about the same as beside it",
-   "allowed_MPa": 10.0,
-   "margin": 1.23,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 4.91,
-   "other_mesh_percent": 8.0,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
   },
   {
    "case": "springs_held",
@@ -2275,6 +2275,36 @@
   {
    "case": "springs_held",
    "load": "only the springs, all the time",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "held",
+   "opening_mm": 140.0,
+   "push": "springs only",
+   "model": "body_foot",
+   "stress_MPa": 2.04,
+   "at": [
+    40.0,
+    -16.1,
+    8.7
+   ],
+   "edge_MPa": 2.31,
+   "edge_at": [
+    40.0,
+    -15.6,
+    7.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 44.14,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 94.65,
+   "other_mesh_percent": 8.3,
+   "fingertip_moves_mm": null,
+   "unknowns": 209118
+  },
+  {
+   "case": "springs_held",
+   "load": "only the springs, all the time",
    "part": "Rails",
    "kind_of_stress": "von Mises",
    "limits": "held",
@@ -2287,7 +2317,7 @@
     -23.7,
     99.9
    ],
-   "edge_MPa": 10.69,
+   "edge_MPa": 19.57,
    "edge_at": [
     -75.0,
     30.2,
@@ -2301,36 +2331,6 @@
    "other_mesh_percent": 5.9,
    "fingertip_moves_mm": null,
    "unknowns": 275228
-  },
-  {
-   "case": "springs_held",
-   "load": "only the springs, all the time",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "held",
-   "opening_mm": 140.0,
-   "push": "springs only",
-   "model": "body_foot",
-   "stress_MPa": 1.8,
-   "at": [
-    40.0,
-    -16.3,
-    7.9
-   ],
-   "edge_MPa": 2.06,
-   "edge_at": [
-    40.0,
-    -15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 49.88,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 106.97,
-   "other_mesh_percent": 11.1,
-   "fingertip_moves_mm": null,
-   "unknowns": 229092
   },
   {
    "case": "springs_held",
@@ -2425,6 +2425,66 @@
   {
    "case": "one_finger_100N",
    "load": "100 N at the tip of one finger, the other one touches nothing",
+   "part": "Front Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/0/0, left 100/0/0 N",
+   "model": "body_stop",
+   "stress_MPa": 5.11,
+   "at": [
+    -79.6,
+    14.6,
+    96.9
+   ],
+   "edge_MPa": 14.34,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.57,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.92,
+   "other_mesh_percent": 16.8,
+   "fingertip_moves_mm": 0.52,
+   "unknowns": 206545
+  },
+  {
+   "case": "one_finger_100N",
+   "load": "100 N at the tip of one finger, the other one touches nothing",
+   "part": "Back Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/0/0, left 100/0/0 N",
+   "model": "body_stop",
+   "stress_MPa": 5.01,
+   "at": [
+    79.6,
+    -14.6,
+    96.9
+   ],
+   "edge_MPa": 14.38,
+   "edge_at": [
+    73.3,
+    -17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.6,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.99,
+   "other_mesh_percent": 15.5,
+   "fingertip_moves_mm": 0.52,
+   "unknowns": 206545
+  },
+  {
+   "case": "one_finger_100N",
+   "load": "100 N at the tip of one finger, the other one touches nothing",
    "part": "Jaw",
    "kind_of_stress": "von Mises",
    "limits": "short",
@@ -2456,91 +2516,31 @@
    "case": "one_finger_100N",
    "load": "100 N at the tip of one finger, the other one touches nothing",
    "part": "Front Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/0/0, left 100/0/0 N",
-   "model": "body_stop",
-   "stress_MPa": 4.16,
-   "at": [
-    -79.9,
-    13.5,
-    95.7
-   ],
-   "edge_MPa": 8.18,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.92,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.81,
-   "other_mesh_percent": 33.5,
-   "fingertip_moves_mm": 0.52,
-   "unknowns": 225707
-  },
-  {
-   "case": "one_finger_100N",
-   "load": "100 N at the tip of one finger, the other one touches nothing",
-   "part": "Back Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/0/0, left 100/0/0 N",
-   "model": "body_stop",
-   "stress_MPa": 4.15,
-   "at": [
-    79.9,
-    -13.5,
-    95.7
-   ],
-   "edge_MPa": 8.12,
-   "edge_at": [
-    73.3,
-    -17.7,
-    101.6
-   ],
-   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.93,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.82,
-   "other_mesh_percent": 31.8,
-   "fingertip_moves_mm": 0.52,
-   "unknowns": 225707
-  },
-  {
-   "case": "one_finger_100N",
-   "load": "100 N at the tip of one finger, the other one touches nothing",
-   "part": "Front Shell",
    "kind_of_stress": "along the layers",
    "limits": "short",
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 100/0/0 N",
    "model": "body_end",
-   "stress_MPa": 8.25,
+   "stress_MPa": 8.64,
    "at": [
-    -77.4,
+    -78.3,
     14.6,
-    102.2
+    100.6
    ],
-   "edge_MPa": 9.75,
+   "edge_MPa": 15.65,
    "edge_at": [
-    -78.0,
-    14.6,
-    99.6
+    -73.3,
+    17.7,
+    101.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 16.0,
-   "margin": 1.94,
+   "margin": 1.85,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.85,
-   "other_mesh_percent": 10.5,
+   "margin_to_yield": 4.63,
+   "other_mesh_percent": 2.4,
    "fingertip_moves_mm": 0.52,
-   "unknowns": 226310
+   "unknowns": 218455
   },
   {
    "case": "one_finger_100N",
@@ -2551,26 +2551,26 @@
    "opening_mm": 140.0,
    "push": "right 100/0/0, left 0/0/0 N",
    "model": "body_end",
-   "stress_MPa": 8.12,
+   "stress_MPa": 8.63,
    "at": [
-    77.4,
+    77.9,
     -14.6,
-    102.2
+    101.5
    ],
-   "edge_MPa": 9.91,
+   "edge_MPa": 15.7,
    "edge_at": [
-    78.0,
-    -14.6,
-    99.6
+    73.3,
+    -17.7,
+    101.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 16.0,
-   "margin": 1.97,
+   "margin": 1.85,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.93,
-   "other_mesh_percent": 8.1,
+   "margin_to_yield": 4.64,
+   "other_mesh_percent": 2.5,
    "fingertip_moves_mm": 0.52,
-   "unknowns": 226310
+   "unknowns": 218455
   },
   {
    "case": "one_finger_100N",
@@ -2739,6 +2739,36 @@
   {
    "case": "one_finger_100N",
    "load": "100 N at the tip of one finger, the other one touches nothing",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/0/0, left 100/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 30.6,
+   "at": [
+    40.0,
+    17.2,
+    6.8
+   ],
+   "edge_MPa": 38.68,
+   "edge_at": [
+    40.0,
+    16.9,
+    6.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 2.94,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 6.31,
+   "other_mesh_percent": 4.9,
+   "fingertip_moves_mm": 0.52,
+   "unknowns": 209118
+  },
+  {
+   "case": "one_finger_100N",
+   "load": "100 N at the tip of one finger, the other one touches nothing",
    "part": "M3 of the Motor Plate in the slots",
    "kind_of_stress": "shear, N",
    "limits": "short",
@@ -2757,36 +2787,6 @@
    "other_mesh_percent": null,
    "fingertip_moves_mm": 0.52,
    "unknowns": null
-  },
-  {
-   "case": "one_finger_100N",
-   "load": "100 N at the tip of one finger, the other one touches nothing",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/0/0, left 100/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 25.05,
-   "at": [
-    40.0,
-    17.4,
-    5.9
-   ],
-   "edge_MPa": 27.56,
-   "edge_at": [
-    40.0,
-    16.4,
-    5.7
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 3.59,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 7.71,
-   "other_mesh_percent": -26.7,
-   "fingertip_moves_mm": 0.52,
-   "unknowns": 229092
   },
   {
    "case": "one_finger_100N",
@@ -3105,10 +3105,10 @@
     -23.7,
     99.9
    ],
-   "edge_MPa": 23.45,
+   "edge_MPa": 27.75,
    "edge_at": [
-    10.7,
-    -30.2,
+    74.7,
+    -29.9,
     90.9
    ],
    "edge_word": "below the limit",
@@ -3449,7 +3449,7 @@
     24.3,
     7.0
    ],
-   "edge_MPa": 8.02,
+   "edge_MPa": 14.12,
    "edge_at": [
     -73.3,
     17.7,
@@ -3511,6 +3511,36 @@
   {
    "case": "one_finger_limit",
    "load": "one finger alone gets all that the torque limit of the firmware and both springs give, about 208 N",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/0/0, left 207.8/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 61.57,
+   "at": [
+    40.0,
+    17.2,
+    6.8
+   ],
+   "edge_MPa": 77.92,
+   "edge_at": [
+    40.0,
+    16.9,
+    6.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 1.46,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 3.13,
+   "other_mesh_percent": 4.2,
+   "fingertip_moves_mm": null,
+   "unknowns": 209118
+  },
+  {
+   "case": "one_finger_limit",
+   "load": "one finger alone gets all that the torque limit of the firmware and both springs give, about 208 N",
    "part": "Front Shell",
    "kind_of_stress": "along the layers",
    "limits": "short",
@@ -3523,11 +3553,11 @@
     31.7,
     11.4
    ],
-   "edge_MPa": 10.11,
+   "edge_MPa": 15.98,
    "edge_at": [
-    -11.6,
-    24.2,
-    73.5
+    -73.3,
+    17.7,
+    101.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 16.0,
@@ -3546,27 +3576,27 @@
    "limits": "short",
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 207.8/0/0 N",
-   "model": "body",
-   "stress_MPa": 5.0,
+   "model": "body_stop",
+   "stress_MPa": 5.01,
    "at": [
-    37.8,
-    -23.4,
-    74.1
+    79.6,
+    -14.6,
+    96.9
    ],
-   "edge_MPa": 7.98,
+   "edge_MPa": 14.18,
    "edge_at": [
     73.3,
     -17.7,
     101.6
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 8.0,
    "margin": 1.6,
    "yield_MPa": 20.0,
-   "margin_to_yield": 4.0,
-   "other_mesh_percent": 6.0,
+   "margin_to_yield": 3.99,
+   "other_mesh_percent": 16.0,
    "fingertip_moves_mm": null,
-   "unknowns": 275228
+   "unknowns": 206545
   },
   {
    "case": "one_finger_limit",
@@ -3593,36 +3623,6 @@
   {
    "case": "one_finger_limit",
    "load": "one finger alone gets all that the torque limit of the firmware and both springs give, about 208 N",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 0.0,
-   "push": "right 0/0/0, left 207.5/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 51.29,
-   "at": [
-    40.0,
-    17.1,
-    3.7
-   ],
-   "edge_MPa": 56.23,
-   "edge_at": [
-    40.0,
-    16.4,
-    5.7
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 1.75,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 3.76,
-   "other_mesh_percent": -24.9,
-   "fingertip_moves_mm": null,
-   "unknowns": 229092
-  },
-  {
-   "case": "one_finger_limit",
-   "load": "one finger alone gets all that the torque limit of the firmware and both springs give, about 208 N",
    "part": "Back Shell",
    "kind_of_stress": "along the layers",
    "limits": "short",
@@ -3635,13 +3635,13 @@
     -31.7,
     11.4
    ],
-   "edge_MPa": 9.83,
+   "edge_MPa": 16.09,
    "edge_at": [
     73.3,
     -17.7,
     101.6
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
    "margin": 1.81,
    "yield_MPa": 40.0,
@@ -3945,10 +3945,10 @@
     -23.7,
     99.9
    ],
-   "edge_MPa": 50.16,
+   "edge_MPa": 51.99,
    "edge_at": [
-    10.7,
-    -30.2,
+    74.7,
+    -29.9,
     90.9
    ],
    "edge_word": "below the limit",
@@ -4155,26 +4155,56 @@
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 0/50/0 N",
    "model": "body_window",
-   "stress_MPa": 5.98,
+   "stress_MPa": 6.08,
    "at": [
-    -75.5,
-    -23.1,
-    83.3
+    -77.8,
+    -22.9,
+    83.1
    ],
-   "edge_MPa": 9.35,
+   "edge_MPa": 22.93,
    "edge_at": [
-    73.3,
-    -17.7,
-    101.6
+    75.0,
+    -30.2,
+    99.9
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 8.0,
-   "margin": 1.34,
+   "margin": 1.32,
    "yield_MPa": 20.0,
-   "margin_to_yield": 3.34,
-   "other_mesh_percent": 7.8,
+   "margin_to_yield": 3.29,
+   "other_mesh_percent": 2.1,
    "fingertip_moves_mm": 1.1,
-   "unknowns": 227006
+   "unknowns": 220072
+  },
+  {
+   "case": "side_50N",
+   "load": "50 N at one fingertip across the grip: front, rear, up, down",
+   "part": "Front Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/50/0, left 0/0/0 N",
+   "model": "body_window",
+   "stress_MPa": 6.04,
+   "at": [
+    77.8,
+    22.9,
+    83.1
+   ],
+   "edge_MPa": 17.87,
+   "edge_at": [
+    -75.0,
+    30.2,
+    99.9
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.33,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.31,
+   "other_mesh_percent": 2.4,
+   "fingertip_moves_mm": 1.1,
+   "unknowns": 220072
   },
   {
    "case": "side_50N",
@@ -4201,62 +4231,32 @@
   {
    "case": "side_50N",
    "load": "50 N at one fingertip across the grip: front, rear, up, down",
-   "part": "Front Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/50/0, left 0/0/0 N",
-   "model": "body_window",
-   "stress_MPa": 5.9,
-   "at": [
-    75.5,
-    23.1,
-    83.3
-   ],
-   "edge_MPa": 9.4,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.36,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 3.39,
-   "other_mesh_percent": 5.1,
-   "fingertip_moves_mm": 1.1,
-   "unknowns": 227006
-  },
-  {
-   "case": "side_50N",
-   "load": "50 N at one fingertip across the grip: front, rear, up, down",
    "part": "Back Shell",
    "kind_of_stress": "along the layers",
    "limits": "short",
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 0/50/0 N",
    "model": "body_seat",
-   "stress_MPa": 10.51,
+   "stress_MPa": 9.77,
    "at": [
     -49.2,
     -24.0,
     74.7
    ],
-   "edge_MPa": 11.9,
+   "edge_MPa": 20.09,
    "edge_at": [
-    76.0,
-    -14.6,
-    97.9
+    75.0,
+    -30.2,
+    99.9
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 1.52,
+   "margin": 1.64,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.81,
-   "other_mesh_percent": -10.1,
+   "margin_to_yield": 4.09,
+   "other_mesh_percent": -10.5,
    "fingertip_moves_mm": 1.1,
-   "unknowns": 234170
+   "unknowns": 213376
   },
   {
    "case": "side_50N",
@@ -4267,26 +4267,26 @@
    "opening_mm": 140.0,
    "push": "right 0/50/0, left 0/0/0 N",
    "model": "body_seat",
-   "stress_MPa": 9.19,
+   "stress_MPa": 9.63,
    "at": [
     49.2,
     24.0,
     74.7
    ],
-   "edge_MPa": 12.35,
+   "edge_MPa": 17.78,
    "edge_at": [
-    -76.0,
-    14.6,
-    97.9
+    -73.3,
+    17.7,
+    101.6
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 1.74,
+   "margin": 1.66,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.35,
-   "other_mesh_percent": -20.6,
+   "margin_to_yield": 4.15,
+   "other_mesh_percent": -10.6,
    "fingertip_moves_mm": 1.1,
-   "unknowns": 234170
+   "unknowns": 213376
   },
   {
    "case": "side_50N",
@@ -4477,6 +4477,36 @@
   {
    "case": "side_50N",
    "load": "50 N at one fingertip across the grip: front, rear, up, down",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/50/0, left 0/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 26.25,
+   "at": [
+    40.0,
+    -16.1,
+    8.7
+   ],
+   "edge_MPa": 29.71,
+   "edge_at": [
+    40.0,
+    -15.6,
+    7.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 3.43,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 7.35,
+   "other_mesh_percent": 4.1,
+   "fingertip_moves_mm": 1.1,
+   "unknowns": 209118
+  },
+  {
+   "case": "side_50N",
+   "load": "50 N at one fingertip across the grip: front, rear, up, down",
    "part": "Dowels between the shells",
    "kind_of_stress": "pressure on the hole",
    "limits": "short",
@@ -4517,36 +4547,6 @@
    "other_mesh_percent": null,
    "fingertip_moves_mm": 1.1,
    "unknowns": null
-  },
-  {
-   "case": "side_50N",
-   "load": "50 N at one fingertip across the grip: front, rear, up, down",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/50/0, left 0/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 23.04,
-   "at": [
-    40.0,
-    -16.3,
-    7.9
-   ],
-   "edge_MPa": 28.51,
-   "edge_at": [
-    40.0,
-    -15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 3.91,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 8.38,
-   "other_mesh_percent": 8.8,
-   "fingertip_moves_mm": 1.1,
-   "unknowns": 229092
   },
   {
    "case": "side_50N",
@@ -4807,10 +4807,10 @@
     -23.7,
     95.4
    ],
-   "edge_MPa": 41.69,
+   "edge_MPa": 58.04,
    "edge_at": [
-    75.0,
-    -30.2,
+    -75.0,
+    30.2,
     99.9
    ],
    "edge_word": "below the limit",
@@ -5039,26 +5039,26 @@
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 0/100/0 N",
    "model": "body_window",
-   "stress_MPa": 12.03,
+   "stress_MPa": 12.1,
    "at": [
     -75.5,
-    -23.1,
-    83.3
+    -22.8,
+    83.1
    ],
-   "edge_MPa": 18.96,
+   "edge_MPa": 47.24,
    "edge_at": [
     75.0,
     -30.2,
     99.9
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 20.0,
-   "margin": 1.66,
+   "margin": 1.65,
    "yield_MPa": 20.0,
-   "margin_to_yield": 1.66,
-   "other_mesh_percent": 7.8,
+   "margin_to_yield": 1.65,
+   "other_mesh_percent": 3.4,
    "fingertip_moves_mm": 2.21,
-   "unknowns": 227006
+   "unknowns": 220072
   },
   {
    "case": "side_100N",
@@ -5069,26 +5069,26 @@
    "opening_mm": 140.0,
    "push": "right 0/100/0, left 0/0/0 N",
    "model": "body_window",
-   "stress_MPa": 11.88,
+   "stress_MPa": 11.95,
    "at": [
-    75.5,
-    23.1,
-    83.3
+    77.8,
+    22.9,
+    83.1
    ],
-   "edge_MPa": 18.58,
+   "edge_MPa": 36.74,
    "edge_at": [
     -75.0,
     30.2,
     99.9
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 20.0,
-   "margin": 1.68,
+   "margin": 1.67,
    "yield_MPa": 20.0,
-   "margin_to_yield": 1.68,
-   "other_mesh_percent": 6.2,
+   "margin_to_yield": 1.67,
+   "other_mesh_percent": 3.0,
    "fingertip_moves_mm": 2.21,
-   "unknowns": 227006
+   "unknowns": 220072
   },
   {
    "case": "side_100N",
@@ -5099,26 +5099,26 @@
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 0/100/0 N",
    "model": "body_seat",
-   "stress_MPa": 20.55,
+   "stress_MPa": 19.11,
    "at": [
     -49.2,
     -24.0,
     74.7
    ],
-   "edge_MPa": 18.04,
+   "edge_MPa": 39.15,
    "edge_at": [
-    39.7,
-    0.0,
-    55.0
+    75.0,
+    -30.2,
+    99.9
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 40.0,
-   "margin": 1.95,
+   "margin": 2.09,
    "yield_MPa": 40.0,
-   "margin_to_yield": 1.95,
-   "other_mesh_percent": -10.1,
+   "margin_to_yield": 2.09,
+   "other_mesh_percent": -10.5,
    "fingertip_moves_mm": 2.21,
-   "unknowns": 234170
+   "unknowns": 213376
   },
   {
    "case": "side_100N",
@@ -5129,26 +5129,26 @@
    "opening_mm": 140.0,
    "push": "right 0/100/0, left 0/0/0 N",
    "model": "body_seat",
-   "stress_MPa": 18.0,
+   "stress_MPa": 18.89,
    "at": [
     49.2,
     24.0,
     74.7
    ],
-   "edge_MPa": 21.28,
+   "edge_MPa": 27.11,
    "edge_at": [
-    -11.6,
-    24.2,
-    73.5
+    -75.0,
+    30.2,
+    99.9
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 40.0,
-   "margin": 2.22,
+   "margin": 2.12,
    "yield_MPa": 40.0,
-   "margin_to_yield": 2.22,
-   "other_mesh_percent": -20.6,
+   "margin_to_yield": 2.12,
+   "other_mesh_percent": -10.5,
    "fingertip_moves_mm": 2.21,
-   "unknowns": 234170
+   "unknowns": 213376
   },
   {
    "case": "side_100N",
@@ -5279,6 +5279,36 @@
   {
    "case": "side_100N",
    "load": "100 N at one fingertip across the grip: front, rear, up, down (accident)",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "accident",
+   "opening_mm": 140.0,
+   "push": "right 0/100/0, left 0/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 51.06,
+   "at": [
+    40.0,
+    -16.1,
+    8.7
+   ],
+   "edge_MPa": 57.7,
+   "edge_at": [
+    40.0,
+    -15.6,
+    7.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 193.0,
+   "margin": 3.78,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 3.78,
+   "other_mesh_percent": 3.9,
+   "fingertip_moves_mm": 2.21,
+   "unknowns": 209118
+  },
+  {
+   "case": "side_100N",
+   "load": "100 N at one fingertip across the grip: front, rear, up, down (accident)",
    "part": "M3 nuts of the Motor Plate",
    "kind_of_stress": "pull, N",
    "limits": "accident",
@@ -5357,36 +5387,6 @@
    "other_mesh_percent": -2.6,
    "fingertip_moves_mm": 0.162,
    "unknowns": 285445
-  },
-  {
-   "case": "side_100N",
-   "load": "100 N at one fingertip across the grip: front, rear, up, down (accident)",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "accident",
-   "opening_mm": 140.0,
-   "push": "right 0/100/0, left 0/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 44.77,
-   "at": [
-    40.0,
-    -16.3,
-    7.9
-   ],
-   "edge_MPa": 55.57,
-   "edge_at": [
-    40.0,
-    -15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 193.0,
-   "margin": 4.31,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 4.31,
-   "other_mesh_percent": 8.4,
-   "fingertip_moves_mm": 2.21,
-   "unknowns": 229092
   },
   {
    "case": "side_100N",
@@ -5625,10 +5625,10 @@
     -23.7,
     95.4
    ],
-   "edge_MPa": 82.36,
+   "edge_MPa": 112.4,
    "edge_at": [
-    75.0,
-    -30.2,
+    -75.0,
+    30.2,
     99.9
    ],
    "edge_word": "below the limit",
@@ -5901,13 +5901,13 @@
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 0/50/0 N",
    "model": "body_window",
-   "stress_MPa": 7.05,
+   "stress_MPa": 7.09,
    "at": [
-    -75.5,
-    -23.1,
-    83.3
+    -77.8,
+    -22.9,
+    83.1
    ],
-   "edge_MPa": 11.34,
+   "edge_MPa": 28.35,
    "edge_at": [
     75.0,
     -30.2,
@@ -5915,12 +5915,12 @@
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 8.0,
-   "margin": 1.14,
+   "margin": 1.13,
    "yield_MPa": 20.0,
-   "margin_to_yield": 2.84,
-   "other_mesh_percent": 7.8,
+   "margin_to_yield": 2.82,
+   "other_mesh_percent": 2.2,
    "fingertip_moves_mm": null,
-   "unknowns": 227006
+   "unknowns": 220072
   },
   {
    "case": "side_50N_finger80",
@@ -5931,13 +5931,13 @@
    "opening_mm": 140.0,
    "push": "right 0/50/0, left 0/0/0 N",
    "model": "body_window",
-   "stress_MPa": 6.96,
+   "stress_MPa": 7.04,
    "at": [
-    75.5,
-    23.1,
-    83.3
+    77.8,
+    22.9,
+    83.1
    ],
-   "edge_MPa": 11.12,
+   "edge_MPa": 22.09,
    "edge_at": [
     -75.0,
     30.2,
@@ -5945,12 +5945,12 @@
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 8.0,
-   "margin": 1.15,
+   "margin": 1.14,
    "yield_MPa": 20.0,
-   "margin_to_yield": 2.88,
-   "other_mesh_percent": 6.1,
+   "margin_to_yield": 2.84,
+   "other_mesh_percent": 2.5,
    "fingertip_moves_mm": null,
-   "unknowns": 227006
+   "unknowns": 220072
   },
   {
    "case": "side_50N_finger80",
@@ -5961,26 +5961,26 @@
    "opening_mm": 140.0,
    "push": "right 0/0/0, left 0/50/0 N",
    "model": "body_seat",
-   "stress_MPa": 12.09,
+   "stress_MPa": 11.24,
    "at": [
     -49.2,
     -24.0,
     74.7
    ],
-   "edge_MPa": 12.46,
+   "edge_MPa": 24.35,
    "edge_at": [
-    76.0,
-    -14.6,
-    97.9
+    75.0,
+    -30.2,
+    99.9
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 1.32,
+   "margin": 1.42,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.31,
-   "other_mesh_percent": -10.1,
+   "margin_to_yield": 3.56,
+   "other_mesh_percent": -10.5,
    "fingertip_moves_mm": null,
-   "unknowns": 234170
+   "unknowns": 213376
   },
   {
    "case": "side_50N_finger80",
@@ -5991,26 +5991,26 @@
    "opening_mm": 140.0,
    "push": "right 0/50/0, left 0/0/0 N",
    "model": "body_seat",
-   "stress_MPa": 10.57,
+   "stress_MPa": 11.09,
    "at": [
     49.2,
     24.0,
     74.7
    ],
-   "edge_MPa": 12.92,
+   "edge_MPa": 18.29,
    "edge_at": [
-    -76.0,
-    14.6,
-    97.9
+    -73.3,
+    17.7,
+    101.6
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 1.51,
+   "margin": 1.44,
    "yield_MPa": 40.0,
-   "margin_to_yield": 3.78,
-   "other_mesh_percent": -20.6,
+   "margin_to_yield": 3.61,
+   "other_mesh_percent": -10.6,
    "fingertip_moves_mm": null,
-   "unknowns": 234170
+   "unknowns": 213376
   },
   {
    "case": "side_50N_finger80",
@@ -6163,6 +6163,36 @@
   {
    "case": "side_50N_finger80",
    "load": "50 N at one fingertip of the long finger 80 across the grip",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/50/0, left 0/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 27.79,
+   "at": [
+    40.0,
+    -16.1,
+    8.7
+   ],
+   "edge_MPa": 31.56,
+   "edge_at": [
+    40.0,
+    -15.6,
+    7.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 3.24,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 6.95,
+   "other_mesh_percent": 3.8,
+   "fingertip_moves_mm": null,
+   "unknowns": 209118
+  },
+  {
+   "case": "side_50N_finger80",
+   "load": "50 N at one fingertip of the long finger 80 across the grip",
    "part": "Dowels between the shells",
    "kind_of_stress": "pressure on the hole",
    "limits": "short",
@@ -6211,36 +6241,6 @@
    "other_mesh_percent": -2.6,
    "fingertip_moves_mm": 0.081,
    "unknowns": 285445
-  },
-  {
-   "case": "side_50N_finger80",
-   "load": "50 N at one fingertip of the long finger 80 across the grip",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/50/0, left 0/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 24.37,
-   "at": [
-    40.0,
-    -16.3,
-    7.9
-   ],
-   "edge_MPa": 30.35,
-   "edge_at": [
-    40.0,
-    -15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 3.69,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 7.92,
-   "other_mesh_percent": 7.2,
-   "fingertip_moves_mm": null,
-   "unknowns": 229092
   },
   {
    "case": "side_50N_finger80",
@@ -6427,10 +6427,10 @@
     -23.7,
     95.4
    ],
-   "edge_MPa": 50.81,
+   "edge_MPa": 70.23,
    "edge_at": [
-    75.0,
-    -30.2,
+    -75.0,
+    30.2,
     99.9
    ],
    "edge_word": "below the limit",
@@ -6675,6 +6675,66 @@
   {
    "case": "grip_100N_finger80",
    "load": "grip 100 N at both fingertips of the long fingers 80",
+   "part": "Front Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 100/0/0, left 100/0/0 N",
+   "model": "body_stop",
+   "stress_MPa": 5.08,
+   "at": [
+    -79.6,
+    14.6,
+    96.9
+   ],
+   "edge_MPa": 13.71,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.57,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.93,
+   "other_mesh_percent": 17.2,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
+  },
+  {
+   "case": "grip_100N_finger80",
+   "load": "grip 100 N at both fingertips of the long fingers 80",
+   "part": "Back Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 100/0/0, left 100/0/0 N",
+   "model": "body_stop",
+   "stress_MPa": 5.0,
+   "at": [
+    79.6,
+    -14.6,
+    96.9
+   ],
+   "edge_MPa": 13.88,
+   "edge_at": [
+    73.3,
+    -17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.6,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 4.0,
+   "other_mesh_percent": 16.0,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
+  },
+  {
+   "case": "grip_100N_finger80",
+   "load": "grip 100 N at both fingertips of the long fingers 80",
    "part": "Jaw",
    "kind_of_stress": "von Mises",
    "limits": "short",
@@ -6705,109 +6765,19 @@
   {
    "case": "grip_100N_finger80",
    "load": "grip 100 N at both fingertips of the long fingers 80",
-   "part": "Front Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 100/0/0, left 100/0/0 N",
-   "model": "body_end",
-   "stress_MPa": 4.16,
-   "at": [
-    -77.3,
-    11.0,
-    97.9
-   ],
-   "edge_MPa": 7.72,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 8.0,
-   "margin": 1.92,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.81,
-   "other_mesh_percent": 0.5,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "grip_100N_finger80",
-   "load": "grip 100 N at both fingertips of the long fingers 80",
-   "part": "Back Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 100/0/0, left 100/0/0 N",
-   "model": "body_stop",
-   "stress_MPa": 4.12,
-   "at": [
-    79.9,
-    -13.5,
-    95.7
-   ],
-   "edge_MPa": 7.76,
-   "edge_at": [
-    73.3,
-    -17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 8.0,
-   "margin": 1.94,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.86,
-   "other_mesh_percent": 31.8,
-   "fingertip_moves_mm": null,
-   "unknowns": 225707
-  },
-  {
-   "case": "grip_100N_finger80",
-   "load": "grip 100 N at both fingertips of the long fingers 80",
-   "part": "Front Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 100/0/0, left 100/0/0 N",
-   "model": "body_end",
-   "stress_MPa": 8.14,
-   "at": [
-    -77.4,
-    14.6,
-    102.2
-   ],
-   "edge_MPa": 9.93,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 16.0,
-   "margin": 1.96,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 4.91,
-   "other_mesh_percent": 10.6,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "grip_100N_finger80",
-   "load": "grip 100 N at both fingertips of the long fingers 80",
    "part": "Back Shell",
    "kind_of_stress": "along the layers",
    "limits": "short",
    "opening_mm": 140.0,
    "push": "right 100/0/0, left 100/0/0 N",
    "model": "body_end",
-   "stress_MPa": 8.08,
+   "stress_MPa": 8.52,
    "at": [
-    77.4,
+    77.9,
     -14.6,
-    102.2
+    101.5
    ],
-   "edge_MPa": 9.71,
+   "edge_MPa": 15.94,
    "edge_at": [
     73.3,
     -17.7,
@@ -6815,12 +6785,42 @@
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 16.0,
-   "margin": 1.98,
+   "margin": 1.88,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.95,
-   "other_mesh_percent": 8.5,
+   "margin_to_yield": 4.69,
+   "other_mesh_percent": 3.0,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 218455
+  },
+  {
+   "case": "grip_100N_finger80",
+   "load": "grip 100 N at both fingertips of the long fingers 80",
+   "part": "Front Shell",
+   "kind_of_stress": "along the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 100/0/0, left 100/0/0 N",
+   "model": "body_end",
+   "stress_MPa": 8.45,
+   "at": [
+    -77.9,
+    14.6,
+    101.5
+   ],
+   "edge_MPa": 15.97,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 16.0,
+   "margin": 1.89,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.73,
+   "other_mesh_percent": 2.5,
+   "fingertip_moves_mm": null,
+   "unknowns": 218455
   },
   {
    "case": "grip_100N_finger80",
@@ -6979,26 +6979,26 @@
    "opening_mm": 140.0,
    "push": "right 100/0/0, left 100/0/0 N",
    "model": "body_foot",
-   "stress_MPa": 18.83,
+   "stress_MPa": 21.02,
    "at": [
     40.0,
-    16.3,
-    7.9
+    17.2,
+    6.8
    ],
-   "edge_MPa": 20.8,
+   "edge_MPa": 26.65,
    "edge_at": [
     40.0,
-    15.3,
-    8.0
+    16.9,
+    6.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 90.0,
-   "margin": 4.78,
+   "margin": 4.28,
    "yield_MPa": 193.0,
-   "margin_to_yield": 10.25,
-   "other_mesh_percent": -8.1,
+   "margin_to_yield": 9.18,
+   "other_mesh_percent": 6.0,
    "fingertip_moves_mm": null,
-   "unknowns": 229092
+   "unknowns": 209118
   },
   {
    "case": "grip_100N_finger80",
@@ -7259,10 +7259,10 @@
     -23.7,
     99.9
    ],
-   "edge_MPa": 25.75,
+   "edge_MPa": 35.48,
    "edge_at": [
-    -10.7,
-    30.2,
+    74.7,
+    -29.9,
     90.9
    ],
    "edge_word": "below the limit",
@@ -7477,6 +7477,36 @@
   {
    "case": "table_100N",
    "load": "100 N presses the hand onto the table, on both tips or on one",
+   "part": "Front Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/0/-0, left 0/0/-100 N",
+   "model": "body_stop",
+   "stress_MPa": 5.12,
+   "at": [
+    -79.6,
+    14.6,
+    96.9
+   ],
+   "edge_MPa": 15.14,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.56,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.91,
+   "other_mesh_percent": 16.5,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
+  },
+  {
+   "case": "table_100N",
+   "load": "100 N presses the hand onto the table, on both tips or on one",
    "part": "M3 inserts behind the rails",
    "kind_of_stress": "pull, N",
    "limits": "short",
@@ -7499,122 +7529,92 @@
   {
    "case": "table_100N",
    "load": "100 N presses the hand onto the table, on both tips or on one",
-   "part": "Front Shell",
+   "part": "Back Shell",
    "kind_of_stress": "across the layers",
    "limits": "short",
    "opening_mm": 140.0,
-   "push": "right 0/0/-100, left 0/0/-0 N",
+   "push": "right 0/0/-0, left 0/0/-100 N",
    "model": "body_stop",
-   "stress_MPa": 4.31,
+   "stress_MPa": 5.02,
    "at": [
-    -79.9,
-    13.5,
-    95.7
+    79.6,
+    -14.6,
+    96.9
    ],
-   "edge_MPa": 8.85,
+   "edge_MPa": 17.57,
+   "edge_at": [
+    75.0,
+    -30.2,
+    99.9
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 8.0,
+   "margin": 1.59,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 3.99,
+   "other_mesh_percent": 11.6,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
+  },
+  {
+   "case": "table_100N",
+   "load": "100 N presses the hand onto the table, on both tips or on one",
+   "part": "Front Shell",
+   "kind_of_stress": "along the layers",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/0/-100, left 0/0/-0 N",
+   "model": "body_end",
+   "stress_MPa": 8.87,
+   "at": [
+    -78.3,
+    14.6,
+    100.6
+   ],
+   "edge_MPa": 15.53,
    "edge_at": [
     -73.3,
     17.7,
     101.6
    ],
-   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.86,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.64,
-   "other_mesh_percent": 32.7,
+   "edge_word": "below the limit",
+   "allowed_MPa": 16.0,
+   "margin": 1.8,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 4.51,
+   "other_mesh_percent": 2.8,
    "fingertip_moves_mm": null,
-   "unknowns": 225707
+   "unknowns": 218455
   },
   {
    "case": "table_100N",
    "load": "100 N presses the hand onto the table, on both tips or on one",
    "part": "Back Shell",
-   "kind_of_stress": "across the layers",
+   "kind_of_stress": "along the layers",
    "limits": "short",
    "opening_mm": 140.0,
    "push": "right 0/0/-0, left 0/0/-100 N",
-   "model": "body_stop",
-   "stress_MPa": 4.3,
+   "model": "body_end",
+   "stress_MPa": 8.85,
    "at": [
-    79.9,
-    -13.5,
-    95.7
+    78.3,
+    -14.6,
+    100.6
    ],
-   "edge_MPa": 8.85,
+   "edge_MPa": 15.5,
    "edge_at": [
     73.3,
     -17.7,
     101.6
    ],
-   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 8.0,
-   "margin": 1.86,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 4.65,
-   "other_mesh_percent": 32.0,
-   "fingertip_moves_mm": null,
-   "unknowns": 225707
-  },
-  {
-   "case": "table_100N",
-   "load": "100 N presses the hand onto the table, on both tips or on one",
-   "part": "Front Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/0/-0, left 0/0/-100 N",
-   "model": "body_end",
-   "stress_MPa": 8.24,
-   "at": [
-    -77.4,
-    14.6,
-    102.2
-   ],
-   "edge_MPa": 11.19,
-   "edge_at": [
-    -76.0,
-    14.6,
-    97.9
-   ],
    "edge_word": "below the limit",
    "allowed_MPa": 16.0,
-   "margin": 1.94,
+   "margin": 1.81,
    "yield_MPa": 40.0,
-   "margin_to_yield": 4.85,
-   "other_mesh_percent": 10.4,
+   "margin_to_yield": 4.52,
+   "other_mesh_percent": 2.1,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "table_100N",
-   "load": "100 N presses the hand onto the table, on both tips or on one",
-   "part": "Back Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/0/-100, left 0/0/-0 N",
-   "model": "body_end",
-   "stress_MPa": 8.12,
-   "at": [
-    77.4,
-    -14.6,
-    102.2
-   ],
-   "edge_MPa": 10.86,
-   "edge_at": [
-    76.0,
-    -14.6,
-    97.9
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 16.0,
-   "margin": 1.97,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 4.92,
-   "other_mesh_percent": 8.0,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 218455
   },
   {
    "case": "table_100N",
@@ -7909,36 +7909,6 @@
   {
    "case": "table_100N",
    "load": "100 N presses the hand onto the table, on both tips or on one",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 140.0,
-   "push": "right 0/0/-100, left 0/0/-0 N",
-   "model": "body_foot",
-   "stress_MPa": 12.12,
-   "at": [
-    40.0,
-    16.3,
-    7.9
-   ],
-   "edge_MPa": 15.17,
-   "edge_at": [
-    40.0,
-    15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 7.43,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 15.92,
-   "other_mesh_percent": 12.7,
-   "fingertip_moves_mm": null,
-   "unknowns": 229092
-  },
-  {
-   "case": "table_100N",
-   "load": "100 N presses the hand onto the table, on both tips or on one",
    "part": "Robot Plate",
    "kind_of_stress": "von Mises",
    "limits": "short",
@@ -8009,6 +7979,36 @@
    "other_mesh_percent": null,
    "fingertip_moves_mm": null,
    "unknowns": null
+  },
+  {
+   "case": "table_100N",
+   "load": "100 N presses the hand onto the table, on both tips or on one",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 140.0,
+   "push": "right 0/0/-100, left 0/0/-0 N",
+   "model": "body_foot",
+   "stress_MPa": 11.3,
+   "at": [
+    40.0,
+    17.2,
+    6.8
+   ],
+   "edge_MPa": 16.66,
+   "edge_at": [
+    40.0,
+    15.6,
+    7.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 7.97,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 17.08,
+   "other_mesh_percent": -14.1,
+   "fingertip_moves_mm": null,
+   "unknowns": 209118
   },
   {
    "case": "table_100N",
@@ -8091,7 +8091,7 @@
     30.2,
     95.4
    ],
-   "edge_MPa": 30.67,
+   "edge_MPa": 41.35,
    "edge_at": [
     75.0,
     -30.2,
@@ -8300,14 +8300,14 @@
    "limits": "short",
    "opening_mm": 0.0,
    "push": "280 N on each closed stop",
-   "model": "body_end",
-   "stress_MPa": 19.12,
+   "model": "body_stop",
+   "stress_MPa": 19.94,
    "at": [
-    -77.4,
+    -66.5,
     14.6,
-    102.2
+    107.3
    ],
-   "edge_MPa": 28.24,
+   "edge_MPa": 43.56,
    "edge_at": [
     -73.3,
     17.7,
@@ -8315,12 +8315,42 @@
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 16.0,
-   "margin": 0.84,
+   "margin": 0.8,
    "yield_MPa": 40.0,
-   "margin_to_yield": 2.09,
-   "other_mesh_percent": 8.5,
+   "margin_to_yield": 2.01,
+   "other_mesh_percent": 1.2,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 206545
+  },
+  {
+   "case": "stop_slow",
+   "load": "into the stops as the programs do it, 30 rpm and 2.4 N m",
+   "part": "Back Shell",
+   "kind_of_stress": "along the layers",
+   "limits": "short",
+   "opening_mm": 0.0,
+   "push": "280 N on each closed stop",
+   "model": "body_stop",
+   "stress_MPa": 20.11,
+   "at": [
+    66.5,
+    -14.6,
+    107.3
+   ],
+   "edge_MPa": 43.41,
+   "edge_at": [
+    73.3,
+    -17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 16.0,
+   "margin": 0.8,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 1.99,
+   "other_mesh_percent": 2.2,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
   },
   {
    "case": "stop_slow",
@@ -8331,26 +8361,26 @@
    "opening_mm": 0.0,
    "push": "280 N on each closed stop",
    "model": "body_end",
-   "stress_MPa": 9.5,
+   "stress_MPa": 9.24,
    "at": [
     -73.3,
-    18.5,
-    100.1
+    18.1,
+    100.3
    ],
-   "edge_MPa": 11.68,
+   "edge_MPa": 21.61,
    "edge_at": [
     -73.3,
     17.7,
     101.6
    ],
-   "edge_word": "real, about the same as beside it",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 8.0,
-   "margin": 0.84,
+   "margin": 0.87,
    "yield_MPa": 20.0,
-   "margin_to_yield": 2.1,
-   "other_mesh_percent": 67.6,
+   "margin_to_yield": 2.16,
+   "other_mesh_percent": -4.4,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 218455
   },
   {
    "case": "stop_slow",
@@ -8361,56 +8391,26 @@
    "opening_mm": 0.0,
    "push": "280 N on each closed stop",
    "model": "body_end",
-   "stress_MPa": 9.52,
+   "stress_MPa": 9.22,
    "at": [
-    73.3,
-    -18.5,
-    100.1
+    79.7,
+    -13.8,
+    96.7
    ],
-   "edge_MPa": 11.89,
+   "edge_MPa": 24.52,
    "edge_at": [
-    73.3,
-    -17.7,
-    101.6
-   ],
-   "edge_word": "real, about the same as beside it",
-   "allowed_MPa": 8.0,
-   "margin": 0.84,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 2.1,
-   "other_mesh_percent": 54.8,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "stop_slow",
-   "load": "into the stops as the programs do it, 30 rpm and 2.4 N m",
-   "part": "Back Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "short",
-   "opening_mm": 0.0,
-   "push": "280 N on each closed stop",
-   "model": "body_end",
-   "stress_MPa": 18.9,
-   "at": [
-    77.4,
-    -14.6,
-    102.2
-   ],
-   "edge_MPa": 27.6,
-   "edge_at": [
-    73.3,
-    -17.7,
-    101.6
+    75.0,
+    -30.2,
+    99.9
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
-   "allowed_MPa": 16.0,
-   "margin": 0.85,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 2.12,
-   "other_mesh_percent": 5.3,
+   "allowed_MPa": 8.0,
+   "margin": 0.87,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 2.17,
+   "other_mesh_percent": -3.7,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 218455
   },
   {
    "case": "stop_slow",
@@ -8807,36 +8807,6 @@
   {
    "case": "stop_slow",
    "load": "into the stops as the programs do it, 30 rpm and 2.4 N m",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 0.0,
-   "push": "280 N on each closed stop",
-   "model": "body_foot",
-   "stress_MPa": 8.44,
-   "at": [
-    40.0,
-    16.3,
-    7.9
-   ],
-   "edge_MPa": 10.88,
-   "edge_at": [
-    40.0,
-    15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 90.0,
-   "margin": 10.67,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 22.88,
-   "other_mesh_percent": 5.5,
-   "fingertip_moves_mm": null,
-   "unknowns": 229092
-  },
-  {
-   "case": "stop_slow",
-   "load": "into the stops as the programs do it, 30 rpm and 2.4 N m",
    "part": "M3 between jaw and block",
    "kind_of_stress": "pull, N",
    "limits": "short",
@@ -8855,6 +8825,66 @@
    "other_mesh_percent": null,
    "fingertip_moves_mm": null,
    "unknowns": null
+  },
+  {
+   "case": "stop_slow",
+   "load": "into the stops as the programs do it, 30 rpm and 2.4 N m",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 0.0,
+   "push": "280 N on each closed stop",
+   "model": "body_foot",
+   "stress_MPa": 7.68,
+   "at": [
+    40.0,
+    16.5,
+    8.8
+   ],
+   "edge_MPa": 11.55,
+   "edge_at": [
+    40.0,
+    15.6,
+    7.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 90.0,
+   "margin": 11.72,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 25.14,
+   "other_mesh_percent": -16.8,
+   "fingertip_moves_mm": null,
+   "unknowns": 209118
+  },
+  {
+   "case": "stop_slow",
+   "load": "into the stops as the programs do it, 30 rpm and 2.4 N m",
+   "part": "Rails",
+   "kind_of_stress": "von Mises",
+   "limits": "short",
+   "opening_mm": 0.0,
+   "push": "280 N on each closed stop",
+   "model": "body_rail",
+   "stress_MPa": 21.48,
+   "at": [
+    -74.2,
+    29.1,
+    99.9
+   ],
+   "edge_MPa": 109.61,
+   "edge_at": [
+    -75.0,
+    30.2,
+    99.9
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 300.0,
+   "margin": 13.97,
+   "yield_MPa": 600.0,
+   "margin_to_yield": 27.93,
+   "other_mesh_percent": 13.4,
+   "fingertip_moves_mm": null,
+   "unknowns": 221998
   },
   {
    "case": "stop_slow",
@@ -8885,36 +8915,6 @@
    "other_mesh_percent": -12.3,
    "fingertip_moves_mm": null,
    "unknowns": 201045
-  },
-  {
-   "case": "stop_slow",
-   "load": "into the stops as the programs do it, 30 rpm and 2.4 N m",
-   "part": "Rails",
-   "kind_of_stress": "von Mises",
-   "limits": "short",
-   "opening_mm": 0.0,
-   "push": "280 N on each closed stop",
-   "model": "body_rail",
-   "stress_MPa": 13.99,
-   "at": [
-    -71.8,
-    29.2,
-    99.9
-   ],
-   "edge_MPa": 61.21,
-   "edge_at": [
-    -75.0,
-    30.2,
-    99.9
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 300.0,
-   "margin": 21.45,
-   "yield_MPa": 600.0,
-   "margin_to_yield": 42.89,
-   "other_mesh_percent": 20.6,
-   "fingertip_moves_mm": null,
-   "unknowns": 233312
   },
   {
    "case": "stop_slow",
@@ -8993,122 +8993,122 @@
   {
    "case": "motor_7Nm",
    "load": "7 N m of the motor against a stop (accident)",
-   "part": "Front Shell",
-   "kind_of_stress": "along the layers",
-   "limits": "accident",
-   "opening_mm": 0.0,
-   "push": "299 N on each closed stop",
-   "model": "body_end",
-   "stress_MPa": 20.64,
-   "at": [
-    -77.4,
-    14.6,
-    102.2
-   ],
-   "edge_MPa": 30.4,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 40.0,
-   "margin": 1.94,
-   "yield_MPa": 40.0,
-   "margin_to_yield": 1.94,
-   "other_mesh_percent": 8.5,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "motor_7Nm",
-   "load": "7 N m of the motor against a stop (accident)",
-   "part": "Front Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "accident",
-   "opening_mm": 0.0,
-   "push": "299 N on each closed stop",
-   "model": "body_end",
-   "stress_MPa": 10.26,
-   "at": [
-    -73.3,
-    18.5,
-    100.1
-   ],
-   "edge_MPa": 12.66,
-   "edge_at": [
-    -73.3,
-    17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 20.0,
-   "margin": 1.95,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 1.95,
-   "other_mesh_percent": 66.6,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "motor_7Nm",
-   "load": "7 N m of the motor against a stop (accident)",
-   "part": "Back Shell",
-   "kind_of_stress": "across the layers",
-   "limits": "accident",
-   "opening_mm": 0.0,
-   "push": "299 N on each closed stop",
-   "model": "body_end",
-   "stress_MPa": 10.27,
-   "at": [
-    73.3,
-    -18.5,
-    100.1
-   ],
-   "edge_MPa": 12.89,
-   "edge_at": [
-    73.3,
-    -17.7,
-    101.6
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 20.0,
-   "margin": 1.95,
-   "yield_MPa": 20.0,
-   "margin_to_yield": 1.95,
-   "other_mesh_percent": 53.9,
-   "fingertip_moves_mm": null,
-   "unknowns": 226310
-  },
-  {
-   "case": "motor_7Nm",
-   "load": "7 N m of the motor against a stop (accident)",
    "part": "Back Shell",
    "kind_of_stress": "along the layers",
    "limits": "accident",
    "opening_mm": 0.0,
    "push": "299 N on each closed stop",
-   "model": "body_end",
-   "stress_MPa": 20.4,
+   "model": "body_stop",
+   "stress_MPa": 21.67,
    "at": [
-    77.4,
+    66.5,
     -14.6,
-    102.2
+    107.3
    ],
-   "edge_MPa": 29.72,
+   "edge_MPa": 46.77,
    "edge_at": [
     73.3,
     -17.7,
     101.6
    ],
-   "edge_word": "below the limit",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 40.0,
-   "margin": 1.96,
+   "margin": 1.85,
    "yield_MPa": 40.0,
-   "margin_to_yield": 1.96,
-   "other_mesh_percent": 5.6,
+   "margin_to_yield": 1.85,
+   "other_mesh_percent": 2.2,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 206545
+  },
+  {
+   "case": "motor_7Nm",
+   "load": "7 N m of the motor against a stop (accident)",
+   "part": "Front Shell",
+   "kind_of_stress": "along the layers",
+   "limits": "accident",
+   "opening_mm": 0.0,
+   "push": "299 N on each closed stop",
+   "model": "body_stop",
+   "stress_MPa": 21.48,
+   "at": [
+    -66.5,
+    14.6,
+    107.3
+   ],
+   "edge_MPa": 46.93,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 40.0,
+   "margin": 1.86,
+   "yield_MPa": 40.0,
+   "margin_to_yield": 1.86,
+   "other_mesh_percent": 1.2,
+   "fingertip_moves_mm": null,
+   "unknowns": 206545
+  },
+  {
+   "case": "motor_7Nm",
+   "load": "7 N m of the motor against a stop (accident)",
+   "part": "Front Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "accident",
+   "opening_mm": 0.0,
+   "push": "299 N on each closed stop",
+   "model": "body_end",
+   "stress_MPa": 9.98,
+   "at": [
+    -73.3,
+    18.1,
+    100.3
+   ],
+   "edge_MPa": 23.38,
+   "edge_at": [
+    -73.3,
+    17.7,
+    101.6
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 20.0,
+   "margin": 2.0,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 2.0,
+   "other_mesh_percent": -4.0,
+   "fingertip_moves_mm": null,
+   "unknowns": 218455
+  },
+  {
+   "case": "motor_7Nm",
+   "load": "7 N m of the motor against a stop (accident)",
+   "part": "Back Shell",
+   "kind_of_stress": "across the layers",
+   "limits": "accident",
+   "opening_mm": 0.0,
+   "push": "299 N on each closed stop",
+   "model": "body_end",
+   "stress_MPa": 9.91,
+   "at": [
+    73.3,
+    -18.1,
+    100.3
+   ],
+   "edge_MPa": 26.32,
+   "edge_at": [
+    75.0,
+    -30.2,
+    99.9
+   ],
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
+   "allowed_MPa": 20.0,
+   "margin": 2.02,
+   "yield_MPa": 20.0,
+   "margin_to_yield": 2.02,
+   "other_mesh_percent": -4.1,
+   "fingertip_moves_mm": null,
+   "unknowns": 218455
   },
   {
    "case": "motor_7Nm",
@@ -9533,26 +9533,56 @@
    "opening_mm": 0.0,
    "push": "299 N on each closed stop",
    "model": "body_foot",
-   "stress_MPa": 9.06,
+   "stress_MPa": 8.24,
    "at": [
     40.0,
-    16.3,
-    7.9
+    16.5,
+    8.8
    ],
-   "edge_MPa": 11.68,
+   "edge_MPa": 12.4,
    "edge_at": [
     40.0,
-    15.3,
-    8.0
+    15.6,
+    7.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 193.0,
-   "margin": 21.31,
+   "margin": 23.41,
    "yield_MPa": 193.0,
-   "margin_to_yield": 21.31,
-   "other_mesh_percent": 5.6,
+   "margin_to_yield": 23.41,
+   "other_mesh_percent": -16.8,
    "fingertip_moves_mm": null,
-   "unknowns": 229092
+   "unknowns": 209118
+  },
+  {
+   "case": "motor_7Nm",
+   "load": "7 N m of the motor against a stop (accident)",
+   "part": "Rails",
+   "kind_of_stress": "von Mises",
+   "limits": "accident",
+   "opening_mm": 0.0,
+   "push": "299 N on each closed stop",
+   "model": "body_rail",
+   "stress_MPa": 23.05,
+   "at": [
+    -74.2,
+    29.1,
+    99.9
+   ],
+   "edge_MPa": 117.65,
+   "edge_at": [
+    -75.0,
+    30.2,
+    99.9
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 600.0,
+   "margin": 26.03,
+   "yield_MPa": 600.0,
+   "margin_to_yield": 26.03,
+   "other_mesh_percent": 13.4,
+   "fingertip_moves_mm": null,
+   "unknowns": 221998
   },
   {
    "case": "motor_7Nm",
@@ -9583,36 +9613,6 @@
    "other_mesh_percent": 19.4,
    "fingertip_moves_mm": null,
    "unknowns": 201045
-  },
-  {
-   "case": "motor_7Nm",
-   "load": "7 N m of the motor against a stop (accident)",
-   "part": "Rails",
-   "kind_of_stress": "von Mises",
-   "limits": "accident",
-   "opening_mm": 140.0,
-   "push": "222 N on each open stop",
-   "model": "body",
-   "stress_MPa": 16.22,
-   "at": [
-    -7.1,
-    -30.2,
-    95.4
-   ],
-   "edge_MPa": 65.69,
-   "edge_at": [
-    -75.0,
-    30.2,
-    99.9
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 600.0,
-   "margin": 37.0,
-   "yield_MPa": 600.0,
-   "margin_to_yield": 37.0,
-   "other_mesh_percent": 10.3,
-   "fingertip_moves_mm": null,
-   "unknowns": 275228
   },
   {
    "case": "motor_7Nm",
@@ -9919,11 +9919,11 @@
     -28.0,
     73.5
    ],
-   "edge_MPa": 9.44,
+   "edge_MPa": 12.43,
    "edge_at": [
-    -26.2,
-    -29.4,
-    73.5
+    73.3,
+    -17.7,
+    101.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 20.0,
@@ -10007,6 +10007,36 @@
    "other_mesh_percent": null,
    "fingertip_moves_mm": null,
    "unknowns": null
+  },
+  {
+   "case": "motor_7Nm_grip",
+   "load": "7 N m of the motor and the springs on a part between both fingers (accident)",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "accident",
+   "opening_mm": 140.0,
+   "push": "right 332.3/0/0, left 332.3/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 55.01,
+   "at": [
+    40.0,
+    17.2,
+    6.8
+   ],
+   "edge_MPa": 69.73,
+   "edge_at": [
+    40.0,
+    16.9,
+    6.6
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 193.0,
+   "margin": 3.51,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 3.51,
+   "other_mesh_percent": 6.2,
+   "fingertip_moves_mm": null,
+   "unknowns": 209118
   },
   {
    "case": "motor_7Nm_grip",
@@ -10111,36 +10141,6 @@
    "other_mesh_percent": -23.2,
    "fingertip_moves_mm": null,
    "unknowns": 275228
-  },
-  {
-   "case": "motor_7Nm_grip",
-   "load": "7 N m of the motor and the springs on a part between both fingers (accident)",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "accident",
-   "opening_mm": 140.0,
-   "push": "right 332.3/0/0, left 332.3/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 49.1,
-   "at": [
-    40.0,
-    16.3,
-    7.9
-   ],
-   "edge_MPa": 54.14,
-   "edge_at": [
-    40.0,
-    15.3,
-    8.0
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 193.0,
-   "margin": 3.93,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 3.93,
-   "other_mesh_percent": -8.6,
-   "fingertip_moves_mm": null,
-   "unknowns": 229092
   },
   {
    "case": "motor_7Nm_grip",
@@ -10335,11 +10335,11 @@
     -23.7,
     99.9
    ],
-   "edge_MPa": 72.27,
+   "edge_MPa": 78.77,
    "edge_at": [
-    10.7,
-    30.2,
-    99.9
+    74.7,
+    -29.9,
+    90.9
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 600.0,
@@ -10769,6 +10769,36 @@
   {
    "case": "motor_7Nm_one_finger",
    "load": "7 N m of the motor and both springs on one finger alone, if the torque limit of the firmware fails (accident)",
+   "part": "Foot Strips",
+   "kind_of_stress": "von Mises",
+   "limits": "accident",
+   "opening_mm": 140.0,
+   "push": "right 0/0/0, left 664.6/0/0 N",
+   "model": "body_foot",
+   "stress_MPa": 192.94,
+   "at": [
+    40.0,
+    17.2,
+    6.8
+   ],
+   "edge_MPa": 244.32,
+   "edge_at": [
+    40.0,
+    16.9,
+    6.6
+   ],
+   "edge_word": "real, about the same within 3 mm beside it",
+   "allowed_MPa": 193.0,
+   "margin": 1.0,
+   "yield_MPa": 193.0,
+   "margin_to_yield": 1.0,
+   "other_mesh_percent": 3.8,
+   "fingertip_moves_mm": null,
+   "unknowns": 209118
+  },
+  {
+   "case": "motor_7Nm_one_finger",
+   "load": "7 N m of the motor and both springs on one finger alone, if the torque limit of the firmware fails (accident)",
    "part": "Front Shell",
    "kind_of_stress": "across the layers",
    "limits": "accident",
@@ -10787,7 +10817,7 @@
     22.8,
     73.5
    ],
-   "edge_word": "real, about the same as beside it",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 20.0,
    "margin": 1.07,
    "yield_MPa": 20.0,
@@ -10795,36 +10825,6 @@
    "other_mesh_percent": -0.5,
    "fingertip_moves_mm": null,
    "unknowns": 275228
-  },
-  {
-   "case": "motor_7Nm_one_finger",
-   "load": "7 N m of the motor and both springs on one finger alone, if the torque limit of the firmware fails (accident)",
-   "part": "Foot Strips",
-   "kind_of_stress": "von Mises",
-   "limits": "accident",
-   "opening_mm": 140.0,
-   "push": "right 0/0/0, left 664.6/0/0 N",
-   "model": "body_foot",
-   "stress_MPa": 162.46,
-   "at": [
-    40.0,
-    17.1,
-    3.7
-   ],
-   "edge_MPa": 178.61,
-   "edge_at": [
-    40.0,
-    -16.0,
-    3.3
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 193.0,
-   "margin": 1.19,
-   "yield_MPa": 193.0,
-   "margin_to_yield": 1.19,
-   "other_mesh_percent": -25.0,
-   "fingertip_moves_mm": null,
-   "unknowns": 229092
   },
   {
    "case": "motor_7Nm_one_finger",
@@ -10953,11 +10953,11 @@
     -31.7,
     11.4
    ],
-   "edge_MPa": 23.84,
+   "edge_MPa": 27.87,
    "edge_at": [
-    54.5,
-    -0.0,
-    70.7
+    75.0,
+    -30.2,
+    99.9
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 40.0,
@@ -11420,27 +11420,27 @@
    "limits": "accident",
    "opening_mm": 140.0,
    "push": "678 N on each open stop",
-   "model": "body_window",
-   "stress_MPa": 28.92,
+   "model": "open_end",
+   "stress_MPa": 27.79,
    "at": [
-    75.5,
-    23.1,
-    83.3
+    79.5,
+    16.6,
+    77.2
    ],
-   "edge_MPa": 32.24,
+   "edge_MPa": 58.72,
    "edge_at": [
     -73.3,
     17.7,
     101.6
    ],
-   "edge_word": "real, about the same as beside it",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 20.0,
-   "margin": 0.69,
+   "margin": 0.72,
    "yield_MPa": 20.0,
-   "margin_to_yield": 0.69,
-   "other_mesh_percent": 6.8,
+   "margin_to_yield": 0.72,
+   "other_mesh_percent": 1.4,
    "fingertip_moves_mm": null,
-   "unknowns": 227006
+   "unknowns": 125157
   },
   {
    "case": "stop_fast",
@@ -11451,26 +11451,26 @@
    "opening_mm": 140.0,
    "push": "678 N on each open stop",
    "model": "body_window",
-   "stress_MPa": 28.17,
+   "stress_MPa": 27.37,
    "at": [
-    -75.5,
-    -23.1,
-    83.3
+    -77.8,
+    -22.2,
+    82.7
    ],
-   "edge_MPa": 33.42,
+   "edge_MPa": 62.45,
    "edge_at": [
-    -59.5,
-    -0.0,
-    70.7
+    75.0,
+    -30.2,
+    99.9
    ],
-   "edge_word": "real, about the same as beside it",
+   "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 20.0,
-   "margin": 0.71,
+   "margin": 0.73,
    "yield_MPa": 20.0,
-   "margin_to_yield": 0.71,
-   "other_mesh_percent": 7.8,
+   "margin_to_yield": 0.73,
+   "other_mesh_percent": 0.6,
    "fingertip_moves_mm": null,
-   "unknowns": 227006
+   "unknowns": 220072
   },
   {
    "case": "stop_fast",
@@ -11481,13 +11481,13 @@
    "opening_mm": 0.0,
    "push": "680 N on each closed stop",
    "model": "body_end",
-   "stress_MPa": 51.13,
+   "stress_MPa": 52.76,
    "at": [
-    -77.4,
+    -78.3,
     14.6,
-    102.2
+    100.6
    ],
-   "edge_MPa": 73.9,
+   "edge_MPa": 114.47,
    "edge_at": [
     -73.3,
     17.7,
@@ -11495,12 +11495,12 @@
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 40.0,
-   "margin": 0.78,
+   "margin": 0.76,
    "yield_MPa": 40.0,
-   "margin_to_yield": 0.78,
-   "other_mesh_percent": 9.2,
+   "margin_to_yield": 0.76,
+   "other_mesh_percent": 2.2,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 218455
   },
   {
    "case": "stop_fast",
@@ -11510,14 +11510,14 @@
    "limits": "accident",
    "opening_mm": 0.0,
    "push": "680 N on each closed stop",
-   "model": "body_end",
-   "stress_MPa": 50.53,
+   "model": "body_stop",
+   "stress_MPa": 52.95,
    "at": [
-    77.4,
+    66.5,
     -14.6,
-    102.2
+    107.3
    ],
-   "edge_MPa": 72.25,
+   "edge_MPa": 114.11,
    "edge_at": [
     73.3,
     -17.7,
@@ -11525,12 +11525,12 @@
    ],
    "edge_word": "sharp corner or joint, grows with a finer mesh, no true value",
    "allowed_MPa": 40.0,
-   "margin": 0.79,
+   "margin": 0.76,
    "yield_MPa": 40.0,
-   "margin_to_yield": 0.79,
-   "other_mesh_percent": 6.6,
+   "margin_to_yield": 0.76,
+   "other_mesh_percent": 2.2,
    "fingertip_moves_mm": null,
-   "unknowns": 226310
+   "unknowns": 206545
   },
   {
    "case": "stop_fast",
@@ -11952,29 +11952,59 @@
    "part": "Foot Strips",
    "kind_of_stress": "von Mises",
    "limits": "accident",
-   "opening_mm": 0.0,
-   "push": "680 N on each closed stop",
+   "opening_mm": 140.0,
+   "push": "678 N on each open stop",
    "model": "body_foot",
-   "stress_MPa": 21.5,
+   "stress_MPa": 20.26,
    "at": [
     40.0,
-    16.3,
-    7.9
+    -16.1,
+    8.7
    ],
-   "edge_MPa": 27.69,
+   "edge_MPa": 29.39,
    "edge_at": [
     40.0,
-    15.3,
-    8.0
+    15.6,
+    7.6
    ],
    "edge_word": "below the limit",
    "allowed_MPa": 193.0,
-   "margin": 8.98,
+   "margin": 9.53,
    "yield_MPa": 193.0,
-   "margin_to_yield": 8.98,
-   "other_mesh_percent": 6.0,
+   "margin_to_yield": 9.53,
+   "other_mesh_percent": 2.3,
    "fingertip_moves_mm": null,
-   "unknowns": 229092
+   "unknowns": 209118
+  },
+  {
+   "case": "stop_fast",
+   "load": "full speed into a stop, the motor pushes on (accident)",
+   "part": "Rails",
+   "kind_of_stress": "von Mises",
+   "limits": "accident",
+   "opening_mm": 0.0,
+   "push": "680 N on each closed stop",
+   "model": "body_rail",
+   "stress_MPa": 54.56,
+   "at": [
+    -74.2,
+    29.1,
+    99.9
+   ],
+   "edge_MPa": 278.7,
+   "edge_at": [
+    -75.0,
+    30.2,
+    99.9
+   ],
+   "edge_word": "below the limit",
+   "allowed_MPa": 600.0,
+   "margin": 11.0,
+   "yield_MPa": 600.0,
+   "margin_to_yield": 11.0,
+   "other_mesh_percent": 13.4,
+   "fingertip_moves_mm": null,
+   "unknowns": 221998
   },
   {
    "case": "stop_fast",
@@ -12005,36 +12035,6 @@
    "other_mesh_percent": 17.8,
    "fingertip_moves_mm": null,
    "unknowns": 201045
-  },
-  {
-   "case": "stop_fast",
-   "load": "full speed into a stop, the motor pushes on (accident)",
-   "part": "Rails",
-   "kind_of_stress": "von Mises",
-   "limits": "accident",
-   "opening_mm": 140.0,
-   "push": "678 N on each open stop",
-   "model": "body",
-   "stress_MPa": 38.44,
-   "at": [
-    -7.1,
-    -30.2,
-    95.4
-   ],
-   "edge_MPa": 155.44,
-   "edge_at": [
-    -75.0,
-    30.2,
-    99.9
-   ],
-   "edge_word": "below the limit",
-   "allowed_MPa": 600.0,
-   "margin": 15.61,
-   "yield_MPa": 600.0,
-   "margin_to_yield": 15.61,
-   "other_mesh_percent": 12.8,
-   "fingertip_moves_mm": null,
-   "unknowns": 275228
   },
   {
    "case": "stop_fast",

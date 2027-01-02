@@ -12,6 +12,7 @@ Everything that comes out is a calculation, not a test. Units: mm, N, MPa, g.
 | `picture.py` | the picture page |
 | `sweep.py` | table of numbers in, csv table and chart out |
 | `examples.py` | a metal plate of OLGA Rail, a printed part of OLGA Link, a glued joint, a screwed joint, a sweep. Copy the nearest one |
+| `olga/link.py`, `olga/rail.py`, `olga/iris.py` | every loaded part of the three hands in every load case, see [the three hands](#the-three-hands) |
 | `validate.py` | check against formulas and published values |
 | `requirements.txt` | the Python packages and the versions this was checked with |
 | `results/` | everything the scripts write |
@@ -111,7 +112,7 @@ until it says "complete". **After the CAD part has changed use `again=True` once
    If such a value is above 75 % of the allowed stress the page says "Check by hand". Then: draw the real radius, or replace the clamp by something softer, or judge it by nominal stress.
    "Next to" means closer than `near`, which is the element size (about 0.6 x wall thickness) if you give none. Use the same `near` for parts you compare.
 3. **Mesh**: a second, finer mesh is always calculated, and a third one around the hot spot if the stress still changed by more than 5 %.
-   "Mesh not fine enough" or "NOT SURE" means the stress may still rise, also when the margin is above 1. Do not use such a margin. Use `refine=[(Cyl(...), 0.5)]` or `refine=[((x, y, z), radius, size)]`.
+   "Mesh not fine enough" or "NOT SURE" means the stress may still rise, also when the margin is above 1. Do not use such a margin. Use `refine=[(Cyl(...), 0.5)]` or `refine=[((x, y, z), radius, size)]`. `smallest` is the lower limit for every element, so it must not be larger than the size in `refine`.
    If the largest value lies at the rim of a support zone, up to 15 % change is accepted and a note says so.
    A warning about "flat elements" means two edges almost lie on each other (a `Ring` that misses its hole by a hair). Correct the numbers, the stress there can be far too high.
 4. **Balance**: the support forces must equal the loads. The page shows the rest, normally below 1e-6 N. The JSON file has the force and moment of every single support, good for a check by hand.
@@ -127,6 +128,27 @@ until it says "complete". **After the CAD part has changed use `again=True` once
   - along layers: von Mises of the stress in the layer plane, and pressure across the layers, against 16 / 10 / 5 MPa.
 - `load='held'` also halves the stiffness of printed parts (creep, as in [assumptions](../../../docs/studies/assumptions.md)).
 - The table is in `materials.py`. The values for steel, stainless, brass, POM, TPU, PEBA and most of ASA-GF are own choices, the text next to each says so.
+
+## The three hands
+
+`olga/link.py`, `olga/rail.py` and `olga/iris.py` calculate the whole hands on the final CAD. They use the mesh, the solver, the materials and the limits from above. The big models are solved once for many unit forces, 1 N at every place where something pushes. A load case is then a sum of these results, so a new load case takes seconds.
+
+```
+python olga/iris.py list                 names of the load cases
+python olga/iris.py                      every load case
+python olga/iris.py side_50N             one load case again
+python olga/iris.py report               table, numbers, text and pictures again
+```
+
+| Hand | Results | Stress counts from |
+|---|---|---|
+| OLGA Link | [link.md](olga/results/link.md), all rows in [link.csv](olga/results/link.csv) | 2 mm beside a sharp edge |
+| OLGA Rail | [rail.md](olga/results/rail.md), all rows in [rail.csv](olga/results/rail.csv) | 1 mm beside a sharp edge |
+| OLGA Iris | [iris.md](olga/results/iris.md), all rows in [iris.csv](olga/results/iris.csv) | 1 mm beside a sharp edge |
+
+Link and Rail count most screwed joints as glued. The arms of Iris are held by one big screw each, and its crown by three. So `iris.py` has real joints there: the faces push on each other but never pull, they can open, and the tight screws are in the calculation. It finds the forces with the least squares method for numbers that cannot be negative. The epoxy round the steel core of a finger fills the air in its socket. In the model it can be pressed, but it does not pull. Each joint of an arm is divided into pieces, with one force on each piece. Cut the borders of such pieces into the CAD first (`scored()` in `iris.py`), so that every mesh has the same pieces. Without that the forces were different in every mesh, by up to 50 %. The pieces must also be small where a hard part ends or has a corner. One force on a whole flat hid the highest pressure in the finger socket of Iris: 124 % of the limit became 159 % with strips of 0.15 to 1.4 mm at the corners of the steel core. A model of the head of the arm alone does this in three minutes.
+
+The unit results stay in a cache folder outside the repo (variable `OLGA_FEA_CACHE`, else the temp folder). They are made new when the CAD changes. On a laptop that did other work beside it, the first run of `rail.py` took about one hour and that of `link.py` and `iris.py` about one and a half hours each. The next run needs 2 to 4 minutes. The largest models take 3.6 GB of memory in `rail.py` and 4.1 GB in `iris.py`.
 
 ## Compare with Fusion
 

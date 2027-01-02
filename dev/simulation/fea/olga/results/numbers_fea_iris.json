@@ -1,0 +1,146 @@
+{
+ "fea.iris_grip_limit_margin": [
+  1.3,
+  1
+ ],
+ "fea.iris_grip_full_margin": [
+  0.9,
+  1
+ ],
+ "fea.iris_grip_held_margin": [
+  0.8,
+  1
+ ],
+ "fea.iris_side_50N_margin": [
+  1.0,
+  1
+ ],
+ "fea.iris_side_100N_margin": [
+  1.3,
+  1
+ ],
+ "fea.iris_one_finger_100N_margin": [
+  0.5,
+  1
+ ],
+ "fea.iris_grip_held_printed_margin": [
+  1.0,
+  1
+ ],
+ "fea.iris_give_grip_50N_mm": [
+  0.95,
+  2
+ ],
+ "fea.iris_give_side_50N_mm": [
+  1.61,
+  2
+ ],
+ "fea.iris_yield_side_N": [
+  130,
+  0
+ ],
+ "fea.iris_arm_hours_before_pct": [
+  144.0,
+  0
+ ],
+ "fea.iris_arm_hours_pct": [
+  94.0,
+  0
+ ],
+ "fea.iris_arm_tight_before_pct": [
+  166.0,
+  0
+ ],
+ "fea.iris_arm_tight_pct": [
+  83.0,
+  0
+ ],
+ "fea.iris_arm_one_finger_before_pct": [
+  335.0,
+  0
+ ],
+ "fea.iris_arm_one_finger_pct": [
+  242.0,
+  0
+ ],
+ "fea.iris_one_finger_springs_150_N": [
+  139.0,
+  0
+ ],
+ "fea.iris_one_finger_firmware_120_N": [
+  122.0,
+  0
+ ],
+ "fea.iris_arm_carries_120_N": [
+  68,
+  0
+ ],
+ "fea.iris_one_finger_firmware_150_N": [
+  178.0,
+  0
+ ],
+ "fea.iris_arm_carries_150_N": [
+  76,
+  0
+ ],
+ "fea.iris_socket_first_pct": [
+  124.0,
+  0
+ ],
+ "fea.iris_socket_corner_pct": [
+  159.0,
+  0
+ ],
+ "fea.iris_socket_flat_pct": [
+  132.0,
+  0
+ ],
+ "fea.iris_one_finger_over_closed_times": [
+  1.1,
+  1
+ ],
+ "fea.iris_one_finger_over_80_times": [
+  1.5,
+  1
+ ],
+ "fea.iris_one_finger_over_150_times": [
+  2.4,
+  1
+ ],
+ "fea.iris_one_finger_150_MPa": [
+  39.0,
+  0
+ ],
+ "fea.iris_crown_root_150_MPa": [
+  12.0,
+  0
+ ],
+ "fea.iris_snap_teeth_MPa": [
+  27.0,
+  0
+ ],
+ "fea.iris_snap_meet_N": [
+  127.0,
+  0
+ ],
+ "fea.iris_grip_held_max_4_N": [
+  32,
+  0
+ ],
+ "fea.iris_grip_held_max_40_N": [
+  35,
+  0
+ ],
+ "fea.iris_grip_held_max_80_N": [
+  39,
+  0
+ ],
+ "fea.iris_grip_held_max_120_N": [
+  43,
+  0
+ ],
+ "fea.iris_grip_held_max_150_N": [
+  48,
+  0
+ ]
+}
