@@ -124,6 +124,11 @@ def sheets(tmp_path_factory):
     return folder
 
 
+def empty(sheets, kind, test):
+    """The sheet of one test. A run puts its own sheet beside it, and Linux lists the files of a folder in any order."""
+    return next(f for f in sorted((sheets / kind).glob(test + '_*.csv')) if not f.stem.endswith('_simulated'))
+
+
 ANSWERS = {'scale': '1200', 'caliper': '30', 'time': '', 'highest force': '20.5', 'force after': '10'}
 
 
@@ -141,7 +146,7 @@ class Asked(Gripper):
 
 def on_the_bench(sheets, kind, test, answer=None):
     """Run one sheet with a simulated hand. Returns (sheet, hand, the texts that it asked)."""
-    sheet, sim, texts = next((sheets / kind).glob(test + '*[a-z].csv')), SimGripper(kind), []
+    sheet, sim, texts = empty(sheets, kind, test), SimGripper(kind), []
 
     def ask(text):
         texts.append(text)
@@ -157,7 +162,7 @@ def on_the_bench(sheets, kind, test, answer=None):
 @pytest.mark.parametrize('kind', geometry.KINDS)
 @pytest.mark.parametrize('test', ['T10', 'T11', 'T12', 'T13', 'T14', 'T17', 'T18'])
 def test_bench(sheets, clock, capsys, kind, test):
-    sheet = next((sheets / kind).glob(test + '*[a-z].csv'))
+    sheet = empty(sheets, kind, test)
     if test == 'T18':                                             # fewer strokes, to save time
         sheet.write_bytes(sheet.read_bytes().replace(b',25,,', b',3,,'))
     before = sheet.read_bytes()
@@ -214,7 +219,7 @@ def test_first_touch_is_gentle(sheets, clock, kind, most, test):
         return next((v for k, v in ANSWERS.items() if k in text), '25')
     looks = []
     _, g, texts = on_the_bench(sheets, kind, test, answer)
-    blocks = len({r['opening_mm'] for r in bench.Sheet(next((sheets / kind).glob('T12*g.csv'))).rows}) if test == 'T12' else 1
+    blocks = len({r['opening_mm'] for r in bench.Sheet(empty(sheets, kind, 'T12')).rows}) if test == 'T12' else 1
     assert len(looks) >= blocks + 1 and sum('Put it right' in t for t in texts) == 1
     assert max(g.grips[:2]) <= most, 'the first touch, and the one after the no'
 
@@ -222,7 +227,7 @@ def test_first_touch_is_gentle(sheets, clock, kind, most, test):
 def test_bench_goes_on_where_it_stopped(sheets, clock, tmp_path):
     """With a real gripper, here one that only says so."""
     sheet = tmp_path / 'T10_repeatability.csv'
-    sheet.write_bytes(next((sheets / 'rail').glob('T10*y.csv')).read_bytes())
+    sheet.write_bytes(empty(sheets, 'rail', 'T10').read_bytes())
 
     class Real(Gripper):
         def details(self):
@@ -244,7 +249,7 @@ def test_bench_goes_on_where_it_stopped(sheets, clock, tmp_path):
 
 def test_heat_test_cannot_go_on_after_a_break(sheets, clock, tmp_path):
     """The motor has cooled down, the next reading would be wrong."""
-    sheet = bench.Sheet(next((sheets / 'rail').glob('T17*t.csv')))
+    sheet = bench.Sheet(empty(sheets, 'rail', 'T17'))
     sheet.path = tmp_path / 'T17_heat.csv'
     sheet.rows[0]['motor_C'] = '25'
     sheet.save()
@@ -257,7 +262,7 @@ def test_a_stopped_move_is_no_reading(sheets, clock, test):
     """A part between the pads, or fingers that were stopped, must not become a value in the sheet."""
     sim = SimGripper(part=50)
     with pytest.raises(GripperError, match='something stopped|hit something'):
-        bench.run(Gripper(RtuBus(sim)), next((sheets / 'rail').glob(test + '*[a-z].csv')), lambda _: '30')
+        bench.run(Gripper(RtuBus(sim)), empty(sheets, 'rail', test), lambda _: '30')
 
 
 def test_false_stops_are_counted(clock):
@@ -273,9 +278,9 @@ def test_false_stops_are_counted(clock):
 
 def test_bench_refuses(sheets, clock):
     with pytest.raises(ValueError, match='sheet is for the link gripper'):
-        bench.run(Gripper('sim'), next((sheets / 'link').glob('T10*.csv')))
+        bench.run(Gripper('sim'), empty(sheets, 'link', 'T10'))
     with pytest.raises(ValueError, match='done by hand'):
-        bench.run(Gripper('sim'), next((sheets / 'rail').glob('T08*.csv')))
+        bench.run(Gripper('sim'), empty(sheets, 'rail', 'T08'))
 
 
 @pytest.mark.parametrize('kind', geometry.KINDS)
