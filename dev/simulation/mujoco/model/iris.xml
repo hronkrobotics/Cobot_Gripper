@@ -1,0 +1,119 @@
+<mujoco model="OLGA Iris">
+  <!-- design in mechanical/iris as it was on 2027-01-02 13:56. Written by dev/simulation/mujoco/olga_model.py. The motor is a joint: ak45.py ties it to the fingers, so in the viewer alone the fingers are loose -->
+  <compiler angle="radian" meshdir="../assets" autolimits="true"/>
+  <option timestep=".001" integrator="implicitfast" cone="elliptic" impratio="50" iterations="60" ccd_iterations="100" tolerance="1e-9" gravity="0 0 -9.81"/>
+  <size memory="96M"/>
+  <visual><global offwidth="1600" offheight="1200"/><quality shadowsize="4096"/></visual>
+  <default>
+    <default class="gvis"><geom contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="gcol"><geom contype="4" conaffinity="3" group="3" mass="0" friction=".3 .003 .0001" condim="3" rgba=".9 .3 .3 .4"/></default>
+    <default class="gplan"><geom contype="0" conaffinity="0" group="3" mass="0" rgba=".3 .3 .9 .4"/></default>
+    <default class="gpad"><geom contype="4" conaffinity="1" group="3" mass="0" friction=".3 .003 .0001" rgba=".2 .6 .9 .5"/></default>
+    <default class="gline"><geom contype="0" conaffinity="0" group="3" mass="0" rgba=".2 .9 .6 .5"/></default>
+    <default class="grip"><pair condim="4" solref=".004 1" solimp=".99 .999 .001"/></default>
+    <default class="stand"><pair condim="4" solref=".004 1" solimp=".9 .95 .001"/></default></default>
+  <asset><mesh name="v_body_0" file="iris/v_body_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_1" file="iris/v_body_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_2" file="iris/v_body_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_3" file="iris/v_body_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_4" file="iris/v_body_4.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_5" file="iris/v_body_5.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_6" file="iris/v_body_6.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_7" file="iris/v_body_7.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_8" file="iris/v_body_8.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_9" file="iris/v_body_9.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_10" file="iris/v_body_10.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_11" file="iris/v_body_11.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_12" file="iris/v_body_12.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_13" file="iris/v_body_13.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_14" file="iris/v_body_14.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_15" file="iris/v_body_15.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_body_16" file="iris/v_body_16.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_0" file="iris/c_body_hard_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_1" file="iris/c_body_hard_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_2" file="iris/c_body_hard_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_3" file="iris/c_body_hard_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_4" file="iris/c_body_hard_4.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_5" file="iris/c_body_hard_5.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_6" file="iris/c_body_hard_6.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_7" file="iris/c_body_hard_7.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_8" file="iris/c_body_hard_8.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_9" file="iris/c_body_hard_9.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_10" file="iris/c_body_hard_10.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_11" file="iris/c_body_hard_11.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_body_hard_12" file="iris/c_body_hard_12.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_pinion_0" file="iris/v_pinion_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_pinion_1" file="iris/v_pinion_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_pinion_2" file="iris/v_pinion_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm1_0" file="iris/v_arm1_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm1_1" file="iris/v_arm1_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm1_2" file="iris/v_arm1_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm1_3" file="iris/v_arm1_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm1_4" file="iris/v_arm1_4.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm1_5" file="iris/v_arm1_5.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm1_hard_0" file="iris/c_arm1_hard_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm1_hard_1" file="iris/c_arm1_hard_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm1_hard_2" file="iris/c_arm1_hard_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm1_hard_3" file="iris/c_arm1_hard_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm1_pad_0" file="iris/c_arm1_pad_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm2_0" file="iris/v_arm2_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm2_1" file="iris/v_arm2_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm2_2" file="iris/v_arm2_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm2_3" file="iris/v_arm2_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm2_4" file="iris/v_arm2_4.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm2_5" file="iris/v_arm2_5.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm2_hard_0" file="iris/c_arm2_hard_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm2_hard_1" file="iris/c_arm2_hard_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm2_hard_2" file="iris/c_arm2_hard_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm2_hard_3" file="iris/c_arm2_hard_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm2_hard_4" file="iris/c_arm2_hard_4.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm2_pad_0" file="iris/c_arm2_pad_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm3_0" file="iris/v_arm3_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm3_1" file="iris/v_arm3_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm3_2" file="iris/v_arm3_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm3_3" file="iris/v_arm3_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm3_4" file="iris/v_arm3_4.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="v_arm3_5" file="iris/v_arm3_5.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm3_hard_0" file="iris/c_arm3_hard_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm3_hard_1" file="iris/c_arm3_hard_1.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm3_hard_2" file="iris/c_arm3_hard_2.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm3_hard_3" file="iris/c_arm3_hard_3.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm3_hard_4" file="iris/c_arm3_hard_4.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm3_hard_5" file="iris/c_arm3_hard_5.stl" scale=".001 .001 .001" inertia="shell"/>
+<mesh name="c_arm3_pad_0" file="iris/c_arm3_pad_0.stl" scale=".001 .001 .001" inertia="shell"/>
+<material name="o_0" rgba="0.05 0.35 0.2 1" roughness="0.55" metallic="0.0" specular="0.25" shininess="0.45"/>
+<material name="o_1" rgba="0.1 0.1 0.11 1" roughness="0.75" metallic="0.0" specular="0.25" shininess="0.25"/>
+<material name="o_2" rgba="0.12 0.12 0.13 1" roughness="0.42" metallic="0.30000000000000004" specular="0.55" shininess="0.58"/>
+<material name="o_3" rgba="0.12 0.12 0.13 1" roughness="0.55" metallic="0.0" specular="0.25" shininess="0.45"/>
+<material name="o_4" rgba="0.13 0.14 0.16 1" roughness="0.75" metallic="0.0" specular="0.25" shininess="0.25"/>
+<material name="o_5" rgba="0.16 0.17 0.19 1" roughness="0.55" metallic="0.0" specular="0.25" shininess="0.45"/>
+<material name="o_6" rgba="0.17 0.17 0.18 1" roughness="0.42" metallic="0.30000000000000004" specular="0.55" shininess="0.58"/>
+<material name="o_7" rgba="0.17 0.175 0.19 1" roughness="0.42" metallic="0.30000000000000004" specular="0.55" shininess="0.58"/>
+<material name="o_8" rgba="0.33 0.34 0.37 1" roughness="0.42" metallic="0.30000000000000004" specular="0.55" shininess="0.58"/>
+<material name="o_9" rgba="0.45 0.46 0.48 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_10" rgba="0.6 0.61 0.63 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_11" rgba="0.62 0.64 0.67 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_12" rgba="0.68 0.69 0.71 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_13" rgba="0.75 0.25 0.1 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_14" rgba="0.78 0.8 0.82 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_15" rgba="0.8 0.65 0.3 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_16" rgba="0.94 0.5 0.16 1" roughness="0.75" metallic="0" specular="0.25" shininess="0.25"/>
+<material name="o_17" rgba="0.2 0.2 0.21 1" roughness="0.42" metallic="0.30000000000000004" specular="0.55" shininess="0.58"/>
+<material name="o_18" rgba="0.33 0.34 0.36 1" roughness="0.55" metallic="0.0" specular="0.25" shininess="0.45"/>
+<material name="o_19" rgba="0.72 0.73 0.75 1" roughness="0.42" metallic="0.75" specular="0.55" shininess="0.58"/>
+<material name="o_20" rgba="0.93 0.42 0.08 1" roughness="0.75" metallic="0" specular="0.25" shininess="0.25"/></asset>
+  <worldbody><light pos=".3 -.6 .8" dir="-.3 .6 -.8" type="directional"/>
+    <body name="mount" pos="0 0 0" euler="3.14159265358979 0 0">
+<body name="grip_base"><inertial pos="-0.000393064 -0.000265088 0.0557235" mass="0.913287" fullinertia="0.00161217 0.00163081 0.00154622 -1.28997e-05 -5.5559e-06 -1.86258e-05"/><site name="flange" size=".003" group="4"/><site name="tcp" pos="0 0 0.1701" size=".003" group="4"/><geom class="gvis" type="mesh" mesh="v_body_0" material="o_0"/><geom class="gvis" type="mesh" mesh="v_body_1" material="o_1"/><geom class="gvis" type="mesh" mesh="v_body_2" material="o_2"/><geom class="gvis" type="mesh" mesh="v_body_3" material="o_3"/><geom class="gvis" type="mesh" mesh="v_body_4" material="o_4"/><geom class="gvis" type="mesh" mesh="v_body_5" material="o_5"/><geom class="gvis" type="mesh" mesh="v_body_6" material="o_6"/><geom class="gvis" type="mesh" mesh="v_body_7" material="o_7"/><geom class="gvis" type="mesh" mesh="v_body_8" material="o_8"/><geom class="gvis" type="mesh" mesh="v_body_9" material="o_9"/><geom class="gvis" type="mesh" mesh="v_body_10" material="o_10"/><geom class="gvis" type="mesh" mesh="v_body_11" material="o_11"/><geom class="gvis" type="mesh" mesh="v_body_12" material="o_12"/><geom class="gvis" type="mesh" mesh="v_body_13" material="o_13"/><geom class="gvis" type="mesh" mesh="v_body_14" material="o_14"/><geom class="gvis" type="mesh" mesh="v_body_15" material="o_15"/><geom class="gvis" type="mesh" mesh="v_body_16" material="o_16"/><geom name="body_body0" class="gcol" type="mesh" mesh="c_body_hard_0"/><geom name="body_body1" class="gcol" type="mesh" mesh="c_body_hard_1"/><geom name="body_body2" class="gcol" type="mesh" mesh="c_body_hard_2"/><geom name="body_body3" class="gcol" type="mesh" mesh="c_body_hard_3"/><geom name="body_body4" class="gcol" type="mesh" mesh="c_body_hard_4"/><geom name="body_body5" class="gcol" type="mesh" mesh="c_body_hard_5"/><geom name="body_body6" class="gcol" type="mesh" mesh="c_body_hard_6"/><geom name="body_body7" class="gcol" type="mesh" mesh="c_body_hard_7"/><geom name="body_body8" class="gcol" type="mesh" mesh="c_body_hard_8"/><geom name="body_body9" class="gcol" type="mesh" mesh="c_body_hard_9"/><geom name="body_body10" class="gcol" type="mesh" mesh="c_body_hard_10"/><geom name="body_body11" class="gcol" type="mesh" mesh="c_body_hard_11"/><geom name="body_body12" class="gcol" type="mesh" mesh="c_body_hard_12"/>
+<body name="pinion" pos="0 0 0"><joint name="motor" type="hinge" axis="-0 -0 -1" armature="0.0015733" frictionloss="0.119" solreffriction=".002 1" solimpfriction=".99 .999 .001" range="-0.6 5.426339"/><inertial pos="-2.16863e-08 5.46573e-09 0.0838912" mass="0.0636686" fullinertia="5.7721e-06 5.772e-06 6.9452e-06 -8.68202e-11 3.79643e-12 -7.80351e-13"/><geom class="gvis" type="mesh" mesh="v_pinion_0" material="o_6"/><geom class="gvis" type="mesh" mesh="v_pinion_1" material="o_17"/><geom class="gvis" type="mesh" mesh="v_pinion_2" material="o_14"/></body>
+<body name="arm1" pos="0 0.045 0"><joint name="drive_1" type="hinge" axis="0 0 1" damping=".002" armature="2e-5" frictionloss=".004" range="0 2.183379" solreflimit=".004 1" solimplimit=".95 .99 .0005" solreffriction=".002 1" solimpfriction=".99 .999 .001"/><inertial pos="0.00305056 -0.0164195 0.106939" mass="0.172699" fullinertia="0.000191624 0.000137068 9.23889e-05 1.9683e-05 -2.23463e-05 6.47758e-05"/><geom class="gvis" type="mesh" mesh="v_arm1_0" material="o_5"/><geom class="gvis" type="mesh" mesh="v_arm1_1" material="o_6"/><geom class="gvis" type="mesh" mesh="v_arm1_2" material="o_18"/><geom class="gvis" type="mesh" mesh="v_arm1_3" material="o_9"/><geom class="gvis" type="mesh" mesh="v_arm1_4" material="o_19"/><geom class="gvis" type="mesh" mesh="v_arm1_5" material="o_20"/><geom name="knuckle_arm10_1" class="gcol" type="mesh" mesh="c_arm1_hard_0"/><geom name="knuckle_arm11_1" class="gcol" type="mesh" mesh="c_arm1_hard_1"/><geom name="knuckle_arm12_1" class="gcol" type="mesh" mesh="c_arm1_hard_2"/><geom name="knuckle_arm13_1" class="gcol" type="mesh" mesh="c_arm1_hard_3"/><geom name="padc_arm14_1" class="gplan" type="mesh" mesh="c_arm1_pad_0"/><geom name="line_1_0" class="gline" type="capsule" fromto="0.00994429 -0.04389074 0.1217 0.00994429 -0.04389074 0.1296813" size="0.00849358"/><geom name="line_1_1" class="gline" type="capsule" fromto="0.00994429 -0.04389074 0.1296813 0.00994429 -0.04389074 0.1376626" size="0.00849358"/><geom name="line_1_2" class="gline" type="capsule" fromto="0.00994429 -0.04389074 0.1376626 0.00994429 -0.04389074 0.1456439" size="0.00849358"/><geom name="line_1_3" class="gline" type="capsule" fromto="0.00994429 -0.04389074 0.1456439 0.00994429 -0.04389074 0.1536251" size="0.00849358"/><geom name="line_1_4" class="gline" type="capsule" fromto="0.00994429 -0.04389074 0.1536251 0.00994429 -0.04389074 0.1616064" size="0.00849358"/><geom name="pad_1" class="gpad" type="cylinder" pos="0.00994429 -0.04389074 0.1459" size="0.00849358 0.0242"/><geom name="end_1" class="gline" type="cylinder" pos="0.00994429 -0.04389074 0.1657532" size="0.00849358 0.00434679"/><site name="pad_1" pos="0.00994429 -0.04389074 0.1459" size=".002" group="4"/></body>
+<body name="arm2" pos="-0.0389711 -0.0225 0"><joint name="drive_2" type="hinge" axis="0 0 1" damping=".002" armature="2e-5" frictionloss=".004" range="0 2.183379" solreflimit=".004 1" solimplimit=".95 .99 .0005" solreffriction=".002 1" solimpfriction=".99 .999 .001"/><inertial pos="0.0126944 0.0108516 0.106939" mass="0.172699" fullinertia="0.000167753 0.000160939 9.23889e-05 -3.3465e-05 -4.49244e-05 -5.17403e-05"/><geom class="gvis" type="mesh" mesh="v_arm2_0" material="o_5"/><geom class="gvis" type="mesh" mesh="v_arm2_1" material="o_6"/><geom class="gvis" type="mesh" mesh="v_arm2_2" material="o_18"/><geom class="gvis" type="mesh" mesh="v_arm2_3" material="o_9"/><geom class="gvis" type="mesh" mesh="v_arm2_4" material="o_19"/><geom class="gvis" type="mesh" mesh="v_arm2_5" material="o_20"/><geom name="knuckle_arm20_2" class="gcol" type="mesh" mesh="c_arm2_hard_0"/><geom name="knuckle_arm21_2" class="gcol" type="mesh" mesh="c_arm2_hard_1"/><geom name="knuckle_arm22_2" class="gcol" type="mesh" mesh="c_arm2_hard_2"/><geom name="knuckle_arm23_2" class="gcol" type="mesh" mesh="c_arm2_hard_3"/><geom name="knuckle_arm24_2" class="gcol" type="mesh" mesh="c_arm2_hard_4"/><geom name="padc_arm25_2" class="gplan" type="mesh" mesh="c_arm2_pad_0"/><geom name="line_2_0" class="gline" type="capsule" fromto="0.03304602 0.03054922 0.1217 0.03304602 0.03054922 0.1296813" size="0.00849358"/><geom name="line_2_1" class="gline" type="capsule" fromto="0.03304602 0.03054922 0.1296813 0.03304602 0.03054922 0.1376626" size="0.00849358"/><geom name="line_2_2" class="gline" type="capsule" fromto="0.03304602 0.03054922 0.1376626 0.03304602 0.03054922 0.1456439" size="0.00849358"/><geom name="line_2_3" class="gline" type="capsule" fromto="0.03304602 0.03054922 0.1456439 0.03304602 0.03054922 0.1536251" size="0.00849358"/><geom name="line_2_4" class="gline" type="capsule" fromto="0.03304602 0.03054922 0.1536251 0.03304602 0.03054922 0.1616064" size="0.00849358"/><geom name="pad_2" class="gpad" type="cylinder" pos="0.03304602 0.03054922 0.1459" size="0.00849358 0.0242"/><geom name="end_2" class="gline" type="cylinder" pos="0.03304602 0.03054922 0.1657532" size="0.00849358 0.00434679"/><site name="pad_2" pos="0.03304602 0.03054922 0.1459" size=".002" group="4"/></body>
+<body name="arm3" pos="0.0389711 -0.0225 0"><joint name="drive_3" type="hinge" axis="0 0 1" damping=".002" armature="2e-5" frictionloss=".004" range="0 2.183379" solreflimit=".004 1" solimplimit=".95 .99 .0005" solreffriction=".002 1" solimpfriction=".99 .999 .001"/><inertial pos="-0.0157449 0.0055679 0.106939" mass="0.172699" fullinertia="0.000133661 0.000195031 9.23889e-05 1.37819e-05 6.72706e-05 -1.30355e-05"/><geom class="gvis" type="mesh" mesh="v_arm3_0" material="o_5"/><geom class="gvis" type="mesh" mesh="v_arm3_1" material="o_6"/><geom class="gvis" type="mesh" mesh="v_arm3_2" material="o_18"/><geom class="gvis" type="mesh" mesh="v_arm3_3" material="o_9"/><geom class="gvis" type="mesh" mesh="v_arm3_4" material="o_19"/><geom class="gvis" type="mesh" mesh="v_arm3_5" material="o_20"/><geom name="knuckle_arm30_3" class="gcol" type="mesh" mesh="c_arm3_hard_0"/><geom name="knuckle_arm31_3" class="gcol" type="mesh" mesh="c_arm3_hard_1"/><geom name="knuckle_arm32_3" class="gcol" type="mesh" mesh="c_arm3_hard_2"/><geom name="knuckle_arm33_3" class="gcol" type="mesh" mesh="c_arm3_hard_3"/><geom name="knuckle_arm34_3" class="gcol" type="mesh" mesh="c_arm3_hard_4"/><geom name="knuckle_arm35_3" class="gcol" type="mesh" mesh="c_arm3_hard_5"/><geom name="padc_arm36_3" class="gplan" type="mesh" mesh="c_arm3_pad_0"/><geom name="line_3_0" class="gline" type="capsule" fromto="-0.04297168 0.01333596 0.1217 -0.04297168 0.01333596 0.1296813" size="0.00849358"/><geom name="line_3_1" class="gline" type="capsule" fromto="-0.04297168 0.01333596 0.1296813 -0.04297168 0.01333596 0.1376626" size="0.00849358"/><geom name="line_3_2" class="gline" type="capsule" fromto="-0.04297168 0.01333596 0.1376626 -0.04297168 0.01333596 0.1456439" size="0.00849358"/><geom name="line_3_3" class="gline" type="capsule" fromto="-0.04297168 0.01333596 0.1456439 -0.04297168 0.01333596 0.1536251" size="0.00849358"/><geom name="line_3_4" class="gline" type="capsule" fromto="-0.04297168 0.01333596 0.1536251 -0.04297168 0.01333596 0.1616064" size="0.00849358"/><geom name="pad_3" class="gpad" type="cylinder" pos="-0.04297168 0.01333596 0.1459" size="0.00849358 0.0242"/><geom name="end_3" class="gline" type="cylinder" pos="-0.04297168 0.01333596 0.1657532" size="0.00849358 0.00434679"/><site name="pad_3" pos="-0.04297168 0.01333596 0.1459" size=".002" group="4"/></body></body></body>
+    
+  </worldbody>
+  <tendon></tendon>
+  <contact></contact>
+  <equality></equality>
+  <actuator><motor name="motor" joint="motor"/></actuator>
+  <sensor><force name="flange_f" site="flange"/><torque name="flange_t" site="flange"/></sensor>
+</mujoco>

@@ -8,7 +8,7 @@
  "models": {
   "link": "6af570f97006",
   "rail": "42bba6a85e1d",
-  "iris": "936e25815d9d"
+  "iris": "caa6889df139"
  },
  "off": [
   {
@@ -22,6 +22,8 @@
      "mean": 1.2522,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -30,6 +32,8 @@
      "mean": 2.523,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
@@ -38,6 +42,8 @@
      "mean": 3.7984,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -46,6 +52,8 @@
      "mean": 5.0638,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -54,6 +62,8 @@
      "mean": 6.3304,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -62,6 +72,8 @@
      "mean": 7.5968,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -81,6 +93,8 @@
      "mean": 1.2525,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -89,6 +103,8 @@
      "mean": 2.5282,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 3,
      "of": 24
     },
@@ -97,6 +113,8 @@
      "mean": 3.7982,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -105,6 +123,8 @@
      "mean": 5.0639,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -113,6 +133,8 @@
      "mean": 6.3304,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -121,6 +143,8 @@
      "mean": 7.5963,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -140,6 +164,8 @@
      "mean": 1.255,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -148,6 +174,8 @@
      "mean": 2.5258,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 5,
      "of": 24
     },
@@ -156,6 +184,8 @@
      "mean": 3.7983,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -164,6 +194,8 @@
      "mean": 5.0637,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -172,6 +204,8 @@
      "mean": 6.3305,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -180,6 +214,8 @@
      "mean": 7.5966,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -199,6 +235,8 @@
      "mean": 1.2546,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -207,6 +245,8 @@
      "mean": 2.5268,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -215,6 +255,8 @@
      "mean": 3.7984,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -223,6 +265,8 @@
      "mean": 5.0637,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -231,6 +275,8 @@
      "mean": 6.3313,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -239,6 +285,8 @@
      "mean": 7.5971,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -258,6 +306,8 @@
      "mean": 1.2647,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -266,6 +316,8 @@
      "mean": 2.5318,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -274,6 +326,8 @@
      "mean": 3.7975,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -282,6 +336,8 @@
      "mean": 5.0641,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -290,6 +346,8 @@
      "mean": 6.3325,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -298,6 +356,8 @@
      "mean": 7.6028,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -317,6 +377,8 @@
      "mean": 1.2638,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -325,6 +387,8 @@
      "mean": 2.5307,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -333,6 +397,8 @@
      "mean": 3.7988,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -341,6 +407,8 @@
      "mean": 5.0662,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -349,6 +417,8 @@
      "mean": 6.3352,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -357,6 +427,8 @@
      "mean": 7.5928,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -376,6 +448,8 @@
      "mean": 1.2676,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24,
      "points": [
@@ -506,6 +580,8 @@
      "mean": 2.5299,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 3,
      "of": 24,
      "points": [
@@ -636,6 +712,8 @@
      "mean": 3.7987,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -766,6 +844,8 @@
      "mean": 5.0645,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -896,6 +976,8 @@
      "mean": 6.3321,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -1026,6 +1108,8 @@
      "mean": 7.5956,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -1167,6 +1251,8 @@
      "mean": 1.2658,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1175,6 +1261,8 @@
      "mean": 2.5298,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1183,6 +1271,8 @@
      "mean": 3.798,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1191,6 +1281,8 @@
      "mean": 5.0646,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1199,6 +1291,8 @@
      "mean": 6.3283,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1207,6 +1301,8 @@
      "mean": 7.6006,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1226,6 +1322,8 @@
      "mean": 1.2636,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1234,6 +1332,8 @@
      "mean": 2.5267,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 4,
      "of": 24
     },
@@ -1242,6 +1342,8 @@
      "mean": 3.7989,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1250,6 +1352,8 @@
      "mean": 5.0672,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1258,6 +1362,8 @@
      "mean": 6.3337,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1266,6 +1372,8 @@
      "mean": 7.5984,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1285,6 +1393,8 @@
      "mean": 1.264,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 9,
      "of": 24
     },
@@ -1293,6 +1403,8 @@
      "mean": 2.5314,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1301,6 +1413,8 @@
      "mean": 3.8025,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1309,6 +1423,8 @@
      "mean": 5.0615,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1317,6 +1433,8 @@
      "mean": 6.331,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1325,6 +1443,8 @@
      "mean": 7.5975,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1344,6 +1464,8 @@
      "mean": 1.2642,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1352,6 +1474,8 @@
      "mean": 2.5314,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1360,6 +1484,8 @@
      "mean": 3.7957,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1368,6 +1494,8 @@
      "mean": 5.0612,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1376,6 +1504,8 @@
      "mean": 6.3315,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1384,6 +1514,8 @@
      "mean": 7.5951,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1403,6 +1535,8 @@
      "mean": 1.2608,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1411,6 +1545,8 @@
      "mean": 2.5307,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1419,6 +1555,8 @@
      "mean": 3.7986,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1427,6 +1565,8 @@
      "mean": 5.0615,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1435,6 +1575,8 @@
      "mean": 6.3294,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1443,6 +1585,8 @@
      "mean": 7.5947,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1462,6 +1606,8 @@
      "mean": 1.2649,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1470,6 +1616,8 @@
      "mean": 2.531,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1478,6 +1626,8 @@
      "mean": 3.7982,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1486,6 +1636,8 @@
      "mean": 5.0631,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1494,6 +1646,8 @@
      "mean": 6.3286,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1502,6 +1656,8 @@
      "mean": 7.5984,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1521,6 +1677,8 @@
      "mean": 1.2602,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1529,6 +1687,8 @@
      "mean": 2.5329,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1537,6 +1697,8 @@
      "mean": 3.7976,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1545,6 +1707,8 @@
      "mean": 5.0624,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1553,6 +1717,8 @@
      "mean": 6.3301,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1561,6 +1727,8 @@
      "mean": 7.5935,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1580,6 +1748,8 @@
      "mean": 1.2629,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1588,6 +1758,8 @@
      "mean": 2.5267,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 4,
      "of": 24
     },
@@ -1596,6 +1768,8 @@
      "mean": 3.8003,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1604,6 +1778,8 @@
      "mean": 5.0643,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1612,6 +1788,8 @@
      "mean": 6.3321,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1620,6 +1798,8 @@
      "mean": 7.5985,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1639,6 +1819,8 @@
      "mean": 1.2614,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1647,6 +1829,8 @@
      "mean": 2.5258,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
@@ -1655,6 +1839,8 @@
      "mean": 3.8006,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1663,6 +1849,8 @@
      "mean": 5.0646,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1671,6 +1859,8 @@
      "mean": 6.3359,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1679,6 +1869,8 @@
      "mean": 7.5953,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1698,6 +1890,8 @@
      "mean": 1.2609,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1706,6 +1900,8 @@
      "mean": 2.5307,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1714,6 +1910,8 @@
      "mean": 3.7986,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1722,6 +1920,8 @@
      "mean": 5.063,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1730,6 +1930,8 @@
      "mean": 6.3304,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1738,6 +1940,8 @@
      "mean": 7.598,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1757,6 +1961,8 @@
      "mean": 1.2629,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1765,6 +1971,8 @@
      "mean": 2.5314,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1773,6 +1981,8 @@
      "mean": 3.798,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1781,6 +1991,8 @@
      "mean": 5.0643,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1789,6 +2001,8 @@
      "mean": 6.3327,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1797,6 +2011,8 @@
      "mean": 7.5992,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1816,6 +2032,8 @@
      "mean": 1.2617,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1824,6 +2042,8 @@
      "mean": 2.529,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1832,6 +2052,8 @@
      "mean": 3.7977,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1840,6 +2062,8 @@
      "mean": 5.0643,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1848,6 +2072,8 @@
      "mean": 6.3295,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1856,6 +2082,8 @@
      "mean": 7.5953,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1875,6 +2103,8 @@
      "mean": 1.2667,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -1883,6 +2113,8 @@
      "mean": 2.5287,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1891,6 +2123,8 @@
      "mean": 3.7991,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1899,6 +2133,8 @@
      "mean": 5.0649,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1907,6 +2143,8 @@
      "mean": 6.3308,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -1915,6 +2153,8 @@
      "mean": 7.5963,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -1934,6 +2174,8 @@
      "mean": 0.0053,
      "worst": 0.011,
      "worst_from": 15.0,
+     "worst_held": 0.011,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -1942,6 +2184,8 @@
      "mean": 0.0093,
      "worst": 0.025,
      "worst_from": 300.0,
+     "worst_held": 0.025,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -1950,6 +2194,8 @@
      "mean": 0.0072,
      "worst": 0.014,
      "worst_from": 165.0,
+     "worst_held": 0.014,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -1958,6 +2204,8 @@
      "mean": 0.006,
      "worst": 0.011,
      "worst_from": 0.0,
+     "worst_held": 0.011,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -1966,6 +2214,8 @@
      "mean": 0.0057,
      "worst": 0.014,
      "worst_from": 150.0,
+     "worst_held": 0.014,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -1974,6 +2224,8 @@
      "mean": 0.0077,
      "worst": 0.017,
      "worst_from": 315.0,
+     "worst_held": 0.017,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -1993,6 +2245,8 @@
      "mean": 0.0037,
      "worst": 0.007,
      "worst_from": 30.0,
+     "worst_held": 0.007,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -2123,6 +2377,8 @@
      "mean": 0.0036,
      "worst": 0.009,
      "worst_from": 0.0,
+     "worst_held": 0.009,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -2253,6 +2509,8 @@
      "mean": 0.0049,
      "worst": 0.015,
      "worst_from": 0.0,
+     "worst_held": 0.015,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -2383,6 +2641,8 @@
      "mean": 0.0057,
      "worst": 0.066,
      "worst_from": 270.0,
+     "worst_held": 0.066,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -2513,6 +2773,8 @@
      "mean": 0.0083,
      "worst": 0.031,
      "worst_from": 120.0,
+     "worst_held": 0.031,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -2643,6 +2905,8 @@
      "mean": 0.0109,
      "worst": 0.038,
      "worst_from": 300.0,
+     "worst_held": 0.038,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -2784,6 +3048,8 @@
      "mean": 0.0063,
      "worst": 0.014,
      "worst_from": 45.0,
+     "worst_held": 0.014,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2792,6 +3058,8 @@
      "mean": 0.006,
      "worst": 0.012,
      "worst_from": 0.0,
+     "worst_held": 0.012,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2800,6 +3068,8 @@
      "mean": 0.0086,
      "worst": 0.017,
      "worst_from": 345.0,
+     "worst_held": 0.017,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2808,6 +3078,8 @@
      "mean": 0.0099,
      "worst": 0.047,
      "worst_from": 255.0,
+     "worst_held": 0.047,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2816,6 +3088,8 @@
      "mean": 0.0072,
      "worst": 0.015,
      "worst_from": 75.0,
+     "worst_held": 0.015,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2824,6 +3098,8 @@
      "mean": 0.009,
      "worst": 0.036,
      "worst_from": 300.0,
+     "worst_held": 0.036,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -2843,6 +3119,8 @@
      "mean": 0.0111,
      "worst": 0.022,
      "worst_from": 0.0,
+     "worst_held": 0.022,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2851,6 +3129,8 @@
      "mean": 0.0106,
      "worst": 0.03,
      "worst_from": 90.0,
+     "worst_held": 0.03,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2859,6 +3139,8 @@
      "mean": 0.0177,
      "worst": 0.066,
      "worst_from": 315.0,
+     "worst_held": 0.066,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2867,6 +3149,8 @@
      "mean": 0.0204,
      "worst": 0.06,
      "worst_from": 60.0,
+     "worst_held": 0.06,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2875,6 +3159,8 @@
      "mean": 0.0198,
      "worst": 0.097,
      "worst_from": 90.0,
+     "worst_held": 0.097,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2883,6 +3169,8 @@
      "mean": 0.0287,
      "worst": 0.075,
      "worst_from": 120.0,
+     "worst_held": 0.075,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -2902,6 +3190,8 @@
      "mean": 0.0157,
      "worst": 0.032,
      "worst_from": 30.0,
+     "worst_held": 0.032,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2910,6 +3200,8 @@
      "mean": 0.0192,
      "worst": 0.035,
      "worst_from": 165.0,
+     "worst_held": 0.035,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2918,6 +3210,8 @@
      "mean": 0.0158,
      "worst": 0.025,
      "worst_from": 15.0,
+     "worst_held": 0.025,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2926,6 +3220,8 @@
      "mean": 0.0244,
      "worst": 0.056,
      "worst_from": 105.0,
+     "worst_held": 0.056,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2934,6 +3230,8 @@
      "mean": 0.0208,
      "worst": 0.053,
      "worst_from": 105.0,
+     "worst_held": 0.053,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -2942,6 +3240,8 @@
      "mean": 0.0274,
      "worst": 0.079,
      "worst_from": 300.0,
+     "worst_held": 0.079,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -2961,6 +3261,8 @@
      "mean": 1.2491,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -2969,6 +3271,8 @@
      "mean": 2.5228,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
@@ -2977,6 +3281,8 @@
      "mean": 3.7981,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -2985,6 +3291,8 @@
      "mean": 5.0633,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -2993,6 +3301,8 @@
      "mean": 6.3299,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3001,6 +3311,8 @@
      "mean": 7.5968,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -3020,6 +3332,8 @@
      "mean": 1.2507,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -3028,6 +3342,8 @@
      "mean": 2.5244,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 4,
      "of": 24
     },
@@ -3036,6 +3352,8 @@
      "mean": 3.7981,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3044,6 +3362,8 @@
      "mean": 5.0635,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3052,6 +3372,8 @@
      "mean": 6.3302,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3060,6 +3382,8 @@
      "mean": 7.5962,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -3079,6 +3403,8 @@
      "mean": 1.2538,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -3087,6 +3413,8 @@
      "mean": 2.5242,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
@@ -3095,6 +3423,8 @@
      "mean": 3.798,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3103,6 +3433,8 @@
      "mean": 5.064,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3111,6 +3443,8 @@
      "mean": 6.3304,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3119,6 +3453,8 @@
      "mean": 7.5967,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -3138,6 +3474,8 @@
      "mean": 1.255,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -3146,6 +3484,8 @@
      "mean": 2.525,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 5,
      "of": 24
     },
@@ -3154,6 +3494,8 @@
      "mean": 3.7981,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3162,6 +3504,8 @@
      "mean": 5.064,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3170,6 +3514,8 @@
      "mean": 6.3302,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3178,6 +3524,8 @@
      "mean": 7.5972,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -3197,6 +3545,8 @@
      "mean": 1.266,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 9,
      "of": 24
     },
@@ -3205,6 +3555,8 @@
      "mean": 2.5323,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3213,6 +3565,8 @@
      "mean": 3.797,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3221,6 +3575,8 @@
      "mean": 5.0616,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3229,6 +3585,8 @@
      "mean": 6.3237,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3237,6 +3595,8 @@
      "mean": 7.604,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -3256,6 +3616,8 @@
      "mean": 1.2636,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -3264,6 +3626,8 @@
      "mean": 2.5269,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 3,
      "of": 24
     },
@@ -3272,6 +3636,8 @@
      "mean": 3.7987,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3280,6 +3646,8 @@
      "mean": 5.0598,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3288,6 +3656,8 @@
      "mean": 6.3306,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -3296,6 +3666,8 @@
      "mean": 7.605,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -3315,6 +3687,8 @@
      "mean": 1.2642,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 9,
      "of": 24,
      "points": [
@@ -3445,6 +3819,8 @@
      "mean": 2.5312,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -3575,6 +3951,8 @@
      "mean": 3.7985,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -3705,6 +4083,8 @@
      "mean": 5.0648,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -3835,6 +4215,8 @@
      "mean": 6.3327,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -3965,6 +4347,8 @@
      "mean": 7.601,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24,
      "points": [
@@ -4106,6 +4490,8 @@
      "mean": 1.2663,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4114,6 +4500,8 @@
      "mean": 2.5325,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4122,6 +4510,8 @@
      "mean": 3.7995,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4130,6 +4520,8 @@
      "mean": 5.0642,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4138,6 +4530,8 @@
      "mean": 6.3301,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4146,6 +4540,8 @@
      "mean": 7.5991,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4165,6 +4561,8 @@
      "mean": 1.2655,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4173,6 +4571,8 @@
      "mean": 2.5319,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4181,6 +4581,8 @@
      "mean": 3.7974,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4189,6 +4591,8 @@
      "mean": 5.0688,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4197,6 +4601,8 @@
      "mean": 6.3317,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4205,6 +4611,8 @@
      "mean": 7.5998,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4224,6 +4632,8 @@
      "mean": 1.2642,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4232,6 +4642,8 @@
      "mean": 2.5303,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4240,6 +4652,8 @@
      "mean": 3.7979,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4248,6 +4662,8 @@
      "mean": 5.0612,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4256,6 +4672,8 @@
      "mean": 6.3297,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4264,6 +4682,8 @@
      "mean": 7.598,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4283,6 +4703,8 @@
      "mean": 1.2643,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4291,6 +4713,8 @@
      "mean": 2.5304,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4299,6 +4723,8 @@
      "mean": 3.7982,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4307,6 +4733,8 @@
      "mean": 5.0633,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4315,6 +4743,8 @@
      "mean": 6.3316,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4323,6 +4753,8 @@
      "mean": 7.5979,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4342,6 +4774,8 @@
      "mean": 1.2641,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4350,6 +4784,8 @@
      "mean": 2.5306,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4358,6 +4794,8 @@
      "mean": 3.798,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4366,6 +4804,8 @@
      "mean": 5.0604,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4374,6 +4814,8 @@
      "mean": 6.3302,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4382,6 +4824,8 @@
      "mean": 7.6013,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4401,6 +4845,8 @@
      "mean": 1.2637,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4409,6 +4855,8 @@
      "mean": 2.5297,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4417,6 +4865,8 @@
      "mean": 3.7984,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4425,6 +4875,8 @@
      "mean": 5.0638,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4433,6 +4885,8 @@
      "mean": 6.3311,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4441,6 +4895,8 @@
      "mean": 7.5977,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4460,6 +4916,8 @@
      "mean": 1.2643,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4468,6 +4926,8 @@
      "mean": 2.5303,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4476,6 +4936,8 @@
      "mean": 3.798,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4484,6 +4946,8 @@
      "mean": 5.0641,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4492,6 +4956,8 @@
      "mean": 6.3328,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4500,6 +4966,8 @@
      "mean": 7.6033,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4519,6 +4987,8 @@
      "mean": 1.2625,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4527,6 +4997,8 @@
      "mean": 2.5305,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4535,6 +5007,8 @@
      "mean": 3.7985,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4543,6 +5017,8 @@
      "mean": 5.0652,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4551,6 +5027,8 @@
      "mean": 6.3302,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4559,6 +5037,8 @@
      "mean": 7.5972,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4578,6 +5058,8 @@
      "mean": 1.2642,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4586,6 +5068,8 @@
      "mean": 2.5333,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4594,6 +5078,8 @@
      "mean": 3.8005,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4602,6 +5088,8 @@
      "mean": 5.0671,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4610,6 +5098,8 @@
      "mean": 6.3304,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4618,6 +5108,8 @@
      "mean": 7.6066,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4637,6 +5129,8 @@
      "mean": 1.2651,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4645,6 +5139,8 @@
      "mean": 2.5301,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4653,6 +5149,8 @@
      "mean": 3.7982,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4661,6 +5159,8 @@
      "mean": 5.0675,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4669,6 +5169,8 @@
      "mean": 6.3292,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4677,6 +5179,8 @@
      "mean": 7.5981,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4696,6 +5200,8 @@
      "mean": 1.2623,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4704,6 +5210,8 @@
      "mean": 2.531,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4712,6 +5220,8 @@
      "mean": 3.7982,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4720,6 +5230,8 @@
      "mean": 5.0646,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4728,6 +5240,8 @@
      "mean": 6.3315,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4736,6 +5250,8 @@
      "mean": 7.5959,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4755,6 +5271,8 @@
      "mean": 1.2643,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4763,6 +5281,8 @@
      "mean": 2.5355,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4771,6 +5291,8 @@
      "mean": 3.7981,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4779,6 +5301,8 @@
      "mean": 5.0631,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4787,6 +5311,8 @@
      "mean": 6.3321,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4795,6 +5321,8 @@
      "mean": 7.5959,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4814,6 +5342,8 @@
      "mean": 1.264,
      "worst": 2.0,
      "worst_from": 90.0,
+     "worst_held": 2.0,
+     "lost": 0,
      "centred": 10,
      "of": 24
     },
@@ -4822,6 +5352,8 @@
      "mean": 2.5311,
      "worst": 4.0,
      "worst_from": 90.0,
+     "worst_held": 4.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4830,6 +5362,8 @@
      "mean": 3.7988,
      "worst": 6.0,
      "worst_from": 90.0,
+     "worst_held": 6.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4838,6 +5372,8 @@
      "mean": 5.0643,
      "worst": 8.0,
      "worst_from": 90.0,
+     "worst_held": 8.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4846,6 +5382,8 @@
      "mean": 6.3327,
      "worst": 10.0,
      "worst_from": 90.0,
+     "worst_held": 10.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     },
@@ -4854,6 +5392,8 @@
      "mean": 7.5991,
      "worst": 12.0,
      "worst_from": 90.0,
+     "worst_held": 12.0,
+     "lost": 0,
      "centred": 2,
      "of": 24
     }
@@ -4873,6 +5413,8 @@
      "mean": 0.0008,
      "worst": 0.004,
      "worst_from": 45.0,
+     "worst_held": 0.004,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -4881,6 +5423,8 @@
      "mean": 0.0022,
      "worst": 0.011,
      "worst_from": 60.0,
+     "worst_held": 0.011,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -4889,6 +5433,8 @@
      "mean": 0.0017,
      "worst": 0.006,
      "worst_from": 240.0,
+     "worst_held": 0.006,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -4897,6 +5443,8 @@
      "mean": 0.0023,
      "worst": 0.01,
      "worst_from": 285.0,
+     "worst_held": 0.01,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -4905,6 +5453,8 @@
      "mean": 0.0016,
      "worst": 0.005,
      "worst_from": 165.0,
+     "worst_held": 0.005,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -4913,6 +5463,8 @@
      "mean": 0.0017,
      "worst": 0.007,
      "worst_from": 45.0,
+     "worst_held": 0.007,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -4932,6 +5484,8 @@
      "mean": 0.0154,
      "worst": 0.031,
      "worst_from": 30.0,
+     "worst_held": 0.031,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -5062,6 +5616,8 @@
      "mean": 0.0161,
      "worst": 0.028,
      "worst_from": 15.0,
+     "worst_held": 0.028,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -5192,6 +5748,8 @@
      "mean": 0.0189,
      "worst": 0.043,
      "worst_from": 45.0,
+     "worst_held": 0.043,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -5322,6 +5880,8 @@
      "mean": 0.0234,
      "worst": 0.074,
      "worst_from": 30.0,
+     "worst_held": 0.074,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -5452,6 +6012,8 @@
      "mean": 0.0163,
      "worst": 0.045,
      "worst_from": 255.0,
+     "worst_held": 0.045,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -5582,6 +6144,8 @@
      "mean": 0.0306,
      "worst": 0.11,
      "worst_from": 45.0,
+     "worst_held": 0.11,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
@@ -5723,6 +6287,8 @@
      "mean": 0.0005,
      "worst": 0.002,
      "worst_from": 0.0,
+     "worst_held": 0.002,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5731,6 +6297,8 @@
      "mean": 0.0008,
      "worst": 0.002,
      "worst_from": 75.0,
+     "worst_held": 0.002,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5739,6 +6307,8 @@
      "mean": 0.0005,
      "worst": 0.002,
      "worst_from": 15.0,
+     "worst_held": 0.002,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5747,6 +6317,8 @@
      "mean": 0.0035,
      "worst": 0.072,
      "worst_from": 90.0,
+     "worst_held": 0.072,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5755,6 +6327,8 @@
      "mean": 0.0024,
      "worst": 0.039,
      "worst_from": 270.0,
+     "worst_held": 0.039,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5763,6 +6337,8 @@
      "mean": 0.0277,
      "worst": 0.123,
      "worst_from": 255.0,
+     "worst_held": 0.123,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -5782,6 +6358,8 @@
      "mean": 0.0013,
      "worst": 0.004,
      "worst_from": 75.0,
+     "worst_held": 0.004,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5790,6 +6368,8 @@
      "mean": 0.0007,
      "worst": 0.002,
      "worst_from": 0.0,
+     "worst_held": 0.002,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5798,6 +6378,8 @@
      "mean": 0.0028,
      "worst": 0.019,
      "worst_from": 270.0,
+     "worst_held": 0.019,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5806,6 +6388,8 @@
      "mean": 0.0092,
      "worst": 0.059,
      "worst_from": 285.0,
+     "worst_held": 0.059,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5814,6 +6398,8 @@
      "mean": 0.0053,
      "worst": 0.046,
      "worst_from": 300.0,
+     "worst_held": 0.046,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5822,6 +6408,8 @@
      "mean": 0.0222,
      "worst": 0.108,
      "worst_from": 225.0,
+     "worst_held": 0.108,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -5841,6 +6429,8 @@
      "mean": 0.0008,
      "worst": 0.002,
      "worst_from": 45.0,
+     "worst_held": 0.002,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5849,6 +6439,8 @@
      "mean": 0.0008,
      "worst": 0.002,
      "worst_from": 0.0,
+     "worst_held": 0.002,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5857,6 +6449,8 @@
      "mean": 0.002,
      "worst": 0.01,
      "worst_from": 285.0,
+     "worst_held": 0.01,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5865,6 +6459,8 @@
      "mean": 0.0057,
      "worst": 0.038,
      "worst_from": 240.0,
+     "worst_held": 0.038,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5873,6 +6469,8 @@
      "mean": 0.0147,
      "worst": 0.072,
      "worst_from": 120.0,
+     "worst_held": 0.072,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
@@ -5881,6 +6479,8 @@
      "mean": 0.0189,
      "worst": 0.083,
      "worst_from": 90.0,
+     "worst_held": 0.083,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -5897,55 +6497,67 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0069,
-     "worst": 0.01,
-     "worst_from": 210.0,
+     "mean": 0.0066,
+     "worst": 0.011,
+     "worst_from": 15.0,
+     "worst_held": 0.011,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0069,
-     "worst": 0.01,
-     "worst_from": 0.0,
+     "mean": 0.0062,
+     "worst": 0.009,
+     "worst_from": 75.0,
+     "worst_held": 0.009,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0072,
-     "worst": 0.011,
-     "worst_from": 60.0,
+     "mean": 0.0068,
+     "worst": 0.01,
+     "worst_from": 135.0,
+     "worst_held": 0.01,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.9653,
-     "worst": 7.692,
+     "mean": 0.3501,
+     "worst": 6.836,
      "worst_from": 195.0,
-     "centred": 21,
+     "worst_held": 6.836,
+     "lost": 2,
+     "centred": 22,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 3.2671,
-     "worst": 9.617,
-     "worst_from": 195.0,
+     "mean": 3.2635,
+     "worst": 9.62,
+     "worst_from": 75.0,
+     "worst_held": 9.62,
+     "lost": 0,
      "centred": 15,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 5.3943,
-     "worst": 11.863,
-     "worst_from": 195.0,
+     "mean": 5.3939,
+     "worst": 11.851,
+     "worst_from": 75.0,
+     "worst_held": 11.851,
+     "lost": 3,
      "centred": 9,
      "of": 24
     }
    ],
    "always_centred_up_to": 6.0,
-   "not_held": 3,
+   "not_held": 5,
    "runs": 145
   },
   {
@@ -5956,49 +6568,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.011,
-     "worst": 0.02,
-     "worst_from": 330.0,
+     "mean": 0.0114,
+     "worst": 0.021,
+     "worst_from": 60.0,
+     "worst_held": 0.021,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0102,
-     "worst": 0.022,
+     "mean": 0.012,
+     "worst": 0.025,
      "worst_from": 0.0,
+     "worst_held": 0.025,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.7114,
-     "worst": 5.612,
+     "mean": 0.7077,
+     "worst": 5.608,
      "worst_from": 75.0,
+     "worst_held": 5.608,
+     "lost": 0,
      "centred": 21,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 2.5383,
-     "worst": 7.712,
+     "mean": 2.542,
+     "worst": 7.718,
      "worst_from": 75.0,
+     "worst_held": 7.718,
+     "lost": 0,
      "centred": 15,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 4.2372,
-     "worst": 9.783,
-     "worst_from": 315.0,
+     "mean": 4.2497,
+     "worst": 9.781,
+     "worst_from": 195.0,
+     "worst_held": 9.781,
+     "lost": 0,
      "centred": 9,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 6.401,
-     "worst": 11.844,
-     "worst_from": 195.0,
+     "mean": 6.39,
+     "worst": 11.838,
+     "worst_from": 75.0,
+     "worst_held": 11.838,
+     "lost": 3,
      "centred": 3,
      "of": 24
     }
@@ -6015,49 +6639,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0152,
-     "worst": 0.029,
-     "worst_from": 300.0,
+     "mean": 0.019,
+     "worst": 0.038,
+     "worst_from": 345.0,
+     "worst_held": 0.038,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.4625,
-     "worst": 3.596,
-     "worst_from": 315.0,
+     "mean": 0.4555,
+     "worst": 3.565,
+     "worst_from": 195.0,
+     "worst_held": 3.565,
+     "lost": 0,
      "centred": 21,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 1.8307,
-     "worst": 5.658,
+     "mean": 1.831,
+     "worst": 5.656,
      "worst_from": 195.0,
+     "worst_held": 5.656,
+     "lost": 0,
      "centred": 15,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 3.6022,
-     "worst": 7.712,
-     "worst_from": 75.0,
+     "mean": 3.6063,
+     "worst": 7.725,
+     "worst_from": 195.0,
+     "worst_held": 7.725,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 5.0292,
-     "worst": 9.78,
-     "worst_from": 315.0,
+     "mean": 5.0279,
+     "worst": 9.777,
+     "worst_from": 195.0,
+     "worst_held": 9.777,
+     "lost": 0,
      "centred": 3,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 6.4225,
-     "worst": 11.836,
-     "worst_from": 195.0,
+     "mean": 6.4434,
+     "worst": 11.829,
+     "worst_from": 75.0,
+     "worst_held": 11.829,
+     "lost": 3,
      "centred": 3,
      "of": 24
     }
@@ -6074,49 +6710,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.6188,
-     "worst": 1.623,
+     "mean": 0.6405,
+     "worst": 1.628,
      "worst_from": 195.0,
-     "centred": 16,
+     "worst_held": 1.628,
+     "lost": 0,
+     "centred": 15,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 1.622,
+     "mean": 1.6446,
      "worst": 3.634,
      "worst_from": 195.0,
+     "worst_held": 3.634,
+     "lost": 0,
      "centred": 9,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 2.6925,
-     "worst": 5.666,
+     "mean": 2.7073,
+     "worst": 5.663,
      "worst_from": 195.0,
+     "worst_held": 5.663,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 3.8822,
-     "worst": 7.714,
+     "mean": 3.8563,
+     "worst": 7.724,
      "worst_from": 195.0,
+     "worst_held": 7.724,
+     "lost": 0,
      "centred": 4,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 5.155,
-     "worst": 9.775,
+     "mean": 5.1441,
+     "worst": 9.771,
      "worst_from": 75.0,
+     "worst_held": 9.771,
+     "lost": 0,
      "centred": 3,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 6.5125,
-     "worst": 11.829,
-     "worst_from": 195.0,
+     "mean": 6.5415,
+     "worst": 11.832,
+     "worst_from": 75.0,
+     "worst_held": 11.832,
+     "lost": 0,
      "centred": 0,
      "of": 24
     }
@@ -6133,49 +6781,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0091,
-     "worst": 0.018,
-     "worst_from": 135.0,
+     "mean": 0.0096,
+     "worst": 0.019,
+     "worst_from": 210.0,
+     "worst_held": 0.019,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
      "mean": 0.0105,
-     "worst": 0.022,
-     "worst_from": 315.0,
+     "worst": 0.023,
+     "worst_from": 195.0,
+     "worst_held": 0.023,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0104,
-     "worst": 0.019,
+     "mean": 0.0109,
+     "worst": 0.02,
      "worst_from": 0.0,
+     "worst_held": 0.02,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0103,
+     "mean": 0.0105,
      "worst": 0.021,
-     "worst_from": 180.0,
+     "worst_from": 120.0,
+     "worst_held": 0.021,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.009,
-     "worst": 0.017,
-     "worst_from": 15.0,
+     "mean": 0.0087,
+     "worst": 0.019,
+     "worst_from": 345.0,
+     "worst_held": 0.019,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 2.7843,
-     "worst": 11.214,
+     "mean": 2.7712,
+     "worst": 11.177,
      "worst_from": 195.0,
+     "worst_held": 11.177,
+     "lost": 0,
      "centred": 18,
      "of": 24
     }
@@ -6192,49 +6852,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0144,
-     "worst": 0.028,
-     "worst_from": 255.0,
+     "mean": 0.0229,
+     "worst": 0.044,
+     "worst_from": 150.0,
+     "worst_held": 0.044,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0152,
-     "worst": 0.034,
-     "worst_from": 135.0,
+     "mean": 0.0192,
+     "worst": 0.038,
+     "worst_from": 150.0,
+     "worst_held": 0.038,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.017,
-     "worst": 0.028,
-     "worst_from": 135.0,
+     "mean": 0.0187,
+     "worst": 0.043,
+     "worst_from": 105.0,
+     "worst_held": 0.043,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.015,
-     "worst": 0.029,
-     "worst_from": 345.0,
+     "mean": 0.0218,
+     "worst": 0.034,
+     "worst_from": 45.0,
+     "worst_held": 0.034,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 2.3098,
-     "worst": 9.259,
+     "mean": 2.3064,
+     "worst": 9.238,
      "worst_from": 75.0,
+     "worst_held": 9.238,
+     "lost": 0,
      "centred": 18,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 5.0695,
-     "worst": 11.263,
+     "mean": 5.0783,
+     "worst": 11.271,
      "worst_from": 90.0,
+     "worst_held": 11.271,
+     "lost": 0,
      "centred": 12,
      "of": 24
     }
@@ -6251,551 +6923,561 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0235,
-     "worst": 0.067,
-     "worst_from": 15.0,
+     "mean": 0.03,
+     "worst": 0.073,
+     "worst_from": 255.0,
+     "worst_held": 0.073,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       -0.02,
-       -0.002
+       -0.036,
+       -0.005
       ],
       [
        15.0,
-       0.013,
-       0.066
+       -0.007,
+       0.027
       ],
       [
        30.0,
-       0.019,
-       -0.017
+       0.049,
+       -0.041
       ],
       [
        45.0,
-       0.006,
-       -0.012
+       -0.002,
+       -0.016
       ],
       [
        60.0,
-       -0.003,
-       -0.008
+       0.023,
+       0.026
       ],
       [
        75.0,
-       0.024,
-       0.02
+       0.018,
+       0.028
       ],
       [
        90.0,
-       0.016,
-       0.038
+       0.01,
+       0.008
       ],
       [
        105.0,
-       0.008,
-       0.017
+       0.014,
+       -0.02
       ],
       [
        120.0,
-       -0.028,
-       -0.002
+       0.032,
+       -0.036
       ],
       [
        135.0,
-       -0.009,
-       -0.01
+       -0.001,
+       -0.015
       ],
       [
        150.0,
-       0.017,
-       0.012
+       0.02,
+       0.014
       ],
       [
        165.0,
-       0.022,
-       0.043
+       0.025,
+       0.039
       ],
       [
        180.0,
-       -0.005,
-       0.002
+       0.009,
+       0.019
       ],
       [
        195.0,
-       -0.008,
-       -0.008
+       0.015,
+       0.018
       ],
       [
        210.0,
-       0.02,
-       -0.003
+       0.006,
+       0.022
       ],
       [
        225.0,
-       0.017,
+       0.022,
        0.02
       ],
       [
        240.0,
-       0.032,
-       -0.002
+       0.028,
+       0.025
       ],
       [
        255.0,
-       0.018,
-       0.009
+       0.062,
+       -0.039
       ],
       [
        270.0,
-       -0.009,
-       0.003
+       -0.048,
+       -0.013
       ],
       [
        285.0,
-       -0.006,
-       0.018
+       0.003,
+       -0.007
       ],
       [
        300.0,
-       0.026,
-       0.01
+       0.006,
+       0.004
       ],
       [
        315.0,
-       -0.011,
-       0.0
+       -0.027,
+       -0.003
       ],
       [
        330.0,
-       0.021,
-       0.023
+       -0.032,
+       0.003
       ],
       [
        345.0,
-       -0.006,
-       0.009
+       -0.005,
+       0.003
       ]
      ]
     },
     {
      "e": 4.0,
      "mean": 0.028,
-     "worst": 0.054,
-     "worst_from": 255.0,
+     "worst": 0.05,
+     "worst_from": 150.0,
+     "worst_held": 0.05,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.001,
-       0.017
+       -0.01,
+       -0.003
       ],
       [
        15.0,
-       -0.036,
-       -0.007
+       -0.006,
+       0.018
       ],
       [
        30.0,
-       0.022,
-       -0.018
+       -0.016,
+       -0.028
       ],
       [
        45.0,
-       0.011,
-       0.022
+       0.013,
+       0.038
       ],
       [
        60.0,
-       0.027,
-       0.023
+       -0.009,
+       -0.005
       ],
       [
        75.0,
-       0.034,
-       -0.022
+       0.009,
+       -0.018
       ],
       [
        90.0,
-       -0.007,
-       -0.013
+       0.024,
+       0.013
       ],
       [
        105.0,
-       0.034,
-       -0.032
+       0.033,
+       -0.003
       ],
       [
        120.0,
-       -0.025,
-       -0.009
+       -0.01,
+       0.01
       ],
       [
        135.0,
-       0.013,
-       -0.018
+       0.017,
+       -0.025
       ],
       [
        150.0,
-       0.01,
-       0.04
+       0.028,
+       0.041
       ],
       [
        165.0,
-       0.034,
-       -0.027
+       0.039,
+       -0.0
       ],
       [
        180.0,
-       -0.012,
-       -0.008
+       -0.018,
+       -0.017
       ],
       [
        195.0,
-       0.014,
-       -0.008
+       0.02,
+       -0.016
       ],
       [
        210.0,
-       0.014,
-       -0.006
+       0.026,
+       0.027
       ],
       [
        225.0,
-       0.004,
-       -0.012
+       -0.04,
+       -0.007
       ],
       [
        240.0,
-       0.019,
-       -0.001
+       0.022,
+       -0.007
       ],
       [
        255.0,
-       0.023,
-       0.049
+       0.027,
+       0.024
       ],
       [
        270.0,
-       -0.022,
-       0.0
+       -0.005,
+       0.017
       ],
       [
        285.0,
-       0.038,
-       -0.024
+       0.025,
+       0.015
       ],
       [
        300.0,
-       0.016,
-       0.006
+       0.02,
+       0.014
       ],
       [
        315.0,
-       -0.026,
-       -0.006
+       0.031,
+       -0.003
       ],
       [
        330.0,
-       0.012,
-       -0.018
+       0.007,
+       -0.024
       ],
       [
        345.0,
-       0.013,
-       -0.024
+       -0.001,
+       0.031
       ]
      ]
     },
     {
      "e": 6.0,
-     "mean": 0.4538,
-     "worst": 5.371,
-     "worst_from": 75.0,
-     "centred": 22,
+     "mean": 0.0205,
+     "worst": 0.05,
+     "worst_from": 270.0,
+     "worst_held": 0.05,
+     "lost": 0,
+     "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.019,
-       0.012
+       0.028,
+       0.022
       ],
       [
        15.0,
-       0.003,
-       0.017
+       -0.009,
+       -0.004
       ],
       [
        30.0,
-       0.03,
-       -0.027
+       -0.002,
+       -0.018
       ],
       [
        45.0,
        -0.001,
-       0.029
-      ],
-      [
-       60.0,
-       0.01,
-       0.006
-      ],
-      [
-       75.0,
-       0.921,
-       5.291
-      ],
-      [
-       90.0,
-       0.864,
-       4.924
-      ],
-      [
-       105.0,
-       0.034,
-       -0.024
-      ],
-      [
-       120.0,
-       -0.001,
-       -0.01
-      ],
-      [
-       135.0,
-       -0.018,
-       -0.013
-      ],
-      [
-       150.0,
-       0.015,
-       0.018
-      ],
-      [
-       165.0,
-       -0.007,
        -0.0
       ],
       [
+       60.0,
+       -0.006,
+       -0.007
+      ],
+      [
+       75.0,
+       0.005,
+       -0.015
+      ],
+      [
+       90.0,
+       0.014,
+       0.007
+      ],
+      [
+       105.0,
+       0.007,
+       -0.008
+      ],
+      [
+       120.0,
+       0.023,
+       0.036
+      ],
+      [
+       135.0,
+       0.013,
+       0.016
+      ],
+      [
+       150.0,
+       0.044,
+       -0.012
+      ],
+      [
+       165.0,
+       0.011,
+       -0.019
+      ],
+      [
        180.0,
-       0.015,
-       0.012
-      ],
-      [
-       195.0,
-       -0.004,
-       0.015
-      ],
-      [
-       210.0,
-       0.017,
+       -0.019,
        0.009
       ],
       [
+       195.0,
+       -0.019,
+       -0.013
+      ],
+      [
+       210.0,
+       0.024,
+       0.006
+      ],
+      [
        225.0,
-       -0.002,
-       0.027
+       -0.004,
+       -0.009
       ],
       [
        240.0,
-       -0.017,
-       -0.016
+       0.004,
+       -0.017
       ],
       [
        255.0,
-       -0.011,
-       0.002
+       0.004,
+       -0.001
       ],
       [
        270.0,
-       -0.012,
-       0.001
+       0.008,
+       0.05
       ],
       [
        285.0,
-       0.019,
-       0.03
+       0.02,
+       0.024
       ],
       [
        300.0,
-       0.01,
-       0.013
+       -0.017,
+       0.004
       ],
       [
        315.0,
-       -0.045,
-       -0.018
+       -0.008,
+       0.01
       ],
       [
        330.0,
-       0.049,
-       -0.016
+       -0.017,
+       0.01
       ],
       [
        345.0,
-       0.014,
+       -0.007,
        0.009
       ]
      ]
     },
     {
      "e": 8.0,
-     "mean": 3.2221,
-     "worst": 7.346,
-     "worst_from": 315.0,
+     "mean": 3.2432,
+     "worst": 7.362,
+     "worst_from": 195.0,
+     "worst_held": 7.362,
+     "lost": 0,
      "centred": 12,
      "of": 24,
      "points": [
       [
        0.0,
-       -0.008,
-       0.012
+       -0.005,
+       0.013
       ],
       [
        15.0,
-       -0.001,
-       0.001
+       0.018,
+       0.022
       ],
       [
        30.0,
-       0.01,
-       -0.008
+       -0.01,
+       -0.021
       ],
       [
        45.0,
-       -0.036,
-       -0.024
+       -0.011,
+       0.003
       ],
       [
        60.0,
-       0.941,
-       5.424
+       0.926,
+       5.327
       ],
       [
        75.0,
-       1.204,
-       7.215
+       1.209,
+       7.255
       ],
       [
        90.0,
-       1.194,
-       7.146
+       1.175,
+       7.013
       ],
       [
        105.0,
-       0.993,
-       5.771
+       0.988,
+       5.734
       ],
       [
        120.0,
-       0.002,
-       -0.002
+       -0.011,
+       -0.003
       ],
       [
        135.0,
-       0.016,
-       0.006
+       0.012,
+       0.01
       ],
       [
        150.0,
-       0.008,
-       -0.005
+       0.046,
+       -0.011
       ],
       [
        165.0,
-       0.036,
-       -0.032
+       0.033,
+       -0.007
       ],
       [
        180.0,
-       -5.048,
-       -1.859
+       -5.186,
+       -1.912
       ],
       [
        195.0,
-       -6.867,
-       -2.58
+       -6.892,
+       -2.59
       ],
       [
        210.0,
-       -6.779,
-       -2.544
+       -6.799,
+       -2.552
       ],
       [
        225.0,
-       -5.45,
-       -2.016
+       -5.521,
+       -2.044
       ],
       [
        240.0,
-       -0.014,
-       -0.004
+       0.006,
+       -0.011
       ],
       [
        255.0,
-       -0.003,
-       0.024
+       0.02,
+       0.015
       ],
       [
        270.0,
-       -0.029,
-       -0.0
+       -0.004,
+       0.043
       ],
       [
        285.0,
-       0.059,
-       -0.031
+       0.014,
+       0.0
       ],
       [
        300.0,
-       4.221,
-       -3.508
+       4.174,
+       -3.47
       ],
       [
        315.0,
-       5.678,
-       -4.661
+       5.69,
+       -4.67
       ],
       [
        330.0,
-       5.619,
-       -4.614
+       5.587,
+       -4.589
       ],
       [
        345.0,
-       4.039,
-       -3.362
+       4.475,
+       -3.711
       ]
      ]
     },
     {
      "e": 10.0,
-     "mean": 4.176,
-     "worst": 9.27,
+     "mean": 4.3887,
+     "worst": 9.285,
      "worst_from": 75.0,
-     "centred": 12,
+     "worst_held": 9.285,
+     "lost": 0,
+     "centred": 11,
      "of": 24,
      "points": [
       [
        0.0,
-       0.01,
-       -0.019
+       3.97,
+       -3.307
       ],
       [
        15.0,
-       0.003,
-       0.035
+       0.006,
+       -0.018
       ],
       [
        30.0,
-       0.025,
-       -0.026
+       0.004,
+       -0.018
       ],
       [
        45.0,
-       -0.01,
-       -0.01
+       0.019,
+       0.005
       ],
       [
        60.0,
@@ -6804,233 +7486,235 @@
       ],
       [
        75.0,
-       1.471,
-       9.153
+       1.474,
+       9.168
       ],
       [
        90.0,
-       1.468,
-       9.124
+       1.469,
+       9.136
       ],
       [
        105.0,
        1.262,
-       7.628
+       7.629
       ],
       [
        120.0,
-       0.006,
-       0.038
+       -0.002,
+       -0.017
       ],
       [
        135.0,
-       0.017,
-       0.053
+       0.004,
+       0.026
       ],
       [
        150.0,
-       0.014,
-       0.008
+       0.002,
+       -0.007
       ],
       [
        165.0,
-       0.016,
-       0.021
+       0.018,
+       0.005
       ],
       [
        180.0,
-       -6.631,
-       -2.485
+       -6.665,
+       -2.499
       ],
       [
        195.0,
-       -8.656,
-       -3.307
+       -8.649,
+       -3.304
       ],
       [
        210.0,
-       -8.639,
-       -3.3
+       -8.644,
+       -3.302
       ],
       [
        225.0,
-       -7.19,
-       -2.71
+       -7.247,
+       -2.733
       ],
       [
        240.0,
-       -0.053,
-       -0.031
+       0.02,
+       0.005
       ],
       [
        255.0,
-       0.002,
-       0.022
+       0.006,
+       -0.011
       ],
       [
        270.0,
-       -0.006,
-       0.008
+       -0.015,
+       0.005
       ],
       [
        285.0,
-       -0.006,
-       0.004
+       0.0,
+       0.016
       ],
       [
        300.0,
-       5.474,
-       -4.5
+       5.467,
+       -4.495
       ],
       [
        315.0,
-       7.196,
-       -5.841
+       7.188,
+       -5.835
       ],
       [
        330.0,
-       7.167,
-       -5.818
+       7.181,
+       -5.829
       ],
       [
        345.0,
-       5.946,
-       -4.87
+       5.919,
+       -4.849
       ]
      ]
     },
     {
      "e": 12.0,
-     "mean": 5.9399,
-     "worst": 11.299,
+     "mean": 5.9465,
+     "worst": 11.294,
      "worst_from": 330.0,
+     "worst_held": 11.294,
+     "lost": 0,
      "centred": 9,
      "of": 24,
      "points": [
       [
        0.0,
-       5.27,
-       -4.34
+       5.354,
+       -4.406
       ],
       [
        15.0,
-       0.008,
-       -0.014
+       -0.0,
+       0.003
       ],
       [
        30.0,
-       -0.034,
-       -0.021
+       -0.001,
+       -0.017
       ],
       [
        45.0,
-       -0.001,
-       0.021
+       -0.004,
+       0.011
       ],
       [
        60.0,
-       1.393,
-       8.576
+       1.391,
+       8.558
       ],
       [
        75.0,
-       1.723,
-       11.038
+       1.728,
+       11.076
       ],
       [
        90.0,
-       1.735,
-       11.13
+       1.734,
+       11.117
       ],
       [
        105.0,
-       1.523,
-       9.537
+       1.499,
+       9.355
       ],
       [
        120.0,
-       1.127,
-       6.683
+       1.142,
+       6.787
       ],
       [
        135.0,
-       0.011,
-       0.054
+       -0.02,
+       0.003
       ],
       [
        150.0,
-       0.013,
-       0.012
+       0.046,
+       -0.022
       ],
       [
        165.0,
-       -0.024,
-       -0.021
+       0.0,
+       0.007
       ],
       [
        180.0,
-       -8.007,
-       -3.042
+       -8.012,
+       -3.044
       ],
       [
        195.0,
-       -10.413,
-       -4.031
+       -10.444,
+       -4.044
       ],
       [
        210.0,
-       -10.503,
-       -4.068
+       -10.477,
+       -4.058
       ],
       [
        225.0,
-       -8.944,
-       -3.425
+       -8.899,
+       -3.407
       ],
       [
        240.0,
-       -6.293,
-       -2.35
+       -6.491,
+       -2.429
       ],
       [
        255.0,
-       0.005,
-       0.036
+       0.001,
+       0.011
       ],
       [
        270.0,
-       0.002,
-       0.023
+       -0.039,
+       -0.001
       ],
       [
        285.0,
-       0.01,
-       0.002
+       -0.006,
+       0.01
       ],
       [
        300.0,
-       6.615,
-       -5.391
+       6.666,
+       -5.43
       ],
       [
        315.0,
-       8.699,
-       -6.999
+       8.704,
+       -7.002
       ],
       [
        330.0,
-       8.805,
-       -7.08
+       8.801,
+       -7.077
       ],
       [
        345.0,
-       7.486,
-       -6.065
+       7.454,
+       -6.04
       ]
      ]
     }
    ],
-   "always_centred_up_to": 4.0,
+   "always_centred_up_to": 6.0,
    "not_held": 0,
    "runs": 145
   },
@@ -7042,49 +7726,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.7062,
-     "worst": 1.662,
-     "worst_from": 75.0,
-     "centred": 15,
+     "mean": 0.686,
+     "worst": 1.579,
+     "worst_from": 195.0,
+     "worst_held": 1.579,
+     "lost": 0,
+     "centred": 16,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 1.973,
-     "worst": 3.537,
-     "worst_from": 75.0,
-     "centred": 6,
+     "mean": 1.9145,
+     "worst": 3.54,
+     "worst_from": 195.0,
+     "worst_held": 3.54,
+     "lost": 0,
+     "centred": 7,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 3.186,
-     "worst": 5.49,
+     "mean": 3.1708,
+     "worst": 5.499,
      "worst_from": 75.0,
+     "worst_held": 5.499,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 4.4215,
-     "worst": 7.356,
-     "worst_from": 75.0,
+     "mean": 4.4531,
+     "worst": 7.369,
+     "worst_from": 195.0,
+     "worst_held": 7.369,
+     "lost": 0,
      "centred": 3,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 5.7366,
-     "worst": 9.286,
-     "worst_from": 210.0,
+     "mean": 5.7394,
+     "worst": 9.301,
+     "worst_from": 315.0,
+     "worst_held": 9.301,
+     "lost": 0,
      "centred": 3,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 7.0143,
-     "worst": 11.29,
+     "mean": 7.0322,
+     "worst": 11.298,
      "worst_from": 330.0,
+     "worst_held": 11.298,
+     "lost": 0,
      "centred": 3,
      "of": 24
     }
@@ -7101,49 +7797,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.01,
-     "worst": 0.022,
-     "worst_from": 105.0,
+     "mean": 0.0125,
+     "worst": 0.023,
+     "worst_from": 150.0,
+     "worst_held": 0.023,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0145,
-     "worst": 0.032,
-     "worst_from": 105.0,
+     "mean": 0.0132,
+     "worst": 0.023,
+     "worst_from": 75.0,
+     "worst_held": 0.023,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0124,
-     "worst": 0.023,
-     "worst_from": 180.0,
+     "mean": 0.014,
+     "worst": 0.028,
+     "worst_from": 150.0,
+     "worst_held": 0.028,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0133,
-     "worst": 0.032,
-     "worst_from": 300.0,
+     "mean": 0.015,
+     "worst": 0.025,
+     "worst_from": 90.0,
+     "worst_held": 0.025,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0113,
-     "worst": 0.026,
-     "worst_from": 135.0,
+     "mean": 0.0105,
+     "worst": 0.022,
+     "worst_from": 240.0,
+     "worst_held": 0.022,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.0109,
-     "worst": 0.027,
-     "worst_from": 105.0,
+     "mean": 0.0122,
+     "worst": 0.022,
+     "worst_from": 345.0,
+     "worst_held": 0.022,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -7160,49 +7868,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0249,
-     "worst": 0.051,
-     "worst_from": 285.0,
+     "mean": 0.0259,
+     "worst": 0.045,
+     "worst_from": 45.0,
+     "worst_held": 0.045,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0263,
-     "worst": 0.048,
-     "worst_from": 300.0,
+     "mean": 0.0292,
+     "worst": 0.05,
+     "worst_from": 315.0,
+     "worst_held": 0.05,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0272,
-     "worst": 0.047,
-     "worst_from": 270.0,
+     "mean": 0.0234,
+     "worst": 0.043,
+     "worst_from": 30.0,
+     "worst_held": 0.043,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.022,
-     "worst": 0.038,
-     "worst_from": 330.0,
+     "mean": 0.026,
+     "worst": 0.049,
+     "worst_from": 15.0,
+     "worst_held": 0.049,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0259,
-     "worst": 0.046,
-     "worst_from": 90.0,
+     "mean": 0.0254,
+     "worst": 0.043,
+     "worst_from": 15.0,
+     "worst_held": 0.043,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 1.4672,
-     "worst": 11.591,
+     "mean": 1.4688,
+     "worst": 11.596,
      "worst_from": 330.0,
+     "worst_held": 11.596,
+     "lost": 0,
      "centred": 21,
      "of": 24
     }
@@ -7219,54 +7939,66 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0409,
-     "worst": 0.066,
-     "worst_from": 135.0,
+     "mean": 0.0363,
+     "worst": 0.065,
+     "worst_from": 180.0,
+     "worst_held": 0.065,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0335,
-     "worst": 0.071,
-     "worst_from": 225.0,
+     "mean": 0.0381,
+     "worst": 0.078,
+     "worst_from": 150.0,
+     "worst_held": 0.078,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0282,
-     "worst": 0.057,
-     "worst_from": 75.0,
+     "mean": 0.0319,
+     "worst": 0.05,
+     "worst_from": 105.0,
+     "worst_held": 0.05,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0311,
-     "worst": 0.056,
-     "worst_from": 30.0,
-     "centred": 24,
+     "mean": 0.9805,
+     "worst": 7.605,
+     "worst_from": 330.0,
+     "worst_held": 7.605,
+     "lost": 0,
+     "centred": 21,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 2.2775,
-     "worst": 9.633,
+     "mean": 2.928,
+     "worst": 9.681,
      "worst_from": 90.0,
-     "centred": 18,
+     "worst_held": 9.681,
+     "lost": 0,
+     "centred": 16,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 5.0107,
-     "worst": 11.694,
-     "worst_from": 90.0,
+     "mean": 5.0497,
+     "worst": 11.748,
+     "worst_from": 330.0,
+     "worst_held": 11.748,
+     "lost": 0,
      "centred": 12,
      "of": 24
     }
    ],
-   "always_centred_up_to": 8.0,
+   "always_centred_up_to": 6.0,
    "not_held": 0,
    "runs": 145
   },
@@ -7278,50 +8010,62 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.3103,
-     "worst": 1.508,
-     "worst_from": 210.0,
-     "centred": 22,
+     "mean": 0.353,
+     "worst": 1.578,
+     "worst_from": 330.0,
+     "worst_held": 1.578,
+     "lost": 0,
+     "centred": 19,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 1.7416,
-     "worst": 3.552,
+     "mean": 1.622,
+     "worst": 3.562,
      "worst_from": 330.0,
-     "centred": 7,
+     "worst_held": 3.562,
+     "lost": 0,
+     "centred": 11,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 2.9411,
-     "worst": 5.608,
-     "worst_from": 330.0,
+     "mean": 3.0062,
+     "worst": 5.669,
+     "worst_from": 210.0,
+     "worst_held": 5.669,
+     "lost": 0,
      "centred": 6,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 4.2637,
-     "worst": 7.662,
-     "worst_from": 90.0,
+     "mean": 4.2566,
+     "worst": 7.698,
+     "worst_from": 330.0,
+     "worst_held": 7.698,
+     "lost": 0,
      "centred": 5,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 5.5343,
-     "worst": 9.708,
-     "worst_from": 210.0,
-     "centred": 3,
+     "mean": 5.6307,
+     "worst": 9.749,
+     "worst_from": 330.0,
+     "worst_held": 9.749,
+     "lost": 0,
+     "centred": 2,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 6.8708,
-     "worst": 11.748,
-     "worst_from": 210.0,
-     "centred": 1,
+     "mean": 6.8241,
+     "worst": 11.798,
+     "worst_from": 330.0,
+     "worst_held": 11.798,
+     "lost": 0,
+     "centred": 2,
      "of": 24
     }
    ],
@@ -7337,49 +8081,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0175,
-     "worst": 0.028,
-     "worst_from": 165.0,
+     "mean": 0.0173,
+     "worst": 0.027,
+     "worst_from": 120.0,
+     "worst_held": 0.027,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0164,
-     "worst": 0.027,
-     "worst_from": 135.0,
+     "mean": 0.0182,
+     "worst": 0.028,
+     "worst_from": 15.0,
+     "worst_held": 0.028,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0154,
-     "worst": 0.028,
-     "worst_from": 165.0,
+     "mean": 0.0203,
+     "worst": 0.033,
+     "worst_from": 90.0,
+     "worst_held": 0.033,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0193,
-     "worst": 0.035,
-     "worst_from": 165.0,
+     "mean": 0.0183,
+     "worst": 0.036,
+     "worst_from": 240.0,
+     "worst_held": 0.036,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0149,
-     "worst": 0.026,
-     "worst_from": 30.0,
+     "mean": 0.0197,
+     "worst": 0.034,
+     "worst_from": 225.0,
+     "worst_held": 0.034,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.02,
-     "worst": 0.03,
-     "worst_from": 225.0,
+     "mean": 0.019,
+     "worst": 0.031,
+     "worst_from": 255.0,
+     "worst_held": 0.031,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -7396,49 +8152,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0324,
-     "worst": 0.071,
-     "worst_from": 330.0,
+     "mean": 0.0331,
+     "worst": 0.057,
+     "worst_from": 45.0,
+     "worst_held": 0.057,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.032,
-     "worst": 0.067,
-     "worst_from": 315.0,
+     "mean": 0.0319,
+     "worst": 0.05,
+     "worst_from": 165.0,
+     "worst_held": 0.05,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0338,
-     "worst": 0.087,
-     "worst_from": 0.0,
+     "mean": 0.0352,
+     "worst": 0.082,
+     "worst_from": 30.0,
+     "worst_held": 0.082,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0422,
-     "worst": 0.144,
-     "worst_from": 30.0,
+     "mean": 0.0305,
+     "worst": 0.047,
+     "worst_from": 225.0,
+     "worst_held": 0.047,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0409,
-     "worst": 0.122,
-     "worst_from": 30.0,
+     "mean": 0.0346,
+     "worst": 0.081,
+     "worst_from": 60.0,
+     "worst_held": 0.081,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.033,
-     "worst": 0.053,
-     "worst_from": 165.0,
+     "mean": 0.0318,
+     "worst": 0.046,
+     "worst_from": 195.0,
+     "worst_held": 0.046,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -7455,55 +8223,67 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0386,
-     "worst": 0.064,
-     "worst_from": 315.0,
+     "mean": 0.0349,
+     "worst": 0.108,
+     "worst_from": 180.0,
+     "worst_held": 0.108,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0432,
-     "worst": 0.097,
-     "worst_from": 270.0,
+     "mean": 0.0333,
+     "worst": 0.059,
+     "worst_from": 75.0,
+     "worst_held": 0.059,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0399,
-     "worst": 0.083,
-     "worst_from": 15.0,
+     "mean": 0.0373,
+     "worst": 0.075,
+     "worst_from": 225.0,
+     "worst_held": 0.075,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0475,
-     "worst": 0.077,
-     "worst_from": 165.0,
+     "mean": 0.0443,
+     "worst": 0.1,
+     "worst_from": 240.0,
+     "worst_held": 0.1,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0546,
-     "worst": 0.11,
-     "worst_from": 165.0,
-     "centred": 24,
+     "mean": 1.4658,
+     "worst": 29.549,
+     "worst_from": 330.0,
+     "worst_held": 0.099,
+     "lost": 2,
+     "centred": 22,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 3.9893,
-     "worst": 11.3,
-     "worst_from": 105.0,
+     "mean": 3.9463,
+     "worst": 11.339,
+     "worst_from": 345.0,
+     "worst_held": 11.339,
+     "lost": 0,
      "centred": 15,
      "of": 24
     }
    ],
-   "always_centred_up_to": 10.0,
-   "not_held": 0,
+   "always_centred_up_to": 8.0,
+   "not_held": 2,
    "runs": 145
   },
   {
@@ -7514,49 +8294,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.1582,
-     "worst": 1.177,
+     "mean": 0.1548,
+     "worst": 1.183,
      "worst_from": 240.0,
+     "worst_held": 1.183,
+     "lost": 0,
      "centred": 23,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 1.336,
-     "worst": 3.458,
-     "worst_from": 105.0,
-     "centred": 13,
+     "mean": 1.2708,
+     "worst": 3.454,
+     "worst_from": 345.0,
+     "worst_held": 3.454,
+     "lost": 0,
+     "centred": 15,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 2.8593,
-     "worst": 5.438,
-     "worst_from": 225.0,
-     "centred": 7,
+     "mean": 2.8684,
+     "worst": 5.421,
+     "worst_from": 105.0,
+     "worst_held": 5.421,
+     "lost": 0,
+     "centred": 6,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 4.1371,
-     "worst": 7.349,
+     "mean": 4.2843,
+     "worst": 7.401,
      "worst_from": 345.0,
-     "centred": 5,
+     "worst_held": 7.401,
+     "lost": 0,
+     "centred": 3,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 5.4447,
-     "worst": 9.356,
-     "worst_from": 225.0,
+     "mean": 5.4407,
+     "worst": 9.338,
+     "worst_from": 105.0,
+     "worst_held": 9.338,
+     "lost": 0,
      "centred": 4,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 6.8267,
-     "worst": 11.383,
-     "worst_from": 225.0,
+     "mean": 6.7883,
+     "worst": 11.352,
+     "worst_from": 345.0,
+     "worst_held": 11.352,
+     "lost": 0,
      "centred": 3,
      "of": 24
     }
@@ -7573,49 +8365,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.047,
-     "worst": 0.131,
-     "worst_from": 285.0,
+     "mean": 0.0381,
+     "worst": 0.078,
+     "worst_from": 300.0,
+     "worst_held": 0.078,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.043,
-     "worst": 0.127,
-     "worst_from": 285.0,
+     "mean": 0.0543,
+     "worst": 0.176,
+     "worst_from": 90.0,
+     "worst_held": 0.176,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0343,
-     "worst": 0.066,
-     "worst_from": 120.0,
+     "mean": 0.0407,
+     "worst": 0.116,
+     "worst_from": 270.0,
+     "worst_held": 0.116,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0427,
-     "worst": 0.1,
-     "worst_from": 120.0,
+     "mean": 0.046,
+     "worst": 0.073,
+     "worst_from": 240.0,
+     "worst_held": 0.073,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0425,
-     "worst": 0.075,
-     "worst_from": 60.0,
+     "mean": 0.0428,
+     "worst": 0.094,
+     "worst_from": 45.0,
+     "worst_held": 0.094,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.0492,
-     "worst": 0.115,
-     "worst_from": 180.0,
+     "mean": 0.0527,
+     "worst": 0.11,
+     "worst_from": 60.0,
+     "worst_held": 0.11,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -7632,49 +8436,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0572,
-     "worst": 0.119,
-     "worst_from": 180.0,
+     "mean": 0.0554,
+     "worst": 0.141,
+     "worst_from": 315.0,
+     "worst_held": 0.141,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0519,
-     "worst": 0.107,
-     "worst_from": 165.0,
+     "mean": 0.0411,
+     "worst": 0.086,
+     "worst_from": 60.0,
+     "worst_held": 0.086,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0432,
-     "worst": 0.08,
-     "worst_from": 0.0,
+     "mean": 0.0417,
+     "worst": 0.12,
+     "worst_from": 300.0,
+     "worst_held": 0.12,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0542,
-     "worst": 0.097,
-     "worst_from": 105.0,
+     "mean": 0.0594,
+     "worst": 0.128,
+     "worst_from": 0.0,
+     "worst_held": 0.128,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0638,
-     "worst": 0.122,
-     "worst_from": 255.0,
+     "mean": 0.066,
+     "worst": 0.123,
+     "worst_from": 120.0,
+     "worst_held": 0.123,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.0665,
-     "worst": 0.118,
-     "worst_from": 345.0,
+     "mean": 0.0742,
+     "worst": 0.131,
+     "worst_from": 240.0,
+     "worst_held": 0.131,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -7691,50 +8507,62 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0529,
-     "worst": 0.097,
+     "mean": 0.0495,
+     "worst": 0.092,
      "worst_from": 75.0,
+     "worst_held": 0.092,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0629,
-     "worst": 0.105,
-     "worst_from": 60.0,
+     "mean": 0.0444,
+     "worst": 0.114,
+     "worst_from": 45.0,
+     "worst_held": 0.114,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0641,
-     "worst": 0.154,
-     "worst_from": 60.0,
+     "mean": 0.0446,
+     "worst": 0.117,
+     "worst_from": 225.0,
+     "worst_held": 0.117,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0706,
-     "worst": 0.154,
-     "worst_from": 225.0,
+     "mean": 0.0717,
+     "worst": 0.175,
+     "worst_from": 345.0,
+     "worst_held": 0.175,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0686,
-     "worst": 0.179,
-     "worst_from": 240.0,
+     "mean": 0.0581,
+     "worst": 0.145,
+     "worst_from": 0.0,
+     "worst_held": 0.145,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 3.2433,
-     "worst": 22.42,
-     "worst_from": 0.0,
-     "centred": 19,
+     "mean": 4.4701,
+     "worst": 34.065,
+     "worst_from": 120.0,
+     "worst_held": 11.293,
+     "lost": 2,
+     "centred": 18,
      "of": 24
     }
    ],
@@ -7750,49 +8578,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.2298,
-     "worst": 0.976,
-     "worst_from": 15.0,
+     "mean": 0.184,
+     "worst": 0.669,
+     "worst_from": 120.0,
+     "worst_held": 0.669,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 1.3583,
-     "worst": 3.343,
-     "worst_from": 225.0,
-     "centred": 12,
+     "mean": 1.5889,
+     "worst": 3.355,
+     "worst_from": 345.0,
+     "worst_held": 3.355,
+     "lost": 0,
+     "centred": 10,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 2.9842,
-     "worst": 5.486,
-     "worst_from": 345.0,
-     "centred": 5,
+     "mean": 2.9138,
+     "worst": 5.347,
+     "worst_from": 225.0,
+     "worst_held": 5.347,
+     "lost": 0,
+     "centred": 6,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 4.1479,
-     "worst": 7.356,
-     "worst_from": 345.0,
-     "centred": 5,
+     "mean": 4.3186,
+     "worst": 7.521,
+     "worst_from": 105.0,
+     "worst_held": 7.521,
+     "lost": 0,
+     "centred": 3,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 5.5017,
-     "worst": 9.501,
-     "worst_from": 345.0,
+     "mean": 5.5032,
+     "worst": 9.541,
+     "worst_from": 105.0,
+     "worst_held": 9.541,
+     "lost": 0,
      "centred": 3,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 6.776,
-     "worst": 11.522,
-     "worst_from": 345.0,
+     "mean": 6.7265,
+     "worst": 11.548,
+     "worst_from": 105.0,
+     "worst_held": 11.548,
+     "lost": 0,
      "centred": 3,
      "of": 24
     }
@@ -7809,49 +8649,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0093,
-     "worst": 0.024,
-     "worst_from": 300.0,
+     "mean": 0.0092,
+     "worst": 0.017,
+     "worst_from": 345.0,
+     "worst_held": 0.017,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0109,
-     "worst": 0.027,
-     "worst_from": 315.0,
+     "mean": 0.0117,
+     "worst": 0.033,
+     "worst_from": 195.0,
+     "worst_held": 0.033,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0127,
-     "worst": 0.045,
-     "worst_from": 90.0,
+     "mean": 0.0154,
+     "worst": 0.031,
+     "worst_from": 210.0,
+     "worst_held": 0.031,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0877,
-     "worst": 1.635,
+     "mean": 0.22,
+     "worst": 1.66,
      "worst_from": 75.0,
-     "centred": 23,
+     "worst_held": 1.66,
+     "lost": 0,
+     "centred": 21,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.7643,
-     "worst": 2.379,
+     "mean": 0.7734,
+     "worst": 2.355,
      "worst_from": 195.0,
+     "worst_held": 2.355,
+     "lost": 0,
      "centred": 15,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 1.0395,
-     "worst": 3.182,
+     "mean": 1.0353,
+     "worst": 3.187,
      "worst_from": 315.0,
+     "worst_held": 3.112,
+     "lost": 1,
      "centred": 15,
      "of": 24
     }
@@ -7868,781 +8720,793 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0087,
-     "worst": 0.015,
-     "worst_from": 105.0,
+     "mean": 0.0162,
+     "worst": 0.039,
+     "worst_from": 30.0,
+     "worst_held": 0.039,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.005,
-       0.006
+       0.024,
+       -0.008
       ],
       [
        15.0,
-       -0.004,
-       -0.013
+       0.016,
+       0.012
       ],
       [
        30.0,
-       0.0,
-       -0.003
+       0.006,
+       0.039
       ],
       [
        45.0,
-       0.001,
-       -0.004
+       -0.003,
+       0.0
       ],
       [
        60.0,
-       0.001,
-       0.003
+       0.019,
+       0.0
       ],
       [
        75.0,
-       -0.006,
-       -0.007
+       0.012,
+       -0.005
       ],
       [
        90.0,
-       -0.002,
-       0.004
+       0.003,
+       -0.0
       ],
       [
        105.0,
-       0.014,
-       0.003
+       -0.001,
+       -0.012
       ],
       [
        120.0,
-       0.008,
-       -0.009
+       -0.0,
+       0.017
       ],
       [
        135.0,
        -0.002,
-       0.006
+       -0.0
       ],
       [
        150.0,
-       0.011,
-       -0.001
+       0.014,
+       -0.003
       ],
       [
        165.0,
-       0.004,
-       0.003
+       -0.008,
+       -0.016
       ],
       [
        180.0,
-       0.004,
-       0.005
+       0.006,
+       -0.004
       ],
       [
        195.0,
-       -0.005,
-       0.001
+       0.014,
+       0.002
       ],
       [
        210.0,
-       0.005,
-       -0.009
+       0.006,
+       -0.001
       ],
       [
        225.0,
-       0.01,
-       -0.007
+       0.019,
+       -0.002
       ],
       [
        240.0,
-       0.004,
-       0.011
+       0.023,
+       -0.002
       ],
       [
        255.0,
+       0.013,
+       0.035
+      ],
+      [
+       270.0,
+       0.017,
+       -0.006
+      ],
+      [
+       285.0,
+       0.005,
+       0.002
+      ],
+      [
+       300.0,
        0.009,
        -0.003
       ],
       [
-       270.0,
-       0.0,
-       0.008
-      ],
-      [
-       285.0,
-       0.012,
-       0.007
-      ],
-      [
-       300.0,
-       0.014,
-       -0.004
-      ],
-      [
        315.0,
-       -0.002,
-       0.009
+       0.028,
+       -0.01
       ],
       [
        330.0,
-       -0.005,
-       -0.004
+       0.029,
+       -0.006
       ],
       [
        345.0,
-       0.005,
-       0.009
+       0.004,
+       0.002
       ]
      ]
     },
     {
      "e": 4.0,
-     "mean": 0.0123,
-     "worst": 0.025,
-     "worst_from": 75.0,
+     "mean": 0.0138,
+     "worst": 0.024,
+     "worst_from": 225.0,
+     "worst_held": 0.024,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.013,
-       0.009
+       0.01,
+       -0.002
       ],
       [
        15.0,
-       0.002,
-       -0.012
+       0.011,
+       0.006
       ],
       [
        30.0,
-       0.001,
-       -0.005
+       -0.016,
+       0.002
       ],
       [
        45.0,
-       0.018,
-       0.004
+       -0.015,
+       -0.01
       ],
       [
        60.0,
-       -0.004,
-       -0.006
+       0.006,
+       -0.004
       ],
       [
        75.0,
-       0.009,
-       0.023
+       -0.001,
+       -0.008
       ],
       [
        90.0,
-       -0.002,
-       0.003
+       0.015,
+       -0.005
       ],
       [
        105.0,
-       0.011,
-       -0.001
+       0.015,
+       -0.004
       ],
       [
        120.0,
-       0.017,
-       0.005
+       0.005,
+       0.006
       ],
       [
        135.0,
-       0.01,
-       0.013
+       -0.005,
+       -0.004
       ],
       [
        150.0,
-       0.008,
-       -0.012
+       -0.007,
+       -0.017
       ],
       [
        165.0,
-       0.014,
-       0.001
+       0.013,
+       -0.018
       ],
       [
        180.0,
-       0.005,
-       -0.002
+       -0.009,
+       0.007
       ],
       [
        195.0,
-       0.003,
-       -0.011
+       0.002,
+       -0.003
       ],
       [
        210.0,
-       0.005,
-       -0.007
+       0.023,
+       -0.001
       ],
       [
        225.0,
-       0.002,
-       -0.002
+       0.023,
+       -0.008
       ],
       [
        240.0,
        0.009,
-       -0.011
+       -0.001
       ],
       [
        255.0,
-       0.007,
-       0.005
+       0.023,
+       -0.003
       ],
       [
        270.0,
-       0.005,
-       0.007
+       0.012,
+       0.006
       ],
       [
        285.0,
-       0.01,
-       0.021
+       0.017,
+       -0.005
       ],
       [
        300.0,
-       0.013,
-       -0.006
+       0.014,
+       -0.003
       ],
       [
        315.0,
-       0.001,
-       0.007
+       0.014,
+       -0.004
       ],
       [
        330.0,
-       0.01,
-       0.014
+       -0.005,
+       -0.009
       ],
       [
        345.0,
        0.007,
-       0.012
+       0.009
       ]
      ]
     },
     {
      "e": 6.0,
-     "mean": 0.0131,
+     "mean": 0.0101,
      "worst": 0.027,
-     "worst_from": 315.0,
+     "worst_from": 150.0,
+     "worst_held": 0.027,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.011,
-       -0.003
+       0.022,
+       -0.004
       ],
       [
        15.0,
-       0.014,
-       0.008
+       0.009,
+       -0.0
       ],
       [
        30.0,
-       0.011,
-       0.003
+       -0.005,
+       -0.002
       ],
       [
        45.0,
-       -0.002,
-       -0.01
+       0.006,
+       0.004
       ],
       [
        60.0,
-       0.009,
-       -0.003
+       0.0,
+       0.005
       ],
       [
        75.0,
-       -0.022,
-       -0.005
+       -0.0,
+       -0.004
       ],
       [
        90.0,
-       -0.017,
-       0.015
+       0.006,
+       -0.003
       ],
       [
        105.0,
-       0.008,
-       0.023
+       0.005,
+       -0.003
       ],
       [
        120.0,
-       0.0,
-       0.002
+       -0.01,
+       -0.017
       ],
       [
        135.0,
-       0.015,
-       -0.001
+       0.01,
+       0.001
       ],
       [
        150.0,
-       0.014,
-       0.003
+       0.019,
+       0.019
       ],
       [
        165.0,
-       0.001,
-       0.005
+       -0.001,
+       -0.009
       ],
       [
        180.0,
-       0.012,
-       -0.001
+       0.001,
+       0.011
       ],
       [
        195.0,
-       0.01,
-       0.01
-      ],
-      [
-       210.0,
-       0.015,
-       -0.005
-      ],
-      [
-       225.0,
-       0.008,
-       0.005
-      ],
-      [
-       240.0,
-       0.016,
+       0.0,
        -0.001
       ],
       [
+       210.0,
+       0.01,
+       -0.008
+      ],
+      [
+       225.0,
+       0.001,
+       0.002
+      ],
+      [
+       240.0,
+       -0.002,
+       -0.004
+      ],
+      [
        255.0,
-       -0.001,
-       0.009
+       0.007,
+       0.01
       ],
       [
        270.0,
-       -0.002,
-       0.009
+       -0.011,
+       -0.003
       ],
       [
        285.0,
-       -0.004,
+       0.019,
        0.002
       ],
       [
        300.0,
-       0.014,
-       0.005
+       0.01,
+       0.006
       ],
       [
        315.0,
-       0.026,
-       -0.005
+       0.006,
+       0.005
       ],
       [
        330.0,
-       0.003,
-       0.0
+       0.002,
+       0.011
       ],
       [
        345.0,
-       0.014,
-       -0.003
+       0.006,
+       0.004
       ]
      ]
     },
     {
      "e": 8.0,
-     "mean": 0.0219,
-     "worst": 0.044,
-     "worst_from": 75.0,
+     "mean": 0.0253,
+     "worst": 0.061,
+     "worst_from": 300.0,
+     "worst_held": 0.061,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.007,
-       0.005
-      ],
-      [
-       15.0,
-       0.003,
+       0.009,
        0.004
       ],
       [
-       30.0,
-       0.001,
-       -0.008
-      ],
-      [
-       45.0,
-       0.006,
-       0.006
-      ],
-      [
-       60.0,
-       -0.023,
-       -0.008
-      ],
-      [
-       75.0,
-       0.008,
-       0.043
-      ],
-      [
-       90.0,
-       -0.034,
-       -0.004
-      ],
-      [
-       105.0,
-       -0.036,
-       -0.01
-      ],
-      [
-       120.0,
-       0.002,
-       -0.0
-      ],
-      [
-       135.0,
-       0.013,
-       -0.006
-      ],
-      [
-       150.0,
-       0.003,
+       15.0,
+       0.009,
        -0.005
       ],
       [
-       165.0,
-       0.002,
-       0.014
+       30.0,
+       -0.009,
+       0.003
       ],
       [
-       180.0,
-       0.024,
-       0.018
+       45.0,
+       0.011,
+       0.002
       ],
       [
-       195.0,
-       -0.019,
-       -0.018
+       60.0,
+       -0.047,
+       -0.005
       ],
       [
-       210.0,
-       0.025,
-       -0.026
+       75.0,
+       -0.039,
+       -0.004
       ],
       [
-       225.0,
-       0.027,
-       -0.032
-      ],
-      [
-       240.0,
-       0.005,
-       0.001
-      ],
-      [
-       255.0,
-       0.005,
-       0.005
-      ],
-      [
-       270.0,
-       0.009,
+       90.0,
+       -0.043,
        -0.008
       ],
       [
-       285.0,
-       0.001,
-       0.021
+       105.0,
+       -0.014,
+       0.002
       ],
       [
-       300.0,
+       120.0,
+       0.008,
+       -0.001
+      ],
+      [
+       135.0,
+       0.007,
+       0.001
+      ],
+      [
+       150.0,
+       0.02,
+       0.018
+      ],
+      [
+       165.0,
+       0.012,
+       -0.006
+      ],
+      [
+       180.0,
+       -0.008,
+       -0.032
+      ],
+      [
+       195.0,
+       -0.023,
+       -0.021
+      ],
+      [
+       210.0,
        0.026,
+       -0.03
+      ],
+      [
+       225.0,
+       0.014,
+       -0.02
+      ],
+      [
+       240.0,
+       0.003,
        -0.003
       ],
       [
-       315.0,
+       255.0,
        0.015,
-       0.04
+       -0.003
+      ],
+      [
+       270.0,
+       0.006,
+       -0.002
+      ],
+      [
+       285.0,
+       0.009,
+       0.007
+      ],
+      [
+       300.0,
+       0.021,
+       0.058
+      ],
+      [
+       315.0,
+       0.03,
+       0.028
       ],
       [
        330.0,
-       0.021,
-       0.019
+       0.023,
+       0.04
       ],
       [
        345.0,
-       0.021,
-       0.037
+       0.026,
+       0.047
       ]
      ]
     },
     {
      "e": 10.0,
-     "mean": 0.0172,
-     "worst": 0.05,
-     "worst_from": 300.0,
+     "mean": 0.0195,
+     "worst": 0.051,
+     "worst_from": 60.0,
+     "worst_held": 0.051,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.009,
-       0.015
-      ],
-      [
-       15.0,
-       0.002,
-       -0.01
-      ],
-      [
-       30.0,
-       0.011,
+       0.031,
        0.005
       ],
       [
-       45.0,
+       15.0,
        -0.002,
-       0.007
-      ],
-      [
-       60.0,
-       -0.017,
-       0.002
-      ],
-      [
-       75.0,
-       -0.009,
-       0.013
-      ],
-      [
-       90.0,
-       0.002,
-       0.022
-      ],
-      [
-       105.0,
-       -0.014,
-       -0.007
-      ],
-      [
-       120.0,
-       0.006,
-       -0.01
-      ],
-      [
-       135.0,
-       -0.003,
        -0.006
       ],
       [
-       150.0,
-       0.013,
-       -0.004
+       30.0,
+       -0.002,
+       -0.005
       ],
       [
-       165.0,
-       0.01,
-       -0.007
+       45.0,
+       0.007,
+       -0.006
       ],
       [
-       180.0,
-       0.03,
-       -0.019
+       60.0,
+       0.011,
+       0.05
       ],
       [
-       195.0,
+       75.0,
+       0.012,
+       -0.015
+      ],
+      [
+       90.0,
+       0.015,
+       0.014
+      ],
+      [
+       105.0,
+       -0.023,
+       0.012
+      ],
+      [
+       120.0,
+       -0.004,
+       -0.001
+      ],
+      [
+       135.0,
        0.005,
        0.003
       ],
       [
-       210.0,
-       -0.012,
-       -0.015
+       150.0,
+       0.003,
+       0.001
       ],
       [
-       225.0,
+       165.0,
+       0.008,
+       -0.005
+      ],
+      [
+       180.0,
+       0.01,
+       -0.021
+      ],
+      [
+       195.0,
        0.013,
+       -0.026
+      ],
+      [
+       210.0,
+       -0.005,
        0.012
       ],
       [
+       225.0,
+       0.017,
+       -0.035
+      ],
+      [
        240.0,
-       0.027,
+       0.008,
        -0.006
       ],
       [
        255.0,
-       0.017,
-       0.01
+       0.002,
+       -0.003
       ],
       [
        270.0,
-       0.005,
-       0.008
+       0.011,
+       0.005
       ],
       [
        285.0,
-       0.002,
-       0.007
+       0.013,
+       0.002
       ],
       [
        300.0,
-       0.021,
-       0.046
+       0.023,
+       0.022
       ],
       [
        315.0,
-       0.025,
-       0.0
-      ],
-      [
-       330.0,
-       -0.02,
+       0.039,
        -0.014
       ],
       [
+       330.0,
+       0.019,
+       0.011
+      ],
+      [
        345.0,
-       -0.0,
-       0.01
+       0.039,
+       0.002
       ]
      ]
     },
     {
      "e": 12.0,
-     "mean": 0.0188,
-     "worst": 0.049,
-     "worst_from": 0.0,
+     "mean": 0.0203,
+     "worst": 0.041,
+     "worst_from": 180.0,
+     "worst_held": 0.041,
+     "lost": 0,
      "centred": 24,
      "of": 24,
      "points": [
       [
        0.0,
-       0.02,
-       0.044
+       0.034,
+       0.016
       ],
       [
        15.0,
-       0.001,
-       -0.006
+       0.016,
+       -0.005
       ],
       [
        30.0,
-       0.009,
-       0.005
+       -0.003,
+       -0.002
       ],
       [
        45.0,
-       0.015,
-       0.005
+       0.007,
+       0.002
       ],
       [
        60.0,
-       -0.0,
-       0.024
+       -0.012,
+       0.022
       ],
       [
        75.0,
-       0.01,
-       0.028
+       -0.003,
+       0.026
       ],
       [
        90.0,
        0.014,
-       -0.02
+       0.003
       ],
       [
        105.0,
        -0.003,
-       0.004
+       0.011
       ],
       [
        120.0,
-       0.006,
-       0.044
+       -0.03,
+       0.003
       ],
       [
        135.0,
-       -0.004,
-       -0.002
+       0.009,
+       0.007
       ],
       [
        150.0,
-       0.015,
-       -0.002
+       0.014,
+       0.015
       ],
       [
        165.0,
-       0.012,
-       -0.0
+       0.007,
+       -0.001
       ],
       [
        180.0,
-       0.006,
-       -0.006
-      ],
-      [
-       195.0,
-       0.011,
-       -0.013
-      ],
-      [
-       210.0,
-       0.005,
-       -0.02
-      ],
-      [
-       225.0,
-       0.019,
+       0.027,
        -0.031
       ],
       [
+       195.0,
+       -0.004,
+       0.015
+      ],
+      [
+       210.0,
+       0.015,
+       -0.012
+      ],
+      [
+       225.0,
+       0.011,
+       -0.014
+      ],
+      [
        240.0,
-       -0.006,
-       -0.016
+       0.027,
+       -0.027
       ],
       [
        255.0,
-       0.004,
-       -0.011
+       0.01,
+       -0.0
       ],
       [
        270.0,
-       0.005,
-       0.004
+       0.025,
+       -0.006
       ],
       [
        285.0,
-       0.008,
-       -0.002
+       0.007,
+       0.004
       ],
       [
        300.0,
-       0.025,
-       0.009
+       0.02,
+       0.008
       ],
       [
        315.0,
-       0.016,
-       0.002
+       0.012,
+       0.006
       ],
       [
        330.0,
-       -0.021,
-       -0.002
+       0.031,
+       0.003
       ],
       [
        345.0,
-       0.02,
-       -0.009
+       0.032,
+       0.008
       ]
      ]
     }
@@ -8659,49 +9523,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0147,
-     "worst": 0.036,
+     "mean": 0.0127,
+     "worst": 0.026,
      "worst_from": 300.0,
+     "worst_held": 0.026,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0117,
-     "worst": 0.032,
-     "worst_from": 225.0,
+     "mean": 0.0139,
+     "worst": 0.024,
+     "worst_from": 120.0,
+     "worst_held": 0.024,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0147,
-     "worst": 0.036,
-     "worst_from": 150.0,
+     "mean": 0.0143,
+     "worst": 0.024,
+     "worst_from": 210.0,
+     "worst_held": 0.024,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0131,
-     "worst": 0.036,
-     "worst_from": 150.0,
+     "mean": 0.0158,
+     "worst": 0.028,
+     "worst_from": 225.0,
+     "worst_held": 0.028,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0136,
-     "worst": 0.028,
-     "worst_from": 330.0,
+     "mean": 0.0201,
+     "worst": 0.043,
+     "worst_from": 75.0,
+     "worst_held": 0.043,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.024,
-     "worst": 0.048,
-     "worst_from": 345.0,
+     "mean": 0.0211,
+     "worst": 0.059,
+     "worst_from": 90.0,
+     "worst_held": 0.059,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -8718,49 +9594,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.02,
-     "worst": 0.037,
-     "worst_from": 15.0,
+     "mean": 0.0175,
+     "worst": 0.034,
+     "worst_from": 300.0,
+     "worst_held": 0.034,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.0202,
-     "worst": 0.033,
-     "worst_from": 210.0,
+     "mean": 0.0179,
+     "worst": 0.032,
+     "worst_from": 270.0,
+     "worst_held": 0.032,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0197,
-     "worst": 0.04,
-     "worst_from": 105.0,
+     "mean": 0.0155,
+     "worst": 0.032,
+     "worst_from": 330.0,
+     "worst_held": 0.032,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0209,
-     "worst": 0.04,
+     "mean": 0.021,
+     "worst": 0.033,
      "worst_from": 0.0,
+     "worst_held": 0.033,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0243,
-     "worst": 0.047,
-     "worst_from": 165.0,
+     "mean": 0.0208,
+     "worst": 0.033,
+     "worst_from": 0.0,
+     "worst_held": 0.033,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.0302,
-     "worst": 0.079,
-     "worst_from": 240.0,
+     "mean": 0.0225,
+     "worst": 0.063,
+     "worst_from": 0.0,
+     "worst_held": 0.063,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -8777,49 +9665,61 @@
    "rows": [
     {
      "e": 2.0,
-     "mean": 0.0196,
-     "worst": 0.035,
-     "worst_from": 120.0,
+     "mean": 0.0204,
+     "worst": 0.054,
+     "worst_from": 195.0,
+     "worst_held": 0.054,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 4.0,
-     "mean": 0.019,
-     "worst": 0.04,
-     "worst_from": 30.0,
+     "mean": 0.0228,
+     "worst": 0.06,
+     "worst_from": 180.0,
+     "worst_held": 0.06,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 6.0,
-     "mean": 0.0244,
-     "worst": 0.041,
+     "mean": 0.0199,
+     "worst": 0.039,
      "worst_from": 345.0,
+     "worst_held": 0.039,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 8.0,
-     "mean": 0.0252,
-     "worst": 0.057,
-     "worst_from": 225.0,
+     "mean": 0.0283,
+     "worst": 0.097,
+     "worst_from": 105.0,
+     "worst_held": 0.097,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 10.0,
-     "mean": 0.0237,
-     "worst": 0.048,
-     "worst_from": 345.0,
+     "mean": 0.023,
+     "worst": 0.046,
+     "worst_from": 30.0,
+     "worst_held": 0.046,
+     "lost": 0,
      "centred": 24,
      "of": 24
     },
     {
      "e": 12.0,
-     "mean": 0.032,
-     "worst": 0.101,
-     "worst_from": 120.0,
+     "mean": 0.0228,
+     "worst": 0.07,
+     "worst_from": 225.0,
+     "worst_held": 0.07,
+     "lost": 0,
      "centred": 24,
      "of": 24
     }
@@ -12325,9 +13225,9 @@
    "way": "middle",
    "weakest": 52.8,
    "weakest_at": 90.0,
-   "strongest": 67.2,
-   "strongest_at": 255.0,
-   "all_fingers_N": 61.799,
+   "strongest": 67.6,
+   "strongest_at": 15.0,
+   "all_fingers_N": 61.725,
    "by_direction": [
     [
      0.0,
@@ -12335,7 +13235,7 @@
     ],
     [
      15.0,
-     67.2
+     67.6
     ],
     [
      30.0,
@@ -12434,25 +13334,25 @@
    "way": "middle",
    "weakest": 45.2,
    "weakest_at": 90.0,
-   "strongest": 64.8,
+   "strongest": 65.2,
    "strongest_at": 255.0,
-   "all_fingers_N": 62.183,
+   "all_fingers_N": 62.116,
    "by_direction": [
     [
      0.0,
-     52.0
+     52.4
     ],
     [
      15.0,
-     64.8
+     65.2
     ],
     [
      30.0,
-     57.2
+     57.6
     ],
     [
      45.0,
-     48.8
+     49.2
     ],
     [
      60.0,
@@ -12472,11 +13372,11 @@
     ],
     [
      120.0,
-     52.0
+     52.4
     ],
     [
      135.0,
-     64.8
+     65.2
     ],
     [
      150.0,
@@ -12508,11 +13408,11 @@
     ],
     [
      255.0,
-     64.8
+     65.2
     ],
     [
      270.0,
-     57.2
+     57.6
     ],
     [
      285.0,
@@ -12543,25 +13443,25 @@
    "way": "middle",
    "weakest": 50.0,
    "weakest_at": 60.0,
-   "strongest": 66.0,
-   "strongest_at": 255.0,
-   "all_fingers_N": 62.183,
+   "strongest": 66.4,
+   "strongest_at": 135.0,
+   "all_fingers_N": 62.112,
    "by_direction": [
     [
      0.0,
-     54.8
+     55.2
     ],
     [
      15.0,
-     65.6
+     66.0
     ],
     [
      30.0,
-     60.0
+     60.4
     ],
     [
      45.0,
-     52.4
+     52.8
     ],
     [
      60.0,
@@ -12577,23 +13477,23 @@
     ],
     [
      105.0,
-     50.4
+     50.8
     ],
     [
      120.0,
-     54.8
+     55.2
     ],
     [
      135.0,
-     65.6
+     66.4
     ],
     [
      150.0,
-     60.0
+     60.4
     ],
     [
      165.0,
-     52.4
+     52.8
     ],
     [
      180.0,
@@ -12609,11 +13509,11 @@
     ],
     [
      225.0,
-     50.4
+     50.8
     ],
     [
      240.0,
-     54.8
+     55.2
     ],
     [
      255.0,
@@ -12621,11 +13521,11 @@
     ],
     [
      270.0,
-     60.0
+     60.4
     ],
     [
      285.0,
-     52.4
+     52.8
     ],
     [
      300.0,
@@ -12641,7 +13541,7 @@
     ],
     [
      345.0,
-     50.4
+     50.8
     ]
    ]
   },
@@ -12650,23 +13550,23 @@
    "D": 40.0,
    "mu": 0.4,
    "way": "middle",
-   "weakest": 54.0,
+   "weakest": 54.4,
    "weakest_at": 60.0,
-   "strongest": 66.4,
-   "strongest_at": 255.0,
-   "all_fingers_N": 62.183,
+   "strongest": 67.2,
+   "strongest_at": 135.0,
+   "all_fingers_N": 62.117,
    "by_direction": [
     [
      0.0,
-     57.2
+     57.6
     ],
     [
      15.0,
-     66.4
+     66.8
     ],
     [
      30.0,
-     61.6
+     62.0
     ],
     [
      45.0,
@@ -12674,7 +13574,7 @@
     ],
     [
      60.0,
-     54.0
+     54.4
     ],
     [
      75.0,
@@ -12686,19 +13586,19 @@
     ],
     [
      105.0,
-     54.0
+     54.4
     ],
     [
      120.0,
-     57.2
+     57.6
     ],
     [
      135.0,
-     66.4
+     67.2
     ],
     [
      150.0,
-     61.6
+     62.0
     ],
     [
      165.0,
@@ -12706,7 +13606,7 @@
     ],
     [
      180.0,
-     54.0
+     54.4
     ],
     [
      195.0,
@@ -12718,19 +13618,19 @@
     ],
     [
      225.0,
-     54.0
+     54.4
     ],
     [
      240.0,
-     57.2
+     57.6
     ],
     [
      255.0,
-     66.4
+     66.8
     ],
     [
      270.0,
-     61.6
+     62.0
     ],
     [
      285.0,
@@ -12738,7 +13638,7 @@
     ],
     [
      300.0,
-     54.0
+     54.4
     ],
     [
      315.0,
@@ -12750,7 +13650,7 @@
     ],
     [
      345.0,
-     54.0
+     54.4
     ]
    ]
   },
@@ -12759,107 +13659,107 @@
    "D": 40.0,
    "mu": 0.6,
    "way": "middle",
-   "weakest": 60.4,
+   "weakest": 60.8,
    "weakest_at": 105.0,
-   "strongest": 68.4,
-   "strongest_at": 255.0,
-   "all_fingers_N": 62.183,
+   "strongest": 70.8,
+   "strongest_at": 135.0,
+   "all_fingers_N": 62.117,
    "by_direction": [
     [
      0.0,
-     61.2
+     61.6
     ],
     [
      15.0,
-     68.4
+     70.0
     ],
     [
      30.0,
-     64.0
+     64.4
     ],
     [
      45.0,
-     60.8
+     61.2
     ],
     [
      60.0,
-     61.6
+     62.0
     ],
     [
      75.0,
-     67.6
+     68.0
     ],
     [
      90.0,
-     63.6
+     64.0
     ],
     [
      105.0,
-     60.4
+     60.8
     ],
     [
      120.0,
-     61.2
+     61.6
     ],
     [
      135.0,
-     68.4
+     70.8
     ],
     [
      150.0,
-     64.0
+     64.4
     ],
     [
      165.0,
-     60.8
-    ],
-    [
-     180.0,
-     61.6
-    ],
-    [
-     195.0,
-     67.6
-    ],
-    [
-     210.0,
-     63.6
-    ],
-    [
-     225.0,
-     60.4
-    ],
-    [
-     240.0,
      61.2
     ],
     [
-     255.0,
-     68.4
+     180.0,
+     62.0
     ],
     [
-     270.0,
+     195.0,
+     68.0
+    ],
+    [
+     210.0,
      64.0
     ],
     [
-     285.0,
+     225.0,
      60.8
     ],
     [
-     300.0,
+     240.0,
      61.6
     ],
     [
+     255.0,
+     70.4
+    ],
+    [
+     270.0,
+     64.4
+    ],
+    [
+     285.0,
+     61.2
+    ],
+    [
+     300.0,
+     62.0
+    ],
+    [
      315.0,
-     67.6
+     68.0
     ],
     [
      330.0,
-     63.6
+     64.0
     ],
     [
      345.0,
-     60.4
+     60.8
     ]
    ]
   },
@@ -12868,11 +13768,11 @@
    "D": 60.0,
    "mu": 0.4,
    "way": "middle",
-   "weakest": 54.4,
+   "weakest": 54.8,
    "weakest_at": 105.0,
-   "strongest": 68.0,
-   "strongest_at": 150.0,
-   "all_fingers_N": 62.482,
+   "strongest": 67.2,
+   "strongest_at": 270.0,
+   "all_fingers_N": 62.424,
    "by_direction": [
     [
      0.0,
@@ -12880,23 +13780,23 @@
     ],
     [
      15.0,
-     62.0
+     62.4
     ],
     [
      30.0,
-     68.0
+     67.2
     ],
     [
      45.0,
-     58.0
+     58.4
     ],
     [
      60.0,
-     54.8
+     55.2
     ],
     [
      75.0,
-     55.6
+     56.0
     ],
     [
      90.0,
@@ -12904,7 +13804,7 @@
     ],
     [
      105.0,
-     54.4
+     54.8
     ],
     [
      120.0,
@@ -12912,23 +13812,23 @@
     ],
     [
      135.0,
-     62.0
+     62.4
     ],
     [
      150.0,
-     68.0
+     67.2
     ],
     [
      165.0,
-     58.0
+     58.4
     ],
     [
      180.0,
-     54.8
+     55.2
     ],
     [
      195.0,
-     55.6
+     56.0
     ],
     [
      210.0,
@@ -12936,7 +13836,7 @@
     ],
     [
      225.0,
-     54.4
+     54.8
     ],
     [
      240.0,
@@ -12944,23 +13844,23 @@
     ],
     [
      255.0,
-     62.0
+     62.4
     ],
     [
      270.0,
-     67.6
+     67.2
     ],
     [
      285.0,
-     58.0
+     58.4
     ],
     [
      300.0,
-     54.8
+     55.2
     ],
     [
      315.0,
-     55.6
+     56.0
     ],
     [
      330.0,
@@ -12968,7 +13868,7 @@
     ],
     [
      345.0,
-     54.4
+     54.8
     ]
    ]
   },
@@ -12977,15 +13877,15 @@
    "D": 80.0,
    "mu": 0.4,
    "way": "middle",
-   "weakest": 55.2,
+   "weakest": 55.6,
    "weakest_at": 0.0,
-   "strongest": 68.4,
+   "strongest": 70.0,
    "strongest_at": 270.0,
-   "all_fingers_N": 62.817,
+   "all_fingers_N": 62.765,
    "by_direction": [
     [
      0.0,
-     55.2
+     55.6
     ],
     [
      15.0,
@@ -12993,31 +13893,31 @@
     ],
     [
      30.0,
-     68.4
+     70.0
     ],
     [
      45.0,
-     62.0
+     62.4
     ],
     [
      60.0,
-     56.4
+     56.8
     ],
     [
      75.0,
-     55.2
-    ],
-    [
-     90.0,
-     58.0
-    ],
-    [
-     105.0,
      55.6
     ],
     [
+     90.0,
+     58.4
+    ],
+    [
+     105.0,
+     56.0
+    ],
+    [
      120.0,
-     55.2
+     55.6
     ],
     [
      135.0,
@@ -13025,31 +13925,31 @@
     ],
     [
      150.0,
-     68.4
+     70.0
     ],
     [
      165.0,
-     62.0
+     62.4
     ],
     [
      180.0,
-     56.4
+     56.8
     ],
     [
      195.0,
-     55.2
-    ],
-    [
-     210.0,
-     58.0
-    ],
-    [
-     225.0,
      55.6
     ],
     [
+     210.0,
+     58.4
+    ],
+    [
+     225.0,
+     56.0
+    ],
+    [
      240.0,
-     55.2
+     55.6
     ],
     [
      255.0,
@@ -13057,27 +13957,27 @@
     ],
     [
      270.0,
-     68.4
+     70.0
     ],
     [
      285.0,
-     62.0
+     62.4
     ],
     [
      300.0,
-     56.4
+     56.8
     ],
     [
      315.0,
-     55.2
+     55.6
     ],
     [
      330.0,
-     58.0
+     58.4
     ],
     [
      345.0,
-     55.6
+     56.0
     ]
    ]
   },
@@ -13086,19 +13986,19 @@
    "D": 100.0,
    "mu": 0.4,
    "way": "middle",
-   "weakest": 55.6,
+   "weakest": 56.0,
    "weakest_at": 0.0,
-   "strongest": 69.2,
+   "strongest": 71.6,
    "strongest_at": 285.0,
-   "all_fingers_N": 63.488,
+   "all_fingers_N": 63.231,
    "by_direction": [
     [
      0.0,
-     55.6
+     56.0
     ],
     [
      15.0,
-     56.4
+     56.8
     ],
     [
      30.0,
@@ -13106,87 +14006,87 @@
     ],
     [
      45.0,
-     69.2
+     71.6
     ],
     [
      60.0,
-     59.2
+     59.6
     ],
     [
      75.0,
-     56.4
+     57.6
     ],
     [
      90.0,
-     56.8
+     57.2
     ],
     [
      105.0,
-     58.4
+     58.8
     ],
     [
      120.0,
-     55.6
+     56.0
     ],
     [
      135.0,
-     56.4
+     56.8
     ],
     [
      150.0,
-     63.6
+     63.2
     ],
     [
      165.0,
-     69.2
+     71.6
     ],
     [
      180.0,
-     59.2
+     59.6
     ],
     [
      195.0,
-     56.4
+     57.6
     ],
     [
      210.0,
-     56.8
+     57.2
     ],
     [
      225.0,
-     58.4
+     58.8
     ],
     [
      240.0,
-     55.6
+     56.0
     ],
     [
      255.0,
-     56.4
-    ],
-    [
-     270.0,
-     62.8
-    ],
-    [
-     285.0,
-     69.2
-    ],
-    [
-     300.0,
-     59.2
-    ],
-    [
-     315.0,
-     56.4
-    ],
-    [
-     330.0,
      56.8
     ],
     [
+     270.0,
+     63.2
+    ],
+    [
+     285.0,
+     71.6
+    ],
+    [
+     300.0,
+     59.6
+    ],
+    [
+     315.0,
+     57.6
+    ],
+    [
+     330.0,
+     57.2
+    ],
+    [
      345.0,
-     58.4
+     58.8
     ]
    ]
   },
@@ -13199,7 +14099,7 @@
    "weakest_at": 75.0,
    "strongest": 22.0,
    "strongest_at": 255.0,
-   "all_fingers_N": 61.799,
+   "all_fingers_N": 61.725,
    "by_direction": [
     [
      0.0,
@@ -13308,7 +14208,7 @@
    "weakest_at": 60.0,
    "strongest": 20.4,
    "strongest_at": 255.0,
-   "all_fingers_N": 62.183,
+   "all_fingers_N": 62.116,
    "by_direction": [
     [
      0.0,
@@ -13340,7 +14240,7 @@
     ],
     [
      105.0,
-     17.6
+     18.0
     ],
     [
      120.0,
@@ -13372,7 +14272,7 @@
     ],
     [
      225.0,
-     17.6
+     18.0
     ],
     [
      240.0,
@@ -13404,7 +14304,7 @@
     ],
     [
      345.0,
-     17.6
+     18.0
     ]
    ]
   },
@@ -13413,11 +14313,11 @@
    "D": 40.0,
    "mu": 0.3,
    "way": "end",
-   "weakest": 20.0,
-   "weakest_at": 75.0,
+   "weakest": 20.4,
+   "weakest_at": 0.0,
    "strongest": 22.4,
    "strongest_at": 255.0,
-   "all_fingers_N": 62.183,
+   "all_fingers_N": 62.112,
    "by_direction": [
     [
      0.0,
@@ -13429,7 +14329,7 @@
     ],
     [
      30.0,
-     21.2
+     21.6
     ],
     [
      45.0,
@@ -13441,11 +14341,11 @@
     ],
     [
      75.0,
-     20.0
+     20.4
     ],
     [
      90.0,
-     20.0
+     20.4
     ],
     [
      105.0,
@@ -13461,7 +14361,7 @@
     ],
     [
      150.0,
-     21.2
+     21.6
     ],
     [
      165.0,
@@ -13473,11 +14373,11 @@
     ],
     [
      195.0,
-     20.0
+     20.4
     ],
     [
      210.0,
-     20.0
+     20.4
     ],
     [
      225.0,
@@ -13493,7 +14393,7 @@
     ],
     [
      270.0,
-     21.2
+     21.6
     ],
     [
      285.0,
@@ -13505,11 +14405,11 @@
     ],
     [
      315.0,
-     20.0
+     20.4
     ],
     [
      330.0,
-     20.0
+     20.4
     ],
     [
      345.0,
@@ -13526,7 +14426,7 @@
    "weakest_at": 0.0,
    "strongest": 24.0,
    "strongest_at": 255.0,
-   "all_fingers_N": 62.183,
+   "all_fingers_N": 62.117,
    "by_direction": [
     [
      0.0,
@@ -13542,7 +14442,7 @@
     ],
     [
      45.0,
-     22.4
+     22.8
     ],
     [
      60.0,
@@ -13574,7 +14474,7 @@
     ],
     [
      165.0,
-     22.4
+     22.8
     ],
     [
      180.0,
@@ -13606,7 +14506,7 @@
     ],
     [
      285.0,
-     22.4
+     22.8
     ],
     [
      300.0,
@@ -13633,9 +14533,9 @@
    "way": "end",
    "weakest": 26.0,
    "weakest_at": 0.0,
-   "strongest": 27.2,
+   "strongest": 27.6,
    "strongest_at": 315.0,
-   "all_fingers_N": 62.183,
+   "all_fingers_N": 62.117,
    "by_direction": [
     [
      0.0,
@@ -13655,15 +14555,15 @@
     ],
     [
      60.0,
-     26.8
-    ],
-    [
-     75.0,
      27.2
     ],
     [
+     75.0,
+     27.6
+    ],
+    [
      90.0,
-     26.8
+     27.2
     ],
     [
      105.0,
@@ -13687,15 +14587,15 @@
     ],
     [
      180.0,
-     26.8
-    ],
-    [
-     195.0,
      27.2
     ],
     [
+     195.0,
+     27.6
+    ],
+    [
      210.0,
-     26.8
+     27.2
     ],
     [
      225.0,
@@ -13719,15 +14619,15 @@
     ],
     [
      300.0,
-     26.8
-    ],
-    [
-     315.0,
      27.2
     ],
     [
+     315.0,
+     27.6
+    ],
+    [
      330.0,
-     26.8
+     27.2
     ],
     [
      345.0,
@@ -13744,7 +14644,7 @@
    "weakest_at": 0.0,
    "strongest": 26.0,
    "strongest_at": 270.0,
-   "all_fingers_N": 62.482,
+   "all_fingers_N": 62.424,
    "by_direction": [
     [
      0.0,
@@ -13752,7 +14652,7 @@
     ],
     [
      15.0,
-     24.8
+     25.2
     ],
     [
      30.0,
@@ -13760,7 +14660,7 @@
     ],
     [
      45.0,
-     24.4
+     24.8
     ],
     [
      60.0,
@@ -13784,7 +14684,7 @@
     ],
     [
      135.0,
-     24.8
+     25.2
     ],
     [
      150.0,
@@ -13792,7 +14692,7 @@
     ],
     [
      165.0,
-     24.4
+     24.8
     ],
     [
      180.0,
@@ -13816,7 +14716,7 @@
     ],
     [
      255.0,
-     24.8
+     25.2
     ],
     [
      270.0,
@@ -13824,7 +14724,7 @@
     ],
     [
      285.0,
-     24.4
+     24.8
     ],
     [
      300.0,
@@ -13850,10 +14750,10 @@
    "mu": 0.4,
    "way": "end",
    "weakest": 25.6,
-   "weakest_at": 75.0,
+   "weakest_at": 105.0,
    "strongest": 28.0,
    "strongest_at": 270.0,
-   "all_fingers_N": 62.817,
+   "all_fingers_N": 62.765,
    "by_direction": [
     [
      0.0,
@@ -13861,7 +14761,7 @@
     ],
     [
      15.0,
-     26.0
+     26.4
     ],
     [
      30.0,
@@ -13877,7 +14777,7 @@
     ],
     [
      75.0,
-     25.6
+     26.0
     ],
     [
      90.0,
@@ -13893,7 +14793,7 @@
     ],
     [
      135.0,
-     26.0
+     26.4
     ],
     [
      150.0,
@@ -13909,7 +14809,7 @@
     ],
     [
      195.0,
-     25.6
+     26.0
     ],
     [
      210.0,
@@ -13925,7 +14825,7 @@
     ],
     [
      255.0,
-     26.0
+     26.4
     ],
     [
      270.0,
@@ -13941,7 +14841,7 @@
     ],
     [
      315.0,
-     25.6
+     26.0
     ],
     [
      330.0,
@@ -13962,7 +14862,7 @@
    "weakest_at": 90.0,
    "strongest": 29.6,
    "strongest_at": 285.0,
-   "all_fingers_N": 63.488,
+   "all_fingers_N": 63.231,
    "by_direction": [
     [
      0.0,
@@ -13974,7 +14874,7 @@
     ],
     [
      30.0,
-     28.0
+     28.4
     ],
     [
      45.0,
@@ -13982,7 +14882,7 @@
     ],
     [
      60.0,
-     28.0
+     28.4
     ],
     [
      75.0,
@@ -14002,11 +14902,11 @@
     ],
     [
      135.0,
-     27.2
+     27.6
     ],
     [
      150.0,
-     28.0
+     28.4
     ],
     [
      165.0,
@@ -14034,11 +14934,11 @@
     ],
     [
      255.0,
-     27.2
+     27.6
     ],
     [
      270.0,
-     28.0
+     28.4
     ],
     [
      285.0,
@@ -14046,7 +14946,7 @@
     ],
     [
      300.0,
-     28.0
+     28.4
     ],
     [
      315.0,
@@ -14389,160 +15289,160 @@
    "D": 20.0,
    "mu": 0.2,
    "slips_at": 9.491,
-   "friction_x_force": 12.36,
-   "ratio": 0.7679
+   "friction_x_force": 12.3456,
+   "ratio": 0.7688
   },
   {
    "hand": "iris",
    "D": 20.0,
    "mu": 0.3,
    "slips_at": 16.291,
-   "friction_x_force": 18.5391,
-   "ratio": 0.8787
+   "friction_x_force": 18.5178,
+   "ratio": 0.8797
   },
   {
    "hand": "iris",
    "D": 20.0,
    "mu": 0.4,
    "slips_at": 23.091,
-   "friction_x_force": 24.7196,
-   "ratio": 0.9341
+   "friction_x_force": 24.69,
+   "ratio": 0.9352
   },
   {
    "hand": "iris",
    "D": 20.0,
    "mu": 0.6,
    "slips_at": 36.291,
-   "friction_x_force": 37.0788,
-   "ratio": 0.9788
+   "friction_x_force": 37.0344,
+   "ratio": 0.9799
   },
   {
    "hand": "iris",
    "D": 40.0,
    "mu": 0.2,
    "slips_at": 10.624,
-   "friction_x_force": 12.4366,
-   "ratio": 0.8543
+   "friction_x_force": 12.4232,
+   "ratio": 0.8552
   },
   {
    "hand": "iris",
    "D": 40.0,
    "mu": 0.3,
-   "slips_at": 17.424,
-   "friction_x_force": 18.6549,
-   "ratio": 0.934
+   "slips_at": 17.024,
+   "friction_x_force": 18.6336,
+   "ratio": 0.9136
   },
   {
    "hand": "iris",
    "D": 40.0,
    "mu": 0.4,
    "slips_at": 23.824,
-   "friction_x_force": 24.8732,
-   "ratio": 0.9578
+   "friction_x_force": 24.8468,
+   "ratio": 0.9588
   },
   {
    "hand": "iris",
    "D": 40.0,
    "mu": 0.6,
    "slips_at": 37.024,
-   "friction_x_force": 37.3098,
-   "ratio": 0.9923
+   "friction_x_force": 37.2702,
+   "ratio": 0.9934
   },
   {
    "hand": "iris",
    "D": 60.0,
    "mu": 0.2,
-   "slips_at": 10.957,
-   "friction_x_force": 12.4968,
-   "ratio": 0.8768
+   "slips_at": 11.357,
+   "friction_x_force": 12.4846,
+   "ratio": 0.9097
   },
   {
    "hand": "iris",
    "D": 60.0,
    "mu": 0.3,
    "slips_at": 17.757,
-   "friction_x_force": 18.7449,
-   "ratio": 0.9473
+   "friction_x_force": 18.7269,
+   "ratio": 0.9482
   },
   {
    "hand": "iris",
    "D": 60.0,
    "mu": 0.4,
-   "slips_at": 24.557,
-   "friction_x_force": 24.9928,
-   "ratio": 0.9826
+   "slips_at": 24.157,
+   "friction_x_force": 24.9696,
+   "ratio": 0.9675
   },
   {
    "hand": "iris",
    "D": 60.0,
    "mu": 0.6,
    "slips_at": 37.357,
-   "friction_x_force": 37.4892,
-   "ratio": 0.9965
+   "friction_x_force": 37.4544,
+   "ratio": 0.9974
   },
   {
    "hand": "iris",
    "D": 80.0,
    "mu": 0.2,
    "slips_at": 11.69,
-   "friction_x_force": 12.5632,
-   "ratio": 0.9305
+   "friction_x_force": 12.5532,
+   "ratio": 0.9312
   },
   {
    "hand": "iris",
    "D": 80.0,
    "mu": 0.3,
    "slips_at": 18.09,
-   "friction_x_force": 18.8451,
-   "ratio": 0.9599
+   "friction_x_force": 18.8292,
+   "ratio": 0.9607
   },
   {
    "hand": "iris",
    "D": 80.0,
    "mu": 0.4,
    "slips_at": 24.89,
-   "friction_x_force": 25.1268,
-   "ratio": 0.9906
+   "friction_x_force": 25.106,
+   "ratio": 0.9914
   },
   {
    "hand": "iris",
    "D": 80.0,
    "mu": 0.6,
    "slips_at": 37.69,
-   "friction_x_force": 37.6902,
-   "ratio": 1.0
+   "friction_x_force": 37.659,
+   "ratio": 1.0008
   },
   {
    "hand": "iris",
    "D": 100.0,
    "mu": 0.2,
    "slips_at": 12.023,
-   "friction_x_force": 12.6978,
-   "ratio": 0.9469
+   "friction_x_force": 12.6462,
+   "ratio": 0.9507
   },
   {
    "hand": "iris",
    "D": 100.0,
    "mu": 0.3,
-   "slips_at": 18.823,
-   "friction_x_force": 19.0467,
-   "ratio": 0.9883
+   "slips_at": 18.423,
+   "friction_x_force": 18.969,
+   "ratio": 0.9712
   },
   {
    "hand": "iris",
    "D": 100.0,
    "mu": 0.4,
    "slips_at": 25.223,
-   "friction_x_force": 25.3952,
-   "ratio": 0.9932
+   "friction_x_force": 25.2924,
+   "ratio": 0.9973
   },
   {
    "hand": "iris",
    "D": 100.0,
    "mu": 0.6,
    "slips_at": 38.423,
-   "friction_x_force": 38.0934,
-   "ratio": 1.0087
+   "friction_x_force": 37.938,
+   "ratio": 1.0128
   }
  ],
  "room": [
@@ -16276,17 +17176,17 @@
    "tubes": 180,
    "near": 27,
    "further": 0,
-   "left": 152,
-   "fallen": 1,
+   "left": 153,
+   "fallen": 0,
    "share": [
     0.15,
     0.0944,
     0.2056
    ],
    "beside": {
-    "median": 0.115,
-    "p95": 0.2511,
-    "max": 0.299
+    "median": 0.089,
+    "p95": 0.2556,
+    "max": 0.277
    },
    "second_try": 0,
    "whole_tables": 0,
@@ -16298,111 +17198,111 @@
    },
    "places": [
     [
-     -0.03,
-     0.16
+     -0.01,
+     0.21
     ],
     [
-     -0.19,
-     0.01
-    ],
-    [
-     -0.18,
-     -0.01
-    ],
-    [
-     -0.07,
+     -0.15,
      0.04
     ],
     [
-     -0.22,
-     -0.04
+     -0.16,
+     0.0
     ],
     [
      -0.04,
-     0.25
+     0.04
     ],
     [
-     -0.01,
+     -0.21,
+     -0.07
+    ],
+    [
+     -0.0,
+     0.28
+    ],
+    [
+     0.0,
      0.08
     ],
     [
      -0.23,
-     -0.03
-    ],
-    [
-     -0.05,
-     0.11
-    ],
-    [
-     -0.04,
-     0.0
-    ],
-    [
-     -0.09,
-     0.03
-    ],
-    [
-     -0.0,
-     0.0
+     -0.06
     ],
     [
      -0.02,
-     0.03
-    ],
-    [
-     -0.02,
-     0.03
-    ],
-    [
-     -0.03,
-     0.03
-    ],
-    [
-     -0.02,
-     0.25
-    ],
-    [
-     -0.09,
-     0.07
-    ],
-    [
-     -0.2,
-     0.01
-    ],
-    [
-     -0.08,
      0.09
     ],
     [
+     -0.02,
+     0.02
+    ],
+    [
+     -0.08,
+     0.06
+    ],
+    [
+     0.01,
+     -0.01
+    ],
+    [
      -0.0,
-     0.04
+     0.02
     ],
     [
      -0.01,
+     0.01
+    ],
+    [
+     -0.04,
      0.07
     ],
     [
-     -0.03,
-     0.12
+     0.09,
+     0.16
     ],
     [
      -0.07,
-     0.08
+     0.04
     ],
     [
-     0.05,
-     0.29
-    ],
-    [
-     -0.05,
+     -0.17,
      0.02
     ],
     [
-     -0.19,
-     0.02
+     -0.04,
+     0.07
+    ],
+    [
+     0.01,
+     0.06
+    ],
+    [
+     0.01,
+     0.07
     ],
     [
      0.0,
+     0.11
+    ],
+    [
+     -0.03,
+     0.06
+    ],
+    [
+     0.0,
+     0.26
+    ],
+    [
+     -0.04,
+     0.01
+    ],
+    [
+     -0.16,
+     0.04
+    ],
+    [
+     0.02,
      0.09
     ]
    ]
@@ -17913,477 +18813,481 @@
    "hand": "iris",
    "tables": 30,
    "tubes": 180,
-   "near": 112,
+   "near": 113,
    "further": 0,
-   "left": 67,
+   "left": 66,
    "fallen": 1,
    "share": [
-    0.6222,
-    0.4833,
-    0.7556
+    0.6278,
+    0.4944,
+    0.7611
    ],
    "beside": {
-    "median": 0.134,
-    "p95": 0.2898,
-    "max": 0.488
+    "median": 0.129,
+    "p95": 0.3252,
+    "max": 0.527
    },
    "second_try": 3,
    "whole_tables": 14,
-   "table_s": 42.61,
+   "table_s": 42.7115,
    "why": {
     "no room": 52,
-    "the width does not fit": 2,
+    "the width does not fit": 1,
     "arm stopped": 10,
     "hit something on the way down": 4
    },
    "places": [
     [
-     0.02,
-     0.27
+     0.13,
+     0.25
     ],
     [
-     0.12,
-     0.27
-    ],
-    [
-     -0.02,
-     0.16
-    ],
-    [
-     -0.2,
-     0.01
-    ],
-    [
-     0.02,
-     0.01
-    ],
-    [
-     -0.04,
-     0.26
-    ],
-    [
-     0.06,
-     0.14
-    ],
-    [
-     -0.03,
-     0.13
-    ],
-    [
-     -0.03,
-     0.27
-    ],
-    [
-     0.05,
-     0.09
-    ],
-    [
-     0.0,
-     0.03
-    ],
-    [
-     -0.09,
-     0.09
-    ],
-    [
-     0.06,
-     0.14
-    ],
-    [
-     0.07,
-     0.14
-    ],
-    [
-     -0.03,
-     0.21
-    ],
-    [
-     -0.01,
-     0.28
-    ],
-    [
-     -0.07,
-     0.05
-    ],
-    [
-     -0.06,
-     0.08
-    ],
-    [
-     -0.04,
-     0.0
-    ],
-    [
-     0.03,
-     0.12
-    ],
-    [
-     0.06,
-     0.32
-    ],
-    [
-     0.06,
-     0.04
-    ],
-    [
-     -0.01,
-     0.01
-    ],
-    [
-     -0.03,
-     0.21
-    ],
-    [
-     0.05,
-     0.11
-    ],
-    [
-     0.03,
-     0.29
-    ],
-    [
-     0.12,
-     0.15
-    ],
-    [
-     -0.02,
-     0.13
-    ],
-    [
-     -0.02,
-     0.23
-    ],
-    [
-     -0.22,
-     -0.04
-    ],
-    [
-     -0.06,
-     0.08
-    ],
-    [
-     0.07,
-     0.1
-    ],
-    [
-     -0.08,
-     0.14
-    ],
-    [
-     0.02,
-     0.28
-    ],
-    [
-     0.06,
-     0.14
-    ],
-    [
-     -0.03,
-     0.07
-    ],
-    [
-     -0.24,
-     -0.04
-    ],
-    [
-     -0.02,
-     0.0
-    ],
-    [
-     -0.05,
-     0.16
-    ],
-    [
-     0.02,
-     0.01
-    ],
-    [
-     -0.02,
-     0.01
-    ],
-    [
-     -0.08,
-     0.11
-    ],
-    [
-     -0.04,
-     0.1
-    ],
-    [
-     -0.04,
-     0.23
-    ],
-    [
-     -0.07,
-     0.27
+     0.21,
+     0.34
     ],
     [
      -0.0,
-     0.17
-    ],
-    [
-     0.05,
-     0.05
-    ],
-    [
-     -0.07,
-     0.04
-    ],
-    [
-     0.08,
-     0.28
-    ],
-    [
-     -0.04,
      0.2
     ],
     [
-     -0.07,
-     0.08
-    ],
-    [
-     0.01,
-     0.26
-    ],
-    [
-     -0.12,
-     0.05
-    ],
-    [
-     0.19,
-     0.45
-    ],
-    [
-     -0.01,
-     0.01
-    ],
-    [
-     -0.03,
-     0.01
-    ],
-    [
-     0.08,
-     0.15
-    ],
-    [
-     0.0,
-     0.26
-    ],
-    [
-     0.19,
-     0.4
-    ],
-    [
-     -0.01,
-     0.16
-    ],
-    [
-     0.03,
-     0.04
-    ],
-    [
-     -0.05,
-     0.07
-    ],
-    [
-     -0.02,
-     0.26
-    ],
-    [
-     -0.02,
-     0.23
-    ],
-    [
-     0.04,
-     0.11
-    ],
-    [
-     -0.01,
-     0.02
-    ],
-    [
-     0.06,
-     0.13
-    ],
-    [
-     -0.15,
-     0.07
-    ],
-    [
-     0.05,
-     0.16
-    ],
-    [
-     -0.07,
-     0.05
-    ],
-    [
-     0.03,
-     0.11
-    ],
-    [
-     -0.04,
-     0.22
-    ],
-    [
-     -0.03,
-     0.01
-    ],
-    [
-     0.1,
-     0.24
-    ],
-    [
-     0.06,
-     0.11
-    ],
-    [
-     0.03,
-     0.11
-    ],
-    [
-     -0.19,
-     -0.04
-    ],
-    [
-     -0.02,
-     0.22
-    ],
-    [
-     0.06,
-     0.21
-    ],
-    [
-     0.0,
-     0.0
-    ],
-    [
-     -0.03,
-     0.02
-    ],
-    [
-     -0.01,
-     0.01
-    ],
-    [
-     -0.03,
-     0.04
-    ],
-    [
-     0.1,
-     0.26
-    ],
-    [
-     -0.06,
-     0.21
-    ],
-    [
-     0.05,
-     0.24
-    ],
-    [
-     -0.09,
-     0.09
-    ],
-    [
-     -0.04,
-     0.0
-    ],
-    [
-     -0.01,
-     0.09
-    ],
-    [
-     -0.07,
-     0.08
+     -0.16,
+     0.03
     ],
     [
      0.02,
-     0.01
+     -0.01
     ],
     [
-     0.06,
-     0.14
-    ],
-    [
-     -0.04,
-     0.22
+     -0.01,
+     0.25
     ],
     [
      0.07,
-     0.21
+     0.13
+    ],
+    [
+     -0.01,
+     0.13
+    ],
+    [
+     0.15,
+     0.26
+    ],
+    [
+     0.1,
+     0.11
     ],
     [
      0.01,
-     0.1
-    ],
-    [
-     -0.08,
-     0.08
-    ],
-    [
-     -0.07,
-     0.1
-    ],
-    [
-     -0.06,
-     0.28
+     0.04
     ],
     [
      -0.06,
      0.07
     ],
     [
-     0.08,
-     0.14
+     0.07,
+     0.13
+    ],
+    [
+     0.06,
+     0.09
+    ],
+    [
+     -0.0,
+     0.15
+    ],
+    [
+     0.15,
+     0.26
+    ],
+    [
+     -0.04,
+     0.04
+    ],
+    [
+     -0.04,
+     0.07
+    ],
+    [
+     -0.03,
+     -0.0
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.01,
+     0.28
+    ],
+    [
+     0.05,
+     0.02
+    ],
+    [
+     -0.0,
+     -0.01
+    ],
+    [
+     0.01,
+     0.2
+    ],
+    [
+     0.07,
+     0.07
+    ],
+    [
+     0.17,
+     0.28
+    ],
+    [
+     0.13,
+     0.13
+    ],
+    [
+     0.07,
+     0.16
     ],
     [
      -0.02,
+     0.22
+    ],
+    [
+     -0.23,
+     -0.07
+    ],
+    [
+     -0.04,
+     0.07
+    ],
+    [
+     0.13,
+     0.17
+    ],
+    [
+     -0.08,
+     0.09
+    ],
+    [
+     0.15,
      0.27
     ],
     [
      0.06,
-     0.06
+     0.1
     ],
     [
      -0.01,
-     0.13
-    ],
-    [
-     0.02,
      0.07
     ],
     [
-     0.03,
-     0.05
+     -0.23,
+     -0.06
+    ],
+    [
+     -0.01,
+     -0.0
+    ],
+    [
+     -0.03,
+     0.07
+    ],
+    [
+     0.07,
+     0.04
+    ],
+    [
+     -0.0,
+     0.01
     ],
     [
      -0.07,
-     0.08
+     0.07
     ],
     [
-     0.02,
-     0.3
+     -0.01,
+     0.09
     ],
     [
-     -0.05,
-     0.22
+     0.04,
+     0.14
+    ],
+    [
+     0.13,
+     0.24
+    ],
+    [
+     0.0,
+     0.23
+    ],
+    [
+     0.01,
+     0.0
+    ],
+    [
+     -0.04,
+     0.03
+    ],
+    [
+     0.18,
+     0.34
+    ],
+    [
+     0.0,
+     0.24
+    ],
+    [
+     -0.04,
+     0.06
+    ],
+    [
+     0.14,
+     0.28
     ],
     [
      -0.1,
      0.04
     ],
     [
-     -0.06,
-     0.09
+     0.17,
+     0.5
     ],
     [
-     -0.04,
+     0.01,
+     0.01
+    ],
+    [
+     -0.03,
+     0.01
+    ],
+    [
+     0.07,
+     0.12
+    ],
+    [
+     0.06,
+     0.03
+    ],
+    [
+     0.12,
+     0.42
+    ],
+    [
+     -0.03,
+     0.21
+    ],
+    [
+     0.14,
+     0.26
+    ],
+    [
+     -0.02,
+     0.07
+    ],
+    [
+     0.12,
+     0.23
+    ],
+    [
+     -0.0,
+     0.15
+    ],
+    [
+     0.06,
+     0.03
+    ],
+    [
+     -0.01,
+     -0.01
+    ],
+    [
+     0.07,
+     0.1
+    ],
+    [
+     -0.12,
      0.05
     ],
     [
-     -0.11,
+     0.06,
+     0.11
+    ],
+    [
+     -0.03,
+     0.03
+    ],
+    [
+     0.05,
      0.04
+    ],
+    [
+     0.05,
+     0.17
+    ],
+    [
+     -0.01,
+     0.01
+    ],
+    [
+     0.11,
+     0.26
+    ],
+    [
+     0.0,
+     0.27
+    ],
+    [
+     0.05,
+     0.05
+    ],
+    [
+     -0.16,
+     0.03
+    ],
+    [
+     0.06,
+     0.16
+    ],
+    [
+     0.08,
+     0.12
+    ],
+    [
+     0.01,
+     0.02
+    ],
+    [
+     -0.03,
+     0.03
+    ],
+    [
+     -0.01,
+     0.0
+    ],
+    [
+     -0.04,
+     0.08
+    ],
+    [
+     0.02,
+     0.32
+    ],
+    [
+     0.0,
+     0.15
+    ],
+    [
+     0.17,
+     0.35
+    ],
+    [
+     -0.07,
+     0.07
+    ],
+    [
+     -0.02,
+     0.03
+    ],
+    [
+     0.08,
+     0.15
+    ],
+    [
+     0.03,
+     0.14
+    ],
+    [
+     -0.03,
+     0.06
+    ],
+    [
+     0.02,
+     -0.01
+    ],
+    [
+     0.06,
+     0.1
+    ],
+    [
+     0.0,
+     0.16
+    ],
+    [
+     -0.02,
+     0.27
+    ],
+    [
+     0.06,
+     0.12
+    ],
+    [
+     -0.04,
+     0.06
+    ],
+    [
+     -0.04,
+     0.11
+    ],
+    [
+     0.14,
+     0.23
+    ],
+    [
+     -0.03,
+     0.06
+    ],
+    [
+     0.08,
+     0.12
+    ],
+    [
+     0.02,
+     0.29
+    ],
+    [
+     0.02,
+     0.01
+    ],
+    [
+     0.01,
+     0.12
+    ],
+    [
+     0.02,
+     0.15
+    ],
+    [
+     0.04,
+     0.16
+    ],
+    [
+     -0.04,
+     0.06
+    ],
+    [
+     -0.04,
+     0.27
+    ],
+    [
+     0.05,
+     0.18
+    ],
+    [
+     -0.03,
+     0.01
+    ],
+    [
+     -0.03,
+     0.07
+    ],
+    [
+     -0.01,
+     0.05
+    ],
+    [
+     -0.09,
+     0.03
     ]
    ]
   },
@@ -19893,135 +20797,153 @@
    "hand": "iris",
    "tables": 30,
    "tubes": 180,
-   "near": 180,
+   "near": 179,
    "further": 0,
-   "left": 0,
+   "left": 1,
    "fallen": 0,
    "share": [
-    1.0,
-    1.0,
+    0.9944,
+    0.9833,
     1.0
    ],
    "beside": {
-    "median": 0.1385,
-    "p95": 0.288,
-    "max": 0.376
+    "median": 0.132,
+    "p95": 0.3118,
+    "max": 0.355
    },
-   "second_try": 5,
-   "whole_tables": 30,
-   "table_s": 42.53,
-   "why": {},
+   "second_try": 6,
+   "whole_tables": 29,
+   "table_s": 43.418,
+   "why": {
+    "the width does not fit": 1
+   },
    "places": [
     [
-     0.03,
-     0.0
+     0.08,
+     0.1
+    ],
+    [
+     0.13,
+     0.29
+    ],
+    [
+     0.05,
+     0.18
+    ],
+    [
+     -0.14,
+     0.02
+    ],
+    [
+     0.11,
+     0.31
     ],
     [
      0.04,
+     0.19
+    ],
+    [
+     -0.02,
+     0.28
+    ],
+    [
+     -0.04,
+     0.04
+    ],
+    [
+     0.06,
+     0.17
+    ],
+    [
+     0.12,
+     0.18
+    ],
+    [
+     0.06,
+     0.17
+    ],
+    [
+     -0.34,
+     -0.05
+    ],
+    [
+     0.02,
      0.28
     ],
     [
      -0.01,
-     0.22
-    ],
-    [
-     -0.18,
-     0.0
-    ],
-    [
-     0.04,
-     0.11
-    ],
-    [
-     0.12,
-     0.34
-    ],
-    [
-     0.09,
-     0.21
-    ],
-    [
-     -0.06,
-     0.05
-    ],
-    [
-     -0.05,
-     0.22
-    ],
-    [
-     0.05,
-     0.1
-    ],
-    [
-     0.05,
-     0.15
-    ],
-    [
-     -0.32,
-     -0.05
-    ],
-    [
-     0.09,
-     0.2
-    ],
-    [
-     -0.02,
-     0.18
-    ],
-    [
-     0.04,
-     0.03
-    ],
-    [
-     0.01,
-     0.06
-    ],
-    [
-     0.01,
      0.23
     ],
     [
-     -0.24,
-     -0.15
+     0.07,
+     0.06
     ],
     [
-     0.1,
-     0.13
+     -0.03,
+     0.16
     ],
     [
-     0.02,
+     0.05,
+     0.23
+    ],
+    [
+     -0.23,
+     -0.1
+    ],
+    [
+     0.09,
+     0.1
+    ],
+    [
+     0.04,
+     0.08
+    ],
+    [
+     0.06,
      0.11
     ],
     [
-     0.06,
-     0.13
-    ],
-    [
-     -0.02,
+     -0.0,
      0.14
     ],
     [
-     0.01,
-     0.05
+     -0.01,
+     0.09
     ],
     [
-     0.01,
-     0.03
+     0.05,
+     0.12
     ],
     [
-     0.06,
-     0.13
+     0.05,
+     0.16
     ],
     [
-     0.02,
-     0.27
+     0.12,
+     0.24
+    ],
+    [
+     -0.01,
+     0.06
+    ],
+    [
+     0.05,
+     0.18
+    ],
+    [
+     0.05,
+     0.06
     ],
     [
      -0.03,
      0.07
     ],
     [
-     -0.05,
+     0.04,
+     0.01
+    ],
+    [
+     0.14,
      0.23
     ],
     [
@@ -20029,83 +20951,67 @@
      0.09
     ],
     [
-     -0.07,
-     0.1
-    ],
-    [
-     0.04,
-     0.04
-    ],
-    [
      -0.06,
-     0.27
-    ],
-    [
-     0.05,
      0.12
     ],
     [
-     -0.01,
+     -0.02,
      0.08
     ],
     [
-     -0.06,
-     0.1
+     0.04,
+     0.05
     ],
     [
-     0.01,
-     0.1
-    ],
-    [
-     0.05,
-     0.26
-    ],
-    [
-     -0.01,
-     0.2
-    ],
-    [
-     0.01,
-     0.0
-    ],
-    [
-     0.17,
-     0.33
-    ],
-    [
-     -0.01,
-     0.07
-    ],
-    [
-     -0.01,
-     0.13
-    ],
-    [
-     -0.07,
-     0.16
-    ],
-    [
-     -0.05,
-     0.1
-    ],
-    [
-     0.06,
-     0.09
-    ],
-    [
-     -0.01,
+     0.12,
      0.24
     ],
     [
-     0.05,
-     0.11
+     -0.01,
+     0.09
     ],
     [
-     -0.01,
-     0.01
+     0.12,
+     0.12
+    ],
+    [
+     0.05,
+     0.09
     ],
     [
      0.01,
+     0.07
+    ],
+    [
+     0.01,
+     0.13
+    ],
+    [
+     -0.08,
+     0.12
+    ],
+    [
+     -0.02,
+     0.09
+    ],
+    [
+     0.1,
+     0.12
+    ],
+    [
+     0.08,
+     0.28
+    ],
+    [
+     0.08,
+     0.11
+    ],
+    [
+     -0.0,
+     0.01
+    ],
+    [
+     0.13,
      0.28
     ],
     [
@@ -20113,524 +21019,520 @@
      0.0
     ],
     [
-     -0.04,
-     0.23
-    ],
-    [
-     0.11,
-     0.35
-    ],
-    [
-     0.07,
+     0.04,
      0.15
     ],
     [
-     -0.08,
+     0.11,
+     0.34
+    ],
+    [
+     0.07,
+     0.12
+    ],
+    [
+     -0.04,
+     0.08
+    ],
+    [
+     0.07,
      0.1
     ],
     [
-     0.08,
-     0.17
+     0.01,
+     0.29
     ],
     [
-     -0.07,
-     -0.08
+     -0.14,
+     0.07
     ],
     [
-     -0.16,
-     0.03
+     0.09,
+     0.08
+    ],
+    [
+     0.01,
+     0.26
+    ],
+    [
+     0.02,
+     0.06
+    ],
+    [
+     0.06,
+     0.29
+    ],
+    [
+     0.05,
+     0.08
     ],
     [
      0.03,
      0.01
     ],
     [
-     0.07,
-     0.21
-    ],
-    [
-     -0.0,
-     0.01
-    ],
-    [
-     0.0,
-     0.28
-    ],
-    [
-     0.05,
+     0.01,
      0.13
     ],
     [
-     0.0,
-     -0.0
+     0.15,
+     0.26
+    ],
+    [
+     0.01,
+     0.09
     ],
     [
      -0.0,
-     0.12
+     0.28
+    ],
+    [
+     -0.13,
+     0.04
+    ],
+    [
+     0.19,
+     0.28
+    ],
+    [
+     -0.02,
+     0.2
     ],
     [
      -0.01,
+     0.04
+    ],
+    [
+     0.09,
+     0.08
+    ],
+    [
+     -0.02,
+     0.28
+    ],
+    [
+     0.06,
+     0.13
+    ],
+    [
+     0.11,
+     0.16
+    ],
+    [
+     -0.09,
+     0.06
+    ],
+    [
+     -0.03,
+     0.04
+    ],
+    [
+     0.14,
+     0.18
+    ],
+    [
+     0.05,
+     0.03
+    ],
+    [
+     0.05,
+     0.16
+    ],
+    [
+     -0.01,
+     0.01
+    ],
+    [
+     0.15,
+     0.24
+    ],
+    [
+     0.06,
      0.27
     ],
     [
      -0.01,
-     0.2
+     0.13
     ],
     [
-     0.1,
-     0.21
+     0.05,
+     0.08
     ],
     [
-     -0.17,
+     0.04,
      0.01
+    ],
+    [
+     -0.05,
+     0.09
+    ],
+    [
+     0.03,
+     0.16
+    ],
+    [
+     0.14,
+     0.23
+    ],
+    [
+     -0.04,
+     0.1
+    ],
+    [
+     0.0,
+     0.15
+    ],
+    [
+     0.13,
+     0.23
+    ],
+    [
+     0.06,
+     0.07
+    ],
+    [
+     -0.01,
+     0.01
+    ],
+    [
+     0.06,
+     0.08
+    ],
+    [
+     -0.05,
+     0.08
+    ],
+    [
+     0.07,
+     0.12
+    ],
+    [
+     -0.11,
+     0.04
+    ],
+    [
+     -0.01,
+     0.08
     ],
     [
      0.13,
      0.25
     ],
     [
-     -0.05,
-     0.18
+     -0.0,
+     0.03
+    ],
+    [
+     -0.0,
+     -0.01
+    ],
+    [
+     0.03,
+     0.07
+    ],
+    [
+     -0.0,
+     0.07
     ],
     [
      -0.01,
+     -0.0
+    ],
+    [
+     0.12,
+     0.19
+    ],
+    [
+     -0.07,
+     0.07
+    ],
+    [
+     0.11,
+     0.2
+    ],
+    [
+     0.06,
+     0.21
+    ],
+    [
+     0.04,
+     0.07
+    ],
+    [
+     -0.04,
+     0.12
+    ],
+    [
+     0.0,
+     0.01
+    ],
+    [
+     0.13,
+     0.18
+    ],
+    [
+     0.07,
+     0.07
+    ],
+    [
+     0.05,
+     0.32
+    ],
+    [
+     0.12,
+     0.16
+    ],
+    [
+     -0.03,
+     0.07
+    ],
+    [
+     -0.02,
      -0.01
+    ],
+    [
+     0.17,
+     0.24
+    ],
+    [
+     -0.01,
+     0.0
+    ],
+    [
+     0.07,
+     0.06
+    ],
+    [
+     -0.09,
+     0.04
+    ],
+    [
+     0.07,
+     0.3
+    ],
+    [
+     0.04,
+     0.06
+    ],
+    [
+     -0.0,
+     0.01
+    ],
+    [
+     0.07,
+     0.18
+    ],
+    [
+     0.02,
+     0.29
+    ],
+    [
+     0.06,
+     0.06
+    ],
+    [
+     0.12,
+     0.18
+    ],
+    [
+     0.12,
+     0.12
+    ],
+    [
+     -0.0,
+     0.25
+    ],
+    [
+     -0.06,
+     0.04
+    ],
+    [
+     0.03,
+     -0.01
+    ],
+    [
+     -0.0,
+     0.29
+    ],
+    [
+     -0.04,
+     -0.0
+    ],
+    [
+     0.17,
+     0.28
+    ],
+    [
+     -0.05,
+     0.08
+    ],
+    [
+     0.06,
+     0.09
+    ],
+    [
+     -0.05,
+     0.09
+    ],
+    [
+     -0.02,
+     0.09
+    ],
+    [
+     -0.01,
+     -0.0
+    ],
+    [
+     0.06,
+     0.06
+    ],
+    [
+     0.14,
+     0.28
+    ],
+    [
+     0.06,
+     0.04
+    ],
+    [
+     0.0,
+     0.03
+    ],
+    [
+     -0.1,
+     0.04
+    ],
+    [
+     0.06,
+     0.17
+    ],
+    [
+     0.15,
+     0.21
+    ],
+    [
+     0.02,
+     0.28
+    ],
+    [
+     -0.02,
+     0.28
+    ],
+    [
+     0.08,
+     0.1
+    ],
+    [
+     -0.04,
+     0.27
+    ],
+    [
+     0.03,
+     0.15
     ],
     [
      0.05,
      0.04
     ],
     [
-     0.09,
-     0.21
-    ],
-    [
-     0.05,
-     0.13
+     0.03,
+     0.11
     ],
     [
      0.09,
      0.14
     ],
     [
-     -0.09,
-     0.11
-    ],
-    [
-     -0.07,
-     0.06
-    ],
-    [
-     -0.05,
+     0.14,
      0.23
     ],
     [
-     0.02,
-     0.1
-    ],
-    [
-     -0.01,
-     0.15
-    ],
-    [
-     -0.01,
-     0.01
-    ],
-    [
-     0.01,
-     0.27
-    ],
-    [
-     0.12,
-     0.26
-    ],
-    [
-     -0.04,
-     0.13
-    ],
-    [
-     0.04,
-     0.13
-    ],
-    [
-     0.0,
-     0.0
-    ],
-    [
-     -0.08,
-     0.1
-    ],
-    [
-     -0.0,
-     0.12
-    ],
-    [
-     -0.01,
-     0.24
-    ],
-    [
-     -0.06,
-     0.18
-    ],
-    [
-     -0.01,
-     0.11
-    ],
-    [
-     -0.02,
-     0.25
-    ],
-    [
-     0.04,
-     0.12
-    ],
-    [
-     -0.01,
-     0.02
-    ],
-    [
      0.06,
-     0.12
-    ],
-    [
-     -0.07,
      0.06
     ],
     [
-     0.06,
-     0.13
+     -0.0,
+     0.1
     ],
     [
-     -0.13,
-     0.05
+     -0.02,
+     0.04
     ],
     [
-     -0.03,
+     -0.04,
+     0.09
+    ],
+    [
+     0.13,
+     0.28
+    ],
+    [
+     -0.12,
+     -0.04
+    ],
+    [
+     -0.01,
+     0.25
+    ],
+    [
+     0.05,
+     0.18
+    ],
+    [
+     0.07,
      0.08
     ],
     [
      -0.02,
-     0.24
-    ],
-    [
-     -0.0,
-     0.02
-    ],
-    [
-     0.0,
-     -0.0
-    ],
-    [
-     0.05,
-     0.12
-    ],
-    [
-     -0.02,
-     0.07
-    ],
-    [
-     0.04,
-     0.12
-    ],
-    [
-     -0.03,
-     0.25
-    ],
-    [
-     -0.07,
-     0.12
-    ],
-    [
-     0.06,
-     0.21
-    ],
-    [
-     0.04,
-     0.28
-    ],
-    [
-     0.06,
-     0.11
-    ],
-    [
-     -0.07,
-     0.11
-    ],
-    [
-     -0.03,
-     0.02
-    ],
-    [
-     0.03,
-     0.21
-    ],
-    [
-     0.03,
-     0.03
-    ],
-    [
-     0.0,
-     0.3
-    ],
-    [
-     0.07,
-     0.12
-    ],
-    [
-     -0.05,
-     0.07
-    ],
-    [
-     -0.03,
-     0.02
-    ],
-    [
-     0.03,
-     0.26
-    ],
-    [
-     -0.01,
-     0.0
-    ],
-    [
-     0.04,
-     0.11
-    ],
-    [
-     -0.11,
-     0.05
-    ],
-    [
-     0.06,
-     0.28
-    ],
-    [
-     0.05,
-     0.09
-    ],
-    [
-     -0.01,
-     0.02
-    ],
-    [
-     -0.01,
-     0.21
-    ],
-    [
-     0.09,
-     0.19
-    ],
-    [
-     0.04,
-     0.11
-    ],
-    [
-     -0.0,
-     0.26
-    ],
-    [
-     0.05,
-     0.06
-    ],
-    [
-     -0.03,
-     0.2
-    ],
-    [
-     -0.1,
-     0.07
-    ],
-    [
-     0.08,
-     0.06
-    ],
-    [
-     -0.02,
-     0.31
-    ],
-    [
-     0.04,
-     0.07
-    ],
-    [
-     -0.05,
-     0.03
-    ],
-    [
-     0.04,
-     0.25
-    ],
-    [
-     -0.03,
-     0.04
-    ],
-    [
-     0.11,
-     0.23
-    ],
-    [
-     -0.07,
-     -0.02
-    ],
-    [
-     -0.05,
-     0.1
-    ],
-    [
-     -0.02,
      0.01
     ],
     [
-     0.09,
-     0.23
-    ],
-    [
-     -0.02,
-     0.22
-    ],
-    [
-     0.03,
-     0.11
-    ],
-    [
-     -0.0,
-     0.03
-    ],
-    [
-     -0.1,
+     0.07,
      0.07
     ],
     [
-     -0.05,
-     0.2
-    ],
-    [
-     0.1,
-     0.19
-    ],
-    [
-     0.08,
-     0.23
-    ],
-    [
      0.07,
-     0.2
-    ],
-    [
-     0.03,
-     0.04
-    ],
-    [
-     -0.06,
-     0.15
-    ],
-    [
-     0.01,
      0.18
     ],
     [
-     0.03,
-     0.12
-    ],
-    [
-     -0.0,
-     0.04
-    ],
-    [
-     0.07,
-     0.17
-    ],
-    [
-     -0.0,
-     0.23
-    ],
-    [
-     0.04,
-     0.02
-    ],
-    [
-     -0.03,
-     0.11
-    ],
-    [
-     -0.04,
-     0.03
-    ],
-    [
-     -0.03,
-     0.17
-    ],
-    [
-     0.02,
-     0.31
-    ],
-    [
-     -0.09,
-     -0.06
-    ],
-    [
-     0.04,
-     0.31
-    ],
-    [
-     -0.05,
-     0.25
-    ],
-    [
-     0.09,
-     0.07
-    ],
-    [
-     -0.04,
-     0.01
-    ],
-    [
-     0.07,
-     0.12
-    ],
-    [
-     -0.02,
-     0.24
-    ],
-    [
-     0.04,
-     0.28
-    ],
-    [
-     0.01,
-     -0.0
-    ],
-    [
-     -0.23,
-     -0.03
-    ],
-    [
-     0.03,
-     0.12
-    ],
-    [
-     0.08,
-     0.22
+     0.17,
+     0.27
     ],
     [
      -0.07,
-     0.03
+     0.08
     ],
     [
-     0.04,
-     0.11
+     -0.25,
+     -0.05
     ],
     [
-     -0.01,
-     0.15
+     0.03,
+     0.14
     ],
     [
-     -0.04,
-     0.24
+     0.01,
+     0.3
+    ],
+    [
+     -0.05,
+     0.06
     ],
     [
      0.07,
+     0.05
+    ],
+    [
+     0.07,
+     0.19
+    ],
+    [
+     0.01,
      0.15
+    ],
+    [
+     0.08,
+     0.12
     ]
    ]
   },
@@ -22150,39 +23052,151 @@
     1.0
    ],
    "beside": {
-    "median": 0.1445,
-    "p95": 0.3005,
-    "max": 0.516
+    "median": 0.1335,
+    "p95": 0.3318,
+    "max": 0.566
    },
    "second_try": 6,
    "whole_tables": 28,
-   "table_s": 43.1485,
+   "table_s": 43.319,
    "why": {
     "the width does not fit": 2
    },
    "places": [
     [
+     0.06,
+     0.04
+    ],
+    [
+     0.07,
+     0.18
+    ],
+    [
      0.02,
-     0.01
-    ],
-    [
-     -0.06,
-     0.21
-    ],
-    [
-     -0.01,
-     0.02
-    ],
-    [
-     -0.06,
-     0.02
-    ],
-    [
-     0.1,
      0.05
     ],
     [
-     0.05,
+     -0.03,
+     0.03
+    ],
+    [
+     0.06,
+     0.08
+    ],
+    [
+     0.04,
+     0.01
+    ],
+    [
+     0.04,
+     0.07
+    ],
+    [
+     -0.04,
+     0.03
+    ],
+    [
+     0.12,
+     0.12
+    ],
+    [
+     0.06,
+     0.16
+    ],
+    [
+     0.0,
+     0.27
+    ],
+    [
+     -0.23,
+     -0.06
+    ],
+    [
+     0.04,
+     0.05
+    ],
+    [
+     0.1,
+     0.32
+    ],
+    [
+     -0.04,
+     0.06
+    ],
+    [
+     0.14,
+     0.28
+    ],
+    [
+     -0.15,
+     0.01
+    ],
+    [
+     0.04,
+     0.17
+    ],
+    [
+     0.01,
+     0.07
+    ],
+    [
+     -0.09,
+     0.04
+    ],
+    [
+     0.07,
+     0.12
+    ],
+    [
+     -0.03,
+     0.06
+    ],
+    [
+     0.18,
+     0.31
+    ],
+    [
+     0.0,
+     -0.0
+    ],
+    [
+     0.14,
+     0.27
+    ],
+    [
+     -0.01,
+     0.06
+    ],
+    [
+     0.07,
+     0.18
+    ],
+    [
+     0.04,
+     0.06
+    ],
+    [
+     -0.0,
+     0.12
+    ],
+    [
+     -0.04,
+     0.06
+    ],
+    [
+     0.13,
+     0.28
+    ],
+    [
+     -0.03,
+     0.07
+    ],
+    [
+     0.16,
+     0.25
+    ],
+    [
+     -0.07,
      0.04
     ],
     [
@@ -22190,688 +23204,576 @@
      0.12
     ],
     [
-     -0.07,
-     0.04
+     0.09,
+     0.09
     ],
     [
-     0.04,
-     0.07
+     -0.01,
+     0.01
     ],
     [
-     -0.05,
-     0.24
+     0.16,
+     0.28
     ],
     [
-     0.07,
+     -0.02,
      0.23
     ],
     [
-     -0.26,
-     -0.06
+     -0.03,
+     0.08
+    ],
+    [
+     -0.02,
+     0.06
+    ],
+    [
+     0.06,
+     0.04
+    ],
+    [
+     0.02,
+     0.14
+    ],
+    [
+     0.02,
+     0.16
+    ],
+    [
+     0.16,
+     0.23
+    ],
+    [
+     0.05,
+     0.08
+    ],
+    [
+     0.01,
+     -0.01
+    ],
+    [
+     0.07,
+     0.03
+    ],
+    [
+     0.05,
+     0.11
+    ],
+    [
+     -0.05,
+     0.13
+    ],
+    [
+     0.01,
+     0.12
+    ],
+    [
+     0.05,
+     0.07
+    ],
+    [
+     0.02,
+     0.09
+    ],
+    [
+     0.06,
+     0.11
+    ],
+    [
+     0.06,
+     0.06
+    ],
+    [
+     -0.16,
+     0.02
+    ],
+    [
+     0.02,
+     0.2
+    ],
+    [
+     -0.01,
+     0.28
+    ],
+    [
+     0.07,
+     0.14
+    ],
+    [
+     -0.05,
+     0.11
+    ],
+    [
+     0.05,
+     0.07
+    ],
+    [
+     0.07,
+     0.03
+    ],
+    [
+     -0.04,
+     0.1
+    ],
+    [
+     0.12,
+     0.23
+    ],
+    [
+     -0.0,
+     0.22
+    ],
+    [
+     -0.03,
+     0.23
+    ],
+    [
+     -0.3,
+     -0.07
+    ],
+    [
+     0.2,
+     0.36
+    ],
+    [
+     -0.0,
+     -0.01
+    ],
+    [
+     0.12,
+     0.17
+    ],
+    [
+     0.14,
+     0.26
+    ],
+    [
+     0.07,
+     0.09
+    ],
+    [
+     0.03,
+     0.26
+    ],
+    [
+     0.02,
+     0.32
+    ],
+    [
+     -0.17,
+     -0.31
+    ],
+    [
+     0.03,
+     0.13
+    ],
+    [
+     0.08,
+     0.08
+    ],
+    [
+     0.03,
+     0.22
+    ],
+    [
+     0.05,
+     0.01
+    ],
+    [
+     -0.0,
+     -0.05
+    ],
+    [
+     0.11,
+     0.23
+    ],
+    [
+     0.07,
+     0.3
+    ],
+    [
+     -0.01,
+     0.09
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.07,
+     0.09
+    ],
+    [
+     0.03,
+     0.19
+    ],
+    [
+     -0.01,
+     0.26
+    ],
+    [
+     0.12,
+     0.21
+    ],
+    [
+     -0.01,
+     0.0
+    ],
+    [
+     0.18,
+     0.26
+    ],
+    [
+     0.12,
+     0.26
+    ],
+    [
+     0.06,
+     0.06
+    ],
+    [
+     0.0,
+     -0.0
+    ],
+    [
+     -0.03,
+     0.22
+    ],
+    [
+     -0.03,
+     0.07
+    ],
+    [
+     0.07,
+     0.09
+    ],
+    [
+     -0.03,
+     0.03
+    ],
+    [
+     0.09,
+     0.12
+    ],
+    [
+     0.07,
+     0.17
+    ],
+    [
+     -0.02,
+     0.0
+    ],
+    [
+     0.12,
+     0.28
+    ],
+    [
+     -0.01,
+     0.09
+    ],
+    [
+     0.02,
+     0.12
+    ],
+    [
+     -0.04,
+     0.03
+    ],
+    [
+     0.19,
+     0.35
+    ],
+    [
+     0.0,
+     -0.01
+    ],
+    [
+     0.11,
+     0.25
+    ],
+    [
+     -0.04,
+     0.05
+    ],
+    [
+     -0.03,
+     0.08
+    ],
+    [
+     -0.04,
+     0.09
+    ],
+    [
+     0.06,
+     0.09
     ],
     [
      0.04,
-     0.09
+     0.0
+    ],
+    [
+     0.18,
+     0.25
+    ],
+    [
+     -0.01,
+     0.07
+    ],
+    [
+     0.17,
+     0.3
+    ],
+    [
+     -0.05,
+     0.07
+    ],
+    [
+     -0.04,
+     0.08
     ],
     [
      0.14,
      0.3
     ],
     [
-     -0.03,
-     0.03
-    ],
-    [
-     0.01,
-     0.27
-    ],
-    [
-     -0.17,
-     -0.02
-    ],
-    [
-     0.0,
-     0.14
-    ],
-    [
      -0.01,
-     0.07
-    ],
-    [
-     -0.11,
-     0.06
-    ],
-    [
-     0.07,
-     0.14
-    ],
-    [
-     -0.05,
-     0.07
-    ],
-    [
-     0.08,
-     0.24
-    ],
-    [
-     0.03,
-     0.04
-    ],
-    [
-     0.0,
-     0.26
-    ],
-    [
-     -0.03,
-     0.07
-    ],
-    [
-     -0.06,
-     0.22
-    ],
-    [
-     0.04,
-     0.09
-    ],
-    [
-     -0.03,
-     0.11
-    ],
-    [
-     -0.04,
-     0.04
-    ],
-    [
-     0.05,
-     0.27
-    ],
-    [
-     -0.02,
-     0.16
-    ],
-    [
-     0.09,
-     0.22
-    ],
-    [
-     -0.07,
-     0.06
-    ],
-    [
-     0.06,
-     0.14
-    ],
-    [
-     0.03,
-     0.04
-    ],
-    [
-     0.01,
-     0.03
-    ],
-    [
-     0.01,
-     0.28
-    ],
-    [
-     -0.03,
-     0.2
-    ],
-    [
-     -0.07,
-     0.1
-    ],
-    [
-     -0.04,
-     0.06
-    ],
-    [
-     0.04,
-     0.1
+     -0.01
     ],
     [
      0.02,
-     0.09
-    ],
-    [
-     -0.02,
-     0.23
-    ],
-    [
-     0.05,
-     0.24
-    ],
-    [
-     0.06,
      0.12
     ],
     [
-     -0.02,
-     0.02
-    ],
-    [
-     0.04,
-     0.0
-    ],
-    [
-     0.04,
-     0.19
-    ],
-    [
-     0.01,
-     0.06
-    ],
-    [
-     -0.02,
-     0.12
-    ],
-    [
-     0.06,
-     0.1
-    ],
-    [
-     -0.0,
-     0.09
-    ],
-    [
-     0.05,
-     0.13
-    ],
-    [
-     0.04,
-     0.12
-    ],
-    [
-     -0.19,
-     0.01
-    ],
-    [
-     -0.03,
-     0.22
-    ],
-    [
-     0.09,
-     0.24
-    ],
-    [
-     0.01,
-     0.08
-    ],
-    [
-     -0.05,
-     0.18
-    ],
-    [
-     0.04,
-     0.09
-    ],
-    [
-     0.01,
-     0.0
-    ],
-    [
-     -0.07,
-     0.1
-    ],
-    [
-     -0.01,
-     0.24
-    ],
-    [
-     -0.03,
-     0.16
-    ],
-    [
-     -0.02,
-     0.17
-    ],
-    [
-     -0.36,
+     -0.21,
      -0.05
     ],
     [
-     0.07,
-     0.26
-    ],
-    [
-     0.01,
-     0.0
-    ],
-    [
-     0.06,
-     0.22
-    ],
-    [
-     -0.01,
-     0.24
-    ],
-    [
-     0.06,
-     0.12
+     0.11,
+     0.29
     ],
     [
      -0.02,
-     0.24
-    ],
-    [
-     -0.06,
-     0.24
-    ],
-    [
-     -0.25,
-     -0.24
-    ],
-    [
-     0.02,
-     0.12
-    ],
-    [
-     0.04,
-     0.02
-    ],
-    [
-     -0.01,
-     0.28
-    ],
-    [
-     0.01,
-     -0.01
-    ],
-    [
-     -0.05,
-     -0.09
-    ],
-    [
-     0.01,
-     0.26
-    ],
-    [
-     0.09,
-     0.37
-    ],
-    [
-     -0.04,
-     0.1
-    ],
-    [
-     0.06,
-     0.06
-    ],
-    [
-     0.04,
-     0.06
-    ],
-    [
-     0.03,
-     0.17
-    ],
-    [
-     -0.03,
-     0.23
+     0.25
     ],
     [
      0.05,
-     0.24
+     0.2
     ],
     [
-     -0.05,
-     0.04
-    ],
-    [
-     0.12,
-     0.23
+     0.16,
+     0.25
     ],
     [
      -0.03,
-     0.27
+     0.25
     ],
     [
-     0.04,
-     0.12
-    ],
-    [
-     -0.01,
-     0.01
-    ],
-    [
-     -0.02,
-     0.17
-    ],
-    [
-     -0.05,
-     0.07
-    ],
-    [
-     0.07,
-     0.13
-    ],
-    [
-     -0.07,
-     0.06
-    ],
-    [
-     0.08,
-     0.14
-    ],
-    [
-     -0.04,
-     0.21
-    ],
-    [
-     -0.09,
-     0.02
+     -0.27,
+     -0.05
     ],
     [
      0.15,
      0.21
     ],
     [
-     -0.03,
-     0.21
-    ],
-    [
-     0.01,
-     0.06
-    ],
-    [
-     -0.06,
-     0.02
-    ],
-    [
-     0.06,
-     0.24
-    ],
-    [
-     0.01,
-     -0.03
-    ],
-    [
-     -0.01,
+     0.16,
      0.26
     ],
     [
-     -0.07,
+     0.06,
+     0.19
+    ],
+    [
+     -0.04,
+     0.04
+    ],
+    [
+     -0.1,
      0.05
     ],
     [
-     -0.04,
-     0.07
-    ],
-    [
-     -0.08,
-     0.11
-    ],
-    [
-     0.05,
-     0.13
-    ],
-    [
-     0.01,
-     -0.01
-    ],
-    [
-     0.11,
-     0.26
-    ],
-    [
-     -0.02,
-     0.07
-    ],
-    [
-     0.08,
-     0.23
-    ],
-    [
-     -0.08,
-     0.08
-    ],
-    [
-     -0.04,
-     0.14
-    ],
-    [
-     0.01,
-     0.28
-    ],
-    [
-     -0.0,
-     -0.04
-    ],
-    [
-     0.01,
-     0.1
-    ],
-    [
-     -0.23,
-     -0.04
-    ],
-    [
-     0.09,
+     -0.03,
      0.25
     ],
     [
-     -0.04,
-     0.23
+     0.18,
+     0.33
+    ],
+    [
+     0.02,
+     0.0
+    ],
+    [
+     0.16,
+     0.25
+    ],
+    [
+     -0.09,
+     0.03
+    ],
+    [
+     0.07,
+     0.12
+    ],
+    [
+     -0.03,
+     0.09
+    ],
+    [
+     -0.03,
+     0.09
+    ],
+    [
+     0.0,
+     -0.01
+    ],
+    [
+     0.1,
+     0.19
+    ],
+    [
+     0.13,
+     0.26
+    ],
+    [
+     0.07,
+     0.12
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0.01,
+     0.27
+    ],
+    [
+     0.08,
+     0.08
+    ],
+    [
+     0.12,
+     0.26
+    ],
+    [
+     0.17,
+     0.41
     ],
     [
      0.06,
+     0.08
+    ],
+    [
+     0.01,
+     0.3
+    ],
+    [
+     -0.0,
+     0.21
+    ],
+    [
+     -0.01,
+     0.1
+    ],
+    [
+     0.04,
      0.16
     ],
     [
      0.02,
-     0.28
-    ],
-    [
-     -0.04,
-     0.23
-    ],
-    [
-     -0.3,
-     -0.06
-    ],
-    [
-     0.15,
-     0.21
-    ],
-    [
-     0.02,
-     0.26
-    ],
-    [
-     0.07,
-     0.15
-    ],
-    [
-     -0.06,
-     0.04
-    ],
-    [
-     -0.1,
-     0.08
-    ],
-    [
-     -0.03,
-     0.22
-    ],
-    [
-     0.12,
-     0.28
-    ],
-    [
-     0.04,
-     0.05
-    ],
-    [
-     0.04,
-     0.24
-    ],
-    [
-     -0.13,
-     -0.01
+     0.0
     ],
     [
      0.07,
      0.13
     ],
     [
-     -0.06,
-     0.1
-    ],
-    [
-     -0.07,
-     0.1
-    ],
-    [
-     0.01,
-     0.03
-    ],
-    [
-     -0.09,
-     0.27
-    ],
-    [
-     0.02,
-     0.26
-    ],
-    [
-     0.06,
-     0.2
-    ],
-    [
-     0.04,
-     0.05
-    ],
-    [
-     -0.01,
-     0.24
-    ],
-    [
-     0.03,
-     0.03
-    ],
-    [
-     0.0,
-     0.27
-    ],
-    [
-     0.14,
-     0.32
-    ],
-    [
-     0.03,
-     0.12
-    ],
-    [
-     -0.05,
-     0.24
-    ],
-    [
-     -0.04,
-     0.19
-    ],
-    [
-     -0.04,
-     0.11
-    ],
-    [
-     -0.0,
-     0.15
-    ],
-    [
-     -0.0,
-     -0.01
-    ],
-    [
-     0.05,
-     0.15
-    ],
-    [
-     0.01,
-     0.26
-    ],
-    [
-     -0.05,
-     0.21
-    ],
-    [
-     -0.11,
-     0.06
-    ],
-    [
-     -0.1,
-     0.09
-    ],
-    [
-     0.05,
-     0.12
-    ],
-    [
-     0.12,
-     0.22
-    ],
-    [
-     -0.07,
-     0.06
-    ],
-    [
-     -0.02,
-     0.25
-    ],
-    [
-     -0.01,
-     0.24
-    ],
-    [
-     0.04,
-     0.31
+     0.16,
+     0.28
     ],
     [
      0.04,
      0.14
     ],
     [
-     0.05,
-     0.12
+     -0.06,
+     0.02
     ],
     [
-     0.06,
-     0.12
-    ],
-    [
-     -0.01,
-     0.18
-    ],
-    [
-     0.05,
-     0.26
-    ],
-    [
-     -0.01,
+     -0.1,
      0.05
     ],
     [
-     -0.03,
-     0.01
+     0.05,
+     0.09
     ],
     [
-     0.04,
-     0.11
+     0.17,
+     0.27
     ],
     [
-     -0.33,
-     -0.06
-    ],
-    [
-     0.21,
-     0.47
-    ],
-    [
-     0.06,
-     0.23
+     -0.05,
+     0.05
     ],
     [
      -0.02,
-     0.19
+     0.28
+    ],
+    [
+     0.12,
+     0.26
+    ],
+    [
+     0.07,
+     0.3
+    ],
+    [
+     0.05,
+     0.09
+    ],
+    [
+     0.05,
+     0.07
+    ],
+    [
+     0.06,
+     0.09
+    ],
+    [
+     0.04,
+     0.16
+    ],
+    [
+     0.14,
+     0.22
+    ],
+    [
+     0.01,
+     0.1
+    ],
+    [
+     -0.02,
+     0.03
+    ],
+    [
+     0.05,
+     0.08
+    ],
+    [
+     -0.3,
+     -0.09
+    ],
+    [
+     0.32,
+     0.47
+    ],
+    [
+     0.18,
+     0.32
+    ],
+    [
+     -0.01,
+     0.24
     ]
    ]
   },
@@ -22949,13 +23851,13 @@
     1.0
    ],
    "beside": {
-    "median": 0.23,
-    "p95": 0.3241,
-    "max": 0.38
+    "median": 0.245,
+    "p95": 0.3441,
+    "max": 0.36
    },
    "second_try": 0,
    "whole_tables": 30,
-   "table_s": 42.177,
+   "table_s": 41.751,
    "why": {},
    "places": []
   },
@@ -23023,26 +23925,26 @@
    "hand": "iris",
    "tables": 30,
    "tubes": 180,
-   "near": 150,
+   "near": 158,
    "further": 0,
-   "left": 30,
+   "left": 22,
    "fallen": 0,
    "share": [
-    0.8333,
-    0.7722,
-    0.8889
+    0.8778,
+    0.8167,
+    0.9278
    ],
    "beside": {
-    "median": 0.708,
-    "p95": 1.627,
-    "max": 2.3
+    "median": 0.6685,
+    "p95": 1.8698,
+    "max": 2.358
    },
-   "second_try": 59,
-   "whole_tables": 11,
-   "table_s": 48.085,
+   "second_try": 53,
+   "whole_tables": 15,
+   "table_s": 48.17,
    "why": {
-    "the width does not fit": 29,
-    "no room": 1
+    "the width does not fit": 20,
+    "no room": 2
    },
    "places": []
   },
@@ -23120,13 +24022,13 @@
     1.0
    ],
    "beside": {
-    "median": 0.135,
-    "p95": 0.2773,
-    "max": 0.388
+    "median": 0.1105,
+    "p95": 0.3105,
+    "max": 0.426
    },
-   "second_try": 6,
+   "second_try": 8,
    "whole_tables": 28,
-   "table_s": 66.381,
+   "table_s": 66.521,
    "why": {
     "the width does not fit": 2
    },
@@ -23206,13 +24108,13 @@
     1.0
    ],
    "beside": {
-    "median": 0.148,
-    "p95": 0.3066,
-    "max": 0.37
+    "median": 0.133,
+    "p95": 0.327,
+    "max": 0.401
    },
    "second_try": 0,
    "whole_tables": 30,
-   "table_s": 43.1195,
+   "table_s": 43.151,
    "why": {},
    "places": []
   }
@@ -23268,9 +24170,9 @@
    "first": "iris",
    "second": "link",
    "difference": [
-    0.0389,
-    -0.1111,
-    0.1833
+    0.0444,
+    -0.1056,
+    0.1889
    ],
    "clear": false
   },
@@ -23282,9 +24184,9 @@
    "first": "iris",
    "second": "rail",
    "difference": [
-    0.0333,
-    -0.1167,
-    0.1778
+    0.0389,
+    -0.1111,
+    0.1833
    ],
    "clear": false
   },
@@ -23310,8 +24212,8 @@
    "first": "iris",
    "second": "link",
    "difference": [
-    0.3833,
-    0.3111,
+    0.3778,
+    0.3,
     0.4556
    ],
    "clear": true
@@ -23324,8 +24226,8 @@
    "first": "iris",
    "second": "rail",
    "difference": [
-    0.3833,
-    0.3111,
+    0.3778,
+    0.3,
     0.4556
    ],
    "clear": true
@@ -23436,9 +24338,9 @@
    "first": "iris",
    "second": "link",
    "difference": [
-    0.2167,
-    0.1333,
-    0.2944
+    0.2611,
+    0.1778,
+    0.3444
    ],
    "clear": true
   },
@@ -23450,9 +24352,9 @@
    "first": "iris",
    "second": "rail",
    "difference": [
-    0.2167,
-    0.1333,
-    0.2944
+    0.2611,
+    0.1778,
+    0.3444
    ],
    "clear": true
   },

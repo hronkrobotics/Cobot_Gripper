@@ -1,0 +1,13 @@
+part,mass_g,grip_width_mm,attempts,good,good_pct,ci95_low,ci95_high,not_moved,cycle_s_median,pad_N,slip_mm_median,slip_mm_95,slip_mm_max,grip_safety_median,grip_safety_lowest,peak_flange_N,peak_bend_Nm
+cube,73.0,37 to 37,1,1,100.0,20.7,100.0,39,4.81,27.1,0.28,0.28,0.28,40.3,40.3,17.6,1.45
+block,,,0,0,,,,40,,,,,,,,,
+print,44.0,33 to 33,1,1,100.0,20.7,100.0,39,6.06,35.9,0.15,0.15,0.15,64.7,64.7,43.3,7.44
+bar,,,0,0,,,,40,,,,,,,,,
+pin,,,0,0,,,,40,,,,,,,,,
+slug,,,0,0,,,,40,,,,,,,,,
+roller,,,0,0,,,,40,,,,,,,,,
+rod,,,0,0,,,,40,,,,,,,,,
+tube,,,0,0,,,,40,,,,,,,,,
+ring,,,0,0,,,,40,,,,,,,,,
+bottle,,,0,0,,,,40,,,,,,,,,
+carton,,,0,0,,,,40,,,,,,,,,

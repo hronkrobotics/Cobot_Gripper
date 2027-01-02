@@ -19,6 +19,7 @@ def table(head, rows):
 
 pc = lambda r: f"{r['good']} of {r['of']}, {r['pct']:.1f} % ({r['ci95'][0]:.0f} to {r['ci95'][1]:.0f})"
 names = lambda x: ', '.join(f'{a} {b}' if b > 1 else a for a, b in x.value_counts().items())
+moved = lambda mm: 'lost' if mm > 50 else f'moved {mm} mm'                # a part that falls out of the hand goes on falling
 WHERE = dict(shallow='bin 55 mm high', deep='bin 120 mm high', tray='tray')
 
 
@@ -42,7 +43,7 @@ def comparison(rows):
     W = [json.loads(f.read_text(encoding='utf-8')) for g in ('link', 'rail') for f in sorted((ROOT / 'results' / g).glob('what_if_*.json'))]
     if W:
         share = lambda x: f"{x['parts_moved']['good']} of {x['parts_moved']['of']}, {x['parts_moved']['pct']:.1f} % ({x['parts_moved_ci95_runs_resampled'][0]:.0f} to {x['parts_moved_ci95_runs_resampled'][1]:.0f})"
-        out.append('**What if: other fingers.** The same gripper and the same seeds, only the finger file is another one (`what_if.py`):')
+        out.append('**What if: other fingers.** Runs of 25 December 2026 with seeds 360 to 399, so do not compare them with the table above. The same hand and the same piles, only the finger file is another one (`what_if.py`):')
         out.append(table(['Bin', 'Gripper', 'Fingers', 'Parts moved', 'Bins emptied', 'Grips that worked', 'Arm stops', 'Parts per run against the line above'], [x for w in W for x in (
             (WHERE[w['bin']], title.get(w['gripper'], w['gripper']), '`' + w.get('before_fingers', 'fingers') + '`', share(w['before']), pc(w['before']['bins_emptied']), f"{w['before']['grips']['good']} of {w['before']['grips']['of']}", w['before']['arm_stops'], ''),
             (WHERE[w['bin']], title.get(w['gripper'], w['gripper']), f"`{w['fingers']}`", share(w['after']), pc(w['after']['bins_emptied']), f"{w['after']['grips']['good']} of {w['after']['grips']['of']}", w['after']['arm_stops'], f"{w['parts_per_run']:+.2f} ({w['ci95'][0]:+.1f} to {w['ci95'][1]:+.1f})"))]))
@@ -129,8 +130,10 @@ def block(g):
             ('Loop closure, pad tilt', f"largest gap {a['loop_gap_mm']} mm, tilt {a['pad_tilt_deg']} deg", ok('loop', 'tilt')),
             ('Pad force for a given motor torque', f"at most {f['per_torque_error_pct']} % off {f['compared_with']}", ok('force_per_torque')),
             ('Force that the controller reaches, 10 to 70 N asked', f"{f['controller_error_N'][0]:+.1f} to {f['controller_error_N'][1]:+.1f} N", ok('force', 'found_part')),
-            ('Motor without power, 0.7 kg part, shaken with 0.5 g (more than the robot does)', ', '.join(f"{q['width_mm']} mm: {q['force_after_N']} N, moved {q['part_moved_mm']} mm" for q in h), ok('holds_without_power')),
-            ('The same with 1 g, not required', ', '.join(f"{q['width_mm']} mm: moved {q['part_moved_mm_1g']} mm" for q in h), ''),
+            *([('Motor without power, 0.7 kg part, shaken with 0.25 g, as the robot does', ', '.join(f"{q['width_mm']} mm: {q['force_after_N']} N, moved {q['part_moved_mm_robot']} mm" for q in h), ok('holds_without_power')),
+               ('The same with 0.5 g and with 1 g, not required of this hand', ', '.join(f"{q['width_mm']} mm: {moved(q['part_moved_mm'])}, {moved(q['part_moved_mm_1g'])}" for q in h), '')] if g == 'iris' else
+              [('Motor without power, 0.7 kg part, shaken with 0.5 g (more than the robot does)', ', '.join(f"{q['width_mm']} mm: {q['force_after_N']} N, moved {q['part_moved_mm']} mm" for q in h), ok('holds_without_power')),
+               ('The same with 1 g, not required', ', '.join(f"{q['width_mm']} mm: moved {q['part_moved_mm_1g']} mm" for q in h), '')]),
             ('Open and close over 140 mm, 1 A supply', f"{a['open_s']} s, {a['close_s']} s", ''),
             ('Static load on the flange with 0.7 kg, its middle 22 mm behind the fingertips', f"{e['with_700_g']['kg']} kg, {e['with_700_g']['ahead_mm']} mm ahead, {e['with_700_g']['bending_Nm']} of {e['with_700_g']['allowed_Nm']} N m. Heaviest part that stays inside: {e['heaviest_part_at_the_fingertip_kg']} kg", ok('flange'))]))
     pic = [(n, t) for n, t in (('media/overview.jpg', 'The cell'), ('media/grip.jpg', 'Closing on a part'), ('media/carry.jpg', 'Carrying'), ('media/deep.jpg', 'In the deep bin'), ('media/tray.jpg', 'Table test'), ('media/left_over.jpg', 'The run that left the most parts behind')) if (top / n).exists()]

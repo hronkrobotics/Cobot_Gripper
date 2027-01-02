@@ -1,6 +1,10 @@
-"""Makes the mesh files in assets/. Only needed when the cell, the bin or the arm files change.
+"""Makes the mesh files in assets/. Needed once in a fresh clone, and when the cell, the bin or the arm files change.
 
-  python make_assets.py [--only bin] [--step path/to/CR3_Robot_Cell.step]
+  python make_assets.py --arm path/to/TCP-IP-ROS-6AXis --step path/to/CR3_Robot_Cell/cad/CR3_Robot_Cell.step
+  python make_assets.py --only bin
+
+arm    a clone of https://github.com/Dobot-Arm/TCP-IP-ROS-6AXis
+step   from a clone of https://github.com/hronkrobotics/CR3_Robot_Cell
 
 cell/  one light STL per material from the cell STEP file, without the stand-in arm and gripper
 cr3/   Dobot's own link meshes, copied unchanged, with their licence
@@ -10,12 +14,13 @@ import json
 import math
 import shutil
 import argparse
+from pathlib import Path
 
 import numpy as np
 
 from common import ASSETS, REPO, load, write_stl
 
-SKIP = ('CR3 ', 'Gripper stand-in')
+SKIP = ('CR3 ', 'Gripper stand-in', 'OLGA ', 'Robot cable', 'Wrist plug')      # the arm and the hand on it, the simulation has its own
 MAT = {'2040': 'alu', '2020': 'alu', 'Corner bracket': 'die', '5-hole': 'die', 'Caster corner': 'plate', 'Robot mounting': 'plate',
        'Levelling': 'frame', 'CC162': 'paint', 'Controller cam': 'web', 'Ballast cam': 'web', 'Concrete': 'concrete', 'Power bar': 'pbar',
        'Corner cleat': 'orange', 'E-stop bracket': 'orange', 'Camera mount': 'orange', 'Folding': 'steel', 'Ubuntu': 'laptop',
@@ -99,6 +104,8 @@ def cell(step):
         name, tag = label(ref), ref.Tag()
         if name.startswith(SKIP):
             continue
+        if not name.startswith(tuple(MAT) + tuple(PLY)):
+            raise SystemExit(f'cell: no material for the part "{name}". Add it to MAT, PLY or SKIP at the top of this file')
         used += 1
         if tag not in cache:
             small = name.startswith(('Socket', 'Corner bracket', '5-hole', 'Levelling', 'Power bar'))
@@ -116,6 +123,7 @@ def cell(step):
         for k in set(mat):
             groups.setdefault(k, []).append(W[mat == k])
     d, tot = ASSETS / 'cell', 0
+    d.mkdir(parents=True, exist_ok=True)
     for f in d.glob('*.stl'):
         f.unlink()
     for k, g in sorted(groups.items()):
@@ -127,12 +135,14 @@ def cell(step):
     print(f'cell: {used} parts, {tot} triangles, {len(groups)} materials')
 
 
-def arm():
-    src, dst = REPO / '_media_in/cad/dobot_cr3', ASSETS / 'cr3'
-    if not src.exists():
-        print('arm: source folder not here, keeping the copies in assets/cr3')
+def arm(src):
+    src, dst = Path(src), ASSETS / 'cr3'
+    meshes = next((m for m in (src / 'dobot_description/meshes/cr3', src / 'meshes/cr3') if m.exists()), None)
+    if not meshes:
+        print(f'arm: no meshes/cr3 in {src}. ' + ('Keeping the copies in assets/cr3' if list(dst.glob('*.STL')) else 'Clone https://github.com/Dobot-Arm/TCP-IP-ROS-6AXis and name its folder with --arm'))
         return
-    for f in (src / 'meshes/cr3').glob('*.STL'):
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in meshes.glob('*.STL'):
         shutil.copyfile(f, dst / f.name)
     shutil.copyfile(src / 'LICENSE', dst / 'LICENSE')
     (dst / 'README.txt').write_text(
@@ -170,10 +180,11 @@ def bin_(name='bin'):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description='rebuilds the files in assets/')
     a.add_argument('--only', choices=['arm', 'bin', 'cell'])
+    a.add_argument('--arm', default=str(REPO / '_media_in/cad/dobot_cr3'), help='folder with the files of the arm')
     a.add_argument('--step', default=str(REPO.parent / 'CR3_Robot_Cell/cad/CR3_Robot_Cell.step'), help='STEP file of the cell')
     a = a.parse_args()
     if a.only in (None, 'arm'):
-        arm()
+        arm(a.arm)
     if a.only in (None, 'bin'):
         for k in ('bin', 'deep_bin', 'tray'):
             bin_(k)

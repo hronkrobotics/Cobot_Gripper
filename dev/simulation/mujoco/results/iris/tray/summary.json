@@ -1,0 +1,219 @@
+{
+ "gripper": "OLGA Iris",
+ "status": "design in mechanical/iris as it was on 2027-01-02 13:56",
+ "bin": "tray",
+ "runs": 40,
+ "seeds": "420 to 459",
+ "parts": 480,
+ "simulated_minutes": 64.4,
+ "parts_moved": {
+  "good": 356,
+  "of": 480,
+  "pct": 74.2,
+  "ci95": [
+   70.1,
+   77.9
+  ]
+ },
+ "parts_moved_ci95_whole_runs_resampled": [
+  71.2,
+  77.1
+ ],
+ "pick_attempts": {
+  "good": 356,
+  "of": 412,
+  "pct": 86.4,
+  "ci95": [
+   82.8,
+   89.4
+  ]
+ },
+ "first_attempts": {
+  "good": 339,
+  "of": 374,
+  "pct": 90.6,
+  "ci95": [
+   87.3,
+   93.2
+  ]
+ },
+ "bins_emptied": {
+  "good": 0,
+  "of": 40,
+  "pct": 0.0,
+  "ci95": [
+   0,
+   8.8
+  ]
+ },
+ "came_along": 1,
+ "left_in_the_bin": 123,
+ "outside": 0,
+ "arm_stops": 0,
+ "pushes": {
+  "total": 223,
+  "runs_with_pushes": 38,
+  "per_run": 5.6
+ },
+ "failed_picks": {
+  "wrong width": 28,
+  "slipped out": 15,
+  "dropped on the way": 12,
+  "slipped out, fell into the second bin": 1
+ },
+ "parts_not_moved": {
+  "no free grip": 123,
+  "came along with another part": 1
+ },
+ "cycle_s": {
+  "median": 5.84,
+  "p10": 5.14,
+  "p90": 6.66,
+  "p95": 7.02,
+  "max": 7.7
+ },
+ "run_time_s": {
+  "median": 95.3,
+  "max": 156.5
+ },
+ "parts_per_minute": 5.5,
+ "seconds_per_run_by_state": {
+  "approach": 25.1,
+  "close": 5.3,
+  "carry": 25.0,
+  "release": 2.9,
+  "retry": 0.4,
+  "push": 20.9,
+  "other": 17.0
+ },
+ "slip_mm": {
+  "median": 0.19,
+  "p95": 1.94,
+  "max": 5.2
+ },
+ "place_error_mm": {
+  "median": 0.2,
+  "p95": 2.4
+ },
+ "turned_over_3_deg": 32,
+ "largest_turn_deg": 51,
+ "grip_safety": {
+  "lowest": 170.7,
+  "p5": 221.1,
+  "median": 309.9
+ },
+ "force_left_on_the_way_up": {
+  "picks_below_90_pct": 38,
+  "lowest_pct": 0
+ },
+ "peak_pad_N": 27.2,
+ "asked_pad_N": {
+  "metal": 15,
+  "plastic": 10
+ },
+ "runs_with_program_error": 0,
+ "top_joint_speed_deg_s": 88.8,
+ "joint_speed_cap_deg_s": 90.0,
+ "top_joint_acc_deg_s2": 300,
+ "joint_acc_limit_deg_s2": 300,
+ "top_stop_acc_deg_s2": 793,
+ "joints": {
+  "j1": {
+   "top_speed_deg_s": 88.8,
+   "top_torque_Nm": 28.4,
+   "torque_at_ready_pose_Nm": 0.0
+  },
+  "j2": {
+   "top_speed_deg_s": 82.4,
+   "top_torque_Nm": 29.1,
+   "torque_at_ready_pose_Nm": 8.6
+  },
+  "j3": {
+   "top_speed_deg_s": 88.8,
+   "top_torque_Nm": 30.4,
+   "torque_at_ready_pose_Nm": 17.4
+  },
+  "j4": {
+   "top_speed_deg_s": 88.7,
+   "top_torque_Nm": 9.2,
+   "torque_at_ready_pose_Nm": 3.6
+  },
+  "j5": {
+   "top_speed_deg_s": 2.4,
+   "top_torque_Nm": 6.4,
+   "torque_at_ready_pose_Nm": 0.0
+  },
+  "j6": {
+   "top_speed_deg_s": 88.7,
+   "top_torque_Nm": 5.2,
+   "torque_at_ready_pose_Nm": 0.0
+  }
+ },
+ "load_on_robot": {
+  "gripper_kg": 1.495,
+  "gripper_com_z_mm": 74.7,
+  "gripper_com_side_mm": 0.3,
+  "rated_kg": 3.0,
+  "rated_com_mm": [
+   80.0,
+   60.0
+  ],
+  "rated_bending_Nm": 2.35,
+  "rated_twist_Nm": 1.77,
+  "gripper_alone_level_Nm": 1.1,
+  "heaviest_total_kg": 1.5,
+  "heaviest_com_z_mm": 75.0,
+  "heaviest_com_side_mm": 0.3,
+  "heaviest_level_Nm": 1.1,
+  "part_mass_g_that_reaches_rated_bending_when_level": 760,
+  "peak_bending_Nm": {
+   "median": 0.33,
+   "p95": 1.19,
+   "max": 2.86,
+   "picks_over_rated": 2,
+   "longest_time_over_s": 0.0
+  },
+  "peak_twist_Nm": {
+   "median": 0.026,
+   "max": 0.13,
+   "picks_over_rated": 0
+  },
+  "peak_flange_force_N": {
+   "median": 16.7,
+   "p95": 17.7,
+   "max": 23.6
+  },
+  "rated_weight_N": 29.4
+ },
+ "tipping": {
+  "cell_mass_kg": 72.5,
+  "cell_com_mm": [
+   666,
+   336,
+   392
+  ],
+  "edges": {
+   "front": {
+    "holding_at_rest_Nm": 240.7,
+    "lowest_holding_Nm": 203.3,
+    "margin": 6.4
+   },
+   "right": {
+    "holding_at_rest_Nm": 240.7,
+    "lowest_holding_Nm": 195.0,
+    "margin": 5.3
+   },
+   "back": {
+    "holding_at_rest_Nm": 222.8,
+    "lowest_holding_Nm": 174.1,
+    "margin": 4.6
+   },
+   "left": {
+    "holding_at_rest_Nm": 458.9,
+    "lowest_holding_Nm": 421.8,
+    "margin": 12.4
+   }
+  },
+  "edges_in_runs_with_an_arm_stop": null
+ }
+}

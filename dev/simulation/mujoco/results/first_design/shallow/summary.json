@@ -3,144 +3,145 @@
  "status": "first design, not the main design any more",
  "bin": "shallow",
  "runs": 40,
- "seeds": "360 to 399",
+ "seeds": "420 to 459",
  "parts": 480,
- "simulated_minutes": 70.7,
+ "simulated_minutes": 69.7,
  "parts_moved": {
-  "good": 469,
+  "good": 459,
   "of": 480,
-  "pct": 97.7,
+  "pct": 95.6,
   "ci95": [
-   95.9,
-   98.7
+   93.4,
+   97.1
   ]
  },
  "parts_moved_ci95_whole_runs_resampled": [
-  95.6,
-  99.4
+  90.6,
+  98.8
  ],
  "pick_attempts": {
-  "good": 469,
-  "of": 472,
-  "pct": 99.4,
+  "good": 459,
+  "of": 463,
+  "pct": 99.1,
   "ci95": [
-   98.1,
-   99.8
+   97.8,
+   99.7
   ]
  },
  "first_attempts": {
-  "good": 466,
-  "of": 469,
-  "pct": 99.4,
+  "good": 455,
+  "of": 459,
+  "pct": 99.1,
   "ci95": [
-   98.1,
-   99.8
+   97.8,
+   99.7
   ]
  },
  "bins_emptied": {
-  "good": 35,
+  "good": 32,
   "of": 40,
-  "pct": 87.5,
+  "pct": 80.0,
   "ci95": [
-   73.9,
-   94.5
+   65.2,
+   89.5
   ]
  },
- "came_along": 1,
- "left_in_the_bin": 10,
+ "came_along": 0,
+ "left_in_the_bin": 21,
  "outside": 0,
  "arm_stops": 0,
  "pushes": {
-  "total": 149,
-  "runs_with_pushes": 36,
-  "per_run": 3.7
+  "total": 142,
+  "runs_with_pushes": 32,
+  "per_run": 3.6
  },
  "failed_picks": {
-  "wrong width": 2,
-  "slipped out": 1
+  "dropped on the way": 1,
+  "wrong width": 1,
+  "blocked on the way down": 1,
+  "stuck on the way up": 1
  },
  "parts_not_moved": {
-  "no free grip": 10,
-  "came along with another part": 1
+  "no free grip": 21
  },
  "cycle_s": {
-  "median": 6.55,
-  "p10": 5.54,
-  "p90": 7.49,
-  "p95": 7.73,
-  "max": 8.8
+  "median": 6.63,
+  "p10": 5.56,
+  "p90": 7.55,
+  "p95": 7.91,
+  "max": 8.9
  },
  "run_time_s": {
-  "median": 99.7,
-  "max": 146.5
+  "median": 100.6,
+  "max": 148.1
  },
  "parts_per_minute": 6.6,
  "seconds_per_run_by_state": {
-  "approach": 34.6,
+  "approach": 33.1,
   "close": 6.8,
-  "carry": 32.1,
-  "release": 6.3,
-  "retry": 0.0,
-  "push": 12.3,
-  "other": 13.9
+  "carry": 31.8,
+  "release": 6.2,
+  "retry": 0.1,
+  "push": 12.4,
+  "other": 14.2
  },
  "slip_mm": {
-  "median": 0.17,
-  "p95": 0.52,
-  "max": 14.7
+  "median": 0.18,
+  "p95": 0.48,
+  "max": 10.8
  },
  "place_error_mm": {
   "median": 0.3,
-  "p95": 19.2
+  "p95": 16.6
  },
- "turned_over_3_deg": 8,
- "largest_turn_deg": 37,
+ "turned_over_3_deg": 6,
+ "largest_turn_deg": 26,
  "grip_safety": {
-  "lowest": 3.3,
-  "p5": 4.0,
-  "median": 39.9
+  "lowest": 3.5,
+  "p5": 4.3,
+  "median": 39.2
  },
  "force_left_on_the_way_up": {
-  "picks_below_90_pct": 5,
-  "lowest_pct": 23
+  "picks_below_90_pct": 3,
+  "lowest_pct": 8
  },
- "peak_pad_N": 50.9,
+ "peak_pad_N": 50.1,
  "asked_pad_N": null,
  "runs_with_program_error": 0,
  "top_joint_speed_deg_s": 89.2,
  "joint_speed_cap_deg_s": 90.0,
  "top_joint_acc_deg_s2": 300,
  "joint_acc_limit_deg_s2": 300,
- "top_stop_acc_deg_s2": 753,
+ "top_stop_acc_deg_s2": 711,
  "joints": {
   "j1": {
    "top_speed_deg_s": 88.7,
-   "top_torque_Nm": 11.6,
+   "top_torque_Nm": 32.2,
    "torque_at_ready_pose_Nm": 0.0
   },
   "j2": {
-   "top_speed_deg_s": 82.2,
-   "top_torque_Nm": 38.4,
-   "torque_at_ready_pose_Nm": 14.7
+   "top_speed_deg_s": 80.3,
+   "top_torque_Nm": 37.6,
+   "torque_at_ready_pose_Nm": 14.9
   },
   "j3": {
    "top_speed_deg_s": 88.7,
-   "top_torque_Nm": 30.5,
+   "top_torque_Nm": 47.8,
    "torque_at_ready_pose_Nm": 17.3
   },
   "j4": {
-   "top_speed_deg_s": 80.2,
-   "top_torque_Nm": 16.2,
+   "top_speed_deg_s": 88.1,
+   "top_torque_Nm": 28.4,
    "torque_at_ready_pose_Nm": 3.5
   },
   "j5": {
-   "top_speed_deg_s": 84.1,
-   "top_torque_Nm": 16.6,
+   "top_speed_deg_s": 73.6,
+   "top_torque_Nm": 17.8,
    "torque_at_ready_pose_Nm": 0.0
   },
   "j6": {
-   "top_speed_deg_s": 88.8,
-   "top_torque_Nm": 6.3,
+   "top_speed_deg_s": 88.9,
+   "top_torque_Nm": 3.2,
    "torque_at_ready_pose_Nm": 0.0
   }
  },
@@ -156,27 +157,27 @@
   "rated_bending_Nm": 2.35,
   "rated_twist_Nm": 1.77,
   "gripper_alone_level_Nm": 1.33,
-  "heaviest_total_kg": 2.17,
-  "heaviest_com_z_mm": 155.9,
-  "heaviest_com_side_mm": 0.6,
-  "heaviest_level_Nm": 3.32,
+  "heaviest_total_kg": 2.16,
+  "heaviest_com_z_mm": 152.9,
+  "heaviest_com_side_mm": 0.3,
+  "heaviest_level_Nm": 3.25,
   "part_mass_g_that_reaches_rated_bending_when_level": 408,
   "peak_bending_Nm": {
-   "median": 0.49,
-   "p95": 2.08,
-   "max": 8.39,
-   "picks_over_rated": 15,
-   "longest_time_over_s": 0.52
+   "median": 0.57,
+   "p95": 2.09,
+   "max": 7.01,
+   "picks_over_rated": 18,
+   "longest_time_over_s": 0.32
   },
   "peak_twist_Nm": {
    "median": 0.024,
-   "max": 0.62,
+   "max": 0.6,
    "picks_over_rated": 0
   },
   "peak_flange_force_N": {
    "median": 16.2,
-   "p95": 23.6,
-   "max": 34.3
+   "p95": 23.3,
+   "max": 28.8
   },
   "rated_weight_N": 29.4
  },
@@ -190,23 +191,23 @@
   "edges": {
    "front": {
     "holding_at_rest_Nm": 241.1,
-    "lowest_holding_Nm": 202.4,
-    "margin": 6.2
+    "lowest_holding_Nm": 170.1,
+    "margin": 3.4
    },
    "right": {
-    "holding_at_rest_Nm": 239.5,
-    "lowest_holding_Nm": 163.1,
-    "margin": 3.1
+    "holding_at_rest_Nm": 239.7,
+    "lowest_holding_Nm": 171.6,
+    "margin": 3.5
    },
    "back": {
-    "holding_at_rest_Nm": 221.8,
-    "lowest_holding_Nm": 193.3,
-    "margin": 7.8
+    "holding_at_rest_Nm": 221.9,
+    "lowest_holding_Nm": 166.1,
+    "margin": 4.0
    },
    "left": {
-    "holding_at_rest_Nm": 459.5,
-    "lowest_holding_Nm": 394.6,
-    "margin": 7.1
+    "holding_at_rest_Nm": 459.3,
+    "lowest_holding_Nm": 406.1,
+    "margin": 8.6
    }
   },
   "edges_in_runs_with_an_arm_stop": null

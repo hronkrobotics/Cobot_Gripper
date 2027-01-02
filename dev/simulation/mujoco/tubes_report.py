@@ -56,12 +56,13 @@ def off(R):
                     if not Q:
                         continue
                     E = sorted({r['e'] for r in Q if r['e']})
-                    rows = [dict(e=e, mean=float(np.mean(x)), worst=max(x), worst_from=choose(Q, e=e)[int(np.argmax(x))]['phi'], centred=sum(v <= CENTRED for v in x), of=len(x))
+                    rows = [dict(e=e, mean=float(np.mean(x)), worst=max(x), worst_from=choose(Q, e=e)[int(np.argmax(x))]['phi'], worst_held=max(r['beside_mm'] for r in choose(Q, e=e) if r['held']),
+                                 lost=sum(not r['held'] for r in choose(Q, e=e)), centred=sum(v <= CENTRED for v in x), of=len(x))
                             for e in E for x in [[r['beside_mm'] for r in choose(Q, e=e)]]]
                     good = [q['e'] for i, q in enumerate(rows) if all(p['centred'] == p['of'] for p in rows[:i + 1])]
                     if (D, mu) == (40, .4):                              # for the picture from above: direction before the grip, place after it
                         for q in rows:
-                            q['points'] = [[r['phi'], r['x_mm'], r['y_mm']] for r in choose(Q, e=q['e'])]
+                            q['points'] = [[r['phi'], r['x_mm'], r['y_mm']] for r in choose(Q, e=q['e']) if r['held']]
                     out.append(dict(hand=h, D=D, mu=mu, twice=twice, rows=rows, always_centred_up_to=max(good, default=0.0), not_held=sum(not r['held'] for r in Q), runs=len(Q)))
     return out
 
@@ -137,6 +138,7 @@ def numbers(S):
             for r in q['rows']:
                 if r['e'] in (4, 8, 12):
                     N[f"tubes.{h}_{g}off{r['e']:g}_{D}_mean_mm"], N[f"tubes.{h}_{g}off{r['e']:g}_{D}_worst_mm"] = [r['mean'], 1], [r['worst'], 1]
+                    N[f"tubes.{h}_{g}off{r['e']:g}_{D}_held_mm"], N[f"tubes.{h}_{g}off{r['e']:g}_{D}_lost"] = [r['worst_held'], 1], [r['lost'], 0]
         for q in choose(S['pull'], hand=h, mu=.4):
             N[f"tubes.{h}_pull_{q['way']}_{round(q['D'])}_low_N"], N[f"tubes.{h}_pull_{q['way']}_{round(q['D'])}_high_N"] = [q['weakest'], 0], [q['strongest'], 0]
         for way in ('middle', 'end'):
@@ -174,7 +176,7 @@ def words(S):
         main = [t for t in T if (t['sees'], t['twice'], t['mu']) == (6, 0, .4)]
         row = lambda t, first: [first, NAME[t['hand']], f"**{t['near']}**", t['further'], t['left'], t['fallen'], pct(t['share']), f"{t['beside']['median']:.1f} mm" if t['beside'] else 'none on a mark', f"{t['table_s']:.0f} s" if t['table_s'] else 'no table done']
         head = ['', 'Hand', 'On the mark, 3 mm or less', 'On the mark, further off', 'Left on the table', 'Fallen', 'Share of 3 mm or less', 'Beside the mark, median', 'Time for six tubes']
-        out += [f"### Test 4, the robot\n\nEvery line: {main[0]['tables']} tables with six tubes each. In brackets the 95 % interval. 100 to 100 only says that none of the 30 tables went wrong. Up to about one table in ten could still go wrong.", md(['Between the tubes'] + head[1:], [row(t, f"{t['gap']:g} mm") for t in main])]
+        out += [f"### Test 4, the robot\n\nEvery line: {main[0]['tables']} tables with six tubes each. In brackets the 95 % interval. Where it says 100 to 100, none of the 30 tables went wrong, and up to about one table in ten still could.", md(['Between the tubes'] + head[1:], [row(t, f"{t['gap']:g} mm") for t in main])]
         D = [d for d in S['table_differences'] if (d['sees'], d['twice'], d['mu']) == (6, 0, .4)]
         out += ['The same tables compared one by one. If the interval leaves out 0, we call the difference clear.',
                 md(['Between the tubes', 'Compared', 'Difference in the share of 3 mm or less', 'Clear?'], [[f"{d['gap']:g} mm", f"{NAME[d['first']]} against {NAME[d['second']]}", points(d['difference']), 'yes' if d['clear'] else 'no'] for d in D])]
@@ -187,11 +189,11 @@ def words(S):
         rows = []
         for q in mid:
             r = {p['e']: p for p in q['rows']}
-            rows.append([NAME[q['hand']], 'two' if q['twice'] else 'one', f"{q['D']:g} mm"] + [f"{r[e]['mean']:.1f} / {r[e]['worst']:.1f}" if e in r else '' for e in (4, 8, 12)] + [f"{q['always_centred_up_to']:g} mm"])
-        out += ['### Test 1, off the middle\n\nFriction 0.4. Beside the middle of the hand after the grip, mean and worst of 24 directions, in mm.',
+            rows.append([NAME[q['hand']], 'two' if q['twice'] else 'one', f"{q['D']:g} mm"] + [f"{r[e]['mean']:.1f} / {r[e]['worst']:.1f}" + (f", {r[e]['lost']} lost" if r[e]['lost'] else '') if e in r else '' for e in (4, 8, 12)] + [f"{q['always_centred_up_to']:g} mm"])
+        out += ['### Test 1, off the middle\n\nFriction 0.4. Beside the middle of the hand after the grip, mean and worst of 24 directions, in mm. "Lost" means that so many of the 24 tubes were not held at the end: they fell out or leaned by 10 degrees or more.',
                 md(['Hand', 'Grips', 'Tube', 'Was 4 mm off', 'Was 8 mm off', 'Was 12 mm off', '1 mm or less from every side, up to'], rows)]
         F = sorted({q['mu'] for q in S['off']})
-        out += ['How far off the tube may stand so that one grip still centres it to 1 mm or less from every side.',
+        out += ['How far off the tube may stand so that one grip still centers it to 1 mm or less from every side.',
                 md(['Hand', 'Tube'] + [f'Friction {m:g}' for m in F], [[NAME[h], f'{D:g} mm'] + [f"{q['always_centred_up_to']:g} mm" for m in F for q in choose(S['off'], hand=h, D=D, mu=m, twice=0)] for h in HANDS for D in sorted({q['D'] for q in S['off']})])]
     if 'pull' in S:
         P = [p for p in S['pull'] if p['mu'] == .4]

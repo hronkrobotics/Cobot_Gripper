@@ -1,0 +1,395 @@
+seed,part,in_the_way,another_part_on_top
+420,block,other parts,False
+420,print,"a wall and other parts, both must go",False
+420,bar,the bin wall,False
+420,pin,other parts,False
+420,slug,"a wall and other parts, both must go",False
+420,rod,other parts,True
+420,ring,the bin wall,False
+420,bottle,"a wall and other parts, both must go",False
+420,carton,the bin wall,False
+421,cube,"a wall and other parts, both must go",False
+421,print,"nothing at the part itself: no way in, no free place, or given up",False
+421,bar,the bin wall,False
+421,pin,other parts,True
+421,slug,other parts,False
+421,roller,the bin wall,False
+421,rod,the bin wall,False
+421,tube,"a wall and other parts, both must go",False
+421,ring,the bin wall,False
+421,bottle,"a wall and other parts, both must go",False
+422,cube,"a wall and other parts, both must go",False
+422,block,"a wall and other parts, both must go",False
+422,print,"a wall on one side, a part on the other. One of them gone would be enough",False
+422,bar,"a wall and other parts, both must go",False
+422,roller,"a wall and other parts, both must go",False
+422,rod,other parts,False
+422,tube,other parts,False
+423,cube,"a wall and other parts, both must go",True
+423,block,"a wall and other parts, both must go",False
+423,print,other parts,True
+423,bar,"a wall and other parts, both must go",False
+423,slug,other parts,False
+423,roller,"a wall and other parts, both must go",False
+423,rod,"a wall and other parts, both must go",False
+423,tube,the bin wall,False
+423,ring,other parts,False
+423,bottle,"a wall and other parts, both must go",True
+424,cube,other parts,False
+424,block,"a wall and other parts, both must go",False
+424,bar,"a wall and other parts, both must go",False
+424,pin,"a wall and other parts, both must go",False
+424,slug,"a wall and other parts, both must go",False
+424,roller,other parts,False
+424,rod,other parts,False
+424,tube,"a wall and other parts, both must go",False
+424,ring,other parts,False
+424,bottle,"a wall and other parts, both must go",True
+424,carton,"a wall and other parts, both must go",False
+425,cube,"a wall and other parts, both must go",False
+425,block,other parts,False
+425,bar,"a wall and other parts, both must go",False
+425,pin,other parts,False
+425,slug,the bin wall,False
+425,roller,"a wall and other parts, both must go",False
+425,rod,"a wall and other parts, both must go",True
+425,tube,"a wall and other parts, both must go",False
+425,ring,"a wall and other parts, both must go",False
+425,bottle,"a wall on one side, a part on the other. One of them gone would be enough",False
+425,carton,"a wall and other parts, both must go",False
+426,cube,the bin wall,False
+426,block,"nothing at the part itself: no way in, no free place, or given up",False
+426,print,other parts,True
+426,bar,"a wall and other parts, both must go",False
+426,pin,"a wall and other parts, both must go",False
+426,roller,"a wall on one side, a part on the other. One of them gone would be enough",False
+426,rod,other parts,False
+426,tube,the bin wall,False
+426,ring,"nothing at the part itself: no way in, no free place, or given up",False
+426,bottle,"a wall and other parts, both must go",False
+427,cube,other parts,False
+427,block,the bin wall,False
+427,print,other parts,False
+427,bar,"a wall and other parts, both must go",False
+427,pin,the bin wall,False
+427,roller,other parts,False
+427,rod,"a wall and other parts, both must go",False
+427,tube,"a wall and other parts, both must go",False
+427,ring,the bin wall,False
+427,bottle,other parts,False
+428,cube,other parts,False
+428,block,other parts,False
+428,bar,"a wall and other parts, both must go",False
+428,pin,the bin wall,False
+428,slug,the bin wall,False
+428,roller,"a wall and other parts, both must go",False
+428,tube,other parts,False
+428,ring,"a wall and other parts, both must go",False
+428,bottle,"a wall and other parts, both must go",False
+428,carton,other parts,False
+429,block,other parts,True
+429,bar,"a wall and other parts, both must go",True
+429,pin,"a wall on one side, a part on the other. One of them gone would be enough",False
+429,slug,the bin wall,False
+429,roller,"a wall and other parts, both must go",False
+429,rod,the bin wall,False
+429,tube,other parts,False
+429,ring,"a wall and other parts, both must go",False
+429,bottle,other parts,False
+429,carton,"a wall and other parts, both must go",False
+430,cube,"a wall and other parts, both must go",False
+430,block,other parts,False
+430,print,"a wall and other parts, both must go",False
+430,bar,"a wall and other parts, both must go",True
+430,pin,other parts,False
+430,slug,"a wall and other parts, both must go",False
+430,roller,other parts,False
+430,rod,other parts,False
+430,tube,the bin wall,False
+430,ring,other parts,True
+430,bottle,the bin wall,False
+430,carton,"a wall on one side, a part on the other. One of them gone would be enough",False
+431,cube,other parts,False
+431,block,"a wall and other parts, both must go",False
+431,print,"a wall and other parts, both must go",False
+431,bar,"a wall and other parts, both must go",False
+431,pin,the bin wall,False
+431,roller,the bin wall,False
+431,rod,"a wall and other parts, both must go",False
+431,ring,the bin wall,False
+432,cube,"a wall and other parts, both must go",False
+432,block,other parts,False
+432,print,"a wall and other parts, both must go",False
+432,bar,"a wall and other parts, both must go",True
+432,pin,other parts,False
+432,roller,other parts,False
+432,rod,other parts,False
+432,tube,"a wall and other parts, both must go",True
+432,ring,the bin wall,False
+432,bottle,the bin wall,False
+432,carton,"nothing at the part itself: no way in, no free place, or given up",False
+433,block,other parts,True
+433,print,"a wall and other parts, both must go",False
+433,bar,"a wall and other parts, both must go",True
+433,pin,other parts,False
+433,slug,"a wall and other parts, both must go",False
+433,roller,other parts,False
+433,rod,"a wall and other parts, both must go",False
+433,tube,other parts,False
+433,ring,other parts,False
+433,bottle,"a wall and other parts, both must go",False
+434,cube,other parts,False
+434,block,other parts,False
+434,print,"a wall and other parts, both must go",False
+434,bar,"a wall and other parts, both must go",False
+434,pin,the bin wall,False
+434,slug,the bin wall,False
+434,roller,"a wall and other parts, both must go",False
+434,rod,other parts,False
+434,tube,other parts,False
+434,ring,other parts,False
+434,carton,"a wall and other parts, both must go",False
+435,cube,other parts,False
+435,print,other parts,False
+435,bar,"a wall and other parts, both must go",False
+435,pin,"a wall on one side, a part on the other. One of them gone would be enough",False
+435,slug,"a wall and other parts, both must go",False
+435,roller,other parts,False
+435,rod,other parts,False
+435,tube,"a wall and other parts, both must go",False
+435,ring,other parts,False
+435,carton,"a wall and other parts, both must go",False
+436,block,other parts,False
+436,print,other parts,False
+436,bar,other parts,False
+436,pin,other parts,False
+436,slug,"a wall and other parts, both must go",False
+436,roller,"a wall and other parts, both must go",False
+436,rod,other parts,True
+436,tube,"a wall and other parts, both must go",False
+436,ring,other parts,False
+436,bottle,"a wall and other parts, both must go",False
+436,carton,the bin wall,False
+437,cube,other parts,False
+437,block,other parts,False
+437,bar,"a wall and other parts, both must go",True
+437,pin,other parts,False
+437,roller,other parts,False
+437,rod,the bin wall,False
+437,tube,the bin wall,False
+437,ring,"a wall and other parts, both must go",False
+437,bottle,"a wall and other parts, both must go",False
+437,carton,other parts,False
+438,cube,"a wall and other parts, both must go",True
+438,block,"a wall and other parts, both must go",False
+438,print,"a wall and other parts, both must go",False
+438,bar,other parts,False
+438,pin,other parts,False
+438,ring,other parts,False
+438,bottle,other parts,False
+439,cube,the bin wall,False
+439,block,other parts,True
+439,print,other parts,False
+439,pin,other parts,False
+439,slug,the bin wall,False
+439,roller,"a wall and other parts, both must go",False
+439,rod,"a wall and other parts, both must go",True
+439,ring,"a wall and other parts, both must go",False
+439,bottle,"a wall and other parts, both must go",False
+440,cube,the bin wall,False
+440,print,other parts,False
+440,bar,"a wall and other parts, both must go",False
+440,pin,other parts,True
+440,slug,"a wall and other parts, both must go",False
+440,roller,other parts,False
+440,rod,other parts,True
+440,tube,"a wall and other parts, both must go",True
+440,ring,other parts,True
+440,bottle,"a wall and other parts, both must go",False
+440,carton,the bin wall,False
+441,cube,"a wall and other parts, both must go",False
+441,block,other parts,False
+441,print,other parts,False
+441,bar,"a wall and other parts, both must go",False
+441,pin,other parts,True
+441,roller,"a wall and other parts, both must go",True
+441,rod,other parts,False
+441,tube,"a wall and other parts, both must go",False
+441,ring,the bin wall,False
+441,bottle,the bin wall,False
+441,carton,"a wall and other parts, both must go",True
+442,cube,other parts,False
+442,block,other parts,True
+442,print,"a wall and other parts, both must go",False
+442,bar,"a wall and other parts, both must go",False
+442,pin,other parts,False
+442,slug,the bin wall,False
+442,roller,other parts,True
+442,rod,other parts,True
+442,tube,other parts,True
+442,ring,"a wall and other parts, both must go",False
+442,bottle,"a wall on one side, a part on the other. One of them gone would be enough",False
+443,cube,other parts,False
+443,block,"a wall and other parts, both must go",False
+443,print,"a wall and other parts, both must go",False
+443,bar,"a wall and other parts, both must go",True
+443,slug,the bin wall,False
+443,rod,"a wall and other parts, both must go",False
+443,tube,the bin wall,False
+443,ring,other parts,False
+443,bottle,other parts,False
+444,block,other parts,False
+444,print,"a wall and other parts, both must go",False
+444,bar,"a wall and other parts, both must go",True
+444,pin,other parts,False
+444,rod,"a wall and other parts, both must go",True
+444,bottle,the bin wall,False
+445,cube,other parts,False
+445,block,"a wall and other parts, both must go",True
+445,print,"a wall and other parts, both must go",False
+445,bar,"a wall and other parts, both must go",False
+445,pin,other parts,False
+445,slug,other parts,False
+445,roller,the bin wall,False
+445,rod,"a wall and other parts, both must go",False
+445,tube,"a wall and other parts, both must go",False
+445,ring,other parts,True
+445,bottle,"a wall and other parts, both must go",False
+446,cube,"a wall and other parts, both must go",False
+446,block,"a wall and other parts, both must go",True
+446,print,"a wall and other parts, both must go",True
+446,bar,"a wall and other parts, both must go",True
+446,pin,the bin wall,False
+446,slug,the bin wall,False
+446,roller,other parts,False
+446,rod,other parts,True
+446,tube,the bin wall,False
+446,ring,other parts,False
+446,bottle,other parts,True
+446,carton,"a wall and other parts, both must go",False
+447,cube,"a wall and other parts, both must go",False
+447,block,"a wall and other parts, both must go",False
+447,print,other parts,False
+447,bar,other parts,True
+447,pin,other parts,False
+447,slug,other parts,False
+447,roller,other parts,True
+447,rod,"a wall and other parts, both must go",True
+447,ring,"a wall and other parts, both must go",False
+447,bottle,"a wall and other parts, both must go",False
+447,carton,"a wall and other parts, both must go",False
+448,cube,other parts,False
+448,block,other parts,True
+448,print,the bin wall,False
+448,bar,"a wall and other parts, both must go",False
+448,pin,"a wall and other parts, both must go",False
+448,roller,other parts,False
+448,rod,"a wall and other parts, both must go",True
+448,tube,"a wall and other parts, both must go",False
+448,ring,"a wall and other parts, both must go",False
+448,bottle,other parts,True
+448,carton,"a wall and other parts, both must go",False
+449,cube,"a wall and other parts, both must go",True
+449,block,the bin wall,False
+449,print,"a wall and other parts, both must go",False
+449,bar,"a wall and other parts, both must go",True
+449,pin,"a wall and other parts, both must go",False
+449,roller,"a wall and other parts, both must go",False
+449,rod,other parts,True
+449,tube,the bin wall,False
+449,ring,the bin wall,False
+449,bottle,"a wall on one side, a part on the other. One of them gone would be enough",False
+450,cube,other parts,False
+450,print,the bin wall,False
+450,bar,other parts,False
+450,pin,"a wall and other parts, both must go",False
+450,slug,"a wall and other parts, both must go",False
+450,roller,other parts,False
+450,rod,other parts,True
+450,tube,other parts,False
+450,ring,the bin wall,False
+450,bottle,"a wall and other parts, both must go",False
+450,carton,"a wall and other parts, both must go",False
+451,cube,"a wall and other parts, both must go",True
+451,block,other parts,True
+451,print,"a wall and other parts, both must go",False
+451,bar,"a wall and other parts, both must go",True
+451,pin,"a wall and other parts, both must go",True
+451,slug,"a wall and other parts, both must go",True
+451,roller,other parts,True
+451,rod,"a wall and other parts, both must go",True
+451,ring,the bin wall,False
+451,bottle,"a wall and other parts, both must go",True
+451,carton,"a wall and other parts, both must go",False
+452,block,the bin wall,False
+452,pin,other parts,False
+452,rod,the bin wall,False
+452,carton,"a wall and other parts, both must go",False
+453,cube,"a wall and other parts, both must go",False
+453,print,"a wall and other parts, both must go",False
+453,bar,"a wall and other parts, both must go",False
+453,pin,other parts,True
+453,roller,"a wall and other parts, both must go",True
+453,rod,other parts,True
+453,tube,the bin wall,False
+453,ring,the bin wall,False
+453,bottle,"a wall and other parts, both must go",False
+453,carton,other parts,False
+454,cube,"a wall and other parts, both must go",False
+454,block,"a wall and other parts, both must go",False
+454,print,other parts,True
+454,bar,"a wall and other parts, both must go",False
+454,pin,other parts,True
+454,roller,other parts,False
+454,rod,the bin wall,False
+454,tube,"a wall and other parts, both must go",False
+454,ring,other parts,False
+454,bottle,"a wall on one side, a part on the other. One of them gone would be enough",False
+454,carton,other parts,True
+455,block,"a wall and other parts, both must go",False
+455,print,"a wall and other parts, both must go",False
+455,bar,"a wall and other parts, both must go",False
+455,slug,other parts,False
+455,roller,other parts,False
+455,rod,the bin wall,False
+455,ring,"a wall and other parts, both must go",False
+455,bottle,other parts,False
+456,cube,the bin wall,False
+456,block,other parts,False
+456,bar,"a wall and other parts, both must go",False
+456,slug,other parts,False
+456,roller,"a wall and other parts, both must go",False
+456,ring,"a wall and other parts, both must go",False
+456,bottle,other parts,False
+457,cube,"a wall and other parts, both must go",True
+457,block,"a wall and other parts, both must go",False
+457,print,other parts,False
+457,bar,"a wall and other parts, both must go",False
+457,roller,other parts,False
+457,rod,"a wall and other parts, both must go",False
+457,tube,"a wall and other parts, both must go",False
+457,ring,other parts,True
+457,bottle,the bin wall,False
+457,carton,other parts,False
+458,cube,"a wall and other parts, both must go",False
+458,block,"a wall and other parts, both must go",False
+458,print,the bin wall,False
+458,bar,"a wall and other parts, both must go",False
+458,pin,"a wall and other parts, both must go",False
+458,slug,"a wall on one side, a part on the other. One of them gone would be enough",False
+458,roller,"a wall and other parts, both must go",True
+458,rod,other parts,True
+458,tube,the bin wall,False
+458,ring,other parts,False
+458,bottle,"a wall and other parts, both must go",False
+458,carton,other parts,False
+459,cube,"a wall and other parts, both must go",False
+459,block,the bin wall,False
+459,print,"a wall and other parts, both must go",False
+459,bar,"a wall and other parts, both must go",False
+459,pin,other parts,False
+459,slug,other parts,False
+459,roller,other parts,False
+459,rod,the bin wall,False
+459,ring,the bin wall,False
+459,bottle,"a wall and other parts, both must go",True

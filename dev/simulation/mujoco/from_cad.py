@@ -382,16 +382,18 @@ def motion_tables(name, folder, A, openings, motor_deg, asm):
     return out
 
 
-def firmware_numbers():
-    """the numbers of the controller, read from the firmware as it is now"""
+def firmware_numbers(gripper):
+    """the numbers of the controller, read from the firmware as it is now. Two of them belong to the hand and stand in its table"""
     from ak45 import FIRMWARE, FIRST
     f = REPO / 'software' / 'firmware_ak' / 'lib' / 'grip_control' / 'src' / 'controller.h'
     if not f.exists():
         print('CAREFUL: no', f, ', the controller keeps the numbers in ak45.py')
         return {}
     text, out = f.read_text(encoding='utf-8'), {}
+    table = (f.parent / 'gripper_tables.h').read_text(encoding='utf-8').split(f'constexpr Gripper {gripper.upper()}{{')[1].split('};')[0]
+    own = dict(zip(('fingerStiffness', 'peakPerSpeed'), re.findall(r'([0-9.]+)f', table.rsplit('\n', 1)[1])))                     # the last line of the table
     for k, n in FIRMWARE.items():
-        m = re.search(rf'\b{n} = ([0-9.]+)f?[,;]', text)
+        m = (n, own[n]) if n in own else re.search(rf'\b{n} = ([0-9.]+)f?[,;]', text)
         if not m:
             print(f'CAREFUL: {n} is not in controller.h any more, the controller keeps {FIRST[k]}')
             continue
@@ -642,7 +644,7 @@ def build(name, folder=None, fingers=None, quiet=False, save_as=None):
         fixed=fixed, motor=mg, drive_joint={s: side[s] for s in fin}, finger={s: fin[s] for s in fin}, bodies=bodies,
         loops=[dict(a=into[l.child], b=into[l.parent], point=list(l.point)) for l in loops if l.kind == 'turn'],
         cords=cords, pad=pad, tip_z=tip, seat_z=next(iter(seat.values())), opening=grid_o, rise=rise, gap=gap, motion=mt, mass_g=W, com=cm, cad_mass_g=A.mass(o0)['TOTAL'][0], cad_com=list(A.mass(o0)['TOTAL'][1]),
-        controller=firmware_numbers(),
+        controller=firmware_numbers(name),
         contact_check=dict(allowed_mm=dict(near_tip=FINE, finger=LOW, rest=COARSE), groups=test), hull_only=sorted(S.hulls),
         size=dict(closed=None, open=None))
     out['size'] = {k: size_at(T, A, m4, o) for k, o in (('closed', o0), ('open', o1))}

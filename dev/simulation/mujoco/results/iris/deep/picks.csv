@@ -1,0 +1,3 @@
+seed,pick,part,attempt,t_start,width_mm,mass_g,mu,force_set_N,tilt_deg,offset_mm,gap_mm,result,cause,close_s,opening_mm,pad_N,flag,shift_mm,lift_t,held_x_mm,held_y_mm,held_z_mm,slip_mm,turn_deg,pad_end_N,t_end,place_error_mm,cycle_s,peak_flange_N,peak_bend_Nm,peak_twist_Nm,peak_thrust_N,peak_pad_N
+447,1,cube,1,0,36.622,72.534,0.3564,33.333,0.0137,3.7108,3.6712,ok,,0.316,35.614,27.126,2,0.0126,2.092,-2.5921,2.2642,159.14,0.2769,0.558,28.955,4.812,0.4231,4.812,17.574,1.4519,0.1509,29.823,45.456
+457,1,print,1,0,32.729,43.691,0.2794,26.667,0.0104,18.498,3.63,ok,,1.377,31.594,35.924,2,5.3945,3.301,3.6551,12.995,158.99,0.1491,0.0501,34.763,6.063,0.1236,6.063,43.285,7.4379,0.9381,55.544,110.97

@@ -1,0 +1,245 @@
+{
+ "gripper": "OLGA Iris",
+ "status": "design in mechanical/iris as it was on 2027-01-02 13:56",
+ "bin": "shallow",
+ "runs": 40,
+ "seeds": "420 to 459",
+ "parts": 480,
+ "simulated_minutes": 60.1,
+ "parts_moved": {
+  "good": 83,
+  "of": 480,
+  "pct": 17.3,
+  "ci95": [
+   14.2,
+   20.9
+  ]
+ },
+ "parts_moved_ci95_whole_runs_resampled": [
+  13.1,
+  22.1
+ ],
+ "pick_attempts": {
+  "good": 83,
+  "of": 106,
+  "pct": 78.3,
+  "ci95": [
+   69.5,
+   85.1
+  ]
+ },
+ "first_attempts": {
+  "good": 76,
+  "of": 97,
+  "pct": 78.4,
+  "ci95": [
+   69.2,
+   85.4
+  ]
+ },
+ "bins_emptied": {
+  "good": 0,
+  "of": 40,
+  "pct": 0.0,
+  "ci95": [
+   0,
+   8.8
+  ]
+ },
+ "came_along": 3,
+ "left_in_the_bin": 394,
+ "outside": 0,
+ "arm_stops": 2,
+ "pushes": {
+  "total": 466,
+  "runs_with_pushes": 40,
+  "per_run": 11.6
+ },
+ "failed_picks": {
+  "wrong width": 13,
+  "blocked on the way down": 2,
+  "stuck on the way up": 2,
+  "arm stopped, hit something": 2,
+  "slipped out": 2,
+  "slipped out, fell outside": 1,
+  "slipped out, fell into the second bin": 1
+ },
+ "parts_not_moved": {
+  "no free grip": 373,
+  "arm stopped, hit something": 21,
+  "came along with another part": 3
+ },
+ "cycle_s": {
+  "median": 5.63,
+  "p10": 4.88,
+  "p90": 6.59,
+  "p95": 6.8,
+  "max": 7.6
+ },
+ "run_time_s": {
+  "median": 91.6,
+  "max": 122.8
+ },
+ "parts_per_minute": 1.4,
+ "seconds_per_run_by_state": {
+  "approach": 7.6,
+  "close": 1.0,
+  "carry": 5.5,
+  "release": 0.7,
+  "retry": 0.2,
+  "push": 40.8,
+  "other": 34.3
+ },
+ "slip_mm": {
+  "median": 0.2,
+  "p95": 1.39,
+  "max": 2.8
+ },
+ "place_error_mm": {
+  "median": 0.7,
+  "p95": 5.8
+ },
+ "turned_over_3_deg": 4,
+ "largest_turn_deg": 170,
+ "grip_safety": {
+  "lowest": 3.4,
+  "p5": 4.6,
+  "median": 57.8
+ },
+ "force_left_on_the_way_up": {
+  "picks_below_90_pct": 5,
+  "lowest_pct": 39
+ },
+ "peak_pad_N": 92.0,
+ "asked_pad_N": {
+  "metal": 50,
+  "plastic": 40,
+  "cardboard": 30
+ },
+ "runs_with_program_error": 0,
+ "top_joint_speed_deg_s": 88.8,
+ "joint_speed_cap_deg_s": 90.0,
+ "top_joint_acc_deg_s2": 300,
+ "joint_acc_limit_deg_s2": 300,
+ "top_stop_acc_deg_s2": 781,
+ "joints": {
+  "j1": {
+   "top_speed_deg_s": 88.7,
+   "top_torque_Nm": 22.2,
+   "torque_at_ready_pose_Nm": 0.0
+  },
+  "j2": {
+   "top_speed_deg_s": 79.7,
+   "top_torque_Nm": 35.0,
+   "torque_at_ready_pose_Nm": 8.6
+  },
+  "j3": {
+   "top_speed_deg_s": 88.8,
+   "top_torque_Nm": 30.8,
+   "torque_at_ready_pose_Nm": 17.4
+  },
+  "j4": {
+   "top_speed_deg_s": 88.7,
+   "top_torque_Nm": 22.5,
+   "torque_at_ready_pose_Nm": 3.6
+  },
+  "j5": {
+   "top_speed_deg_s": 56.0,
+   "top_torque_Nm": 16.8,
+   "torque_at_ready_pose_Nm": 0.0
+  },
+  "j6": {
+   "top_speed_deg_s": 88.7,
+   "top_torque_Nm": 11.0,
+   "torque_at_ready_pose_Nm": 0.0
+  }
+ },
+ "load_on_robot": {
+  "gripper_kg": 1.495,
+  "gripper_com_z_mm": 74.7,
+  "gripper_com_side_mm": 0.3,
+  "rated_kg": 3.0,
+  "rated_com_mm": [
+   80.0,
+   60.0
+  ],
+  "rated_bending_Nm": 2.35,
+  "rated_twist_Nm": 1.77,
+  "gripper_alone_level_Nm": 1.1,
+  "heaviest_total_kg": 2.26,
+  "heaviest_com_z_mm": 106.3,
+  "heaviest_com_side_mm": 0.7,
+  "heaviest_level_Nm": 2.36,
+  "part_mass_g_that_reaches_rated_bending_when_level": 764,
+  "peak_bending_Nm": {
+   "median": 1.56,
+   "p95": 4.64,
+   "max": 6.98,
+   "picks_over_rated": 21,
+   "longest_time_over_s": 1.24
+  },
+  "peak_twist_Nm": {
+   "median": 0.18,
+   "max": 1.31,
+   "picks_over_rated": 0
+  },
+  "peak_flange_force_N": {
+   "median": 19.0,
+   "p95": 32.1,
+   "max": 46.5
+  },
+  "rated_weight_N": 29.4
+ },
+ "tipping": {
+  "cell_mass_kg": 72.5,
+  "cell_com_mm": [
+   666,
+   336,
+   392
+  ],
+  "edges": {
+   "front": {
+    "holding_at_rest_Nm": 240.6,
+    "lowest_holding_Nm": 189.4,
+    "margin": 4.7
+   },
+   "right": {
+    "holding_at_rest_Nm": 242.0,
+    "lowest_holding_Nm": 169.8,
+    "margin": 3.4
+   },
+   "back": {
+    "holding_at_rest_Nm": 222.9,
+    "lowest_holding_Nm": 173.2,
+    "margin": 4.5
+   },
+   "left": {
+    "holding_at_rest_Nm": 457.5,
+    "lowest_holding_Nm": 412.0,
+    "margin": 10.0
+   }
+  },
+  "edges_in_runs_with_an_arm_stop": {
+   "front": {
+    "holding_at_rest_Nm": 240.0,
+    "lowest_holding_Nm": 166.4,
+    "margin": 3.3
+   },
+   "right": {
+    "holding_at_rest_Nm": 240.6,
+    "lowest_holding_Nm": 182.3,
+    "margin": 4.1
+   },
+   "back": {
+    "holding_at_rest_Nm": 223.6,
+    "lowest_holding_Nm": 195.9,
+    "margin": 8.1
+   },
+   "left": {
+    "holding_at_rest_Nm": 458.7,
+    "lowest_holding_Nm": 367.6,
+    "margin": 5.0
+   }
+  }
+ }
+}

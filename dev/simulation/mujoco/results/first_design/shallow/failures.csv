@@ -1,15 +1,26 @@
 seed,pick,part,what,cause
-365,8,roller,pick failed,wrong width
-373,1,tube,pick failed,wrong width
-387,3,slug,pick failed,slipped out
-362,,block,part not moved,no free grip
-362,,bar,part not moved,no free grip
-362,,rod,part not moved,no free grip
-378,,bar,part not moved,no free grip
-379,,print,part not moved,no free grip
-379,,bottle,part not moved,no free grip
-379,,carton,part not moved,no free grip
-383,,print,part not moved,no free grip
-391,,cube,part not moved,no free grip
-391,,roller,part not moved,no free grip
-398,,bar,double pick,came along with another part
+423,8,bottle,pick failed,dropped on the way
+427,5,print,pick failed,wrong width
+432,4,pin,pick failed,blocked on the way down
+445,2,slug,pick failed,stuck on the way up
+422,,cube,part not moved,no free grip
+422,,block,part not moved,no free grip
+424,,cube,part not moved,no free grip
+424,,block,part not moved,no free grip
+424,,bar,part not moved,no free grip
+424,,pin,part not moved,no free grip
+424,,roller,part not moved,no free grip
+424,,rod,part not moved,no free grip
+424,,tube,part not moved,no free grip
+424,,ring,part not moved,no free grip
+424,,bottle,part not moved,no free grip
+424,,carton,part not moved,no free grip
+427,,rod,part not moved,no free grip
+431,,rod,part not moved,no free grip
+445,,cube,part not moved,no free grip
+445,,roller,part not moved,no free grip
+449,,cube,part not moved,no free grip
+449,,ring,part not moved,no free grip
+450,,print,part not moved,no free grip
+450,,bottle,part not moved,no free grip
+455,,ring,part not moved,no free grip

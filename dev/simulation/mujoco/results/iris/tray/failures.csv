@@ -1,0 +1,181 @@
+seed,pick,part,what,cause
+421,3,led,pick failed,dropped on the way
+421,4,led,pick failed,dropped on the way
+421,8,clip,pick failed,wrong width
+422,2,led,pick failed,dropped on the way
+423,9,clip,pick failed,slipped out
+423,10,clip,pick failed,slipped out
+423,12,clip,pick failed,slipped out
+425,4,led,pick failed,dropped on the way
+425,10,clip,pick failed,wrong width
+425,11,clip,pick failed,wrong width
+426,6,clip,pick failed,wrong width
+426,8,clip,pick failed,wrong width
+426,9,clip,pick failed,slipped out
+429,10,clip,pick failed,wrong width
+430,6,clip,pick failed,wrong width
+432,9,clip,pick failed,wrong width
+432,10,clip,pick failed,wrong width
+433,8,clip,pick failed,slipped out
+434,4,led,pick failed,dropped on the way
+434,8,clip,pick failed,wrong width
+434,9,clip,pick failed,wrong width
+434,10,clip,pick failed,wrong width
+435,4,led,pick failed,dropped on the way
+435,9,clip,pick failed,slipped out
+438,11,clip,pick failed,slipped out
+439,8,clip,pick failed,wrong width
+439,9,clip,pick failed,wrong width
+439,10,clip,pick failed,wrong width
+440,4,led,pick failed,dropped on the way
+441,3,led,pick failed,dropped on the way
+443,9,clip,pick failed,wrong width
+444,6,clip,pick failed,slipped out
+445,7,clip,pick failed,"slipped out, fell into the second bin"
+446,3,led,pick failed,dropped on the way
+446,4,led,pick failed,dropped on the way
+446,10,clip,pick failed,wrong width
+448,5,clip,pick failed,slipped out
+449,6,clip,pick failed,wrong width
+449,8,clip,pick failed,wrong width
+450,4,led,pick failed,dropped on the way
+450,8,clip,pick failed,wrong width
+450,11,clip,pick failed,wrong width
+452,4,led,pick failed,dropped on the way
+454,9,clip,pick failed,wrong width
+454,10,clip,pick failed,wrong width
+455,5,clip,pick failed,wrong width
+455,6,clip,pick failed,slipped out
+455,10,clip,pick failed,wrong width
+456,7,clip,pick failed,wrong width
+456,9,clip,pick failed,wrong width
+456,10,clip,pick failed,wrong width
+457,5,clip,pick failed,slipped out
+458,8,clip,pick failed,slipped out
+458,9,clip,pick failed,slipped out
+458,11,clip,pick failed,slipped out
+459,9,clip,pick failed,slipped out
+420,,nut,part not moved,no free grip
+420,,dowel,part not moved,no free grip
+420,,led,part not moved,no free grip
+421,,spacer,part not moved,no free grip
+421,,chip,part not moved,no free grip
+421,,magnet,part not moved,no free grip
+422,,dowel,part not moved,no free grip
+422,,chip,part not moved,no free grip
+422,,clip,part not moved,no free grip
+422,,plate,part not moved,no free grip
+423,,led,part not moved,no free grip
+423,,clip,part not moved,no free grip
+423,,plate,part not moved,no free grip
+424,,pin3,part not moved,no free grip
+424,,dowel,part not moved,no free grip
+424,,plate,part not moved,no free grip
+425,,key,part not moved,no free grip
+425,,chip,part not moved,no free grip
+426,,chip,part not moved,no free grip
+426,,led,part not moved,no free grip
+426,,clip,part not moved,no free grip
+426,,plate,part not moved,no free grip
+427,,clip,part not moved,no free grip
+427,,magnet,part not moved,no free grip
+427,,plate,part not moved,no free grip
+428,,spacer,part not moved,no free grip
+428,,chip,part not moved,no free grip
+428,,clip,part not moved,no free grip
+429,,pin3,part not moved,no free grip
+429,,chip,part not moved,no free grip
+430,,pin3,part not moved,no free grip
+430,,clip,part not moved,no free grip
+430,,magnet,part not moved,no free grip
+430,,plate,part not moved,no free grip
+431,,nut,part not moved,no free grip
+431,,pin3,part not moved,no free grip
+431,,chip,part not moved,no free grip
+431,,clip,part not moved,no free grip
+432,,nut,part not moved,no free grip
+432,,key,part not moved,no free grip
+432,,plate,part not moved,no free grip
+433,,led,part not moved,no free grip
+433,,clip,part not moved,no free grip
+433,,plate,part not moved,no free grip
+434,,spacer,part not moved,no free grip
+434,,key,part not moved,no free grip
+434,,chip,part not moved,no free grip
+434,,clip,part not moved,no free grip
+434,,magnet,part not moved,no free grip
+435,,magnet,part not moved,no free grip
+435,,plate,part not moved,no free grip
+436,,dowel,part not moved,no free grip
+436,,chip,part not moved,no free grip
+436,,clip,part not moved,no free grip
+436,,plate,part not moved,no free grip
+437,,chip,part not moved,no free grip
+438,,clip,part not moved,no free grip
+438,,plate,part not moved,no free grip
+439,,chip,part not moved,no free grip
+439,,clip,part not moved,no free grip
+440,,nut,part not moved,no free grip
+440,,spacer,part not moved,no free grip
+440,,chip,part not moved,no free grip
+440,,cube8,part not moved,no free grip
+440,,plate,part not moved,no free grip
+441,,dowel,part not moved,no free grip
+441,,cube8,part not moved,no free grip
+441,,clip,part not moved,no free grip
+442,,chip,part not moved,no free grip
+443,,dowel,part not moved,no free grip
+443,,clip,part not moved,no free grip
+443,,plate,part not moved,no free grip
+444,,nut,part not moved,no free grip
+444,,pin3,part not moved,no free grip
+444,,chip,part not moved,no free grip
+444,,clip,part not moved,no free grip
+445,,dowel,part not moved,no free grip
+445,,spacer,part not moved,no free grip
+445,,cube8,part not moved,no free grip
+445,,clip,double pick,came along with another part
+446,,chip,part not moved,no free grip
+446,,clip,part not moved,no free grip
+446,,plate,part not moved,no free grip
+447,,key,part not moved,no free grip
+447,,chip,part not moved,no free grip
+448,,pin3,part not moved,no free grip
+448,,key,part not moved,no free grip
+448,,chip,part not moved,no free grip
+448,,cube8,part not moved,no free grip
+448,,clip,part not moved,no free grip
+448,,plate,part not moved,no free grip
+449,,nut,part not moved,no free grip
+449,,chip,part not moved,no free grip
+449,,plate,part not moved,no free grip
+450,,nut,part not moved,no free grip
+450,,spacer,part not moved,no free grip
+451,,chip,part not moved,no free grip
+451,,clip,part not moved,no free grip
+451,,plate,part not moved,no free grip
+452,,key,part not moved,no free grip
+452,,led,part not moved,no free grip
+452,,clip,part not moved,no free grip
+452,,plate,part not moved,no free grip
+453,,chip,part not moved,no free grip
+454,,clip,part not moved,no free grip
+454,,plate,part not moved,no free grip
+455,,pin3,part not moved,no free grip
+455,,spacer,part not moved,no free grip
+455,,chip,part not moved,no free grip
+455,,led,part not moved,no free grip
+455,,clip,part not moved,no free grip
+456,,nut,part not moved,no free grip
+456,,chip,part not moved,no free grip
+456,,clip,part not moved,no free grip
+456,,plate,part not moved,no free grip
+457,,key,part not moved,no free grip
+457,,plate,part not moved,no free grip
+458,,nut,part not moved,no free grip
+458,,chip,part not moved,no free grip
+458,,led,part not moved,no free grip
+458,,clip,part not moved,no free grip
+459,,key,part not moved,no free grip
+459,,chip,part not moved,no free grip
+459,,clip,part not moved,no free grip

@@ -1,0 +1,41 @@
+seed,parts,moved,own_grip,left,outside,attempts,good,pushes,replans,climbs,time_s,top_joint_speed_deg_s,top_joint_acc_deg_s2,top_stop_acc_deg_s2,stop,left_parts,came_along,wall_s,steps
+420,12,9,9,3,0,9,9,1,0,0,61.6,88.8,299,0,no free grip,nut dowel led,,14.1,62400
+421,12,9,9,3,0,12,9,12,1,0,156.52,88.8,299,669,no free grip,spacer chip magnet,,28.9,157318
+422,12,8,8,4,0,9,8,9,1,0,113.56,88.8,299,693,no free grip,dowel chip clip plate,,23.2,114363
+423,12,9,9,3,0,12,9,4,0,0,96.85,88.8,298,677,no free grip,led clip plate,,21.2,97648
+424,12,9,9,3,0,9,9,8,0,0,102.4,88.8,299,0,no free grip,pin3 dowel plate,,19.4,103198
+425,12,10,10,2,0,13,10,1,0,0,84.55,88.7,298,0,no free grip,key chip,,16.7,85350
+426,12,8,8,4,0,11,8,9,0,0,119.33,88.7,300,347,no free grip,chip led clip plate,,21.4,120133
+427,12,9,9,3,0,9,9,3,0,0,73.17,88.8,298,0,no free grip,clip magnet plate,,14.8,73967
+428,12,9,9,3,0,9,9,4,0,0,82.03,88.7,298,0,no free grip,spacer chip clip,,15.4,82829
+429,12,10,10,2,0,11,10,6,0,0,103.27,88.8,299,0,no free grip,pin3 chip,,18.9,104065
+430,12,8,8,4,0,9,8,7,0,0,94.59,88.7,299,0,no free grip,pin3 clip magnet plate,,19.7,95390
+431,12,8,8,4,0,8,8,4,0,0,73.6,88.8,299,0,no free grip,nut pin3 chip clip,,14.7,74400
+432,12,9,9,3,0,11,9,4,0,0,88.34,88.7,299,0,no free grip,nut key plate,,16.8,89135
+433,12,9,9,3,0,10,9,12,1,0,141.67,88.8,299,654,no free grip,led clip plate,,23.8,142469
+434,12,7,7,5,0,11,7,7,1,0,109.0,88.8,299,665,no free grip,spacer key chip clip magnet,,19.0,109795
+435,12,10,10,2,0,12,10,1,0,0,79.31,88.7,298,410,no free grip,magnet plate,,15.5,80111
+436,12,8,8,4,0,8,8,12,0,0,125.96,88.8,299,0,no free grip,dowel chip clip plate,,21.1,126759
+437,12,11,11,1,0,11,11,0,0,0,68.04,88.8,298,0,no free grip,chip,,13.2,68836
+438,12,10,10,2,0,11,10,9,0,0,122.45,88.7,299,339,no free grip,clip plate,,22.0,123251
+439,12,10,10,2,0,13,10,0,0,0,71.24,88.7,299,0,no free grip,chip clip,,13.8,72045
+440,12,7,7,5,0,8,7,12,0,0,132.37,88.7,299,0,no free grip,nut spacer chip cube8 plate,,23.6,133173
+441,12,9,9,3,0,10,9,2,1,0,75.44,88.7,299,556,no free grip,dowel cube8 clip,,15.4,76237
+442,12,11,11,1,0,11,11,9,0,0,126.4,88.7,299,0,no free grip,chip,,22.7,127196
+443,12,9,9,3,0,10,9,4,0,0,80.51,88.8,299,0,no free grip,dowel clip plate,,15.8,81305
+444,12,8,8,4,0,9,8,11,0,0,121.2,88.8,299,304,no free grip,nut pin3 chip clip,,22.3,121996
+445,12,9,8,3,0,9,8,4,0,0,78.12,88.7,299,472,no free grip,dowel spacer cube8,clip,16.4,78917
+446,12,9,9,3,0,12,9,3,0,0,90.05,88.8,299,0,no free grip,chip clip plate,,17.8,90850
+447,12,10,10,2,0,10,10,6,0,0,100.67,88.8,299,0,no free grip,key chip,,18.4,101469
+448,12,6,6,6,0,7,6,12,0,0,116.73,88.8,300,543,no free grip,pin3 key chip cube8 clip plate,,23.7,117533
+449,12,9,9,3,0,11,9,3,0,0,79.3,88.8,299,0,no free grip,nut chip plate,,16.6,80104
+450,12,10,10,2,0,13,10,1,0,0,81.31,88.7,299,0,no free grip,nut spacer,,17.8,82106
+451,12,9,9,3,0,9,9,6,0,0,91.48,88.8,299,0,no free grip,chip clip plate,,18.6,92283
+452,12,8,8,4,0,9,8,8,0,0,106.46,88.8,298,0,no free grip,key led clip plate,,20.5,107262
+453,12,11,11,1,0,11,11,5,0,0,99.59,88.8,299,0,no free grip,chip,,19.1,100392
+454,12,10,10,2,0,12,10,2,0,0,81.73,88.8,299,0,no free grip,clip plate,,16.6,82533
+455,12,7,7,5,0,10,7,7,0,0,95.94,88.7,299,333,no free grip,pin3 spacer chip led clip,,21.6,96735
+456,12,8,8,4,0,11,8,6,0,0,98.98,88.7,299,0,no free grip,nut chip clip plate,,20.5,99775
+457,12,10,10,2,0,11,10,5,0,1,98.07,88.8,299,572,no free grip,key plate,,22.0,98866
+458,12,8,8,4,0,11,8,1,0,0,68.73,88.7,299,609,no free grip,nut chip led clip,,16.8,69528
+459,12,9,9,3,0,10,9,3,0,0,75.83,88.7,298,793,no free grip,key chip clip,,14.3,76630
