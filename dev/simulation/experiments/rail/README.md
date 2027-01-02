@@ -102,19 +102,19 @@ The first millimeters help most. With the 62 mm finger a body of 76 mm gives 1.0
 | 1 mm more rubber on the open stop? | The hit in the slow zone drops from 158 to 136 N. At full speed from 681 to 523 N, still far too much. There is no room for it: the wall behind the rubber is only 2.4 mm at its thinnest place. So the slow zone stays necessary |
 | 1 mm more rubber on the closed stop? | Little: 280 to 268 N, with 2.4 N m. There the push of motor and springs counts more than the speed. And there is no room for it: the rubber already fills the gap to the thicker wall |
 
-**The closed stop.** Only a hand without fingers hits it hard. With fingers the pads meet 0.8 mm earlier. The wall behind it is thicker now and stays inside our limits up to about 235 N ([final strength run](../../fea/olga/results/rail.md)). The rubber in front of it is thinner, 2.0 mm. A jaw that arrives with 30 rpm hits it like this:
+**The closed stop.** Only a hand without fingers hits it hard. With fingers the pads meet 0.8 mm earlier. The wall behind it is thicker now and stays inside our limits up to about 225 N ([final strength run](../../fea/olga/results/rail.md)). The rubber in front of it is thinner, 2.0 mm. A jaw that arrives with 30 rpm hits it like this:
 
-| Torque from the first moment on | Hit | Inside our limit of 235 N? |
+| Torque from the first moment on | Hit | Inside our limit of 225 N? |
 |---|---:|---|
 | 0, only the springs push | 116 N | yes |
 | 1.0 N m | 176 N | yes |
 | 1.5 N m | 211 N | yes |
-| 1.8 N m | 233 N | just |
-| 2.4 N m, the most that `near_the_stops` in motion.json allows | 280 N | no, 1.2 times the limit |
+| 1.8 N m | 233 N | no, just over |
+| 2.4 N m, the most that `near_the_stops` in motion.json allows | 280 N | no, 1.3 times the limit |
 
 **What our firmware does there.** It does not raise its force at this stop. When it touches something below 1 mm of opening, it takes that as "closed on nothing" and lets go. Then only the springs push. We let the real controller code close a simulated hand without fingers, 48 times, with softer and stiffer rubber and teeth. The hit was 24 to 116 N, then 16 N stayed. It made no difference if 20 or 100 N of grip were asked for. An earlier version of this page said that the force rises to 104 N there. That was wrong.
 
-If you write your own firmware: 1.8 N m at most near the closed stop until the hand stands still, better 1.5.
+If you write your own firmware: 1.5 N m at most near the closed stop until the hand stands still.
 
 ### The rack screw
 

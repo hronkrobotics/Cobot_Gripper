@@ -1,0 +1,3 @@
+mesh,grip_along,grip_across,grip_at,grip_along_edge,grip_across_edge,grip_at_edge,grip_mm,grip_mm_cross,side_along,side_across,side_at,side_along_edge,side_across_edge,side_at_edge,side_mm,side_mm_cross,unknowns,seconds
+1.25,9.3996,4.9556,Arm 14.8 35.0 121.7,15.247,5.8268,Arm 13.8 38.0 121.7,0.47677,0.063126,7.6458,4.6147,Arm 12.8 36.2 121.7,15.299,7.2828,Arm 13.8 38.0 121.7,0.37541,0.063397,174134,35.2
+0.85,9.4442,4.8551,Arm 15.2 34.7 121.7,14.141,5.9022,Arm 13.6 37.4 104.7,0.48371,0.064144,7.8045,4.6282,Arm 12.3 36.3 121.7,13.367,9.5484,Arm 13.8 38.0 121.7,0.38065,0.064491,239954,22.8
