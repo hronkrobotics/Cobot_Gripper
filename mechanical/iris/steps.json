@@ -1,0 +1,169 @@
+{
+ "steps": [
+  {
+   "step": 1,
+   "title": "Inserts and metal strips",
+   "minutes": 30,
+   "text": "Practice on a test piece first.\nLay the body upside down on a cold metal plate. Melt three M4 inserts into the three screw holes of the seam. They end below the cone at the bottom of each hole.\nTurn the body over. Melt four M3 inserts into the underside of its top plate, through the foot with a long tip. They end flush or up to 0.1 mm below.\nGlue the four metal strips into the foot, threads to the inside. Wait 24 hours.",
+   "wait": "then 24 h for the glue",
+   "wait_h": 24,
+   "torque": "none",
+   "check": "An M4 and an M3 screw turn in by hand in every insert",
+   "tools": [
+    "soldering iron with a tip for inserts, one of them long",
+    "epoxy",
+    "M3 and M4 screw to try"
+   ],
+   "warn": "The iron and a fresh insert burn your skin.",
+   "open": 3
+  },
+  {
+   "step": 2,
+   "title": "Motor unit",
+   "minutes": 45,
+   "text": "Part a, gear on the hub:\nTry the lower boss of the hub in the round recess of the motor disc. It drops in with 0.04 to 0.08 mm of play.\nPut three M2.5 x 8 into the hub, heads toward the gear. They stay there.\nGlue the gear on the stem with Loctite 638. A tooth gap stands over each screw: keep a 1.5 mm key through each gap until the glue holds. Wait 24 hours.\nPart b, plate and hub on the motor:\nSet the motor in the PC tool of its maker as for OLGA Rail, and set its speed limit to 60 rpm. Then switch off and unplug it.\nScrew the Motor Plate to the motor with three M2.5 x 8, countersinks up, a small drop of Loctite 243 on each.\nScrew the hub to the turning disc through the tooth gaps, half a turn on each screw in turns.",
+   "wait": "with one wait of 24 h for the glue",
+   "wait_h": 24,
+   "torque": "M2.5 in the motor ring: 0.25 N m, not more. M2.5 in the disc: 0.45 N m",
+   "check": "The teeth swing 0.10 mm at most over a full turn",
+   "tools": [
+    "three 1.5 mm hex keys, straight",
+    "Loctite 638 and 243",
+    "setup adapter of the motor (RUBIK LINK)",
+    "24 V bench supply with a current limit"
+   ],
+   "warn": "Never take longer screws than M2.5 x 8 for the motor: they would stand on the bottom of the holes and hold nothing.",
+   "open": 3
+  },
+  {
+   "step": 3,
+   "title": "Springs and sectors",
+   "minutes": 40,
+   "text": "Do this three times, one pivot after the other.\nPut a steel core into the hexagon of a sector and fix it from the narrow end with an M6 x 12.\nLay a wave washer on the ledge in the pocket of the body, then the small bearing 6802. It drops in.\nOil a spring and stand it on the bearing. Its lower leg goes into the slot beside the pocket.\nLower the sector through spring and bearing. Turn it until the upper leg of the spring lies in the groove under the sector.\nPut an arm on the sector for a moment, it is a good lever. Turn it about a quarter turn counter-clockwise, seen from above, until the small hole in the sector stands over the hole in the body. That takes about 8 N at the end of the arm.\nPush a 3 mm pin from below through the top plate into that hole. Now the sector stays where it is. Take the arm off.",
+   "torque": "M6: 1.0 N m",
+   "check": "All three sectors stand on their pins, with the teeth toward the middle",
+   "tools": [
+    "4 mm hex key",
+    "three pins of 3 mm, 40 mm or longer, for example drill shanks",
+    "light oil",
+    "safety glasses"
+   ],
+   "warn": "Glasses on. A wound spring turns the arm back fast when it slips. Keep your other hand away from the teeth.",
+   "open": 3
+  },
+  {
+   "step": 4,
+   "title": "Crown",
+   "minutes": 20,
+   "text": "Push the three rubber stops into their slots in the crown.\nPress the three big bearings 6805 into the crown from below until they lie on the lip all round. Press on the outer ring only.\nSet the crown on the body. Three round noses find their holes, it fits in one way only: OLGA is on the front left, IRIS on the front right.\nPut in three M4 x 35 from above and tighten them in turns.\nHold the sectors and pull the three pins out, one after the other. Each sector moves back 2 mm and rests on its stop.",
+   "torque": "M4: 0.8 N m, in turns",
+   "check": "The line between crown and body is closed all round. Each sector turns by hand against its spring and comes back",
+   "tools": [
+    "2.5 mm hex key",
+    "vise or clamp with a wooden block"
+   ],
+   "warn": "These three screws carry the twist of all three arms. Tighten them again after one day.",
+   "open": 3
+  },
+  {
+   "step": 5,
+   "title": "Motor unit into the body",
+   "minutes": 10,
+   "text": "Plug the motor lead in, outside the body.\nPush the motor unit up through the foot, its plug to the front left. Only this way it passes the ledges.\nTurn the motor a little to and fro until its gear slides between the three sectors. The tips of their teeth are slanted there.\nPut in four M3 x 6 from below.",
+   "torque": "M3 in plastic inserts: 0.3 N m",
+   "check": "Turn one sector by hand: the other two and the motor turn with it, without a tight place",
+   "tools": [
+    "2.5 mm hex key, long"
+   ],
+   "warn": "Keep fingers off the teeth.",
+   "open": 3
+  },
+  {
+   "step": 6,
+   "title": "Fingers",
+   "minutes": 10,
+   "text": "On the floor of each socket the printer has closed the screw hole with one thin layer. Push it out with a screw.\nPut a steel core into the socket of each arm until it stands on the floor. Fix it from below with an M6 x 12.\nWet the soft sleeve inside with a little alcohol and push it over the core until it lies on the arm.",
+   "torque": "M6: 1.0 N m",
+   "check": "The core does not move in its socket",
+   "tools": [
+    "4 mm hex key",
+    "alcohol"
+   ],
+   "open": 3
+  },
+  {
+   "step": 7,
+   "title": "Arms on",
+   "minutes": 10,
+   "text": "Put the first arm on its sector. The ribs under it fit in one way only. Fix it with one M6 x 12 from above.\nPull it a little outward, the other two sectors follow. Hold it there and put the other two arms on.\nLet the hand close slowly.",
+   "torque": "M6: 1.0 N m",
+   "check": "The three fingertips meet in the middle. Pull one arm: all three open alike",
+   "tools": [
+    "4 mm hex key"
+   ],
+   "warn": "The springs close the hand. No fingers between the three fingers.",
+   "open": 80
+  },
+  {
+   "step": 8,
+   "title": "Robot plate on the robot",
+   "minutes": 10,
+   "text": "The same plate as for OLGA Link and OLGA Rail, it can stay on the robot.\nPress the 6 mm pin into the robot plate until 5.0 to 5.5 mm stand out on the side of the robot, and push the printed ring into the recess of the flange.\nFix the plate with four M6 x 10 low head screws.",
+   "torque": "M6: 5 N m, crosswise",
+   "check": "The plate lies flat on the flange",
+   "tools": [
+    "4 mm hex key"
+   ],
+   "warn": "The robot stands still, its stop button is pressed and its tool power is off.",
+   "open": 3
+  },
+  {
+   "step": 9,
+   "title": "Cable and board",
+   "minutes": 60,
+   "text": "Exactly as in OLGA Rail: the same board, the same leads, the same robot cable. Follow the steps \"Make the two leads\" and \"Cable and board\" there.\nThe cable comes in through the rear wall and is tied to the saddle above it.\nPlug both leads into the board, push the board up onto its four posts and put in four M2 x 6.",
+   "torque": "M2 in plastic: snug, no more",
+   "check": "The meter reads 3 to 6 kohm between pin 5 (gray) and pin 8 (red) of the round plug, and the cable does not move",
+   "tools": [
+    "soldering iron",
+    "meter",
+    "long pliers"
+   ],
+   "links": {
+    "Follow the steps": "../rail/BUILD.md"
+   },
+   "warn": "In the robot cable RED IS GROUND and gray is +24 V. The wrong way round may destroy the board.",
+   "open": 3
+  },
+  {
+   "step": 10,
+   "title": "USB flap",
+   "minutes": 2,
+   "text": "Push the pin of the soft flap into the small round hole beside the USB window, until it snaps in. Press the flap flush.",
+   "check": "It sits flush all round",
+   "tools": [],
+   "open": 3
+  },
+  {
+   "step": 11,
+   "title": "Gripper onto the robot plate",
+   "minutes": 5,
+   "text": "Put the foot over the plate, cable to the rear. It must sit flat without force.\nPut in the four M4 x 10 through the metal strips.\nAfter one day and after one week, tighten again: the three M4 of the crown, the three M6 on the arms and the side screws.",
+   "torque": "M4: 1.0 N m, crosswise, by hand key only",
+   "check": "The foot lies on the plate all round",
+   "tools": [
+    "2.5 mm hex key",
+    "Loctite 222"
+   ],
+   "warn": "The hand is closed, the stop button is pressed and the tool power is off.",
+   "open": 3
+  }
+ ],
+ "explode": {
+  "Crown": [
+   0,
+   0,
+   70
+  ]
+ }
+}

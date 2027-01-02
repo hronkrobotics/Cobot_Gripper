@@ -77,5 +77,7 @@ The easier way: open a plate from `print/plates/`, the settings are inside.
 ## Good to know
 - Print the fit coupon first: `../print_coupon/README.md`.
 - The tool starts the slicer without a window and with an empty settings folder. Your own slicer settings are not touched.
+- Flash Studio can crash while it draws the small preview picture of a plate (seen with the version of 23 December 2026). So the tool only takes times and grams from it and writes the plate files itself. They have no preview picture, everything else is the same.
+- `film=True` in the table of a hand closes a screw hole above a pocket with one thin layer, so that the ceiling of the pocket gets flat. Push the layer out after printing.
 - Filament prices are in the filament files (CAD per kg, December 2026). The table shows US$ at 1.4339 CAD.
 - On a computer without the A1 slicer, TPU and PEBA are planned for an Adventurer 5M too.

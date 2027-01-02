@@ -1,8 +1,10 @@
 """Outlines for part scripts, in millimetres. Pure Python, shared by the Fusion and the local back end.
 
 A closed loop is a list of segments: ('L', (u, v)) straight to the point, ('A', (um, vm), (u, v)) arc through a
-mid point, ('S', [(u, v), ...]) smooth curve through points. The first entry is ('M', (u, v)). ('C', (u, v), r) is a circle.
+mid point, ('S', [(u, v), ...]) smooth curve through points. The first entry is ('M', (u, v)). ('C', (u, v), r) is a circle,
+('P', [(u, v), ...]) is one smooth closed curve through points (the first point is not repeated).
 Planes: 'xz' (normal +Y), 'xy' (normal +Z), 'yz' (normal +X), ('tilt', deg) = 'xy' turned about X. (u, v) are the two world axes in that order.
+('wall', deg) = upright plane through the Z axis point 0 that looks to the side `deg` (0 = +X, 90 = +Y): u runs to the right seen from outside, v = +Z.
 """
 import math
 
@@ -57,6 +59,11 @@ def circle(u, v, r):
     return ('C', (u, v), r)
 
 
+def smooth(pts):
+    """one smooth closed curve through points, give them close together where the curve is tight"""
+    return ('P', [(q[0], q[1]) for q in pts])
+
+
 def slot(u0, v0, u1, v1, w):
     """round-ended slot between two centres"""
     (dx, dy), d = _unit((u0, v0), (u1, v1))
@@ -82,7 +89,7 @@ def move(loop, du=0, dv=0, rot=0, mir=False):
         x, y = (-q[0] if mir else q[0]), q[1]
         return (x * c - y * s + du, x * s + y * c + dv)
     if isinstance(loop, tuple):
-        return ('C', f(loop[1]), loop[2])
+        return ('P', [f(q) for q in loop[1]]) if loop[0] == 'P' else ('C', f(loop[1]), loop[2])
     out = []
     for g in loop:
         if g[0] == 'S':
@@ -178,6 +185,8 @@ def arc_points(a, m, b, n=24):
 def points(loop, n=24):
     """polyline of a loop, for size checks and for the 2D clearance check"""
     if isinstance(loop, tuple):
+        if loop[0] == 'P':
+            return list(loop[1])
         (u, v), r = loop[1], loop[2]
         return [(u + r * math.cos(2 * math.pi * k / 72), v + r * math.sin(2 * math.pi * k / 72)) for k in range(72)]
     out, cur = [], loop[0][1]
@@ -198,9 +207,11 @@ def _bbox(loop):
 
 
 def axes(axis):
-    """unit vectors (u, v, normal) of a work plane: 'xy', 'xz', 'yz' or ('tilt', deg) = 'xy' turned about the X axis"""
+    """unit vectors (u, v, normal) of a work plane: 'xy', 'xz', 'yz', ('tilt', deg) = 'xy' turned about the X axis or ('wall', deg) = upright, looks to the side deg"""
     if isinstance(axis, tuple):
         c, s_ = math.cos(math.radians(axis[1])), math.sin(math.radians(axis[1]))
+        if axis[0] == 'wall':
+            return (-s_, c, 0), (0, 0, 1), (c, s_, 0)
         return (1, 0, 0), (0, c, s_), (0, -s_, c)
     return {'xz': ((1, 0, 0), (0, 0, 1), (0, 1, 0)), 'xy': ((1, 0, 0), (0, 1, 0), (0, 0, 1)), 'yz': ((0, 1, 0), (0, 0, 1), (1, 0, 0))}[axis]
 
@@ -223,14 +234,22 @@ def _glyphs():
     yb = 0.69 - math.sqrt(0.31 ** 2 - 0.05 ** 2)
     rr = [('M', (0, 0)), ('L', (t, 0)), ('L', (t, 0.38)), ('L', (0.45, 0)), ('L', (0.68, 0)), ('L', (0.42, yb)), ('A', (0.68, 0.69), (0.37, 1)), ('L', (0, 1)), ('L', (0, 0))]
     rh = [('M', (t, 0.56)), ('L', (0.37, 0.56)), ('A', (0.50, 0.69), (0.37, 0.82)), ('L', (t, 0.82)), ('L', (t, 0.56))]
-    return {'O': (w, ring, [rect(t, t, w - t, 1 - t, r - t - 1e-4)]), 'L': (0.58, rounded([(0, 0), (0.58, 0), (0.58, t), (t, t), (t, 1), (0, 1)]), []), 'G': (w, g, []),
+    R, k, sw = (1 + t) / 4, (1 - 3 * t) / 4, 0.68                                               # S: two bowls, outer and inner radius
+    a_, b_, ys = R, sw - R, yt - 1 + R                                                          # middle of the left and right bowls, end of the upper bowl above its middle
+    on = lambda u, v, r_, deg: (u + r_ * math.cos(math.radians(deg)), v + r_ * math.sin(math.radians(deg)))
+    eo, ei = math.degrees(math.asin(ys / R)), math.degrees(math.asin(ys / k))
+    ss = [('M', on(b_, 1 - R, R, eo)), ('A', on(b_, 1 - R, R, (eo + 90) / 2), (b_, 1)), ('L', (a_, 1)), ('A', (0, 1 - R), (a_, 1 - 2 * R)), ('L', (b_, 1 - 2 * R)),
+          ('A', (b_ + k, R), (b_, t)), ('L', (a_, t)), ('A', on(a_, R, k, 225 + ei / 2), on(a_, R, k, 180 + ei)), ('L', on(a_, R, R, 180 + eo)),
+          ('A', on(a_, R, R, 225 + eo / 2), (a_, 0)), ('L', (b_, 0)), ('A', (sw, R), (b_, 2 * R)), ('L', (a_, 2 * R)), ('A', (a_ - k, 1 - R), (a_, 1 - t)), ('L', (b_, 1 - t)),
+          ('A', on(b_, 1 - R, k, (ei + 90) / 2), on(b_, 1 - R, k, ei)), ('L', on(b_, 1 - R, R, eo))]
+    return {'S': (sw, ss, []), 'O': (w, ring, [rect(t, t, w - t, 1 - t, r - t - 1e-4)]), 'L': (0.58, rounded([(0, 0), (0.58, 0), (0.58, t), (t, t), (t, 1), (0, 1)]), []), 'G': (w, g, []),
             'A': (aw, a, [ah]), 'R': (0.68, rr, [rh]), 'I': (t, rect(0, 0, t, 1), []),
             'N': (0.76, rounded([(0, 0), (t, 0), (t, 0.64), (0.54, 0), (0.76, 0), (0.76, 1), (0.76 - t, 1), (0.76 - t, 0.36), (0.22, 1), (0, 1)]), []),
             'K': (0.74, rounded([(0, 0), (t, 0), (t, 0.30), (0.30, 0.45), (0.50, 0), (0.74, 0), (0.43, 0.60), (0.72, 1), (0.47, 1), (t, 0.60), (t, 1), (0, 1)]), []), ' ': (0.35, None, [])}
 
 
 def letters(word, size, u=0.0, v=0.0, gap=0.16, mir=False):
-    """outlines of a word in capitals, centred at (u, v), `size` = height: (outlines, holes). Letters: O L G A R I N K and space. mir = mirrored (see Part.word)"""
+    """outlines of a word in capitals, centred at (u, v), `size` = height: (outlines, holes). Letters: O L G A R I N K S and space. mir = mirrored (see Part.word)"""
     gl = _glyphs()
     total = sum(gl[c][0] for c in word) + gap * (len(word) - 1)
     x, out, holes = -total / 2, [], []

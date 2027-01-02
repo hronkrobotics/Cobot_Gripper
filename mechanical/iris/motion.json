@@ -1,0 +1,163 @@
+{
+ "gripper": "iris",
+ "name": "OLGA Iris",
+ "source": "mechanical/iris/calc.py",
+ "fingers": 3,
+ "opening": [2.6, 150.0],
+ "opening_note": "diameter of a round part between the three fingers; at the smallest one the fingers touch each other",
+ "opening_soft": -0.4,
+ "curve": [
+  [-4.524, -0.4, 38.407, 6.76, 0.0],
+  [0.71, 3.105, 38.33, 6.97, 0.0],
+  [5.943, 6.602, 38.238, 7.18, 0.0],
+  [11.176, 10.089, 38.132, 7.39, 0.0],
+  [16.409, 13.567, 38.011, 7.61, 0.0],
+  [21.643, 17.033, 37.876, 7.84, 0.0],
+  [26.876, 20.486, 37.726, 8.07, 0.0],
+  [32.109, 23.924, 37.561, 8.3, 0.0],
+  [37.343, 27.347, 37.382, 8.54, 0.0],
+  [42.576, 30.752, 37.189, 8.79, 0.0],
+  [47.809, 34.14, 36.982, 9.04, 0.0],
+  [53.042, 37.508, 36.76, 9.29, 0.0],
+  [58.276, 40.855, 36.525, 9.56, 0.0],
+  [63.509, 44.179, 36.275, 9.83, 0.0],
+  [68.742, 47.481, 36.012, 10.11, 0.0],
+  [73.976, 50.758, 35.734, 10.4, 0.0],
+  [79.209, 54.008, 35.443, 10.69, 0.0],
+  [84.442, 57.232, 35.139, 11.0, 0.0],
+  [89.676, 60.427, 34.821, 11.31, 0.0],
+  [94.909, 63.592, 34.489, 11.64, 0.0],
+  [100.142, 66.727, 34.145, 11.97, 0.0],
+  [105.375, 69.829, 33.787, 12.32, 0.0],
+  [110.609, 72.899, 33.416, 12.68, 0.0],
+  [115.842, 75.933, 33.033, 13.05, 0.0],
+  [121.075, 78.933, 32.637, 13.44, 0.0],
+  [126.309, 81.895, 32.228, 13.84, 0.0],
+  [131.542, 84.819, 31.807, 14.26, 0.0],
+  [136.775, 87.705, 31.374, 14.69, 0.0],
+  [142.009, 90.55, 30.929, 15.15, 0.0],
+  [147.242, 93.355, 30.472, 15.62, 0.0],
+  [152.475, 96.117, 30.004, 16.11, 0.0],
+  [157.708, 98.835, 29.523, 16.63, 0.0],
+  [162.942, 101.51, 29.032, 17.16, 0.0],
+  [168.175, 104.138, 28.529, 17.73, 0.0],
+  [173.408, 106.721, 28.016, 18.32, 0.0],
+  [178.642, 109.256, 27.492, 18.94, 0.0],
+  [183.875, 111.743, 26.957, 19.59, 0.0],
+  [189.108, 114.18, 26.412, 20.28, 0.0],
+  [194.341, 116.567, 25.857, 21.0, 0.0],
+  [199.575, 118.903, 25.291, 21.77, 0.0],
+  [204.808, 121.187, 24.717, 22.57, 0.0],
+  [210.041, 123.418, 24.132, 23.43, 0.0],
+  [215.275, 125.595, 23.539, 24.34, 0.0],
+  [220.508, 127.718, 22.936, 25.3, 0.0],
+  [225.741, 129.785, 22.325, 26.33, 0.0],
+  [230.975, 131.796, 21.705, 27.43, 0.0],
+  [236.208, 133.75, 21.077, 28.6, 0.0],
+  [241.441, 135.646, 20.441, 29.85, 0.0],
+  [246.674, 137.483, 19.797, 31.2, 0.0],
+  [251.908, 139.262, 19.145, 32.65, 0.0],
+  [257.141, 140.98, 18.486, 34.22, 0.0],
+  [262.374, 142.639, 17.82, 35.92, 0.0],
+  [267.608, 144.236, 17.147, 37.76, 0.0],
+  [272.841, 145.771, 16.468, 39.77, 0.0],
+  [278.074, 147.244, 15.782, 41.97, 0.0],
+  [283.308, 148.654, 15.09, 44.39, 0.0],
+  [288.541, 150.0, 14.392, 47.06, 0.0]
+ ],
+ "curve_columns": [
+  "motor_deg",
+  "opening_mm",
+  "opening_mm_per_rad",
+  "spring_N",
+  "tip_drop_mm"
+ ],
+ "park": null,
+ "stops": {
+  "closed_deg": -5.83,
+  "open_deg": 292.04
+ },
+ "opens_with_positive_motor": true,
+ "opens_note": "seen from the fingertips the pinion turns clockwise when the hand opens, as in OLGA Rail; check the sign of the motor once with the arms off",
+ "loss": {
+  "efficiency": 0.95,
+  "drag_Nm": 0.119
+ },
+ "torque_limit": [
+  [4.0, 2.4],
+  [20.0, 2.4],
+  [40.0, 2.35],
+  [60.0, 2.3],
+  [80.0, 2.25],
+  [100.0, 2.2],
+  [120.0, 2.1],
+  [135.0, 1.65],
+  [150.0, 0.75]
+ ],
+ "torque_limit_why": "one finger alone may get the whole motor and all three springs: printed teeth and arm stay below 30 MPa, three quarters of the yield point of PET-CF",
+ "torque_limit_one_printed_finger": [
+  [4.0, 1.15],
+  [20.0, 1.1],
+  [40.0, 1.05],
+  [60.0, 1.0],
+  [80.0, 0.95],
+  [100.0, 0.9],
+  [120.0, 0.8],
+  [135.0, 0.45],
+  [150.0, 0.3]
+ ],
+ "torque_limit_one_printed_finger_why": "until all three fingers touch: then a finger that is blocked alone stays inside our own limit of 16 MPa. Wide open the springs alone reach it",
+ "grip": {
+  "max_N": 80.0,
+  "long_N": [
+   [4.0, 24.8],
+   [20.0, 26.1],
+   [40.0, 28.1],
+   [60.0, 30.8],
+   [80.0, 34.6],
+   [100.0, 40.1],
+   [120.0, 49.4],
+   [135.0, 62.5],
+   [150.0, 80.0]
+  ],
+  "long_why": "force of each finger for hours, the smaller one of two: what the motor holds with 1.10 N m (heat, simple calculated model) and 80 N for the printed arm (10 MPa held)"
+ },
+ "wait_opening_mm": 150.0,
+ "wait_opening_why": "widest opening the motor may hold against the springs for ever, friction not counted",
+ "heat": {
+  "for_ever_Nm": 1.1,
+  "short": [
+   [2.43, 95.0]
+  ],
+  "short_after_Nm": 1.0,
+  "why": "plastic at the motor 60 C at 25 C room, simple calculated model"
+ },
+ "near_the_stops": {
+  "mm": 6,
+  "rpm": 30,
+  "Nm": 1.2,
+  "homing_rpm": 10,
+  "why": "calculated: at full speed and full torque the stops would put 68 MPa on the printed teeth, they can break. With the speed limit in the motor it is 32 MPa, with this rule 13"
+ },
+ "speed_limit": {
+  "motor_rpm": 60,
+  "why": "set in the motor itself, so that a wrong command cannot break the printed teeth at the stops"
+ },
+ "play_mm": 0.42,
+ "play_note": "one fingertip, typical, both ways added, when the springs do not press. With the springs pressing it is 0.05 mm",
+ "stiffness_N_mm": [
+  [4.0, 137.0],
+  [80.0, 147.0],
+  [150.0, 169.0]
+ ],
+ "stiffness_note": "one fingertip against a motor that holds, calculated for 50 N",
+ "moving_mass_g": {
+  "each_finger_side": 151
+ },
+ "motor_inertia_note": "AK45-10 rotor 157.33 g cm2 (CubeMars data sheet) x 10 x 10",
+ "output_inertia_kgm2": 0.001656,
+ "tip_height_closed": 170.1,
+ "measured": false,
+ "mass_g": 1489.0,
+ "centre_of_mass": [-0.2, -0.2, 74.6]
+}

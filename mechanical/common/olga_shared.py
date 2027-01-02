@@ -197,12 +197,17 @@ def _flap_dir(board_y):
     return -1 if board_y + USB_V > 0.01 else 1
 
 
-def flap_outline(board_y=0.0, d=0.0):
-    """outline (y, z) of the step in the wall, moved in by d"""
+def flap_box(board_y=0.0, d=0.0):
+    """y0, z0, y1, z1 of the step in the wall, moved in by d"""
     y, z, g, e = board_y + USB_V, usb_z(), _flap_dir(board_y), FLAP['edge'] - d
     a, b = y - g * (USB_WIN[0] / 2 + e), y + g * (FLAP['anchor'] + 3.4 - d)
     h = USB_WIN[1] / 2 + e
-    return rect(min(a, b), z - h, max(a, b), z + h, 3.4 - d)
+    return min(a, b), z - h, max(a, b), z + h
+
+
+def flap_outline(board_y=0.0, d=0.0):
+    """outline (y, z) of the step in the wall, moved in by d"""
+    return rect(*flap_box(board_y, d), 3.4 - d)
 
 
 def usb_window(p, board_y=0.0, pad=True):

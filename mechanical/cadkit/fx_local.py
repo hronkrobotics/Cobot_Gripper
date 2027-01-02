@@ -4,10 +4,11 @@ tested and checked without Fusion, by many people at once. Same names, same argu
     import cadkit_local            # puts this module in place of "fx"
     import parts_link; parts_link.driver_link()   ->  REG['Driver Link'] is a build123d solid
 
-Operations of a Part: ext, cut, turn, rcut, spin, hole, rod, word, text, bridges, tool, combine, mirror, edges, rim, fillet, chamfer, done.
+Operations of a Part: ext, cut, loft, turn, rcut, spin, hole, rod, word, text, bridges, tool, combine, mirror, edges, rim, fillet, chamfer, done.
 """
 import math
 from build123d import (Compound, Edge, Face, FontStyle, Plane, ShapeList, Solid, Vector, Wire)
+from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeRevol
 from OCP.gp import gp_Ax1, gp_Dir, gp_Pnt
 from shapes2d import *                       # noqa: F401,F403
@@ -44,6 +45,8 @@ class Part:
     def _wire(self, axis, lp, off=0.0):
         au, av, an = axes(axis)
         w = lambda q: Vector(*[q[0] * au[i] + q[1] * av[i] + off * an[i] for i in range(3)])
+        if isinstance(lp, tuple) and lp[0] == 'P':
+            return Wire([Edge.make_spline([w(q) for q in lp[1]], periodic=True)])
         if isinstance(lp, tuple):
             return Wire([Edge.make_circle(lp[2], Plane(origin=w(lp[1]), x_dir=Vector(*au), z_dir=Vector(*an)))])
         ed, cur, first = [], lp[0][1], lp[0][1]
@@ -98,7 +101,7 @@ class Part:
 
     @staticmethod
     def _loops(loops):
-        many = isinstance(loops, list) and loops and (isinstance(loops[0], list) or (isinstance(loops[0], tuple) and loops[0][0] == 'C'))
+        many = isinstance(loops, list) and loops and (isinstance(loops[0], list) or (isinstance(loops[0], tuple) and loops[0][0] in ('C', 'P')))
         return list(loops) if many else [loops]
 
     # ---- features
@@ -113,6 +116,20 @@ class Part:
 
     def cut(self, axis, loops, a, b, holes=(), name=None):
         return self.ext(axis, loops, a, b, CUT, holes, name)
+
+    def loft(self, sections, op=JOIN, name=None):
+        """smooth solid through closed curves at several heights: [(z, smooth([...])), ...], from the lowest to the highest, every curve with the same number of points"""
+        self.n += 1
+        nm = name or f'{self.name} {self.n}'
+        b = BRepOffsetAPI_ThruSections(True, False, 1e-4)
+        b.CheckCompatibility(False)
+        for z, lp in sections:
+            b.AddWire(self._wire('xy', lp, z).wrapped)
+        b.Build()
+        s = Solid(b.Shape())
+        if s.volume < 0:
+            s = Solid(s.wrapped.Reversed())
+        return self._apply([s], op, nm)
 
     def turn(self, loop, op=JOIN, at=(0.0, 0.0), axis='z', name=None):
         """turn a half outline [(radius, height), ...] a full turn about an axis parallel to Z (at = x, y) or to Y (axis='y', at = x, z)"""
@@ -171,7 +188,12 @@ class Part:
         return self.spin(rounded([(0, 0), (r, 0), (r if r2 is None else r2, length), (0, length)]), at, along, op, name or 'Rod')      # noqa: F405
 
     def word(self, text, at, face, size=12.0, depth=0.6, name=None):
-        """cut a word (letters O L G A R I N K) into the flat face that looks to `face` ('+y', '-x', ...); at = centre of the word on that face. Reads right from outside"""
+        """cut a word (letters O L G A R I N K S) into the flat face that looks to `face` ('+y', '-x', ... or ('wall', deg) = an upright face that looks to the side deg);
+        at = centre of the word on that face. Reads right from outside"""
+        if isinstance(face, tuple):
+            u, v, off = [sum(a * b for a, b in zip(at, q)) for q in axes(face)]
+            lo, ho = letters(text, size, u, v)                                                     # noqa: F405
+            return self.ext(face, lo, off + 0.05, off - depth, CUT, ho, name or text)
         ax, mir, k = {'+y': ('xz', True, 1), '-y': ('xz', False, 1), '+x': ('yz', False, 0), '-x': ('yz', True, 0), '+z': ('xy', False, 2), '-z': ('xy', True, 2)}[face]
         au, av, _ = axes(ax)
         u, v = [sum(a * b for a, b in zip(at, q)) for q in (au, av)]

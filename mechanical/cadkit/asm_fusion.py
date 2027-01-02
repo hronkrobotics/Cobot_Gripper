@@ -5,9 +5,10 @@ Extra entries in table.py for Fusion:
     JOINTS   [('slide'|'turn', name, moving group, fixed group, (x, y, z) at the first opening, 'x'|'y'|'z', (low, high) or None), ...]
     LINKS    [(name, joint 1, joint 2, 'value 1', 'value 2', reversed), ...]
     DRIVE    (joint name, function opening -> joint value in mm or degrees)
+    STOPS    optional: names of turning joints that get end stops at their limits (slides always get them)
 Use from Fusion:
     import sys; sys.path.insert(0, r'...\\mechanical\\cadkit')
-    import asm_fusion as f; f.open_table('rail'); f.parts('Spine Plate', ...); f.build(); f.joints(); f.moving(); f.pose(70)
+    import asm_fusion as f; f.open_table('rail'); f.parts('Spine Plate', ...); f.bought(); f.build(); f.lock_parts(); f.joints(); f.moving(); f.pose(70)
 moving() makes the hand move as a whole when somebody drags it: springs of many small pieces, the cam, end stops. Its numbers come from springs.py.
 """
 import importlib
@@ -421,7 +422,12 @@ def joints():
     ax = {'x': JD.XAxisJointDirection, 'y': JD.YAxisJointDirection, 'z': JD.ZAxisJointDirection}
     sk = root.sketches.add(root.xYConstructionPlane)
     sk.name = 'Joint points'
-    out = {}
+    out, ends = {}, {}
+    if getattr(T, 'STOPS', ()):                                # the whole travel in the table
+        from joints import Mechanism
+        ends = {q.name: q.limits for q in Mechanism(groups=T.groups, openings=T.OPENINGS, strict=False).joints if q.name in T.STOPS}
+        if len(ends) != len(T.STOPS):
+            raise RuntimeError('no such joint for an end stop: ' + str(T.STOPS))
     for kind, name, a, b, pt, axis, lim in T.JOINTS:
         if a in ST or b in ST:                                 # the springs stand still, see springs.py
             continue
@@ -444,6 +450,10 @@ def joints():
             q = j.jointMotion.slideLimits
             q.isMinimumValueEnabled = q.isMaximumValueEnabled = True
             q.minimumValue, q.maximumValue = lim[0] / 10, lim[1] / 10
+        if name in ends:
+            q = j.jointMotion.rotationLimits
+            q.minimumValue, q.maximumValue = math.radians(ends[name][0] - .05), math.radians(ends[name][1] + .05)
+            q.isMinimumValueEnabled = q.isMaximumValueEnabled = True
         out[name] = j
     sk.isVisible = False
     V = adsk.core.ValueInput.createByString
@@ -550,6 +560,9 @@ def moving(part=None, only=None):
     from frames import I
     d, root, D = fx.design(), fx.design().rootComponent, SP.data(GRIP)
     V, JD = adsk.core.ValueInput.createByString, adsk.fusion.JointDirections
+    if D is None:                                  # OLGA Iris: its springs turn, nothing gets longer
+        print('no spring that gets longer, joints() already moves the hand')
+        return
     if part in (None, 'springs'):
         bought()
         for s in D['springs']:

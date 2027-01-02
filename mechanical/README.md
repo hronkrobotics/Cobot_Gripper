@@ -12,6 +12,8 @@ Everything you can touch: print files, drawings of the metal parts and the build
 | open the hand in my own CAD program | [CAD files](link/cad) | [CAD files](rail/cad) |
 | know why it looks like this | [design](link/DESIGN.md) | [design](rail/DESIGN.md) |
 
+**In work:** [OLGA Iris](iris/DESIGN.md), a gripper with three fingers for round parts. CAD, print files and drawings are there, the build guide is not.
+
 For both hands: [test print for hole sizes](print_coupon/README.md) · [camera, other fingers, adapter for a bigger UR robot](options/README.md) · [how exact each size must be](tolerances/README.md)
 
 ## What is in the folders

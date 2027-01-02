@@ -11,6 +11,7 @@ of a printed part in PARTS are used when they are there. Directions are 'x', '-y
     nozzle=0.6   default 0.4                                      support=True  print with supports
     walls=4, fill=0.4   less than solid (fill is also used by asm.py for the mass)
     brim=0       width of the brim in mm, else the tool decides
+    film=True    the slicer closes a hole in the ceiling of a pocket with one thin layer (push it through after printing), so the ceiling gets flat
 Optional in table.py itself: TOGETHER = [('Part A', 'Part B')] puts these onto one plate (two equal parts turned by 90 degrees to each other),
 ONE_PRINTER = ('Part A', 'Part B') gives their plates to the same printer, so that they shrink the same way.
 Without up= the tool looks for words like "y = -13.5 on the bed" or "printed on its front face" (front = +Y) in the part script, then it tries all six sides and takes the best one.
@@ -618,7 +619,49 @@ def own_settings(it):
         q.update(brim_type='outer_only', brim_width=str(it['brim']), brim_object_gap='0.1')
     if it['support']:
         q.update(enable_support='1', support_type='normal(auto)', support_style='snug', support_threshold_angle='40')
+    if it.get('film'):
+        q['counterbore_hole_bridging'] = 'sacrificiallayer'            # only Flash Studio (OrcaSlicer) knows it
     return q
+
+
+def write_project(path, names, things, settings):
+    """3MF project in the layout of Flash Studio (OrcaSlicer), with all settings and the own settings of every part, without a preview picture.
+    The slicer could write it itself, but its version of 2026-12-23 crashes while it draws that picture"""
+    from xml.sax.saxutils import quoteattr as q
+    core = 'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p"'
+    top, head = '<?xml version="1.0" encoding="UTF-8"?>\n', f'<model unit="millimeter" xml:lang="en-US" {core}>\n'
+    rel = 'http://schemas.openxmlformats.org/package/2006/relationships'
+    model = 'http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel'
+    meta = lambda k, v, d=4: f'{" " * d}<metadata key="{k}" value={q(str(v))}/>\n'
+    res, items, rels, conf, files = '', '', '', '', {}
+    for i, (f, (_, v, t, own)) in enumerate(zip(names, things), 1):
+        a, b, file = 2 * i - 1, 2 * i, f'3D/Objects/{f}_{i}.model'
+        lo, hi = v.min(0), v.max(0)
+        c = (lo + hi) / 2
+        files[file] = ''.join([top, head, ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n <resources>\n', f'  <object id="{a}" type="model">\n   <mesh>\n    <vertices>\n',
+                               *('     <vertex x="%.9g" y="%.9g" z="%.9g"/>\n' % tuple(w) for w in v - c), '    </vertices>\n    <triangles>\n',
+                               *('     <triangle v1="%d" v2="%d" v3="%d"/>\n' % tuple(w) for w in t), '    </triangles>\n   </mesh>\n  </object>\n </resources>\n <build/>\n</model>\n'])
+        x, y, z = ('%.9g' % w for w in c)
+        res += f'  <object id="{b}" type="model">\n   <components>\n    <component p:path={q("/" + file)} objectid="{a}" transform="1 0 0 0 1 0 0 0 1 {x} {y} {z}"/>\n   </components>\n  </object>\n'
+        items += f'  <item objectid="{b}" transform="1 0 0 0 1 0 0 0 1 0 0 0" printable="1" auto_drop="1"/>\n'
+        rels += f' <Relationship Target={q("/" + file)} Id="rel-{i}" Type="{model}"/>\n'
+        conf += (f'  <object id="{b}">\n' + meta('name', f[:-4]) + meta('extruder', 1) + ''.join(meta(k, w) for k, w in own.items()) + f'    <part id="{a}" subtype="normal_part">\n' + meta('name', f, 6)
+                 + meta('matrix', f'1 0 0 {x} 0 1 0 {y} 0 0 1 {z} 0 0 0 1', 6) + meta('source_file', f, 6) + meta('source_object_id', 0, 6) + meta('source_volume_id', 0, 6)
+                 + meta('source_offset_x', x, 6) + meta('source_offset_y', y, 6) + meta('source_offset_z', z, 6) + '    </part>\n  </object>\n')
+    conf += '  <plate>\n' + meta('plater_id', 1) + meta('plater_name', '') + meta('locked', 'false') + meta('filament_map_mode', 'Auto For Flush') + meta('gcode_file', '') + '  </plate>\n  <assemble>\n  </assemble>\n'
+    files |= {
+        '[Content_Types].xml': top + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n'
+                               ' <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n <Default Extension="png" ContentType="image/png"/>\n'
+                               ' <Default Extension="gcode" ContentType="text/x.gcode"/>\n</Types>\n',
+        '_rels/.rels': top + f'<Relationships xmlns="{rel}">\n <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="{model}"/>\n</Relationships>\n',
+        '3D/_rels/3dmodel.model.rels': top + f'<Relationships xmlns="{rel}">\n{rels}</Relationships>\n',
+        '3D/3dmodel.model': top + head + ' <metadata name="Application">BambuStudio-02.06.00.51</metadata>\n <metadata name="OrcaSlicer">2.4.2</metadata>\n <metadata name="BambuStudio:3mfVersion">1</metadata>\n'
+                            + f' <resources>\n{res} </resources>\n <build>\n{items} </build>\n</model>\n',
+        'Metadata/project_settings.config': json.dumps(settings, indent=4),
+        'Metadata/model_settings.config': top + f'<config>\n{conf}</config>\n'}
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as o:
+        for n in sorted(files, key=lambda n: n != '[Content_Types].xml'):
+            o.writestr(n, files[n])
 
 
 def slicer(things, mat, nozzle, keep=None):
@@ -672,19 +715,27 @@ def slicer(things, mat, nozzle, keep=None):
                 q = [q for q in log.read().splitlines() if '[error]' in q.lower() and not re.search('opengl|glfw|glad', q.lower())]
             return p.returncode, q
         os.mkdir(tmp + '/data')
-        rc, err = run('a.3mf', '--load-settings', 'machine.json;process.json', '--load-filaments', 'filament.json', '--export-3mf', 'a.3mf', *names)
-        if not os.path.exists(tmp + '/a.3mf'):
-            raise RuntimeError(f'slicer could not build the plate (code {rc}): ' + ' | '.join(err[-3:]))
-        with zipfile.ZipFile(tmp + '/a.3mf') as z, zipfile.ZipFile(tmp + '/b.3mf', 'w', zipfile.ZIP_DEFLATED) as o:
-            for n in z.namelist():
-                b = z.read(n)
-                if n.endswith('model_settings.config'):
-                    s = b.decode('utf-8')
-                    for f, (_, _, _, own) in zip(names, things):
-                        k = f'<metadata key="name" value="{f}"/>'
-                        s = s.replace(k, k.replace('.stl', '') + ''.join(f'\n    <metadata key="{a}" value="{c}"/>' for a, c in own.items()), 1)
-                    b = s.encode('utf-8')
-                o.writestr(n, b)
+        load = ('--load-settings', 'machine.json;process.json', '--load-filaments', 'filament.json')
+        if printer == 'AD5M':
+            rc, err = run('all.json', *load, '--export-settings', 'all.json', names[0])
+            if not os.path.exists(tmp + '/all.json'):
+                raise RuntimeError(f'slicer could not read the settings (code {rc}): ' + ' | '.join(err[-3:]))
+            with open(tmp + '/all.json', encoding='utf-8') as f:
+                write_project(tmp + '/b.3mf', names, things, json.load(f))
+        else:
+            rc, err = run('a.3mf', *load, '--export-3mf', 'a.3mf', *names)
+            if not os.path.exists(tmp + '/a.3mf'):
+                raise RuntimeError(f'slicer could not build the plate (code {rc}): ' + ' | '.join(err[-3:]))
+            with zipfile.ZipFile(tmp + '/a.3mf') as z, zipfile.ZipFile(tmp + '/b.3mf', 'w', zipfile.ZIP_DEFLATED) as o:
+                for n in z.namelist():
+                    b = z.read(n)
+                    if n.endswith('model_settings.config'):
+                        s = b.decode('utf-8')
+                        for f, (_, _, _, own) in zip(names, things):
+                            k = f'<metadata key="name" value="{f}"/>'
+                            s = s.replace(k, k.replace('.stl', '') + ''.join(f'\n    <metadata key="{a}" value="{c}"/>' for a, c in own.items()), 1)
+                        b = s.encode('utf-8')
+                    o.writestr(n, b)
         rc, err = run('*.gcode', '--slice', '0', 'b.3mf')
         g = glob.glob(tmp + '/*.gcode')
         if not g:
@@ -833,9 +884,12 @@ def main(argv):
             if r['load_angle'] > 30:
                 r['problems'].append(('load', f"main load runs {r['load_angle']:.0f} degrees out of the layers, only half the strength there"))
         r['problems'].sort(key=lambda q: -(WEIGHT.get(q[0], 20) or 1))
+        if d.get('film') and mat in STIFF:
+            r['problems'] = [q for q in r['problems'] if q[0] != 'hole']
+            notes.append('one thin layer closes the hole above the pocket, push it through after printing')
         kinds = {k for k, _ in r['problems']}
         need = bool(kinds & {'air', 'ledge', 'slope', 'bridge'})       # supports help
-        it = dict(part=n, text=text, mat=mat, nozzle=noz, up=name_of(up), how=how, count=count[n], fill=fill, walls=walls, brim=d['brim'] if d.get('brim') is not None else r.get('brim', 5), support=bool(d.get('support', need)), shadow=B.shadow(), angles=r['angles'] or [0],
+        it = dict(part=n, text=text, mat=mat, film=bool(d.get('film')) and mat in STIFF, nozzle=noz, up=name_of(up), how=how, count=count[n], fill=fill, walls=walls, brim=d['brim'] if d.get('brim') is not None else r.get('brim', 5), support=bool(d.get('support', need)), shadow=B.shadow(), angles=r['angles'] or [0],
                   B=B, r=r, cad_grams=A.grams(n))
         room = math.floor((PLATE - 1.6 - (max(B.size[:2]) if it['angles'][0] == 0 else BED)) / 2)
         if it['brim'] > room:

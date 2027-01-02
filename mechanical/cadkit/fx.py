@@ -91,6 +91,17 @@ class Part:
     def plane(self, axis):
         c = self.comp
         if isinstance(axis, tuple):
+            if axis not in self.tilted and axis[0] == 'wall':
+                for deg in (axis[1] - 90, 90 - axis[1]):                           # the upright base plane 'xz' turned about Z, Fusion decides which way is plus
+                    i = c.constructionPlanes.createInput()
+                    i.setByAngle(c.zConstructionAxis, adsk.core.ValueInput.createByString('%.6f deg' % deg), c.xZConstructionPlane)
+                    pl = c.constructionPlanes.add(i)
+                    pl.isLightBulbOn = False
+                    n, want = pl.geometry.normal, axes(axis)[2]
+                    if abs(n.x * want[0] + n.y * want[1] + n.z * want[2]) > 0.99999:
+                        break
+                    pl.deleteMe()
+                self.tilted[axis] = pl
             if axis not in self.tilted:
                 i = c.constructionPlanes.createInput()
                 i.setByAngle(c.xConstructionAxis, adsk.core.ValueInput.createByString('%.6f deg' % axis[1]), c.xYConstructionPlane)
@@ -128,6 +139,12 @@ class Part:
     def _draw(sk, lp, w):
         """one closed outline into a sketch, w = outline point -> sketch point"""
         cv = sk.sketchCurves
+        if isinstance(lp, tuple) and lp[0] == 'P':
+            pts = adsk.core.ObjectCollection.create()
+            for q in lp[1]:
+                pts.add(w(q))
+            cv.sketchFittedSplines.add(pts).isClosed = True
+            return
         if isinstance(lp, tuple):
             cv.sketchCircles.addByCenterRadius(w(lp[1]), lp[2] / 10)
             return
@@ -188,7 +205,7 @@ class Part:
         """extrude loops (minus holes) from a to b (mm, world position along the plane normal)"""
         op = WORDS.get(op, op)
         loops = list(loops) if isinstance(loops, list) and loops and isinstance(loops[0], list) or (
-            isinstance(loops, list) and loops and isinstance(loops[0], tuple) and loops[0][0] == 'C') else [loops]
+            isinstance(loops, list) and loops and isinstance(loops[0], tuple) and loops[0][0] in ('C', 'P')) else [loops]
         holes = list(holes)
         self.n += 1
         nm = name or f'{self.name} {self.n}'
@@ -213,6 +230,27 @@ class Part:
                              adsk.fusion.ExtentDirections.PositiveExtentDirection)
         self._own(inp, op)
         f = ex.add(inp)
+        f.name = nm
+        self._mark()
+        return f
+
+    def loft(self, sections, op=JOIN, name=None):
+        """smooth solid through closed curves at several heights: [(z, smooth([...])), ...], from the lowest to the highest, every curve with the same number of points"""
+        op = WORDS.get(op, op)
+        self.n += 1
+        nm = name or f'{self.name} {self.n}'
+        inp = self.comp.features.loftFeatures.createInput(op if self.bodies() else NEW)
+        for k, (z, lp) in enumerate(sections, 1):
+            sk = self.comp.sketches.add(self._offset('xy', z))
+            sk.name = f'{nm}, section {k}'
+            self._draw(sk, lp, lambda q: sk.modelToSketchSpace(P3(q[0] / 10, q[1] / 10, z / 10)))
+            sk.isVisible = False
+            if sk.profiles.count != 1:
+                raise RuntimeError(f'{nm}: {sk.profiles.count} profiles in section {k}')
+            inp.loftSections.add(sk.profiles.item(0))
+        inp.isSolid = True
+        self._own(inp, op)
+        f = self.comp.features.loftFeatures.add(inp)
         f.name = nm
         self._mark()
         return f
@@ -340,7 +378,12 @@ class Part:
         return self.spin(rounded([(0, 0), (r, 0), (r if r2 is None else r2, length), (0, length)]), at, along, op, name or 'Rod')      # noqa: F405
 
     def word(self, text, at, face, size=12.0, depth=0.6, name=None):
-        """cut a word (letters O L G A R I N K) into the flat face that looks to `face` ('+y', '-x', ...); at = centre of the word on that face. Reads right from outside"""
+        """cut a word (letters O L G A R I N K S) into the flat face that looks to `face` ('+y', '-x', ... or ('wall', deg) = an upright face that looks to the side deg);
+        at = centre of the word on that face. Reads right from outside"""
+        if isinstance(face, tuple):
+            u, v, off = [sum(a * b for a, b in zip(at, q)) for q in axes(face)]
+            lo, ho = letters(text, size, u, v)                                     # noqa: F405
+            return self.ext(face, lo, off + 0.05, off - depth, CUT, ho, name or text)
         ax, mir, k = {'+y': ('xz', True, 1), '-y': ('xz', False, 1), '+x': ('yz', False, 0), '-x': ('yz', True, 0), '+z': ('xy', False, 2), '-z': ('xy', True, 2)}[face]
         au, av, _ = axes(ax)
         u, v = [sum(a * b for a, b in zip(at, q)) for q in (au, av)]
