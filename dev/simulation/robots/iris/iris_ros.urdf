@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!-- Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
+     OLGA Iris. Metres, kilograms, rad. All joints are 0 at opening 3 mm. Leading joint: arm1_joint
+     Every other joint follows with mimic. -->
+<robot name="iris_gripper">
+  <link name="flange"/>
+  <joint name="flange_fixed" type="fixed"><parent link="flange"/><child link="grip_base"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="grip_base">
+    <inertial><origin xyz="-0.000393063601 -0.000265087672 0.0557235354"/><mass value="0.913286944"/><inertia ixx="0.00161217323" iyy="0.00163080946" izz="0.00154622277" ixy="-1.28996942e-05" ixz="-5.55589989e-06" iyz="-1.86257809e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_0d_59_33"><color rgba="0.05 0.35 0.2 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_1a_1a_1c"><color rgba="0.1 0.1 0.11 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_1f_1f_21"><color rgba="0.12 0.12 0.13 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_21_24_29"><color rgba="0.13 0.14 0.16 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_6.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_30"><color rgba="0.17 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_7.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_57_5e"><color rgba="0.33 0.34 0.37 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_8.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_73_75_7a"><color rgba="0.45 0.46 0.48 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_9.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_99_9c_a1"><color rgba="0.6 0.61 0.63 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_10.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_9e_a3_ab"><color rgba="0.62 0.64 0.67 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_11.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_ad_b0_b5"><color rgba="0.68 0.69 0.71 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_12.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_bf_40_1a"><color rgba="0.75 0.25 0.1 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_13.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_c7_cc_d1"><color rgba="0.78 0.8 0.82 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_14.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_cc_a6_4c"><color rgba="0.8 0.65 0.3 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_grip_base_15.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_f0_80_29"><color rgba="0.94 0.5 0.16 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_grip_base_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_grip_base_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_grip_base_2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_grip_base_3.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="pinion">
+    <inertial><origin xyz="-2.17380476e-08 5.25612434e-09 0.0838911612"/><mass value="0.0636685858"/><inertia ixx="5.77210568e-06" iyy="5.77199778e-06" izz="6.94520053e-06" ixy="-8.57945254e-11" ixz="3.80378845e-12" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_pinion_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_pinion_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_33_33_36"><color rgba="0.2 0.2 0.21 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_pinion_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_c7_cc_d1"><color rgba="0.78 0.8 0.82 1"/></material></visual>
+  </link>
+  <link name="arm1">
+    <inertial><origin xyz="0.0166877722 -0.000650941964 0.106939148"/><mass value="0.172699065"/><inertia ixx="0.000131249292" iyy="0.000197441942" izz="9.23888695e-05" ixy="-6.01200879e-06" ixz="-6.81115127e-05" iyz="-7.48900632e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_57_5c"><color rgba="0.33 0.34 0.36 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_73_75_7a"><color rgba="0.45 0.46 0.48 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_b8_ba_bf"><color rgba="0.72 0.73 0.75 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_ed_6b_14"><color rgba="0.93 0.42 0.08 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_arm1_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_arm1_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="pad_1"><origin xyz="0.044999999 0 0.1459" rpy="0 0 0"/><geometry><cylinder radius="0.0085" length="0.0484"/></geometry></collision>
+  </link>
+  <link name="arm2">
+    <inertial><origin xyz="0.0166877722 -0.000650941964 0.106939148"/><mass value="0.172699065"/><inertia ixx="0.000131249292" iyy="0.000197441942" izz="9.23888695e-05" ixy="-6.01200879e-06" ixz="-6.81115127e-05" iyz="-7.48900632e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_57_5c"><color rgba="0.33 0.34 0.36 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_73_75_7a"><color rgba="0.45 0.46 0.48 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_b8_ba_bf"><color rgba="0.72 0.73 0.75 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_ed_6b_14"><color rgba="0.93 0.42 0.08 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_arm1_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_arm1_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="pad_2"><origin xyz="0.044999999 0 0.1459" rpy="0 0 0"/><geometry><cylinder radius="0.0085" length="0.0484"/></geometry></collision>
+  </link>
+  <link name="arm3">
+    <inertial><origin xyz="0.0166877722 -0.000650941964 0.106939148"/><mass value="0.172699065"/><inertia ixx="0.000131249292" iyy="0.000197441942" izz="9.23888695e-05" ixy="-6.01200879e-06" ixz="-6.81115127e-05" iyz="-7.48900632e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_0.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_29_2b_30"><color rgba="0.16 0.17 0.19 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_1.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_2b_2b_2e"><color rgba="0.17 0.17 0.18 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_2.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_54_57_5c"><color rgba="0.33 0.34 0.36 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_3.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_73_75_7a"><color rgba="0.45 0.46 0.48 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_4.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_b8_ba_bf"><color rgba="0.72 0.73 0.75 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/v_arm1_5.stl" scale="0.001 0.001 0.001"/></geometry><material name="c_ed_6b_14"><color rgba="0.93 0.42 0.08 1"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_arm1_0.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cobot_gripper_robots/iris/meshes/c_arm1_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="pad_3"><origin xyz="0.044999999 0 0.1459" rpy="0 0 0"/><geometry><cylinder radius="0.0085" length="0.0484"/></geometry></collision>
+  </link>
+  <joint name="pinion_joint" type="revolute">
+    <parent link="grip_base"/><child link="pinion"/><origin xyz="0 0 0" rpy="0 0 -0.00965362062"/>
+    <axis xyz="0 0 1"/><limit lower="-5.02633348" upper="0" effort="2.43" velocity="15.71"/>
+    <mimic joint="arm1_joint" multiplier="-2.33333333" offset="0"/>
+  </joint>
+  <joint name="arm1_joint" type="revolute">
+    <parent link="grip_base"/><child link="arm1"/><origin xyz="0 0.045 0" rpy="0 0 -1.3481143"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="2.15414292" effort="5.67" velocity="6.732"/>
+  </joint>
+  <joint name="arm2_joint" type="revolute">
+    <parent link="grip_base"/><child link="arm2"/><origin xyz="-0.0389711432 -0.0225 0" rpy="0 0 0.746280804"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="2.15414292" effort="5.67" velocity="6.732"/>
+    <mimic joint="arm1_joint" multiplier="1" offset="0"/>
+  </joint>
+  <joint name="arm3_joint" type="revolute">
+    <parent link="grip_base"/><child link="arm3"/><origin xyz="0.0389711432 -0.0225 0" rpy="0 0 2.84067591"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="2.15414292" effort="5.67" velocity="6.732"/>
+    <mimic joint="arm1_joint" multiplier="1" offset="0"/>
+  </joint>
+  <link name="tcp"/>
+  <joint name="tcp_fixed" type="fixed"><parent link="grip_base"/><child link="tcp"/><origin xyz="0 0 0.1701" rpy="0 0 0"/></joint>
+</robot>

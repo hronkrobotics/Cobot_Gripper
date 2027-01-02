@@ -1,0 +1,146 @@
+<mujoco model="iris">
+  <!-- Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.
+       OLGA Iris. Metres, kilograms, rad. Origin at the middle of the robot flange, +Z to the fingertips, the fingers stand round Z. All joints are 0 at opening 3 mm.
+       The actuator holds an angle; its forcerange is the torque limit and so the grip force, see gripper_sim.py and the README one folder up. -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep=".001" integrator="implicitfast" cone="elliptic" impratio="50" iterations="50" tolerance="1e-9"/>
+  <visual><global offwidth="1600" offheight="1200"/></visual>
+  <default>
+    <default class="pin"><joint type="hinge" armature="2e-6" damping=".0002" frictionloss=".001"/></default>
+    <default class="slide"><joint type="slide" armature=".1" damping=".5" frictionloss="1.5"/></default>
+    <default class="tie"><equality solref=".002 1" solimp=".9999 .9999 .001"/></default>
+    <default class="gvis"><geom contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="gcol"><geom contype="4" conaffinity="3" group="3" mass="0" friction=".3 .003 .0001" rgba=".9 .3 .3 .35"/></default>
+    <default class="gpad"><geom contype="4" conaffinity="3" group="3" mass="0" priority="1" condim="4" friction="0.35 0.001855 .0001" solref=".008 1" solimp=".9 .97 .001" rgba=".2 .6 .9 .5"/></default>
+    <default class="mark"><site size=".003" group="4"/></default>
+  </default>
+  <asset>
+    <mesh name="v_grip_base_0" file="v_grip_base_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_1" file="v_grip_base_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_2" file="v_grip_base_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_3" file="v_grip_base_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_4" file="v_grip_base_4.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_5" file="v_grip_base_5.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_6" file="v_grip_base_6.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_7" file="v_grip_base_7.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_8" file="v_grip_base_8.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_9" file="v_grip_base_9.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_10" file="v_grip_base_10.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_11" file="v_grip_base_11.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_12" file="v_grip_base_12.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_13" file="v_grip_base_13.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_14" file="v_grip_base_14.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_grip_base_15" file="v_grip_base_15.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_pinion_0" file="v_pinion_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_pinion_1" file="v_pinion_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_pinion_2" file="v_pinion_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_arm1_0" file="v_arm1_0.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_arm1_1" file="v_arm1_1.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_arm1_2" file="v_arm1_2.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_arm1_3" file="v_arm1_3.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_arm1_4" file="v_arm1_4.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="v_arm1_5" file="v_arm1_5.stl" scale=".001 .001 .001" inertia="shell"/>
+    <mesh name="c_grip_base_0" file="c_grip_base_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_1" file="c_grip_base_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_2" file="c_grip_base_2.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_grip_base_3" file="c_grip_base_3.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_arm1_0" file="c_arm1_0.stl" scale=".001 .001 .001" maxhullvert="48"/>
+    <mesh name="c_arm1_1" file="c_arm1_1.stl" scale=".001 .001 .001" maxhullvert="48"/>
+  </asset>
+  <worldbody>
+    <body name="grip_base" pos="0 0 0" quat="1 0 0 0">
+      <inertial pos="-0.000393063601 -0.000265087672 0.0557235354" mass="0.913286944" fullinertia="0.00161217323 0.00163080946 0.00154622277 -1.28996942e-05 -5.55589989e-06 -1.86257809e-05"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_0" rgba="0.05 0.35 0.2 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_1" rgba="0.1 0.1 0.11 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_2" rgba="0.12 0.12 0.13 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_3" rgba="0.13 0.14 0.16 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_4" rgba="0.16 0.17 0.19 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_5" rgba="0.17 0.17 0.18 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_6" rgba="0.17 0.17 0.19 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_7" rgba="0.33 0.34 0.37 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_8" rgba="0.45 0.46 0.48 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_9" rgba="0.6 0.61 0.63 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_10" rgba="0.62 0.64 0.67 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_11" rgba="0.68 0.69 0.71 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_12" rgba="0.75 0.25 0.1 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_13" rgba="0.78 0.8 0.82 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_14" rgba="0.8 0.65 0.3 1"/>
+      <geom class="gvis" type="mesh" mesh="v_grip_base_15" rgba="0.94 0.5 0.16 1"/>
+      <geom name="body_grip_base_0" class="gcol" type="mesh" mesh="c_grip_base_0"/>
+      <geom name="body_grip_base_1" class="gcol" type="mesh" mesh="c_grip_base_1"/>
+      <geom name="body_grip_base_2" class="gcol" type="mesh" mesh="c_grip_base_2"/>
+      <geom name="body_grip_base_3" class="gcol" type="mesh" mesh="c_grip_base_3"/>
+      <site name="flange" pos="0 0 0" quat="1 0 0 0" class="mark"/>
+      <site name="tcp" pos="0 0 0.1701" quat="1 0 0 0" class="mark"/>
+      <site name="pad_centre" pos="0 0 0.1459" quat="1 0 0 0" class="mark"/>
+      <body name="pinion" pos="0 0 0" quat="0.999988351 0 0 -0.00482679157">
+        <inertial pos="-2.17380476e-08 5.25612434e-09 0.0838911612" mass="0.0636685858" fullinertia="5.77210568e-06 5.77199778e-06 6.94520053e-06 -8.57945254e-11 3.80378845e-12 0"/>
+        <joint name="pinion_joint" class="pin" pos="0 0 0" axis="0 0 1" armature="0.0015733" frictionloss="0.1" damping=".0005" range="-5.06107431 0.0347408366" solreflimit=".006 1"/>
+        <geom class="gvis" type="mesh" mesh="v_pinion_0" rgba="0.17 0.17 0.18 1"/>
+        <geom class="gvis" type="mesh" mesh="v_pinion_1" rgba="0.2 0.2 0.21 1"/>
+        <geom class="gvis" type="mesh" mesh="v_pinion_2" rgba="0.78 0.8 0.82 1"/>
+      </body>
+      <body name="arm1" pos="0 0.045 0" quat="0.781295789 0 0 -0.624160949">
+        <inertial pos="0.0166877722 -0.000650941964 0.106939148" mass="0.172699065" fullinertia="0.000131249292 0.000197441942 9.23888695e-05 -6.01200879e-06 -6.81115127e-05 -7.48900632e-06"/>
+        <joint name="arm1_joint" class="pin" pos="0 0 0" axis="0 0 1" stiffness="0.221626074" springref="-1.40961998"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_0" rgba="0.16 0.17 0.19 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_1" rgba="0.17 0.17 0.18 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_2" rgba="0.33 0.34 0.36 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_3" rgba="0.45 0.46 0.48 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_4" rgba="0.72 0.73 0.75 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_5" rgba="0.93 0.42 0.08 1"/>
+        <geom name="knuckle_arm1_0_1" class="gcol" type="mesh" mesh="c_arm1_0"/>
+        <geom name="knuckle_arm1_1_1" class="gcol" type="mesh" mesh="c_arm1_1"/>
+        <geom name="pad_1" class="gpad" type="cylinder" size="0.0085 0.0242" pos="0.044999999 0 0.1459"/>
+        <site name="pad_1" pos="0.044999999 0 0.1459" class="mark"/>
+      </body>
+      <body name="arm2" pos="-0.0389711432 -0.0225 0" quat="0.931187132 0 0 0.364541527">
+        <inertial pos="0.0166877722 -0.000650941964 0.106939148" mass="0.172699065" fullinertia="0.000131249292 0.000197441942 9.23888695e-05 -6.01200879e-06 -6.81115127e-05 -7.48900632e-06"/>
+        <joint name="arm2_joint" class="pin" pos="0 0 0" axis="0 0 1" stiffness="0.221626074" springref="-1.40961998"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_0" rgba="0.16 0.17 0.19 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_1" rgba="0.17 0.17 0.18 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_2" rgba="0.33 0.34 0.36 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_3" rgba="0.45 0.46 0.48 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_4" rgba="0.72 0.73 0.75 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_5" rgba="0.93 0.42 0.08 1"/>
+        <geom name="knuckle_arm2_0_2" class="gcol" type="mesh" mesh="c_arm1_0"/>
+        <geom name="knuckle_arm2_1_2" class="gcol" type="mesh" mesh="c_arm1_1"/>
+        <geom name="pad_2" class="gpad" type="cylinder" size="0.0085 0.0242" pos="0.044999999 0 0.1459"/>
+        <site name="pad_2" pos="0.044999999 0 0.1459" class="mark"/>
+      </body>
+      <body name="arm3" pos="0.0389711432 -0.0225 0" quat="0.149891343 0 0 0.988702476">
+        <inertial pos="0.0166877722 -0.000650941964 0.106939148" mass="0.172699065" fullinertia="0.000131249292 0.000197441942 9.23888695e-05 -6.01200879e-06 -6.81115127e-05 -7.48900632e-06"/>
+        <joint name="arm3_joint" class="pin" pos="0 0 0" axis="0 0 1" stiffness="0.221626074" springref="-1.40961998"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_0" rgba="0.16 0.17 0.19 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_1" rgba="0.17 0.17 0.18 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_2" rgba="0.33 0.34 0.36 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_3" rgba="0.45 0.46 0.48 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_4" rgba="0.72 0.73 0.75 1"/>
+        <geom class="gvis" type="mesh" mesh="v_arm1_5" rgba="0.93 0.42 0.08 1"/>
+        <geom name="knuckle_arm3_0_3" class="gcol" type="mesh" mesh="c_arm1_0"/>
+        <geom name="knuckle_arm3_1_3" class="gcol" type="mesh" mesh="c_arm1_1"/>
+        <geom name="pad_3" class="gpad" type="cylinder" size="0.0085 0.0242" pos="0.044999999 0 0.1459"/>
+        <site name="pad_3" pos="0.044999999 0 0.1459" class="mark"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <pair name="pads_1_2" geom1="pad_1" geom2="pad_2" condim="3" friction="0.35 0.35 .005 .0001 .0001" solref=".008 1" solimp=".9 .97 .001"/>
+    <pair name="pads_1_3" geom1="pad_1" geom2="pad_3" condim="3" friction="0.35 0.35 .005 .0001 .0001" solref=".008 1" solimp=".9 .97 .001"/>
+    <pair name="pads_2_3" geom1="pad_2" geom2="pad_3" condim="3" friction="0.35 0.35 .005 .0001 .0001" solref=".008 1" solimp=".9 .97 .001"/>
+  </contact>
+  <equality>
+    <joint name="arm1_follows_pinion" joint1="arm1_joint" joint2="pinion_joint" polycoef="0 -0.428571429 0 0 0" class="tie"/>
+    <joint name="arm2_follows_pinion" joint1="arm2_joint" joint2="pinion_joint" polycoef="0 -0.428571429 0 0 0" class="tie"/>
+    <joint name="arm3_follows_pinion" joint1="arm3_joint" joint2="pinion_joint" polycoef="0 -0.428571429 0 0 0" class="tie"/>
+  </equality>
+  <actuator>
+    <position name="motor" joint="pinion_joint" kp="150" kv="0.874427699" ctrlrange="-5.06107431 0.0347408366" forcerange="-2.43 2.43"/>
+  </actuator>
+  <sensor>
+    <jointpos name="motor_angle" joint="pinion_joint"/>
+    <actuatorfrc name="motor_torque" actuator="motor"/>
+    <force name="flange_f" site="flange"/>
+    <torque name="flange_t" site="flange"/>
+  </sensor>
+</mujoco>

@@ -3,6 +3,7 @@
 Writes results/<gripper>_tests.csv, _frames.csv, _force.csv, _plots.png, _look.png next to the model folder. Exit code 1 when a test fails.
 All numbers are simulated. Nothing was measured on hardware."""
 import csv
+import importlib.util
 import math
 import re
 import sys
@@ -108,11 +109,13 @@ def frames(name, J, T, m, d, g):
     note('meshes missing for the ROS paths', len(miss), '', 0, not miss)
     big = max(q.stat().st_size for q in (f / 'meshes').glob('*.stl')) / 1000
     note('biggest mesh file', big, 'kB', 300, big < 300)
+    whole = sum(q.stat().st_size for q in (f / 'meshes').glob('*.stl')) / 1000
+    note('all mesh files of this hand, they are in the repository', whole, 'kB', 2000, whole < 2000)
     return R
 
 
 def grip(name, width, force, mass=0.2, dt=0.001, zmax=40):
-    """closes on a block without weight, returns the running simulation after it has settled"""
+    """closes on a block without weight, between round fingers on a round part, returns the running simulation after it has settled"""
     m, J = load(name, block=dict(size_mm=(width, 24, zmax), mass=mass))
     m.opt.timestep = dt
     m.opt.gravity[:] = 0
@@ -128,35 +131,53 @@ def grip(name, width, force, mass=0.2, dt=0.001, zmax=40):
     return g
 
 
+def finger_names(J):
+    """names of the pads in the order of Gripper.pad_forces(). Three round fingers: seen from the camera side of the hand"""
+    return ['front', 'left', 'right'] if len(J.get('pads', 'rl')) == 3 else ['right', 'left']
+
+
+def what(J):
+    """what the hand holds in these tests"""
+    return 'round part' if 'pads' in J else 'block'
+
+
 def forces(name, J):
-    rows = []
+    rows, who = [], finger_names(J)
+    three, n = len(who) == 3, 3 + len(who)
+    part = what(J)
     for w in (10, 50, 100, 130):
-        for F in (15, 30, 60, 90):
+        for F in (10, 15, 20, 25) if three else (15, 30, 60, 90):      # three fingers share one motor, each gets less
             g = grip(name, w, F)
             f = np.mean([(g.step(), g.pad_forces())[1] for _ in range(100)], 0)
             T = g.torque_for(F, w / 1000)
-            cap = min(F, g.force_for(J['motor']['hold'], w / 1000))
-            rows.append([w, F, cap, f[0], f[1], T, g.opening() * 1000, g.obj])
+            cap = min(F, g.force_for(g.most(w / 1000), w / 1000))
+            rows.append([w, F, cap, *f, T, g.opening() * 1000, g.obj])
     R = np.array(rows, float)
-    save(name, 'force', 'block_mm,commanded_N,possible_N,right_pad_N,left_pad_N,motor_torque_model_Nm,opening_mm,object_flag', R)
+    save(name, 'force', 'block_mm,commanded_N,possible_N,' + ','.join(f'{q}_pad_N' for q in who) + ',motor_torque_model_Nm,opening_mm,object_flag', R)
     a = R[R[:, 0] == 50]
     for r in a:
-        note(f'pad force on a 50 mm block, {r[1]:.0f} N commanded', (r[3] + r[4]) / 2, 'N', f'{r[2]:.1f} +/- 10 % or 2 N', abs((r[3] + r[4]) / 2 - r[2]) < max(2, .1 * r[2]))
-    e = np.abs(R[:, 3:5].mean(1) - R[:, 2])
-    note('largest difference to the command, blocks 10 to 130 mm', float(e.max()), 'N', 5, e.max() < 5)
-    note('largest difference right to left', float(np.abs(R[:, 3] - R[:, 4]).max()), 'N', 5, np.abs(R[:, 3] - R[:, 4]).max() < 5)
-    note('part seen in the jaws (flag 2)', f'{int((R[:, 7] == 2).sum())} of {len(R)}', '', 'all', bool((R[:, 7] == 2).all()))
+        note(f'pad force on a 50 mm {part}, {r[1]:.0f} N commanded', r[3:n].sum() / len(who), 'N', f'{r[2]:.1f} +/- 10 % or 2 N', abs(r[3:n].sum() / len(who) - r[2]) < max(2, .1 * r[2]))
+    e = np.abs(R[:, 3:n].mean(1) - R[:, 2])
+    note(f'largest difference to the command, {part}s 10 to 130 mm', float(e.max()), 'N', 5, e.max() < 5)
+    e = np.ptp(R[:, 3:n], axis=1).max()
+    note('largest difference between the three fingers' if three else 'largest difference right to left', float(e), 'N', 5, e < 5)
+    note('part seen in the jaws (flag 2)', f'{int((R[:, n + 2] == 2).sum())} of {len(R)}', '', 'all', bool((R[:, n + 2] == 2).all()))
     note('  dry friction could shift the real force by, at 50 mm', g.band(.05), 'N', '+ or -', None)
-    h = J['motor']['hold']
-    note('strongest grip of the model at 50 mm, motor torque ' + f'{h} N m', g.force_for(h, .05), 'N', '', None)
+    h = g.most(.05)
+    if three:                                                          # ask for more than the torque limit allows
+        g = grip(name, 50, 45)
+        f = float(np.mean([(g.step(), g.pad_forces())[1] for _ in range(100)]))
+        note('pad force on a 50 mm round part, 45 N commanded, more than the torque limit allows', f, 'N', f'{g.force_for(h, .05):.1f} +/- 10 %', abs(f / g.force_for(h, .05) - 1) < .1)
+    note('strongest grip of the model at 50 mm, motor torque ' + f'{h:.4g} N m', g.force_for(h, .05), 'N', '', None)
     note(f"  same with {100 - 100 * J['motor']['efficiency']:.0f} % lost between motor and pads", g.force_for(h * J['motor']['efficiency'], .05), 'N', '', None)
     return R
 
 
-def shake(name):
+def shake(name, J):
     """1 kg block, tips down, 1 g side shake at 5 Hz along x, y, z, 2 s each"""
-    out, force = [], None
-    for F in (60, 45, 30):                                             # commanded grip
+    out, n = [], len(finger_names(J))
+    tries = (60, 45, 30) if n == 2 else (28, 24, 20)                   # 28 N is the most that three fingers get at 50 mm
+    for F in tries:                                                    # commanded grip
         g = grip(name, 50, F, mass=1.0, zmax=50)
         b = g.d.body('block')
         hist = []
@@ -174,20 +195,36 @@ def shake(name):
         slip = float(np.linalg.norm(b.xpos - p0) * 1000)
         H = np.array(hist)
         out.append((F, slip, H))
-        need = 2 * G / (2 * .35)
-        note(f'1 kg block, {F} N on every pad, shaken with 1 g for 6 s: moved', slip, 'mm', 1 if F >= 60 else '', slip < 1 if F >= 60 else None)
+        need = 2 * G / (n * .35)
+        note(f'1 kg {what(J)}, {F} N on every pad, shaken with 1 g for 6 s: moved', slip, 'mm', 1 if F == tries[0] else '', slip < 1 if F == tries[0] else None)
     note('  grip that simple friction asks for at 1 g up and down (0.35)', need, 'N', '', None)
-    g = grip(name, 50, 12, mass=1.0, zmax=50)                          # a test that must slip, else the friction in the model is wrong
+    low = 24 // n
+    g = grip(name, 50, low, mass=1.0, zmax=50)                         # a test that must slip, else the friction in the model is wrong
     z = g.d.body('block').xpos[2]
     g.m.opt.gravity[:] = 0, 0, G
     g.step(1000)
     slip = float(g.d.body('block').xpos[2] - z) * 1000
-    note(f'1 kg block hangs still at 12 N, simple friction asks for {need / 2:.1f} N: slides in 1 s', slip, 'mm', 'over 2', slip > 2)
+    note(f'1 kg {what(J)} hangs still at {low} N, simple friction asks for {need / 2:.1f} N: slides in 1 s', slip, 'mm', 'over 2', slip > 2)
     return out
 
 
+def brake_times(name, wide):
+    """seconds until an open and empty hand is closed, with the full model of the brake: (plug pulled, its switch begins at 3 V; 24 V stay on and only the motor driver is dead)"""
+    root = HERE.parents[2]
+    f = root / 'mechanical' / name / 'calc.py'
+    if 'def snap(' in f.read_text(encoding='utf8'):                    # OLGA Iris has three fingers, its own calculation knows that
+        q = importlib.util.module_from_spec(importlib.util.spec_from_file_location('calc_' + name, f))
+        q.__spec__.loader.exec_module(q)
+        return q.snap(wide)[0], q.snap(wide, robot=24.0)[0]
+    sys.path.append(str(root / 'dev' / 'tests'))
+    import expected_calc as E
+    h = E.Hand(name)
+    return h.close(wide)[0], h.close(wide, robot=24.0)[0]
+
+
 def power(name, J):
-    g = grip(name, 50, 60, mass=1.0, zmax=50)
+    F = 60 if len(finger_names(J)) == 2 else 28
+    g = grip(name, 50, F, mass=1.0, zmax=50)
     b = g.d.body('block')
     g.m.opt.gravity[:] = 0, 0, G
     g.step(300)
@@ -200,8 +237,8 @@ def power(name, J):
             A.append([i * 1e-3, g.pad_forces().mean(), (b.xpos[2] - z0) * 1000])
     A = np.array(A)
     want = float(np.interp(50, J['curves']['opening_mm'], J['curves']['spring_N']))
-    note('power cut with 1 kg at 60 N: force left after 2 s', A[-1, 1], 'N', f'{want:.1f} from the spring, friction left out', A[-1, 1] > want * .95)
-    note('  the block moved', float(A[-1, 2]), 'mm', 1, abs(A[-1, 2]) < 1)
+    note(f'power cut with 1 kg at {F} N: force left after 2 s', A[-1, 1], 'N', f'{want:.1f} from the spring, friction left out', A[-1, 1] > want * .95)
+    note(f'  the {what(J)} moved', float(A[-1, 2]), 'mm', 1, abs(A[-1, 2]) < 1)
     B = {}
     o, lever = J['curves']['opening_mm'], np.abs(J['curves']['opening_m_per_motor_rad'])
     wide = float(o[lever > .3 * lever.max()][-1])                      # a cam can have a parking place at the end, where the springs cannot turn the motor
@@ -214,24 +251,30 @@ def power(name, J):
         g.power(False, brake=False)
         g.step(4000)
         note(f'power cut when parked at {o[-1]:.0f} mm: opening after 4 s', g.true_opening() * 1000, 'mm', f'stays over {o[-1] - 1:.0f}', g.true_opening() * 1000 > o[-1] - 1)
-    for br in (True, False):                                           # empty and as wide open as the springs can close
+    wide = min(wide, 10 * (wide // 10))                                # Link: 130 mm, as in dev/tests/expected_calc.py
+    slow, dead = brake_times(folder(name).name, wide)
+    for event, k, full in (('brake works', {}, slow), ('24 V stay on, only the motor driver is dead', dict(volts=24.0), dead), ('no brake at all, the dead motor does not feed its plug', dict(brake=False), None)):       # empty and as wide open as the springs can close
         m, _ = load(name)
         m.opt.gravity[:] = 0, 0, G
         d = mujoco.MjData(m)
         g = Gripper(m, d, J)
         g.set_opening(wide / 1000)
         g.step(200)
-        g.power(False, brake=br)
+        g.power(False, **k)
         h = []
         for i in range(4000):
             g.step()
             h.append([i * 1e-3, g.true_opening() * 1000])
-            if h[-1][1] < .5:
+            if h[-1][1] < o[0] + .5:
                 break
         h = np.array(h)
         v = float(np.abs(np.gradient(h[:, 1], 1e-3)).max() / 2)
-        B[br] = h
-        note(f'power cut at {wide:.0f} mm, empty, {"brake resistor on" if br else "nothing brakes"}: closed after', float(h[-1, 0]), 's', '4', bool(h[-1, 1] < 1))
+        B[event] = h
+        t, head = float(h[-1, 0]), f'power cut at {wide:.0f} mm, empty, {event}: closed after'
+        if full:                                                       # one time for one event: the full model gives it, here is only how far this simple one is off
+            note(f'{head} {full:.2f} s in the full calculation, this model differs by', round(abs(t - full), 3), 's', .05, abs(t - full) < .05)
+        else:
+            note(head, round(t, 2), 's', '', None)
         note('  top speed of one finger', v, 'mm/s', '', None)
     return A, B
 
@@ -247,31 +290,34 @@ def rest(name, J):
         mid = sum(J['openings_mm']) / 2
         g.set_opening(mid / 1000)
         g.step(int(.6 / dt))
-        x = np.array([(g.step(), d.site('pad_r').xpos[0] if J['fingers'] else d.qpos[g.q])[1] for _ in range(int(1 / dt))]) * 1000
-        what, unit = ('finger moves', 'um') if J['fingers'] else ('motor joint moves', 'um or urad')
-        note(f'at rest, open {mid:.0f} mm, step {dt * 1000:.0f} ms: {what}', float(np.ptp(x)) * 1000, unit, 1, np.ptp(x) < 1e-3)
+        three = 'pads' in J
+        at = lambda d: d.site('pad_1').xpos[1] if three else d.site('pad_r').xpos[0]         # the front finger moves along y
+        x = np.array([(g.step(), at(d) if J['fingers'] else d.qpos[g.q])[1] for _ in range(int(1 / dt))]) * 1000
+        who, unit = ('finger moves', 'um') if J['fingers'] else ('motor joint moves', 'um or urad')
+        note(f'at rest, open {mid:.0f} mm, step {dt * 1000:.0f} ms: {who}', float(np.ptp(x)) * 1000, unit, 1, np.ptp(x) < 1e-3)
         if J['fingers']:
-            g = grip(name, 50, 60, dt=dt)
+            F = 28 if three else 60
+            g = grip(name, 50, F, dt=dt)
             g.m.opt.gravity[:] = 0, 0, G
             g.step(int(.6 / dt))
-            q = np.array([(g.step(), [g.d.site('pad_r').xpos[0] * 1000, g.pad_forces()[0]])[1] for _ in range(int(1 / dt))])
-            note(f'holds a block with 60 N, step {dt * 1000:.0f} ms: finger moves', float(np.ptp(q[:, 0])) * 1000, 'um', 2, np.ptp(q[:, 0]) < 2e-3)
+            q = np.array([(g.step(), [at(g.d) * 1000, g.pad_forces()[0]])[1] for _ in range(int(1 / dt))])
+            note(f'holds a {what(J)} with {F} N, step {dt * 1000:.0f} ms: finger moves', float(np.ptp(q[:, 0])) * 1000, 'um', 2, np.ptp(q[:, 0]) < 2e-3)
             note('  force changes by', float(np.ptp(q[:, 1])), 'N', .5, np.ptp(q[:, 1]) < .5)
 
 
 def speed(name, J):
     if J['fingers']:
-        g = grip(name, 50, 60)
+        g = grip(name, 50, 28 if 'pads' in J else 60)
         g.m.opt.gravity[:] = 0, 0, G
-        m, d, what = g.m, g.d, 'holding a block'
+        m, d, how = g.m, g.d, f'holding a {what(J)}'
     else:
         m, _ = load(name)
-        d, what = mujoco.MjData(m), 'alone'
+        d, how = mujoco.MjData(m), 'alone'
     t = time.perf_counter()
     for _ in range(4000):
         mujoco.mj_step(m, d)
     r = 4000 * m.opt.timestep / (time.perf_counter() - t)
-    note(f'run time, {what}, 1 ms step: times faster than real', r, 'x', 'over 1', r > 1)
+    note(f'run time, {how}, 1 ms step: times faster than real', r, 'x', 'over 1', r > 1)
 
 
 # ---- results
@@ -289,30 +335,37 @@ def plots(name, J, R, F, S, P):
     plt.rcParams.update({'font.size': 10, 'text.color': INK, 'axes.labelcolor': SOFT, 'axes.edgecolor': '#b8b8b8', 'axes.titlesize': 11, 'axes.titlelocation': 'left', 'xtick.color': SOFT,
                          'ytick.color': SOFT, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.color': '#e8e8e8', 'axes.axisbelow': True, 'legend.frameon': False, 'legend.fontsize': 9})
     fig, ax = plt.subplots(2, 2, figsize=(11, 7.8), gridspec_kw=dict(hspace=.42, wspace=.24))
-    a = ax[0, 0]
-    a.plot(R[:, 0], R[:, 1] * 1000, color=BLUE, lw=2, label='joints on their curves')
-    a.plot(R[:, 0], R[:, 3] * 1000, color=ORANGE, lw=2, label='driven by the motor')
-    a.plot(R[:, 0], R[:, 5] * 1000, color=AQUA, lw=2, ls=(0, (4, 2)), label='URDF')
-    a.set(title='Largest distance of any group from the table', xlabel='opening, mm', ylabel='micrometres', ylim=(0, None))
-    a.legend()
+    part, top = what(J), 30 if 'pads' in J else 100
+    a, worst = ax[0, 0], 1000 * R[:, [1, 3, 5]].max()
+    a.set(title='Largest error of the model against the CAD')
+    if worst < .5:                                                     # three lines on 0 show nothing
+        a.set_axis_off()
+        a.text(0, .9, f'Under {max(.1, math.ceil(worst * 10) / 10):g} micrometers at every opening, in the\nMuJoCo model and in the URDF. So there is no curve to show.', transform=a.transAxes, va='top', color=SOFT)
+    else:
+        a.plot(R[:, 0], R[:, 1] * 1000, color=BLUE, lw=2, label='joints on their curves')
+        a.plot(R[:, 0], R[:, 3] * 1000, color=ORANGE, lw=2, label='driven by the motor')
+        a.plot(R[:, 0], R[:, 5] * 1000, color=AQUA, lw=2, ls=(0, (4, 2)), label='URDF')
+        a.set(xlabel='opening, mm', ylabel='micrometers', ylim=(0, 1.05 * worst))
+        a.legend(loc='upper left')
     a = ax[0, 1]
-    a.plot([0, 100], [0, 100], color=SOFT, lw=1.2, ls=(0, (6, 4)))
+    a.plot([0, top], [0, top], color=SOFT, lw=1.2, ls=(0, (6, 4)))
     for w, c, k in ((10, BLUE, 'o'), (50, ORANGE, 's'), (130, AQUA, '^')):
         q = F[F[:, 0] == w]
-        a.scatter(q[:, 1], q[:, 3:5].mean(1), s=60, color=c, marker=k, edgecolor='white', linewidth=1.4, zorder=4, label=f'{w} mm block')
-    a.set(title='Force on each pad', xlabel='commanded, N', ylabel='simulated, N', xlim=(0, 100), ylim=(0, 100))
+        a.scatter(q[:, 1], q[:, 3:-3].mean(1), s=60, color=c, marker=k, edgecolor='white', linewidth=1.4, zorder=4, label=f'{w} mm {part}')
+    a.set(title='Force on each pad', xlabel='commanded, N', ylabel='simulated, N', xlim=(0, top), ylim=(0, top))
     a.legend(loc='upper left')
     a = ax[1, 0]
     for (f, _, H), c in zip(S, (BLUE, ORANGE, AQUA)):
-        a.plot(H[:, 0], np.linalg.norm(H[:, 3:6] - H[99, 3:6], axis=1), color=c, lw=1.8, label=f'{f} N on every pad')
-    a.set(title='1 kg block shaken with 1 g at 5 Hz: along x, y, then z', xlabel='time, s', ylabel='moved from its place, mm', xlim=(1, 7), ylim=(0, None))
+        a.plot(H[:, 0], np.linalg.norm(H[:, -3:] - H[99, -3:], axis=1), color=c, lw=1.8, label=f'{f} N on every pad')
+    a.set(title=f'1 kg {part} shaken with 1 g at 5 Hz: along x, y, then z', xlabel='time, s', ylabel='moved from its place, mm', xlim=(1, 7), ylim=(0, None))
     a.set_ylim(0, min(a.get_ylim()[1], 10))
     a.legend(loc='upper left')
     a = ax[1, 1]
-    for br, c, t in ((True, BLUE, 'brake resistor on'), (False, ORANGE, 'nothing brakes')):
-        a.plot(P[1][br][:, 0], P[1][br][:, 1], color=c, lw=2, label=t)
-    a.set(title='Power cut while open and empty: the springs close it', xlabel='time, s', ylabel='opening, mm', ylim=(0, None), xlim=(0, None))
-    a.legend()
+    for (n, h), c in zip(P[1].items(), (BLUE, ORANGE, AQUA)):
+        a.plot(h[:, 0], h[:, 1], color=c, lw=2, label=n.replace(', ', ',\n'))
+    wide = max(h[:, 1].max() for h in P[1].values())
+    a.set(title='Power cut while open and empty: the springs close it', xlabel='time, s', ylabel='opening, mm', ylim=(0, 1.75 * wide), xlim=(0, None), yticks=range(0, int(wide) + 1, 20))      # room for the names above the curves
+    a.legend(loc='upper left')
     fig.suptitle(f"{J['title']}: simulated, nothing measured", x=.125, ha='left', fontsize=12)
     p = folder(name).parent / 'results'
     fig.savefig(p / f'{folder(name).name}_plots.png', dpi=130, bbox_inches='tight')
@@ -353,7 +406,7 @@ def main(a):
     rest(name, J)
     speed(name, J)
     if J['fingers']:
-        F, S, P = forces(name, J), shake(name), power(name, J)
+        F, S, P = forces(name, J), shake(name, J), power(name, J)
         plots(name, J, R, F, S, P)
     else:
         print('   no fingers in this table: no grip tests')

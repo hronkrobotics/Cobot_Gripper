@@ -9,14 +9,15 @@ URDF joints besides the leading one: with mimic / published by the driver,5 / 5,
 mass of the MuJoCo model,1286,g,1286.0 in the table,ok
 mass of the URDF,1286,g,1286.0 in the table,ok
 meshes missing for the ROS paths,0,,0,ok
-biggest mesh file,286.58,kB,300,ok
-"at rest, open 70 mm, step 1 ms: finger moves",5.8265e-09,um,1,ok
+biggest mesh file,253.48,kB,300,ok
+"all mesh files of this hand, they are in the repository",1687.5,kB,2000,ok
+"at rest, open 70 mm, step 1 ms: finger moves",3.8369e-09,um,1,ok
 "holds a block with 60 N, step 1 ms: finger moves",0.00032461,um,2,ok
-  force changes by,1.1833e-06,N,0.5,ok
-"at rest, open 70 mm, step 2 ms: finger moves",4.8885e-09,um,1,ok
+  force changes by,1.1832e-06,N,0.5,ok
+"at rest, open 70 mm, step 2 ms: finger moves",4.917e-09,um,1,ok
 "holds a block with 60 N, step 2 ms: finger moves",0.00096122,um,2,ok
   force changes by,4.5366e-06,N,0.5,ok
-"run time, holding a block, 1 ms step: times faster than real",33.42,x,over 1,ok
+"run time, holding a block, 1 ms step: times faster than real",57.027,x,over 1,ok
 "pad force on a 50 mm block, 15 N commanded",15.124,N,15.0 +/- 10 % or 2 N,ok
 "pad force on a 50 mm block, 30 N commanded",30.029,N,30.0 +/- 10 % or 2 N,ok
 "pad force on a 50 mm block, 60 N commanded",59.812,N,60.0 +/- 10 % or 2 N,ok
@@ -35,7 +36,9 @@ part seen in the jaws (flag 2),16 of 16,,all,ok
 power cut with 1 kg at 60 N: force left after 2 s,34.236,N,"35.0 from the spring, friction left out",ok
   the block moved,0.077208,mm,1,ok
 power cut when parked at 140 mm: opening after 4 s,139.69,mm,stays over 139,ok
-"power cut at 138 mm, empty, brake resistor on: closed after",0.796,s,4,ok
-  top speed of one finger,121.51,mm/s,,
-"power cut at 138 mm, empty, nothing brakes: closed after",0.164,s,4,ok
-  top speed of one finger,913.08,mm/s,,
+"power cut at 130 mm, empty, brake works: closed after 0.73 s in the full calculation, this model differs by",0.029,s,0.05,ok
+  top speed of one finger,109.93,mm/s,,
+"power cut at 130 mm, empty, 24 V stay on, only the motor driver is dead: closed after 0.18 s in the full calculation, this model differs by",0.017,s,0.05,ok
+  top speed of one finger,462.69,mm/s,,
+"power cut at 130 mm, empty, no brake at all, the dead motor does not feed its plug: closed after",0.14,s,,
+  top speed of one finger,875.75,mm/s,,

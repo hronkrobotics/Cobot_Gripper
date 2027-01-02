@@ -1,0 +1,250 @@
+{
+ "name": "iris",
+ "title": "OLGA Iris",
+ "credit": "Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.",
+ "status": "calculated, nothing measured",
+ "openings_mm": [
+  3.0,
+  150.0
+ ],
+ "mass_kg": 1.49505,
+ "mass_table_kg": 1.49505,
+ "motor": {
+  "name": "AK45-10 V3.0 KV75",
+  "hold": 2.43,
+  "rated": 2.5,
+  "peak": 7.0,
+  "inertia": 0.0015733,
+  "friction": 0.1,
+  "noload_rpm": 150.0,
+  "kt_out": 1.2732395447351628,
+  "brake_ohm": 3.0,
+  "brake_volt": 4.4,
+  "efficiency": 0.95,
+  "kp": 150.0,
+  "joint": "pinion_joint",
+  "actuator": "motor"
+ },
+ "bodies": {
+  "body": "grip_base",
+  "pinion": "pinion",
+  "arm1": "arm1",
+  "arm2": "arm2",
+  "arm3": "arm3"
+ },
+ "group_mass_kg": {
+  "body": 0.91329,
+  "pinion": 0.06367,
+  "arm1": 0.1727,
+  "arm2": 0.1727,
+  "arm3": 0.1727
+ },
+ "joints": {
+  "pinion_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    -5.026333476490937,
+    0.0
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "arm1_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    2.154142918496116
+   ],
+   "lead": true,
+   "mimic": false
+  },
+  "arm2_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    2.1541429184961176
+   ],
+   "lead": false,
+   "mimic": true
+  },
+  "arm3_joint": {
+   "kind": "turn",
+   "parent": "grip_base",
+   "limits": [
+    0.0,
+    2.154142918496115
+   ],
+   "lead": false,
+   "mimic": true
+  }
+ },
+ "link_offset_mm": {
+  "grip_base": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pinion": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arm1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arm2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arm3": [
+   -0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ "ties": {
+  "ratio": [
+   "arm1_joint = -0.4285714 x pinion_joint (mm or degrees)",
+   "arm2_joint = -0.4285714 x pinion_joint (mm or degrees)",
+   "arm3_joint = -0.4285714 x pinion_joint (mm or degrees)"
+  ],
+  "loop_points": [],
+  "curves": []
+ },
+ "helpers": [],
+ "drag_N": 1.5,
+ "slides": [],
+ "springs": [
+  {
+   "joint": "arm1_joint",
+   "stiffness": 0.22162607427380665,
+   "ref": -1.4096199769636493,
+   "worst_error_percent": 0.0
+  },
+  {
+   "joint": "arm2_joint",
+   "stiffness": 0.22162607427382544,
+   "ref": -1.4096199769634778,
+   "worst_error_percent": 0.0
+  },
+  {
+   "joint": "arm3_joint",
+   "stiffness": 0.22162607427380257,
+   "ref": -1.4096199769636926,
+   "worst_error_percent": 0.0
+  }
+ ],
+ "tcp_mm": 170.1,
+ "pad_centre_mm": 145.9,
+ "stretched": [],
+ "fingers": [
+  "arm1",
+  "arm2",
+  "arm3"
+ ],
+ "standin_fingers": false,
+ "camera_from_table": false,
+ "camera": null,
+ "contact_shapes": {
+  "grip_base": 4,
+  "pinion": 0,
+  "arm1": 2,
+  "arm2": 2,
+  "arm3": 2
+ },
+ "biggest_mesh_kB": 287.4,
+ "all_meshes_kB": 1878.3,
+ "mesh_tolerance_mm": 0.2,
+ "notes": [
+  "no camera in the table, and the bracket in common/olga_camera.py does not fit here: the model has no camera"
+ ],
+ "pads": [
+  "1",
+  "2",
+  "3"
+ ],
+ "pad_radius_mm": 8.5,
+ "torque_limit_mm_Nm": [
+  [
+   4.0,
+   2.25
+  ],
+  [
+   20.0,
+   2.2
+  ],
+  [
+   40.0,
+   2.15
+  ],
+  [
+   60.0,
+   2.1
+  ],
+  [
+   80.0,
+   2.05
+  ],
+  [
+   100.0,
+   2.0
+  ],
+  [
+   120.0,
+   1.95
+  ],
+  [
+   135.0,
+   1.65
+  ],
+  [
+   150.0,
+   0.75
+  ]
+ ],
+ "torque_limit_one_finger_mm_Nm": [
+  [
+   4.0,
+   1.05
+  ],
+  [
+   20.0,
+   1.0
+  ],
+  [
+   40.0,
+   0.95
+  ],
+  [
+   60.0,
+   0.9
+  ],
+  [
+   80.0,
+   0.85
+  ],
+  [
+   100.0,
+   0.8
+  ],
+  [
+   120.0,
+   0.75
+  ],
+  [
+   135.0,
+   0.45
+  ],
+  [
+   150.0,
+   0.3
+  ]
+ ],
+ "speed_limit_rpm": 60
+}

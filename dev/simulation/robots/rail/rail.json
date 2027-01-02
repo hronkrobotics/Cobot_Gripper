@@ -1,6 +1,6 @@
 {
  "name": "rail",
- "title": "rail",
+ "title": "OLGA Rail",
  "credit": "Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.",
  "status": "calculated, nothing measured",
  "openings_mm": [
@@ -18,8 +18,8 @@
   "friction": 0.1,
   "noload_rpm": 150.0,
   "kt_out": 1.2732395447351628,
-  "brake_ohm": 6.199999999999999,
-  "brake_volt": 1.4,
+  "brake_ohm": 3.0,
+  "brake_volt": 4.4,
   "efficiency": 0.95,
   "kp": 150.0,
   "joint": "pinion_joint",
@@ -214,6 +214,8 @@
   "sprLi": 0
  },
  "biggest_mesh_kB": 288.3,
+ "all_meshes_kB": 1640.4,
+ "mesh_tolerance_mm": 0.35,
  "notes": [
   "group sprR is a stretched spring: the models show it at its first length, it sits still on body",
   "group sprRi is a stretched spring: the models show it at its first length, it sits still on body",

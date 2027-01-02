@@ -1,7 +1,7 @@
 """Runs a gripper model of this folder in MuJoCo: move, squeeze with a force, read the pads, cut the power.
 
     from gripper_sim import load, Gripper
-    m, info = load('rail', block=dict(size_mm=(50, 24, 40), mass=0.2))
+    m, info = load('rail', block=dict(size_mm=(50, 24, 40), mass=0.2))          OLGA Iris gets a round part, 50 mm across and 40 high
     d = mujoco.MjData(m); g = Gripper(m, d, info)
     g.move(0.0, force=60)                    close with 60 N on every pad (metres and newton)
     while g.obj == 0: g.step()               0 moves, 1 stopped while opening, 2 stopped while closing (holds a part), 3 is there
@@ -45,7 +45,7 @@ def info(name):
 
 
 def spec(name, block=None, look=False):
-    """MjSpec of the gripper, tips up. block: dict(size_mm, mass) stands between the pads"""
+    """MjSpec of the gripper, tips up. block: dict(size_mm, mass) stands between the pads. Between round fingers it is a round part with size_mm[0] as its diameter"""
     f = folder(name)
     s, J = mujoco.MjSpec.from_file(str(f / f'{f.name}.xml')), info(name)
     if block:
@@ -53,7 +53,8 @@ def spec(name, block=None, look=False):
         z = np.interp(block['size_mm'][0], J['curves']['opening_mm'], J['curves']['tip_height_m']) - 0.02
         b = s.worldbody.add_body(name='block', pos=[0, 0, z])
         b.add_freejoint(name='block')
-        b.add_geom(name='block', type=mujoco.mjtGeom.mjGEOM_BOX, size=a, mass=block['mass'], contype=2, conaffinity=3, rgba=[.75, .45, .2, 1])
+        shape = dict(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[a[0], a[2], 0]) if 'pad_radius_mm' in J else dict(type=mujoco.mjtGeom.mjGEOM_BOX, size=a)
+        b.add_geom(name='block', mass=block['mass'], contype=2, conaffinity=3, rgba=[.75, .45, .2, 1], **shape)
     if look:
         s.worldbody.add_light(pos=[.4, .8, .9], dir=[-.4, -.8, -.6], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL)
         s.worldbody.add_light(pos=[-.4, -.8, .5], dir=[.4, .8, -.3], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL)
@@ -95,12 +96,15 @@ class Gripper:
         self.up = 1 if self.ang[-1] > self.ang[0] else -1              # sign of the motor angle that opens
         self.kp = m.actuator_gainprm[self.act, 0]
         self.gain0, self.bias0 = m.actuator_gainprm[self.act].copy(), m.actuator_biasprm[self.act].copy()
-        self.pads = [m.geom(f'pad_{n}').id for n in 'rl'] if J['fingers'] else []
+        self.names = J.get('pads', ['r', 'l']) if J['fingers'] else []
+        self.pads = [m.geom(f'pad_{n}').id for n in self.names]
+        self.cap = np.array(J['torque_limit_one_finger_mm_Nm']).T if 'torque_limit_one_finger_mm_Nm' in J else None      # N m over the opening. The firmware cannot see how many fingers touch, so it always keeps the limit for one
         self.goal = self.set = self.o[0]
-        self.speed, self.obj, self.on, self.brake, self.still = 0.0, 3, True, False, 0.0
+        self.speed, self.obj, self.on, self.brake, self.volts, self.still = 0.0, 3, True, False, 0.0, 0.0
         self.force = None                                              # limit on every pad (N) of the last closing move
         if J['fingers']:
             self.lever = np.abs(self.C['opening_m_per_motor_rad'])
+            self.arm = self.lever * len(self.pads) / 2                 # N m of the motor for 1 N on every pad: with three fingers 1.5 times the way of the opening
             w = np.zeros_like(self.o)
             for s in J['slides']:
                 w += J['drag_N'] * np.abs(np.gradient(self.C[s + '_m'], self.o))
@@ -109,7 +113,7 @@ class Gripper:
             for k in J['springs']:
                 q = self.C.get(k['joint'] + '_rad', self.C.get(k['joint'] + '_m'))
                 s += np.abs(k['stiffness'] * (q - k['ref']) * np.gradient(q, self.o))
-            self.spring = s if J['springs'] else self.C['spring_N']
+            self.spring = s * 2 / len(self.pads) if J['springs'] else self.C['spring_N']
 
     # ---- where it is
     def angle_of(self, w):
@@ -137,16 +141,21 @@ class Gripper:
         Dry friction is left out: it can add or take band(w) newton, and in the model it fades away once everything stands still.
         The real one needs about 1 / efficiency more, because losses in rack, pins and bearings are not in the model"""
         i = lambda c: float(np.interp(w, self.o, c))
-        return (force - i(self.spring)) * i(self.lever)
+        return (force - i(self.spring)) * i(self.arm)
 
     def force_for(self, T, w):
         i = lambda c: float(np.interp(w, self.o, c))
-        return T / i(self.lever) + i(self.spring)
+        return T / i(self.arm) + i(self.spring)
+
+    def most(self, w):
+        """highest closing torque at opening w (m): what the robot plug can feed for ever, or less where the strength of the parts says so"""
+        h = self.J['motor']['hold']
+        return h if self.cap is None else min(h, float(np.interp(w * 1000, *self.cap)))
 
     def band(self, w):
         """N on a pad that friction of motor and rails can hide, up or down"""
         i = lambda c: float(np.interp(w, self.o, c))
-        return self.J['motor']['friction'] / i(self.lever) + i(self.drag)
+        return self.J['motor']['friction'] / i(self.arm) + i(self.drag)
 
     def move(self, w, speed=0.15, force=None):
         """go to opening w (m, cut to the travel) with speed (m/s, both fingers together). force: limit on every pad (N), only for closing"""
@@ -156,15 +165,16 @@ class Gripper:
 
     def _limit(self):
         h = self.J['motor']['hold']
-        lo = hi = h                                                    # lo: strongest closing torque, hi: strongest opening torque
+        lo, hi = self.most(self.opening()), h                          # lo: strongest closing torque, hi: strongest opening torque
         if self.force is not None and self.goal < self.opening() + 1e-4:
-            lo = float(np.clip(self.torque_for(self.force, self.opening()), -h, h))
+            lo = float(np.clip(self.torque_for(self.force, self.opening()), -h, lo))
         a, b = sorted((-self.up * lo, self.up * hi))
         self.m.actuator_forcerange[self.act] = a, max(b, a + 1e-6)
 
-    def power(self, on, brake=True):
-        """False: the robot cuts the 24 V. brake: the relay puts the resistor across the motor"""
-        self.on, self.brake = on, brake and not on
+    def power(self, on, brake=True, volts=0.0):
+        """False: the motor has no power. brake: the brake of the board works, the turning motor then feeds it.
+        volts: what the robot still gives. 0 = plug pulled, 24 = only the motor driver is dead. The brake then waits until the motor makes more than these 24 V, so the hand snaps shut"""
+        self.on, self.brake, self.volts = on, brake and not on, volts
         self.m.actuator_gainprm[self.act] = self.gain0 if on else 0
         self.m.actuator_biasprm[self.act] = self.bias0 if on else 0
         self.d.qfrc_applied[self.v] = 0
@@ -186,17 +196,17 @@ class Gripper:
             if self.on:
                 over = 0.03 * (1 if self.obj in (0, 2) and self.force is not None and self.goal < self.opening() else 0)     # push a little past the goal, the limit sets the force
                 w = self.set if self.obj != 2 else self.goal
-                ff = float(np.interp(w, self.o, self.spring * self.lever)) / self.kp if self.pads else 0.0       # carries the spring, so the angle is right
+                ff = float(np.interp(w, self.o, self.spring * self.arm)) / self.kp if self.pads else 0.0         # carries the spring, so the angle is right
                 self.d.ctrl[self.act] = self.angle_of(w) + self.up * (ff - over)
             elif self.brake:
                 mo, w = self.J['motor'], self.d.qvel[self.v]
-                i = max(mo['kt_out'] * abs(w) - mo['brake_volt'], 0) / mo['brake_ohm']
+                i = max(mo['kt_out'] * abs(w) - mo['brake_volt'] - self.volts, 0) / mo['brake_ohm']
                 self.d.qfrc_applied[self.v] = -math.copysign(mo['kt_out'] * i, w)
             mujoco.mj_step(self.m, self.d)
 
     # ---- what the pads feel (simulated truth)
     def pad_forces(self):
-        f, out = np.zeros(6), np.zeros(2)
+        f, out = np.zeros(6), np.zeros(len(self.pads))
         for i in range(self.d.ncon):
             c = self.d.contact[i]
             for k, p in enumerate(self.pads):
@@ -206,6 +216,8 @@ class Gripper:
         return out
 
     def true_opening(self):
+        if 'pad_radius_mm' in self.J:                                  # round fingers: the round part that fits between them
+            return float(2 * (np.mean([np.hypot(*self.d.site(f'pad_{n}').xpos[:2]) for n in self.names]) - self.J['pad_radius_mm'] / 1000))
         return float(self.d.site('pad_r').xpos[0] - self.d.site('pad_l').xpos[0])
 
 

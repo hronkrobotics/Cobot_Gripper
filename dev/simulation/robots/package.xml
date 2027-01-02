@@ -2,7 +2,7 @@
 <package format="3">
   <name>cobot_gripper_robots</name>
   <version>0.1.0</version>
-  <description>Robot models of the OLGA grippers (rail and link). Design: Haroon Khalid. CAD and design complete, initial prototyping underway.</description>
+  <description>Robot models of the three OLGA grippers (rail, link and iris). Design: Haroon Khalid. CAD and design complete, initial prototyping underway.</description>
   <maintainer email="noreply@hronk.ca">Haroon Khalid</maintainer>
   <license>MIT</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

@@ -1,6 +1,6 @@
 {
  "name": "link",
- "title": "link",
+ "title": "OLGA Link",
  "credit": "Design: Haroon Khalid. Written by mechanical/cadkit/export_robot.py, do not edit by hand.",
  "status": "calculated, nothing measured",
  "openings_mm": [
@@ -18,8 +18,8 @@
   "friction": 0.1,
   "noload_rpm": 150.0,
   "kt_out": 1.2732395447351628,
-  "brake_ohm": 6.199999999999999,
-  "brake_volt": 1.4,
+  "brake_ohm": 3.0,
+  "brake_volt": 4.4,
   "efficiency": 0.93,
   "kp": 150.0,
   "joint": "cam_joint",
@@ -380,7 +380,9 @@
   "sprBL": 2,
   "sprL": 0
  },
- "biggest_mesh_kB": 286.6,
+ "biggest_mesh_kB": 253.5,
+ "all_meshes_kB": 1687.5,
+ "mesh_tolerance_mm": 0.45,
  "notes": [
   "group sprR is a stretched spring: the models show it at its first length, it sits still on sprBR",
   "group sprL is a stretched spring: the models show it at its first length, it sits still on sprBL",

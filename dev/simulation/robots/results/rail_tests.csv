@@ -10,13 +10,14 @@ mass of the MuJoCo model,1399.2,g,1399.2 in the table,ok
 mass of the URDF,1399.2,g,1399.2 in the table,ok
 meshes missing for the ROS paths,0,,0,ok
 biggest mesh file,288.28,kB,300,ok
+"all mesh files of this hand, they are in the repository",1640.4,kB,2000,ok
 "at rest, open 70 mm, step 1 ms: finger moves",4.2064e-09,um,1,ok
-"holds a block with 60 N, step 1 ms: finger moves",1.0658e-11,um,2,ok
-  force changes by,1.5184e-11,N,0.5,ok
+"holds a block with 60 N, step 1 ms: finger moves",7.1054e-12,um,2,ok
+  force changes by,1.8851e-11,N,0.5,ok
 "at rest, open 70 mm, step 2 ms: finger moves",1.6918e-08,um,1,ok
 "holds a block with 60 N, step 2 ms: finger moves",3.908e-11,um,2,ok
   force changes by,7.951e-12,N,0.5,ok
-"run time, holding a block, 1 ms step: times faster than real",91.002,x,over 1,ok
+"run time, holding a block, 1 ms step: times faster than real",113.06,x,over 1,ok
 "pad force on a 50 mm block, 15 N commanded",14.999,N,15.0 +/- 10 % or 2 N,ok
 "pad force on a 50 mm block, 30 N commanded",30,N,30.0 +/- 10 % or 2 N,ok
 "pad force on a 50 mm block, 60 N commanded",60.003,N,60.0 +/- 10 % or 2 N,ok
@@ -34,7 +35,9 @@ part seen in the jaws (flag 2),16 of 16,,all,ok
 "1 kg block hangs still at 12 N, simple friction asks for 14.0 N: slides in 1 s",10.72,mm,over 2,ok
 power cut with 1 kg at 60 N: force left after 2 s,33.739,N,"33.8 from the spring, friction left out",ok
   the block moved,0.043088,mm,1,ok
-"power cut at 140 mm, empty, brake resistor on: closed after",1.484,s,4,ok
-  top speed of one finger,66.791,mm/s,,
-"power cut at 140 mm, empty, nothing brakes: closed after",0.137,s,4,ok
+"power cut at 140 mm, empty, brake works: closed after 1.22 s in the full calculation, this model differs by",0.029,s,0.05,ok
+  top speed of one finger,67.598,mm/s,,
+"power cut at 140 mm, empty, 24 V stay on, only the motor driver is dead: closed after 0.26 s in the full calculation, this model differs by",0.002,s,0.05,ok
+  top speed of one finger,291.79,mm/s,,
+"power cut at 140 mm, empty, no brake at all, the dead motor does not feed its plug: closed after",0.14,s,,
   top speed of one finger,872.12,mm/s,,

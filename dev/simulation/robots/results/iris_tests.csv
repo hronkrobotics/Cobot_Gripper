@@ -1,0 +1,44 @@
+test (simulated),value,unit,limit,result
+"MuJoCo frames, joints on their curves, 21 openings",2.97e-08,mm,0.02,ok
+"  same, angle",2.8537e-06,deg,0.02,ok
+"MuJoCo frames, driven by the motor alone, tips down, springs on",2.97e-08,mm,0.2,ok
+"  same, angle",0.00017925,deg,0.2,ok
+"URDF frames, 21 openings",2.97e-08,mm,0.02,ok
+"  same, angle",6.3183e-06,deg,0.02,ok
+URDF joints besides the leading one: with mimic / published by the driver,3 / 0,,,
+mass of the MuJoCo model,1495.1,g,1495.0 in the table,ok
+mass of the URDF,1495.1,g,1495.0 in the table,ok
+meshes missing for the ROS paths,0,,0,ok
+biggest mesh file,287.38,kB,300,ok
+"all mesh files of this hand, they are in the repository",1878.3,kB,2000,ok
+"at rest, open 76 mm, step 1 ms: finger moves",8.8818e-10,um,1,ok
+"holds a round part with 28 N, step 1 ms: finger moves",0.00072005,um,2,ok
+  force changes by,0.017688,N,0.5,ok
+"at rest, open 76 mm, step 2 ms: finger moves",3.2934e-09,um,1,ok
+"holds a round part with 28 N, step 2 ms: finger moves",0.00074737,um,2,ok
+  force changes by,0.015355,N,0.5,ok
+"run time, holding a round part, 1 ms step: times faster than real",86.611,x,over 1,ok
+"pad force on a 50 mm round part, 10 N commanded",9.9997,N,10.0 +/- 10 % or 2 N,ok
+"pad force on a 50 mm round part, 15 N commanded",15,N,15.0 +/- 10 % or 2 N,ok
+"pad force on a 50 mm round part, 20 N commanded",19.999,N,20.0 +/- 10 % or 2 N,ok
+"pad force on a 50 mm round part, 25 N commanded",24.999,N,25.0 +/- 10 % or 2 N,ok
+"largest difference to the command, round parts 10 to 130 mm",0.0082336,N,5,ok
+largest difference between the three fingers,0.031227,N,5,ok
+part seen in the jaws (flag 2),16 of 16,,all,ok
+"  dry friction could shift the real force by, at 50 mm",1.8622,N,+ or -,
+"pad force on a 50 mm round part, 45 N commanded, more than the torque limit allows",27.476,N,27.6 +/- 10 %,ok
+"strongest grip of the model at 50 mm, motor torque 0.925 N m",27.572,N,,
+  same with 5 % lost between motor and pads,26.711,N,,
+"1 kg round part, 28 N on every pad, shaken with 1 g for 6 s: moved",0.24367,mm,1,ok
+"1 kg round part, 24 N on every pad, shaken with 1 g for 6 s: moved",0.25056,mm,,
+"1 kg round part, 20 N on every pad, shaken with 1 g for 6 s: moved",0.26211,mm,,
+  grip that simple friction asks for at 1 g up and down (0.35),18.686,N,,
+"1 kg round part hangs still at 8 N, simple friction asks for 9.3 N: slides in 1 s",2670.6,mm,over 2,ok
+power cut with 1 kg at 28 N: force left after 2 s,10.324,N,"10.3 from the spring, friction left out",ok
+  the round part moved,0.090672,mm,1,ok
+"power cut at 150 mm, empty, brake works: closed after 1.13 s in the full calculation, this model differs by",0.021,s,0.05,ok
+  top speed of one finger,77.652,mm/s,,
+"power cut at 150 mm, empty, 24 V stay on, only the motor driver is dead: closed after 0.24 s in the full calculation, this model differs by",0.003,s,0.05,ok
+  top speed of one finger,437.8,mm/s,,
+"power cut at 150 mm, empty, no brake at all, the dead motor does not feed its plug: closed after",0.14,s,,
+  top speed of one finger,1134.5,mm/s,,
